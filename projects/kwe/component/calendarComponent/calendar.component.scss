@@ -1,0 +1,142 @@
+.calendar-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+  display: flex;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.calendar-card {
+  position: absolute;
+  height: 100%;
+  right: 0%;
+  width: 100%;
+  padding: 0.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  background-color: #544380;
+}
+
+.calendar-header {
+  flex: 0 0 2.5em;
+  background-color: whitesmoke;
+}
+
+.calendar-header p {
+  font-size: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-from-to,
+.calendar-year-month {
+  flex: 0 0 2.5em;
+  display: flex;
+  flex-direction: row;
+  background-color: whitesmoke;
+}
+
+.calendar-from,
+.calendar-to {
+  flex: 1 1 50%;
+  padding: 0.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9em;
+  border: 1px solid black;
+}
+
+.calendar-month,
+.calendar-year {
+  flex: 1 1 50%;
+  padding: 0.2em;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  font-size: 1em;
+  border: 1px solid black;
+}
+
+.calendar-from.selected-edge,
+.calendar-to.selected-edge {
+  border-bottom: 0.2em solid #ba1f11e2;
+}
+
+.calendar-from.unselected-edge,
+.calendar-to.unselected-edge {
+  border-bottom: 0.1em solid #bf6159e2;
+}
+
+.calendar-grid {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: whitesmoke;
+}
+
+.calendar-day {
+  flex: 0 1 0.6em;
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-cell {
+  flex: 0 1 0.6em;
+  position: relative;
+  border: 1px solid #544380;
+}
+
+.calendar-cell>p {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 100%;
+  padding: 0.2em;
+}
+
+.calendar-off-month {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #544380;
+  opacity: 20%;
+}
+
+.calendar-range {
+  position: absolute;
+  top: 30%;
+  height: 40%;
+  left: 30%;
+  width: 40%;
+  background-color: #c05796;
+  opacity: 100%;
+}
+
+.calendar-range-ends {
+  position: absolute;
+  top: 30%;
+  height: 40%;
+  left: 30%;
+  width: 40%;
+  background-color: #c05796;
+  opacity: 100%;
+  border-radius: 50%;
+}

@@ -1,0 +1,118 @@
+.contact-container {
+  position: relative;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+input[type='text'],
+textarea {
+  padding: 0.2em;
+  border: none;
+  outline: none;
+  height: 100%;
+}
+
+.contact-admin {
+  position: relative;
+  height: 40%;
+  width: 100%;
+}
+
+.contact-admin-message {
+  position: absolute;
+  height: 100%;
+  width: 50%;
+  padding: 0.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  background-color: whitesmoke;
+  border: 0.15em solid #544380;
+}
+
+.contact-admin-message-text {
+  font-size: 0.9em;
+  white-space: normal;
+  hyphens: auto;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  text-align: justify;
+}
+
+.contact-issue {
+  position: absolute;
+  height: 100%;
+  width: 50%;
+  left: 50%;
+}
+
+.contact-issue-tabs {
+  position: absolute;
+  left: 0.75%;
+  width: 100%;
+  height: 12.5%;
+  display: flex;
+  flex-direction: row;
+  gap: 2%;
+}
+
+.contact-issue-tab {
+  flex: 0 0 22%;
+  display: flex;
+  flex-direction: row;
+  border: 1px solid black;
+  border-radius: 0px 8px 0px 0px;
+  background-color: whitesmoke;
+}
+
+.contact-issue-card-button {}
+
+.contact-issue-ico {
+  font-size: 1em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.contact-issue-picture {
+  position: absolute;
+  top: 12.5%;
+  height: 87.5%;
+  width: 100%;
+  background-image: url('/camera.webp');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  top: 12.5%;
+  background-color: whitesmoke;
+  border: 0.15em solid #544380;
+}
+
+.contact-message-title {
+  position: absolute;
+  top: 40%;
+  height: 7.5%;
+  width: 100%;
+  resize: none;
+  background-color: whitesmoke;
+  border: 0.15em solid #544380;
+}
+
+.contact-message {
+  position: absolute;
+  top: 47.5%;
+  height: 52.5%;
+  width: 100%;
+  resize: none;
+  background-color: whitesmoke;
+  border: 0.15em solid #544380;
+}

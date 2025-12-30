@@ -1,0 +1,69 @@
+<form [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+
+  <div class="profile-content">
+
+    <div class="profile-cover">
+
+      <div class="profile-picture-card" (click)="onFileSelectTriggered()">
+        <img [src]="avatarURL" />
+      </div>
+      <input type="file" #fileInput (change)="onFileSelected($event)" accept=".jpg,.webp" style="display: none" />
+
+      <textarea class="profile-user-bio" type="text" formControlName="UserBio"
+        (blur)="onUserBioBlur()" autocomplete="off" [placeholder]="userBioPlaceholder">
+      </textarea>
+
+    </div>
+
+    <input class="profile-username" type="text" formControlName="UserName" (blur)="onUserNameBlur()" autocomplete="off"
+      [placeholder]="userNamePlaceholder" />
+
+    <div class="profile-users-name">
+      <input class="profile-users-first-name" type="text" formControlName="FirstName" (blur)="onFirstNameBlur()"
+        autocomplete="off" [placeholder]="firstNamePlaceholder" />
+
+      <input class="profile-users-last-name" type="text" formControlName="LastName" (blur)="onLastNameBlur()"
+        autocomplete="off" [placeholder]="lastNamePlaceholder" />
+    </div>
+
+    <input class="profile-address-one" type="text" formControlName="AddressOne" (blur)="onAddressOneBlur()"
+      autocomplete="off" [placeholder]="addressOnePlaceholder" />
+
+    <input class="profile-address-two" type="text" formControlName="AddressTwo" (blur)="onAddressTwoBlur()"
+      autocomplete="off" [placeholder]="addressTwoPlaceholder" />
+
+    <div class="profile-local">
+      <input class="profile-city" type="text" formControlName="City" (blur)="onCityBlur()" autocomplete="off"
+        [placeholder]="cityPlaceholder" />
+
+      <input class="profile-region" type="text" formControlName="Region" (blur)="onRegionBlur()" autocomplete="off"
+        [placeholder]="regionPlaceholder" />
+
+      <input class="profile-post" type="text" formControlName="Post" (blur)="onPostBlur()" autocomplete="off"
+        [placeholder]="postPlaceholder" />
+    </div>
+
+    <input class="profile-country" type="text" formControlName="Country" (blur)="onCountryBlur()" autocomplete="off"
+      [placeholder]="countryPlaceholder" />
+
+    <input class="profile-email" type="email" formControlName="EMail" (blur)="onEMailBlur()" autocomplete="off"
+      [placeholder]="emailPlaceholder" />
+
+    <div class="profile-sms">
+
+      <lib-component-phone class="profile-phone" (blur)="onCellphoneBlur()"></lib-component-phone>
+
+      <input class="profile-birth-date" type="date" formControlName="DateOfBirth" (blur)="onDateOfBirthBlur()"
+        [placeholder]="dateOfBirthPlaceholder" />
+
+    </div>
+
+    <input class="profile-password" type="password" formControlName="Password" (blur)="onPasswordBlur()"
+      autocomplete="off" [placeholder]="passwordPlaceholder" />
+
+    <input class="profile-re-enter-password" type="password" formControlName="ReEnter" (blur)="onReEnterBlur()"
+      autocomplete="off" [placeholder]="reenterPlaceholder" />
+
+  </div>
+  
+</form>

@@ -1,0 +1,185 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='date'],
+input[type='password'],
+textarea {
+  padding: 0.2em;
+  border: none;
+  outline: none;
+  height: 100%;
+}
+
+.profile-content,
+.profile-cover,
+.profile-users-name,
+.profile-local,
+.profile-sms {
+  min-width: 0;
+}
+
+.profile-users-name>*,
+.profile-local>*,
+.profile-sms>* {
+  min-width: 0;
+}
+
+.profile-content {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1%;
+}
+
+.profile-cover {
+  flex: 1 1 0;
+  max-height: 40%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.2em;
+  align-items: flex-start;
+}
+
+.profile-picture-card {
+  flex: 1;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  background-color: whitesmoke;
+}
+
+.profile-user-bio {
+  flex: 1;
+  display: flex;
+  align-content: start;
+  justify-content: start;
+  white-space: pre-wrap;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.profile-username {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.profile-users-name {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.2em;
+}
+
+.profile-users-first-name {
+  flex: 1;
+  background-color: whitesmoke;
+}
+
+.profile-users-last-name {
+  flex: 1;
+  background-color: whitesmoke;
+}
+
+.profile-address-one {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.profile-address-two {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.profile-local {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.2em;
+}
+
+.profile-city {
+  flex: 0.4;
+  background-color: whitesmoke;
+}
+
+.profile-region {
+  flex: 0.4;
+  background-color: whitesmoke;
+}
+
+.profile-post {
+  flex: 0.2;
+  background-color: whitesmoke;
+}
+
+.profile-country {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.profile-email {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.profile-sms {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.2em;
+}
+
+.profile-phone {
+  flex: 1 1 60%;
+  background-color: whitesmoke;
+}
+
+.profile-birth-date {
+  flex: 1 1 40%;
+  background-color: whitesmoke;
+}
+
+.profile-password {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.profile-re-enter-password {
+  flex: 0 1 5%;
+  max-height: 5%;
+  width: 100%;
+  resize: none;
+  background-color: whitesmoke;
+}

@@ -1,0 +1,69 @@
+.document-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+  gap: 0.2em;
+  display: flex;
+  flex-direction: column;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.document-toolbar {
+  flex: 0 0 2.8em;
+  flex-wrap: wrap;
+  padding: 0.2em;
+  display: flex;
+  flex-direction: row;
+  gap: 0.2em;
+  background: whitesmoke;
+  border: 1px solid black;
+}
+
+.document-toolbar button {
+  flex: 0 0 2.5em;
+  height: 2.5em;
+  padding: 4px 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.document-biu,
+.document-scripts {
+  flex: 0 0 5.25;
+  display: flex;
+  flex-direction: row;
+}
+
+.document-toolbar button {
+  flex: 0 0 1.75em;
+  height: 2.5em;
+  padding: 4px 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.document-select-style,
+.document-font-select {
+  flex: 1;
+  height: 2.5em;
+  padding: 4px 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.document-editor {
+  flex: 1 1 300em;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid black;
+  background: whitesmoke;
+  outline: none;
+  font-size: 16px;
+}

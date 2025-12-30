@@ -1,0 +1,107 @@
+<div class="passport-container">
+
+    @if (isBlurred)
+    {
+    <div class="passport-blur"></div>
+    }
+
+    <div class="passport-nav">
+
+        @if (isTabUpdate)
+        {
+        <div class="passport-nav-tab" (click)="onUpdate()">
+            <img src="/icons/save.svg" alt="Save" />
+        </div>
+        }
+
+        @if (isTabDiscard)
+        {
+        <div class="passport-nav-tab" (click)="onClear()">
+            <img src="/icons/x.svg" alt="X" />
+        </div>
+        }
+
+    </div>
+
+    <div class="passport-card">
+
+        @if (passportForm == PassportForm.Login){ <lib-component-login #formLogin
+            (notify)="onLogin()"></lib-component-login> }
+        @if (passportForm == PassportForm.Forgot){ <lib-component-forgot #formForgot></lib-component-forgot> }
+        @if (passportForm == PassportForm.Profile){ <lib-component-profile #formProfile></lib-component-profile> }
+        @if (passportForm == PassportForm.Journal){ <lib-component-journal #formJournal></lib-component-journal> }
+        @if (passportForm == PassportForm.Wallet){ <lib-component-wallet #formWallet></lib-component-wallet> }
+        @if (passportForm == PassportForm.Settings){ <lib-component-settings #formSettings></lib-component-settings> }
+        @if (passportForm == PassportForm.Users){ <lib-component-users #formUsers></lib-component-users> }
+        @if (passportForm == PassportForm.Contact){ <lib-component-contact #formContact></lib-component-contact> }
+        @if (passportForm == PassportForm.Logout){ <lib-component-logout #formLogout></lib-component-logout> }
+
+    </div>
+
+    <div class="passport-tabs">
+
+        @if (isTabLogin)
+        {
+        <div class="passport-tab" (click)="onTab(PassportForm.Login)">
+            <img src="/icons/log-in.svg" alt="Login" />
+        </div>
+        }
+        @if (isTabForgot)
+        {
+        <div class="passport-tab" (click)="onTab(PassportForm.Forgot)">
+            <img src="/icons/key-round.svg" alt="Forgot Password" />
+        </div>
+        }
+        @if (isTabProfile)
+        {
+        <div class="passport-tab" (click)="onTab(PassportForm.Profile)">
+            <img src="/icons/user.svg" alt="Profile" />
+        </div>
+        }
+        @if (isTabJournal)
+        {
+        <div class="passport-tab" (click)="onTab(PassportForm.Journal)">
+            <img src="/icons/book-open.svg" alt="Journal" />
+        </div>
+        }
+        @if (isTabWallet)
+        {
+        <div class="passport-tab" (click)="onTab(PassportForm.Wallet)">
+            <img src="/icons/wallet.svg" alt="Wallet" />
+        </div>
+        }
+        @if (isTabSettings)
+        {
+        <div class="passport-tab" (click)="onTab(PassportForm.Settings)">
+            <img src="/icons/settings.svg" alt="Settings" />
+        </div>
+        }
+        @if (isTabUsers)
+        {
+        <div class="passport-tab" (click)="onTab(PassportForm.Users)">
+            <img src="/icons/users.svg" alt="Users" />
+        </div>
+        }
+        @if (isTabContact)
+        {
+        <div class="passport-tab" (click)="onTab(PassportForm.Contact)">
+            <img src="/icons/mail.svg" alt="Contact" />
+        </div>
+        }
+        @if (isTabLogout)
+        {
+        <div class="passport-tab" (click)="onTab(PassportForm.Logout)">
+            <img src="/icons/log-out.svg" alt="Logout" />
+        </div>
+        }
+
+        @if (isTabClose)
+        {
+        <div class="passport-close" (click)="onExit()">
+            <img src="/icons/door-open.svg" alt="Exit" />
+        </div>
+        }
+
+    </div>
+
+</div>

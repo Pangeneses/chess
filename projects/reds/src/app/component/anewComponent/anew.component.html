@@ -1,0 +1,69 @@
+<div class="anew-container">
+
+    <app-component-header class="anew-header"></app-component-header>
+
+    <div class="anew-card">
+
+        <div class="anew-confirm">
+
+            <div class="anew-confirm-accept" (click)="submitArticle()">
+                <img src="/icons/save.svg" alt="Save" />
+            </div>
+
+            <div class="anew-confirm-reject" [routerLink]="['/aindex']" routerLinkActive="active">
+                <img src="/icons/x.svg" alt="X" />
+            </div>
+
+        </div>
+
+        <div class="anew-journal-info">
+
+            <div class="anew-detail-split">
+
+                <img class="anew-image" src="{{IMAGE_REPO}}/{{pictureURL}}" alt="Article Image"
+                    (click)="this.onFileSelectTriggered()" />
+                <input type="file" #fileInput (change)="this.onFileSelected($event)" accept=".jpg,.webp"
+                    style="display: none" />
+
+            </div>
+
+            <div class="anew-detail-split">
+
+                <div class="anew-details">
+                    <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+                    <p>Date: {{ today | date: 'longDate' }}</p>
+                    <p>Details: {{ CurrentUser.UserBio }}</p>
+                </div>
+
+                <!-- Category Dropdown -->
+                <select class="anew-category" [(ngModel)]="selectedCategory">
+
+                    @for (cat of categoryOptions; track catagoryTrackFN($index, cat)) {
+                    <option [value]="cat.value">
+                        {{ cat.label }}
+                    </option>
+                    }
+
+                </select>
+
+                <input type="text" class="anew-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
+                    (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
+            </div>
+
+        </div>
+
+        <div class="anew-content">
+
+            <textarea class="anew-title" placeholder="ARTICLE TITLE" [(ngModel)]="articleTitle"></textarea>
+
+            <lib-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+            </lib-component-document>
+
+
+        </div>
+
+    </div>
+
+    <app-component-footer class="anew-footer"></app-component-footer>
+
+</div>

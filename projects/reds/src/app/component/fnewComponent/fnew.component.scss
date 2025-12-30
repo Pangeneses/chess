@@ -1,0 +1,143 @@
+.fnew-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.fnew-header {
+  position: absolute;
+  top: 0%;
+  height: 30%;
+  left: 0%;
+  width: 100%;
+}
+
+.fnew-card {
+  position: absolute;
+  top: 30%;
+  height: 62%;
+  left: 10%;
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  background-color: #544380;
+  border: 3px solid #544380;
+}
+
+.fnew-confirm {
+  position: relative;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 2%;
+}
+
+.fnew-confirm img {
+  width: 95%;
+}
+
+.fnew-confirm-accept, 
+.fnew-confirm-reject {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.fnew-thread-info {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 2%;
+  width: 25%;
+}
+
+.fnew-detail-split {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.fnew-image {
+  flex: 1;
+  max-width: 100%;
+  border: 2px solid #544380;
+}
+
+.fnew-details {
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.fnew-details p {
+  flex: 0 0 1.5em;
+  font-size: 1em;
+  padding: 0.2em;
+  text-wrap: wrap;
+}
+
+.fnew-access,
+.fnew-category,
+.fnew-hashtags {
+  flex: 0 0 20%;
+  font-size: 1em;
+  border: 2px solid #544380;
+}
+
+.fnew-content {
+  position: absolute;
+  top: 0;
+  left: 27%;
+  width: 73%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 0.2em;
+  border: 2px solid #544380;
+}
+
+.fnew-title {
+  flex: 0 0 8%;
+  font-size: 1.2em;
+  padding: 0.2em;
+  padding-left: 0.45em;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.fnew-title::placeholder {
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+}
+
+.fnew-footer {
+  position: absolute;
+  bottom: 0%;
+  height: 5%;
+  left: 0%;
+  width: 100%;
+}

@@ -1,0 +1,71 @@
+<div class="fnew-container">
+
+  <app-component-header class="fnew-header" />
+
+  <div class="fnew-card">
+
+    <div class="fnew-confirm">
+
+      <div class="fnew-confirm-accept" (click)="submitThread()">
+        <img src="/icons/save.svg" alt="Save" />
+      </div>
+
+      <div class="fnew-confirm-reject" [routerLink]="['/findex']" routerLinkActive="active">
+        <img src="/icons/x.svg" alt="X" />
+      </div>
+
+    </div>
+
+    <div class="fnew-thread-info">
+
+      <div class="fnew-detail-split">
+
+        <img class="fnew-image" src="{{AVATAR_REPO}}/{{pictureURL}}" alt="Thread Image"
+          (click)="this.onFileSelectTriggered()" />
+        <input type="file" #fileInput (change)="this.onFileSelected($event)" accept=".jpg,.webp"
+          style="display: none" />
+
+      </div>
+
+      <div class="fnew-detail-split">
+
+        <div class="fnew-details">
+          <p>Author: {{ CurrentUser.UserName }}</p>
+          <p>Date: {{ today | date: 'longDate' }}</p>
+        </div>
+
+        <input type="number" class="fnew-access" [(ngModel)]="access" min="0" max="60" value="0" step="1"
+          (keydown)="onAccessChange()" />
+
+        <!-- Category Dropdown -->
+        <select class="fnew-category" [(ngModel)]="selectedCategory">
+
+          @for (cat of categoryOptions; track catagoryTrackFN($index, cat)) {
+          <option [value]="cat.value">
+            {{ cat.label }}
+          </option>
+          }
+
+        </select>
+
+        <input type="text" class="fnew-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
+          (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
+
+      </div>
+
+    </div>
+
+    <div class="fnew-content">
+
+      <textarea class="fnew-title" placeholder="THREAD TITLE" [(ngModel)]="threadTitle"></textarea>
+
+      <lib-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+      </lib-component-document>
+
+    </div>
+
+  </div>
+
+  <app-component-footer class="fnew-footer"></app-component-footer>
+
+</div>

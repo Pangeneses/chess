@@ -1,0 +1,39 @@
+<form class="login-card" (submit)="$event.preventDefault()">
+
+  <input
+    class="login-username"
+    #userName
+    type="text"
+    name="username"
+    autocomplete="username"
+    placeholder="User Name"
+  />
+
+  <input
+    class="login-password"
+    #password
+    type="password"
+    name="password"
+    autocomplete="current-password"
+    placeholder="Password"
+  />
+
+  @if (!isLoginFailed) {
+    <div class="login-invalid">
+      <p>SITE IS IN BETA; CREATE ACCOUNT!</p>
+    </div>
+  }
+
+  @if (isLoginFailed) {
+    <div class="login-invalid">
+      <p>Username and/or Password Invalid</p>
+    </div>
+  }
+
+  <button class="login" type="submit" (click)="onLogin()">Login</button>
+
+  <div class="login-copyright">
+    <p>©2025 All Rights Reserved</p>
+  </div>
+
+</form>

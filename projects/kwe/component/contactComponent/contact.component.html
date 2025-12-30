@@ -1,0 +1,73 @@
+<div class="contact-container">
+
+    <div class="contact-admin">
+
+        <div class="contact-admin-message">
+            <p class="contact-admin-message-text">
+                By writing and submitting a message below you are submitting a site issue to the Administration. If
+                your
+                issue can be better expressed using an image, append it in the box on the right. We will get back to
+                you in
+                a timely manner as possible.
+            </p>
+
+            <p class="contact-admin-message-text">Have a good day!</p>
+
+            <p class="contact-admin-message-text">Entangled-Logic Alpha</p>
+        </div>
+
+        <div class="contact-issue">
+
+            <div class="contact-issue-tabs">
+
+                <div class="contact-issue-tab" (click)="this.onAppendImageOne()">
+                    <div class="contact-issue-tab-button" style="border-right: 3px solid black">
+                        <img src="/icons/image.svg" alt="Image" />
+                    </div>
+                    <div class="contact-issue-tab-button">
+                        <img src="/icons/x.svg" alt="X" />
+                    </div>
+                </div>
+
+                <div class="contact-issue-tab" (click)="this.onAppendImageTwo()">
+                    <div class="contact-issue-tab-button" style="border-right: 3px solid black">
+                        <img src="/icons/image.svg" alt="Image" />
+                    </div>
+                    <div class="contact-issue-tab-button">
+                        <img src="/icons/x.svg" alt="X" />
+                    </div>
+                </div>
+
+                <div class="contact-issue-tab" (click)="this.onAppendImageThree()">
+                    <div class="contact-issue-tab-button" style="border-right: 3px solid black">
+                        <img src="/icons/image.svg" alt="Image" />
+                    </div>
+                    <div class="contact-issue-tab-button">
+                        <img src="/icons/x.svg" alt="X" />
+                    </div>
+                </div>
+
+                <div class="contact-issue-tab" (click)="this.onAppendImageFour()">
+                    <div class="contact-issue-tab-button" style="border-right: 3px solid black">
+                        <img src="/icons/image.svg" alt="Image" />
+                    </div>
+                    <div class="contact-issue-tab-button">
+                        <img src="/icons/x.svg" alt="X" />
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="contact-issue-picture"></div>
+            <input type="file" #fileInput (change)="this.onFileSelected($event)" accept=".jpg,.webp"
+                style="display: none" />
+
+        </div>
+
+    </div>
+
+    <textarea class="contact-message-title" placeholder="Message Tilte"></textarea>
+
+    <textarea class="contact-message" placeholder="Message . . ."></textarea>
+
+</div>
