@@ -1,79 +1,79 @@
 {
-  "hash": "7e512d2d",
+  "hash": "81221b3f",
   "configHash": "63614a0a",
-  "lockfileHash": "8b3fa6ef",
-  "browserHash": "667098ca",
+  "lockfileHash": "9d078c1b",
+  "browserHash": "258a01d4",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "28a7b069",
+      "fileHash": "09801fb7",
       "needsInterop": false
     },
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "225e9f0f",
+      "fileHash": "375f4cda",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "a767c945",
+      "fileHash": "93d35c4f",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "7de07a6e",
+      "fileHash": "5f6a0705",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "6a2ca1ca",
+      "fileHash": "d3030e66",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "b8cb6dad",
+      "fileHash": "a03c412f",
       "needsInterop": false
     },
     "google-libphonenumber": {
       "src": "../../../../../../node_modules/google-libphonenumber/dist/libphonenumber.js",
       "file": "google-libphonenumber.js",
-      "fileHash": "f0e954dc",
+      "fileHash": "c5745daf",
       "needsInterop": true
     },
     "rxjs": {
       "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
       "file": "rxjs.js",
-      "fileHash": "c0629d40",
+      "fileHash": "800f5a99",
       "needsInterop": false
     },
     "rxjs/operators": {
       "src": "../../../../../../node_modules/rxjs/dist/esm5/operators/index.js",
       "file": "rxjs_operators.js",
-      "fileHash": "0fe7b55f",
+      "fileHash": "6005988a",
       "needsInterop": false
     },
     "socket.io-client": {
       "src": "../../../../../../node_modules/socket.io-client/build/esm/index.js",
       "file": "socket__io-client.js",
-      "fileHash": "3cf86d1b",
+      "fileHash": "a746a48d",
       "needsInterop": false
     },
     "twemoji": {
       "src": "../../../../../../node_modules/twemoji/dist/twemoji.esm.js",
       "file": "twemoji.js",
-      "fileHash": "eb9852e9",
+      "fileHash": "dd62ef03",
       "needsInterop": false
     },
     "zone.js": {
       "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
       "file": "zone__js.js",
-      "fileHash": "91d379f2",
+      "fileHash": "d2b28542",
       "needsInterop": true
     }
   },

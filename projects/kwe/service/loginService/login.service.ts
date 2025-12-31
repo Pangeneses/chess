@@ -25,8 +25,6 @@ export class LoginUserService {
         Password: userPassword,
       })
       .pipe(
-
-        // 🔁 unify login + currentUser
         tap(res => {
           const form = this.userService.toForm(res.user);
           this.userService.setCurrentUser(form);
@@ -34,16 +32,15 @@ export class LoginUserService {
 
         map(() => true),
 
-        // ❌ typed auth errors
         catchError((err: HttpErrorResponse) => {
           const authError: AuthError = {
             success: false,
             code: err.error?.code ?? 'SERVER_ERROR',
             message: err.error?.message ?? 'Login failed',
           };
-
           return throwError(() => authError);
         })
       );
   }
 }
+

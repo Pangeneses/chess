@@ -9,6 +9,8 @@ import { UserService } from '@kwe/service/userService/user.service';
 
 import { PassportForm } from '@kwe/component/passportComponent/passport.component';
 
+import { environment } from '@kwe/environments/environment';
+
 @Component({
   selector: 'app-root',
   imports: [
@@ -38,7 +40,7 @@ export class AppComponent implements AfterViewInit {
     private cdr: ChangeDetectorRef
   ) { }
 
-  landingSrc: string = 'public/Debug.mp4';
+  landingSrc: string = environment.endpoints.reds.public + '/Debug.mp4';
 
   ngAfterViewInit(): void {
 

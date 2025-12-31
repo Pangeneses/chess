@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, AfterContentInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { LoginComponent } from '../loginComponent/login.component';
@@ -40,7 +40,7 @@ export enum PassportForm {
   templateUrl: './passport.component.html',
   styleUrl: './passport.component.scss',
 })
-export class PassportComponent implements OnInit {
+export class PassportComponent implements AfterContentInit {
 
   PassportForm = PassportForm;
 
@@ -59,7 +59,56 @@ export class PassportComponent implements OnInit {
   @ViewChild('formContact') formContact!: ContactComponent;
   @ViewChild('formLogout') formLogout!: LogoutComponent;
 
-  ngOnInit(): void {
+  ngAfterContentInit(): void {
+    
+    if (this.isTabLogin == true)         { this.passportForm = PassportForm.Login;}
+    else if (this.isTabForgot == true)   { this.passportForm = PassportForm.Forgot;}
+    else if (this.isTabProfile == true)  { this.passportForm = PassportForm.Profile;}
+    else if (this.isTabJournal == true)  { this.passportForm = PassportForm.Journal;}
+    else if (this.isTabWallet == true)   { this.passportForm = PassportForm.Wallet;}
+    else if (this.isTabSettings == true) { this.passportForm = PassportForm.Settings;}
+    else if (this.isTabUsers == true)    { this.passportForm = PassportForm.Users;}
+    else if (this.isTabContact == true)  { this.passportForm = PassportForm.Contact;}
+    else if (this.isTabLogout == true)   { this.passportForm = PassportForm.Logout;}
+
+    switch (this.passportForm) {
+      case PassportForm.Login:
+        this.isTabUpdate = false;
+        this.isTabDiscard = false;
+        break;
+      case PassportForm.Forgot:
+        this.isTabUpdate = false;
+        this.isTabDiscard = false;
+        break;
+      case PassportForm.Profile:
+        this.isTabUpdate = true;
+        this.isTabDiscard = true;
+        break;
+      case PassportForm.Journal:
+        this.isTabUpdate = true;
+        this.isTabDiscard = true;
+        break;
+      case PassportForm.Wallet:
+        this.isTabUpdate = true;
+        this.isTabDiscard = true;
+        break;
+      case PassportForm.Settings:
+        this.isTabUpdate = true;
+        this.isTabDiscard = true;
+        break;
+      case PassportForm.Users:
+        this.isTabUpdate = false;
+        this.isTabDiscard = false;
+        break;
+      case PassportForm.Contact:
+        this.isTabUpdate = true;
+        this.isTabDiscard = true;
+        break;
+      case PassportForm.Logout:
+        this.isTabUpdate = false;
+        this.isTabDiscard = false;
+        break;
+    }
 
   }
 
@@ -121,8 +170,6 @@ export class PassportComponent implements OnInit {
   }
 
   onTab(tab: PassportForm) {
-
-    this.passportForm = PassportForm.Login;
 
     switch (tab) {
       case PassportForm.Login:

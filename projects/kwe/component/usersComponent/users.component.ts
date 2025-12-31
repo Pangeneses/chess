@@ -1,7 +1,8 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
 
-import { UsersService } from '../../service/usersService/users.service';
+import { UsersService, User } from '../../service/usersService/users.service';
 
 @Component({
   selector: 'lib-component-users',
@@ -9,130 +10,127 @@ import { UsersService } from '../../service/usersService/users.service';
   templateUrl: './users.component.html',
   styleUrls: ['./users.component.scss'],
 })
-export class UsersComponent {
+export class UsersComponent implements OnDestroy {
 
   @Output() userSelected = new EventEmitter<string>();
 
   userRegex = '';
-  
-  filteredUsers: any[] = [];
+  users: User[] = [];
 
-  private scrollCursor: string | null = null; // ID of last fetched user
+  private scrollCursor: string | null = null;
   private fetching = false;
   private scrollDirection: 'up' | 'down' = 'down';
 
-  trackUserFn(index: number, user: { UserID: string }) {
-    return user.UserID;
-  }
+  selectedUserID: string | null = null;
 
-  constructor(private usersService: UsersService) {}
+  private sub: Subscription;
 
-  onRegexInput(): void {
+  constructor(private usersService: UsersService) {
 
-    this.selectedUserID = '';
-
-    this.scrollCursor = null;
-
-    this.filteredUsers = [];
-
-    this.search();
-
-  }
-
-  search(): void {
-
-    if (this.fetching) return;
-
-    this.fetching = true;
-
-    this.usersService.getUsersChunk(this.userRegex, this.scrollCursor, this.scrollDirection).subscribe((users) => {
-
-      if (this.scrollDirection === 'down') {
-
-        this.filteredUsers.push(...users);
-
-      } else {
-
-        this.filteredUsers.unshift(...users);
-
-      }
-
-      if (users.length) {
-
-        this.scrollCursor = users[users.length - 1].UserID;
-
-      }
-
-      this.fetching = false;
-
+    // single source of truth
+    this.sub = this.usersService.currentUsers$.subscribe(list => {
+      this.users = list;
     });
 
   }
 
+  ngOnDestroy(): void {
+    this.sub.unsubscribe();
+  }
+
+  /* ---------- tracking ---------- */
+
+  trackUserFn(_: number, user: User): string {
+    return user.UserID;
+  }
+
+  /* ---------- search ---------- */
+
+  onRegexInput(): void {
+
+    this.selectedUserID = null;
+    this.scrollCursor = null;
+
+    // 🔑 context reset belongs here
+    this.usersService.resetForContext(this.userRegex);
+
+    this.fetch();
+
+  }
+
+  private fetch(): void {
+
+    if (this.fetching) return;
+    this.fetching = true;
+
+    this.usersService
+      .getUsersChunk(this.userRegex, this.scrollCursor, this.scrollDirection)
+      .subscribe({
+        next: (users) => {
+
+          if (users.length) {
+            // cursor always moves forward in fetch direction
+            this.scrollCursor = users[users.length - 1].UserID;
+          }
+
+          this.fetching = false;
+        },
+        error: () => {
+          this.fetching = false;
+        }
+      });
+
+  }
+
+  /* ---------- scrolling ---------- */
+
   onScroll(event: Event): void {
 
     const target = event.target as HTMLElement;
-
-    const scrollTop = target.scrollTop;
-
-    const scrollHeight = target.scrollHeight;
-
-    const offsetHeight = target.offsetHeight;
-
     const threshold = 100;
 
-    if (scrollTop + offsetHeight >= scrollHeight - threshold) {
+    const atBottom =
+      target.scrollTop + target.offsetHeight >=
+      target.scrollHeight - threshold;
 
+    const atTop = target.scrollTop <= threshold;
+
+    if (atBottom) {
       this.onScrollDown();
-
-    } else if (scrollTop <= threshold) {
-
+    } else if (atTop) {
       this.onScrollUp();
-
     }
 
   }
 
   onScrollDown(): void {
-
     this.scrollDirection = 'down';
-
-    this.search();
-
+    this.fetch();
   }
-  
-  selectedUserID: string | null = null;
 
   onScrollUp(): void {
-
     this.scrollDirection = 'up';
-
-    this.search();
-
+    this.fetch();
   }
+
+  /* ---------- selection ---------- */
 
   selectUser(userID: string): void {
 
-    if(userID === '') {
-
-      this.selectedUserID = '';
-
+    if (!userID) {
+      this.selectedUserID = null;
       this.userSelected.emit('');
-
-    } else if(this.selectedUserID !== userID) {
-    
-      this.selectedUserID = userID;
-
-      this.userSelected.emit(this.selectedUserID);
-
-    } else {
-    
-      this.selectedUserID = '';
-
-      this.userSelected.emit(this.selectedUserID);
-
+      return;
     }
-  
+
+    if (this.selectedUserID === userID) {
+      this.selectedUserID = null;
+      this.userSelected.emit('');
+      return;
+    }
+
+    this.selectedUserID = userID;
+    this.userSelected.emit(userID);
   }
 
 }

@@ -74,16 +74,20 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
 }
 
 .fnew-image {
   flex: 1;
+  max-height: 100%;
   max-width: 100%;
-  border: 2px solid #544380;
 }
 
 .fnew-details {
   flex: 0 0 40%;
+  width: 100%;
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
@@ -102,6 +106,7 @@
 .fnew-category,
 .fnew-hashtags {
   flex: 0 0 20%;
+  width: 100%;
   font-size: 1em;
   border: 2px solid #544380;
 }

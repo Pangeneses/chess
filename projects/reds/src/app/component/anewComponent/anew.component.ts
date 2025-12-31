@@ -58,7 +58,7 @@ export class ANewComponent implements OnInit {
   }
 
   pictureFile: File | null = null;
-  pictureURL = 'd741b779-9c57-472a-a983-5c1dcaef7426.webp';
+  pictureURL = this.IMAGE_REPO + '/banners/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 

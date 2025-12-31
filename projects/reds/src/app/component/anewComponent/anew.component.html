@@ -20,7 +20,7 @@
 
             <div class="anew-detail-split">
 
-                <img class="anew-image" src="{{IMAGE_REPO}}/{{pictureURL}}" alt="Article Image"
+                <img class="anew-image" src="{{pictureURL}}" alt="Article Image"
                     (click)="this.onFileSelectTriggered()" />
                 <input type="file" #fileInput (change)="this.onFileSelected($event)" accept=".jpg,.webp"
                     style="display: none" />

@@ -1,92 +1,111 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 
 export interface User {
-    UserID: string;
-    UserName: string;
+  UserID: string;
+  UserName: string;
 }
 
 @Injectable({
-    providedIn: 'root',
+  providedIn: 'root',
 })
 export class UsersService {
 
-    readonly endpoints = environment.endpoints;
+  readonly endpoints = environment.endpoints;
+  private readonly STORAGE_KEY = 'currentUsers';
 
-    private currentUsersSubject = new BehaviorSubject<User[]>([]);
+  private usersSubject = new BehaviorSubject<User[]>([]);
+  public readonly currentUsers$ = this.usersSubject.asObservable();
 
-    public currentUsers$: Observable<User[]> = this.currentUsersSubject.asObservable();
+  private activeContextKey = '';
 
-    constructor(
-        private http: HttpClient,
+  constructor(private http: HttpClient) {
+    this.restore();
+  }
 
-    ) {
+  /* ---------- persistence ---------- */
 
-        const savedUsers = localStorage.getItem('currentUsers');
+  private restore(): void {
+    try {
+      const raw = localStorage.getItem(this.STORAGE_KEY);
+      if (!raw) return;
 
-        try {
-
-            if (savedUsers) {
-
-                const data = JSON.parse(savedUsers);
-
-                if (Array.isArray(data)) {
-
-                    this.currentUsersSubject.next(data as User[]);
-
-                }
-
-            }
-
-        } catch (e) {
-
-            console.error('Failed to parse savedUsers:', e);
-
-        }
-
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        this.usersSubject.next(parsed);
+      }
+    } catch (e) {
+      console.error('Failed to parse savedUsers:', e);
     }
+  }
 
-    setCurrentUsers(users: User[]) {
+  private persist(list: User[]): void {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
+  }
 
-        localStorage.setItem('currentUsers', JSON.stringify(users));
+  /* ---------- state ---------- */
 
-        this.currentUsersSubject.next(users);
+  getCurrentUsers(): User[] {
+    return this.usersSubject.value;
+  }
 
+  clearCurrentUsers(): void {
+    this.activeContextKey = '';
+    localStorage.removeItem(this.STORAGE_KEY);
+    this.usersSubject.next([]);
+  }
+
+  /**
+   * Call this ONLY when the semantic query changes
+   * (e.g. new regex, new search mode)
+   */
+  resetForContext(key: string): void {
+    if (key !== this.activeContextKey) {
+      this.activeContextKey = key;
+      this.usersSubject.next([]);
+      localStorage.removeItem(this.STORAGE_KEY);
     }
+  }
 
-    clearCurrentUsers() {
+  /* ---------- dedupe merge ---------- */
 
-        localStorage.removeItem('currentUsers');
+  private mergeUsers(incoming: User[]): void {
+    const map = new Map<string, User>();
 
-        this.currentUsersSubject.next([]);
+    // existing first so incoming overwrites
+    this.usersSubject.value.forEach(u =>
+      map.set(u.UserID, u)
+    );
 
-    }
+    incoming.forEach(u =>
+      map.set(u.UserID, u)
+    );
 
-    getCurrentUsers(): User[] {
+    const merged = Array.from(map.values());
+    this.persist(merged);
+    this.usersSubject.next(merged);
+  }
 
-        return this.currentUsersSubject.value;
+  /* ---------- chunk fetch ---------- */
 
-    }
+  getUsersChunk(
+    regex: string,
+    cursor: string | null,
+    direction: 'up' | 'down'
+  ): Observable<User[]> {
 
-    getUsersChunk(regex: string, cursor: string | null, direction: 'up' | 'down') {
+    const params = new HttpParams()
+      .set('regex', regex)
+      .set('cursor', cursor || '')
+      .set('dir', direction);
 
-        const params = new HttpParams()
-            .set('regex', regex)
-            .set('cursor', cursor || '')
-            .set('dir', direction);
-
-        const observable = this.http.get<User[]>(`${this.endpoints.auth.baseV1}/users/search`, { params });
-
-        observable.subscribe({
-            next: (users) => this.setCurrentUsers(users),
-            error: (err) => console.error('Failed to fetch users chunk:', err),
-        });
-
-        return observable;
-
-    }
-
+    return this.http
+      .get<User[]>(`${this.endpoints.auth.baseV1}/users/search`, { params })
+      .pipe(
+        tap(users => this.mergeUsers(users))
+      );
+  }
 }

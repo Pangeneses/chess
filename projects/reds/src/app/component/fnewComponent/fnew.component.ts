@@ -44,49 +44,27 @@ export class FNewComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.userService.currentUser$.subscribe(userForm => {
+      if (!userForm) return;
 
-    this.userService.currentUser$.subscribe((userForm) => {
+      this.CurrentUser = userForm.getRawValue();
 
-      if (userForm) {
+      console.log(this.CurrentUser.Avatar);
 
-        this.CurrentUser = userForm.getRawValue();
-
+      if (this.CurrentUser.Avatar) {
+        this.pictureURL =
+          `${this.AVATAR_REPO}/${this.CurrentUser.Avatar}`;
+      } else {
+        this.pictureURL =
+          `${this.AVATAR_REPO}/d741b779-9c57-472a-a983-5c1dcaef7426.webp`;
       }
-
     });
-
   }
 
   pictureFile: File | null = null;
-  pictureURL = 'd741b779-9c57-472a-a983-5c1dcaef7426.webp';
+  pictureURL = `${this.AVATAR_REPO}/d741b779-9c57-472a-a983-5c1dcaef7426.webp`;
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
-
-  onFileSelectTriggered(): void {
-
-    this.fileInput.nativeElement.click();
-
-  }
-
-  onFileSelected(event: Event): void {
-
-    const input = event.target as HTMLInputElement;
-
-    if (input.files && input.files.length > 0) {
-
-      this.pictureFile = input.files[0];
-
-      const reader = new FileReader();
-
-      reader.onload = () => {
-        this.pictureURL = reader.result as string;
-      };
-
-      reader.readAsDataURL(this.pictureFile);
-
-    }
-
-  }
 
   EnumForumCategory = EnumForumCategory;
 

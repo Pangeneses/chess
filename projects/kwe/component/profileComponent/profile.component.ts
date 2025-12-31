@@ -51,7 +51,7 @@ export class ProfileComponent implements OnInit, AfterViewInit {
         this.form = this.userService.formBuilder();
 
         this.avatarFile = null;
-        this.avatarURL = '../../assets/camera.webp';
+        this.avatarURL = environment.endpoints.auth.public + '/camera.webp';
 
         if (this.phone) this.phone.setValue('CA', '');
 

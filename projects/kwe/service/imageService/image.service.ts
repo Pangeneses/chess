@@ -21,7 +21,7 @@ export class ImageService {
 
     formData.append('file', imageFile);
 
-    return this.http.post(`${this.endpoints.auth.baseV1}`, formData);
+    return this.http.post(`${this.endpoints.auth.data}`, formData);
 
   }
 
