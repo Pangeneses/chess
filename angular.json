@@ -48,7 +48,7 @@
             "production": {
               "fileReplacements": [
                 {
-                  "replace": "src/environments/environment.ts",
+                  "replace": "projects/kwe/environments/environment.ts",
                   "with": "projects/kwe/environments/environment.prod.ts"
                 }
               ],
@@ -163,7 +163,7 @@
             "production": {
               "fileReplacements": [
                 {
-                  "replace": "src/environments/environment.ts",
+                  "replace": "projects/kwe/environments/environment.ts",
                   "with": "projects/kwe/environments/environment.prod.ts"
                 }
               ],
@@ -278,7 +278,7 @@
             "production": {
               "fileReplacements": [
                 {
-                  "replace": "src/environments/environment.ts",
+                  "replace": "projects/kwe/environments/environment.ts",
                   "with": "projects/kwe/environments/environment.prod.ts"
                 }
               ],
