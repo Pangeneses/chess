@@ -49,7 +49,7 @@
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
-                  "with": "projects/hord/src/environments/environment.prod.ts"
+                  "with": "projects/kwe/src/environments/environment.prod.ts"
                 }
               ],
               "budgets": [
@@ -164,7 +164,7 @@
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
-                  "with": "projects/reds/src/environments/environment.prod.ts"
+                  "with": "projects/kwe/src/environments/environment.prod.ts"
                 }
               ],
               "budgets": [
@@ -279,7 +279,7 @@
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
-                  "with": "projects/hord/src/environments/environment.prod.ts"
+                  "with": "projects/kwe/src/environments/environment.prod.ts"
                 }
               ],
               "budgets": [
