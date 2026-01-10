@@ -9,7 +9,7 @@ import { FooterComponent } from '../footerComponent/footer.component';
 import { DocumentComponent } from '@kwe/component/documentComponent/document.component';
 
 import { UserService } from '@kwe/service/userService/user.service';
-import { ImageService } from '@kwe/service/imageService/image.service';
+import { AvatarService } from '@kwe/service/avatarService/avatar.service';
 import { ThreadService, EnumForumCategory } from '../../services/threadService/thread.service';
 
 import { environment } from '@kwe/environments/environment';
@@ -38,7 +38,7 @@ export class FNewComponent implements OnInit {
 
   constructor(
     private userService: UserService,
-    private imageService: ImageService,
+    private avatarService: AvatarService,
     private router: Router,
     private threadService: ThreadService,
   ) { }
@@ -205,7 +205,7 @@ export class FNewComponent implements OnInit {
 
     if (this.pictureFile) {
 
-      this.imageService.sendImageFileToServer(this.pictureFile).subscribe({
+      this.avatarService.sendImageFileToServer(this.pictureFile).subscribe({
         next: (res: any) => {
           const imageFilename = res?.file?.filename;
           finalizeAndPost(imageFilename);

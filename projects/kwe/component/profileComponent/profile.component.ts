@@ -3,7 +3,7 @@ import { Component, OnInit, AfterViewInit, Output, ViewChild, ElementRef, EventE
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UserService } from '../../service/userService/user.service';
-import { ImageService } from '../../service/imageService/image.service';
+import { AvatarService } from '../../service/avatarService/avatar.service';
 
 import { PhoneComponent } from '../phoneComponent/phone.component';
 
@@ -29,7 +29,7 @@ export class ProfileComponent implements OnInit, AfterViewInit {
 
   constructor(
     private userService: UserService,
-    private imageService: ImageService
+    private avatarService: AvatarService
   ) {
     this.form = userService.formBuilder();
   }
@@ -72,7 +72,7 @@ export class ProfileComponent implements OnInit, AfterViewInit {
 
       if (importForm.get('Avatar')?.value !== '') {
 
-        this.avatarURL = `${environment.endpoints.auth.data}/${importForm.get('Avatar')?.value}`;
+        this.avatarURL = `${environment.endpoints.auth.public}/${importForm.get('Avatar')?.value}`;
 
       }
 
@@ -172,7 +172,7 @@ export class ProfileComponent implements OnInit, AfterViewInit {
         console.log(`✅ ${hasUser ? 'Update' : 'Create'} user success`, res);
 
         if (hasUser && this.avatarFile) {
-          this.imageService.deleteImageFileFromServer(avatarBak).subscribe({
+          this.avatarService.deleteImageFileFromServer(avatarBak).subscribe({
             next: (res) => console.log('✅ Old avatar deleted', res),
             error: (err) => console.error('❌ Delete old avatar error', err),
           });

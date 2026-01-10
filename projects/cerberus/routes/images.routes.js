@@ -1,12 +1,14 @@
 require('dotenv').config();
 
 const express = require('express');
+
 const path = require('path');
-const fs = require('fs');
+
 const multer = require('multer');
+
 const { v4: uuidv4 } = require('uuid');
 
-const imageController = require('../controllers/images.controller');
+const imageController = require('../controllers/images.controllers');
 
 const router = express.Router();
 
@@ -20,9 +22,10 @@ if (!IMAGES_URI) {
    Validation rules
    =============================== */
 
-const ALLOWED_EXTENSIONS = new Set(['.jpg', '.jpeg', '.webp']);
+const ALLOWED_EXTENSIONS = new Set(['.jpg', '.jpeg', '.webp', '.png']);
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
+  'image/png',
   'image/webp'
 ]);
 
@@ -71,22 +74,22 @@ const upload = multer({
    Routes
    =============================== */
 
-// Upload image
+// Upload banner
 router.post(
-  '/',
+  '/banner',
   upload.single('file'),
-  imageController.uploadImage
+  imageController.uploadBanner
 );
 
 // Delete image
 router.delete(
-  '/:filename',
+  '/banner/:filename',
   (req, res, next) => {
     // Enforce safe filename (no traversal)
     req.params.filename = path.basename(req.params.filename);
     next();
   },
-  imageController.deleteImage
+  imageController.deleteBanner
 );
 
 module.exports = router;

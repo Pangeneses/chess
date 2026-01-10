@@ -5,6 +5,7 @@ import { filter } from 'rxjs';
 import { SplashComponent } from './component/splashComponent/splash.component';
 import { PassportComponent } from '@kwe/component/passportComponent/passport.component';
 
+import { RedsStateResetService } from './services/redsStateResetService/reds.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
 
 import { PassportForm } from '@kwe/component/passportComponent/passport.component';
@@ -35,6 +36,7 @@ export class AppComponent implements AfterViewInit {
   private lastRoute = '';
 
   constructor(
+    private redsStateResetService: RedsStateResetService,
     private userService: UserService,
     private router: Router,
     private cdr: ChangeDetectorRef
@@ -43,6 +45,8 @@ export class AppComponent implements AfterViewInit {
   landingSrc: string = environment.endpoints.reds.public + '/Debug.mp4';
 
   ngAfterViewInit(): void {
+
+    this.redsStateResetService.reset();
 
     this.userService.setCurrentUser(null);
 

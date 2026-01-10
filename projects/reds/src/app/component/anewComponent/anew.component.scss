@@ -66,7 +66,7 @@
   width: 25%;
 }
 
-.anew-detail-split {
+.anew-banner {
   position: relative;
   top: 0;
   height: 50%;
@@ -83,9 +83,22 @@
   flex: 1;
   max-height: 100%;
   max-width: 100%;
+  padding: 0.1em;
 }
 
 .anew-details {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.anew-details-journal {
   flex: 0 0 60%;
   width: 100%;
   display: flex;

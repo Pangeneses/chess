@@ -18,15 +18,15 @@
     placeholder="Password"
   />
 
-  @if (!isLoginFailed) {
+  @if (errorMessage == '') {
     <div class="login-invalid">
       <p>SITE IS IN BETA; CREATE ACCOUNT!</p>
     </div>
   }
 
-  @if (isLoginFailed) {
+  @if (errorMessage != '') {
     <div class="login-invalid">
-      <p>Username and/or Password Invalid</p>
+      <p>{{errorMessage}}</p>
     </div>
   }
 

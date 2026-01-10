@@ -1,7 +1,7 @@
 <div class="journal-container">
 
     <div class="journal-default-image" (click)="onFileSelectTriggered()">
-        <img src="{{IMAGE_ASSETS}}/{{bannerURL}}" />
+        <img src="{{bannerURL}}" />
     </div>
     <input type="file" #fileInput (change)="onFileSelected($event)" accept=".jpg,.webp" style="display: none" />
 

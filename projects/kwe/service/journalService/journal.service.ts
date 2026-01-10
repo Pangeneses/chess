@@ -11,17 +11,17 @@ import { environment } from '../../environments/environment';
 export interface Journal {
   JournalID: string;
   JournalUserID: string;
-  JournalDescription: string;
-  JournalVisibility: boolean;
+  JournalDesc: string;
+  JournalBanner: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class JournalService {
 
-  private readonly BASE =
-    `${environment.endpoints.cerberus.baseV1}/journal`;
+  private readonly BASE = `${environment.endpoints.cerberus.baseV1}/journal`;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient) { }
 
   /* =========================================================
      READ (random access)
@@ -29,7 +29,9 @@ export class JournalService {
 
   getJournalByUserID(userID: string): Observable<Journal | null> {
     return this.http
-      .get<{ Journal: Journal | null }>(`${this.BASE}/${userID}`)
+      .get<{ Journal: Journal | null }>(`${this.BASE}`, {
+        params: { UserID: userID }
+      })
       .pipe(map(res => res.Journal ?? null));
   }
 
@@ -39,14 +41,17 @@ export class JournalService {
 
   setJournalDescription(
     userID: string,
-    journalDesc: string
+    journalDesc: string,
+    journalBanner: string
   ): Observable<boolean> {
 
     return this.http
-      .post<any>(`${this.BASE}/setdesc`, {
+      .post<any>(`${this.BASE}`, {
         UserID: userID,
-        JournalDesc: journalDesc
+        JournalDesc: journalDesc,
+        JournalBanner: journalBanner
       })
       .pipe(map(() => true));
   }
+
 }

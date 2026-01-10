@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment';
 @Injectable({
   providedIn: 'root',
 })
-export class ImageService {
+export class AvatarService {
 
   readonly endpoints = environment.endpoints;
 

@@ -37,7 +37,7 @@
               (ngModelChange)="generateCalendar()">
 
         @for (month of monthOptions; track month.value) {
-          <option [value]="month.value">{{ month.label }}</option>
+          <option [ngValue]="month.value">{{ month.label }}</option>
         }
 
       </select>
@@ -46,7 +46,7 @@
               (ngModelChange)="generateCalendar()">
 
         @for (year of yearOptions; track year) {
-          <option [value]="year">{{ year }}</option>
+          <option [ngValue]="year">{{ year }}</option>
         }
 
       </select>

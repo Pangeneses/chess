@@ -1,9 +1,13 @@
-export type AuthErrorCode =
+export type AuthErrorCode = 
   | 'INVALID_CREDENTIALS'
-  | 'MISSING_CREDENTIALS'
-  | 'SERVER_ERROR';
+  | 'USER_NOT_FOUND'
+  | 'INVALID_USER_DATA'
+  | 'SERVER_ERROR'
+  | 'NETWORK_ERROR'
+  | 'UNAUTHORIZED'
+  | 'FORBIDDEN';
 
-export interface AuthError {
+export interface AuthError extends Error {
   success: false;
   code: AuthErrorCode;
   message: string;

@@ -15,10 +15,11 @@ if (!IMAGES_URI) {
 }
 
 // Allowed extensions + mime types (keep tight)
-const ALLOWED_EXTENSIONS = new Set(['.jpg', '.jpeg', '.webp']);
+const ALLOWED_EXTENSIONS = new Set(['.jpg', '.jpeg', '.webp', '.png']);
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
-  'image/webp'
+  'image/webp',
+  'image/png'
 ]);
 
 module.exports = async function imageRoutes(fastify) {

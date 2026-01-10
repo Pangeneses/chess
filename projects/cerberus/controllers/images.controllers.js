@@ -7,14 +7,16 @@ if (!IMAGES_URI) {
   throw new Error('IMAGES_URI is not defined in environment variables');
 }
 
+const IMAGE_FILENAME_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i;
+
 /* =========================================================
    UPLOAD IMAGE
    ========================================================= */
-exports.uploadImage = async (req, res) => {
+const uploadBanner = async (req, res) => {
   if (!req.file) {
     return res.status(400).json({
       success: false,
-      message: 'No file uploaded'
+      message: 'Banner not uploaded'
     });
   }
 
@@ -35,15 +37,23 @@ exports.uploadImage = async (req, res) => {
 /* =========================================================
    DELETE IMAGE
    ========================================================= */
-exports.deleteImage = async (req, res) => {
-  const safeFilename = path.basename(req.params.filename);
+const deleteBanner = async (req, res) => {
+  const safeFilename = path.basename(req.params.filename || '');
+
+  if (!IMAGE_FILENAME_REGEX.test(safeFilename)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid filename'
+    });
+  }
+
   const filePath = path.join(IMAGES_URI, safeFilename);
 
   try {
     await fs.unlink(filePath);
     return res.json({
       success: true,
-      message: 'Image deleted successfully'
+      message: 'Banner deleted successfully'
     });
   } catch (err) {
     if (err.code === 'ENOENT') {
@@ -53,10 +63,15 @@ exports.deleteImage = async (req, res) => {
       });
     }
 
-    console.error('❌ Error deleting file:', err);
+    console.error('Error deleting file:', err);
     return res.status(500).json({
       success: false,
       message: 'Failed to delete image'
     });
   }
+};
+
+module.exports = {
+  uploadBanner,
+  deleteBanner
 };

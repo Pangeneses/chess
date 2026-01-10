@@ -18,21 +18,18 @@
 
         <div class="anew-journal-info">
 
-            <div class="anew-detail-split">
+            <div class="anew-banner">
 
-                <img class="anew-image" src="{{pictureURL}}" alt="Article Image"
-                    (click)="this.onFileSelectTriggered()" />
-                <input type="file" #fileInput (change)="this.onFileSelected($event)" accept=".jpg,.webp"
-                    style="display: none" />
+                <img class="anew-image" src="{{bannerURL}}" alt="Article Image" />
 
             </div>
 
-            <div class="anew-detail-split">
+            <div class="anew-details">
 
-                <div class="anew-details">
+                <div class="anew-details-journal">
                     <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
                     <p>Date: {{ today | date: 'longDate' }}</p>
-                    <p>Details: {{ CurrentUser.UserBio }}</p>
+                    <p>Details: {{ userJournal?.JournalDesc }}</p>
                 </div>
 
                 <!-- Category Dropdown -->

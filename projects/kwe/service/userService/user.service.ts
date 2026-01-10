@@ -4,7 +4,7 @@ import { BehaviorSubject, Observable, switchMap } from 'rxjs';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 
 import { environment } from '../../environments/environment';
-import { ImageService } from '../imageService/image.service';
+import { AvatarService } from '../avatarService/avatar.service';
 
 export interface User {
   UserID: string;
@@ -24,7 +24,7 @@ export class UserService {
 
   constructor(
     private http: HttpClient,
-    private imageService: ImageService
+    private avatarService: AvatarService
   ) {
 
     const savedUser = localStorage.getItem('currentUser');
@@ -150,7 +150,7 @@ export class UserService {
         return null;
       }
 
-      return this.imageService.sendImageFileToServer(avatarFile).pipe(
+      return this.avatarService.sendImageFileToServer(avatarFile).pipe(
         switchMap((res: any) => {
           const uploadedFilename = res.file.filename;
 
@@ -202,7 +202,7 @@ export class UserService {
 
       }
 
-      return this.imageService.sendImageFileToServer(avatarFile).pipe(
+      return this.avatarService.sendImageFileToServer(avatarFile).pipe(
         switchMap((res: any) => {
 
           const uploadedFilename = res.file.filename;

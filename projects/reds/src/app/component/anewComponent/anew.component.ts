@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { Observable } from 'rxjs';
 
 import { HeaderComponent } from '../headerComponent/header.component';
 import { FooterComponent } from '../footerComponent/footer.component';
@@ -9,8 +10,8 @@ import { FooterComponent } from '../footerComponent/footer.component';
 import { DocumentComponent } from '@kwe/component/documentComponent/document.component'
 
 import { UserService } from '@kwe/service/userService/user.service';
-import { ImageService } from '@kwe/service/imageService/image.service';
 import { ArticleService, EnumArticleCategory } from '../../services/articleService/article.service';
+import { JournalService, Journal } from '@kwe/service/journalService/journal.service';
 
 import { environment } from '@kwe/environments/environment';
 
@@ -36,11 +37,15 @@ export class ANewComponent implements OnInit {
 
   richTextContent: string = '';
 
+  userJournal: Journal | null = null;
+
+  bannerURL = this.IMAGE_REPO + '/banners/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
+
   constructor(
-    private userService: UserService,
-    private imageService: ImageService,
     private router: Router,
-    private articleService: ArticleService) {
+    private userService: UserService,
+    private articleService: ArticleService,
+    private journalService: JournalService) {
   }
 
   ngOnInit(): void {
@@ -55,38 +60,26 @@ export class ANewComponent implements OnInit {
 
     });
 
-  }
+    this.journalService.getJournalByUserID(this.CurrentUser.ID).subscribe({
+      next: (journal: Journal | null) => {
 
-  pictureFile: File | null = null;
-  pictureURL = this.IMAGE_REPO + '/banners/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
+        console.log(journal);
 
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+        if(journal) {
 
-  onFileSelectTriggered(): void {
+          this.userJournal = journal;
 
-    this.fileInput.nativeElement.click();
+          this.bannerURL = this.IMAGE_REPO + '/banners/' + journal.JournalBanner;
 
-  }
+          console.log(this.userJournal.JournalDesc + ' ' + this.bannerURL);
 
-  onFileSelected(event: Event): void {
-
-    const input = event.target as HTMLInputElement;
-
-    if (input.files && input.files.length > 0) {
-
-      this.pictureFile = input.files[0];
-
-      const reader = new FileReader();
-
-      reader.onload = () => {
-
-        this.pictureURL = reader.result as string;
-
-      };
-
-      reader.readAsDataURL(this.pictureFile);
-
-    }
+        }
+        
+      },
+      error: (err) => {
+        console.error('Failed to fetch journal:', err);
+      }
+    });
 
   }
 
@@ -153,8 +146,6 @@ export class ANewComponent implements OnInit {
 
   submitArticle(): void {
 
-    console.log(this.articleTitle + ' ' + this.richTextContent);
-
     if (!this.articleTitle || !this.richTextContent) {
 
       alert('Title and content are required.');
@@ -180,84 +171,50 @@ export class ANewComponent implements OnInit {
       ArticleHashtags: this.parseHashtags(this.hashtagInput),
     };
 
-    const finalizeAndPost = (imageFilename: string | null) => {
+    this.articleService.postArticle(articleData).subscribe({
+      next: () => {
 
-      if (imageFilename) {
+        alert('Article uploaded!');
 
-        articleData.ArticleImage = imageFilename;
+        this.router.navigate(['/aindex']);
 
-      }
+      },
+      error: (err) => {
 
-      this.articleService.postArticle(articleData).subscribe({
-        next: () => {
+        console.error('Upload error', err);
 
-          alert('Article uploaded!');
+        if (err.error) {
 
-          this.router.navigate(['/aindex']);
+          console.error('Backend error:', err.error);
 
-        },
-        error: (err) => {
+          if (err.error.details) {
 
-          console.error('Upload error', err);
+            console.error('Validation details:', err.error.details);
 
-          if (err.error) {
-
-            console.error('Backend error:', err.error);
-
-            if (err.error.details) {
-
-              console.error('Validation details:', err.error.details);
-
-              alert(
-                'Validation failed:\n' +
-                Object.entries(err.error.details)
-                  .map(([field, info]: any) => `${field}: ${info.message || JSON.stringify(info)}`)
-                  .join('\n'),
-              );
-            } else {
-
-              alert('Upload failed: ' + (err.error.error || 'Unknown server error.'));
-
-            }
-          } else if (err.message) {
-
-            alert('Upload failed: ' + err.message);
-
+            alert(
+              'Validation failed:\n' +
+              Object.entries(err.error.details)
+                .map(([field, info]: any) => `${field}: ${info.message || JSON.stringify(info)}`)
+                .join('\n'),
+            );
           } else {
 
-            alert('Upload failed: Unknown error');
+            alert('Upload failed: ' + (err.error.error || 'Unknown server error.'));
 
           }
+        } else if (err.message) {
 
-        },
+          alert('Upload failed: ' + err.message);
 
-      });
+        } else {
 
-    };
+          alert('Upload failed: Unknown error');
 
-    if (this.pictureFile) {
+        }
 
-      this.imageService.sendImageFileToServer(this.pictureFile).subscribe({
-        next: (res: any) => {
+      },
 
-          const imageFilename = res?.file?.filename;
-
-          finalizeAndPost(imageFilename);
-
-        },
-        error: (err) => {
-
-          console.error('Image upload error:', err);
-
-          alert('Image upload failed.');
-
-        },
-      });
-    } else {
-
-      finalizeAndPost(null);
-
-    }
+    });
 
   }
 
