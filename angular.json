@@ -21,7 +21,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "srv/hv4d/client",
+            "outputPath": "/srv/hv4d/client",
             "browser": "projects/hv4d/src/main.ts",
             "polyfills": [
               "zone.js"
@@ -130,7 +130,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "srv/reds/client",
+            "outputPath": "/srv/reds/client",
             "browser": "projects/reds/src/main.ts",
             "polyfills": [
               "zone.js"
@@ -239,7 +239,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "srv/hord/client",
+            "outputPath": "/srv/hord/client",
             "browser": "projects/hord/src/main.ts",
             "polyfills": [
               "zone.js"
