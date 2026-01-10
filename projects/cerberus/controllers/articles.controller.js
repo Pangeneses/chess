@@ -4,7 +4,8 @@ const path = require('path');
 const ArticleModel = require('../models/articles.model');
 const sanitizers = require('../services/sanitizer.service');
 
-const UserModel = require( process.env.DUALITY_USER_MODEL_PATH );
+const UserModel = require(process.env.DUALITY_USER_MODEL_PATH);
+const JournalModel = require('../models/journal.models');
 
 const he = require('he');
 
@@ -17,7 +18,6 @@ const newArticle = async (req, res) => {
       ArticleUserID,
       ArticleTitle,
       ArticleBody,
-      ArticleImage,
       ArticleCategory,
       ArticleHashtags,
       ArticleVisibility
@@ -28,7 +28,7 @@ const newArticle = async (req, res) => {
     }
 
     const user = await UserModel.findById(ArticleUserID)
-      .select('UserName FirstName LastName')
+      .select('UserName')
       .lean();
 
     if (!user) {
@@ -39,8 +39,6 @@ const newArticle = async (req, res) => {
 
     const cleanedCategory = ArticleCategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
-
-    sanitizers.validateImageFilename(ArticleImage);
 
     const cleanedBody = sanitizers.sanitizeBodyFull(ArticleBody);
     const charCount = he.decode(cleanedBody.replace(/<[^>]*>/g, '')).trim().length;
@@ -53,7 +51,6 @@ const newArticle = async (req, res) => {
       ArticleUserID: new mongoose.Types.ObjectId(ArticleUserID),
       ArticleTitle,
       ArticleBody: cleanedBody,
-      ArticleImage,
       ArticleCategory: cleanedCategory,
       ArticleHashtags,
       ArticleVisibility
@@ -66,8 +63,6 @@ const newArticle = async (req, res) => {
         ArticleID: article._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
         ArticleUserName: user.UserName,
-        ArticleFirst: user.FirstName,
-        ArticleLast: user.LastName
       }
     });
 
@@ -94,11 +89,24 @@ const getArticle = async (req, res) => {
       return res.status(404).json({ error: 'Article not found' });
     }
 
+    // Fetch user data
+    const user = await UserModel.findById(article.ArticleUserID)
+      .select('UserName')
+      .lean();
+
+    // Fetch journal data
+    const journal = await JournalModel.findOne({ UserID: article.ArticleUserID })
+      .select('JournalDesc JournalBanner')
+      .lean();
+
     return res.status(200).json({
       Article: {
         ...article,
         ArticleID: article._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory)
+        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
+        ArticleUserName: user?.UserName,
+        ArticleJournalDesc: journal?.JournalDesc,
+        ArticleJournalBanner: journal?.JournalBanner
       }
     });
 
@@ -161,11 +169,32 @@ const getArticleChunk = async (req, res) => {
       .limit(chunkLimit)
       .lean();
 
+    const userIds = [...new Set(articles.map(a => a.ArticleUserID.toString()))];
+
+    const users = await UserModel.find({ _id: { $in: userIds } })
+      .select('UserName')
+      .lean();
+
+    const userMap = Object.fromEntries(
+      users.map(u => [u._id.toString(), u])
+    );
+
+    const journals = await JournalModel.find({ UserID: { $in: userIds } })
+      .select('UserID JournalDesc JournalBanner')
+      .lean();
+
+    const journalMap = Object.fromEntries(
+      journals.map(j => [j.UserID.toString(), j])
+    );
+
     return res.status(200).json({
       Articles: articles.map(a => ({
         ...a,
         ArticleID: a._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory)
+        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),
+        ArticleUserName: userMap[a.ArticleUserID.toString()]?.UserName,
+        ArticleJournalDesc: journalMap[a.ArticleUserID.toString()]?.JournalDesc,
+        ArticleJournalBanner: journalMap[a.ArticleUserID.toString()]?.JournalBanner
       }))
     });
 
@@ -194,8 +223,8 @@ const updateArticleInternal = async (req, res) => {
       sanitizers.validateCategory(updates.ArticleCategory);
     }
 
-    if (updates.ArticleImage) {
-      sanitizers.validateImageFilename(updates.ArticleImage);
+    if (updates.ArticleJournalBanner) {
+      sanitizers.validateImageFilename(updates.ArticleJournalBanner);
     }
 
     if (updates.ArticleBody) {
@@ -216,12 +245,25 @@ const updateArticleInternal = async (req, res) => {
       return res.status(404).json({ error: 'Article not found' });
     }
 
+    // Fetch user data
+    const user = await UserModel.findById(updated.ArticleUserID)
+      .select('UserName')
+      .lean();
+
+    // Fetch journal data
+    const journal = await JournalModel.findOne({ UserID: updated.ArticleUserID })
+      .select('UserID JournalDesc JournalBanner')
+      .lean();
+
     return res.status(200).json({
       message: 'Article updated',
       Article: {
         ...updated.toObject(),
         ArticleID: updated._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ArticleCategory)
+        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ArticleCategory),
+        ArticleUserName: user?.UserName,
+        ArticleJournalDesc: journal?.JournalDesc,
+        ArticleJournalBanner: journal?.JournalBanner
       }
     });
 
@@ -244,13 +286,18 @@ const deleteArticle = async (req, res) => {
     return res.status(400).json({ error: 'Invalid article ID' });
   }
 
-  const deleted = await ArticleModel.findByIdAndDelete(id);
+  try {
+    const deleted = await ArticleModel.findByIdAndDelete(id);
 
-  if (!deleted) {
-    return res.status(404).json({ error: 'Article not found' });
+    if (!deleted) {
+      return res.status(404).json({ error: 'Article not found' });
+    }
+
+    return res.status(200).json({ message: 'Article deleted successfully' });
+  } catch (err) {
+    console.error('Delete failed:', err);
+    return res.status(500).json({ error: 'Failed to delete article' });
   }
-
-  return res.status(200).json({ message: 'Article deleted successfully' });
 };
 
 module.exports = {

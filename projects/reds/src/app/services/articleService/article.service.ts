@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { BehaviorSubject, Observable, of, forkJoin } from 'rxjs';
-import { map, switchMap, tap, catchError } from 'rxjs/operators';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { map, tap, catchError } from 'rxjs/operators';
 
 import { UserService } from '@kwe/service/userService/user.service';
+import { JournalService } from '@kwe/service/journalService/journal.service';
 import { environment } from '@kwe/environments/environment';
 
 /* =========================================================
@@ -15,7 +16,6 @@ export interface Article {
   ArticleUserID: string;
   ArticleTitle: string;
   ArticleBody: string;
-  ArticleImage: string;
   ArticleDate: string;
   ArticleCategory: EnumArticleCategory;
   ArticleHashtags: string[];
@@ -23,22 +23,12 @@ export interface Article {
 
 export interface ArticleExtended extends Article {
   ArticleUserName: string;
-  ArticleFirst: string;
-  ArticleLast: string;
-  ArticleCountry: string;
-  ArticleJournal: string;
+  ArticleJournalDesc: string;
+  ArticleJournalBanner: string;
 }
 
-export interface ArticlesResponse {
-  Articles: Article[];
-}
-
-export interface PublicUser {
-  UserName: string;
-  FirstName: string;
-  LastName: string;
-  CellphoneRegion: string;
-  UserBio: string;
+export interface ArticleRessponse {
+  Articles: ArticleExtended[];
 }
 
 /* =========================================================
@@ -51,12 +41,12 @@ export class ArticleService {
   readonly endpoints = environment.endpoints;
   private readonly STORAGE_KEY = 'articles_v1';
 
-  private articlesSubject =
-    new BehaviorSubject<ArticleExtended[]>([]);
+  private articlesSubject = new BehaviorSubject<ArticleExtended[]>([]);
 
   constructor(
     private http: HttpClient,
     private userService: UserService,
+    private journalService: JournalService,
   ) {
     this.restore();
   }
@@ -87,13 +77,10 @@ export class ArticleService {
     ArticleID: a.ArticleID ?? '',
     ArticleUserID: a.ArticleUserID ?? '',
     ArticleUserName: a.ArticleUserName ?? '',
-    ArticleFirst: a.ArticleFirst ?? '',
-    ArticleLast: a.ArticleLast ?? '',
-    ArticleCountry: a.ArticleCountry ?? '',
-    ArticleJournal: a.ArticleJournal ?? '',
+    ArticleJournalDesc: a.ArticleJournalDesc ?? '',
+    ArticleJournalBanner: a.ArticleJournalBanner ?? '',
     ArticleTitle: a.ArticleTitle ?? '',
     ArticleBody: a.ArticleBody ?? '',
-    ArticleImage: a.ArticleImage ?? '',
     ArticleDate: a.ArticleDate ?? new Date().toISOString(),
     ArticleCategory: a.ArticleCategory ?? EnumArticleCategory.Unspecified,
     ArticleHashtags: Array.isArray(a.ArticleHashtags) ? a.ArticleHashtags : [],
@@ -116,37 +103,9 @@ export class ArticleService {
 
     const article = articles?.find((article) => article.ArticleID === articleID) ?? null;
 
-    if (article?.ArticleUserID) {
-
-      this.userService.getPublicUserByID(article.ArticleUserID).subscribe({
-        next: (user) => {
-
-          if (article) {
-
-            article.ArticleUserName = user.UserName;
-            article.ArticleFirst = user.FirstName;
-            article.ArticleLast = user.LastName;
-            article.ArticleCountry = user.CellphoneRegion;
-            article.ArticleJournal = user.UserBio;
-
-          }
-
-        },
-        error: (err) => {
-
-          console.error('Failed to load author info:', err);
-
-        }
-
-      });
-
-    }
-
     return article;
 
   }
-
-  /* ---------- merge + dedupe (NEW, INTERNAL) ---------- */
 
   private mergeAndSet(incoming: ArticleExtended[]): void {
     const map = new Map<string, ArticleExtended>();
@@ -206,10 +165,7 @@ export class ArticleService {
       params = params.set('ArticleTo', new Date(options.ArticleTo).toISOString());
 
     return this.http
-      .get<ArticlesResponse | ArticleExtended[]>(
-        `${this.endpoints.cerberus.baseV1}/articles/chunk`,
-        { params }
-      )
+      .get<ArticleRessponse>(`${this.endpoints.cerberus.baseV1}/articles/chunk`, { params })
       .pipe(
         map(res => Array.isArray(res) ? res : res.Articles),
         map(arr => arr.map(this.normalize)),

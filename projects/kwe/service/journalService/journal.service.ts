@@ -21,7 +21,9 @@ export class JournalService {
   private readonly BASE = `${environment.endpoints.cerberus.baseV1}/journal`;
 
   constructor(
-    private http: HttpClient) { }
+    private http: HttpClient) { 
+      
+    }
 
   /* =========================================================
      READ (random access)

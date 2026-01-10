@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
 
 import { HeaderComponent } from '../headerComponent/header.component';
 import { FooterComponent } from '../footerComponent/footer.component';

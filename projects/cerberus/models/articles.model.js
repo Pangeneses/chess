@@ -13,10 +13,10 @@ const ArticleSchema = new Schema({
     required: [true, `Article requires title.`],
     trim: true,
     validate: {
-        validator: function(v) {
-            return /^[a-zA-Z0-9-; ]+$/.test(v);
-        },
-        message: props => `Article title shouldn't include special characters.`
+      validator: function (v) {
+        return /^[a-zA-Z0-9-; ]+$/.test(v);
+      },
+      message: props => `Article title shouldn't include special characters.`
     }
   },
   ArticleBody: {
@@ -30,15 +30,15 @@ const ArticleSchema = new Schema({
       message: props => `Article must be at least 500 characters and must not contain XML, JavaScript, or HTML tags.`
     }
   },
-  ArticleImage: {
+  ArticleJournalBanner: {
     type: String,
     required: false,
-    trim: true, 
+    trim: true,
     validate: {
       validator: function (v) {
         return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg)$/i.test(v);
       },
-      message: props => `ArticleImage must be a UUID with .webp or .jpg extension.`
+      message: props => `ArticleJournalBanner must be a UUID with .webp or .jpg extension.`
     },
     default: "d741b779-9c57-472a-a983-5c1dcaef7426.webp"
   },
@@ -47,8 +47,8 @@ const ArticleSchema = new Schema({
     default: Date.now,
     immutable: true
   },
-  ArticleCategory: { 
-    type: String, 
+  ArticleCategory: {
+    type: String,
     required: true,
   },
   ArticleHashtags: {

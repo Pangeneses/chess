@@ -10,12 +10,13 @@
 
     <div class="areader-journal-info">
 
-      <img class="areader-image" src="{{IMAGE_REPO}}/banners/{{CurrentArticle?.ArticleImage}}" alt="Article Image" />
+      <img class="areader-image" src="{{IMAGE_REPO}}/banners/{{CurrentArticle?.ArticleJournalBanner}}"
+        alt="Article Image" />
 
       <div class="areader-details">
-        <div class="areader-author">Author: {{ CurrentArticle?.ArticleFirst }} {{ CurrentArticle?.ArticleLast }}</div>
+        <div class="areader-author">User: {{ CurrentArticle?.ArticleUserName }}</div>
         <div class="areader-date">Date: {{ CurrentArticle?.ArticleDate.slice(0, 10) }}</div>
-        <div class="areader-journal">Details: {{ CurrentArticle?.ArticleJournal }}</div>
+        <div class="areader-journal">Details: {{ CurrentArticle?.ArticleJournalDesc }}</div>
       </div>
 
       <div class="areader-category">
