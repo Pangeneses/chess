@@ -4,25 +4,7 @@ const ThreadModel = require('../models/threads.model');
 const PostModel = require('../models/post.model');
 const sanitizers = require('../services/sanitizer.service');
 
-const UserModel = mongoose.model('usermodels', new mongoose.Schema({
-    Avatar: String,
-    UserBio: String,
-    UserName: String,
-    FirstName: String,
-    LastName: String,
-    AddressOne: String,
-    AddressTwo: String,
-    City: String,
-    Region: String,
-    Post: String,
-    Country: String,
-    EMail: String,
-    Cellphone: String,
-    DateOfBirth: Date,
-    Password: String,
-    ReEnter: String,
-    Role: String,
-    CreatedDate: Date}));
+const UserModel = require( process.env.DUALITY_USER_MODEL_PATH );
 
 const he = require('he');
 
