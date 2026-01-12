@@ -2,7 +2,25 @@ const mongoose = require('mongoose');
 
 const JournalDescModel = require('../models/journal.models');
 
-const UserModel = require(process.env.DUALITY_USER_MODEL_PATH);
+const UserModel = mongoose.model('usermodels', new mongoose.Schema({
+    Avatar: String,
+    UserBio: String,
+    UserName: String,
+    FirstName: String,
+    LastName: String,
+    AddressOne: String,
+    AddressTwo: String,
+    City: String,
+    Region: String,
+    Post: String,
+    Country: String,
+    EMail: String,
+    Cellphone: String,
+    DateOfBirth: Date,
+    Password: String,
+    ReEnter: String,
+    Role: String,
+    CreatedDate: Date}));
 
 const JOURNAL_IMAGE_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i;
 
