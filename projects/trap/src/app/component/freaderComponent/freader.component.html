@@ -1,0 +1,82 @@
+<div class="freader-container">
+
+    <app-component-header class="freader-header"></app-component-header>
+
+    <div class="freader-card">
+
+        @if(!isNewReply) {
+
+        <div class="freader-nav">
+
+            <div class="freader-new" (click)="takeNewReply()">
+                <img src="/icons/save.svg" alt="Save" />
+            </div>
+
+            <div class="freader-close" [routerLink]="['/findex']" routerLinkActive="active">
+                <img src="/icons/x.svg" alt="X" />
+            </div>
+
+        </div>
+
+        }
+
+        @if(isNewReply) {
+
+        <div class="freader-nav">
+
+            <div class="freader-new" (click)="onNewReply()">
+                <img src="/icons/save.svg" alt="Save" />
+            </div>
+
+            <div class="freader-close" (click)="onDiscardReply()">
+                <img src="/icons/trash.svg" alt="Trash" />
+            </div>
+
+        </div>
+
+        }
+
+        <div class="freader-posts">
+
+            <div class="freader-title">{{thread.ThreadTitle}}</div>
+
+            <div class="freader-thread">
+
+                @for (post of this.posts; track postTrackFN($index, post)) {
+
+                <div class="freader-reply-card">
+
+                    <div class="freader-post">
+
+                        <div class="freader-reply" [innerHTML]="CleanNBSP(post.PostBody)"></div>
+
+                        <div class="freader-details">
+                            <div class="freader-username">{{post.PostUserName}}</div>
+                            <div class="freader-post-date">{{ post.PostDate | date:'medium' }}</div>
+                        </div>
+
+                    </div>
+
+                    <div class="freader-avatar">
+                        <img src="{{AVATAR_REPO}}/{{post.PostUserAvatar}}" alt="Thread Image" />
+                    </div>
+
+                </div>
+
+                }
+
+                @if(isNewReply) {
+
+                <app-component-reply class="freader-reply" [CurrentThread]="thread" (closeReply)="onNewReply()" />
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <app-component-footer class="freader-footer"></app-component-footer>
+
+</div>
