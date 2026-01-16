@@ -25,7 +25,7 @@ export class AppComponent implements AfterViewInit {
 
   PassportForm = PassportForm;
 
-  title = 'Red Dragon Society';
+  title = 'It\'s A Trap Life';
 
   isLanding = true;
   isEnter = false;
