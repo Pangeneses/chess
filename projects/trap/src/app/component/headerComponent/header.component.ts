@@ -16,7 +16,7 @@ import { environment } from '@kwe/environments/environment';
 })
 export class HeaderComponent implements OnInit {
 
-  readonly IMAGES_LOCAL = environment.endpoints.reds.public;
+  readonly IMAGE_REPO = environment.endpoints.reds.public;
 
   userForm: FormGroup | null = null;
 

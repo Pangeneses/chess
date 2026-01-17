@@ -8,6 +8,8 @@ import { UserService } from '@kwe/service/userService/user.service';
 
 import { PassportForm } from '@kwe/component/passportComponent/passport.component';
 
+import { environment } from '@kwe/environments/environment';
+
 @Component({
   selector: 'app-root',
   imports: [
@@ -18,6 +20,8 @@ import { PassportForm } from '@kwe/component/passportComponent/passport.componen
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements AfterViewInit {
+
+  IMAGE_REPO = environment.endpoints.trap.public;
 
   PassportForm = PassportForm;
 

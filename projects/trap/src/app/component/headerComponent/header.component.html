@@ -1,25 +1,14 @@
 <div class="header-container">
 
   @if(isOptions){
-  <lib-component-passport 
-    class="header-user-options" 
-    (notify)="onClosePassport()"
-    [isTabClose]="true"
-    [isBlurred]="true"
-    [isTabLogin]="false" 
-    [isTabForgot]="false" 
-    [isTabProfile]="true"
-    [isTabJournal]="true" 
-    [isTabWallet]="true" 
-    [isTabSettings]="true" 
-    [isTabUsers]="false" 
-    [isTabContact]="true"
-    [isTabLogout]="true">
+  <lib-component-passport class="header-user-options" (notify)="onClosePassport()" [isTabClose]="true"
+    [isBlurred]="true" [isTabLogin]="false" [isTabForgot]="false" [isTabProfile]="true" [isTabJournal]="true"
+    [isTabWallet]="true" [isTabSettings]="true" [isTabUsers]="false" [isTabContact]="true" [isTabLogout]="true">
   </lib-component-passport>
   }
 
   <div class="header-banner">
-    <img class="header-banner-img" src="{{IMAGES_LOCAL}}/RedDragonSocietyBanner.webp" />
+    <img class="header-banner-img" src="{{IMAGE_REPO}}/RedDragonSocietyBanner.webp" />
   </div>
 
   <div class="header-title"></div>

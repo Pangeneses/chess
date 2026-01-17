@@ -15,7 +15,7 @@ import { environment } from '@kwe/environments/environment';
 })
 export class HeadlinesComponent implements OnInit {
 
-  readonly IMAGES_LOCAL = environment.endpoints.reds.public;
+  readonly IMAGE_REPO = environment.endpoints.reds.public;
 
   @ViewChild('carousel') carousel!: ElementRef;
 

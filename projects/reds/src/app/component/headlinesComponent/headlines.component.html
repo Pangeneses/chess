@@ -5,11 +5,11 @@
   <div class="headlines">
 
     <div class="headlines-scroll-button" (click)="scrollLeft()" style="left: 2%">
-      <img src="{{IMAGES_LOCAL}}/LeftArrow.webp" />
+      <img src="{{IMAGE_REPO}}/LeftArrow.webp" />
     </div>
 
     <div class="headlines-scroll-button" (click)="scrollRight()" style="right: 2%">
-      <img src="{{IMAGES_LOCAL}}/RightArrow.webp" />
+      <img src="{{IMAGE_REPO}}/RightArrow.webp" />
     </div>
 
     <div #carousel class="headlines-carousel-track">
@@ -17,9 +17,9 @@
       @for(article of featuredArticles; track trackHeadlineFN($index, article)){
 
       <div class="headlines-articles">
-    
+
         <div class="card">
-    
+
           <div class="card-header">
             <p>{{ article.ArticleTitle }}</p>
           </div>
@@ -29,9 +29,9 @@
           <div class="card-content">
             <p>{{ article.ArticleBody }}</p>
           </div>
-    
+
         </div>
-    
+
       </div>
 
       }
