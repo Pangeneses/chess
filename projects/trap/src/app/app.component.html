@@ -1,10 +1,5 @@
 <div class="app-container">
 
-    @if (isLanding) {
-    <app-component-splash class="app-splash" [class.hidden]="!isLanding" (ended)="onSplashEnd()"
-        [videoFile]="landingSrc" />
-    }
-
     @if (isEnter) {
     <button class="app-login-button" (click)="this.navLogin()">
         <p>LOGIN</p>

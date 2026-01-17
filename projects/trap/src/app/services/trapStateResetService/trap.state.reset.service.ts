@@ -7,7 +7,7 @@ import { PostService } from '../postService/post.service';
 import { ArticleService } from '../articleService/article.service';
 
 @Injectable({ providedIn: 'root' })
-export class RedsStateResetService {
+export class TrapStateResetService {
 
   constructor(
     private appStateResetService: AppStateResetService,

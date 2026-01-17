@@ -2,19 +2,15 @@ import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { SplashComponent } from './component/splashComponent/splash.component';
 import { PassportComponent } from '@kwe/component/passportComponent/passport.component'
-import { RedsStateResetService } from './services/redsStateResetService/reds.state.reset.service';
+import { TrapStateResetService } from './services/trapStateResetService/trap.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
 
 import { PassportForm } from '@kwe/component/passportComponent/passport.component';
 
-import { environment } from '@kwe/environments/environment';
-
 @Component({
   selector: 'app-root',
   imports: [
-    SplashComponent,
     PassportComponent,
     RouterOutlet
   ],
@@ -35,17 +31,15 @@ export class AppComponent implements AfterViewInit {
   private lastRoute = '';
 
   constructor(
-    private redsStateResetService: RedsStateResetService,
+    private trapStateResetService: TrapStateResetService,
     private userService: UserService,
     private router: Router,
     private cdr: ChangeDetectorRef
   ) { }
 
-  landingSrc: string = environment.endpoints.reds.public + '/Debug.mp4';
-
   ngAfterViewInit(): void {
 
-    this.redsStateResetService.reset();
+    this.trapStateResetService.reset();
 
     this.userService.setCurrentUser(null);
 
@@ -61,10 +55,9 @@ export class AppComponent implements AfterViewInit {
 
         if (['/', '/home', '/landing'].includes(currentUrl)) {
 
-          if (!this.isLanding) {
+          if (!this.isEnter) {
 
-            this.isLanding = true;
-            this.isEnter = false;
+            this.isEnter = true;
             this.isPassport = false;
             this.isLoaded = false;
 
@@ -75,9 +68,8 @@ export class AppComponent implements AfterViewInit {
           }
 
         } else {
-          this.isLanding = false;
-          this.isLoaded = true;
           this.isEnter = false;
+          this.isLoaded = true;
         }
 
         this.cdr.detectChanges();
@@ -88,19 +80,8 @@ export class AppComponent implements AfterViewInit {
 
   }
 
-  onSplashEnd(): void {
-
-    if (!this.isEnter) {
-      this.isLanding = true;
-      this.isEnter = true;
-      this.cdr.detectChanges();
-    }
-
-  }
-
   navLogin(): void {
 
-    this.isLanding = false;
     this.isEnter = false;
     this.isPassport = true;
     this.isLoaded = false;
@@ -110,7 +91,6 @@ export class AppComponent implements AfterViewInit {
 
   onLogin(): void {
 
-    this.isLanding = false;
     this.isEnter = false;
     this.isPassport = false;
     this.isLoaded = true;
