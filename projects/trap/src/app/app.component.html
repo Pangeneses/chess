@@ -1,7 +1,7 @@
 <div class="app-container">
 
     @if (isEnter) {
-    <img class="app-landing" src="{{IMAGE_REPO}}/trap.svg" />
+    <img class="app-landing" src="{{IMAGE_REPO}}/trap.svg" (click)="onEnter()"/>
     }
 
     @if (isPassport) {

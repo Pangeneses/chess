@@ -27,12 +27,10 @@ export class AppComponent implements AfterViewInit {
 
   title = 'It\'s A Trap Life';
 
-  isLanding = true;
   isEnter = false;
+  isVerify = false;
   isPassport = false;
   isLoaded = false;
-
-  private lastRoute = '';
 
   constructor(
     private trapStateResetService: TrapStateResetService,
@@ -42,45 +40,29 @@ export class AppComponent implements AfterViewInit {
   ) { }
 
   ngAfterViewInit(): void {
-
     this.trapStateResetService.reset();
-
     this.userService.setCurrentUser(null);
+
+    this.router.navigate(['/'], { replaceUrl: true });
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
 
-        const currentUrl = event.urlAfterRedirects || event.url;
+        if (!this.isEnter) {
+          this.isEnter = true;
+          this.isVerify = false;
+          this.isPassport = false;
+          this.isLoaded = false;
 
-        if (this.lastRoute === currentUrl) return;
-
-        this.lastRoute = currentUrl;
-
-        if (['/', '/home', '/landing'].includes(currentUrl)) {
-
-          if (!this.isEnter) {
-
-            this.isEnter = true;
-            this.isPassport = false;
-            this.isLoaded = false;
-
-            this.userService.setCurrentUser(null);
-
-            console.log('🔄 Reset current user — landing mode');
-
-          }
-
-        } else {
-          this.isEnter = false;
-          this.isLoaded = true;
+          this.userService.setCurrentUser(null);
         }
 
         this.cdr.detectChanges();
+      });
+  }
 
-      }
-
-      );
+  onEnter(): void {
 
   }
 
