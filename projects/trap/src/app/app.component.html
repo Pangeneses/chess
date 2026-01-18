@@ -4,6 +4,10 @@
     <img class="app-landing" src="{{IMAGE_REPO}}/trap.svg" (click)="onEnter()"/>
     }
 
+    @if (isVerify) {
+        
+    }
+
     @if (isPassport) {
     <lib-component-passport class="app-passport" (loggedIn)="onLogin()" [passportForm]="PassportForm.Login"
         [isTabLogin]="true" [isTabForgot]="true" [isTabProfile]="true" [isTabJournal]="false" [isTabWallet]="false"

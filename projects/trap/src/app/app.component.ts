@@ -64,11 +64,18 @@ export class AppComponent implements AfterViewInit {
 
   onEnter(): void {
 
+    this.isEnter = false;
+    this.isVerify = true;
+    this.isPassport = false;
+    this.isLoaded = false;
+    this.cdr.detectChanges();
+
   }
 
   navLogin(): void {
 
     this.isEnter = false;
+    this.isVerify = false;
     this.isPassport = true;
     this.isLoaded = false;
     this.cdr.detectChanges();
@@ -78,6 +85,7 @@ export class AppComponent implements AfterViewInit {
   onLogin(): void {
 
     this.isEnter = false;
+    this.isVerify = false;
     this.isPassport = false;
     this.isLoaded = true;
     this.router.navigate(['/headlines']);
