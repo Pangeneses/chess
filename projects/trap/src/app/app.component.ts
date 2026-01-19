@@ -72,13 +72,18 @@ export class AppComponent implements AfterViewInit {
 
   }
 
-  navLogin(): void {
+  onAgeVerified(isAdult: boolean): void {
 
-    this.isEnter = false;
-    this.isVerify = false;
-    this.isPassport = true;
-    this.isLoaded = false;
-    this.cdr.detectChanges();
+    if (isAdult) {
+      this.isEnter = false;
+      this.isVerify = false;
+      this.isPassport = true;
+      this.isLoaded = false;
+      localStorage.setItem('ageVerified', 'true');
+      this.cdr.detectChanges();
+    } else {
+      window.location.href = 'https://www.google.com';
+    }
 
   }
 
