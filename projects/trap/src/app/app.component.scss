@@ -5,6 +5,15 @@
   width: 100vw;
 }
 
+.app-landing {
+  position: absolute;
+  inset: 0;
+  height: 100vh;
+  max-height: 100vh;
+  left: 50%;
+  transform: translate(-50%);
+}
+
 .app-verify {
   position: absolute;
   top: 5%;
@@ -16,25 +25,26 @@
 
 .app-age-gate-title {
   position: absolute;
-  top: 58%;
+  bottom: 15%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  width: 90%;
+  transform: translate(-50%);
   font-size: 2rem;
   color: black;
   text-align: center;
-  width: 90%;
   white-space: nowrap;
 }
 
 .app-age-gate-text {
   position: absolute;
-  top: 65%;
+  bottom: 10%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  width: 80%;
+  transform: translate(-50%);
   font-size: 1.2rem;
   color: black;
   text-align: center;
-  width: 80%;
+  white-space: nowrap;
 }
 
 .app-age-gate-button {
