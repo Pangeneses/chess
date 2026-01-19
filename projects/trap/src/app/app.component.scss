@@ -1,6 +1,5 @@
 .app-container {
-  position: static;
-  inset: 0;
+  position: relative; // CHANGED - need this for absolute children
   height: 100vh;
   width: 100vw;
   background-color: white;  
@@ -16,8 +15,10 @@
 }
 
 .app-age-gate {
-  position: relative;
+  position: absolute; // CHANGED - was relative
   inset: 0;
+  height: 100vh; // ADDED
+  width: 100vw; // ADDED
 }
 
 .app-verify {
@@ -31,7 +32,7 @@
 
 .app-age-gate-title {
   position: absolute;
-  bottom: 12%;
+  bottom: 15%;
   left: 50%;
   transform: translate(-50%);
   font-size: 3.0em;
@@ -40,29 +41,37 @@
 
 .app-age-gate-text {
   position: absolute;
-  bottom: 9%;
+  bottom: 10%;
   left: 50%;
   transform: translate(-50%);
-  font-size: 3.0em;
+  font-size: 1.5em;
   color: black;
 } 
 
 .app-age-gate-buttons {
+  // empty
 }
 
 .app-age-gate-button {
   position: absolute;
   bottom: 5%;
+  padding: 1rem 2rem;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 } 
 
 .app-age-gate-button-enter {
-  position: absolute;
-  right: 50%;
+  right: 51%;
+  background: #ff0048;
+  color: white;
 }
 
 .app-age-gate-button-exit {
-  position: absolute;
-  left: 50%;
+  left: 51%;
+  background: #444;
+  color: white;
 }
 
 .app-passport {
@@ -73,7 +82,7 @@
   left: 32.5%;
 }
 
-.app-router{
+.app-router {
   position: fixed;
   inset: 0;
   width: 100%;
