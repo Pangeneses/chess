@@ -37,7 +37,7 @@
 
 .app-age-gate-text {
   position: absolute;
-  bottom: 10%;
+  top: 80%;
   left: 50%;
   width: 80%;
   transform: translateX(-50%);
@@ -49,7 +49,8 @@
 
 .app-age-gate-button {
   position: absolute;
-  bottom: 10%;
+  top: 90%;
+  width: 10%;
   padding: 1rem 2rem;
   font-size: 1.2rem;
   border: none;
