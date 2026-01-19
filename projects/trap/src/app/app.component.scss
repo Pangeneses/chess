@@ -32,11 +32,13 @@
 
 .app-age-gate-title {
   position: absolute;
-  bottom: 15%;
-  left: 50%;
-  transform: translate(-50%);
-  font-size: 3.0em;
-  color: black;
+  bottom: 20% !important;
+  left: 50% !important;
+  transform: translate(-50%) !important;
+  font-size: 3.0em !important;
+  color: red !important; /* Changed to red for testing */
+  z-index: 9999 !important;
+  background: yellow !important; /* Debug background */
 }
 
 .app-age-gate-text {
