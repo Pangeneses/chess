@@ -18,9 +18,6 @@
 .app-age-gate {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .app-verify {
@@ -32,58 +29,40 @@
   transform: translate(-50%);
 }
 
-.app-age-gate-content {
-  text-align: center;
-  max-width: 500px;
-  padding: 2rem;
-}
-
 .app-age-gate-title {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: #ff0048;
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translate(-50%);
+  font-size: 3.0em;
+  color: black;
 }
 
 .app-age-gate-text {
-  font-size: 1.125rem;
-  color: #666;
-  margin-bottom: 2rem;
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translate(-50%);
+  font-size: 3.0em;
+  color: black;
 } 
 
 .app-age-gate-buttons {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
 }
 
 .app-age-gate-button {
-  padding: 1rem 2rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
+  position: absolute;
+  bottom: 5%;
 } 
 
 .app-age-gate-button-enter {
-  background: #ff0048;
-  color: white;
-
-  &:hover {
-    background: #cc0039;
-  }
+  position: absolute;
+  right: 50%;
 }
 
 .app-age-gate-button-exit {
-  background: #444;
-  color: white;
-
-  &:hover {
-    background: #666;
-  }
+  position: absolute;
+  left: 50%;
 }
 
 .app-passport {
@@ -94,7 +73,7 @@
   left: 32.5%;
 }
 
-.app-router {
+.app-router{
   position: fixed;
   inset: 0;
   width: 100%;
