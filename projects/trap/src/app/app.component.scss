@@ -22,32 +22,30 @@
   background-color: white;  
 }
 
-.app-age-gate-content {
-
-}
-
 .app-age-gate-title {
-
+  position: absolute;
+  bottom: 15%;
 }
 
 .app-age-gate-text {
-
 } 
 
 .app-age-gate-buttons {
-
 }
 
 .app-age-gate-button {
-
+  position: absolute;
+  bottom: 15%;
 } 
 
 .app-age-gate-button-enter {
-
+  position: absolute;
+  right: 50%;
 }
 
-.app-age-gate-button {
-
+.app-age-gate-button-exit {
+  position: absolute;
+  left: 50%;
 }
 
 .app-passport {
