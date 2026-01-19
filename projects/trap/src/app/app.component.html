@@ -21,7 +21,7 @@
     @if (isPassport) {
     <lib-component-passport class="app-passport" (loggedIn)="onLogin()" [passportForm]="PassportForm.Login"
         [isTabLogin]="true" [isTabForgot]="true" [isTabProfile]="true" [isTabJournal]="false" [isTabWallet]="false"
-        [isTabSettings]="false" [isTabUsers]="true" [isTabContact]="true" [isTabLogout]="true">
+        [isTabSettings]="false" [isTabUsers]="false" [isTabContact]="true" [isTabLogout]="true">
     </lib-component-passport>
     }
 
