@@ -49,7 +49,7 @@ export class AppComponent implements AfterViewInit {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
 
-        if (!this.isEnter) {
+        if (event.url === '/' && !this.isLoaded) {
           this.isEnter = true;
           this.isVerify = false;
           this.isPassport = false;
@@ -59,7 +59,7 @@ export class AppComponent implements AfterViewInit {
 
           this.cdr.detectChanges();
         }
-        
+
       }
     );
   }
