@@ -43,18 +43,25 @@ export class AppComponent implements AfterViewInit {
     this.trapStateResetService.reset();
     this.userService.setCurrentUser(null);
 
+    this.router.navigate(['/'], { replaceUrl: true });
+
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
-        if (event.url === '/' && !this.isLoaded) {
+
+        if (!this.isEnter) {
           this.isEnter = true;
           this.isVerify = false;
           this.isPassport = false;
           this.isLoaded = false;
+
           this.userService.setCurrentUser(null);
+
           this.cdr.detectChanges();
         }
-      });
+        
+      }
+    );
   }
 
   onEnter(): void {
