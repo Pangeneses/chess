@@ -42,13 +42,17 @@ export class AppComponent implements AfterViewInit {
   ) { }
 
   ngAfterViewInit(): void {
+    console.log('ngAfterViewInit called');
     this.trapStateResetService.reset();
     this.userService.setCurrentUser(null);
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
+        console.log('NavigationEnd:', event.url, 'hasInitialized:', this.hasInitialized, 'isLoaded:', this.isLoaded);
+
         if (event.url === '/' && this.hasInitialized && !this.isLoaded) {
+          console.log('RESETTING to enter screen');
           this.isEnter = true;
           this.isVerify = false;
           this.isPassport = false;
@@ -58,9 +62,7 @@ export class AppComponent implements AfterViewInit {
         }
       });
 
-    this.router.navigate(['/'], { replaceUrl: true }).then(() => {
-      this.hasInitialized = true; 
-    });
+    this.hasInitialized = true;
   }
 
   onEnter(): void {

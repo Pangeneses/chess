@@ -21,21 +21,15 @@ import { ANewComponent } from './component/anewComponent/anew.component';
 
 /************ SHOP **************/
 import { FeaturedComponent } from './component/featuredComponent/featured.component';
-import { AppComponent } from './app.component';
 
 export const routes: Routes = [
-  {
-    path: '',
-    component: AppComponent,
-    children: [
-      { path: 'headlines', component: HeadlinesComponent },
-      { path: 'findex', component: FIndexComponent },
-      { path: 'freader', component: FReaderComponent },
-      { path: 'fnew', component: FNewComponent },
-      { path: 'aindex', component: AIndexComponent },
-      { path: 'areader', component: AReaderComponent },
-      { path: 'anew', component: ANewComponent },
-      { path: 'featured', component: FeaturedComponent },
-    ],
-  },
+  { path: '', redirectTo: '/headlines', pathMatch: 'full' },
+  { path: 'headlines', component: HeadlinesComponent },
+  { path: 'findex', component: FIndexComponent },
+  { path: 'freader', component: FReaderComponent },
+  { path: 'fnew', component: FNewComponent },
+  { path: 'aindex', component: AIndexComponent },
+  { path: 'areader', component: AReaderComponent },
+  { path: 'anew', component: ANewComponent },
+  { path: 'featured', component: FeaturedComponent },
 ];
