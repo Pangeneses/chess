@@ -54,9 +54,6 @@ export class AppComponent implements AfterViewInit {
           this.isVerify = false;
           this.isPassport = false;
           this.isLoaded = false;
-
-          this.userService.setCurrentUser(null);
-
           this.cdr.detectChanges();
         }
 
@@ -95,7 +92,6 @@ export class AppComponent implements AfterViewInit {
     this.isVerify = false;
     this.isPassport = false;
     this.isLoaded = true;
-    this.cdr.detectChanges();
     this.router.navigate(['/headlines']);
 
   }
