@@ -43,21 +43,6 @@ export class AppComponent implements AfterViewInit {
     this.trapStateResetService.reset();
     this.userService.setCurrentUser(null);
 
-    // Check if user already verified age and logged in
-    const ageVerified = localStorage.getItem('ageVerified');
-    const currentUser = this.userService.getCurrentUser();
-
-    if (ageVerified && currentUser) {
-      this.isLoaded = true;
-      this.router.navigate(['/headlines']);
-    } else if (ageVerified) {
-      this.isPassport = true;
-    } else {
-      this.isEnter = true;
-    }
-
-    // Remove the NavigationEnd subscription that's blocking navigation
-    // Only reset if user manually navigates to root
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
@@ -73,14 +58,17 @@ export class AppComponent implements AfterViewInit {
   }
 
   onEnter(): void {
+
     this.isEnter = false;
     this.isVerify = true;
     this.isPassport = false;
     this.isLoaded = false;
     this.cdr.detectChanges();
+
   }
 
   onAgeVerified(isAdult: boolean): void {
+
     if (isAdult) {
       this.isEnter = false;
       this.isVerify = false;
@@ -91,15 +79,18 @@ export class AppComponent implements AfterViewInit {
     } else {
       window.location.href = 'https://www.google.com';
     }
+
   }
 
   onLogin(): void {
+
     this.isEnter = false;
     this.isVerify = false;
     this.isPassport = false;
     this.isLoaded = true;
-    this.cdr.detectChanges();
     this.router.navigate(['/headlines']);
+    this.cdr.detectChanges();
+
   }
 
 }
