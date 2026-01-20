@@ -45,11 +45,9 @@ export class AppComponent implements AfterViewInit {
     this.trapStateResetService.reset();
     this.userService.setCurrentUser(null);
 
-    // Set up navigation listener BEFORE initial navigation
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
-        // Only reset if navigating to root AND we've already initialized AND not currently loaded
         if (event.url === '/' && this.hasInitialized && !this.isLoaded) {
           this.isEnter = true;
           this.isVerify = false;
@@ -60,9 +58,8 @@ export class AppComponent implements AfterViewInit {
         }
       });
 
-    // Now navigate to root (won't trigger reset because hasInitialized is false)
     this.router.navigate(['/'], { replaceUrl: true }).then(() => {
-      this.hasInitialized = true; // Mark as initialized after first navigation
+      this.hasInitialized = true; 
     });
   }
 
