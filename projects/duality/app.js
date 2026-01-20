@@ -24,21 +24,28 @@ app.register(multipart, {
   } 
 });
 
-// CORS configuration
 app.register(fastifyCors, {
-  origin: [
-    'http://localhost:4200',
-    'http://localhost:4300',
-    'http://localhost:4400',
-    'https://pangeneses.com',
-    'https://www.pangeneses.com',
-    'https://reddragonsociety.com',
-    'https://www.reddragonsociety.com',
-    'https://houseofreddragon.com',
-    'https://www.houseofreddragon.com',
-    'https://itsatrap.life',
-    'https://www.itsatrap.life',
-  ],
+  origin: (origin, cb) => {
+    const allowedOrigins = [
+      'http://localhost:4200',
+      'http://localhost:4300',
+      'http://localhost:4400',
+      'https://pangeneses.com',
+      'https://www.pangeneses.com',
+      'https://reddragonsociety.com',
+      'https://www.reddragonsociety.com',
+      'https://houseofreddragon.com',
+      'https://www.houseofreddragon.com',
+      'https://itsatrap.life',
+      'https://www.itsatrap.life',
+    ];
+    
+    if (!origin || allowedOrigins.includes(origin)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Not allowed by CORS'));
+    }
+  },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: false,
