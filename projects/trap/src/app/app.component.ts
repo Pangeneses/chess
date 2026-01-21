@@ -27,12 +27,12 @@ export class AppComponent implements AfterViewInit {
 
   title = 'It\'s A Trap Life';
 
-  isEnter = true; // Start with enter screen
+  isEnter = true; 
   isVerify = false;
   isPassport = false;
   isLoaded = false;
 
-  private hasInitialized = false; // Track first initialization
+  private hasInitialized = false;
 
   constructor(
     private trapStateResetService: TrapStateResetService,
