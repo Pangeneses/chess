@@ -45,21 +45,15 @@ export class AppComponent implements AfterViewInit {
   landingSrc: string = environment.endpoints.reds.public + '/Debug.mp4';
 
   ngAfterViewInit(): void {
-    console.log('ngAfterViewInit called');
-    
     this.redsStateResetService.reset();
     this.userService.setCurrentUser(null);
+
+    this.router.navigate(['/'], { replaceUrl: true });
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
-        console.log('NavigationEnd:', event.url, 'hasInitialized:', this.hasInitialized, 'isLoaded:', this.isLoaded);
-
-        const currentUrl = event.urlAfterRedirects || event.url;
-
-        // Only reset to landing if navigating to root AND already initialized AND not currently loaded
-        if (currentUrl === '/' && this.hasInitialized && !this.isLoaded) {
-          console.log('RESETTING to landing screen');
+        if (event.url === '/' && this.hasInitialized && !this.isLoaded) {
           this.isLanding = true;
           this.isEnter = false;
           this.isPassport = false;
@@ -69,7 +63,6 @@ export class AppComponent implements AfterViewInit {
         }
       });
 
-    // Mark as initialized immediately
     this.hasInitialized = true;
   }
 
