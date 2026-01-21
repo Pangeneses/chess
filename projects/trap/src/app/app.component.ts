@@ -45,8 +45,6 @@ export class AppComponent implements AfterViewInit {
     this.trapStateResetService.reset();
     this.userService.setCurrentUser(null);
 
-    this.router.navigate(['/'], { replaceUrl: true });
-
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
