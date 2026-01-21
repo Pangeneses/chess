@@ -42,10 +42,11 @@
 
 .about-content {
   flex: 1;
-  padding: 5em;
+  padding-top: 8em;
   display: flex;
   flex-direction: column;
   gap: 0.5em;
+  text-align: justify;
   overflow-y: scroll;
   scrollbar-color: #544380 whitesmoke;
   background-color: whitesmoke;
