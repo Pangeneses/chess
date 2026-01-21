@@ -42,11 +42,11 @@
 
 .privacy-content {
   flex: 1;
-  padding-top: 7em;
+  padding: 3em;
   display: flex;
   flex-direction: column;
   gap: 0.5em;
-  text-align: justify;
+  text-align: left;
   overflow-y: scroll;
   scrollbar-color: #544380 whitesmoke;
   background-color: whitesmoke;
