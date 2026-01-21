@@ -46,7 +46,6 @@
   padding: 3em;
   display: flex;
   flex-direction: column;
-  gap: 1.5em;
   text-align: center;
   overflow-y: scroll;
   scrollbar-color: #544380 whitesmoke;
@@ -54,7 +53,8 @@
 }
 
 .about-content p {
-  height: 1.5em;
+  line-height: 1.5em;
+  margin-bottom: 1em;
   display: flex;
   justify-content: center;
   align-self: center;
