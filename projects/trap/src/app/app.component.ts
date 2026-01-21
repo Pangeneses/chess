@@ -39,7 +39,13 @@ export class AppComponent implements OnInit, AfterViewInit {
     private userService: UserService,
     private router: Router,
     private cdr: ChangeDetectorRef
-  ) { }
+  ) {     
+    
+    if (window.location.pathname !== '/') {
+      window.history.replaceState({}, '', '/');
+    }
+  
+  }
 
   ngOnInit() {
     this.router.navigate(['/']);
