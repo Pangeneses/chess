@@ -42,7 +42,6 @@ export class AppComponent implements AfterViewInit {
   ) { }
 
   ngAfterViewInit(): void {
-    console.log('ngAfterViewInit called');
     this.trapStateResetService.reset();
     this.userService.setCurrentUser(null);
 
