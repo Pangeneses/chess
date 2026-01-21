@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef, OnInit } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
@@ -19,7 +19,7 @@ import { environment } from '@kwe/environments/environment';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
-export class AppComponent implements AfterViewInit {
+export class AppComponent implements OnInit, AfterViewInit {
 
   IMAGE_REPO = environment.endpoints.trap.public;
 
@@ -40,6 +40,10 @@ export class AppComponent implements AfterViewInit {
     private router: Router,
     private cdr: ChangeDetectorRef
   ) { }
+
+  ngOnInit() {
+    this.router.navigate(['/']);
+  }
 
   ngAfterViewInit(): void {
     this.trapStateResetService.reset();
