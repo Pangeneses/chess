@@ -48,10 +48,7 @@ export class AppComponent implements AfterViewInit {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
-        console.log('NavigationEnd:', event.url, 'hasInitialized:', this.hasInitialized, 'isLoaded:', this.isLoaded);
-
         if (event.url === '/' && this.hasInitialized && !this.isLoaded) {
-          console.log('RESETTING to enter screen');
           this.isEnter = true;
           this.isVerify = false;
           this.isPassport = false;

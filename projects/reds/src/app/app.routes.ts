@@ -34,4 +34,5 @@ export const routes: Routes = [
   { path: 'areader', component: AReaderComponent },
   { path: 'anew', component: ANewComponent },
   { path: 'featured', component: FeaturedComponent },
+  { path: '**', redirectTo: '' }
 ];
