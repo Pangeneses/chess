@@ -12,14 +12,6 @@
   box-sizing: border-box;
 }
 
-.header-banner {
-  position: absolute;
-  overflow: hidden;
-  top: 15%;
-  left: 3%;
-  height: 60%;
-}
-
 .header-banner-backer {
   position: absolute;
   overflow: hidden;
@@ -28,6 +20,14 @@
   height: 30%;
   width: 100%;
   background-color: #544380;
+}
+
+.header-banner {
+  position: absolute;
+  overflow: hidden;
+  top: 15%;
+  left: 3%;
+  height: 60%;
 }
 
 .header-banner-img {
