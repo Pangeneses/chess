@@ -19,7 +19,7 @@ import { environment } from '@kwe/environments/environment';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
-export class AppComponent implements OnInit, AfterViewInit {
+export class AppComponent implements AfterViewInit {
 
   IMAGE_REPO = environment.endpoints.trap.public;
 
@@ -39,20 +39,13 @@ export class AppComponent implements OnInit, AfterViewInit {
     private userService: UserService,
     private router: Router,
     private cdr: ChangeDetectorRef
-  ) {     
-    if (window.location.pathname !== '/' && !sessionStorage.getItem('hasRedirected')) {
-      sessionStorage.setItem('hasRedirected', 'true');
-      window.location.href = '/';
-    }
-  }
-
-  ngOnInit() {
-    sessionStorage.removeItem('hasRedirected');
-  }
+  ) {}
 
   ngAfterViewInit(): void {
     this.trapStateResetService.reset();
     this.userService.setCurrentUser(null);
+
+    this.router.navigate(['/'], { replaceUrl: true });
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
