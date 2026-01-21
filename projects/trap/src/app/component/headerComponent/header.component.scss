@@ -21,9 +21,12 @@
 }
 
 .header-banner-backer {
+  position: absolute;
+  overflow: hidden;
   top: 30%;
   left: 0%;
   height: 30%;
+  background-color: #544380;
 }
 
 .header-banner-img {
