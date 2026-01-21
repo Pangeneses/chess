@@ -42,11 +42,11 @@
 
 .tos-content {
   flex: 1;
-  padding: 3em;
+  padding: 1.5em;
   display: flex;
   flex-direction: column;
   gap: 0.5em;
-  text-align: justify;
+  text-align: left;
   overflow-y: scroll;
   scrollbar-color: #544380 whitesmoke;
   background-color: whitesmoke;
@@ -54,6 +54,4 @@
 
 .tos-content p {
   display: flex;
-  justify-content: center;
-  align-self: center;
 }
