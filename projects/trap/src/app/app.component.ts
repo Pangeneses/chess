@@ -40,15 +40,14 @@ export class AppComponent implements OnInit, AfterViewInit {
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {     
-    
-    if (window.location.pathname !== '/') {
-      window.history.replaceState({}, '', '/');
+    if (window.location.pathname !== '/' && !sessionStorage.getItem('hasRedirected')) {
+      sessionStorage.setItem('hasRedirected', 'true');
+      window.location.href = '/';
     }
-  
   }
 
   ngOnInit() {
-    this.router.navigate(['/']);
+    sessionStorage.removeItem('hasRedirected');
   }
 
   ngAfterViewInit(): void {
