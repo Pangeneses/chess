@@ -1,8 +1,7 @@
-import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { PassportComponent } from '@kwe/component/passportComponent/passport.component'
 import { TrapStateResetService } from './services/trapStateResetService/trap.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
 
@@ -13,7 +12,6 @@ import { environment } from '@kwe/environments/environment';
 @Component({
   selector: 'app-root',
   imports: [
-    PassportComponent,
     RouterOutlet
   ],
   templateUrl: './app.component.html',
@@ -22,8 +20,6 @@ import { environment } from '@kwe/environments/environment';
 export class AppComponent implements AfterViewInit {
 
   IMAGE_REPO = environment.endpoints.trap.public;
-
-  PassportForm = PassportForm;
 
   title = 'It\'s A Trap Life';
 

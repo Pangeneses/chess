@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../headerComponent/header.component';
-import { FNavComponent } from '../fnavComponent/fnav.component';
 import { FooterComponent } from '../footerComponent/footer.component';
 
 import { ThreadService, Thread, EnumForumCategory } from '../../services/threadService/thread.service';
@@ -14,15 +13,14 @@ import { environment } from '@kwe/environments/environment';
   imports: [
     CommonModule,
     HeaderComponent,
-    FNavComponent,
     FooterComponent,
     RouterLink,
     RouterLinkActive,
   ],
-  templateUrl: './findex.component.html',
-  styleUrl: './findex.component.scss',
+  templateUrl: './videos.component.html',
+  styleUrl: './videos.component.scss',
 })
-export class FIndexComponent {
+export class VideosComponent {
 
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 

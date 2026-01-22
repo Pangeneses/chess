@@ -2,35 +2,15 @@ import { Routes } from '@angular/router';
 
 /*********** SITE **************/
 
-/************ HOME **************/
-import { HeadlinesComponent } from './component/headlinesComponent/headlines.component';
+/************ VIDEOS **************/
+import { VideosComponent } from './component/videosComponent/videos.component';
 
-/************ ADMIN **************/
-
-/************ USER **************/
-
-/************ FORUM **************/
-import { FIndexComponent } from './component/findexComponent/findex.component';
-import { FReaderComponent } from './component/freaderComponent/freader.component';
-import { FNewComponent } from './component/fnewComponent/fnew.component';
-
-/************ Journal **************/
-import { AIndexComponent } from './component/aindexComponent/aindex.component';
-import { AReaderComponent } from './component/areaderComponent/areader.component';
-import { ANewComponent } from './component/anewComponent/anew.component';
-
-/************ SHOP **************/
-import { FeaturedComponent } from './component/featuredComponent/featured.component';
+/************ STREAM **************/
+import { StreamComponent } from './component/streamComponent/stream.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/', pathMatch: 'full' },
-  { path: 'headlines', component: HeadlinesComponent },
-  { path: 'findex', component: FIndexComponent },
-  { path: 'freader', component: FReaderComponent },
-  { path: 'fnew', component: FNewComponent },
-  { path: 'aindex', component: AIndexComponent },
-  { path: 'areader', component: AReaderComponent },
-  { path: 'anew', component: ANewComponent },
-  { path: 'featured', component: FeaturedComponent },
+  { path: 'videos', component: VideosComponent },
+  { path: 'streams', component: StreamComponent },
   { path: '**', redirectTo: '' }
 ];
