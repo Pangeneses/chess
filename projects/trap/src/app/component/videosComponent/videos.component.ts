@@ -3,16 +3,18 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../headerComponent/header.component';
+import { FilterComponent } from '../filterComponent/filter.component';
 import { FooterComponent } from '../footerComponent/footer.component';
 
 import { ThreadService, Thread, EnumForumCategory } from '../../services/threadService/thread.service';
 import { environment } from '@kwe/environments/environment';
 
 @Component({
-  selector: 'app-component-findex',
+  selector: 'app-component-videos',
   imports: [
     CommonModule,
     HeaderComponent,
+    FilterComponent,
     FooterComponent,
     RouterLink,
     RouterLinkActive,
@@ -28,6 +30,7 @@ export class VideosComponent {
 
   isLoading = false;
   hasMore = true;
+
   readonly limit = 10;
 
   constructor(

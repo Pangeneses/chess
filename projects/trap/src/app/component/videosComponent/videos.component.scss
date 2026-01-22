@@ -1,4 +1,4 @@
-.findex-container {
+.videos-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-.findex-header {
+.videos-header {
   position: absolute;
   top: 0%;
   height: 30%;
@@ -20,7 +20,7 @@
   width: 100%;
 }
 
-.findex-nav {
+.videos-nav {
   position: absolute;
   top: 30%;
   height: 65%;
@@ -28,7 +28,7 @@
   width: 100%;
 }
 
-.findex-list-card {
+.videos-list-card {
   position: absolute;
   top: 30%;
   height: 61%;
@@ -41,7 +41,7 @@
   background-color: #544380;
 }
 
-.findex-list-new {
+.videos-list-new {
   flex: 0 0 3.5%;
   display: flex;
   align-items: center;
@@ -49,11 +49,11 @@
   background-color: whitesmoke;
 }
 
-.findex-list-new img {
+.videos-list-new img {
   width: 95%;
 }
 
-.findex-listed-container {
+.videos-listed-container {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -62,7 +62,7 @@
   scrollbar-color: #544380 whitesmoke;
 }
 
-.findex-thread-card {
+.videos-thread-card {
   flex: 1 0 auto;
   max-height: 11em;
   overflow: hidden;
@@ -149,7 +149,7 @@
   border-top: 1px solid black;
 }
 
-.findex-footer {
+.videos-footer {
   position: absolute;
   bottom: 0%;
   height: 5%;

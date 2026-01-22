@@ -1,25 +1,25 @@
-<div class="findex-container">
+<div class="videos-container">
 
-  <app-component-header class="findex-header"></app-component-header>
+  <app-component-header class="videos-header"></app-component-header>
 
-  <app-component-fnav
-    class="findex-nav"
+  <app-component-filter
+    class="videos-nav"
     (filtersChanged)="onFiltersChanged($event)">
-  </app-component-fnav>
+  </app-component-filter>
 
-  <div class="findex-list-card">
+  <div class="videos-list-card">
 
-    <div class="findex-list-new"
+    <div class="videos-list-new"
          [routerLink]="['/fnew']"
          routerLinkActive="active">
       <img src="/icons/save.svg" alt="New Thread" />
     </div>
 
-    <div class="findex-listed-container">
+    <div class="videos-listed-container">
 
       @for (thread of threadChunk; track threadTrackFN($index, thread)) {
 
-        <div class="findex-thread-card"
+        <div class="videos-thread-card"
              (click)="readThread(thread.ThreadID)">
 
           <div class="thread-content">
@@ -74,6 +74,6 @@
 
   </div>
 
-  <app-component-footer class="findex-footer"></app-component-footer>
+  <app-component-footer class="videos-footer"></app-component-footer>
 
 </div>
