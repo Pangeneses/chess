@@ -19,10 +19,8 @@
     }
 
     @if (isPassport) {
-    <lib-component-passport class="app-passport" (loggedIn)="onLogin()" [passportForm]="PassportForm.Login"
-        [isTabLogin]="true" [isTabForgot]="true" [isTabProfile]="true" [isTabJournal]="false" [isTabWallet]="false"
-        [isTabSettings]="false" [isTabUsers]="false" [isTabContact]="true" [isTabLogout]="true">
-    </lib-component-passport>
+        <div class="app-account-msg">Accounts To Be Added In The Future</div>
+        <button clas="app-account-login">LOGIN</button>
     }
 
     @if (isLoaded) {

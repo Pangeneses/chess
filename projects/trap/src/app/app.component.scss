@@ -72,12 +72,20 @@
   color: white;
 }
 
-.app-passport {
+.app-account-msg {
   position: absolute;
-  top: 15%;
-  height: 70%;
-  left: 35%;
-  width: 30%;
+  top: 40%;
+  line-height: 1.5em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.app-account-msg {
+  position: absolute;
+  top: 55%;
+  line-height: 1.5em;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .app-router{
