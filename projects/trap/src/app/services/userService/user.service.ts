@@ -54,7 +54,7 @@ export class UserService {
       }],
       UserPassword: ['', { 
         validators: [
-          Validators.pattern('^[a-zA-Z0-9!@#$%^&*()]+$'),
+          Validators.pattern('^[a-zA-Z0-9!@#$%^&*()+=._-]+$'),
           Validators.minLength(8),
           Validators.maxLength(30)
         ], 

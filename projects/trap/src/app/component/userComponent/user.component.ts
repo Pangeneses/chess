@@ -25,7 +25,6 @@ export class UserComponent implements OnInit {
 
   constructor(
     private userService: UserService,
-    private router: Router
   ) { }
 
   ngOnInit(): void {
@@ -67,7 +66,6 @@ export class UserComponent implements OnInit {
         if (response.success) {
           const userForm = this.userService.toForm(response.user);
           this.userService.setCurrentUser(userForm);
-          // Emit success to parent (app.component)
           this.loginSuccess.emit();
         } else {
           this.errorMessage = response.message || 'Login failed';
@@ -92,10 +90,8 @@ export class UserComponent implements OnInit {
     createRequest.subscribe({
       next: (response) => {
         if (response.success) {
-          // Auto-login after registration
           const userForm = this.userService.toForm(response.user);
           this.userService.setCurrentUser(userForm);
-          // Emit success to parent (app.component)
           this.loginSuccess.emit();
         } else {
           this.errorMessage = response.message || 'Registration failed';
