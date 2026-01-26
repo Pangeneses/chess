@@ -44,7 +44,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/v1', routes);
-app.use('/api/assets', avatarRoutes);
+app.use('/api/avatar', avatarRoutes);
 
 app.use('/assets', express.static('assets'));
 

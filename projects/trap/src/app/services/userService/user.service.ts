@@ -117,7 +117,7 @@ export class UserService {
     const formData = form.getRawValue();
     delete formData.ID;
 
-    return this.http.post<any>(`${this.endpoints.auth.baseV1}/user`, formData);
+    return this.http.post<any>(`${this.endpoints.feeds.baseV1}/user`, formData);
   }
 
   loginUser(form: FormGroup): Observable<any> | null {
@@ -128,7 +128,7 @@ export class UserService {
       UserPassword: form.get('UserPassword')?.value
     };
 
-    return this.http.post<any>(`${this.endpoints.auth.baseV1}/user/login`, payload);
+    return this.http.post<any>(`${this.endpoints.feeds.baseV1}/user/login`, payload);
   }
 
   updateUser(form: FormGroup): Observable<any> | null {
