@@ -72,12 +72,11 @@
   color: white;
 }
 
-.app-account-msg {
+.app-login {
   position: absolute;
-  top: 40%;
-  line-height: 1.5em;
-  left: 50%;
-  transform: translateX(-50%);
+  inset: 0;
+  height: 100%;
+  width: 100%;
 }
 
 .app-account-msg {

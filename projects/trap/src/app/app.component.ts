@@ -5,11 +5,14 @@ import { filter } from 'rxjs';
 import { TrapStateResetService } from './services/trapStateResetService/trap.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
 
+import { UserComponent } from './component/userComponent/user.component';
+
 import { environment } from '@kwe/environments/environment';
 
 @Component({
   selector: 'app-root',
   imports: [
+    UserComponent,
     RouterOutlet
   ],
   templateUrl: './app.component.html',
@@ -23,7 +26,7 @@ export class AppComponent implements AfterViewInit {
 
   isEnter = true; 
   isVerify = false;
-  isPassport = false;
+  isLogin = false;
   isLoaded = false;
 
   private hasInitialized = false;
@@ -47,7 +50,7 @@ export class AppComponent implements AfterViewInit {
         if (event.url === '/' && this.hasInitialized && !this.isLoaded) {
           this.isEnter = true;
           this.isVerify = false;
-          this.isPassport = false;
+          this.isLogin = false;
           this.isLoaded = false;
           this.userService.setCurrentUser(null);
           this.cdr.detectChanges();
@@ -60,7 +63,7 @@ export class AppComponent implements AfterViewInit {
   onEnter(): void {
     this.isEnter = false;
     this.isVerify = true;
-    this.isPassport = false;
+    this.isLogin = false;
     this.isLoaded = false;
     this.cdr.detectChanges();
   }
@@ -69,7 +72,7 @@ export class AppComponent implements AfterViewInit {
     if (isAdult) {
       this.isEnter = false;
       this.isVerify = false;
-      this.isPassport = true;
+      this.isLogin = true;
       this.isLoaded = false;
       localStorage.setItem('ageVerified', 'true');
       this.cdr.detectChanges();
@@ -81,7 +84,7 @@ export class AppComponent implements AfterViewInit {
   onLogin(): void {
     this.isEnter = false;
     this.isVerify = false;
-    this.isPassport = false;
+    this.isLogin = false;
     this.isLoaded = true;
     this.router.navigate(['/headlines']);
     this.cdr.detectChanges();

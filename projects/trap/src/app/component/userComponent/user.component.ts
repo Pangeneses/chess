@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { ReactiveFormsModule, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -15,6 +15,8 @@ import { UserService } from 'src/app/services/userService/user.service';
   styleUrls: ['./user.component.scss']
 })
 export class UserComponent implements OnInit {
+
+  @Output() loginSuccess = new EventEmitter<void>();
 
   userForm!: FormGroup;
   isLoginMode = true;
@@ -65,11 +67,12 @@ export class UserComponent implements OnInit {
         if (response.success) {
           const userForm = this.userService.toForm(response.user);
           this.userService.setCurrentUser(userForm);
-          this.router.navigate(['/dashboard']);
+          // Emit success to parent (app.component)
+          this.loginSuccess.emit();
         } else {
           this.errorMessage = response.message || 'Login failed';
+          this.isLoading = false;
         }
-        this.isLoading = false;
       },
       error: (error) => {
         this.errorMessage = error.error?.message || 'Login failed. Please try again.';
@@ -92,11 +95,12 @@ export class UserComponent implements OnInit {
           // Auto-login after registration
           const userForm = this.userService.toForm(response.user);
           this.userService.setCurrentUser(userForm);
-          this.router.navigate(['/dashboard']);
+          // Emit success to parent (app.component)
+          this.loginSuccess.emit();
         } else {
           this.errorMessage = response.message || 'Registration failed';
+          this.isLoading = false;
         }
-        this.isLoading = false;
       },
       error: (error) => {
         this.errorMessage = error.error?.message || 'Registration failed. Please try again.';

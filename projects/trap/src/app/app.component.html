@@ -1,30 +1,27 @@
 <div class="app-container">
 
     @if (isEnter) {
-    <img class="app-landing" src="{{IMAGE_REPO}}/trap.svg" (click)="onEnter()" />
+      <img class="app-landing" src="{{IMAGE_REPO}}/trap.svg" (click)="onEnter()" />
     }
 
     @if (isVerify) {
-    <div class="app-age-gate">
+      <div class="app-age-gate">
         <img class="app-verify" src="{{IMAGE_REPO}}/verify.svg" />
         <div class="app-age-gate-title">Adult Content Warning</div>
         <div class="app-age-gate-text">This site contains adult content. You must be 18 years or older to enter.</div>
         <div class="app-age-gate-buttons">
-            <button class="app-age-gate-button app-age-gate-button-enter" (click)="onAgeVerified(true)">I am
-                18+</button>
-            <button class="app-age-gate-button app-age-gate-button-exit" (click)="onAgeVerified(false)">I am not
-                18+</button>
+          <button class="app-age-gate-button app-age-gate-button-enter" (click)="onAgeVerified(true)">I am 18+</button>
+          <button class="app-age-gate-button app-age-gate-button-exit" (click)="onAgeVerified(false)">I am not 18+</button>
         </div>
-    </div>
+      </div>
     }
 
-    @if (isPassport) {
-        <div class="app-account-msg">Accounts To Be Added In The Future</div>
-        <button clas="app-account-login">LOGIN</button>
+    @if (isLogin) {
+      <app-component-user class="app-login" (loginSuccess)="onLogin()"/>
     }
 
     @if (isLoaded) {
-    <router-outlet class="app-router"></router-outlet>
+      <router-outlet class="app-router"></router-outlet>
     }
 
 </div>
