@@ -54,7 +54,7 @@ export class UserService {
       }],
       UserPassword: ['', { 
         validators: [
-          Validators.pattern('^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[!@#$%^&*()+=._\\-]).{8,}$'),
+          Validators.pattern('^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,}$'),
           Validators.minLength(8),
           Validators.maxLength(30)
         ], 
@@ -62,7 +62,7 @@ export class UserService {
       }],
       UserReEnter: ['', { 
         validators: [
-          Validators.pattern('^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[!@#$%^&*()+=._\\-]).{8,}$'),
+          Validators.pattern('^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,}$'),
           Validators.minLength(8),
           Validators.maxLength(30)
         ], 
