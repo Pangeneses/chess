@@ -1,161 +1,153 @@
 const mongoose = require('mongoose');
 const path = require('path');
 
-const ArticleModel = require('../models/articles.model');
+const VideoModel = require('../models/video.model');
+const PerformerModel = require('../models/performer.model');
 const sanitizers = require('../services/sanitizer.service');
 
-
-const UserModel = require('../models/users.model');
-    
-const JournalModel = require('../models/journal.models');
-
-const he = require('he');
-
 /* =========================================================
-   CREATE ARTICLE
+   CREATE VIDEO
    ========================================================= */
-const newArticle = async (req, res) => {
+const newVideo = async (req, res) => {
   try {
     const {
-      ArticleUserID,
-      ArticleTitle,
-      ArticleBody,
-      ArticleCategory,
-      ArticleHashtags,
-      ArticleVisibility
+      VideoPerformerID,
+      VideoTitle,
+      VideoAccessTier,
+      VideoCategory,
+      VideoHashtags,
+      VideoFile,
+      VideoVisibility
     } = req.body;
 
-    if (!ArticleUserID || !mongoose.Types.ObjectId.isValid(ArticleUserID)) {
-      return res.status(400).json({ error: 'Invalid User ID.' });
+    if (!VideoPerformerID || !mongoose.Types.ObjectId.isValid(VideoPerformerID)) {
+      return res.status(400).json({ error: 'Invalid Performer ID.' });
     }
 
-    const user = await UserModel.findById(ArticleUserID)
-      .select('UserName')
+    const performer = await PerformerModel.findById(VideoPerformerID)
+      .select('PerformerTag')
       .lean();
 
-    if (!user) {
-      return res.status(404).json({ error: 'User not found.' });
+    if (!performer) {
+      return res.status(404).json({ error: 'Performer not found.' });
     }
 
-    sanitizers.validateHashtags(ArticleHashtags || []);
+    sanitizers.validateHashtags(VideoHashtags || []);
 
-    const cleanedCategory = ArticleCategory.replace(/[\s_]/g, '');
+    const cleanedCategory = VideoCategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
 
-    const cleanedBody = sanitizers.sanitizeBodyFull(ArticleBody);
-    const charCount = he.decode(cleanedBody.replace(/<[^>]*>/g, '')).trim().length;
-
-    if (charCount < 500) {
-      return res.status(400).json({ error: 'Article must be at least 500 characters.' });
-    }
-
-    const article = await new ArticleModel({
-      ArticleUserID: new mongoose.Types.ObjectId(ArticleUserID),
-      ArticleTitle,
-      ArticleBody: cleanedBody,
-      ArticleCategory: cleanedCategory,
-      ArticleHashtags,
-      ArticleVisibility
+    const video = await new VideoModel({
+      VideoPerformerID: new mongoose.Types.ObjectId(VideoPerformerID),
+      VideoTitle,
+      VideoAccessTier,
+      VideoCategory: cleanedCategory,
+      VideoHashtags,
+      VideoFile,
+      VideoVisibility
     }).save();
 
     return res.status(201).json({
-      message: 'Article created',
-      Article: {
-        ...article.toObject(),
-        ArticleID: article._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
-        ArticleUserName: user.UserName,
+      message: 'Video created',
+      Video: {
+        ...video.toObject(),
+        VideoID: video._id.toString(),
+        VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
+        VideoPerformerTag: performer.PerformerTag,
       }
     });
 
   } catch (err) {
-    console.error('Create article failed:', err);
+    console.error('Create video failed:', err);
     return res.status(500).json({ error: 'Internal server error' });
   }
 };
 
 /* =========================================================
-   GET SINGLE ARTICLE
+   GET SINGLE VIDEO
    ========================================================= */
-const getArticle = async (req, res) => {
+const getVideo = async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: 'Invalid Article ID' });
+    return res.status(400).json({ error: 'Invalid Video ID' });
   }
 
   try {
-    const article = await ArticleModel.findById(id).lean();
+    const video = await VideoModel.findById(id).lean();
 
-    if (!article) {
-      return res.status(404).json({ error: 'Article not found' });
+    if (!video) {
+      return res.status(404).json({ error: 'Video not found' });
     }
 
-    // Fetch user data
-    const user = await UserModel.findById(article.ArticleUserID)
-      .select('UserName')
-      .lean();
-
-    // Fetch journal data
-    const journal = await JournalModel.findOne({ UserID: article.ArticleUserID })
-      .select('JournalDesc JournalBanner')
+    // Fetch performer data
+    const performer = await PerformerModel.findById(video.VideoPerformerID)
+      .select('PerformerTag PerformerBio PerformerAvatar')
       .lean();
 
     return res.status(200).json({
-      Article: {
-        ...article,
-        ArticleID: article._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
-        ArticleUserName: user?.UserName,
-        ArticleJournalDesc: journal?.JournalDesc,
-        ArticleJournalBanner: journal?.JournalBanner
+      Video: {
+        ...video,
+        VideoID: video._id.toString(),
+        VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
+        VideoPerformerTag: performer?.PerformerTag,
+        VideoPerformerBio: performer?.PerformerBio,
+        VideoPerformerAvatar: performer?.PerformerAvatar
       }
     });
 
   } catch (err) {
-    console.error('Fetch article failed:', err);
-    return res.status(500).json({ error: 'Failed to fetch article' });
+    console.error('Fetch video failed:', err);
+    return res.status(500).json({ error: 'Failed to fetch video' });
   }
 };
 
 /* =========================================================
-   GET ARTICLE CHUNK
+   GET VIDEO CHUNK
    ========================================================= */
-const getArticleChunk = async (req, res) => {
+const getVideoChunk = async (req, res) => {
   try {
     let {
       limit,
       lastID,
       direction = 'down',
-      ArticleUserID,
-      ArticleCategory,
-      ArticleHashtags,
-      ArticleFrom,
-      ArticleTo
+      VideoPerformerID,
+      VideoCategory,
+      VideoHashtags,
+      VideoAccessTier,
+      VideoFrom,
+      VideoTo
     } = req.query;
 
     const filter = {};
 
-    if (typeof ArticleUserID === 'string' && mongoose.Types.ObjectId.isValid(ArticleUserID)) {
-      filter.ArticleUserID = new mongoose.Types.ObjectId(ArticleUserID);
+    if (typeof VideoPerformerID === 'string' && mongoose.Types.ObjectId.isValid(VideoPerformerID)) {
+      filter.VideoPerformerID = new mongoose.Types.ObjectId(VideoPerformerID);
     }
 
-    if (typeof ArticleCategory === 'string' && ArticleCategory.trim() && ArticleCategory !== 'Unspecified') {
-      filter.ArticleCategory = ArticleCategory.replace(/[\s_]/g, '');
+    if (typeof VideoCategory === 'string' && VideoCategory.trim() && VideoCategory !== 'Unspecified') {
+      filter.VideoCategory = VideoCategory.replace(/[\s_]/g, '');
     }
 
-    if (typeof ArticleHashtags === 'string') {
-      ArticleHashtags = [ArticleHashtags];
+    if (typeof VideoHashtags === 'string') {
+      VideoHashtags = [VideoHashtags];
     }
 
-    if (Array.isArray(ArticleHashtags) && ArticleHashtags.length) {
-      filter.ArticleHashtags = { $in: ArticleHashtags };
+    if (Array.isArray(VideoHashtags) && VideoHashtags.length) {
+      filter.VideoHashtags = { $in: VideoHashtags };
     }
 
-    if (ArticleFrom && ArticleTo) {
-      filter.ArticleDate = {
-        $gte: new Date(ArticleFrom),
-        $lte: new Date(ArticleTo)
+    if (VideoAccessTier !== undefined) {
+      const tier = parseInt(VideoAccessTier);
+      if (!isNaN(tier) && tier >= 0 && tier <= 6) {
+        filter.VideoAccessTier = tier;
+      }
+    }
+
+    if (VideoFrom && VideoTo) {
+      filter.VideoDate = {
+        $gte: new Date(VideoFrom),
+        $lte: new Date(VideoTo)
       };
     }
 
@@ -166,147 +158,128 @@ const getArticleChunk = async (req, res) => {
       filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
     }
 
-    const articles = await ArticleModel.find(filter)
+    const videos = await VideoModel.find(filter)
       .sort({ _id: sortOrder })
       .limit(chunkLimit)
       .lean();
 
-    const userIds = [...new Set(articles.map(a => a.ArticleUserID.toString()))];
+    const performerIds = [...new Set(videos.map(v => v.VideoPerformerID.toString()))];
 
-    const users = await UserModel.find({ _id: { $in: userIds } })
-      .select('UserName')
+    const performers = await PerformerModel.find({ _id: { $in: performerIds } })
+      .select('PerformerTag PerformerBio PerformerAvatar')
       .lean();
 
-    const userMap = Object.fromEntries(
-      users.map(u => [u._id.toString(), u])
-    );
-
-    const journals = await JournalModel.find({ UserID: { $in: userIds } })
-      .select('UserID JournalDesc JournalBanner')
-      .lean();
-
-    const journalMap = Object.fromEntries(
-      journals.map(j => [j.UserID.toString(), j])
+    const performerMap = Object.fromEntries(
+      performers.map(p => [p._id.toString(), p])
     );
 
     return res.status(200).json({
-      Articles: articles.map(a => ({
-        ...a,
-        ArticleID: a._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),
-        ArticleUserName: userMap[a.ArticleUserID.toString()]?.UserName,
-        ArticleJournalDesc: journalMap[a.ArticleUserID.toString()]?.JournalDesc,
-        ArticleJournalBanner: journalMap[a.ArticleUserID.toString()]?.JournalBanner
+      Videos: videos.map(v => ({
+        ...v,
+        VideoID: v._id.toString(),
+        VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(v.VideoCategory),
+        VideoPerformerTag: performerMap[v.VideoPerformerID.toString()]?.PerformerTag,
+        VideoPerformerBio: performerMap[v.VideoPerformerID.toString()]?.PerformerBio,
+        VideoPerformerAvatar: performerMap[v.VideoPerformerID.toString()]?.PerformerAvatar
       }))
     });
 
   } catch (err) {
     console.error('Chunk fetch failed:', err);
-    return res.status(500).json({ error: 'Failed to fetch article chunk' });
+    return res.status(500).json({ error: 'Failed to fetch video chunk' });
   }
 };
 
 /* =========================================================
    UPDATE / PATCH
    ========================================================= */
-const updateArticleInternal = async (req, res) => {
+const updateVideoInternal = async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: 'Invalid article ID' });
+    return res.status(400).json({ error: 'Invalid video ID' });
   }
 
   try {
     const updates = { ...req.body };
 
-    sanitizers.validateHashtags(updates.ArticleHashtags || []);
+    sanitizers.validateHashtags(updates.VideoHashtags || []);
 
-    if (updates.ArticleCategory) {
-      sanitizers.validateCategory(updates.ArticleCategory);
+    if (updates.VideoCategory) {
+      sanitizers.validateCategory(updates.VideoCategory);
     }
 
-    if (updates.ArticleJournalBanner) {
-      sanitizers.validateImageFilename(updates.ArticleJournalBanner);
-    }
-
-    if (updates.ArticleBody) {
-      const cleaned = sanitizers.sanitizeBodyFull(updates.ArticleBody);
-      const len = he.decode(cleaned.replace(/<[^>]*>/g, '')).trim().length;
-      if (len < 500) {
-        return res.status(400).json({ error: 'Article must be at least 500 characters.' });
+    if (updates.VideoFile) {
+      // Validate video filename format
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4)$/.test(updates.VideoFile)) {
+        return res.status(400).json({ error: 'Invalid video filename format.' });
       }
-      updates.ArticleBody = cleaned;
     }
 
-    const updated = await ArticleModel.findByIdAndUpdate(id, updates, {
+    const updated = await VideoModel.findByIdAndUpdate(id, updates, {
       new: true,
       runValidators: true
     });
 
     if (!updated) {
-      return res.status(404).json({ error: 'Article not found' });
+      return res.status(404).json({ error: 'Video not found' });
     }
 
-    // Fetch user data
-    const user = await UserModel.findById(updated.ArticleUserID)
-      .select('UserName')
-      .lean();
-
-    // Fetch journal data
-    const journal = await JournalModel.findOne({ UserID: updated.ArticleUserID })
-      .select('UserID JournalDesc JournalBanner')
+    // Fetch performer data
+    const performer = await PerformerModel.findById(updated.VideoPerformerID)
+      .select('PerformerTag PerformerBio PerformerAvatar')
       .lean();
 
     return res.status(200).json({
-      message: 'Article updated',
-      Article: {
+      message: 'Video updated',
+      Video: {
         ...updated.toObject(),
-        ArticleID: updated._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ArticleCategory),
-        ArticleUserName: user?.UserName,
-        ArticleJournalDesc: journal?.JournalDesc,
-        ArticleJournalBanner: journal?.JournalBanner
+        VideoID: updated._id.toString(),
+        VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.VideoCategory),
+        VideoPerformerTag: performer?.PerformerTag,
+        VideoPerformerBio: performer?.PerformerBio,
+        VideoPerformerAvatar: performer?.PerformerAvatar
       }
     });
 
   } catch (err) {
     console.error('Update failed:', err);
-    return res.status(500).json({ error: 'Failed to update article' });
+    return res.status(500).json({ error: 'Failed to update video' });
   }
 };
 
-const putArticle = updateArticleInternal;
-const patchArticle = updateArticleInternal;
+const putVideo = updateVideoInternal;
+const patchVideo = updateVideoInternal;
 
 /* =========================================================
    DELETE
    ========================================================= */
-const deleteArticle = async (req, res) => {
+const deleteVideo = async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: 'Invalid article ID' });
+    return res.status(400).json({ error: 'Invalid video ID' });
   }
 
   try {
-    const deleted = await ArticleModel.findByIdAndDelete(id);
+    const deleted = await VideoModel.findByIdAndDelete(id);
 
     if (!deleted) {
-      return res.status(404).json({ error: 'Article not found' });
+      return res.status(404).json({ error: 'Video not found' });
     }
 
-    return res.status(200).json({ message: 'Article deleted successfully' });
+    return res.status(200).json({ message: 'Video deleted successfully' });
   } catch (err) {
     console.error('Delete failed:', err);
-    return res.status(500).json({ error: 'Failed to delete article' });
+    return res.status(500).json({ error: 'Failed to delete video' });
   }
 };
 
 module.exports = {
-  newArticle,
-  getArticle,
-  getArticleChunk,
-  putArticle,
-  patchArticle,
-  deleteArticle
+  newVideo,
+  getVideo,
+  getVideoChunk,
+  putVideo,
+  patchVideo,
+  deleteVideo
 };

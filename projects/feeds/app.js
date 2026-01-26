@@ -12,8 +12,6 @@ const app = express();
 app.use(cors({
   origin: [
     'http://localhost:4500',
-    'https://pangeneses.com',
-    'https://www.pangeneses.com',
     'https://houseofreddragon.com',
     'https://www.houseofreddragon.com',
     'https://itsatrap.life',
