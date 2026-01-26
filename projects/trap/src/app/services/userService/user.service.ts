@@ -34,39 +34,39 @@ export class UserService {
 
     return fb.group({
       ID: [''],
-      UserName: ['', { 
+      UserName: ['', {
         validators: [
-          Validators.required, 
-          Validators.pattern('^[a-zA-Z0-9_]+$'), 
+          Validators.required,
+          Validators.pattern('^[a-zA-Z0-9_]+$'),
           Validators.minLength(3),
           Validators.maxLength(50)
-        ], 
-        updateOn: 'blur' 
+        ],
+        updateOn: 'blur'
       }],
-      UserEmail: ['', { 
-        validators: [Validators.email], 
-        updateOn: 'blur' 
+      UserEmail: ['', {
+        validators: [Validators.email],
+        updateOn: 'blur'
       }],
       UserCreated: [''],
       UserSubscriptionToken: [''],
-      UserSubscriptionTier: [0, { 
-        validators: [Validators.min(0), Validators.max(6)] 
+      UserSubscriptionTier: [0, {
+        validators: [Validators.min(0), Validators.max(6)]
       }],
-      UserPassword: ['', { 
+      UserPassword: ['', {
         validators: [
-          Validators.pattern('^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,}$'),
+          this.passwordValidator,
           Validators.minLength(8),
           Validators.maxLength(30)
-        ], 
-        updateOn: 'blur' 
+        ],
+        updateOn: 'blur'
       }],
-      UserReEnter: ['', { 
+      UserReEnter: ['', {
         validators: [
-          Validators.pattern('^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,}$'),
+          this.passwordValidator,
           Validators.minLength(8),
           Validators.maxLength(30)
-        ], 
-        updateOn: 'blur' 
+        ],
+        updateOn: 'blur'
       }],
     });
   }
@@ -136,10 +136,10 @@ export class UserService {
 
     const { ID, ...payload } = form.getRawValue();
 
-    if (!payload.UserPassword || 
-        payload.UserPassword.trim() === '' || 
-        !payload.UserReEnter || 
-        payload.UserReEnter.trim() === '') {
+    if (!payload.UserPassword ||
+      payload.UserPassword.trim() === '' ||
+      !payload.UserReEnter ||
+      payload.UserReEnter.trim() === '') {
       delete payload.UserPassword;
       delete payload.UserReEnter;
     }
@@ -220,5 +220,20 @@ export class UserService {
     }
 
     return true;
+  }
+
+  private passwordValidator(control: any): { [key: string]: any } | null {
+    const value = control.value;
+    if (!value) return null;
+
+    const hasLetter = /[a-zA-Z]/.test(value);
+    const hasNumber = /[0-9]/.test(value);
+    const hasSpecial = /[^a-zA-Z0-9]/.test(value);
+
+    if (!hasLetter || !hasNumber || !hasSpecial) {
+      return { 'passwordStrength': true };
+    }
+
+    return null;
   }
 }

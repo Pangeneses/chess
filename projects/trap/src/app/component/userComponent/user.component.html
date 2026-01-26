@@ -62,7 +62,7 @@
                     @if (userPassword?.errors?.['minlength']) {
                     <span>Password must be at least 8 characters</span>
                     }
-                    @if (userPassword?.errors?.['pattern']) {
+                    @if (userPassword?.errors?.['passwordStrength']) {
                     <span>Password must contain letters, numbers, and special characters</span>
                     }
                 </div>
@@ -76,8 +76,8 @@
                     autocomplete="current-password" [class.invalid]="userReEnter?.invalid && userReEnter?.touched" />
                 @if (userReEnter?.invalid && userReEnter?.touched) {
                 <div class="error">
-                    @if (userReEnter?.errors?.['required']) {
-                    <span>Please confirm your password</span>
+                    @if (userPassword !== userReEnter) {
+                    <span>Passwords must match</span>
                     }
                 </div>
                 }
