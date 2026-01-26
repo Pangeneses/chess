@@ -5,7 +5,7 @@ const cors = require("cors");
 const connectDB = require('./db');
 
 const routes = require('./routes');
-const imageRoutes = require('./routes/images.routes');
+const avatarRoutes = require('./routes/avatar.routes');
 
 const app = express();
 
@@ -44,7 +44,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/v1', routes);
-app.use('/api/assets', imageRoutes);
+app.use('/api/assets', avatarRoutes);
 
 app.use('/assets', express.static('assets'));
 
