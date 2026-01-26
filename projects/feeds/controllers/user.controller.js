@@ -49,7 +49,7 @@ const newUser = async (req, res) => {
         const newUserDoc = new UserModel({
             UserName: req.body.UserName,
             UserEmail: req.body.UserEmail,
-            UserPassword: hashedPassword,
+            UserPassword: formData.UserPassword,
             UserSubscriptionTier: 0
         });
         await newUserDoc.save();
