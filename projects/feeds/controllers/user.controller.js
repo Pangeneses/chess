@@ -24,7 +24,6 @@ const newUser = async (req, res) => {
             });
         }
 
-        // Username uniqueness check
         const existing = await UserModel.findOne({ UserName: formData.UserName }).lean();
         if (existing) {
             return res.status(409).json({
@@ -33,7 +32,6 @@ const newUser = async (req, res) => {
             });
         }
 
-        // Email uniqueness check (if provided)
         if (formData.UserEmail) {
             const existingEmail = await UserModel.findOne({ UserEmail: formData.UserEmail }).lean();
             if (existingEmail) {
@@ -44,12 +42,16 @@ const newUser = async (req, res) => {
             }
         }
 
-        // Hash password
         const salt = await bcrypt.genSalt(10);
         formData.UserPassword = await bcrypt.hash(formData.UserPassword, salt);
         formData.UserReEnter = formData.UserPassword;
 
-        const newUserDoc = new UserModel(formData);
+        const newUserDoc = new UserModel({
+            UserName: req.body.UserName,
+            UserEmail: req.body.UserEmail,
+            UserPassword: hashedPassword,
+            UserSubscriptionTier: 0
+        });
         await newUserDoc.save();
 
         const userObj = newUserDoc.toObject();
@@ -127,11 +129,11 @@ const getUserByID = async (req, res) => {
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
-        
+
         // Remove sensitive data
         delete user.UserPassword;
         delete user.UserReEnter;
-        
+
         res.status(200).json(user);
     } catch (err) {
         console.error('Failed to get user by ID:', err);
@@ -208,21 +210,21 @@ const deleteUser = async (req, res) => {
         const deleted = await UserModel.findByIdAndDelete(id);
 
         if (!deleted) {
-            return res.status(404).json({ 
+            return res.status(404).json({
                 success: false,
-                message: 'User not found' 
+                message: 'User not found'
             });
         }
 
-        return res.status(200).json({ 
+        return res.status(200).json({
             success: true,
-            message: 'User deleted successfully' 
+            message: 'User deleted successfully'
         });
     } catch (err) {
         console.error('Delete failed:', err);
-        res.status(500).json({ 
+        res.status(500).json({
             success: false,
-            message: 'Failed to delete user' 
+            message: 'Failed to delete user'
         });
     }
 };

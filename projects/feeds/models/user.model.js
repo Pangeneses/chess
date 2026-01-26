@@ -58,25 +58,7 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: [true, 'User requires password.'],
         minlength: 8,
-        maxlength: 100, // Bcrypt hash length
-        validate: {
-            validator: function(v) {
-                return /^[a-zA-Z0-9!@#$%^&*()]+$/.test(v);
-            },
-            message: props => `User invalid password char a-z A-Z 0-9 !@#$%^&*().`
-        }
-    },
-    UserReEnter: {
-        type: String,
-        required: [true, 'User required to re-enter password.'],
-        minlength: 8,
-        maxlength: 100,
-        validate: {
-            validator: function(v) {
-                return /^[a-zA-Z0-9!@#$%^&*()]+$/.test(v);
-            },
-            message: props => `User invalid password char a-z A-Z 0-9 !@#$%^&*().`
-        }
+        maxlength: 100
     }
 });
 
