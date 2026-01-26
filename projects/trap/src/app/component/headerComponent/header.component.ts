@@ -68,7 +68,7 @@ export class HeaderComponent implements OnInit {
 
   onNavigate001(): void {
 
-    this.router.navigate(['/findex']);
+    this.router.navigate(['/videos']);
 
     this.isHome = false;
 
@@ -76,7 +76,7 @@ export class HeaderComponent implements OnInit {
 
   onNavigate002(): void {
 
-    this.router.navigate(['/aindex']);
+    this.router.navigate(['/stream']);
 
     this.isHome = false;
 
@@ -84,7 +84,7 @@ export class HeaderComponent implements OnInit {
 
   onNavigate003(): void {
 
-    window.location.href = 'https://reddragonsociety.com';
+    window.location.href = 'https://houseofreddragon.com';
 
     this.isHome = false;
 

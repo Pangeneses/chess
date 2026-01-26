@@ -84,7 +84,7 @@ export class HeaderComponent implements OnInit {
 
   onNavigate003(): void {
 
-    window.location.href = 'https://reddragonsociety.com';
+    window.location.href = 'https://houseofreddragon.com';
 
     this.isHome = false;
 

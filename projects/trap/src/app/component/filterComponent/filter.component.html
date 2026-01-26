@@ -6,28 +6,30 @@
   <div class="filter-card">
 
     <!-- Category Dropdown -->
-    <select class="filter-category" [(ngModel)]="selectedCategory" (change)="fetchThreads()">
-
+    <select class="filter-category" [(ngModel)]="selectedCategory" (change)="fetchContent()">
       @for (category of categoryOptions; track categoryTrackFN($index, category)) {
-
-      <option [value]="category.value">
-        {{ category.label }}
-      </option>
-
+        <option [value]="category.value">
+          {{ category.label }}
+        </option>
       } @empty {
-
-      <option disabled>Unspecified</option>
-
+        <option disabled>Unspecified</option>
       }
-
     </select>
 
     <!-- Hashtag Input -->
-    <input class="filter-hashtags" type="text" [(ngModel)]="hashtags" (input)="formatHashtags()"
-      placeholder="#hashtags" />
+    <input 
+      class="filter-hashtags" 
+      type="text" 
+      [(ngModel)]="hashtags" 
+      (input)="formatHashtags()"
+      placeholder="#hashtags" 
+    />
 
-    <!-- User Regex -->
-    <lib-component-users class="filter-user-selection" (userSelected)="onSelectedUserChange($event)" />
+    <!-- Performer Selection -->
+    <app-component-content 
+      class="filter-performer-selection" 
+      (performerSelected)="onSelectedPerformerChange($event)" 
+    />
 
   </div>
 

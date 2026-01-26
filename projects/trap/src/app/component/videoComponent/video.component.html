@@ -1,0 +1,68 @@
+<div class="videos-container">
+
+  <app-component-header class="videos-header"></app-component-header>
+
+  <app-component-filter
+    class="videos-nav"
+    (filtersChanged)="onFiltersChanged($event)">
+  </app-component-filter>
+
+  <div class="videos-list-card">
+
+    <div class="videos-listed-container">
+
+      @for (video of videoChunk; track videoTrackFN($index, video)) {
+
+        <div class="videos-video-card" (click)="viewVideo(video.VideoID)">
+
+          <div class="video-content">
+
+            <div class="video-title"
+                 [innerHTML]="CleanNBSP(video.VideoTitle)">
+            </div>
+
+            <div class="video-footer">
+
+              <div class="video-performer-name">
+                {{ video.VideoPerformerTag }}
+              </div>
+
+              <div class="video-date">
+                {{ video.VideoDate.slice(0, 10) }}
+              </div>
+
+              <div class="video-category">
+                {{ video.VideoCategory }}
+              </div>
+
+            </div>
+
+            <div class="video-hashtags">
+              {{ video.VideoHashtags.join(' ') }}
+            </div>
+
+          </div>
+
+          <div class="video-avatar">
+            <img
+              [src]="AVATAR_REPO + '/' + video.VideoPerformerAvatar"
+              alt="Performer Avatar" />
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <div class="videos-video-card">
+          <div class="video-title">No videos found.</div>
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+  <app-component-footer class="videos-footer"></app-component-footer>
+
+</div>

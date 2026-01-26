@@ -109,8 +109,7 @@ const UserSchema = new mongoose.Schema(
       type: Date,
       default: Date.now
     }
-  },
-  { collection: 'usermodels' }
+  }
 );
 
-module.exports = mongoose.model('User', UserSchema);
+module.exports = mongoose.model('UserModel', UserSchema);

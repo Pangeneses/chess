@@ -2,15 +2,23 @@ import { Component, EventEmitter, Output, OnInit, ViewEncapsulation } from '@ang
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 import { CalendarComponent } from '@kwe/component/calendarComponent/calendar.component';
-import { UsersComponent } from '@kwe/component/usersComponent/users.component';
+import { ContentComponent } from '../contentComponent/content.component';
 
-import { EnumForumCategory } from '../../services/threadService/thread.service';
+import { EnumCategory } from 'src/types/catagoryTypes/catagory.types';
+
+export interface ContentFilters {
+  Category?: EnumCategory;
+  Hashtags?: string[];
+  PerformerID?: string;
+  From?: string;
+  To?: string;
+}
 
 @Component({
   selector: 'app-component-filter',
   imports: [
     CalendarComponent,
-    UsersComponent,
+    ContentComponent,
     ReactiveFormsModule,
     FormsModule,
   ],
@@ -20,35 +28,26 @@ import { EnumForumCategory } from '../../services/threadService/thread.service';
 })
 export class FilterComponent implements OnInit {
 
-  @Output() filtersChanged = new EventEmitter<{
-    ThreadCategory?: EnumForumCategory;
-    ThreadHashtags?: string[];
-    ThreadUserID?: string;
-    ThreadFrom?: string;
-    ThreadTo?: string;
-  }>();
+  @Output() filtersChanged = new EventEmitter<ContentFilters>();
 
   constructor() { }
 
   ngOnInit() { }
 
-  EnumForumCategory = EnumForumCategory;
-  categoryOptions = Object.values(EnumForumCategory).map((value) => ({
+  EnumCategory = EnumCategory;
+  categoryOptions = Object.values(EnumCategory).map((value) => ({
     label: value,
     value: value,
   }));
-  selectedCategory: EnumForumCategory = EnumForumCategory.Unspecified;
+  selectedCategory: EnumCategory = EnumCategory.Unspecified;
 
-  categoryTrackFN(index: number, category: { label: string; value: EnumForumCategory }): string {
+  categoryTrackFN(index: number, category: { label: string; value: EnumCategory }): string {
     return category.value;
   }
 
-  onCategoryChange(category: EnumForumCategory) {
-
+  onCategoryChange(category: EnumCategory) {
     this.selectedCategory = category;
-
-    this.fetchThreads();
-
+    this.fetchContent();
   }
 
   hashtags = '';
@@ -60,17 +59,14 @@ export class FilterComponent implements OnInit {
       .map((tag) => tag.replace(/[^#a-zA-Z0-9]/g, ''))
       .join(' ');
 
-    this.fetchThreads();
+    this.fetchContent();
   }
 
-  selectedUser = '';
+  selectedPerformer = '';
 
-  onSelectedUserChange(user: string): void {
-
-    this.selectedUser = user;
-
-    this.fetchThreads();
-
+  onSelectedPerformerChange(performerID: string): void {
+    this.selectedPerformer = performerID;
+    this.fetchContent();
   }
 
   dateRange: { FromDate: Date | null; ToDate: Date | null } = {
@@ -82,39 +78,30 @@ export class FilterComponent implements OnInit {
     FromDate: Date;
     ToDate: Date;
   }): void {
-
     this.dateRange.FromDate = filters.FromDate;
-
     this.dateRange.ToDate = filters.ToDate;
-
-    this.fetchThreads();
-
+    this.fetchContent();
   }
 
   private fetchTimer: ReturnType<typeof setTimeout> | null = null;
 
-  fetchThreads() {
-
+  fetchContent() {
     if (this.fetchTimer !== null) {
-
       clearTimeout(this.fetchTimer);
-
     }
 
     this.fetchTimer = setTimeout(() => {
-
       const tagList = this.hashtags.split(/\s+/).filter((tag) => tag.startsWith('#'));
 
-      const ThreadFrom = this.dateRange.FromDate?.toISOString();
-
-      const ThreadTo = this.dateRange.ToDate?.toISOString();
+      const From = this.dateRange.FromDate?.toISOString();
+      const To = this.dateRange.ToDate?.toISOString();
 
       this.filtersChanged.emit({
-        ThreadCategory: this.selectedCategory !== EnumForumCategory.Unspecified ? this.selectedCategory : undefined,
-        ThreadHashtags: tagList.length > 0 ? tagList : undefined,
-        ThreadUserID: this.selectedUser || undefined,
-        ThreadFrom,
-        ThreadTo
+        Category: this.selectedCategory !== EnumCategory.Unspecified ? this.selectedCategory : undefined,
+        Hashtags: tagList.length > 0 ? tagList : undefined,
+        PerformerID: this.selectedPerformer || undefined,
+        From,
+        To
       });
     }, 250);
   }

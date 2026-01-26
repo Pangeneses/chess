@@ -2,7 +2,8 @@ import { Component, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
-import { UsersService, User } from '../../service/usersService/users.service';
+import { UsersService } from '../../service/usersService/users.service';
+import { User } from '../../service/userService/user.service';
 
 @Component({
   selector: 'lib-component-users',

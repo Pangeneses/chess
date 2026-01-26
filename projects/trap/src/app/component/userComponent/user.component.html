@@ -1,0 +1,129 @@
+<div class="user-container">
+  <div class="user-card">
+    <div class="user-header">
+      <h2>{{ isLoginMode ? 'Login' : 'Create Account' }}</h2>
+      <p class="toggle-prompt">
+        {{ isLoginMode ? "Don't have an account?" : "Already have an account?" }}
+        <button type="button" class="link-button" (click)="toggleMode()">
+          {{ isLoginMode ? 'Sign Up' : 'Login' }}
+        </button>
+      </p>
+    </div>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+      
+      <!-- Username - Always visible -->
+      <div class="form-group">
+        <label for="userName">Username</label>
+        <input 
+          id="userName"
+          type="text" 
+          formControlName="UserName"
+          placeholder="Enter username"
+          [class.invalid]="userName?.invalid && userName?.touched"
+        />
+        @if (userName?.invalid && userName?.touched) {
+          <div class="error">
+            @if (userName?.errors?.['required']) {
+              <span>Username is required</span>
+            }
+            @if (userName?.errors?.['minlength']) {
+              <span>Username must be at least 3 characters</span>
+            }
+            @if (userName?.errors?.['pattern']) {
+              <span>Username can only contain letters, numbers, and underscores</span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Email - Only for registration (optional) -->
+      @if (!isLoginMode) {
+        <div class="form-group">
+          <label for="userEmail">Email (optional)</label>
+          <input 
+            id="userEmail"
+            type="email" 
+            formControlName="UserEmail"
+            placeholder="Enter email for account recovery"
+            [class.invalid]="userEmail?.invalid && userEmail?.touched"
+          />
+          @if (userEmail?.invalid && userEmail?.touched) {
+            <div class="error">
+              @if (userEmail?.errors?.['email']) {
+                <span>Please enter a valid email</span>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="userPassword">Password</label>
+        <input 
+          id="userPassword"
+          type="password" 
+          formControlName="UserPassword"
+          placeholder="Enter password"
+          [class.invalid]="userPassword?.invalid && userPassword?.touched"
+        />
+        @if (userPassword?.invalid && userPassword?.touched) {
+          <div class="error">
+            @if (userPassword?.errors?.['required']) {
+              <span>Password is required</span>
+            }
+            @if (userPassword?.errors?.['minlength']) {
+              <span>Password must be at least 8 characters</span>
+            }
+            @if (userPassword?.errors?.['pattern']) {
+              <span>Password must contain letters, numbers, and special characters</span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Re-enter Password - Only for registration -->
+      @if (!isLoginMode) {
+        <div class="form-group">
+          <label for="userReEnter">Confirm Password</label>
+          <input 
+            id="userReEnter"
+            type="password" 
+            formControlName="UserReEnter"
+            placeholder="Re-enter password"
+            [class.invalid]="userReEnter?.invalid && userReEnter?.touched"
+          />
+          @if (userReEnter?.invalid && userReEnter?.touched) {
+            <div class="error">
+              @if (userReEnter?.errors?.['required']) {
+                <span>Please confirm your password</span>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Error Message -->
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <!-- Submit Button -->
+      <button 
+        type="submit" 
+        class="submit-button"
+        [disabled]="isLoading"
+      >
+        @if (!isLoading) {
+          <span>{{ isLoginMode ? 'Login' : 'Create Account' }}</span>
+        }
+        @if (isLoading) {
+          <span>{{ isLoginMode ? 'Logging in...' : 'Creating Account...' }}</span>
+        }
+      </button>
+    </form>
+  </div>
+</div>

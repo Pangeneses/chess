@@ -27,7 +27,7 @@ export interface ArticleExtended extends Article {
   ArticleJournalBanner: string;
 }
 
-export interface ArticleRessponse {
+export interface ArticleResponse {
   Articles: ArticleExtended[];
 }
 
@@ -165,7 +165,7 @@ export class ArticleService {
       params = params.set('ArticleTo', new Date(options.ArticleTo).toISOString());
 
     return this.http
-      .get<ArticleRessponse>(`${this.endpoints.cerberus.baseV1}/articles/chunk`, { params })
+      .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/articles/chunk`, { params })
       .pipe(
         map(res => Array.isArray(res) ? res : res.Articles),
         map(arr => arr.map(this.normalize)),
