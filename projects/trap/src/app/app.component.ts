@@ -86,7 +86,7 @@ export class AppComponent implements AfterViewInit {
     this.isVerify = false;
     this.isLogin = false;
     this.isLoaded = true;
-    this.router.navigate(['/headlines']);
+    this.router.navigate(['/videos']);
     this.cdr.detectChanges();
   }
 
