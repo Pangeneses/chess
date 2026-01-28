@@ -23,9 +23,7 @@ import { ANewComponent } from './component/anewComponent/anew.component';
 import { FeaturedComponent } from './component/featuredComponent/featured.component';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: '/landing' },
-  { path: 'landing', redirectTo: '/', pathMatch: 'full' }, // Allow /landing to work
-  { path: 'home', redirectTo: '/', pathMatch: 'full' },    // Allow /home to work
+  { path: '', pathMatch: 'full', redirectTo: '/' },
   { path: 'headlines', component: HeadlinesComponent },
   { path: 'findex', component: FIndexComponent },
   { path: 'freader', component: FReaderComponent },
