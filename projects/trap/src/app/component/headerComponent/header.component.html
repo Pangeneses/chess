@@ -1,10 +1,7 @@
 <div class="header-container">
 
   @if(isOptions){
-  <lib-component-passport class="header-user-options" (notify)="onClosePassport()" [isTabClose]="true"
-    [isBlurred]="true" [isTabLogin]="false" [isTabForgot]="false" [isTabProfile]="true" [isTabJournal]="true"
-    [isTabWallet]="true" [isTabSettings]="true" [isTabUsers]="false" [isTabContact]="true" [isTabLogout]="true">
-  </lib-component-passport>
+  <app-component-options></app-component-options>
   }
 
   <div class="header-banner-backer"></div>

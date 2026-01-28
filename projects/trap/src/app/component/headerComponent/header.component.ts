@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 
-import { PassportComponent } from '@kwe/component/passportComponent/passport.component'
+import { OptionsComponent } from '../optionsComponent/options.component';
 
 import { UserService } from '@kwe/service/userService/user.service';
 
@@ -10,7 +10,7 @@ import { environment } from '@kwe/environments/environment';
 
 @Component({
   selector: 'app-component-header',
-  imports: [PassportComponent],
+  imports: [OptionsComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -40,6 +40,8 @@ export class HeaderComponent implements OnInit {
 
     this.usersName = `${first} ${last}`.trim();
 
+    console.log(this.usersName);
+
     if (this.router.url === '/headlines' || this.router.url === '') {
 
       this.isHome = true;
@@ -52,13 +54,13 @@ export class HeaderComponent implements OnInit {
 
   }
 
-  onOpenPassport(): void {
+  onOptions(): void {
 
     this.isOptions = true;
 
   }
 
-  onClosePassport() {
+  onCloseOptions() {
 
     this.isOptions = false;
 
@@ -87,14 +89,6 @@ export class HeaderComponent implements OnInit {
     window.location.href = 'https://houseofreddragon.com';
 
     this.isHome = false;
-
-  }
-
-  onNavigate004(): void {
-
-    this.router.navigate(['/headlines']);
-
-    this.isHome = true;
 
   }
 
