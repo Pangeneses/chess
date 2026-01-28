@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 
 import { OptionsComponent } from '../optionsComponent/options.component';
 
-import { UserService } from '@kwe/service/userService/user.service';
+import { UserService } from 'src/app/services/userService/user.service';
 
 import { environment } from '@kwe/environments/environment';
 
@@ -28,7 +28,7 @@ export class HeaderComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-
+    
     this.userService.currentUser$.subscribe((userForm) => {
     
       this.userForm = userForm;
