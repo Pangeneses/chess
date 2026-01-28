@@ -36,8 +36,6 @@ app.register(fastifyCors, {
       'https://www.reddragonsociety.com',
       'https://houseofreddragon.com',
       'https://www.houseofreddragon.com',
-      'https://itsatrap.life',
-      'https://www.itsatrap.life',
     ];
     
     if (!origin || allowedOrigins.includes(origin)) {

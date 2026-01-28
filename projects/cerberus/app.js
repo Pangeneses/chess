@@ -20,8 +20,6 @@ app.use(cors({
     'https://www.reddragonsociety.com',
     'https://houseofreddragon.com',
     'https://www.houseofreddragon.com',
-    'https://itsatrap.life',
-    'https://www.itsatrap.life',
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
