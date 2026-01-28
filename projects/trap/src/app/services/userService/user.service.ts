@@ -16,19 +16,27 @@ export class UserService {
 
   public currentUser$: Observable<FormGroup | null> = this.currentUserSubject.asObservable();
 
+  private fb = new FormBuilder(); 
+  
   constructor(
     private http: HttpClient
   ) {
     const savedUser = localStorage.getItem('currentUser');
-
+  
     if (savedUser) {
       const data = JSON.parse(savedUser);
-      const userForm = this.formBuilder();
-      userForm.patchValue(data);
+      const userForm = this.fb.group({
+        ID: [data.ID],
+        UserName: [data.UserName],
+        UserEmail: [data.UserEmail],
+        UserCreated: [data.UserCreated],
+        UserSubscriptionToken: [data.UserSubscriptionToken],
+        UserSubscriptionTier: [data.UserSubscriptionTier || 0]
+      });
       this.currentUserSubject.next(userForm);
     }
   }
-
+  
   formBuilder(): FormGroup {
     const fb = new FormBuilder();
 
