@@ -27,41 +27,20 @@
 
   <div class="header-navigation-container">
 
-    @if(isHome){
-
     <div class="header-navigation" (click)="onNavigate003()">
       <img src="icons/shopping-cart.svg" alt="Cart" class="svg-red" />
       <p class="header-navigation-text">H.o.R.D.</p>
     </div>
 
-    }
-
-    @if(isHome){
-
     <div class="header-navigation" (click)="onNavigate002()">
       <img src="icons/book.svg" alt="Book" class="svg-red" />
-      <p class="header-navigation-text">Publish</p>
+      <p class="header-navigation-text">Streams</p>
     </div>
-
-    }
-
-    @if(isHome){
 
     <div class="header-navigation" (click)="onNavigate001()">
       <img src="icons/message-circle.svg" alt="Forum" class="svg-red" />
-      <p class="header-navigation-text">Forum</p>
+      <p class="header-navigation-text">Videos</p>
     </div>
-
-    }
-
-    @if(!isHome){
-
-    <div class="header-navigation" (click)="onNavigate004()">
-      <img src="icons/home.svg" alt="Home" class="svg-red" />
-      <p class="header-navigation-text">../Home</p>
-    </div>
-
-    }
 
   </div>
 

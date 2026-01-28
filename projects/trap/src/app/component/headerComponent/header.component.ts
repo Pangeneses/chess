@@ -30,28 +30,19 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
 
     this.userService.currentUser$.subscribe((userForm) => {
-
+    
       this.userForm = userForm;
-
+      
+      if (userForm) {
+        this.usersName = userForm.get('UserName')?.value || 'Guest';
+        console.log('User name:', this.usersName);
+      } else {
+        this.usersName = '';
+        console.log('No user logged in');
+      }
+    
     });
-
-    const first = this.userForm?.get('FirstName')?.value || '';
-    const last = this.userForm?.get('LastName')?.value || '';
-
-    this.usersName = `${first} ${last}`.trim();
-
-    console.log(this.usersName);
-
-    if (this.router.url === '/headlines' || this.router.url === '') {
-
-      this.isHome = true;
-
-    } else {
-
-      this.isHome = false;
-
-    }
-
+  
   }
 
   onOptions(): void {
@@ -66,13 +57,9 @@ export class HeaderComponent implements OnInit {
 
   }
 
-  isHome = true;
-
   onNavigate001(): void {
 
     this.router.navigate(['/videos']);
-
-    this.isHome = false;
 
   }
 
@@ -80,15 +67,11 @@ export class HeaderComponent implements OnInit {
 
     this.router.navigate(['/stream']);
 
-    this.isHome = false;
-
   }
 
   onNavigate003(): void {
 
     window.location.href = 'https://houseofreddragon.com';
-
-    this.isHome = false;
 
   }
 
