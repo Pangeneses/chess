@@ -6,10 +6,13 @@ import { HeaderComponent } from '../headerComponent/header.component';
 import { ReplyComponent } from '../replyComponent/reply.component';
 import { FooterComponent } from '../footerComponent/footer.component';
 
-import { Thread, ThreadService, EnumForumCategory } from '../../services/threadService/thread.service';
-import { PostService, Post } from '../../services/postService/post.service';
+import { ThreadService } from '../../services/threadService/thread.service';
+import { PostService } from '../../services/postService/post.service';
 
 import { environment } from '@kwe/environments/environment';
+
+import { Thread, EnumForumCategory } from '../../types/threadTypes/thread.types'
+import { Post } from '../../types/postTypes/post.types'
 
 @Component({
   selector: 'app-component-freader',

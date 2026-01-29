@@ -6,8 +6,11 @@ import { HeaderComponent } from '../headerComponent/header.component';
 import { FNavComponent } from '../fnavComponent/fnav.component';
 import { FooterComponent } from '../footerComponent/footer.component';
 
-import { ThreadService, Thread, EnumForumCategory } from '../../services/threadService/thread.service';
+import { ThreadService } from '../../services/threadService/thread.service';
+
 import { environment } from '@kwe/environments/environment';
+
+import { Thread, EnumForumCategory } from '../../types/threadTypes/thread.types'
 
 @Component({
   selector: 'app-component-findex',

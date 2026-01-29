@@ -4,7 +4,7 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { CalendarComponent } from '@kwe/component/calendarComponent/calendar.component';
 import { UsersComponent } from '@kwe/component/usersComponent/users.component';
 
-import { EnumForumCategory } from '../../services/threadService/thread.service';
+import { EnumForumCategory } from '../../types/threadTypes/thread.types'
 
 @Component({
   selector: 'app-component-fnav',

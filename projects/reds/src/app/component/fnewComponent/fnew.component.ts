@@ -10,7 +10,9 @@ import { DocumentComponent } from '@kwe/component/documentComponent/document.com
 
 import { UserService } from '@kwe/service/userService/user.service';
 import { AvatarService } from '@kwe/service/avatarService/avatar.service';
-import { ThreadService, EnumForumCategory } from '../../services/threadService/thread.service';
+import { ThreadService } from '../../services/threadService/thread.service';
+
+import { EnumForumCategory } from '../../types/threadTypes/thread.types'
 
 import { environment } from '@kwe/environments/environment';
 
