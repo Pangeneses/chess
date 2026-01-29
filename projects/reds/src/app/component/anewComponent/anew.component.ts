@@ -9,10 +9,13 @@ import { FooterComponent } from '../footerComponent/footer.component';
 import { DocumentComponent } from '@kwe/component/documentComponent/document.component'
 
 import { UserService } from '@kwe/service/userService/user.service';
-import { ArticleService, EnumArticleCategory } from '../../services/articleService/article.service';
-import { JournalService, Journal } from '@kwe/service/journalService/journal.service';
+import { ArticleService } from '../../services/articleService/article.service';
+import { JournalService } from '@kwe/service/journalService/journal.service';
 
 import { environment } from '@kwe/environments/environment';
+
+import { Journal } from '@kwe/types/journalTypes/journal.types'
+import { EnumArticleCategory } from '../../types/articleTypes/article.types'
 
 @Component({
   selector: 'app-component-anew',

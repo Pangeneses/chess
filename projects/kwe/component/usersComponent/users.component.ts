@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
 import { UsersService } from '../../service/usersService/users.service';
-import { User } from '../../service/userService/user.service';
+import { User } from '../../types/userTypes/user.types'
 
 @Component({
   selector: 'lib-component-users',

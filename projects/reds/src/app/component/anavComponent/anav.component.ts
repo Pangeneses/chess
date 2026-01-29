@@ -4,7 +4,7 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { UsersComponent } from '@kwe/component/usersComponent/users.component';
 import { CalendarComponent } from '@kwe/component/calendarComponent/calendar.component';
 
-import { EnumArticleCategory } from '../../services/articleService/article.service';
+import { EnumArticleCategory } from '../../types/articleTypes/article.types'
 
 @Component({
   selector: 'app-component-anav',

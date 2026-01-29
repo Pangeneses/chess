@@ -6,9 +6,11 @@ import { HeaderComponent } from '../headerComponent/header.component';
 import { ANavComponent } from '../anavComponent/anav.component';
 import { FooterComponent } from '../footerComponent/footer.component';
 
-import { ArticleService, ArticleExtended, EnumArticleCategory } from '../../services/articleService/article.service';
+import { ArticleService } from '../../services/articleService/article.service';
 
 import { environment } from '@kwe/environments/environment';
+
+import { ArticleExtended, EnumArticleCategory } from '../../types/articleTypes/article.types'
 
 @Component({
   selector: 'app-component-aindex',
