@@ -3,33 +3,12 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { catchError, map, tap, throwError, Observable } from 'rxjs';
 
 import { UserService } from '../userService/user.service';
-import { AuthError, AuthErrorCode } from '../../types/auth.types';
+
 import { environment } from '../../environments/environment';
 
-interface LoginResponse {
-  user?: {
-   ID: string,
-   Avatar: string,
-   UserBio: string,
-   UserName:  string,
-   FirstName:  string,
-   LastName:  string,
-   AddressOne:  string,
-   AddressTwo:  string,
-   City:  string,
-   Region:  string,
-   Post:  string,
-   Country:  string,
-   EMail:  string,
-   Cellphone:  string,
-   DateOfBirth:  string,
-   Password:  string,
-   ReEnter:  string,
-   Role:  string,
-   CreatedDate:  string,
-  };
-  token?: string;
-}
+import { AuthError, AuthErrorCode } from '../../types/authTypes/auth.types';
+import { LoginResponse } from '../../types/loginTypes/login.types'
+
 
 @Injectable({ providedIn: 'root' })
 export class LoginUserService {

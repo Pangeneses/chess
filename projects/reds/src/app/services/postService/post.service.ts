@@ -6,23 +6,12 @@ import { io, Socket } from 'socket.io-client';
 
 import { environment } from '@kwe/environments/environment';
 
-export interface Post {
-  PostID: string;
-  PostUserID: string;
-  PostUserName: string;
-  PostUserAvatar: string;
-  PostBody: string;
-  PostDate: string;
-}
+import { Post } from 'src/app/types/postTypes/post.types';
 
 @Injectable({ providedIn: 'root' })
 export class PostService {
 
   readonly endpoints = environment.endpoints;
-
-  /* ===============================
-     STATE
-     =============================== */
 
   private readonly postsSubject = new BehaviorSubject<Post[]>([]);
   public readonly posts$ = this.postsSubject.asObservable();
@@ -30,10 +19,6 @@ export class PostService {
   private socket?: Socket;
 
   constructor(private http: HttpClient) { }
-
-  /* ===============================
-     NORMALIZATION
-     =============================== */
 
   private normalizePost(data: any): Post {
     return {
@@ -45,10 +30,6 @@ export class PostService {
       PostDate: data.PostDate ?? '',
     };
   }
-
-  /* ===============================
-     SNAPSHOT (HTTP)
-     =============================== */
 
   fetchPosts(postIDs: string[]): Observable<boolean> {
     let params = new HttpParams();
@@ -75,10 +56,6 @@ export class PostService {
   newReply(payload: any): Observable<any> {
     return this.http.post(`${this.endpoints.cerberus.baseV1}/posts`, payload);
   }
-
-  /* ===============================
-     REALTIME (SOCKET)
-     =============================== */
 
   connect(): void {
     if (this.socket) return;
@@ -108,10 +85,6 @@ export class PostService {
     this.socket.emit('leavePost', postID);
   }
 
-  /* ===============================
-     MERGE / RACE CONTROL
-     =============================== */
-
   private mergePost(post: Post): void {
     const current = this.postsSubject.value;
     const index = current.findIndex(p => p.PostID === post.PostID);
@@ -138,11 +111,6 @@ export class PostService {
       (a, b) => +new Date(a.PostDate) - +new Date(b.PostDate)
     );
   }
-
-
-  /* ===============================
-     RESET
-     =============================== */
 
   clearPosts(): void {
     localStorage.removeItem('posts');

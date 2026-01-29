@@ -1,21 +1,107 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+// options.component.ts
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormGroup } from '@angular/forms';
+
+import { UserService } from '@kwe/service/userService/user.service';
 
 @Component({
   selector: 'app-component-options',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './options.component.html',
-  styleUrl: './options.component.scss',
+  styleUrl: './options.component.scss'
 })
-export class OptionsComponent {
+export class OptionsComponent implements OnInit {
 
-  constructor() { }
+  @Output() close = new EventEmitter<void>();
 
-  @Output() notify = new EventEmitter<boolean>();
+  userForm!: FormGroup;
+  isLoading = false;
+  errorMessage = '';
+  successMessage = '';
+  showPasswordFields = false;
+  showSubscriptionField = false;
 
-  onClose() {
+  constructor(
+    private userService: UserService
+  ) { }
 
-    this.notify.emit(true);
-
+  ngOnInit(): void {
+    const currentUser = this.userService.getCurrentUser();
+    if (currentUser) {
+      this.userForm = currentUser;
+    } else {
+      this.userForm = this.userService.formBuilder();
+    }
   }
 
+  togglePasswordChange(): void {
+    this.showPasswordFields = !this.showPasswordFields;
+    if (!this.showPasswordFields) {
+      this.userForm.get('UserPassword')?.reset();
+      this.userForm.get('UserReEnter')?.reset();
+    }
+  }
+
+  toggleSubscription(): void {
+    this.showSubscriptionField = !this.showSubscriptionField;
+    if (!this.showSubscriptionField) {
+      this.userForm.get('UserSubscriptionToken')?.reset();
+    }
+  }
+
+  onSave(): void {
+    this.errorMessage = '';
+    this.successMessage = '';
+    this.isLoading = true;
+
+    const updateRequest = this.userService.updateUser(this.userForm);
+
+    if (!updateRequest) {
+      this.isLoading = false;
+      return;
+    }
+
+    updateRequest.subscribe({
+      next: (response) => {
+        if (response.success) {
+          const userForm = this.userService.toForm(response.user);
+          this.userService.setCurrentUser(userForm);
+          this.successMessage = 'Account updated successfully';
+          this.showPasswordFields = false;
+          this.isLoading = false;
+        } else {
+          this.errorMessage = response.message || 'Update failed';
+          this.isLoading = false;
+        }
+      },
+      error: (error) => {
+        this.errorMessage = error.error?.message || 'Update failed. Please try again.';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  onLogout(): void {
+    this.userService.clearCurrentUser();
+    this.close.emit();
+    // Navigate to home or login
+  }
+
+  onClose(): void {
+    this.close.emit();
+  }
+
+  getTierName(tier: number): string {
+    const tiers = ['Free', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Creator'];
+    return tiers[tier] || 'Unknown';
+  }
+
+  get userName() { return this.userForm.get('UserName'); }
+  get userEmail() { return this.userForm.get('UserEmail'); }
+  get userPassword() { return this.userForm.get('UserPassword'); }
+  get userReEnter() { return this.userForm.get('UserReEnter'); }
+  get userTier() { return this.userForm.get('UserSubscriptionTier')?.value || 0; }
+  get subscriptionToken() { return this.userForm.get('UserSubscriptionToken'); }
 }

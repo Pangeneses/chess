@@ -1,5 +1,141 @@
-<div class="options-container">
+<div class="options-overlay" (click)="onClose()">
+    <div class="options-container" (click)="$event.stopPropagation()">
+        
+        <div class="options-header">
+            <h2>Account Settings</h2>
+            <button class="close-button" (click)="onClose()">
+                <img src="icons/x.svg" alt="Close" class="svg-red" />
+            </button>
+        </div>
 
+        <form [formGroup]="userForm" (ngSubmit)="onSave()">
+            
+            <!-- Username (read-only) -->
+            <div class="form-section">
+                <label for="userName">Username</label>
+                <input 
+                    id="userName" 
+                    type="text" 
+                    formControlName="UserName" 
+                    readonly
+                    class="read-only"
+                />
+            </div>
 
+            <!-- Subscription Tier (read-only) -->
+            <div class="form-section">
+                <label>Subscription Tier</label>
+                <div class="tier-display">
+                    <span class="tier-badge tier-{{userTier}}">
+                        {{ getTierName(userTier) }}
+                    </span>
+                </div>
+            </div>
 
+            <!-- Email -->
+            <div class="form-section">
+                <label for="userEmail">Email Address</label>
+                <input 
+                    id="userEmail" 
+                    type="email" 
+                    formControlName="UserEmail" 
+                    placeholder="Enter email (optional)"
+                    autocomplete="email"
+                />
+                <span class="error" *ngIf="userEmail?.invalid && userEmail?.touched">
+                    Please enter a valid email
+                </span>
+            </div>
+
+            <!-- Change Password Toggle -->
+            <div class="form-section">
+                <button 
+                    type="button" 
+                    class="toggle-button" 
+                    (click)="togglePasswordChange()"
+                >
+                    {{ showPasswordFields ? 'Cancel Password Change' : 'Change Password' }}
+                </button>
+            </div>
+
+            <!-- Password Fields (conditional) -->
+            <div *ngIf="showPasswordFields" class="password-section">
+                <div class="form-section">
+                    <label for="userPassword">New Password</label>
+                    <input 
+                        id="userPassword" 
+                        type="password" 
+                        formControlName="UserPassword" 
+                        placeholder="Enter new password"
+                        autocomplete="new-password"
+                    />
+                    <span class="hint">Must contain letter, number, and special character</span>
+                </div>
+
+                <div class="form-section">
+                    <label for="userReEnter">Confirm Password</label>
+                    <input 
+                        id="userReEnter" 
+                        type="password" 
+                        formControlName="UserReEnter" 
+                        placeholder="Re-enter new password"
+                        autocomplete="new-password"
+                    />
+                </div>
+            </div>
+
+            <!-- Subscription Code Toggle -->
+            <div class="form-section">
+                <button 
+                    type="button" 
+                    class="toggle-button" 
+                    (click)="toggleSubscription()"
+                >
+                    {{ showSubscriptionField ? 'Cancel' : 'Enter Subscription Code' }}
+                </button>
+            </div>
+
+            <!-- Subscription Token Field (conditional) -->
+            <div *ngIf="showSubscriptionField" class="form-section">
+                <label for="subscriptionToken">Subscription Code</label>
+                <input 
+                    id="subscriptionToken" 
+                    type="text" 
+                    formControlName="UserSubscriptionToken" 
+                    placeholder="Enter code from H.o.R.D. subscription"
+                />
+                <span class="hint">This code is included with your monthly H.o.R.D. subscription</span>
+            </div>
+
+            <!-- Messages -->
+            <div *ngIf="errorMessage" class="message error-message">
+                {{ errorMessage }}
+            </div>
+
+            <div *ngIf="successMessage" class="message success-message">
+                {{ successMessage }}
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button 
+                    type="submit" 
+                    class="save-button" 
+                    [disabled]="isLoading || userForm.invalid"
+                >
+                    {{ isLoading ? 'Saving...' : 'Save Changes' }}
+                </button>
+
+                <button 
+                    type="button" 
+                    class="logout-button" 
+                    (click)="onLogout()"
+                >
+                    Logout
+                </button>
+            </div>
+
+        </form>
+
+    </div>
 </div>

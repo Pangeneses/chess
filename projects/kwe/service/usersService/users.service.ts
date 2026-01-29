@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 
-import { User } from '../userService/user.service';
+import { User } from '../../types/userTypes/user.types'
 
 import { environment } from '../../environments/environment';
 
@@ -55,10 +55,6 @@ export class UsersService {
     this.usersSubject.next([]);
   }
 
-  /**
-   * Call this ONLY when the semantic query changes
-   * (e.g. new regex, new search mode)
-   */
   resetForContext(key: string): void {
     if (key !== this.activeContextKey) {
       this.activeContextKey = key;
@@ -72,7 +68,6 @@ export class UsersService {
   private mergeUsers(incoming: User[]): void {
     const map = new Map<string, User>();
 
-    // existing first so incoming overwrites
     this.usersSubject.value.forEach(u =>
       map.set(u.UserID, u)
     );

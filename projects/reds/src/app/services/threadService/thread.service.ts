@@ -1,25 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, map, tap, catchError, of } from 'rxjs';
+
 import { environment } from '@kwe/environments/environment';
 
-export interface Thread {
-  ThreadID: string;
-  ThreadUserID: string;
-  ThreadUserName: string;
-  ThreadUserAvatar: string;
-  ThreadTitle: string;
-  ThreadBody: string;
-  ThreadPosts: string[];
-  ThreadDate: string;
-  ThreadAccess: number;
-  ThreadCategory: EnumForumCategory;
-  ThreadHashtags: string[];
-}
-
-export interface ThreadsResponse {
-  Threads: Thread[];
-}
+import { EnumForumCategory, Thread, ThreadsResponse } from '../../types/threadTypes/thread.types'
 
 @Injectable({ providedIn: 'root' })
 export class ThreadService {
@@ -178,41 +163,3 @@ export class ThreadService {
   }
 }
 
-export enum EnumForumCategory {
-  Unspecified = 'Unspecified',
-  RedDragonSociety = 'Red Dragon Society',
-  PoliticalSci = 'Political Science',
-  SocialSci = 'Social Science',
-  Economics = 'Economics',
-  DataSci = 'Data Science',
-  Philosophy = 'Philosophy',
-  Theology = 'Theology',
-  Law = 'Law',
-  History = 'History',
-  Anthropology = 'Anthropology',
-  Archeology = 'Archeology',
-  Languages = 'Languages',
-  Pedagogy = 'Pedagogy',
-  Medicine = 'Medicine',
-  Biology = 'Biology',
-  Physics = 'Physics',
-  Chemistry = 'Chemistry',
-  Math = 'Math',
-  Climatology = 'Climatology',
-  Astronomy = 'Astronomy',
-  MechanicalEng = 'Mechanical Engineering',
-  ElectricalEng = 'Electrical Engineering',
-  SoftwareEng = 'Software Engineering',
-  Trades = 'Trades',
-  Business = 'Business',
-  Theater = 'Theater',
-  FineArt = 'Fine Art',
-  ArtHistory = 'Art History',
-  Writting = 'Writting',
-  Crafting = 'Crafting',
-  Cooking = 'Cooking',
-  Film = 'Film',
-  TV = 'TV',
-  Gaming = 'Gaming',
-  Sports = 'Sports',
-}

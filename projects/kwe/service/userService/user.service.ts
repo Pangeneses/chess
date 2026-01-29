@@ -3,13 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, switchMap } from 'rxjs';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 
-import { environment } from '../../environments/environment';
 import { AvatarService } from '../avatarService/avatar.service';
 
-export interface User {
-  UserID: string;
-  UserName: string;
-}
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',

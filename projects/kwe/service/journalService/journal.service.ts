@@ -4,16 +4,8 @@ import { Observable, map } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 
-/* =========================================================
-   Interfaces
-   ========================================================= */
+import { Journal } from '../../types/journalTypes/journal.types'
 
-export interface Journal {
-  JournalID: string;
-  JournalUserID: string;
-  JournalDesc: string;
-  JournalBanner: string;
-}
 
 @Injectable({ providedIn: 'root' })
 export class JournalService {
@@ -25,10 +17,6 @@ export class JournalService {
       
     }
 
-  /* =========================================================
-     READ (random access)
-     ========================================================= */
-
   getJournalByUserID(userID: string): Observable<Journal | null> {
     return this.http
       .get<{ Journal: Journal | null }>(`${this.BASE}`, {
@@ -36,10 +24,6 @@ export class JournalService {
       })
       .pipe(map(res => res.Journal ?? null));
   }
-
-  /* =========================================================
-     WRITE (create or overwrite)
-     ========================================================= */
 
   setJournalDescription(
     userID: string,

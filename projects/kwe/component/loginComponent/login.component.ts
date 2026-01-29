@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 import { LoginUserService } from '../../service/loginService/login.service';
-import { AuthError, AuthErrorCode } from '../../types/auth.types';
+import { AuthError, AuthErrorCode } from '../../types/authTypes/auth.types';
 
 @Component({
   selector: 'lib-component-login',

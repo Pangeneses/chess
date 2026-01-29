@@ -25,8 +25,7 @@
 
     <div class="passport-card">
 
-        @if (passportForm == PassportForm.Login){ <lib-component-login #formLogin
-            (notify)="onLogin()"></lib-component-login> }
+        @if (passportForm == PassportForm.Login){ <lib-component-login #formLogin (notify)="onLogin()"></lib-component-login> }
         @if (passportForm == PassportForm.Forgot){ <lib-component-forgot #formForgot></lib-component-forgot> }
         @if (passportForm == PassportForm.Profile){ <lib-component-profile #formProfile></lib-component-profile> }
         @if (passportForm == PassportForm.Journal){ <lib-component-journal #formJournal></lib-component-journal> }

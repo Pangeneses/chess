@@ -1,16 +1,244 @@
-.options-container {
+.options-overlay {
   position: fixed;
   top: 0;
-  height: 100%;
   left: 0;
   width: 100%;
-  z-index: 1000;
-  backdrop-filter: blur(2px);
-  background-color: transparent;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+.options-container {
+  background-color: #1a1a1a;
+  border: 2px solid #bfa764;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2em;
+  box-shadow: 0 4px 20px rgba(191, 167, 100, 0.3);
+}
+
+.options-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2em;
+  padding-bottom: 1em;
+  border-bottom: 2px solid #bfa764;
+
+  h2 {
+    color: #bfa764;
+    margin: 0;
+    font-size: 1.8em;
+    font-family: 'Trebuchet MS', sans-serif;
+  }
+}
+
+.close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5em;
+  
+  img {
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.form-section {
+  margin-bottom: 1.5em;
+
+  label {
+    display: block;
+    color: #bfa764;
+    font-size: 1.1em;
+    margin-bottom: 0.5em;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.75em;
+    background-color: #2a2a2a;
+    border: 1px solid #bfa764;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 1em;
+
+    &:focus {
+      outline: none;
+      border-color: red;
+      box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+    }
+
+    &.read-only {
+      background-color: #1a1a1a;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    &::placeholder {
+      color: #666;
+    }
+  }
+
+  .hint {
+    display: block;
+    color: #888;
+    font-size: 0.9em;
+    margin-top: 0.3em;
+  }
+
+  .error {
+    display: block;
+    color: red;
+    font-size: 0.9em;
+    margin-top: 0.3em;
+  }
+}
+
+.tier-display {
+  padding: 0.5em 0;
+}
+
+.tier-badge {
+  display: inline-block;
+  padding: 0.5em 1.5em;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-transform: uppercase;
+
+  &.tier-0 { background-color: #666; color: #fff; }
+  &.tier-1 { background-color: #cd7f32; color: #fff; }
+  &.tier-2 { background-color: #c0c0c0; color: #000; }
+  &.tier-3 { background-color: #ffd700; color: #000; }
+  &.tier-4 { background-color: #e5e4e2; color: #000; }
+  &.tier-5 { background-color: #b9f2ff; color: #000; }
+  &.tier-6 { background-color: #bfa764; color: #000; }
+}
+
+.password-section {
+  background-color: #2a2a2a;
+  padding: 1.5em;
+  border-radius: 8px;
+  margin-bottom: 1.5em;
+  border: 1px solid #bfa764;
+}
+
+.toggle-button {
+  width: 100%;
+  padding: 0.75em;
+  background-color: transparent;
+  border: 1px solid #bfa764;
+  border-radius: 4px;
+  color: #bfa764;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:hover {
+    background-color: #bfa764;
+    color: #1a1a1a;
+  }
+}
+
+.message {
+  padding: 1em;
+  border-radius: 4px;
+  margin-bottom: 1em;
+  text-align: center;
+
+  &.error-message {
+    background-color: rgba(255, 0, 0, 0.1);
+    border: 1px solid red;
+    color: red;
+  }
+
+  &.success-message {
+    background-color: rgba(0, 255, 0, 0.1);
+    border: 1px solid #0f0;
+    color: #0f0;
+  }
+}
+
+.button-group {
+  display: flex;
+  gap: 1em;
+  margin-top: 2em;
+}
+
+.save-button,
+.logout-button {
+  flex: 1;
+  padding: 1em;
+  border-radius: 4px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.save-button {
+  background-color: red;
+  border: none;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background-color: #cc0000;
+  }
+}
+
+.logout-button {
+  background-color: transparent;
+  border: 2px solid #bfa764;
+  color: #bfa764;
+
+  &:hover {
+    background-color: #bfa764;
+    color: #1a1a1a;
+  }
+}
+
+.svg-red {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg) brightness(95%) contrast(115%);
+}
+
+/* Scrollbar styling */
+.options-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.options-container::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.options-container::-webkit-scrollbar-thumb {
+  background: #bfa764;
+  border-radius: 4px;
+}
+
+.options-container::-webkit-scrollbar-thumb:hover {
+  background: red;
 }
