@@ -3,7 +3,7 @@ import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup } from '@angular/forms';
 
-import { UserService } from '@kwe/service/userService/user.service';
+import { UserService } from '../../services/userService/user.service'
 
 @Component({
   selector: 'app-component-options',
@@ -55,14 +55,14 @@ export class OptionsComponent implements OnInit {
     this.errorMessage = '';
     this.successMessage = '';
     this.isLoading = true;
-
-    const updateRequest = this.userService.updateUser(this.userForm);
-
+  
+    const updateRequest = this.userService.updateUser(this.userForm); 
+  
     if (!updateRequest) {
       this.isLoading = false;
       return;
     }
-
+  
     updateRequest.subscribe({
       next: (response) => {
         if (response.success) {
