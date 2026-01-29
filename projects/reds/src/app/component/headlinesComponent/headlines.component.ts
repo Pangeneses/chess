@@ -3,9 +3,9 @@ import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { HeaderComponent } from '../../component/headerComponent/header.component';
 import { FooterComponent } from '../../component/footerComponent/footer.component';
 
-import { Article } from '../../services/articleService/article.service';
-
 import { environment } from '@kwe/environments/environment';
+
+import { Article } from '../../types/articleTypes/article.types';
 
 @Component({
   selector: 'app-component-headlines',
