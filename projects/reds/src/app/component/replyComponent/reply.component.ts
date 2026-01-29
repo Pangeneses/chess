@@ -3,12 +3,13 @@ import { Component, OnInit, AfterViewInit, Output, Input, EventEmitter, ViewChil
 import { FormsModule } from '@angular/forms';
 
 import { UserService } from '@kwe/service/userService/user.service';
-import { EnumForumCategory, Thread } from '../../services/threadService/thread.service';
 import { PostService } from '../../services/postService/post.service';
 
 import { DocumentComponent } from '@kwe/component/documentComponent/document.component';
 
 import { environment } from '@kwe/environments/environment';
+
+import { EnumForumCategory, Thread } from '../../types/threadTypes/thread.types';
 
 @Component({
   selector: 'app-component-reply',
