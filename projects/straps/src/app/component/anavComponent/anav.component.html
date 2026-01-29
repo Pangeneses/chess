@@ -1,0 +1,33 @@
+<div class="anav-container">
+
+  <!-- Left Panel: Filters & Results -->
+  <div class="anav-card">
+
+    <!-- Category Dropdown -->
+    <select class="anav-category" [(ngModel)]="selectedCategory" (change)="fetchArticles()">
+
+      @for (category of categoryOptions; track categoryTrackFN($index, category)) {
+
+      <option [value]="category.value">
+        {{ category.label }}
+      </option>
+
+      } @empty {
+
+      <option disabled>Unspecified</option>
+
+      }
+    </select>
+
+    <!-- Hashtag Input -->
+    <input class="anav-hashtags" type="text" [(ngModel)]="hashtags" (input)="formatHashtags()"
+      placeholder="#hashtags" />
+
+    <!-- User Regex -->
+    <lib-component-users class="anav-user-selection" ></lib-component-users>
+
+  </div>
+
+  <lib-component-calendar class="anav-calendar" (blurDateRange)="onDateRangeUpdate($event)" />
+
+</div>

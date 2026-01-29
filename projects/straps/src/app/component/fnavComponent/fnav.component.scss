@@ -1,0 +1,73 @@
+.fnav-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.fnav-calendar {
+  position: absolute;
+  height: 94%;
+  right: 2%;
+  width: 20%;
+}
+
+.fnav-card {
+  position: absolute;
+  height: 94%;
+  left: 2%;
+  width: 20%;
+  padding: 0.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  background-color: #544380;
+}
+
+.fnav-category {
+  flex: 0 1 2.4em;
+  font-size: 1em;
+  padding: 0.2em;
+  background-color: whitesmoke;
+  border-color: whitesmoke;
+}
+
+.fnav-hashtags {
+  flex: 0 1 2.4em;
+  font-size: 1em;
+  padding: 0.2em;
+  background-color: whitesmoke;
+  border-color: whitesmoke;
+}
+
+.fnav-user-regex {
+  flex: 0 1 auto;
+  height: 2.4em;
+  font-size: 1em;
+  padding: 0.2em;
+  background-color: whitesmoke;
+  border-color: whitesmoke;
+}
+
+.fnav-user-selection {
+  flex: 1 1 auto;
+}
+
+.fnav-datepicker-card {
+  position: absolute;
+  height: 94%;
+  right: 2%;
+  width: 20%;
+  padding: 0.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  background-color: #544380;
+}

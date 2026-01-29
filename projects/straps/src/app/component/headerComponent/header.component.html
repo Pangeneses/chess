@@ -1,0 +1,80 @@
+<div class="header-container">
+
+  @if(isOptions){
+  <lib-component-passport 
+    class="header-user-options" 
+    (notify)="onClosePassport()"
+    [isTabClose]="true"
+    [isBlurred]="true"
+    [isTabLogin]="false" 
+    [isTabForgot]="false" 
+    [isTabProfile]="true"
+    [isTabJournal]="true" 
+    [isTabWallet]="true" 
+    [isTabSettings]="true" 
+    [isTabUsers]="false" 
+    [isTabContact]="true"
+    [isTabLogout]="true">
+  </lib-component-passport>
+  }
+
+  <div class="header-banner">
+    <img class="header-banner-img" src="{{IMAGE_REPO}}/RedDragonSocietyBanner.webp" />
+  </div>
+
+  <div class="header-title"></div>
+
+  <div class="header-user">
+
+    <div class="header-user-ico" aria-label="User">
+      <img src="icons/user.svg" alt="User" class="svg-red" />
+    </div>
+
+    <div class="header-user-name" (click)="onOpenPassport()">
+      <p>{{ usersName }}</p>
+      <p></p>
+    </div>
+
+  </div>
+
+  <div class="header-navigation-container">
+
+    @if(isHome){
+
+    <div class="header-navigation" (click)="onNavigate003()">
+      <img src="icons/shopping-cart.svg" alt="Cart" class="svg-red" />
+      <p class="header-navigation-text">H.o.R.D.</p>
+    </div>
+
+    }
+
+    @if(isHome){
+
+    <div class="header-navigation" (click)="onNavigate002()">
+      <img src="icons/book.svg" alt="Book" class="svg-red" />
+      <p class="header-navigation-text">Publish</p>
+    </div>
+
+    }
+
+    @if(isHome){
+
+    <div class="header-navigation" (click)="onNavigate001()">
+      <img src="icons/message-circle.svg" alt="Forum" class="svg-red" />
+      <p class="header-navigation-text">Forum</p>
+    </div>
+
+    }
+
+    @if(!isHome){
+
+    <div class="header-navigation" (click)="onNavigate004()">
+      <img src="icons/home.svg" alt="Home" class="svg-red" />
+      <p class="header-navigation-text">../Home</p>
+    </div>
+
+    }
+
+  </div>
+
+</div>

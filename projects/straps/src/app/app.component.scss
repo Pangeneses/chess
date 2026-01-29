@@ -1,0 +1,49 @@
+.app-container {
+  position: static;
+  inset: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: black;
+}
+
+.app-splash {
+  position: absolute;
+  inset: 0;
+  height: 100vh;
+  width: 100vw;
+}
+
+.app-login-button {
+  position: absolute;
+  top: 87.5%;
+  height: 5%;
+  width: 15%;
+  left: 42.5%;
+  background-color: #840c2b;
+  border-radius: 10px;
+}
+
+.app-login-button p {
+  font-size: 1.5em;
+  font-weight: 400;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black;
+}
+
+.app-passport {
+  position: absolute;
+  top: 15%;
+  height: 70%;
+  width: 35%;
+  left: 32.5%;
+}
+
+.app-router{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

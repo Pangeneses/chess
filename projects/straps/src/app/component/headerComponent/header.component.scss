@@ -1,0 +1,116 @@
+.header-container {
+  position: absolute;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.header-banner {
+  position: absolute;
+  overflow: hidden;
+  top: 8%;
+  left: 0%;
+  height: 82%;
+  width: 100%;
+}
+
+.header-banner-img {
+  object-fit: contain;
+}
+
+.header-user {
+  position: absolute;
+  top: 5%;
+  height: 15%;
+  right: 3%;
+  width: 22%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.header-user-options {
+  position: fixed;
+  top: 15%;
+  height: 70%;
+  width: 35%;
+  left: 32.5%;
+  z-index: 9999;
+}
+
+.header-user-ico {
+  flex: 0 0 15%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2em;
+  border-right: 3px solid #bfa764;
+}
+
+.header-user-name {
+  flex: 0 0 auto;
+  font-family: 'Trebuchet MS' sans-serif;
+  padding: 0.2em;
+  padding-left: 0.5em;
+  box-sizing: border-box;
+}
+
+.header-user-name p {
+  font-size: 1.25em;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  color: red;
+}
+
+.header-navigation-container {
+  position: absolute;
+  top: 75%;
+  height: 10%;
+  right: 0%;
+  width: 30%;
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.header-navigation {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  color: red;
+}
+
+.header-navigation-ico {
+  flex: 0 0 1.75em;
+  padding: 0.2em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-navigation-text {
+  flex: 1 1 auto;
+  font-size: 1.25em;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  padding: 0.2em;
+  padding-left: 0.3em;
+  margin-left: 0.4em;
+  border-left: 3px solid #bfa764;
+}
+
+.header-navigation-text:hover {
+  text-decoration: underline;
+}
+
+.svg-red {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg) brightness(95%) contrast(115%);
+}

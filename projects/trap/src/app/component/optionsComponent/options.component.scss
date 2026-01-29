@@ -22,26 +22,24 @@
   border: 2px solid #bfa764;
   border-radius: 8px;
   width: 90%;
-  max-width: 600px;
-  max-height: 90vh;
+  max-width: 500px;
+  max-height: 80vh;
   overflow-y: auto;
-  padding: 2em;
-  box-shadow: 0 4px 20px rgba(191, 167, 100, 0.3);
+  padding: 1.5em;
 }
 
 .options-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 2em;
-  padding-bottom: 1em;
+  margin-bottom: 1.5em;
+  padding-bottom: 0.75em;
   border-bottom: 2px solid #bfa764;
 
   h2 {
     color: #bfa764;
     margin: 0;
-    font-size: 1.8em;
-    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 1.5em;
   }
 }
 
@@ -49,11 +47,11 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0.5em;
+  padding: 0.25em;
   
   img {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
 
   &:hover {
@@ -62,29 +60,28 @@
 }
 
 .form-section {
-  margin-bottom: 1.5em;
+  margin-bottom: 1em;
 
   label {
     display: block;
     color: #bfa764;
-    font-size: 1.1em;
-    margin-bottom: 0.5em;
-    font-weight: 500;
+    font-size: 0.9em;
+    margin-bottom: 0.4em;
   }
 
   input {
     width: 100%;
-    padding: 0.75em;
+    padding: 0.5em;
     background-color: #2a2a2a;
     border: 1px solid #bfa764;
     border-radius: 4px;
     color: #ffffff;
-    font-size: 1em;
+    font-size: 0.9em;
+    box-sizing: border-box;
 
     &:focus {
       outline: none;
       border-color: red;
-      box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
     }
 
     &.read-only {
@@ -92,24 +89,20 @@
       cursor: not-allowed;
       opacity: 0.6;
     }
-
-    &::placeholder {
-      color: #666;
-    }
   }
 
   .hint {
     display: block;
     color: #888;
-    font-size: 0.9em;
-    margin-top: 0.3em;
+    font-size: 0.8em;
+    margin-top: 0.25em;
   }
 
   .error {
     display: block;
     color: red;
-    font-size: 0.9em;
-    margin-top: 0.3em;
+    font-size: 0.8em;
+    margin-top: 0.25em;
   }
 }
 
@@ -119,10 +112,10 @@
 
 .tier-badge {
   display: inline-block;
-  padding: 0.5em 1.5em;
-  border-radius: 20px;
+  padding: 0.4em 1em;
+  border-radius: 15px;
   font-weight: bold;
-  font-size: 1.1em;
+  font-size: 0.9em;
   text-transform: uppercase;
 
   &.tier-0 { background-color: #666; color: #fff; }
@@ -136,22 +129,21 @@
 
 .password-section {
   background-color: #2a2a2a;
-  padding: 1.5em;
-  border-radius: 8px;
-  margin-bottom: 1.5em;
+  padding: 1em;
+  border-radius: 6px;
+  margin-bottom: 1em;
   border: 1px solid #bfa764;
 }
 
 .toggle-button {
   width: 100%;
-  padding: 0.75em;
+  padding: 0.6em;
   background-color: transparent;
   border: 1px solid #bfa764;
   border-radius: 4px;
   color: #bfa764;
-  font-size: 1em;
+  font-size: 0.9em;
   cursor: pointer;
-  transition: all 0.3s;
 
   &:hover {
     background-color: #bfa764;
@@ -160,10 +152,11 @@
 }
 
 .message {
-  padding: 1em;
+  padding: 0.75em;
   border-radius: 4px;
   margin-bottom: 1em;
   text-align: center;
+  font-size: 0.9em;
 
   &.error-message {
     background-color: rgba(255, 0, 0, 0.1);
@@ -180,19 +173,18 @@
 
 .button-group {
   display: flex;
-  gap: 1em;
-  margin-top: 2em;
+  gap: 0.75em;
+  margin-top: 1.5em;
 }
 
 .save-button,
 .logout-button {
   flex: 1;
-  padding: 1em;
+  padding: 0.75em;
   border-radius: 4px;
-  font-size: 1.1em;
+  font-size: 1em;
   font-weight: bold;
   cursor: pointer;
-  transition: all 0.3s;
 
   &:disabled {
     opacity: 0.5;
@@ -225,9 +217,8 @@
   filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg) brightness(95%) contrast(115%);
 }
 
-/* Scrollbar styling */
 .options-container::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 .options-container::-webkit-scrollbar-track {
@@ -236,9 +227,5 @@
 
 .options-container::-webkit-scrollbar-thumb {
   background: #bfa764;
-  border-radius: 4px;
-}
-
-.options-container::-webkit-scrollbar-thumb:hover {
-  background: red;
+  border-radius: 3px;
 }

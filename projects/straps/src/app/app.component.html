@@ -1,0 +1,25 @@
+<div class="app-container">
+
+    @if (isLanding) {
+    <app-component-splash class="app-splash" [class.hidden]="!isLanding" (ended)="onSplashEnd()"
+        [videoFile]="landingSrc" />
+    }
+
+    @if (isEnter) {
+    <button class="app-login-button" (click)="this.navLogin()">
+        <p>LOGIN</p>
+    </button>
+    }
+
+    @if (isPassport) {
+    <lib-component-passport class="app-passport" (loggedIn)="onLogin()" [passportForm]="PassportForm.Login"
+        [isTabLogin]="true" [isTabForgot]="true" [isTabProfile]="true" [isTabJournal]="false" [isTabWallet]="false"
+        [isTabSettings]="false" [isTabUsers]="true" [isTabContact]="true" [isTabLogout]="true">
+    </lib-component-passport>
+    }
+
+    @if (isLoaded) {
+    <router-outlet class="app-router"></router-outlet>
+    }
+
+</div>
