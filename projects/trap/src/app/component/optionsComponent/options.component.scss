@@ -74,6 +74,7 @@
 
 .form-section {
   flex: 1;
+  max-height: 2.4em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
@@ -86,6 +87,7 @@
 .options-label-password-confirm,
 .options-label-token {
   flex: 0 0 1.2em;
+  max-height: 1.2em;
   width: 100%;
   font-size: 1.0em;
   padding: 0.1em;
