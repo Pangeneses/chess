@@ -73,7 +73,7 @@
 }
 
 .form-section {
-  flex: 1 1 3em;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
@@ -99,6 +99,7 @@
 .options-input-password-confirm,
 .options-input-token {
   flex: 0 0 1.2em;
+  max-height: 1.2em;
   width: 100%;
   font-size: 1.0em;
   padding: 0.1em;
