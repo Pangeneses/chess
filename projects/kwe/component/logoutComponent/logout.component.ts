@@ -17,7 +17,7 @@ export class LogoutComponent {
 
   onLogout() {
 
-    this.router.navigate(['/headlines']);
+    this.router.navigate(['/']);
 
     window.location.reload();
 

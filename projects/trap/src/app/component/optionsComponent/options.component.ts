@@ -2,6 +2,7 @@
 import { Component, OnInit, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { UserService } from '../../services/userService/user.service'
 
@@ -25,7 +26,8 @@ export class OptionsComponent implements OnInit {
 
   constructor(
     private userService: UserService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private router: Router
   ) {   
    }
 
@@ -87,9 +89,10 @@ export class OptionsComponent implements OnInit {
   }
 
   onLogout(): void {
-    this.userService.clearCurrentUser();
+    this.userService.clearCurrentUser();    
+    this.router.navigate(['/']);
+    window.location.reload();
     this.close.emit();
-    // Navigate to home or login
   }
 
   onClose(): void {
