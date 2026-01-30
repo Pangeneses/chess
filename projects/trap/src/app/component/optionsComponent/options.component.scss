@@ -74,7 +74,8 @@
 
 .options-userform {
   flex: 0 0 auto;
-  max-height: 4.0em;
+  min-height: 5.0em;
+  max-height: 7.0em;
   display: flex;
   flex-direction: column;
   gap: 0.75em;
