@@ -94,8 +94,28 @@
   border-bottom: 2px solid #bfa764;
 }
 
-.options-section .username {
-  flex: 0 0 2.5em;
+.options-section .username,
+.options-section .tier,
+.options-section .email {
+  position: relative;
+  top: 0;
+  height: 3.65em;
+  left: 0;
+  width: 100%;
+}
+
+.options-section .password-fields {
+  position: relative;
+  top: 0;
+  height: 10.0em;
+  left: 0;
+  width: 100%;
+}
+
+.options-section .code {
+  position: relative;
+  top: 0;
+  height: 6.0em;
 }
 
 .options-label-username,
@@ -103,7 +123,7 @@
 .options-label-email,
 .options-label-password,
 .options-label-password-confirm,
-.options-label-token {
+.options-label-code {
   flex: 0 0 1.2em;
   width: 100%;
   font-size: 1.0em;
@@ -116,7 +136,7 @@
 .options-input-email,
 .options-input-password,
 .options-input-password-confirm,
-.options-input-token {
+.options-input-code {
   flex: 0 0 1.2em;
   width: 100%;
   font-size: 1.0em;

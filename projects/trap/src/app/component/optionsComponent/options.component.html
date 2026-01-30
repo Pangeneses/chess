@@ -22,7 +22,7 @@
                 />
             </div>
 
-            <div class="options-section">
+            <div class="options-section tier">
                 <div class="options-label-tier">Subscription Tier</div>
                 <div class="options-tier-display">
                     <span class="options-tier-badge tier-{{userTier}}">
@@ -31,7 +31,7 @@
                 </div>
             </div>
 
-            <div class="options-section">
+            <div class="options-section email">
                 <div class="options-label-email">Email Address</div>
                 <input 
                     class="options-input-email"
@@ -46,9 +46,9 @@
                 </span>
             </div>
 
-            <div class="options-password-fields">
+            <div class="options-section password-fields">
 
-                <div class="options-section">
+                <div class="options-password">
                     <div class="options-label-password">New Password</div>
                     <input 
                         class="options-input-password"
@@ -61,7 +61,7 @@
                     <span class="password-hint">Must contain letter, number, and special character</span>
                 </div>
 
-                <div class="options-section">
+                <div class="options-reenter">
                     <div class="options-label-password-confirm">Confirm Password</div>
                     <input 
                         class="options-input-password-confirm"
@@ -75,13 +75,13 @@
 
             </div>
 
-            <div class="options-section">
-                <div class="options-label-token">Subscription Code</div>
+            <div class="options-section code">
+                <div class="options-label-code">Subscription Code</div>
                 <input 
-                    class="options-input-token"
-                    id="subscriptionToken" 
+                    class="options-input-code"
+                    id="subscriptionCode" 
                     type="text" 
-                    formControlName="UserSubscriptionToken" 
+                    formControlName="UserSubscriptionCode" 
                     placeholder="Enter code from H.o.R.D. subscription"
                 />
                 <span class="hint">This code is included with your monthly H.o.R.D. subscription</span>
