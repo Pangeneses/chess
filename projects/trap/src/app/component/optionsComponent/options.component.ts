@@ -98,7 +98,7 @@ export class OptionsComponent implements OnInit {
   }
 
   getTierName(tier: number): string {
-    const tiers = ['Free', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Creator'];
+    const tiers = ['Free', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'P.I.M.P.'];
     return tiers[tier] || 'Unknown';
   }
 
