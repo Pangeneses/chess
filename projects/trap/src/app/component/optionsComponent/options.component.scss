@@ -72,6 +72,11 @@
   }
 }
 
+.options-form {
+  flex: 1;
+  gap: 1.75em;
+}
+
 .options-label-username,
 .options-label-tier,
 .options-label-email,
