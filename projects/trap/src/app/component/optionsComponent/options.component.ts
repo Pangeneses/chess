@@ -37,8 +37,6 @@ export class OptionsComponent implements OnInit {
     } else {
       this.userForm = this.userService.formBuilder();
     }
-      console.log('Form controls:', Object.keys(this.userForm.controls));
-  console.log('Form value:', this.userForm.value);
     this.cdr.detectChanges(); 
   }
 

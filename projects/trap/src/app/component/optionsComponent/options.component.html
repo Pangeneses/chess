@@ -104,7 +104,7 @@
                 <button 
                     class="options-button-save" 
                     type="submit" 
-                    [disabled]="isLoading || userForm?.invalid"
+                    [disabled]="isLoading || userForm.invalid"
                 >
                 @if (isLoading === false) {Saving...}
                 @if (isLoading === true) {Save Changes}
