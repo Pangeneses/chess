@@ -81,10 +81,11 @@
 
 .options-section {
   flex: 1;
+  min-height: 0;
   padding-bottom: 0.75em;
   display: flex;
   flex-direction: column;
-  gap: 0.75em;
+  gap: 0.5em;
   border-bottom: 2px solid #bfa764;
 }
 
