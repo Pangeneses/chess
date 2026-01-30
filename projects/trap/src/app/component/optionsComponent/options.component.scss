@@ -128,6 +128,7 @@
 
 .options-section-tier {
   flex: 0 0 3.05em;
+  max-height: 3.05em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
@@ -160,7 +161,8 @@
 }
 
 .options-section-password {
-  flex: 0 0 3.05em;
+  flex: 0 0 1.25em;
+  max-height: 1.25em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
@@ -168,13 +170,12 @@
 
 .option-toggle-password-fields {
   width: 100%;
-  font-size: 0.9em;
-  padding: 0.6em;
-  cursor: pointer;
+  font-size: 1.0em;
   color: #bfa764;
   background-color: transparent;
   border: 1px solid #bfa764;
   border-radius: 4px;
+  cursor: pointer;
   transition: all 0.3s;
 
   &:hover {
@@ -184,6 +185,8 @@
 }
 
 .options-popup-password-fields {
+  flex: 0 0 6.1em;
+  max-height: 6.1em;
   background-color: #2a2a2a;
   border: 1px solid #bfa764;
   border-radius: 6px;
@@ -191,6 +194,7 @@
 
 .options-section-password {
   flex: 0 0 3.05em;
+  max-height: 3.05em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
@@ -198,13 +202,15 @@
 
 .options-section-confirm {
   flex: 0 0 3.05em;
+  max-height: 3.05em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
 }
 
 .options-section-subsription {
-  flex: 0 0 3.05em;
+  flex: 0 0 1.25em;
+  max-height: 1.25em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
@@ -228,7 +234,8 @@
 }
 
 .options-section-subsription-field {
-  flex: 0 0 3.05em;
+  flex: 0 0 1.0em;
+  max-height: 1.0em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
@@ -236,12 +243,15 @@
 
 .options-group-button {  
   flex: 0 0 1.2em;
+  max-height: 1.2em;
   display: flex;
   gap: 0.75em;
 }
 
 .options-button-save,
 .options-button-logout {
+  flex: 0 0 1.2em;
+  max-height: 1.2em;
   font-size: 1em;
   font-weight: bold;
   border-radius: 4px;
