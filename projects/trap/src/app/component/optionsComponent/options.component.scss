@@ -33,21 +33,23 @@
 }
 
 .options-header {
+  flex: 1;
+  height: 2.0em;
+  width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5em;
-  padding-bottom: 0.75em;
+  flex-direction: row;
   border-bottom: 2px solid #bfa764;
 }
 
 .options-header-text {
-  color: #bfa764;
-  margin: 0;
+  flex: 1;
   font-size: 1.5em;
+  margin: 0;
+  color: #bfa764;
 }
 
 .options-close-button {
+  flex: 1;
   background: none;
   border: none;
   cursor: pointer;
@@ -73,10 +75,11 @@
 .options-label-password,
 .options-label-password-confirm,
 .options-label-token {
-  display: block;
-  color: #bfa764;
+  flex: 1;
   font-size: 0.9em;
   margin-bottom: 0.4em;
+  display: block;
+  color: #bfa764;
 }
 
 .options-input-username,
@@ -84,14 +87,14 @@
 .options-input-password,
 .options-input-password-confirm,
 .options-input-token {
+  flex: 1;
   width: 100%;
+  font-size: 0.9em;
   padding: 0.5em;
-  background-color: #2a2a2a;
-  border: 1px solid #bfa764;
   border-radius: 4px;
   color: #ffffff;
-  font-size: 0.9em;
-  box-sizing: border-box;
+  background-color: #2a2a2a;
+  border: 1px solid #bfa764;
 
   &:focus {
     outline: none;
@@ -104,42 +107,48 @@
 }
 
 .options-input-username {
-  background-color: #1a1a1a;
+  flex: 1;
   cursor: not-allowed;
   opacity: 0.6;
+  background-color: #1a1a1a;
 }
 
 .error {
-  display: block;
-  color: red;
+  flex: 1;
   font-size: 0.8em;
   margin-top: 0.25em;
+  display: block;
+  color: red;
 }
 
 .hint {
-  display: block;
-  color: #888;
+  flex: 1;
   font-size: 0.8em;
   margin-top: 0.25em;
+  display: block;
+  color: #888;
 }
 
 .password-hint {
-  display: block;
-  color: #888;
+  flex: 1;
   font-size: 0.8em;
   margin-top: 0.25em;
+  display: block;
+  color: #888;
 }
 
 .options-tier-display {
+  flex: 1;
   padding: 0.5em 0;
 }
 
 .options-tier-badge {
-  display: inline-block;
-  padding: 0.4em 1em;
-  border-radius: 15px;
+  flex: 1;
   font-weight: bold;
   font-size: 0.9em;
+  padding: 0.4em 1em;
+  display: inline-block;
+  border-radius: 15px;
   text-transform: uppercase;
 
   &.tier-0 { background-color: #666; color: #fff; }
@@ -152,22 +161,24 @@
 }
 
 .options-password-section {
-  background-color: #2a2a2a;
+  flex: 1;
   padding: 1em;
-  border-radius: 6px;
   margin-bottom: 1em;
+  border-radius: 6px;
+  background-color: #2a2a2a;
   border: 1px solid #bfa764;
 }
 
 .options-button-toggle {
+  flex: 1;
   width: 100%;
+  font-size: 0.9em;
   padding: 0.6em;
+  cursor: pointer;
+  color: #bfa764;
   background-color: transparent;
   border: 1px solid #bfa764;
   border-radius: 4px;
-  color: #bfa764;
-  font-size: 0.9em;
-  cursor: pointer;
   transition: all 0.3s;
 
   &:hover {
@@ -177,11 +188,12 @@
 }
 
 .message {
+  flex: 1;
+  font-size: 0.9em;
+  text-align: center;
+  margin-bottom: 1em;
   padding: 0.75em;
   border-radius: 4px;
-  margin-bottom: 1em;
-  text-align: center;
-  font-size: 0.9em;
 
   &.error-message {
     background-color: rgba(255, 0, 0, 0.1);
@@ -197,19 +209,20 @@
 }
 
 .options-group-button {
+  flex: 1;
+  margin-top: 1.5em;
   display: flex;
   gap: 0.75em;
-  margin-top: 1.5em;
 }
 
 .options-button-save,
 .options-button-logout {
   flex: 1;
-  padding: 0.75em;
-  border-radius: 4px;
   font-size: 1em;
   font-weight: bold;
+  padding: 0.75em;
   cursor: pointer;
+  border-radius: 4px;
   transition: all 0.3s;
 
   &:disabled {
@@ -219,9 +232,10 @@
 }
 
 .options-button-save {
+  flex: 1;
+  color: #fff;
   background-color: red;
   border: none;
-  color: #fff;
 
   &:hover:not(:disabled) {
     background-color: #cc0000;
@@ -229,9 +243,10 @@
 }
 
 .options-button-logout {
+  flex: 1;
+  color: #bfa764;
   background-color: transparent;
   border: 2px solid #bfa764;
-  color: #bfa764;
 
   &:hover {
     background-color: #bfa764;
