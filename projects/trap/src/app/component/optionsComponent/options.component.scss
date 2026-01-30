@@ -235,7 +235,8 @@
 
 .options-button-save,
 .options-button-logout {
-  flex: 0 0 2.5em;
+  flex: 1;
+  height: 2.5em;
   font-size: 1em;
   font-weight: bold;
   border-radius: 4px;
