@@ -4,9 +4,9 @@
         
         <div class="options-header">
             <div class="options-header-text">Account Settings</div>
-            <button class="options-close-button" (click)="onClose()">
+            <div class="options-close-button" (click)="onClose()">
                 <img src="icons/x.svg" alt="Close" class="svg-red" />
-            </button>
+            </div>
         </div>
 
         <form [formGroup]="userForm" (ngSubmit)="onSave()">
@@ -58,7 +58,7 @@
 
             @if (showPasswordFields) {
             <div class="options-password-section">
-                
+
                 <div class="form-section">
                     <div class="options-label-password">New Password</div>
                     <input 
