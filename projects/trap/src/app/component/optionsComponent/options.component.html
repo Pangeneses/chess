@@ -3,7 +3,7 @@
     <div class="options-container" (click)="$event.stopPropagation()">
         
         <div class="options-header">
-            <div class="options-header-text">Account Settings</h2>
+            <div class="options-header-text">Account Settings</div>
             <button class="options-close-button" (click)="onClose()">
                 <img src="icons/x.svg" alt="Close" class="svg-red" />
             </button>
@@ -12,7 +12,7 @@
         <form [formGroup]="userForm" (ngSubmit)="onSave()">
             
             <div class="form-section">
-                <div class="options-label-username">Username</label>
+                <div class="options-label-username">Username</div>
                 <input 
                     class="options-input-username"
                     id="userName" 
@@ -58,6 +58,7 @@
 
             @if (showPasswordFields) {
             <div class="options-password-section">
+                
                 <div class="form-section">
                     <div class="options-label-password">New Password</div>
                     <input 
@@ -72,7 +73,7 @@
                 </div>
 
                 <div class="form-section">
-                    <div class="options-label-password-confirm">Confirm Password</label>
+                    <div class="options-label-password-confirm">Confirm Password</div>
                     <input 
                         class="options-input-password-confirm"
                         id="userReEnter" 
@@ -82,6 +83,7 @@
                         autocomplete="new-password"
                     />
                 </div>
+
             </div>
             }
 
@@ -142,5 +144,5 @@
         </form>
 
     </div>
-    
+
 </div>
