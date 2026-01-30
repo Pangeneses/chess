@@ -31,7 +31,7 @@
                 </div>
             </div>
 
-            <div class="options-section">
+            <div class="options-section-email">
                 <div class="options-label-email">Email Address</div>
                 <input 
                     class="options-input-email"
@@ -46,9 +46,9 @@
                 </span>
             </div>
 
-            <div class="options-section">
+            <div class="options-section-password">
                 <button 
-                    class="options-button-toggle" 
+                    class="option-toggle-password-fields" 
                     type="button" 
                     (click)="togglePasswordChange()"
                 >
@@ -57,9 +57,9 @@
             </div>
 
             @if (showPasswordFields) {
-            <div class="options-password-section">
+            <div class="options-popup-password-fields">
 
-                <div class="options-section">
+                <div class="options-section-password">
                     <div class="options-label-password">New Password</div>
                     <input 
                         class="options-input-password"
@@ -72,7 +72,7 @@
                     <span class="password-hint">Must contain letter, number, and special character</span>
                 </div>
 
-                <div class="options-section">
+                <div class="options-section-confirm">
                     <div class="options-label-password-confirm">Confirm Password</div>
                     <input 
                         class="options-input-password-confirm"
@@ -87,9 +87,9 @@
             </div>
             }
 
-            <div class="options-section">
+            <div class="options-section-subscription">
                 <button 
-                    class="options-button-toggle" 
+                    class="options-toggle-subscription-field" 
                     type="button" 
                     (click)="toggleSubscription()"
                 >
@@ -98,7 +98,7 @@
             </div>
 
             @if (showSubscriptionField) {
-            <div class="options-section">
+            <div class="options-section-subscription-field">
                 <div class="options-label-token">Subscription Code</div>
                 <input 
                     class="options-input-token"

@@ -158,13 +158,14 @@
   &.tier-6 { background-color: #bfa764; color: #000; }
 }
 
-.options-password-section {
-  background-color: #2a2a2a;
-  border: 1px solid #bfa764;
-  border-radius: 6px;
+.options-section-password {
+  flex: 0 0 3.05em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
 }
 
-.options-button-toggle {
+.option-toggle-password-fields {
   width: 100%;
   font-size: 0.9em;
   padding: 0.6em;
@@ -181,8 +182,59 @@
   }
 }
 
-.options-group-button {
-  margin-top: 1.5em;
+.options-popup-password-fields {
+  background-color: #2a2a2a;
+  border: 1px solid #bfa764;
+  border-radius: 6px;
+}
+
+.options-section-password {
+  flex: 0 0 3.05em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.options-section-confirm {
+  flex: 0 0 3.05em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.options-section-subsription {
+  flex: 0 0 3.05em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.option-toggle-subscription-field {
+  width: 100%;
+  font-size: 0.9em;
+  padding: 0.6em;
+  cursor: pointer;
+  color: #bfa764;
+  background-color: transparent;
+  border: 1px solid #bfa764;
+  border-radius: 4px;
+  transition: all 0.3s;
+
+  &:hover {
+    background-color: #bfa764;
+    color: #1a1a1a;
+  }
+}
+
+.options-section-subsription-field {
+  flex: 0 0 3.05em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.options-group-button {  
+  flex: 0 0 1.2em;
   display: flex;
   gap: 0.75em;
 }
@@ -191,9 +243,8 @@
 .options-button-logout {
   font-size: 1em;
   font-weight: bold;
-  padding: 0.75em;
-  cursor: pointer;
   border-radius: 4px;
+  cursor: pointer;
   transition: all 0.3s;
 
   &:disabled {
