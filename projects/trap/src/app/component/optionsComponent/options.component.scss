@@ -96,7 +96,6 @@
 .options-label-password-confirm,
 .options-label-token {
   flex: 0 0 1.2em;
-  max-height: 1.2em;
   width: 100%;
   font-size: 1.0em;
   padding: 0.1em;
@@ -110,7 +109,6 @@
 .options-input-password-confirm,
 .options-input-token {
   flex: 0 0 1.2em;
-  max-height: 1.2em;
   width: 100%;
   font-size: 1.0em;
   padding: 0.1em;
@@ -136,12 +134,7 @@
 }
 
 .options-tier-display {
-  flex: 0 0 1.5em;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  gap: 0.25em;
-  align-items: center;
+  flex: 1;
 }
 
 .options-tier-badge {
@@ -179,7 +172,7 @@
 }
 
 .options-popup-password-fields {
-  flex: 1;
+  flex: 0 0 10.0em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
