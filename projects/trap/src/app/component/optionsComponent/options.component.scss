@@ -181,6 +181,7 @@
 
 .options-popup-password-fields {
   flex: 1;
+  padding-bottom: 0.75em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
@@ -193,7 +194,6 @@
   flex: 0 0 1.2em;
   width: 100%;
   font-size: 0.9em;
-  padding-bottom: 0.75em;
   cursor: pointer;
   color: #bfa764;
   background-color: transparent;
