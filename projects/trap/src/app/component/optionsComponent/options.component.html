@@ -41,7 +41,7 @@
                     placeholder="Enter email (optional)"
                     autocomplete="email"
                 />
-                if(userEmail?.invalid && userEmail?.touched) {
+                @if(userEmail?.invalid && userEmail?.touched) {
                 <span class="error">Please enter a valid email</span>
                 }
             </div>
