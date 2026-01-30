@@ -43,17 +43,19 @@
 }
 
 .options-header-text {
-  flex: 1 1 0.9;
+  flex: 1 1 90%;
   height: 2.0em;
+  min-width: 90%;
   font-size: 1.5em;
   margin-right: auto;
   color: #bfa764;
 }
 
 .options-close-button {
-  flex: 1 1 0.1;
+  flex: 1 1 10%;
   height: 2.0em;
-  margin-right: auto;
+  min-width: 10%;
+  margin-left: auto;
   background: none;
   border: none;
   cursor: pointer;
