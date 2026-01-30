@@ -87,13 +87,15 @@
 }
 
 .options-section {
-  flex: 1;
-  min-height: 4.0em;
   padding-bottom: 0.75em;
   display: flex;
   flex-direction: column;
   gap: 0.5em;
   border-bottom: 2px solid #bfa764;
+}
+
+.options-section .username {
+  flex: 0 0 3.5em;
 }
 
 .options-label-username,
