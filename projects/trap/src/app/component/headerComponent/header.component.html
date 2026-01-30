@@ -1,7 +1,7 @@
 <div class="header-container">
 
   @if(isOptions){
-  <app-component-options></app-component-options>
+  <app-component-options (close)="onCloseOptions()"></app-component-options>
   }
 
   <div class="header-banner-backer"></div>
