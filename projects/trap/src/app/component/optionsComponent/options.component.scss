@@ -99,7 +99,9 @@
   border-bottom: 2px solid #bfa764;
 }
 
-.options-section-email {
+.options-section-email,
+.options-password,
+.options-reenter {
   position: relative;
   top: 0;
   height: 6.0em;
