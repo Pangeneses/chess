@@ -72,9 +72,11 @@
   }
 }
 
-.options-form {
+.options-userform {
   flex: 1;
-  gap: 1.75em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
 }
 
 .options-label-username,
