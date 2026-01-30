@@ -47,7 +47,7 @@ export class OptionsComponent implements OnInit {
   toggleSubscription(): void {
     this.showSubscriptionField = !this.showSubscriptionField;
     if (!this.showSubscriptionField) {
-      this.userForm.get('UserSubscriptionToken')?.reset();
+      this.userForm.get('UserSubscriptionCode')?.reset();
     }
   }
 
@@ -103,5 +103,5 @@ export class OptionsComponent implements OnInit {
   get userPassword() { return this.userForm.get('UserPassword'); }
   get userReEnter() { return this.userForm.get('UserReEnter'); }
   get userTier() { return this.userForm.get('UserSubscriptionTier')?.value || 0; }
-  get subscriptionToken() { return this.userForm.get('UserSubscriptionToken'); }
+  get subscriptionCode() { return this.userForm.get('UserSubscriptionCode'); }
 }
