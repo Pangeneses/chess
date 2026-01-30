@@ -25,7 +25,8 @@ export class OptionsComponent implements OnInit {
 
   constructor(
     private userService: UserService
-  ) { }
+  ) {   
+   }
 
   ngOnInit(): void {
     const currentUser = this.userService.getCurrentUser();
@@ -34,6 +35,7 @@ export class OptionsComponent implements OnInit {
     } else {
       this.userForm = this.userService.formBuilder();
     }
+    this.isLoading = false;
   }
 
   togglePasswordChange(): void {
