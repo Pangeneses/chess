@@ -99,9 +99,7 @@
   border-bottom: 2px solid #bfa764;
 }
 
-.options-section-email,
-.options-password,
-.options-reenter {
+.options-section-email {
   position: relative;
   top: 0;
   height: 6.5em;
@@ -116,13 +114,25 @@
 .options-section-password-fields {
   position: relative;
   top: 0;
-  height: 8.0em;
+  height: 13.0em;
   left: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.5em;
   border-bottom: 2px solid #bfa764;
+}
+
+.options-password,
+.options-reenter {
+  position: relative;
+  top: 0;
+  height: 6.5em;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
 }
 
 .options-section-code {
@@ -210,20 +220,6 @@
   &.tier-4 { background-color: #e5e4e2; color: #000; }
   &.tier-5 { background-color: #b9f2ff; color: #000; }
   &.tier-6 { background-color: #bfa764; color: #000; }
-}
-
-.options-password-fields {
-  position: relative;
-  top: 0;
-  height: 13.0em;
-  left: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-  background-color: #2a2a2a;
-  border: 1px solid #bfa764;
-  border-radius: 6px;
 }
 
 .options-section-persist {  
