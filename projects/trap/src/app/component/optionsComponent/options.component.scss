@@ -74,9 +74,6 @@
 
 .options-userform {
   flex: 1 1 auto;
-  min-height: 5.0em;
-  max-height: 7.0em;
-  padding-bottom: 0.75em;
   display: flex;
   flex-direction: column;
   gap: 0.75em;
@@ -84,7 +81,9 @@
 
 .options-section {
   flex: 1;
-  padding-bottom: 0.25em;
+  min-height: 5.0em;
+  max-height: 7.0em;
+  padding-bottom: 0.75em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
