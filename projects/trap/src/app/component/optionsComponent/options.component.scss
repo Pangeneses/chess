@@ -86,7 +86,13 @@
   gap: 0.75em;
 }
 
-.options-section {
+.options-section-username,
+.options-section-tier {
+  position: relative;
+  top: 0;
+  height: 3.65em;
+  left: 0;
+  width: 100%;
   padding-bottom: 0.75em;
   display: flex;
   flex-direction: column;
@@ -94,28 +100,43 @@
   border-bottom: 2px solid #bfa764;
 }
 
-.options-section .username,
-.options-section .tier,
-.options-section .email {
+.options-section-email {
   position: relative;
   top: 0;
-  height: 3.65em;
+  height: 5.0em;
   left: 0;
   width: 100%;
+  padding-bottom: 0.75em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  border-bottom: 2px solid #bfa764;
 }
 
-.options-section .password-fields {
+.options-section-password-fields {
   position: relative;
   top: 0;
   height: 10.0em;
   left: 0;
   width: 100%;
+  padding-bottom: 0.75em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  border-bottom: 2px solid #bfa764;
 }
 
-.options-section .code {
+.options-section-code {
   position: relative;
   top: 0;
-  height: 6.0em;
+  height: 5.0em;
+  left: 0;
+  width: 100%;
+  padding-bottom: 0.75em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  border-bottom: 2px solid #bfa764;
 }
 
 .options-label-username,
