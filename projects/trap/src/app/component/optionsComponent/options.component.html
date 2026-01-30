@@ -41,9 +41,9 @@
                     placeholder="Enter email (optional)"
                     autocomplete="email"
                 />
-                <span class="error" *ngIf="userEmail?.invalid && userEmail?.touched">
-                    Please enter a valid email
-                </span>
+                if(userEmail?.invalid && userEmail?.touched) {
+                <span class="error">Please enter a valid email</span>
+                }
             </div>
 
             <div class="options-section-password-fields">
