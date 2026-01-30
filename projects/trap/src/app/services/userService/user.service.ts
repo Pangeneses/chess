@@ -154,15 +154,15 @@ export class UserService {
       delete payload.UserReEnter;
     }
 
-    return this.http.put<any>(`${this.endpoints.auth.baseV1}/user/${ID}`, payload);
+    return this.http.put<any>(`${this.endpoints.feeds.baseV1}/user/${ID}`, payload);
   }
 
   deleteUser(userID: string): Observable<any> {
-    return this.http.delete<any>(`${this.endpoints.auth.baseV1}/user/${userID}`);
+    return this.http.delete<any>(`${this.endpoints.feeds.baseV1}/user/${userID}`);
   }
 
   getUserByID(userID: string): Observable<any> {
-    return this.http.get<any>(`${this.endpoints.auth.baseV1}/user/${userID}`);
+    return this.http.get<any>(`${this.endpoints.feeds.baseV1}/user/${userID}`);
   }
 
   isValid(validateThis: FormGroup): Boolean {
