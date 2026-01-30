@@ -162,6 +162,7 @@
 }
 
 .option-toggle-password-fields {
+  flex: 1;
   width: 100%;
   font-size: 1.0em;
   color: #bfa764;
@@ -178,14 +179,14 @@
 }
 
 .options-popup-password-fields {
-  flex: 0 0 6.1em;
-  max-height: 6.1em;
+  flex: 1;
   background-color: #2a2a2a;
   border: 1px solid #bfa764;
   border-radius: 6px;
 }
 
 .option-toggle-subscription-field {
+  flex: 1;
   width: 100%;
   font-size: 0.9em;
   padding: 0.6em;
