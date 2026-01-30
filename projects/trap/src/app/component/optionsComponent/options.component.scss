@@ -137,7 +137,7 @@
 .options-section-reenter {
   position: relative;
   top: 0;
-  height: 5.0em;
+  height: 4.4em;
   left: 0;
   width: 100%;
   display: flex;
@@ -223,7 +223,7 @@
   border-radius: 15px;
   text-transform: uppercase;
 
-  &.tier-0 { background-color: #666; color: #fff; }
+  &.tier-0 { background-color: #666;    color: #fff; }
   &.tier-1 { background-color: #cd7f32; color: #fff; }
   &.tier-2 { background-color: #c0c0c0; color: #000; }
   &.tier-3 { background-color: #ffd700; color: #000; }
