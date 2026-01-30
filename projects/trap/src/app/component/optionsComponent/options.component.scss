@@ -123,11 +123,21 @@
   border-bottom: 2px solid #bfa764;
 }
 
-.options-section-password,
-.options-section-reenter {
+.options-section-password {
   position: relative;
   top: 0;
   height: 5.5em;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.options-section-reenter {
+  position: relative;
+  top: 0;
+  height: 5.3em;
   left: 0;
   width: 100%;
   display: flex;
