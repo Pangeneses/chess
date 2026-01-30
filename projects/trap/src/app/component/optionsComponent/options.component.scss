@@ -160,6 +160,14 @@
   &.tier-6 { background-color: #bfa764; color: #000; }
 }
 
+.options-section-email {
+  flex: 0 0 3.05em;
+  max-height: 3.05em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
 .options-section-password {
   flex: 0 0 1.25em;
   max-height: 1.25em;
