@@ -89,6 +89,8 @@ export class UserService {
       UserCreated: [user.UserCreated],
       UserSubscriptionCode: [user.UserSubscriptionCode],
       UserSubscriptionTier: [user.UserSubscriptionTier],
+      UserPassword: [''],
+      UserReEnter: [''], 
     });
   }
 
