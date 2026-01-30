@@ -27,10 +27,10 @@ export class OptionsComponent implements OnInit {
     private userService: UserService,
     private cdr: ChangeDetectorRef
   ) {   
-      this.isLoading = false;
    }
 
   ngOnInit(): void {
+    this.isLoading = false;
     const currentUser = this.userService.getCurrentUser();
     if (currentUser) {
       this.userForm = currentUser;
