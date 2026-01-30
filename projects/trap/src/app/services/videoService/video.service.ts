@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, map, tap, catchError, of } from 'rxjs';
 
-import { Video, VideosResponse } from 'src/types/videoTypes/video.types';
+import { Video, VideosResponse } from 'src/app/types/videoTypes/video.types';
 
 import { environment } from '@kwe/environments/environment';
 

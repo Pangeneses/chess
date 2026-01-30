@@ -7,7 +7,7 @@ import { FilterComponent, ContentFilters } from '../filterComponent/filter.compo
 import { FooterComponent } from '../footerComponent/footer.component';
 
 import { VideoService } from '../../services/videoService/video.service';
-import { Video } from 'src/types/videoTypes/video.types';
+import { Video } from 'src/app/types/videoTypes/video.types';
 import { environment } from '@kwe/environments/environment';
 
 @Component({

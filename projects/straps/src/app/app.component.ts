@@ -5,7 +5,7 @@ import { filter } from 'rxjs';
 import { SplashComponent } from './component/splashComponent/splash.component';
 import { PassportComponent } from '@kwe/component/passportComponent/passport.component';
 
-import { RedsStateResetService } from './services/redsStateResetService/reds.state.reset.service';
+import { StrapsStateResetService } from './services/strapsStateResetService/straps.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
 
 import { PassportForm } from '@kwe/component/passportComponent/passport.component';
@@ -26,7 +26,7 @@ export class AppComponent implements AfterViewInit {
 
   PassportForm = PassportForm;
 
-  title = 'Red Dragon Society';
+  title = 'Straps';
 
   isLanding = true;
   isEnter = false;
@@ -36,7 +36,7 @@ export class AppComponent implements AfterViewInit {
   private hasInitialized = false;
 
   constructor(
-    private redsStateResetService: RedsStateResetService,
+    private strapsStateResetService: StrapsStateResetService,
     private userService: UserService,
     private router: Router,
     private cdr: ChangeDetectorRef
@@ -45,7 +45,7 @@ export class AppComponent implements AfterViewInit {
   landingSrc: string = environment.endpoints.reds.public + '/Debug.mp4';
 
   ngAfterViewInit(): void {
-    this.redsStateResetService.reset();
+    this.strapsStateResetService.reset();
     this.userService.setCurrentUser(null);
 
     this.router.navigate(['/'], { replaceUrl: true });

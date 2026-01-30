@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap, switchMap } from 'rxjs';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
-import { Performer } from 'src/types/performerTypes/performer.types';
+import { Performer } from 'src/app/types/performerTypes/performer.types';
 
 import { environment } from '@kwe/environments/environment';
 

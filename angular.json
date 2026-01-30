@@ -466,6 +466,121 @@
           }
         }
       }
+    },
+    "straps": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/straps",
+      "sourceRoot": "projects/straps/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "/srv/straps/client",
+            "browser": "projects/straps/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/straps/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/straps/public",
+                "output": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/kwe/public/icons",
+                "output": "icons"
+              }
+            ],
+            "styles": [
+              "projects/straps/src/styles.scss"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/kwe/environments/environment.ts",
+                  "with": "projects/kwe/environments/environment.prod.ts"
+                }
+              ],
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10MB",
+                  "maximumError": "10MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4300,
+            "host": "0.0.0.0",
+            "open": false
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "straps:build:production"
+            },
+            "development": {
+              "buildTarget": "straps:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/straps/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/straps/public",
+                "output": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/kwe/public/icons",
+                "output": "icons"
+              }
+            ],
+            "styles": [
+              "projects/straps/src/styles.scss"
+            ]
+          }
+        }
+      }
     }
   }
 }

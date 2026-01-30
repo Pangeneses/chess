@@ -7,7 +7,7 @@ import { FilterComponent, ContentFilters } from '../filterComponent/filter.compo
 import { FooterComponent } from '../footerComponent/footer.component';
 
 import { StreamService } from '../../services/streamService/stream.service';
-import { StreamExtended } from 'src/types/streamTypes/stream.types';
+import { StreamExtended } from 'src/app/types/streamTypes/stream.types';
 
 import { environment } from '@kwe/environments/environment';
 

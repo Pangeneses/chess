@@ -4,7 +4,7 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { CalendarComponent } from '@kwe/component/calendarComponent/calendar.component';
 import { ContentComponent } from '../contentComponent/content.component';
 
-import { EnumCategory } from 'src/types/catagoryTypes/catagory.types';
+import { EnumCategory } from 'src/app/types/catagoryTypes/catagory.types';
 
 export interface ContentFilters {
   Category?: EnumCategory;

@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
 import { PerformerService } from 'src/app/services/performerService/performer.service';
-import { Performer } from 'src/types/performerTypes/performer.types';
+import { Performer } from 'src/app/types/performerTypes/performer.types';
 
 @Component({
   selector: 'app-component-content',

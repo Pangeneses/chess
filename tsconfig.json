@@ -47,6 +47,12 @@
     },
     {
       "path": "./projects/trap/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/straps/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/straps/tsconfig.spec.json"
     }
   ]
 }
