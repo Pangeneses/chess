@@ -126,35 +126,16 @@
   background-color: #1a1a1a;
 }
 
-.error {
-  font-size: 0.8em;
-  margin-top: 0.25em;
-  display: block;
-  color: red;
-}
-
-.hint {
-  font-size: 0.8em;
-  margin-top: 0.25em;
-  display: block;
-  color: #888;
-}
-
-.password-hint {
-  font-size: 0.8em;
-  margin-top: 0.25em;
-  display: block;
-  color: #888;
-}
-
 .options-tier-display {
-  padding: 0.5em 0;
+  flex: 0 0 1.5em;
+  max-height: 1.5em;
+  width: 100%;
+  padding: 0.25em;
 }
 
 .options-tier-badge {
+  font-size: 1.0em;
   font-weight: bold;
-  font-size: 0.9em;
-  padding: 0.4em 1em;
   display: inline-block;
   border-radius: 15px;
   text-transform: uppercase;
@@ -190,26 +171,6 @@
   &:hover {
     background-color: #bfa764;
     color: #1a1a1a;
-  }
-}
-
-.message {
-  font-size: 0.9em;
-  text-align: center;
-  margin-bottom: 1em;
-  padding: 0.75em;
-  border-radius: 4px;
-
-  &.error-message {
-    background-color: rgba(255, 0, 0, 0.1);
-    border: 1px solid red;
-    color: red;
-  }
-
-  &.success-message {
-    background-color: rgba(0, 255, 0, 0.1);
-    border: 1px solid #0f0;
-    color: #0f0;
   }
 }
 
@@ -252,6 +213,47 @@
   &:hover {
     background-color: #bfa764;
     color: #1a1a1a;
+  }
+}
+
+.error {
+  font-size: 0.8em;
+  margin-top: 0.25em;
+  display: block;
+  color: red;
+}
+
+.hint {
+  font-size: 0.8em;
+  margin-top: 0.25em;
+  display: block;
+  color: #888;
+}
+
+.password-hint {
+  font-size: 0.8em;
+  margin-top: 0.25em;
+  display: block;
+  color: #888;
+}
+
+.message {
+  font-size: 0.9em;
+  text-align: center;
+  margin-bottom: 1em;
+  padding: 0.75em;
+  border-radius: 4px;
+
+  &.error-message {
+    background-color: rgba(255, 0, 0, 0.1);
+    border: 1px solid red;
+    color: red;
+  }
+
+  &.success-message {
+    background-color: rgba(0, 255, 0, 0.1);
+    border: 1px solid #0f0;
+    color: #0f0;
   }
 }
 
