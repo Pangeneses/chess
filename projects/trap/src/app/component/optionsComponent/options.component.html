@@ -11,7 +11,7 @@
 
         <form class="options-userform" [formGroup]="userForm" (ngSubmit)="onSave()">
             
-            <div class="options-section-username">
+            <div class="options-section">
                 <div class="options-label-username">Username</div>
                 <input 
                     class="options-input-username"
@@ -22,7 +22,7 @@
                 />
             </div>
 
-            <div class="options-section-tier">
+            <div class="options-section">
                 <div class="options-label-tier">Subscription Tier</div>
                 <div class="options-tier-display">
                     <span class="options-tier-badge tier-{{userTier}}">
@@ -31,7 +31,7 @@
                 </div>
             </div>
 
-            <div class="options-section-email">
+            <div class="options-section">
                 <div class="options-label-email">Email Address</div>
                 <input 
                     class="options-input-email"
@@ -46,7 +46,7 @@
                 </span>
             </div>
 
-            <div class="options-section-password">
+            <div class="options-section">
                 <button 
                     class="option-toggle-password-fields" 
                     type="button" 
@@ -59,7 +59,7 @@
             @if (showPasswordFields) {
             <div class="options-popup-password-fields">
 
-                <div class="options-section-password">
+                <div class="options-section">
                     <div class="options-label-password">New Password</div>
                     <input 
                         class="options-input-password"
@@ -72,7 +72,7 @@
                     <span class="password-hint">Must contain letter, number, and special character</span>
                 </div>
 
-                <div class="options-section-confirm">
+                <div class="options-section">
                     <div class="options-label-password-confirm">Confirm Password</div>
                     <input 
                         class="options-input-password-confirm"
@@ -87,7 +87,7 @@
             </div>
             }
 
-            <div class="options-section-subscription">
+            <div class="options-section">
                 <button 
                     class="options-toggle-subscription-field" 
                     type="button" 
@@ -98,7 +98,7 @@
             </div>
 
             @if (showSubscriptionField) {
-            <div class="options-section-subscription-field">
+            <div class="options-section">
                 <div class="options-label-token">Subscription Code</div>
                 <input 
                     class="options-input-token"
@@ -124,7 +124,7 @@
             }
             
             <div class="options-section-persist">
-                
+
                 <button 
                     class="options-button-save" 
                     type="submit" 

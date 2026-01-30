@@ -79,6 +79,15 @@
   gap: 0.75em;
 }
 
+.options-section {
+  flex: 1;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 2px solid #bfa764;
+}
+
 .options-label-username,
 .options-label-tier,
 .options-label-email,
@@ -119,26 +128,10 @@
   }
 }
 
-.options-section-username {
-  flex: 0 0 2.75em;
-  max-height: 2.75em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-}
-
 .options-input-username {
   cursor: not-allowed;
   opacity: 0.6;
   background-color: #1a1a1a;
-}
-
-.options-section-tier {
-  flex: 0 0 3.05em;
-  max-height: 3.05em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
 }
 
 .options-tier-display {
@@ -167,22 +160,6 @@
   &.tier-6 { background-color: #bfa764; color: #000; }
 }
 
-.options-section-email {
-  flex: 0 0 3.05em;
-  max-height: 3.05em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-}
-
-.options-section-password {
-  flex: 0 0 1.25em;
-  max-height: 1.25em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-}
-
 .option-toggle-password-fields {
   width: 100%;
   font-size: 1.0em;
@@ -207,30 +184,6 @@
   border-radius: 6px;
 }
 
-.options-section-password {
-  flex: 0 0 3.05em;
-  max-height: 3.05em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-}
-
-.options-section-confirm {
-  flex: 0 0 3.05em;
-  max-height: 3.05em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-}
-
-.options-section-subscription {
-  flex: 0 0 1.25em;
-  max-height: 1.25em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-}
-
 .option-toggle-subscription-field {
   width: 100%;
   font-size: 0.9em;
@@ -246,14 +199,6 @@
     background-color: #bfa764;
     color: #1a1a1a;
   }
-}
-
-.options-section-subscription-field {
-  flex: 0 0 1.0em;
-  max-height: 1.0em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
 }
 
 .options-section-persist {  
