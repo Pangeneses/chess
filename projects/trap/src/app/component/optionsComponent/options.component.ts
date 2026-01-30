@@ -17,7 +17,7 @@ export class OptionsComponent implements OnInit {
   @Output() close = new EventEmitter<void>();
 
   userForm!: FormGroup;
-  isLoading: boolean = false;
+  isLoading = false;
   errorMessage = '';
   successMessage = '';
   showPasswordFields = false;
@@ -30,7 +30,6 @@ export class OptionsComponent implements OnInit {
    }
 
   ngOnInit(): void {
-    this.isLoading = false;
     const currentUser = this.userService.getCurrentUser();
     if (currentUser) {
       this.userForm = currentUser;

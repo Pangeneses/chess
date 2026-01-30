@@ -41,6 +41,9 @@
                     placeholder="Enter email (optional)"
                     autocomplete="email"
                 />
+                @if(userEmail?.invalid && userEmail?.touched) {
+                <span class="error">Please enter a valid email</span>
+                }
             </div>
 
             <div class="options-section-password-fields">
@@ -103,8 +106,8 @@
                     type="submit" 
                     [disabled]="isLoading || userForm.invalid"
                 >
-                @if (isLoading === false) {Saving...}
-                @if (isLoading === true) {Save Changes}
+                @if (isLoading === true) {Saving...}
+                @if (isLoading === false) {Save Changes}
                 </button>
 
                 <button 
