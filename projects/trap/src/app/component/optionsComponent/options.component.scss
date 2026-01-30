@@ -102,7 +102,7 @@
 .options-section-email {
   position: relative;
   top: 0;
-  height: 6.5em;
+  height: 5.5em;
   left: 0;
   width: 100%;
   display: flex;
@@ -114,7 +114,7 @@
 .options-section-password-fields {
   position: relative;
   top: 0;
-  height: 13.0em;
+  height: 11.0em;
   left: 0;
   width: 100%;
   display: flex;
@@ -127,7 +127,7 @@
 .options-reenter {
   position: relative;
   top: 0;
-  height: 6.5em;
+  height: 5.5em;
   left: 0;
   width: 100%;
   display: flex;
@@ -268,31 +268,42 @@
 }
 
 .error {
-  font-size: 0.8em;
-  margin-top: 0.25em;
-  display: block;
+  position: relative;
+  top: 0;
+  height: 1.2em;
+  left: 0;
+  width: 100%;
+  font-size: 1.0em;
   color: red;
 }
 
 .hint {
-  font-size: 0.8em;
-  margin-top: 0.25em;
-  display: block;
+  position: relative;
+  top: 0;
+  height: 1.2em;
+  left: 0;
+  width: 100%;
+  font-size: 1.0em;
   color: #888;
 }
 
 .password-hint {
-  font-size: 0.8em;
-  margin-top: 0.25em;
-  display: block;
+  position: relative;
+  top: 0;
+  height: 1.2em;
+  left: 0;
+  width: 100%;
+  font-size: 1.0em;
   color: #888;
 }
 
 .message {
-  font-size: 0.9em;
-  text-align: center;
-  margin-bottom: 1em;
-  padding: 0.75em;
+  position: relative;
+  top: 0;
+  height: 1.2em;
+  left: 0;
+  width: 100%;
+  font-size: 1.0em;
   border-radius: 4px;
 
   &.error-message {
