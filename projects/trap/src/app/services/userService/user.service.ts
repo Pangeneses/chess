@@ -30,7 +30,7 @@ export class UserService {
         UserName: [data.UserName],
         UserEmail: [data.UserEmail],
         UserCreated: [data.UserCreated],
-        UserSubscriptionToken: [data.UserSubscriptionToken],
+        UserSubscriptionCode: [data.UserSubscriptionCode],
         UserSubscriptionTier: [data.UserSubscriptionTier || 0]
       });
       this.currentUserSubject.next(userForm);
@@ -56,7 +56,7 @@ export class UserService {
         updateOn: 'blur'
       }],
       UserCreated: [''],
-      UserSubscriptionToken: [''],
+      UserSubscriptionCode: [''],
       UserSubscriptionTier: [0, {
         validators: [Validators.min(0), Validators.max(6)]
       }],
@@ -87,7 +87,7 @@ export class UserService {
       UserName: [user.UserName],
       UserEmail: [user.UserEmail],
       UserCreated: [user.UserCreated],
-      UserSubscriptionToken: [user.UserSubscriptionToken],
+      UserSubscriptionCode: [user.UserSubscriptionCode],
       UserSubscriptionTier: [user.UserSubscriptionTier],
     });
   }
