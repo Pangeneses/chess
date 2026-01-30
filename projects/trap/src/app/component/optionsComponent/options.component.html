@@ -106,7 +106,8 @@
                     type="submit" 
                     [disabled]="isLoading || userForm.invalid"
                 >
-                    {{ isLoading ? 'Saving...' : 'Save Changes' }}
+                @if (isLoading) {'Saving...'}
+                @if (!isLanding) {'Save Changes'}
                 </button>
 
                 <button 
