@@ -161,25 +161,7 @@
   &.tier-6 { background-color: #bfa764; color: #000; }
 }
 
-.option-toggle-password-fields {
-  flex: 0 0 1.2em;
-  width: 100%;
-  font-size: 1.0em;
-  padding-bottom: 0.75em;
-  color: #bfa764;
-  background-color: transparent;
-  border: 1px solid #bfa764;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.3s;
-
-  &:hover {
-    background-color: #bfa764;
-    color: #1a1a1a;
-  }
-}
-
-.options-popup-password-fields {
+.options-password-fields {
   flex: 1;
   padding-bottom: 0.75em;
   display: flex;
@@ -188,23 +170,6 @@
   background-color: #2a2a2a;
   border: 1px solid #bfa764;
   border-radius: 6px;
-}
-
-.option-toggle-subscription-field {
-  flex: 0 0 1.2em;
-  width: 100%;
-  font-size: 0.9em;
-  cursor: pointer;
-  color: #bfa764;
-  background-color: transparent;
-  border: 1px solid #bfa764;
-  border-radius: 4px;
-  transition: all 0.3s;
-
-  &:hover {
-    background-color: #bfa764;
-    color: #1a1a1a;
-  }
 }
 
 .options-section-persist {  
