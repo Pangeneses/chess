@@ -1,5 +1,5 @@
 // options.component.ts
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup } from '@angular/forms';
 
@@ -24,7 +24,8 @@ export class OptionsComponent implements OnInit {
   showSubscriptionField = false;
 
   constructor(
-    private userService: UserService
+    private userService: UserService,
+    private cdr: ChangeDetectorRef
   ) {   
    }
 
@@ -35,7 +36,7 @@ export class OptionsComponent implements OnInit {
     } else {
       this.userForm = this.userService.formBuilder();
     }
-    this.isLoading = false;
+    this.cdr.detectChanges(); 
   }
 
   togglePasswordChange(): void {
