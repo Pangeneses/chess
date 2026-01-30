@@ -75,7 +75,7 @@
 .options-userform {
   position: relative;
   top: 0;
-  height: auto;
+  height: 100%;
   left: 0;
   width: 100%;
   overflow-y: scroll;
@@ -296,19 +296,19 @@
   filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg) brightness(95%) contrast(115%);
 }
 
-.options-container::-webkit-scrollbar {
+.options-userform::-webkit-scrollbar {
   width: 6px;
 }
 
-.options-container::-webkit-scrollbar-track {
+.options-userform::-webkit-scrollbar-track {
   background: #1a1a1a;
 }
 
-.options-container::-webkit-scrollbar-thumb {
+.options-userform::-webkit-scrollbar-thumb {
   background: #bfa764;
   border-radius: 3px;
 }
 
-.options-container::-webkit-scrollbar-thumb:hover {
+.options-userform::-webkit-scrollbar-thumb:hover {
   background: red;
 }
