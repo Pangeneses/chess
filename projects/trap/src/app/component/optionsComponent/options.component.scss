@@ -73,7 +73,10 @@
 }
 
 .form-section {
-  margin-bottom: 1em;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
 }
 
 .options-label-username,
@@ -82,9 +85,10 @@
 .options-label-password,
 .options-label-password-confirm,
 .options-label-token {
-  flex: 1;
-  font-size: 0.9em;
-  margin-bottom: 0.4em;
+  flex: 0 0 1.2em;
+  width: 100%;
+  font-size: 1.0em;
+  padding: 0.1em;
   display: block;
   color: #bfa764;
 }
@@ -94,14 +98,14 @@
 .options-input-password,
 .options-input-password-confirm,
 .options-input-token {
-  flex: 1;
+  flex: 0 0 1.2em;
   width: 100%;
-  font-size: 0.9em;
-  padding: 0.5em;
-  border-radius: 4px;
+  font-size: 1.0em;
+  padding: 0.1em;
   color: #ffffff;
   background-color: #2a2a2a;
   border: 1px solid #bfa764;
+  border-radius: 4px;
 
   &:focus {
     outline: none;
