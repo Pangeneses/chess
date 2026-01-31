@@ -1,0 +1,182 @@
+// vnew.component.scss
+.vnew-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.vnew-header {
+  position: absolute;
+  top: 0%;
+  height: 30%;
+  left: 0%;
+  width: 100%;
+}
+
+.vnew-card {
+  position: absolute;
+  top: 30%;
+  height: 62%;
+  left: 10%;
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  background-color: #544380;
+  border: 3px solid #544380;
+}
+
+.vnew-confirm {
+  position: relative;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 2%;
+}
+
+.vnew-confirm img {
+  width: 95%;
+}
+
+.vnew-confirm-accept,
+.vnew-confirm-reject {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+  cursor: pointer;
+}
+
+.vnew-performer-info {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 2%;
+  width: 25%;
+}
+
+.vnew-video-preview {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+}
+
+.vnew-video-preview video {
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.vnew-no-video {
+  color: whitesmoke;
+  font-size: 1em;
+}
+
+.vnew-details {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.vnew-details-performer {
+  flex: 0 0 40%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.vnew-details p {
+  flex: 0 0 1.5em;
+  font-size: 1em;
+  padding: 0.2em;
+  text-wrap: wrap;
+}
+
+.vnew-category,
+.vnew-access-tier,
+.vnew-hashtags {
+  flex: 0 0 15%;
+  width: 100%;
+  font-size: 1em;
+  border: 2px solid #544380;
+}
+
+.vnew-content {
+  position: absolute;
+  top: 0;
+  left: 27%;
+  width: 73%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 0.2em;
+  border: 2px solid #544380;
+}
+
+.vnew-file-input {
+  flex: 0 0 8%;
+  font-size: 1em;
+  padding: 0.2em;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.vnew-title {
+  flex: 0 0 8%;
+  font-size: 1.2em;
+  padding: 0.2em;
+  padding-left: 0.45em;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.vnew-title::placeholder {
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+}
+
+.vnew-description {
+  flex: 1 1 auto;
+  font-size: 1em;
+  padding: 0.2em;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.vnew-footer {
+  position: absolute;
+  bottom: 0%;
+  height: 5%;
+  left: 0%;
+  width: 100%;
+}

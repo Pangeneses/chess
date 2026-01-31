@@ -1,0 +1,22 @@
+<div class="vnav-container">
+
+  <div class="vnav-card">
+
+    <select class="vnav-category" [(ngModel)]="selectedCategory" (change)="fetchVideos()">
+      @for (category of categoryOptions; track categoryTrackFN($index, category)) {
+      <option [value]="category.value">
+        {{ category.label }}
+      </option>
+      } @empty {
+      <option disabled>Unspecified</option>
+      }
+    </select>
+
+    <input class="vnav-hashtags" type="text" [(ngModel)]="hashtags" (input)="formatHashtags()"
+      placeholder="#hashtags" />
+
+  </div>
+
+  <lib-component-calendar class="vnav-calendar" (blurDateRange)="onDateRangeUpdate($event)" />
+
+</div>

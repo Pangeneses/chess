@@ -1,0 +1,245 @@
+// stream.component.scss
+.stream-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.stream-header {
+  position: absolute;
+  top: 0%;
+  height: 30%;
+  left: 0%;
+  width: 100%;
+}
+
+.stream-card {
+  position: absolute;
+  top: 30%;
+  height: 62%;
+  left: 10%;
+  width: 80%;
+  display: grid;
+  grid-template-columns: 30% 70%;
+  grid-template-rows: auto 1fr;
+  gap: 0.5em;
+  padding: 0.5em;
+  background-color: #544380;
+}
+
+.stream-controls {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.stream-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1em;
+  background-color: whitesmoke;
+  border: 3px solid #544380;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.stream-toggle:hover {
+  background-color: #e0e0e0;
+}
+
+.stream-toggle.active {
+  background-color: #ff4444;
+  color: white;
+}
+
+.stream-toggle img {
+  width: 3em;
+  height: 3em;
+  margin-bottom: 0.5em;
+}
+
+.stream-toggle span {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.stream-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5em;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.status-indicator {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.status-indicator.live {
+  color: #ff0000;
+  animation: pulse 1.5s infinite;
+}
+
+.status-indicator.offline {
+  color: #666;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.stream-info {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  overflow-y: auto;
+}
+
+.stream-performer-details {
+  padding: 0.5em;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.stream-performer-details h3 {
+  margin: 0 0 0.5em 0;
+  font-size: 1.2em;
+}
+
+.stream-performer-details p {
+  margin: 0;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.stream-title-input,
+.stream-category,
+.stream-access-tier,
+.stream-hashtags {
+  padding: 0.5em;
+  font-size: 1em;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.stream-title-input:disabled,
+.stream-category:disabled,
+.stream-access-tier:disabled,
+.stream-hashtags:disabled {
+  background-color: #f0f0f0;
+  cursor: not-allowed;
+}
+
+.stream-preview {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.preview-label {
+  padding: 0.5em;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+  font-weight: bold;
+  text-align: center;
+}
+
+.preview-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+  overflow: hidden;
+}
+
+.preview-thumbnail {
+  flex: 0 0 60%;
+  position: relative;
+  background-color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-indicator {
+  position: absolute;
+  top: 1em;
+  left: 1em;
+  padding: 0.5em 1em;
+  background-color: #ff0000;
+  color: white;
+  font-weight: bold;
+  border-radius: 0.3em;
+}
+
+.stream-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.offline-message {
+  color: whitesmoke;
+  font-size: 1.5em;
+}
+
+.preview-info {
+  flex: 1;
+  padding: 0.5em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.preview-title {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.preview-performer {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.preview-description {
+  font-size: 0.8em;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.preview-meta {
+  display: flex;
+  gap: 1em;
+  font-size: 0.7em;
+  color: #888;
+  border-top: 1px solid #ddd;
+  padding-top: 0.5em;
+}
+
+.stream-footer {
+  position: absolute;
+  bottom: 0%;
+  height: 5%;
+  left: 0%;
+  width: 100%;
+}

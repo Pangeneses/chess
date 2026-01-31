@@ -1,0 +1,96 @@
+<!-- stream.component.html -->
+<div class="stream-container">
+
+  <app-component-header class="stream-header"></app-component-header>
+
+  <div class="stream-card">
+
+    <!-- Stream Controls -->
+    <div class="stream-controls">
+
+      <div class="stream-toggle" (click)="toggleStream()" [class.active]="isStreamActive">
+        @if(isStreamActive) {
+        <img src="/icons/circle-stop.svg" alt="Stop Stream" />
+        <span>STOP STREAM</span>
+        } @else {
+        <img src="/icons/circle-play.svg" alt="Start Stream" />
+        <span>START STREAM</span>
+        }
+      </div>
+
+      <div class="stream-status" [class.live]="isStreamActive">
+        @if(isStreamActive) {
+        <span class="status-indicator live">● LIVE</span>
+        } @else {
+        <span class="status-indicator offline">● OFFLINE</span>
+        }
+      </div>
+
+    </div>
+
+    <!-- Performer Info & Settings -->
+    <div class="stream-info">
+
+      <div class="stream-performer-details">
+        <h3>{{ CurrentPerformer?.PerformerTag }}</h3>
+        <p>{{ CurrentPerformer?.PerformerBio }}</p>
+      </div>
+
+      <input type="text" class="stream-title-input" [(ngModel)]="streamTitle" placeholder="Stream Title"
+        [disabled]="isStreamActive" />
+
+      <select class="stream-category" [(ngModel)]="selectedCategory" [disabled]="isStreamActive">
+        @for (cat of EnumCategory | keyvalue; track cat.key) {
+        <option [value]="cat.value">{{ cat.value }}</option>
+        }
+      </select>
+
+      <select class="stream-access-tier" [(ngModel)]="selectedAccessTier" [disabled]="isStreamActive">
+        @for (tier of accessTierOptions; track tier.value) {
+        <option [value]="tier.value">{{ tier.label }}</option>
+        }
+      </select>
+
+      <input type="text" class="stream-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
+        (input)="onHashtagInput($event)" [disabled]="isStreamActive" />
+
+    </div>
+
+    <!-- Stream Preview (what viewers see) -->
+    <div class="stream-preview">
+
+      <div class="preview-label">VIEWER PREVIEW:</div>
+
+      <div class="preview-card">
+
+        <div class="preview-thumbnail">
+          @if(isStreamActive) {
+          <div class="live-indicator">LIVE</div>
+          <video class="stream-video" autoplay muted>
+            <!-- Stream feed placeholder -->
+          </video>
+          } @else {
+          <div class="offline-message">Stream Offline</div>
+          }
+        </div>
+
+        <div class="preview-info">
+          <div class="preview-title">{{ streamTitle }}</div>
+          <div class="preview-performer">{{ CurrentPerformer?.PerformerTag }}</div>
+          <div class="preview-description">{{ CurrentPerformer?.PerformerBio }}</div>
+          <div class="preview-meta">
+            <span>{{ selectedCategory }}</span>
+            <span>Tier {{ selectedAccessTier }}</span>
+            <span>{{ hashtagInput }}</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <app-component-footer class="stream-footer"></app-component-footer>
+
+</div>

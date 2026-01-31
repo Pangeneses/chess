@@ -467,31 +467,31 @@
         }
       }
     },
-    "straps": {
+    "baphomet": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"
         }
       },
-      "root": "projects/straps",
-      "sourceRoot": "projects/straps/src",
+      "root": "projects/baphomet",
+      "sourceRoot": "projects/baphomet/src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "/srv/straps/client",
-            "browser": "projects/straps/src/main.ts",
+            "outputPath": "/srv/baphomet/client",
+            "browser": "projects/baphomet/src/main.ts",
             "polyfills": [
               "zone.js"
             ],
-            "tsConfig": "projects/straps/tsconfig.app.json",
+            "tsConfig": "projects/baphomet/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/straps/public",
+                "input": "projects/baphomet/public",
                 "output": "public"
               },
               {
@@ -501,7 +501,7 @@
               }
             ],
             "styles": [
-              "projects/straps/src/styles.scss"
+              "projects/baphomet/src/styles.scss"
             ]
           },
           "configurations": {
@@ -543,10 +543,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "straps:build:production"
+              "buildTarget": "baphomet:build:production"
             },
             "development": {
-              "buildTarget": "straps:build:development"
+              "buildTarget": "baphomet:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -561,12 +561,12 @@
               "zone.js",
               "zone.js/testing"
             ],
-            "tsConfig": "projects/straps/tsconfig.spec.json",
+            "tsConfig": "projects/baphomet/tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/straps/public",
+                "input": "projects/baphomet/public",
                 "output": "public"
               },
               {
@@ -576,7 +576,7 @@
               }
             ],
             "styles": [
-              "projects/straps/src/styles.scss"
+              "projects/baphomet/src/styles.scss"
             ]
           }
         }
