@@ -65,7 +65,7 @@ export class HeaderComponent implements OnInit {
 
   onNavigate002(): void {
 
-    this.router.navigate(['/article']);
+    this.router.navigate(['/repository']);
 
   }
 
