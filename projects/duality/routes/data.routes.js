@@ -1,4 +1,4 @@
-async function corpRoutes(fastify, opts) {
+async function dataRoutes(fastify, opts) {
 
   fastify.get('/', async () => {
     return { message: 'Corp data root' };
