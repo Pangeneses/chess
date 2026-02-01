@@ -3,7 +3,7 @@
 
   <div class="thread-card">
     @if (!isNewReply) {
-      <div class="thread-filter">
+      <div class="thread-nav">
         <div class="thread-new" (click)="takeNewReply()">
           <img src="/icons/save.svg" alt="Save" />
         </div>
@@ -15,7 +15,7 @@
     }
 
     @if (isNewReply) {
-      <div class="thread-filter">
+      <div class="thread-nav">
         <div class="thread-new" (click)="onNewReply()">
           <img src="/icons/save.svg" alt="Save" />
         </div>
