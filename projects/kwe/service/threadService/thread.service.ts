@@ -54,7 +54,7 @@ export class ThreadService {
 
   private normalize = (d: any): Thread => ({
     ThreadID: d.ThreadID ?? '',
-    ThreadUserID: d.ThreadUserID ?? '',
+    ThreadUserID: d.FilterUserID ?? '',
     ThreadUserName: d.ThreadUserName ?? '',
     ThreadUserAvatar: d.ThreadUserAvatar ?? '',
     ThreadTitle: d.ThreadTitle ?? '',
@@ -62,8 +62,8 @@ export class ThreadService {
     ThreadPosts: Array.isArray(d.ThreadPost) ? d.ThreadPost : [],
     ThreadDate: d.ThreadDate ?? new Date().toISOString(),
     ThreadAccess: d.ThreadAccess ?? 0,
-    ThreadCategory: d.ThreadCategory ?? EnumCategory.Unspecified,
-    ThreadHashtags: Array.isArray(d.ThreadHashtags) ? d.ThreadHashtags : [],
+    ThreadCategory: d.FilterCategory ?? EnumCategory.Unspecified,
+    ThreadHashtags: Array.isArray(d.FilterHashtags) ? d.FilterHashtags : [],
   });
 
   /* ---------- filter reset ---------- */
@@ -97,11 +97,11 @@ export class ThreadService {
     cursor?: string;
     direction?: 'up' | 'down';
     filters?: {
-      ThreadUserID?: string;
-      ThreadCategory?: EnumCategory;
-      ThreadHashtags?: string[];
-      ThreadFrom?: string;
-      ThreadTo?: string;
+      FilterUserID?: string;
+      FilterCategory?: EnumCategory;
+      FilterHashtags?: string[];
+      FilterFrom?: string;
+      FilterTo?: string;
     };
   }): Observable<boolean> {
     let params = new HttpParams().set('limit', opts.limit.toString());
@@ -111,19 +111,19 @@ export class ThreadService {
 
     const f = opts.filters ?? {};
 
-    if (f.ThreadUserID) params = params.set('ThreadUserID', f.ThreadUserID);
+    if (f.FilterUserID) params = params.set('FilterUserID', f.FilterUserID);
 
-    if (f.ThreadCategory && f.ThreadCategory !== EnumCategory.Unspecified) {
-      params = params.set('ThreadCategory', f.ThreadCategory.replace(/[\s_]/g, ''));
+    if (f.FilterCategory && f.FilterCategory !== EnumCategory.Unspecified) {
+      params = params.set('FilterCategory', f.FilterCategory.replace(/[\s_]/g, ''));
     }
 
-    f.ThreadHashtags?.forEach(
-      (tag) => tag.trim() && (params = params.append('ThreadHashtags', tag.trim())),
+    f.FilterHashtags?.forEach(
+      (tag) => tag.trim() && (params = params.append('FilterHashtags', tag.trim())),
     );
 
-    if (f.ThreadFrom) params = params.set('ThreadFrom', new Date(f.ThreadFrom).toISOString());
+    if (f.FilterFrom) params = params.set('FilterFrom', new Date(f.FilterFrom).toISOString());
 
-    if (f.ThreadTo) params = params.set('ThreadTo', new Date(f.ThreadTo).toISOString());
+    if (f.FilterTo) params = params.set('FilterTo', new Date(f.FilterTo).toISOString());
 
     return this.http
       .get<ThreadResponse | Thread[]>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })

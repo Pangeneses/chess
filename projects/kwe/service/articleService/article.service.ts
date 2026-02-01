@@ -99,42 +99,40 @@ export class ArticleService {
     limit: number;
     lastID?: string;
     direction?: 'up' | 'down';
-    ArticleUserID?: string;
-    ArticleCategory?: EnumCategory;
-    ArticleHashtags?: string[];
-    ArticleFrom?: string;
-    ArticleTo?: string;
+    FilterUserID?: string;
+    FilterCategory?: EnumCategory;
+    FilterHashtags?: string[];
+    FilterFrom?: string;
+    FilterTo?: string;
   }): Observable<boolean> {
     let params = new HttpParams().set('limit', options.limit.toString());
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
-    if (options.ArticleUserID) params = params.set('ArticleUserID', options.ArticleUserID);
+    if (options.FilterUserID) params = params.set('ArticleUserID', options.FilterUserID);
 
-    if (options.ArticleCategory && options.ArticleCategory !== EnumCategory.Unspecified) {
-      params = params.set('ArticleCategory', options.ArticleCategory.replace(/[\s_]/g, ''));
+    if (options.FilterCategory && options.FilterCategory !== EnumCategory.Unspecified) {
+      params = params.set('ArticleCategory', options.FilterCategory.replace(/[\s_]/g, ''));
     }
 
-    options.ArticleHashtags?.forEach(
+    options.FilterHashtags?.forEach(
       (tag) => tag.trim() && (params = params.append('ArticleHashtags', tag.trim())),
     );
-    if (options.ArticleFrom) {
-      params = params.set('ArticleFrom', new Date(options.ArticleFrom).toISOString());
+    if (options.FilterFrom) {
+      params = params.set('FilterFrom', new Date(options.FilterFrom).toISOString());
     } else {
       const startOfDay = new Date();
       startOfDay.setHours(0, 0, 0, 0);
-      params = params.set('ArticleFrom', startOfDay.toISOString());
+      params = params.set('FilterFrom', startOfDay.toISOString());
     }
 
-    if (options.ArticleTo) {
-      params = params.set('ArticleTo', new Date(options.ArticleTo).toISOString());
+    if (options.FilterTo) {
+      params = params.set('FilterTo', new Date(options.FilterTo).toISOString());
     } else {
       const endOfDay = new Date();
       endOfDay.setHours(23, 59, 59, 999);
-      params = params.set('ArticleTo', endOfDay.toISOString());
+      params = params.set('FilterTo', endOfDay.toISOString());
     }
-
-    console.log(params.toString());
 
     return this.http
       .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
