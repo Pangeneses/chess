@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VNewComponent } from './vnew.component';
+import { RecordComponent } from './record.component';
 
-describe('VNewComponent', () => {
-  let component: VNewComponent;
-  let fixture: ComponentFixture<VNewComponent>;
+describe('RecordComponent', () => {
+  let component: RecordComponent;
+  let fixture: ComponentFixture<RecordComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [VNewComponent],
+      imports: [RecordComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(VNewComponent);
+    fixture = TestBed.createComponent(RecordComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

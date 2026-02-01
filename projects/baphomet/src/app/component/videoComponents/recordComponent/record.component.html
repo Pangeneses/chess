@@ -1,42 +1,42 @@
-<!-- vnew.component.html -->
-<div class="vnew-container">
+<!-- record.component.html -->
+<div class="record-container">
 
-  <app-component-header class="vnew-header"></app-component-header>
+  <app-component-header class="record-header"></app-component-header>
 
-  <div class="vnew-card">
+  <div class="record-card">
 
-    <div class="vnew-confirm">
+    <div class="record-confirm">
 
-      <div class="vnew-confirm-accept" (click)="submitVideo()">
+      <div class="record-confirm-accept" (click)="submitVideo()">
         <img src="/icons/save.svg" alt="Save" />
       </div>
 
-      <div class="vnew-confirm-reject" [routerLink]="['/video']" routerLinkActive="active">
+      <div class="record-confirm-reject" [routerLink]="['/video']" routerLinkActive="active">
         <img src="/icons/x.svg" alt="X" />
       </div>
 
     </div>
 
-    <div class="vnew-performer-info">
+    <div class="record-performer-info">
 
-      <div class="vnew-video-preview">
+      <div class="record-video-preview">
         @if(videoPreviewURL) {
         <video [src]="videoPreviewURL" controls></video>
         } @else {
-        <div class="vnew-no-video">No video selected</div>
+        <div class="record-no-video">No video selected</div>
         }
       </div>
 
-      <div class="vnew-details">
+      <div class="record-details">
 
-        <div class="vnew-details-performer">
+        <div class="record-details-performer">
           <p>Performer: {{ CurrentPerformer?.PerformerTag }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
           <p>Bio: {{ CurrentPerformer?.PerformerBio }}</p>
         </div>
 
         <!-- Category Dropdown -->
-        <select class="vnew-category" [(ngModel)]="selectedCategory">
+        <select class="record-category" [(ngModel)]="selectedCategory">
           @for (cat of categoryOptions; track categoryTrackFN($index, cat)) {
           <option [value]="cat.value">
             {{ cat.label }}
@@ -45,7 +45,7 @@
         </select>
 
         <!-- Access Tier Dropdown -->
-        <select class="vnew-access-tier" [(ngModel)]="selectedAccessTier">
+        <select class="record-access-tier" [(ngModel)]="selectedAccessTier">
           @for (tier of accessTierOptions; track accessTierTrackFN($index, tier)) {
           <option [value]="tier.value">
             {{ tier.label }}
@@ -53,25 +53,25 @@
           }
         </select>
 
-        <input type="text" class="vnew-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
+        <input type="text" class="record-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
           (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
       </div>
 
     </div>
 
-    <div class="vnew-content">
+    <div class="record-content">
 
-      <input type="file" accept="video/*" (change)="onVideoFileSelected($event)" class="vnew-file-input" />
+      <input type="file" accept="video/*" (change)="onVideoFileSelected($event)" class="record-file-input" />
 
-      <textarea class="vnew-title" placeholder="VIDEO TITLE" [(ngModel)]="videoTitle"></textarea>
+      <textarea class="record-title" placeholder="VIDEO TITLE" [(ngModel)]="videoTitle"></textarea>
 
-      <textarea class="vnew-description" placeholder="Video description (optional)"
+      <textarea class="record-description" placeholder="Video description (optional)"
         [(ngModel)]="videoDescription"></textarea>
 
     </div>
 
   </div>
 
-  <app-component-footer class="vnew-footer"></app-component-footer>
+  <app-component-footer class="record-footer"></app-component-footer>
 
 </div>

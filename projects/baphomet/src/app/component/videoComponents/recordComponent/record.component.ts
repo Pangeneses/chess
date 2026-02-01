@@ -1,21 +1,20 @@
-// vnew.component.ts
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { FooterComponent } from '../../footerComponent/footer.component';
+import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { PerformerService } from '@kwe/service/performerService/performer.service';
-import { VideoDataService } from '../../../../../kwe/service/videoDataService/video-data.service';
+import { UserService } from '@kwe/service/userService/user.service';
+import { VideoDataService } from '@kwe/service/videoDataService/video.data.service';
 
 import { environment } from '@kwe/environments/environment';
 
 import { EnumCategory } from "@kwe/types/enumTypes/enum.types";
 
 @Component({
-  selector: 'app-component-vnew',
+  selector: 'app-component-record',
   imports: [
     CommonModule,
     HeaderComponent,
@@ -24,14 +23,14 @@ import { EnumCategory } from "@kwe/types/enumTypes/enum.types";
     RouterLinkActive,
     FormsModule,
   ],
-  templateUrl: './vnew.component.html',
-  styleUrl: './vnew.component.scss',
+  templateUrl: './record.component.html',
+  styleUrl: './record.component.scss',
 })
-export class VNewComponent implements OnInit {
+export class RecordComponent implements OnInit {
 
-  readonly VIDEO_REPO = environment.endpoints.feeds.public;
+  readonly VIDEO_REPO = environment.endpoints.cerberus.public;
 
-  CurrentPerformer: any = null;
+  CurrentUser: any = null;
 
   videoTitle: string = '';
   videoDescription: string = '';
@@ -43,14 +42,14 @@ export class VNewComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private performerService: PerformerService,
+    private userService: UserService,
     private videoDataService: VideoDataService
   ) {}
 
   ngOnInit(): void {
-    this.performerService.currentPerformer$.subscribe((performerForm) => {
-      if (performerForm) {
-        this.CurrentPerformer = performerForm.getRawValue();
+    this.userService.currentUser$.subscribe((userForm) => {
+      if (userForm) {
+        this.CurrentUser = userForm.getRawValue();
       }
     });
   }
@@ -132,16 +131,16 @@ export class VNewComponent implements OnInit {
       return;
     }
 
-    if (!this.CurrentPerformer?.ID) {
-      alert('Cannot submit video: missing performer ID.');
+    if (!this.CurrentUser?.ID) {
+      alert('Cannot submit video: missing user ID.');
       return;
     }
 
     const videoData: any = {
-      VideoPerformerID: this.CurrentPerformer.ID,
-      VideoPerformerTag: this.CurrentPerformer.PerformerTag,
-      VideoPerformerBio: this.videoDescription || this.CurrentPerformer.PerformerBio,
-      VideoPerformerAvatar: this.CurrentPerformer.PerformerAvatar,
+      VideoUserID: this.CurrentUser.ID,
+      VideoUserTag: this.CurrentUser.UserTag,
+      VideoUserBio: this.videoDescription || this.CurrentUser.UserBio,
+      VideoUserAvatar: this.CurrentUser.UserAvatar,
       VideoTitle: this.videoTitle,
       VideoDate: this.today.toISOString(),
       VideoAccessTier: this.selectedAccessTier,

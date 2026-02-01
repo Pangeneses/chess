@@ -7,6 +7,8 @@ import { PassportComponent, PassportForm } from '@kwe/component/passportComponen
 import { BaphometStateResetService } from './services/baphometStateResetService/baphomet.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
 
+import { environment } from '@kwe/environments/environment.prod';
+
 @Component({
   selector: 'app-root',
   imports: [
@@ -17,6 +19,8 @@ import { UserService } from '@kwe/service/userService/user.service';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements AfterViewInit {
+
+  IMAGE_REPO = environment.endpoints.baphomet.public;
 
   PassportForm = PassportForm;
 

@@ -12,7 +12,7 @@ import { ComposeComponent } from './component/articleComponents/composeComponent
 
 /************ VIDEO **************/
 import { VideoComponent } from './component/videoComponents/videoComponent/video.component';
-import { VNewComponent } from './component/videoComponents/recordComponent/vnew.component';
+import { RecordComponent } from './component/videoComponents/recordComponent/record.component';
 
 /************ STREAM **************/
 import { StreamComponent } from './component/streamComponents/streamComponent/stream.component';

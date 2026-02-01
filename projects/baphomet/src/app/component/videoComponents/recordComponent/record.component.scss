@@ -1,5 +1,5 @@
-// vnew.component.scss
-.vnew-container {
+// record.component.scss
+.record-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -13,7 +13,7 @@
   box-sizing: border-box;
 }
 
-.vnew-header {
+.record-header {
   position: absolute;
   top: 0%;
   height: 30%;
@@ -21,7 +21,7 @@
   width: 100%;
 }
 
-.vnew-card {
+.record-card {
   position: absolute;
   top: 30%;
   height: 62%;
@@ -33,7 +33,7 @@
   border: 3px solid #544380;
 }
 
-.vnew-confirm {
+.record-confirm {
   position: relative;
   top: 0;
   height: 100%;
@@ -41,12 +41,12 @@
   width: 2%;
 }
 
-.vnew-confirm img {
+.record-confirm img {
   width: 95%;
 }
 
-.vnew-confirm-accept,
-.vnew-confirm-reject {
+.record-confirm-accept,
+.record-confirm-reject {
   position: relative;
   top: 0;
   height: 50%;
@@ -60,7 +60,7 @@
   cursor: pointer;
 }
 
-.vnew-performer-info {
+.record-performer-info {
   position: absolute;
   top: 0;
   height: 100%;
@@ -68,7 +68,7 @@
   width: 25%;
 }
 
-.vnew-video-preview {
+.record-video-preview {
   position: relative;
   top: 0;
   height: 50%;
@@ -81,17 +81,17 @@
   background-color: black;
 }
 
-.vnew-video-preview video {
+.record-video-preview video {
   max-height: 100%;
   max-width: 100%;
 }
 
-.vnew-no-video {
+.record-no-video {
   color: whitesmoke;
   font-size: 1em;
 }
 
-.vnew-details {
+.record-details {
   position: relative;
   top: 0;
   height: 50%;
@@ -103,7 +103,7 @@
   justify-content: center;
 }
 
-.vnew-details-performer {
+.record-details-performer {
   flex: 0 0 40%;
   width: 100%;
   display: flex;
@@ -113,23 +113,23 @@
   border: 2px solid #544380;
 }
 
-.vnew-details p {
+.record-details p {
   flex: 0 0 1.5em;
   font-size: 1em;
   padding: 0.2em;
   text-wrap: wrap;
 }
 
-.vnew-category,
-.vnew-access-tier,
-.vnew-hashtags {
+.record-category,
+.record-access-tier,
+.record-hashtags {
   flex: 0 0 15%;
   width: 100%;
   font-size: 1em;
   border: 2px solid #544380;
 }
 
-.vnew-content {
+.record-content {
   position: absolute;
   top: 0;
   left: 27%;
@@ -142,7 +142,7 @@
   border: 2px solid #544380;
 }
 
-.vnew-file-input {
+.record-file-input {
   flex: 0 0 8%;
   font-size: 1em;
   padding: 0.2em;
@@ -150,7 +150,7 @@
   border: 2px solid #544380;
 }
 
-.vnew-title {
+.record-title {
   flex: 0 0 8%;
   font-size: 1.2em;
   padding: 0.2em;
@@ -159,13 +159,13 @@
   background-color: whitesmoke;
 }
 
-.vnew-title::placeholder {
+.record-title::placeholder {
   font-size: 1.2em;
   display: flex;
   align-items: center;
 }
 
-.vnew-description {
+.record-description {
   flex: 1 1 auto;
   font-size: 1em;
   padding: 0.2em;
@@ -173,7 +173,7 @@
   background-color: whitesmoke;
 }
 
-.vnew-footer {
+.record-footer {
   position: absolute;
   bottom: 0%;
   height: 5%;

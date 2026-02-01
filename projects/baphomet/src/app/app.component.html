@@ -1,7 +1,7 @@
 <div class="app-container">
 
     @if (isEnter) {
-      <img class="app-landing" src="{{IMAGE_REPO}}/landing.svg" (click)="onEnter()" />
+      <img class="app-landing" src="{{IMAGE_REPO}}/Landing.webp" (click)="onEnter()" />
     }
 
     @if (isVerify) {
@@ -16,7 +16,7 @@
       </div>
     }
 
-    @if (isPassport) {
+    @if (isLogin) {
     <app-component-passport class="app-passport" (loggedIn)="onLogin()" [passportForm]="PassportForm.Login"
         [isTabLogin]="true" [isTabForgot]="true" [isTabProfile]="true" [isTabJournal]="false" [isTabWallet]="false"
         [isTabSettings]="false" [isTabUsers]="true" [isTabContact]="true" [isTabLogout]="true">
