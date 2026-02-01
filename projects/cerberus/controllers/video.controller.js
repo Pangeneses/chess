@@ -1,5 +1,8 @@
 const mongoose = require('mongoose');
 
+const path = require('path');
+const fs = require('fs/promises');
+
 const UserModel = require('../models/user.model');
 const VideoModel = require('../models/video.model');
 
