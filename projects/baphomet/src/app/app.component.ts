@@ -88,7 +88,7 @@ export class AppComponent implements AfterViewInit {
     this.isVerify = false;
     this.isLogin = false;
     this.isLoaded = true;
-    this.router.navigate(['/forums']);
+    this.router.navigate(['/forum']);
     this.cdr.detectChanges();
   }
 

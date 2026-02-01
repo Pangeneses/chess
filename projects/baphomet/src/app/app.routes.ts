@@ -8,6 +8,7 @@ import { EngageComponent } from './component/forumComponents/engageComponent/eng
 
 /************ JOURNAL **************/
 import { RepositoryComponent } from './component/articleComponents/repositoryComponent/repository.component';
+import { ArticleComponent } from './component/articleComponents/articleComponent/article.component';
 import { ComposeComponent } from './component/articleComponents/composeComponent/compose.component';
 
 /************ VIDEO **************/
@@ -18,16 +19,18 @@ import { RecordComponent } from './component/videoComponents/recordComponent/rec
 import { StreamComponent } from './component/streamComponents/streamComponent/stream.component';
 
 
+
 /************ SHOP **************/
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
-  { path: 'forum', component: ForumComponent },
-  { path: 'engage', component: EngageComponent },
-  { path: 'repository', component: RepositoryComponent },
-  { path: 'compose', component: ComposeComponent },
-  { path: 'video', component: EngageComponent },
-  { path: 'vnew', component: RepositoryComponent },
-  { path: 'compose', component: ComposeComponent },
+  { path: '/forum', component: ForumComponent },
+  { path: '/engage', component: EngageComponent },
+  { path: '/repository', component: RepositoryComponent },
+  { path: '/article', component: ArticleComponent },
+  { path: '/compose', component: ComposeComponent },
+  { path: '/video', component: VideoComponent },
+  { path: '/record', component: RecordComponent },
+  { path: '/stream', component: StreamComponent },
   { path: '**', redirectTo: '' }
 ];
