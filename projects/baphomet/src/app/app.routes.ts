@@ -24,13 +24,13 @@ import { StreamComponent } from './component/streamComponents/streamComponent/st
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
-  { path: '/forum', component: ForumComponent },
-  { path: '/engage', component: EngageComponent },
-  { path: '/repository', component: RepositoryComponent },
-  { path: '/article', component: ArticleComponent },
-  { path: '/compose', component: ComposeComponent },
-  { path: '/video', component: VideoComponent },
-  { path: '/record', component: RecordComponent },
-  { path: '/stream', component: StreamComponent },
+  { path: 'forum', component: ForumComponent },
+  { path: 'engage', component: EngageComponent },
+  { path: 'repository', component: RepositoryComponent },
+  { path: 'article', component: ArticleComponent },
+  { path: 'compose', component: ComposeComponent },
+  { path: 'video', component: VideoComponent },
+  { path: 'record', component: RecordComponent },
+  { path: 'stream', component: StreamComponent },
   { path: '**', redirectTo: '' }
 ];
