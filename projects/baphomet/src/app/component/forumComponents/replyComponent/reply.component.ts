@@ -27,6 +27,7 @@ import { Thread } from '@kwe/types/threadTypes/thread.types';
   styleUrl: './reply.component.scss',
 })
 export class ReplyComponent implements OnInit {
+  
   @Input() CurrentThread: Thread = {
     ThreadID: '',
     ThreadUserID: '',
@@ -34,7 +35,7 @@ export class ReplyComponent implements OnInit {
     ThreadUserAvatar: '',
     ThreadTitle: '',
     ThreadBody: '',
-    ThreadPost: [],
+    ThreadPosts: [],
     ThreadDate: '',
     ThreadAccess: 0,
     ThreadCategory: EnumCategory.Unspecified,
