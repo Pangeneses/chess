@@ -12,9 +12,8 @@ import { Article, ArticleExtended, ArticleResponse } from '../../types/articleTy
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
-
   readonly endpoints = environment.endpoints;
-  
+
   private readonly STORAGE_KEY = 'articles_v1';
 
   private articlesSubject = new BehaviorSubject<ArticleExtended[]>([]);
@@ -119,12 +118,21 @@ export class ArticleService {
     options.ArticleHashtags?.forEach(
       (tag) => tag.trim() && (params = params.append('ArticleHashtags', tag.trim())),
     );
-
-    if (options.ArticleFrom)
+    if (options.ArticleFrom) {
       params = params.set('ArticleFrom', new Date(options.ArticleFrom).toISOString());
+    } else {
+      const startOfDay = new Date();
+      startOfDay.setHours(0, 0, 0, 0);
+      params = params.set('ArticleFrom', startOfDay.toISOString());
+    }
 
-    if (options.ArticleTo)
+    if (options.ArticleTo) {
       params = params.set('ArticleTo', new Date(options.ArticleTo).toISOString());
+    } else {
+      const endOfDay = new Date();
+      endOfDay.setHours(23, 59, 59, 999);
+      params = params.set('ArticleTo', endOfDay.toISOString());
+    }
 
     console.log(params.toString());
 
