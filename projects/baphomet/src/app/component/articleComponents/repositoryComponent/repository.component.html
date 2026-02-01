@@ -36,13 +36,13 @@
           <div class="article-image">
             @if (article.ArticleJournalBanner) {
               <img
-                src="{{ JBANNER_REPO }}/banners/{{ article?.ArticleJournalBanner }}"
+                src="{{ JBANNER_REPO }}/{{ article?.ArticleJournalBanner }}"
                 alt="Article Image"
               />
             }
             @if (!article.ArticleJournalBanner) {
               <img
-                src="{{ JBANNER_REPO }}/banners/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
+                src="{{ JBANNER_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
                 alt="Article Image"
               />
             }

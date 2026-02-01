@@ -95,6 +95,7 @@ const getBatch = async (req, res) => {
       post.map(async (p) => {
         const user = await UserModel.findById(p.PostUserID).select('UserName Avatar').lean();
 
+        console.log(p);
         return {
           PostID: p._id.toString(),
           PostBody: p.PostBody,

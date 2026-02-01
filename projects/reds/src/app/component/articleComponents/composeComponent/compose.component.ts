@@ -33,7 +33,7 @@ import { EnumCategory } from "@kwe/types/enumTypes/enum.types";
 })
 export class ComposeComponent implements OnInit {
 
-  readonly IMAGE_REPO = environment.endpoints.cerberus.public;
+  readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentUser: any = null;
 
@@ -41,7 +41,7 @@ export class ComposeComponent implements OnInit {
 
   userJournal: Journal | null = null;
 
-  bannerURL = this.IMAGE_REPO + '/banners/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
+  bannerURL = this.JBANNER_REPO + '/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
 
   constructor(
     private router: Router,
@@ -71,7 +71,7 @@ export class ComposeComponent implements OnInit {
 
           this.userJournal = journal;
 
-          this.bannerURL = this.IMAGE_REPO + '/banners/' + journal.JournalBanner;
+          this.bannerURL = this.JBANNER_REPO + journal.JournalBanner;
 
           console.log(this.userJournal.JournalDesc + ' ' + this.bannerURL);
 

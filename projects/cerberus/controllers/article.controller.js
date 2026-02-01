@@ -156,8 +156,6 @@ const getArticleChunk = async (req, res) => {
       };
     }
 
-    console.log(filter);
-
     const chunkLimit = Math.min(parseInt(limit) || 10, 100);
     const sortOrder = direction === 'up' ? 1 : -1;
 
@@ -183,8 +181,6 @@ const getArticleChunk = async (req, res) => {
       .lean();
 
     const journalMap = Object.fromEntries(journals.map((j) => [j.UserID.toString(), j]));
-
-    console.log(article);
 
     return res.status(200).json({
       Articles: article.map((a) => ({
