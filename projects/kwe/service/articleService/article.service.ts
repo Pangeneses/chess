@@ -12,10 +12,12 @@ import { Article, ArticleExtended, ArticleResponse } from '../../types/articleTy
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
-  readonly endpoints = environment.endpoints;
-  private readonly STORAGE_KEY = 'article_v1';
 
-  private articleSubject = new BehaviorSubject<ArticleExtended[]>([]);
+  readonly endpoints = environment.endpoints;
+  
+  private readonly STORAGE_KEY = 'articles_v1';
+
+  private articlesSubject = new BehaviorSubject<ArticleExtended[]>([]);
 
   constructor(
     private http: HttpClient,
@@ -34,10 +36,10 @@ export class ArticleService {
 
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        this.articleSubject.next(parsed.map(this.normalize));
+        this.articlesSubject.next(parsed.map(this.normalize));
       }
     } catch {
-      this.articleSubject.next([]);
+      this.articlesSubject.next([]);
     }
   }
 
@@ -62,19 +64,19 @@ export class ArticleService {
 
   /* ---------- state access ---------- */
 
-  clearArticle(): void {
+  clearArticles(): void {
     localStorage.removeItem(this.STORAGE_KEY);
-    this.articleSubject.next([]);
+    this.articlesSubject.next([]);
   }
 
-  getCurrentArticle(): ArticleExtended[] {
-    return this.articleSubject.value;
+  getCurrentArticles(): ArticleExtended[] {
+    return this.articlesSubject.value;
   }
 
   getArticleByID(articleID: string): ArticleExtended | null {
-    const article = this.getCurrentArticle();
+    const articles = this.getCurrentArticles();
 
-    const article = article?.find((article) => article.ArticleID === articleID) ?? null;
+    const article = articles?.find((article) => article.ArticleID === articleID) ?? null;
 
     return article;
   }
@@ -82,14 +84,14 @@ export class ArticleService {
   private mergeAndSet(incoming: ArticleExtended[]): void {
     const map = new Map<string, ArticleExtended>();
 
-    [...this.articleSubject.value, ...incoming].forEach((a) => map.set(a.ArticleID, a));
+    [...this.articlesSubject.value, ...incoming].forEach((a) => map.set(a.ArticleID, a));
 
     const merged = [...map.values()].sort(
       (a, b) => new Date(b.ArticleDate).getTime() - new Date(a.ArticleDate).getTime(),
     );
 
     this.persist(merged);
-    this.articleSubject.next(merged);
+    this.articlesSubject.next(merged);
   }
 
   /* ---------- chunk fetch ---------- */
@@ -127,7 +129,7 @@ export class ArticleService {
     return this.http
       .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
       .pipe(
-        map((res) => (Array.isArray(res) ? res : res.Article)),
+        map((res) => (Array.isArray(res) ? res : res.Articles)),
         map((arr) => arr.map(this.normalize)),
         tap((arr) => {
           if (arr.length) this.mergeAndSet(arr);
