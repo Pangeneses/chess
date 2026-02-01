@@ -1,4 +1,4 @@
-import { EnumCategory } from "../enumTypes/enum.types";
+import { EnumCategory } from '../enumTypes/enum.types';
 
 export interface Article {
   ArticleID: string;
@@ -17,5 +17,5 @@ export interface ArticleExtended extends Article {
 }
 
 export interface ArticleResponse {
-  Articles: ArticleExtended[];
+  Article: ArticleExtended[];
 }

@@ -7,7 +7,7 @@ const threadController = require('../../controllers/thread.controller');
 // Create new Thread
 router.post('/', threadController.newThread);
 
-// Get a paginated chunk of threads
+// Get a paginated chunk of thread
 router.get('/chunk', threadController.getThreadChunk);
 
 // Get a single thread by ID — keep this *after* more specific routes!

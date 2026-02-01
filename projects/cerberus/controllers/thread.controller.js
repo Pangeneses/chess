@@ -30,7 +30,7 @@ const newThread = async (req, res) => {
     }
 
     if (typeof ThreadAccess !== 'number' || ThreadAccess < 0 || ThreadAccess > 60) {
-      return res.status(400).json({ error: 'ThreadAccess must be 0–60.' });
+      return res.status(400).json({ error: 'ThreadAccess must be 0 - 60.' });
     }
 
     if (!ThreadTitle || typeof ThreadTitle !== 'string') {
@@ -51,7 +51,7 @@ const newThread = async (req, res) => {
 
     if (charCount < 100 || charCount > 3000) {
       return res.status(400).json({
-        error: 'ThreadPost must be 100–3000 characters.',
+        error: 'ThreadPost must be 100 - 3000 characters.',
       });
     }
 
@@ -71,7 +71,7 @@ const newThread = async (req, res) => {
       ThreadAccess,
       ThreadCategory: cleanedCategory,
       ThreadHashtags,
-      ThreadPosts: [post._id],
+      ThreadPost: [post._id],
       ThreadVisibility: ThreadVisibility ?? true,
     }).save();
 
@@ -172,14 +172,11 @@ const getThreadChunk = async (req, res) => {
       };
     }
 
-    const threads = await ThreadModel.find(filter)
-      .sort({ _id: sortOrder })
-      .limit(chunkLimit)
-      .lean();
+    const thread = await ThreadModel.find(filter).sort({ _id: sortOrder }).limit(chunkLimit).lean();
 
     const formatted = await Promise.all(
-      threads.map(async (t) => {
-        const firstPostID = t.ThreadPosts?.[0];
+      thread.map(async (t) => {
+        const firstPostID = t.ThreadPost?.[0];
 
         let post = null;
         let user = null;
@@ -203,7 +200,7 @@ const getThreadChunk = async (req, res) => {
       }),
     );
 
-    return res.status(200).json({ Threads: formatted });
+    return res.status(200).json({ Thread: formatted });
   } catch (err) {
     console.error('Thread chunk failed:', err);
     return res.status(500).json({ error: 'Failed to fetch thread chunk' });

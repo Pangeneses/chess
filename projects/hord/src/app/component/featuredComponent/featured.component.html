@@ -11,23 +11,21 @@
     </div>
 
     <div #carousel class="featured-carousel-track">
-
       @for (item of items; track articleTrackFN($index, item)) {
-      <div class="featured-articles">
-        <div class="card">
-          <div class="card-header">
-            <p>{{ item.title }}</p>
-          </div>
+        <div class="featured-article">
+          <div class="card">
+            <div class="card-header">
+              <p>{{ item.title }}</p>
+            </div>
 
-          <div class="card-img"></div>
+            <div class="card-img"></div>
 
-          <div class="card-content">
-            <p>{{ item.description }}</p>
+            <div class="card-content">
+              <p>{{ item.description }}</p>
+            </div>
           </div>
         </div>
-      </div>
       }
-
     </div>
   </div>
 

@@ -4,17 +4,16 @@ import { BehaviorSubject, Observable, map, tap, catchError, of } from 'rxjs';
 
 import { environment } from '@kwe/environments/environment';
 
-import { EnumCategory } from "../../types/enumTypes/enum.types";
-import { Thread, ThreadsResponse } from '../../types/threadTypes/thread.types';
+import { EnumCategory } from '../../types/enumTypes/enum.types';
+import { Thread, ThreadResponse } from '../../types/threadTypes/thread.types';
 
 @Injectable({ providedIn: 'root' })
 export class ThreadService {
-
   readonly endpoints = environment.endpoints;
-  private readonly STORAGE_KEY = 'threads_v1';
+  private readonly STORAGE_KEY = 'thread_v1';
 
-  private threadsSubject = new BehaviorSubject<Thread[]>([]);
-  readonly stream$ = this.threadsSubject.asObservable();
+  private threadSubject = new BehaviorSubject<Thread[]>([]);
+  readonly stream$ = this.threadSubject.asObservable();
 
   private activeFilterKey = '';
 
@@ -31,10 +30,10 @@ export class ThreadService {
 
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        this.threadsSubject.next(parsed.map(this.normalize));
+        this.threadSubject.next(parsed.map(this.normalize));
       }
     } catch {
-      this.threadsSubject.next([]);
+      this.threadSubject.next([]);
     }
   }
 
@@ -42,13 +41,13 @@ export class ThreadService {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
   }
 
-  clearThreads(): void {
+  clearThread(): void {
     localStorage.removeItem(this.STORAGE_KEY);
-    this.threadsSubject.next([]);
+    this.threadSubject.next([]);
   }
 
   getSnapshot(): Thread[] {
-    return this.threadsSubject.value;
+    return this.threadSubject.value;
   }
 
   /* ---------- normalization ---------- */
@@ -60,7 +59,7 @@ export class ThreadService {
     ThreadUserAvatar: d.ThreadUserAvatar ?? '',
     ThreadTitle: d.ThreadTitle ?? '',
     ThreadBody: d.ThreadBody ?? '',
-    ThreadPosts: Array.isArray(d.ThreadPosts) ? d.ThreadPosts : [],
+    ThreadPost: Array.isArray(d.ThreadPost) ? d.ThreadPost : [],
     ThreadDate: d.ThreadDate ?? new Date().toISOString(),
     ThreadAccess: d.ThreadAccess ?? 0,
     ThreadCategory: d.ThreadCategory ?? EnumCategory.Unspecified,
@@ -72,7 +71,7 @@ export class ThreadService {
   resetForFilters(filterKey: string): void {
     if (filterKey !== this.activeFilterKey) {
       this.activeFilterKey = filterKey;
-      this.clearThreads();
+      this.clearThread();
     }
   }
 
@@ -81,18 +80,14 @@ export class ThreadService {
   private merge(incoming: Thread[]): void {
     const map = new Map<string, Thread>();
 
-    [...this.threadsSubject.value, ...incoming].forEach(t =>
-      map.set(t.ThreadID, t)
-    );
+    [...this.threadSubject.value, ...incoming].forEach((t) => map.set(t.ThreadID, t));
 
     const merged = [...map.values()].sort(
-      (a, b) =>
-        new Date(b.ThreadDate).getTime() -
-        new Date(a.ThreadDate).getTime()
+      (a, b) => new Date(b.ThreadDate).getTime() - new Date(a.ThreadDate).getTime(),
     );
 
     this.persist(merged);
-    this.threadsSubject.next(merged);
+    this.threadSubject.next(merged);
   }
 
   /* ---------- chunk fetch ---------- */
@@ -109,7 +104,6 @@ export class ThreadService {
       ThreadTo?: string;
     };
   }): Observable<boolean> {
-
     let params = new HttpParams().set('limit', opts.limit.toString());
 
     if (opts.cursor) params = params.set('lastID', opts.cursor);
@@ -117,50 +111,40 @@ export class ThreadService {
 
     const f = opts.filters ?? {};
 
-    if (f.ThreadUserID)
-      params = params.set('ThreadUserID', f.ThreadUserID);
+    if (f.ThreadUserID) params = params.set('ThreadUserID', f.ThreadUserID);
 
     if (f.ThreadCategory && f.ThreadCategory !== EnumCategory.Unspecified) {
-      params = params.set(
-        'ThreadCategory',
-        f.ThreadCategory.replace(/[\s_]/g, '')
-      );
+      params = params.set('ThreadCategory', f.ThreadCategory.replace(/[\s_]/g, ''));
     }
 
-    f.ThreadHashtags?.forEach(tag =>
-      tag.trim() && (params = params.append('ThreadHashtags', tag.trim()))
+    f.ThreadHashtags?.forEach(
+      (tag) => tag.trim() && (params = params.append('ThreadHashtags', tag.trim())),
     );
 
-    if (f.ThreadFrom)
-      params = params.set('ThreadFrom', new Date(f.ThreadFrom).toISOString());
+    if (f.ThreadFrom) params = params.set('ThreadFrom', new Date(f.ThreadFrom).toISOString());
 
-    if (f.ThreadTo)
-      params = params.set('ThreadTo', new Date(f.ThreadTo).toISOString());
+    if (f.ThreadTo) params = params.set('ThreadTo', new Date(f.ThreadTo).toISOString());
 
     return this.http
-      .get<ThreadsResponse | Thread[]>(
-        `${this.endpoints.cerberus.baseV1}/threads/chunk`,
-        { params }
-      )
+      .get<ThreadResponse | Thread[]>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
       .pipe(
-        map(res => Array.isArray(res) ? res : res.Threads),
-        map(arr => arr.map(this.normalize)),
-        tap(list => {
+        map((res) => (Array.isArray(res) ? res : res.Thread)),
+        map((arr) => arr.map(this.normalize)),
+        tap((list) => {
           if (list.length) this.merge(list);
         }),
-        map(list => list.length > 0),
-        catchError(() => of(false))
+        map((list) => list.length > 0),
+        catchError(() => of(false)),
       );
   }
 
   /* ---------- single ---------- */
 
   getThreadByID(id: string): Observable<any> {
-    return this.http.get(`${this.endpoints.cerberus.baseV1}/threads/${id}`);
+    return this.http.get(`${this.endpoints.cerberus.baseV1}/thread/${id}`);
   }
 
   newThread(thread: Thread): Observable<any> {
-    return this.http.post(`${this.endpoints.cerberus.baseV1}/threads`, thread);
+    return this.http.post(`${this.endpoints.cerberus.baseV1}/thread`, thread);
   }
 }
-

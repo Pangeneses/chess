@@ -8,20 +8,17 @@ import { ArticleService } from '../../../../../kwe/service/articleService/articl
 
 @Injectable({ providedIn: 'root' })
 export class RedsStateResetService {
-
   constructor(
     private appStateResetService: AppStateResetService,
     private threadService: ThreadService,
     private postService: PostService,
     private articleService: ArticleService,
-  ) { }
+  ) {}
 
   reset(): void {
-
     this.appStateResetService.reset();
-    this.threadService.clearThreads();
-    this.postService.clearPosts();
-    this.articleService.clearArticles();
-
+    this.threadService.clearThread();
+    this.postService.clearPost();
+    this.articleService.clearArticle();
   }
 }

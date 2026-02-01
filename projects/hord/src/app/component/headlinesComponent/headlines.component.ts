@@ -12,10 +12,9 @@ import { Article } from '../../services/articleService/article.service';
   styleUrl: './headlines.component.scss',
 })
 export class HeadlinesComponent implements OnInit {
-
   @ViewChild('carousel') carousel!: ElementRef;
 
-  featuredArticles: Article[] = [];
+  featuredArticle: Article[] = [];
 
   trackHeadlineFN(index: number, article: Article): string {
     return article.ArticleID;

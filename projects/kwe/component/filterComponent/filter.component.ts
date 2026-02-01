@@ -4,21 +4,15 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { CalendarComponent } from '../../component/calendarComponent/calendar.component';
 import { UsersComponent } from '../../component/usersComponent/users.component';
 
-import { EnumCategory } from "../../types/enumTypes/enum.types";
+import { EnumCategory } from '../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-filter',
-  imports: [
-    CalendarComponent,
-    UsersComponent,
-    ReactiveFormsModule,
-    FormsModule,
-  ],
+  imports: [CalendarComponent, UsersComponent, ReactiveFormsModule, FormsModule],
   templateUrl: './filter.component.html',
   styleUrls: ['./filter.component.scss'],
 })
 export class FilterComponent implements OnInit {
-
   @Output() filtersChanged = new EventEmitter<{
     FilterCategory?: EnumCategory;
     FilterHashtag?: string[];
@@ -27,9 +21,9 @@ export class FilterComponent implements OnInit {
     FilterTo?: string;
   }>();
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit() { }
+  ngOnInit() {}
 
   EnumCategory = EnumCategory;
   categoryOptions = Object.values(EnumCategory).map((value) => ({
@@ -43,11 +37,9 @@ export class FilterComponent implements OnInit {
   }
 
   onCategoryChange(category: EnumCategory) {
-
     this.selectedCategory = category;
 
-    this.fetchThreads();
-
+    this.fetchThread();
   }
 
   hashtags = '';
@@ -59,49 +51,38 @@ export class FilterComponent implements OnInit {
       .map((tag) => tag.replace(/[^#a-zA-Z0-9]/g, ''))
       .join(' ');
 
-    this.fetchThreads();
+    this.fetchThread();
   }
 
   selectedUser = '';
 
   onSelectedUserChange(user: string): void {
-
     this.selectedUser = user;
 
-    this.fetchThreads();
-
+    this.fetchThread();
   }
 
   dateRange: { FromDate: Date | null; ToDate: Date | null } = {
     FromDate: null,
-    ToDate: null
+    ToDate: null,
   };
 
-  onDateRangeUpdate(filters: {
-    FromDate: Date;
-    ToDate: Date;
-  }): void {
-
+  onDateRangeUpdate(filters: { FromDate: Date; ToDate: Date }): void {
     this.dateRange.FromDate = filters.FromDate;
 
     this.dateRange.ToDate = filters.ToDate;
 
-    this.fetchThreads();
-
+    this.fetchThread();
   }
 
   private fetchTimer: ReturnType<typeof setTimeout> | null = null;
 
-  fetchThreads() {
-
+  fetchThread() {
     if (this.fetchTimer !== null) {
-
       clearTimeout(this.fetchTimer);
-
     }
 
     this.fetchTimer = setTimeout(() => {
-
       const tagList = this.hashtags.split(/\s+/).filter((tag) => tag.startsWith('#'));
 
       const FilterFrom = this.dateRange.FromDate?.toISOString();
@@ -109,11 +90,12 @@ export class FilterComponent implements OnInit {
       const FilterTo = this.dateRange.ToDate?.toISOString();
 
       this.filtersChanged.emit({
-        FilterCategory: this.selectedCategory !== EnumCategory.Unspecified ? this.selectedCategory : undefined,
+        FilterCategory:
+          this.selectedCategory !== EnumCategory.Unspecified ? this.selectedCategory : undefined,
         FilterHashtag: tagList.length > 0 ? tagList : undefined,
         FilterUserID: this.selectedUser || undefined,
         FilterFrom,
-        FilterTo
+        FilterTo,
       });
     }, 250);
   }

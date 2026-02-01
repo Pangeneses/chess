@@ -61,7 +61,7 @@ export class RepositoryComponent implements OnInit {
     FilterFrom?: string;
     FilterTo?: string;
   }): void {
-    this.articleService.clearArticles();
+    this.articleService.clearArticle();
 
     this.articleService
       .fetchArticleChunk({
@@ -71,7 +71,7 @@ export class RepositoryComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-          this.articleChunk = this.articleService.getCurrentArticles();
+          this.articleChunk = this.articleService.getCurrentArticle();
           this.hasMoreDown = hasMore;
         },
         error: (err) => {
@@ -91,7 +91,7 @@ export class RepositoryComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-          this.articleChunk = this.articleService.getCurrentArticles();
+          this.articleChunk = this.articleService.getCurrentArticle();
           this.hasMoreDown = hasMore;
         },
         error: (err) => console.error(err),
@@ -109,7 +109,7 @@ export class RepositoryComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-          this.articleChunk = this.articleService.getCurrentArticles();
+          this.articleChunk = this.articleService.getCurrentArticle();
           this.hasMoreUp = hasMore;
         },
         error: (err) => console.error(err),

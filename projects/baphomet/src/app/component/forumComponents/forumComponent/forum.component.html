@@ -1,39 +1,23 @@
 <div class="forum-container">
-
   <app-component-header class="forum-header"></app-component-header>
 
-  <app-component-filter
-    class="forum-filter"
-    (filtersChanged)="onFiltersChanged($event)">
+  <app-component-filter class="forum-filter" (filtersChanged)="onFiltersChanged($event)">
   </app-component-filter>
 
   <div class="forum-list-card">
-
-    <div class="forum-list-new"
-         [routerLink]="['/engage']"
-         routerLinkActive="active">
+    <div class="forum-list-new" [routerLink]="['/engage']" routerLinkActive="active">
       <img src="/icons/save.svg" alt="New Thread" />
     </div>
 
     <div class="forum-listed-container">
-
       @for (thread of threadChunk; track threadTrackFN($index, thread)) {
-
-        <div class="forum-thread-card"
-             (click)="readThread(thread.ThreadID)">
-
+        <div class="forum-thread-card" (click)="readThread(thread.ThreadID)">
           <div class="thread-content">
+            <div class="thread-title" [innerHTML]="CleanNBSP(thread.ThreadTitle)"></div>
 
-            <div class="thread-title"
-                 [innerHTML]="CleanNBSP(thread.ThreadTitle)">
-            </div>
-
-            <div class="thread-body"
-                 [innerHTML]="CleanNBSP(thread.ThreadBody)">
-            </div>
+            <div class="thread-body" [innerHTML]="CleanNBSP(thread.ThreadBody)"></div>
 
             <div class="thread-footer">
-
               <div class="thread-user-name">
                 {{ thread.ThreadUserName }}
               </div>
@@ -45,35 +29,24 @@
               <div class="thread-category">
                 {{ thread.ThreadCategory }}
               </div>
-
             </div>
 
             <div class="thread-hashtags">
               {{ thread.ThreadHashtags.join(' ') }}
             </div>
-
           </div>
 
           <div class="thread-avatar">
-            <img
-              src="{{AVATAR_REPO}}/{{thread.ThreadUserAvatar}}"
-              alt="Avatar" />
+            <img src="{{ AVATAR_REPO }}/{{ thread.ThreadUserAvatar }}" alt="Avatar" />
           </div>
-
         </div>
-
       } @empty {
-
         <div class="thread-card">
-          <div class="thread-title">No threads found.</div>
+          <div class="thread-title">No thread found.</div>
         </div>
-
       }
-
     </div>
-
   </div>
 
   <app-component-footer class="forum-footer"></app-component-footer>
-
 </div>

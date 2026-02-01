@@ -27,10 +27,9 @@ import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
   ],
   templateUrl: './thread.component.html',
   styleUrls: ['./thread.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThreadComponent implements OnInit {
-
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
   thread: Thread = {
@@ -40,128 +39,97 @@ export class ThreadComponent implements OnInit {
     ThreadUserAvatar: '',
     ThreadTitle: '',
     ThreadBody: '',
-    ThreadPosts: [],
+    ThreadPost: [],
     ThreadDate: '',
     ThreadAccess: 0,
     ThreadCategory: EnumCategory.Unspecified,
-    ThreadHashtags: []
+    ThreadHashtags: [],
   };
 
-  posts: Post[] = [];
+  post: Post[] = [];
 
   postTrackFN(index: number, post: Post): string {
-
     console.log(post.PostID);
 
     return post.PostID;
-
   }
 
   CleanNBSP(text: string): string {
-
     return text?.replace(/\u00A0/g, ' ') ?? '';
-
   }
 
   constructor(
     private threadService: ThreadService,
     private postService: PostService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {
-
     const navigation = this.router.currentNavigation();
 
     const state = navigation?.extras?.state;
 
     if (state?.['thread']) {
-
       this.thread = state['thread'] as Thread;
-
     } else {
-
       console.error('No thread in router state');
 
       this.router.navigate(['/']);
-
     }
-
   }
 
   ngOnInit(): void {
-
     if (!this.thread) return;
 
-    this.fetchPosts();
-
+    this.fetchPost();
   }
 
-  fetchPosts() {
-
-    const postIDs = this.thread.ThreadPosts;
+  fetchPost() {
+    const postIDs = this.thread.ThreadPost;
 
     console.log(postIDs);
 
-    this.postService.fetchPosts(postIDs).subscribe({
+    this.postService.fetchPost(postIDs).subscribe({
       next: () => {
+        const post = this.postService.getCurrentPost();
 
-        const posts = this.postService.getCurrentPosts();
+        console.log(post);
 
-        console.log(posts);
+        if (post) {
+          this.post.length = 0;
 
-        if (posts) {
-
-          this.posts.length = 0;
-
-          this.posts = [...posts];
+          this.post = [...post];
 
           this.cdr.markForCheck();
-
         }
-
       },
       error: (err) => {
-
-        console.error('Failed to fetch posts', err);
-
-      }
-
+        console.error('Failed to fetch post', err);
+      },
     });
-
   }
 
   isNewReply = false;
 
   takeNewReply(): void {
-
     this.isNewReply = true;
-
   }
 
   onNewReply(): void {
-
     this.isNewReply = false;
 
     this.threadService.getThreadByID(this.thread.ThreadID).subscribe({
       next: (updatedThread) => {
-
         this.thread = updatedThread;
 
-        this.fetchPosts();
-
+        this.fetchPost();
       },
       error: (err) => {
-
         console.error('Failed to fetch thread by ID:', err);
-
       },
-
     });
-
   }
 
   onDiscardReply() {
     this.isNewReply = false;
   }
-
 }

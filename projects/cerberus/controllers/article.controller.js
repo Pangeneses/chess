@@ -163,12 +163,12 @@ const getArticleChunk = async (req, res) => {
       filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
     }
 
-    const articles = await ArticleModel.find(filter)
+    const article = await ArticleModel.find(filter)
       .sort({ _id: sortOrder })
       .limit(chunkLimit)
       .lean();
 
-    const userIds = [...new Set(articles.map((a) => a.ArticleUserID.toString()))];
+    const userIds = [...new Set(article.map((a) => a.ArticleUserID.toString()))];
 
     const users = await UserModel.find({ _id: { $in: userIds } })
       .select('UserName')
@@ -183,7 +183,7 @@ const getArticleChunk = async (req, res) => {
     const journalMap = Object.fromEntries(journals.map((j) => [j.UserID.toString(), j]));
 
     return res.status(200).json({
-      Articles: articles.map((a) => ({
+      Article: article.map((a) => ({
         ...a,
         ArticleID: a._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),

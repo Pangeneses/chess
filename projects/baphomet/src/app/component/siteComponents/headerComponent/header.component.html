@@ -1,33 +1,32 @@
 <div class="header-container">
-
-  @if(isPassport){
-  <app-component-passport 
-    class="header-user-options" 
-    (notify)="onClosePassport()"
-    [isTabClose]="true"
-    [isBlurred]="true"
-    [isTabLogin]="false" 
-    [isTabForgot]="false" 
-    [isTabProfile]="true"
-    [isTabJournal]="true" 
-    [isTabWallet]="true" 
-    [isTabSettings]="true" 
-    [isTabUsers]="false" 
-    [isTabContact]="true"
-    [isTabLogout]="true">
-  </app-component-passport>
+  @if (isPassport) {
+    <app-component-passport
+      class="header-user-options"
+      (notify)="onClosePassport()"
+      [isTabClose]="true"
+      [isBlurred]="true"
+      [isTabLogin]="false"
+      [isTabForgot]="false"
+      [isTabProfile]="true"
+      [isTabJournal]="true"
+      [isTabWallet]="true"
+      [isTabSettings]="true"
+      [isTabUsers]="false"
+      [isTabContact]="true"
+      [isTabLogout]="true"
+    >
+    </app-component-passport>
   }
 
   <div class="header-banner-backer"></div>
 
   <div class="header-banner">
-    <img class="header-banner-img" src="{{IMAGE_REPO}}/Landing.jpg" />
+    <img class="header-banner-img" src="{{ IMAGE_REPO }}/Landing.jpg" />
   </div>
 
   <div class="header-title"></div>
 
   <div class="header-user">
-
     <div class="header-user-ico" aria-label="User">
       <img src="icons/user.svg" alt="User" class="svg-red" />
     </div>
@@ -36,11 +35,9 @@
       <p>{{ usersName }}</p>
       <p></p>
     </div>
-
   </div>
 
   <div class="header-navigation-container">
-
     <div class="header-navigation" (click)="onNavigate005()">
       <img src="icons/shopping-cart.svg" alt="Cart" class="svg-red" />
       <p class="header-navigation-text">H.o.R.D.</p>
@@ -57,15 +54,13 @@
     </div>
 
     <div class="header-navigation" (click)="onNavigate002()">
-      <img src="icons/book.svg" alt="Articles" class="svg-red" />
-      <p class="header-navigation-text">Articles</p>
+      <img src="icons/book.svg" alt="Article" class="svg-red" />
+      <p class="header-navigation-text">Article</p>
     </div>
 
     <div class="header-navigation" (click)="onNavigate001()">
       <img src="icons/message-circle.svg" alt="forum" class="svg-red" />
       <p class="header-navigation-text">Forum</p>
     </div>
-
   </div>
-
 </div>

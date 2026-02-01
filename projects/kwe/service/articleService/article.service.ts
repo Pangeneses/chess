@@ -7,16 +7,15 @@ import { UserService } from '@kwe/service/userService/user.service';
 import { JournalService } from '@kwe/service/journalService/journal.service';
 import { environment } from '@kwe/environments/environment';
 
-import { EnumCategory } from "@kwe/types/enumTypes/enum.types";
+import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
 import { Article, ArticleExtended, ArticleResponse } from '../../types/articleTypes/article.types';
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
-
   readonly endpoints = environment.endpoints;
-  private readonly STORAGE_KEY = 'articles_v1';
+  private readonly STORAGE_KEY = 'article_v1';
 
-  private articlesSubject = new BehaviorSubject<ArticleExtended[]>([]);
+  private articleSubject = new BehaviorSubject<ArticleExtended[]>([]);
 
   constructor(
     private http: HttpClient,
@@ -35,10 +34,10 @@ export class ArticleService {
 
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        this.articlesSubject.next(parsed.map(this.normalize));
+        this.articleSubject.next(parsed.map(this.normalize));
       }
     } catch {
-      this.articlesSubject.next([]);
+      this.articleSubject.next([]);
     }
   }
 
@@ -63,40 +62,34 @@ export class ArticleService {
 
   /* ---------- state access ---------- */
 
-  clearArticles(): void {
+  clearArticle(): void {
     localStorage.removeItem(this.STORAGE_KEY);
-    this.articlesSubject.next([]);
+    this.articleSubject.next([]);
   }
 
-  getCurrentArticles(): ArticleExtended[] {
-    return this.articlesSubject.value;
+  getCurrentArticle(): ArticleExtended[] {
+    return this.articleSubject.value;
   }
 
   getArticleByID(articleID: string): ArticleExtended | null {
+    const article = this.getCurrentArticle();
 
-    const articles = this.getCurrentArticles();
-
-    const article = articles?.find((article) => article.ArticleID === articleID) ?? null;
+    const article = article?.find((article) => article.ArticleID === articleID) ?? null;
 
     return article;
-
   }
 
   private mergeAndSet(incoming: ArticleExtended[]): void {
     const map = new Map<string, ArticleExtended>();
 
-    [...this.articlesSubject.value, ...incoming].forEach(a =>
-      map.set(a.ArticleID, a)
-    );
+    [...this.articleSubject.value, ...incoming].forEach((a) => map.set(a.ArticleID, a));
 
     const merged = [...map.values()].sort(
-      (a, b) =>
-        new Date(b.ArticleDate).getTime() -
-        new Date(a.ArticleDate).getTime()
+      (a, b) => new Date(b.ArticleDate).getTime() - new Date(a.ArticleDate).getTime(),
     );
 
     this.persist(merged);
-    this.articlesSubject.next(merged);
+    this.articleSubject.next(merged);
   }
 
   /* ---------- chunk fetch ---------- */
@@ -111,26 +104,18 @@ export class ArticleService {
     ArticleFrom?: string;
     ArticleTo?: string;
   }): Observable<boolean> {
-
-    let params = new HttpParams()
-      .set('limit', options.limit.toString());
+    let params = new HttpParams().set('limit', options.limit.toString());
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
     if (options.ArticleUserID) params = params.set('ArticleUserID', options.ArticleUserID);
 
-    if (
-      options.ArticleCategory &&
-      options.ArticleCategory !== EnumCategory.Unspecified
-    ) {
-      params = params.set(
-        'ArticleCategory',
-        options.ArticleCategory.replace(/[\s_]/g, '')
-      );
+    if (options.ArticleCategory && options.ArticleCategory !== EnumCategory.Unspecified) {
+      params = params.set('ArticleCategory', options.ArticleCategory.replace(/[\s_]/g, ''));
     }
 
-    options.ArticleHashtags?.forEach(tag =>
-      tag.trim() && (params = params.append('ArticleHashtags', tag.trim()))
+    options.ArticleHashtags?.forEach(
+      (tag) => tag.trim() && (params = params.append('ArticleHashtags', tag.trim())),
     );
 
     if (options.ArticleFrom)
@@ -140,21 +125,19 @@ export class ArticleService {
       params = params.set('ArticleTo', new Date(options.ArticleTo).toISOString());
 
     return this.http
-      .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/articles/chunk`, { params })
+      .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
       .pipe(
-        map(res => Array.isArray(res) ? res : res.Articles),
-        map(arr => arr.map(this.normalize)),
-        tap(arr => {
+        map((res) => (Array.isArray(res) ? res : res.Article)),
+        map((arr) => arr.map(this.normalize)),
+        tap((arr) => {
           if (arr.length) this.mergeAndSet(arr);
         }),
-        map(arr => arr.length > 0),
-        catchError(() => of(false))
+        map((arr) => arr.length > 0),
+        catchError(() => of(false)),
       );
   }
 
   postArticle(articleData: Article): Observable<any> {
-
-    return this.http.post(`${environment.endpoints.cerberus.baseV1}/articles`, articleData);
-
+    return this.http.post(`${environment.endpoints.cerberus.baseV1}/article`, articleData);
   }
-};
+}

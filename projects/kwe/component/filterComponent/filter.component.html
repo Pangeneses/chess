@@ -1,8 +1,6 @@
 <div class="filter-container">
-
   <div class="filter-card">
-
-    <select class="filter-category" [(ngModel)]="selectedCategory" (change)="fetchThreads()">
+    <select class="filter-category" [(ngModel)]="selectedCategory" (change)="fetchThread()">
       @for (category of categoryOptions; track categoryTrackFN($index, category)) {
         <option [value]="category.value">
           {{ category.label }}
@@ -27,5 +25,4 @@
   </div>
 
   <app-component-calendar class="filter-calendar" (blurDateRange)="onDateRangeUpdate($event)" />
-  
 </div>

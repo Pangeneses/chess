@@ -10,15 +10,14 @@ import { Post } from '@kwe/types/postTypes/post.types';
 
 @Injectable({ providedIn: 'root' })
 export class PostService {
-
   readonly endpoints = environment.endpoints;
 
-  private readonly postsSubject = new BehaviorSubject<Post[]>([]);
-  public readonly posts$ = this.postsSubject.asObservable();
+  private readonly postSubject = new BehaviorSubject<Post[]>([]);
+  public readonly post$ = this.postSubject.asObservable();
 
   private socket?: Socket;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   private normalizePost(data: any): Post {
     return {
@@ -31,30 +30,28 @@ export class PostService {
     };
   }
 
-  fetchPosts(postIDs: string[]): Observable<boolean> {
+  fetchPost(postIDs: string[]): Observable<boolean> {
     let params = new HttpParams();
 
-    postIDs?.forEach(id => {
+    postIDs?.forEach((id) => {
       if (id?.trim()) params = params.append('PostIDs', id.trim());
     });
 
-    return this.http
-      .get<Post[]>(`${this.endpoints.cerberus.baseV1}/posts/batch`, { params })
-      .pipe(
-        map((res: Post[] | { Posts: Post[] }) => {
-          const posts = Array.isArray(res) ? res : res?.Posts;
-          if (!Array.isArray(posts)) throw new Error('Invalid posts payload');
+    return this.http.get<Post[]>(`${this.endpoints.cerberus.baseV1}/post/batch`, { params }).pipe(
+      map((res: Post[] | { Post: Post[] }) => {
+        const post = Array.isArray(res) ? res : res?.Post;
+        if (!Array.isArray(post)) throw new Error('Invalid post payload');
 
-          const normalized = posts.map(p => this.normalizePost(p));
-          if (normalized.length) this.mergePosts(normalized);
+        const normalized = post.map((p) => this.normalizePost(p));
+        if (normalized.length) this.mergePost(normalized);
 
-          return normalized.length > 0;
-        })
-      );
+        return normalized.length > 0;
+      }),
+    );
   }
 
   newReply(payload: any): Observable<any> {
-    return this.http.post(`${this.endpoints.cerberus.baseV1}/posts`, payload);
+    return this.http.post(`${this.endpoints.cerberus.baseV1}/post`, payload);
   }
 
   connect(): void {
@@ -86,42 +83,38 @@ export class PostService {
   }
 
   private mergePost(post: Post): void {
-    const current = this.postsSubject.value;
-    const index = current.findIndex(p => p.PostID === post.PostID);
+    const current = this.postSubject.value;
+    const index = current.findIndex((p) => p.PostID === post.PostID);
 
     const next =
-      index >= 0
-        ? current.map(p => (p.PostID === post.PostID ? post : p))
-        : [...current, post];
+      index >= 0 ? current.map((p) => (p.PostID === post.PostID ? post : p)) : [...current, post];
 
-    this.postsSubject.next(this.sortPosts(next));
+    this.postSubject.next(this.sortPost(next));
   }
 
-  private mergePosts(posts: Post[]): void {
+  private mergePost(post: Post[]): void {
     const map = new Map<string, Post>();
 
-    for (const p of this.postsSubject.value) map.set(p.PostID, p);
-    for (const p of posts) map.set(p.PostID, p);
+    for (const p of this.postSubject.value) map.set(p.PostID, p);
+    for (const p of post) map.set(p.PostID, p);
 
-    this.postsSubject.next(this.sortPosts([...map.values()]));
+    this.postSubject.next(this.sortPost([...map.values()]));
   }
 
-  private sortPosts(posts: Post[]): Post[] {
-    return [...posts].sort(
-      (a, b) => +new Date(a.PostDate) - +new Date(b.PostDate)
-    );
+  private sortPost(post: Post[]): Post[] {
+    return [...post].sort((a, b) => +new Date(a.PostDate) - +new Date(b.PostDate));
   }
 
-  clearPosts(): void {
-    localStorage.removeItem('posts');
-    this.postsSubject.next([]);
+  clearPost(): void {
+    localStorage.removeItem('post');
+    this.postSubject.next([]);
   }
 
-  getCurrentPosts(): Post[] {
-    return this.postsSubject.value;
+  getCurrentPost(): Post[] {
+    return this.postSubject.value;
   }
 
   getPostByID(postID: string): Post | null {
-    return this.postsSubject.value.find(p => p.PostID === postID) ?? null;
+    return this.postSubject.value.find((p) => p.PostID === postID) ?? null;
   }
 }
