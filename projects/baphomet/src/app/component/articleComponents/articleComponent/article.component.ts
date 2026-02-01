@@ -21,7 +21,7 @@ import { environment } from '@kwe/environments/environment';
 })
 export class ArticleComponent implements OnInit {
 
-  readonly JBANNER_REPO = environment.endpoints.cerberus.public;
+  readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentArticle: any | null = null;
   AuthorPublic: any | null = null;
