@@ -28,9 +28,9 @@
 
     <div class="stream-info">
 
-      <div class="stream-performer-details">
-        <h3>{{ CurrentPerformer?.PerformerTag }}</h3>
-        <p>{{ CurrentPerformer?.PerformerBio }}</p>
+      <div class="stream-user-details">
+        <h3>{{ CurrentUser?.UserTag }}</h3>
+        <p>{{ CurrentUser?.UserBio }}</p>
       </div>
 
       <input type="text" class="stream-title-input" [(ngModel)]="streamTitle" placeholder="Stream Title"
@@ -72,8 +72,8 @@
 
         <div class="preview-info">
           <div class="preview-title">{{ streamTitle }}</div>
-          <div class="preview-performer">{{ CurrentPerformer?.PerformerTag }}</div>
-          <div class="preview-description">{{ CurrentPerformer?.PerformerBio }}</div>
+          <div class="preview-user">{{ CurrentUser?.UserTag }}</div>
+          <div class="preview-description">{{ CurrentUser?.UserBio }}</div>
           <div class="preview-meta">
             <span>{{ selectedCategory }}</span>
             <span>Tier {{ selectedAccessTier }}</span>

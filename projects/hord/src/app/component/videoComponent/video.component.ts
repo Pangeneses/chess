@@ -3,7 +3,10 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
 import { HeaderComponent } from '../../../../../trap/src/app/component/headerComponent/header.component';
-import { FilterComponent, ContentFilters } from '../../../../../trap/src/app/component/filterComponent/filter.component';
+import {
+  FilterComponent,
+  ContentFilters,
+} from '../../../../../trap/src/app/component/filterComponent/filter.component';
 import { FooterComponent } from '../footerComponent/footer.component';
 
 import { VideoViewService } from '../../services/videoViewService/video.view.service';
@@ -12,17 +15,11 @@ import { environment } from '@kwe/environments/environment';
 
 @Component({
   selector: 'app-component-video',
-  imports: [
-    CommonModule,
-    HeaderComponent,
-    FilterComponent,
-    FooterComponent,
-  ],
+  imports: [CommonModule, HeaderComponent, FilterComponent, FooterComponent],
   templateUrl: './video.component.html',
   styleUrl: './video.component.scss',
 })
 export class VideoComponent {
-
   readonly AVATAR_REPO = environment.endpoints.feeds.public;
 
   videoChunk: Video[] = [];
@@ -36,7 +33,7 @@ export class VideoComponent {
     private router: Router,
     private videoViewService: VideoViewService,
   ) {
-    this.videoViewService.videos$.subscribe(list => {
+    this.videoViewService.videos$.subscribe((list) => {
       this.videoChunk = list;
     });
   }
@@ -61,7 +58,7 @@ export class VideoComponent {
     const videoFilters = {
       VideoCategory: filters.Category,
       VideoHashtags: filters.Hashtags,
-      VideoPerformerID: filters.PerformerID,
+      VideoUserID: filters.UserID,
       VideoFrom: filters.From,
       VideoTo: filters.To,
     };
@@ -83,34 +80,31 @@ export class VideoComponent {
     this.fetch(this.firstCursor, undefined, 'up');
   }
 
-  private fetch(
-    cursor?: string,
-    filters?: any,
-    direction?: 'up' | 'down'
-  ): void {
-
+  private fetch(cursor?: string, filters?: any, direction?: 'up' | 'down'): void {
     this.isLoading = true;
 
-    this.videoViewService.fetchChunk({
-      limit: this.limit,
-      cursor,
-      direction,
-      filters,
-    }).subscribe({
-      next: hasMore => {
-        this.hasMore = hasMore;
-        this.isLoading = false;
-      },
-      error: err => {
-        console.error('Video fetch failed:', err);
-        this.isLoading = false;
-        this.hasMore = false;
-      }
-    });
+    this.videoViewService
+      .fetchChunk({
+        limit: this.limit,
+        cursor,
+        direction,
+        filters,
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.hasMore = hasMore;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.error('Video fetch failed:', err);
+          this.isLoading = false;
+          this.hasMore = false;
+        },
+      });
   }
 
   viewVideo(videoID: string): void {
-    const video = this.videoChunk.find(v => v.VideoID === videoID);
+    const video = this.videoChunk.find((v) => v.VideoID === videoID);
     if (video) {
       this.router.navigate(['/video', videoID], { state: { video } });
     }

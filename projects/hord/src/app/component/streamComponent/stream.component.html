@@ -1,24 +1,18 @@
 <div class="streams-container">
-
   <app-component-header class="streams-header"></app-component-header>
 
   <app-component-filter class="streams-nav" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="streams-list-card">
-
     <div class="streams-listed-container">
-
       @for (stream of streamChunk; track streamTrackFN($index, stream)) {
-
         <div class="streams-stream-card" (click)="viewStream(stream.StreamID)">
-
           <div class="stream-content">
-
             <div class="stream-title" [innerHTML]="stream.StreamTitle"></div>
 
             <div class="stream-footer">
-              <div class="stream-performer">
-                {{ stream.StreamPerformerTag }}
+              <div class="stream-user">
+                {{ stream.StreamUserTag }}
               </div>
               <div class="stream-date">
                 {{ stream.StreamDate.slice(0, 10) }}
@@ -31,30 +25,24 @@
             <div class="stream-hashtags">
               {{ stream.StreamHashtags.join(' ') }}
             </div>
-
           </div>
 
           <div class="stream-avatar">
-            @if(stream.StreamPerformerAvatar) {
-              <img [src]="AVATAR_REPO + '/' + stream.StreamPerformerAvatar" alt="Performer Avatar" />
+            @if (stream.StreamUserAvatar) {
+              <img [src]="AVATAR_REPO + '/' + stream.StreamUserAvatar" alt="User Avatar" />
             }
-            @if(!stream.StreamPerformerAvatar) {
+            @if (!stream.StreamUserAvatar) {
               <img [src]="AVATAR_REPO + '/default-avatar.webp'" alt="Default Avatar" />
             }
           </div>
-
         </div>
-
       } @empty {
         <div class="streams-stream-card">
           <div class="stream-title">No streams found.</div>
         </div>
       }
-
     </div>
-
   </div>
 
   <app-component-footer class="streams-footer"></app-component-footer>
-
 </div>

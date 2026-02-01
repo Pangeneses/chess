@@ -28,7 +28,6 @@ import { VideoFilters } from '@kwe/types/videoTypes/video.types';
   styleUrl: './video.component.scss',
 })
 export class VideoComponent implements OnInit {
-
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
 
   videoChunk: Video[] = [];
@@ -55,7 +54,7 @@ export class VideoComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.videoDataService.videos$.subscribe(list => {
+    this.videoDataService.videos$.subscribe((list) => {
       this.videoChunk = list;
     });
   }
@@ -64,7 +63,7 @@ export class VideoComponent implements OnInit {
     const videoFilters = {
       VideoCategory: filters.VideoCategory,
       VideoHashtags: filters?.VideoHashtag,
-      VideoPerformerID: filters?.VideoPerformerID,
+      VideoUserID: filters?.VideoUserID,
       VideoFrom: filters?.VideoFrom,
       VideoTo: filters?.VideoTo,
     };
@@ -72,48 +71,54 @@ export class VideoComponent implements OnInit {
     const key = JSON.stringify(videoFilters);
     this.videoDataService.resetForFilters(key);
 
-    this.videoDataService.fetchChunk({
-      limit: this.limit,
-      cursor: undefined,
-      filters: videoFilters,
-    }).subscribe({
-      next: (hasMore) => {
-        this.hasMoreDown = hasMore;
-      },
-      error: (err) => {
-        console.error('Filter fetch failed:', err);
-      },
-    });
+    this.videoDataService
+      .fetchChunk({
+        limit: this.limit,
+        cursor: undefined,
+        filters: videoFilters,
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.hasMoreDown = hasMore;
+        },
+        error: (err) => {
+          console.error('Filter fetch failed:', err);
+        },
+      });
   }
 
   loadOlder(): void {
     if (!this.hasMoreDown) return;
 
-    this.videoDataService.fetchChunk({
-      limit: this.limit,
-      cursor: this.lastCursor,
-      direction: 'down',
-    }).subscribe({
-      next: (hasMore) => {
-        this.hasMoreDown = hasMore;
-      },
-      error: (err) => console.error(err),
-    });
+    this.videoDataService
+      .fetchChunk({
+        limit: this.limit,
+        cursor: this.lastCursor,
+        direction: 'down',
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.hasMoreDown = hasMore;
+        },
+        error: (err) => console.error(err),
+      });
   }
 
   loadNewer(): void {
     if (!this.hasMoreUp) return;
 
-    this.videoDataService.fetchChunk({
-      limit: this.limit,
-      cursor: this.firstCursor,
-      direction: 'up',
-    }).subscribe({
-      next: (hasMore) => {
-        this.hasMoreUp = hasMore;
-      },
-      error: (err) => console.error(err),
-    });
+    this.videoDataService
+      .fetchChunk({
+        limit: this.limit,
+        cursor: this.firstCursor,
+        direction: 'up',
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.hasMoreUp = hasMore;
+        },
+        error: (err) => console.error(err),
+      });
   }
 
   loadMore(): void {

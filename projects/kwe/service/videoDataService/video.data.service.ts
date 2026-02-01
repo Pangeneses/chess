@@ -18,7 +18,6 @@ interface FetchChunkOptions {
 
 @Injectable({ providedIn: 'root' })
 export class VideoDataService {
-
   private readonly endpoints = environment.endpoints;
 
   // BehaviorSubject to hold the current list of videos
@@ -30,7 +29,7 @@ export class VideoDataService {
 
   constructor(
     private http: HttpClient,
-    private fb: FormBuilder
+    private fb: FormBuilder,
   ) {}
 
   formBuilder(): FormGroup {
@@ -60,8 +59,7 @@ export class VideoDataService {
   }
 
   fetchChunk(options: FetchChunkOptions): Observable<boolean> {
-    let params = new HttpParams()
-      .set('limit', options.limit.toString());
+    let params = new HttpParams().set('limit', options.limit.toString());
 
     if (options.cursor) {
       params = params.set('cursor', options.cursor);
@@ -78,8 +76,8 @@ export class VideoDataService {
       if (options.filters.VideoHashtag && options.filters.VideoHashtag.length > 0) {
         params = params.set('hashtags', options.filters.VideoHashtag.join(','));
       }
-      if (options.filters.VideoPerformerID) {
-        params = params.set('performerId', options.filters.VideoPerformerID);
+      if (options.filters.VideoUserID) {
+        params = params.set('userId', options.filters.VideoUserID);
       }
       if (options.filters.VideoFrom) {
         params = params.set('from', options.filters.VideoFrom);
@@ -90,7 +88,7 @@ export class VideoDataService {
     }
 
     return this.http.get<any>(`${this.endpoints.cerberus.baseV1}/videos`, { params }).pipe(
-      tap(res => {
+      tap((res) => {
         const newVideos = res.videos || res.Videos || [];
         const currentList = this.videosSubject.value;
 
@@ -102,25 +100,25 @@ export class VideoDataService {
           this.videosSubject.next([...currentList, ...newVideos]);
         }
       }),
-      map(res => res.hasMore ?? false)
+      map((res) => res.hasMore ?? false),
     );
   }
 
   getVideoByID(id: string): Observable<Video> {
-    return this.http.get<any>(`${this.endpoints.cerberus.baseV1}/video/${id}`).pipe(
-      map(res => res.Video ?? res)
-    );
+    return this.http
+      .get<any>(`${this.endpoints.cerberus.baseV1}/video/${id}`)
+      .pipe(map((res) => res.Video ?? res));
   }
 
   createVideo(videoForm: FormGroup, videoFile: File): Observable<Video> {
     const formData = new FormData();
-    
+
     // Append video file
     formData.append('video', videoFile);
 
     // Append video metadata
     const videoData = videoForm.getRawValue();
-    Object.keys(videoData).forEach(key => {
+    Object.keys(videoData).forEach((key) => {
       if (videoData[key] !== null && videoData[key] !== undefined) {
         if (key === 'VideoHashtag' && Array.isArray(videoData[key])) {
           formData.append(key, JSON.stringify(videoData[key]));
@@ -130,21 +128,21 @@ export class VideoDataService {
       }
     });
 
-    return this.http.post<any>(`${this.endpoints.cerberus.baseV1}/video`, formData).pipe(
-      map(res => res.Video ?? res)
-    );
+    return this.http
+      .post<any>(`${this.endpoints.cerberus.baseV1}/video`, formData)
+      .pipe(map((res) => res.Video ?? res));
   }
 
   updateVideo(id: string, updates: Partial<Video>): Observable<Video> {
-    return this.http.put<any>(`${this.endpoints.cerberus.baseV1}/video/${id}`, updates).pipe(
-      map(res => res.Video ?? res)
-    );
+    return this.http
+      .put<any>(`${this.endpoints.cerberus.baseV1}/video/${id}`, updates)
+      .pipe(map((res) => res.Video ?? res));
   }
 
   patchVideo(id: string, updates: Partial<Video>): Observable<Video> {
-    return this.http.patch<any>(`${this.endpoints.cerberus.baseV1}/video/${id}`, updates).pipe(
-      map(res => res.Video ?? res)
-    );
+    return this.http
+      .patch<any>(`${this.endpoints.cerberus.baseV1}/video/${id}`, updates)
+      .pipe(map((res) => res.Video ?? res));
   }
 
   deleteVideo(id: string): Observable<any> {

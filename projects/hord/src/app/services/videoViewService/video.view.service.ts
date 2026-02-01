@@ -9,7 +9,6 @@ import { environment } from '@kwe/environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class VideoViewService {
-
   private readonly STORAGE_KEY = 'videos_v1';
   private readonly endpoints = environment.endpoints;
 
@@ -54,17 +53,17 @@ export class VideoViewService {
   }
 
   getVideoByID(videoID: string): Video | null {
-    return this.videosSubject.value.find(v => v.VideoID === videoID) ?? null;
+    return this.videosSubject.value.find((v) => v.VideoID === videoID) ?? null;
   }
 
   /* ---------- normalization ---------- */
 
   private normalize = (d: any): Video => ({
     VideoID: d.VideoID ?? d._id ?? '',
-    VideoPerformerID: d.VideoPerformerID ?? '',
-    VideoPerformerTag: d.VideoPerformerTag ?? '',
-    VideoPerformerBio: d.VideoPerformerBio ?? '',
-    VideoPerformerAvatar: d.VideoPerformerAvatar ?? '',
+    VideoUserID: d.VideoUserID ?? '',
+    VideoUserTag: d.VideoUserTag ?? '',
+    VideoUserBio: d.VideoUserBio ?? '',
+    VideoUserAvatar: d.VideoUserAvatar ?? '',
     VideoTitle: d.VideoTitle ?? '',
     VideoDate: d.VideoDate ?? new Date().toISOString(),
     VideoAccessTier: d.VideoAccessTier ?? 0,
@@ -88,14 +87,10 @@ export class VideoViewService {
   private merge(incoming: Video[]): void {
     const map = new Map<string, Video>();
 
-    [...this.videosSubject.value, ...incoming].forEach(v =>
-      map.set(v.VideoID, v)
-    );
+    [...this.videosSubject.value, ...incoming].forEach((v) => map.set(v.VideoID, v));
 
     const merged = [...map.values()].sort(
-      (a, b) =>
-        new Date(b.VideoDate).getTime() -
-        new Date(a.VideoDate).getTime()
+      (a, b) => new Date(b.VideoDate).getTime() - new Date(a.VideoDate).getTime(),
     );
 
     this.persist(merged);
@@ -109,7 +104,7 @@ export class VideoViewService {
     cursor?: string;
     direction?: 'up' | 'down';
     filters?: {
-      VideoPerformerID?: string;
+      VideoUserID?: string;
       VideoCategory?: string;
       VideoHashtags?: string[];
       VideoAccessTier?: number;
@@ -117,7 +112,6 @@ export class VideoViewService {
       VideoTo?: string;
     };
   }): Observable<boolean> {
-
     let params = new HttpParams().set('limit', opts.limit.toString());
 
     if (opts.cursor) params = params.set('lastID', opts.cursor);
@@ -125,42 +119,33 @@ export class VideoViewService {
 
     const f = opts.filters ?? {};
 
-    if (f.VideoPerformerID)
-      params = params.set('VideoPerformerID', f.VideoPerformerID);
+    if (f.VideoUserID) params = params.set('VideoUserID', f.VideoUserID);
 
     if (f.VideoCategory && f.VideoCategory !== 'Unspecified') {
-      params = params.set(
-        'VideoCategory',
-        f.VideoCategory.replace(/[\s_]/g, '')
-      );
+      params = params.set('VideoCategory', f.VideoCategory.replace(/[\s_]/g, ''));
     }
 
     if (f.VideoAccessTier !== undefined)
       params = params.set('VideoAccessTier', f.VideoAccessTier.toString());
 
-    f.VideoHashtags?.forEach(tag =>
-      tag.trim() && (params = params.append('VideoHashtags', tag.trim()))
+    f.VideoHashtags?.forEach(
+      (tag) => tag.trim() && (params = params.append('VideoHashtags', tag.trim())),
     );
 
-    if (f.VideoFrom)
-      params = params.set('VideoFrom', new Date(f.VideoFrom).toISOString());
+    if (f.VideoFrom) params = params.set('VideoFrom', new Date(f.VideoFrom).toISOString());
 
-    if (f.VideoTo)
-      params = params.set('VideoTo', new Date(f.VideoTo).toISOString());
+    if (f.VideoTo) params = params.set('VideoTo', new Date(f.VideoTo).toISOString());
 
     return this.http
-      .get<VideosResponse | Video[]>(
-        `${this.endpoints.feeds.baseV1}/video/chunk`,
-        { params }
-      )
+      .get<VideosResponse | Video[]>(`${this.endpoints.feeds.baseV1}/video/chunk`, { params })
       .pipe(
-        map(res => Array.isArray(res) ? res : res.Videos),
-        map(arr => arr.map(this.normalize)),
-        tap(list => {
+        map((res) => (Array.isArray(res) ? res : res.Videos)),
+        map((arr) => arr.map(this.normalize)),
+        tap((list) => {
           if (list.length) this.merge(list);
         }),
-        map(list => list.length > 0),
-        catchError(() => of(false))
+        map((list) => list.length > 0),
+        catchError(() => of(false)),
       );
   }
 }

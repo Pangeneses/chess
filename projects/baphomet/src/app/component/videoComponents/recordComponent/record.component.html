@@ -17,7 +17,7 @@
 
     </div>
 
-    <div class="record-performer-info">
+    <div class="record-user-info">
 
       <div class="record-video-preview">
         @if(videoPreviewURL) {
@@ -29,10 +29,10 @@
 
       <div class="record-details">
 
-        <div class="record-details-performer">
-          <p>Performer: {{ CurrentPerformer?.PerformerTag }}</p>
+        <div class="record-details-user">
+          <p>User: {{ CurrentUser?.UserTag }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
-          <p>Bio: {{ CurrentPerformer?.PerformerBio }}</p>
+          <p>Bio: {{ CurrentUser?.UserBio }}</p>
         </div>
 
         <!-- Category Dropdown -->

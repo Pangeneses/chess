@@ -2,30 +2,25 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { UserService } from '@kwe/service/userService/user.service';
-import { StreamDataService } from '@kwe/service/streamDataService/stream.data.service'
+import { StreamDataService } from '@kwe/service/streamDataService/stream.data.service';
 
 import { environment } from '@kwe/environments/environment';
 
-import { EnumCategory } from "@kwe/types/enumTypes/enum.types";
+import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-stream',
-  imports: [
-    CommonModule,
-    HeaderComponent,
-    FooterComponent,
-    FormsModule,
-  ],
+  imports: [CommonModule, HeaderComponent, FooterComponent, FormsModule],
   templateUrl: './stream.component.html',
   styleUrl: './stream.component.scss',
 })
 export class StreamComponent implements OnInit {
-
   readonly STREAM_REPO = environment.endpoints.cerberus.public + '/stream';
 
   CurrentUser: any = null;
@@ -39,15 +34,15 @@ export class StreamComponent implements OnInit {
 
   constructor(
     private userService: UserService,
-    private streamDataService: StreamDataService
+    private streamDataService: StreamDataService,
   ) {}
 
   ngOnInit(): void {
-    this.userService.getCurrentUser.subscribe((userForm) => {
+    this.userService.currentUser$.subscribe((userForm: FormGroup | null) => {
       if (userForm) {
         this.CurrentUser = userForm.getRawValue();
-        this.streamTitle = this.CurrentUser.PerformerTag + ' Live';
-        
+        this.streamTitle = this.CurrentUser.UserTag + ' Live';
+
         this.checkActiveStream();
       }
     });
@@ -75,7 +70,7 @@ export class StreamComponent implements OnInit {
     this.hashtagInput = cleaned
       .split(/\s+/)
       .filter(Boolean)
-      .map(tag => tag.startsWith('#') ? tag : '#' + tag)
+      .map((tag) => (tag.startsWith('#') ? tag : '#' + tag))
       .join(' ');
   }
 
@@ -84,13 +79,13 @@ export class StreamComponent implements OnInit {
 
     return raw
       .split(/[\s,]+/)
-      .map(tag => tag.trim())
-      .filter(tag => /^#[A-Za-z0-9]{1,29}$/.test(tag))
+      .map((tag) => tag.trim())
+      .filter((tag) => /^#[A-Za-z0-9]{1,29}$/.test(tag))
       .slice(0, 5);
   }
 
   checkActiveStream(): void {
-    // Check backend for active stream by performer ID
+    // Check backend for active stream by user ID
     // For now, placeholder
     this.isStreamActive = false;
   }
@@ -105,15 +100,15 @@ export class StreamComponent implements OnInit {
 
   startStream(): void {
     if (!this.CurrentUser?.ID) {
-      alert('Cannot start stream: missing performer ID.');
+      alert('Cannot start stream: missing user ID.');
       return;
     }
 
     const streamData: any = {
-      StreamPerformerID: this.CurrentUser.ID,
-      StreamPerformerTag: this.CurrentUser.PerformerTag,
-      StreamPerformerBio: this.CurrentUser.PerformerBio,
-      StreamPerformerAvatar: this.CurrentUser.PerformerAvatar,
+      StreamUserID: this.CurrentUser.ID,
+      StreamUserTag: this.CurrentUser.UserTag,
+      StreamUserBio: this.CurrentUser.UserBio,
+      StreamUserAvatar: this.CurrentUser.UserAvatar,
       StreamTitle: this.streamTitle,
       StreamDate: this.today.toISOString(),
       StreamAccessTier: this.selectedAccessTier,
