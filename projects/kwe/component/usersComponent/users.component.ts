@@ -116,7 +116,7 @@ export class UsersComponent implements OnDestroy {
 
   /* ---------- selection ---------- */
 
-  selectLogin(userID: string): void {
+  selectUser(userID: string): void {
 
     if (!userID) {
       this.selectedLoginID = null;
