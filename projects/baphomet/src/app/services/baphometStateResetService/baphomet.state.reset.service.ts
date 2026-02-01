@@ -19,6 +19,6 @@ export class BaphometStateResetService {
     this.appStateResetService.reset();
     this.threadService.clearThread();
     this.postService.clearPosts();
-    this.articleService.clearArticle();
+    this.articleService.clearArticles();
   }
 }

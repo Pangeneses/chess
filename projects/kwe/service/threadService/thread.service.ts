@@ -59,7 +59,7 @@ export class ThreadService {
     ThreadUserAvatar: d.ThreadUserAvatar ?? '',
     ThreadTitle: d.ThreadTitle ?? '',
     ThreadBody: d.ThreadBody ?? '',
-    ThreadPost: Array.isArray(d.ThreadPost) ? d.ThreadPost : [],
+    ThreadPosts: Array.isArray(d.ThreadPost) ? d.ThreadPost : [],
     ThreadDate: d.ThreadDate ?? new Date().toISOString(),
     ThreadAccess: d.ThreadAccess ?? 0,
     ThreadCategory: d.ThreadCategory ?? EnumCategory.Unspecified,
@@ -128,7 +128,7 @@ export class ThreadService {
     return this.http
       .get<ThreadResponse | Thread[]>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
       .pipe(
-        map((res) => (Array.isArray(res) ? res : res.Thread)),
+        map((res) => (Array.isArray(res) ? res : res.Threads)),
         map((arr) => arr.map(this.normalize)),
         tap((list) => {
           if (list.length) this.merge(list);
