@@ -16,7 +16,7 @@ import { environment } from '@kwe/environments/environment';
 })
 export class HeaderComponent implements OnInit {
 
-  readonly IMAGE_REPO = environment.endpoints.trap.public;
+  readonly IMAGE_REPO = environment.endpoints.baphomet.public;
 
   userForm: FormGroup | null = null;
 
@@ -45,15 +45,15 @@ export class HeaderComponent implements OnInit {
   
   }
 
-  onOptions(): void {
+  onPassport(): void {
 
-    this.isOptions = true;
+    this.isPassport = true;
 
   }
 
-  onCloseOptions() {
+  onClosePassport() {
 
-    this.isOptions = false;
+    this.isPassport = false;
 
   }
 
@@ -75,6 +75,6 @@ export class HeaderComponent implements OnInit {
 
   }
 
-  isOptions = false;
+  isPassport = false;
 
 }

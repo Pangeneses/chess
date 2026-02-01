@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 
-import { AboutComponent } from '../siteComponents/aboutComponent/about.component';
+import { AboutComponent } from '../aboutComponent/about.component';
 import { PrivacyComponent } from '../privacyComponent/privacy.component';
 import { LegalComponent } from '../legalComponent/legal.component';
 import { ToSComponent } from '../tosComponent/tos.component';
