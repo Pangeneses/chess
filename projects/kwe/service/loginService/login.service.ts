@@ -36,10 +36,10 @@ export class LoginUserService {
       })
       .pipe(
         tap(res => {
-          if (!res || !res.user.user) {
+          if (!res || !res.user) {
             throw this.createAuthError('USER_NOT_FOUND', 'User not found in response');
           }
-          if (!res.user.user?.ID || !res.user.user?.UserName) {
+          if (!res.user.ID || !res.user.UserName) {
             throw this.createAuthError('INVALID_USER_DATA', 'Invalid user data received');
           }
 
