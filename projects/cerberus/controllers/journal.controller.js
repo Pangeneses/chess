@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const JournalDescModel = require('../models/journal.models');
+const JournalDescModel = require('../models/journal.model');
 
 const UserModel = require('../models/user.model');
 
