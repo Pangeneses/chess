@@ -4,7 +4,7 @@ const path = require('path');
 const ArticleModel = require('../models/article.model');
 const sanitizers = require('../services/sanitizer.service');
 
-const UserModel = require('../models/user.model');
+const UserModel = require('../../kwe/models/user.model');
 
 const JournalModel = require('../models/journal.models');
 

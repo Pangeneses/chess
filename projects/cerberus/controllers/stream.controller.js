@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const UserModel = require('../models/user.model');
+const UserModel = require('../../kwe/models/user.model');
 const StreamModel = require('../models/stream.model');
 
 const sanitizers = require('../services/sanitizer.service');

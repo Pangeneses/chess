@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
-const UserModel = require('../models/user.model');
+const UserModel = require('../../kwe/models/user.model');
 const sanitizers = require('../services/sanitizer.service');
 const addressService = require('../services/address.service');
 
