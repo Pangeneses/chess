@@ -12,7 +12,7 @@ import { environment } from '../../environments/environment';
 export class UsersService {
 
   readonly endpoints = environment.endpoints;
-  private readonly STORAGE_KEY = 'currentLogins';
+  private readonly STORAGE_KEY = 'currentUsers';
 
   private usersSubject = new BehaviorSubject<Login[]>([]);
   public readonly currentLogins$ = this.usersSubject.asObservable();
@@ -35,7 +35,7 @@ export class UsersService {
         this.usersSubject.next(parsed);
       }
     } catch (e) {
-      console.error('Failed to parse savedLogins:', e);
+      console.error('Failed to parse stored users:', e);
     }
   }
 
@@ -45,11 +45,11 @@ export class UsersService {
 
   /* ---------- state ---------- */
 
-  getCurrentLogins(): Login[] {
+  getCurrentUserss(): Login[] {
     return this.usersSubject.value;
   }
 
-  clearCurrentLogins(): void {
+  clearCurrentUserss(): void {
     this.activeContextKey = '';
     localStorage.removeItem(this.STORAGE_KEY);
     this.usersSubject.next([]);
@@ -83,7 +83,7 @@ export class UsersService {
 
   /* ---------- chunk fetch ---------- */
 
-  getLoginsChunk(
+  getUserssChunk(
     regex: string,
     cursor: string | null,
     direction: 'up' | 'down'

@@ -14,7 +14,7 @@ export class AppStateResetService {
   reset(): void {
 
     this.userService.clearCurrentUser();
-    this.usersService.clearCurrentUsers();
+    this.usersService.();
 
   }
   
