@@ -1,7 +1,7 @@
 <div class="video-container">
   <app-component-header class="video-header"></app-component-header>
 
-  <app-component-filter class="video-nav" (filtersChanged)="onFiltersChanged($event)" />
+  <app-component-filter class="video-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="video-list-card">
     <div class="video-list-new" [routerLink]="['/vnew']" routerLinkActive="active">

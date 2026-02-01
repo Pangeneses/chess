@@ -33,15 +33,15 @@
   background-color: #544380;
 }
 
-.thread-nav {
-  flex: 0 0 2.0%;
+.thread-filter {
+  flex: 0 0 2%;
   height: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.15em;
 }
 
-.thread-nav img {
+.thread-filter img {
   width: 95%;
 }
 
@@ -63,7 +63,7 @@
 }
 
 .thread-title {
-  flex: 0 0 2.0em;
+  flex: 0 0 2em;
   width: 100%;
   padding: 0.25em;
   display: flex;

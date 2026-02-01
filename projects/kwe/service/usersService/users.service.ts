@@ -2,20 +2,20 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 
-import { User } from '../../types/loginTypes/login.types'
+import { Login } from '../../types/loginTypes/login.types'
 
 import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
-export class UsersService {
+export class LoginsService {
 
   readonly endpoints = environment.endpoints;
-  private readonly STORAGE_KEY = 'currentUsers';
+  private readonly STORAGE_KEY = 'currentLogins';
 
-  private usersSubject = new BehaviorSubject<User[]>([]);
-  public readonly currentUsers$ = this.usersSubject.asObservable();
+  private usersSubject = new BehaviorSubject<Login[]>([]);
+  public readonly currentLogins$ = this.usersSubject.asObservable();
 
   private activeContextKey = '';
 
@@ -35,21 +35,21 @@ export class UsersService {
         this.usersSubject.next(parsed);
       }
     } catch (e) {
-      console.error('Failed to parse savedUsers:', e);
+      console.error('Failed to parse savedLogins:', e);
     }
   }
 
-  private persist(list: User[]): void {
+  private persist(list: Login[]): void {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
   }
 
   /* ---------- state ---------- */
 
-  getCurrentUsers(): User[] {
+  getCurrentLogins(): Login[] {
     return this.usersSubject.value;
   }
 
-  clearCurrentUsers(): void {
+  clearCurrentLogins(): void {
     this.activeContextKey = '';
     localStorage.removeItem(this.STORAGE_KEY);
     this.usersSubject.next([]);
@@ -65,15 +65,15 @@ export class UsersService {
 
   /* ---------- dedupe merge ---------- */
 
-  private mergeUsers(incoming: User[]): void {
-    const map = new Map<string, User>();
+  private mergeLogins(incoming: Login[]): void {
+    const map = new Map<string, Login>();
 
     this.usersSubject.value.forEach(u =>
-      map.set(u.UserID, u)
+      map.set(u.LoginUserID, u)
     );
 
     incoming.forEach(u =>
-      map.set(u.UserID, u)
+      map.set(u.LoginUserID, u)
     );
 
     const merged = Array.from(map.values());
@@ -83,11 +83,11 @@ export class UsersService {
 
   /* ---------- chunk fetch ---------- */
 
-  getUsersChunk(
+  getLoginsChunk(
     regex: string,
     cursor: string | null,
     direction: 'up' | 'down'
-  ): Observable<User[]> {
+  ): Observable<Login[]> {
 
     const params = new HttpParams()
       .set('regex', regex)
@@ -95,9 +95,9 @@ export class UsersService {
       .set('dir', direction);
 
     return this.http
-      .get<User[]>(`${this.endpoints.auth.baseV1}/users/search`, { params })
+      .get<Login[]>(`${this.endpoints.auth.baseV1}/users/search`, { params })
       .pipe(
-        tap(users => this.mergeUsers(users))
+        tap(users => this.mergeLogins(users))
       );
   }
 }
