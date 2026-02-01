@@ -59,17 +59,29 @@ export class HeaderComponent implements OnInit {
 
   onNavigate001(): void {
 
-    this.router.navigate(['/videos']);
+    this.router.navigate(['/forum']);
 
   }
 
   onNavigate002(): void {
 
-    this.router.navigate(['/stream']);
+    this.router.navigate(['/article']);
 
   }
 
   onNavigate003(): void {
+
+    this.router.navigate(['/video']);
+
+  }
+
+  onNavigate004(): void {
+
+    this.router.navigate(['/stream']);
+
+  }
+
+  onNavigate005(): void {
 
     window.location.href = 'https://houseofreddragon.com';
 
