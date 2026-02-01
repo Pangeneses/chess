@@ -51,8 +51,8 @@ app.register(fastifyCors, {
 });
 
 const dataDir = path.join(__dirname, './data');
-if (!fs.existsSync(avatarDir)) {
-  fs.mkdirSync(avatarDir, { recursive: true });
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
 }
 
 const avatarDir = path.join(__dirname, './avatar');
@@ -74,8 +74,8 @@ app.register(require('./routes/data.routes'  ), { prefix: '/corp/data'   });
 app.register(require('./routes/auth.routes'  ), { prefix: '/auth'        });
 app.register(require('./routes/avatar.routes'), { prefix: '/auth/avatar' });
 
-app.register(fastifyStatic, { root: dataDir,   prefix: '/data/',   });
-app.register(fastifyStatic, { root: avatarDir, prefix: '/avatar/', });
+// app.register(fastifyStatic, { root: dataDir,   prefix: '/data/',   });
+// app.register(fastifyStatic, { root: avatarDir, prefix: '/avatar/', });
 
 const PORT = process.env.PORT || 50001;
 
