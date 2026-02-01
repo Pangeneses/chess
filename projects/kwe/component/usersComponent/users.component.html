@@ -20,7 +20,7 @@
     @for (user of users; track trackUserFn($index, user)) {
       <div
         (click)="selectUser(user.LoginUserID)"
-        [class.selected]="user.UserID === selectedUserID"
+        [class.selected]="user.LoginUserID === selectedUserID"
       >
         {{ user.UserName }}
       </div>
