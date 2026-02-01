@@ -2,8 +2,8 @@ import { Component, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
-import { UsersService } from '../../service/usersService/users.service';
-import { User } from '../../types/loginTypes/login.types'
+import { UsersService } from '@kwe/service/usersService/users.service';
+import { Login } from '../../types/loginTypes/login.types'
 
 @Component({
   selector: 'app-component-users',
@@ -16,20 +16,20 @@ export class UsersComponent implements OnDestroy {
   @Output() userSelected = new EventEmitter<string>();
 
   userRegex = '';
-  users: User[] = [];
+  users: Login[] = [];
 
   private scrollCursor: string | null = null;
   private fetching = false;
   private scrollDirection: 'up' | 'down' = 'down';
 
-  selectedUserID: string | null = null;
+  selectedLoginID: string | null = null;
 
   private sub: Subscription;
 
   constructor(private usersService: UsersService) {
 
     // single source of truth
-    this.sub = this.usersService.currentUsers$.subscribe(list => {
+    this.sub = this.usersService.currentLogins$.subscribe(list => {
       this.users = list;
     });
 
@@ -41,15 +41,15 @@ export class UsersComponent implements OnDestroy {
 
   /* ---------- tracking ---------- */
 
-  trackUserFn(_: number, user: User): string {
-    return user.UserID;
+  trackLoginFn(_: number, user: Login): string {
+    return user.LoginUserID;
   }
 
   /* ---------- search ---------- */
 
   onRegexInput(): void {
 
-    this.selectedUserID = null;
+    this.selectedLoginID = null;
     this.scrollCursor = null;
 
     // 🔑 context reset belongs here
@@ -65,13 +65,13 @@ export class UsersComponent implements OnDestroy {
     this.fetching = true;
 
     this.usersService
-      .getUsersChunk(this.userRegex, this.scrollCursor, this.scrollDirection)
+      .getLoginsChunk(this.userRegex, this.scrollCursor, this.scrollDirection)
       .subscribe({
         next: (users) => {
 
           if (users.length) {
             // cursor always moves forward in fetch direction
-            this.scrollCursor = users[users.length - 1].UserID;
+            this.scrollCursor = users[users.length - 1].LoginUserID;
           }
 
           this.fetching = false;
@@ -116,21 +116,21 @@ export class UsersComponent implements OnDestroy {
 
   /* ---------- selection ---------- */
 
-  selectUser(userID: string): void {
+  selectLogin(userID: string): void {
 
     if (!userID) {
-      this.selectedUserID = null;
+      this.selectedLoginID = null;
       this.userSelected.emit('');
       return;
     }
 
-    if (this.selectedUserID === userID) {
-      this.selectedUserID = null;
+    if (this.selectedLoginID === userID) {
+      this.selectedLoginID = null;
       this.userSelected.emit('');
       return;
     }
 
-    this.selectedUserID = userID;
+    this.selectedLoginID = userID;
     this.userSelected.emit(userID);
   }
 

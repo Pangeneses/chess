@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment';
 @Injectable({
   providedIn: 'root',
 })
-export class LoginsService {
+export class UsersService {
 
   readonly endpoints = environment.endpoints;
   private readonly STORAGE_KEY = 'currentLogins';
