@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { ANavComponent } from '../anavComponent/anav.component';
+import { FilterComponent } from '@kwe/component/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { ArticleService } from '@kwe/service/articleService/article.service';
@@ -18,7 +18,7 @@ import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
   imports: [
     CommonModule,
     HeaderComponent,
-    ANavComponent,
+    FilterComponent,
     FooterComponent,
     RouterLink,
     RouterLinkActive,
@@ -61,7 +61,7 @@ export class RepositoryComponent implements OnInit {
     ArticleFrom?: string;
     ArticleTo?: string;
   }): void {
-    this.articleService.clearArticle();
+    this.articleService.clearArticles();
 
     this.articleService
       .fetchArticleChunk({
@@ -71,7 +71,7 @@ export class RepositoryComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-          this.articleChunk = this.articleService.getCurrentArticle();
+          this.articleChunk = this.articleService.getCurrentArticles();
           this.hasMoreDown = hasMore;
         },
         error: (err) => {
@@ -91,7 +91,7 @@ export class RepositoryComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-          this.articleChunk = this.articleService.getCurrentArticle();
+          this.articleChunk = this.articleService.getCurrentArticles();
           this.hasMoreDown = hasMore;
         },
         error: (err) => console.error(err),
@@ -109,7 +109,7 @@ export class RepositoryComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-          this.articleChunk = this.articleService.getCurrentArticle();
+          this.articleChunk = this.articleService.getCurrentArticles();
           this.hasMoreUp = hasMore;
         },
         error: (err) => console.error(err),
