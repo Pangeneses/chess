@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
-const UserModel = require('../../kwe/models/user.model');
+const UserModel = require('../models/user.model');
 const sanitizers = require('../services/sanitizer.service');
 const addressService = require('../services/address.service');
 
@@ -34,7 +34,7 @@ const scanUsers = async (request, reply) => {
 
     const result = dir === 'up' ? users.reverse() : users;
 
-    reply.send(result.map(u => ({ ID: u._id, UserName: u.UserName })));
+    reply.send(result.map((u) => ({ ID: u._id, UserName: u.UserName })));
   } catch (err) {
     console.error('Error scanning users:', err);
     reply.status(500).send({ error: 'Failed to scan users' });
@@ -115,7 +115,7 @@ const createUser = async (request, reply) => {
     const normalized = addressService.validateAndNormalizeAddress(
       formData.AddressOne,
       formData.Country,
-      formData.Post
+      formData.Post,
     );
 
     formData.AddressOne = normalized.addressLine;
@@ -187,7 +187,7 @@ const updateUser = async (request, reply) => {
     const normalized = addressService.validateAndNormalizeAddress(
       updateData.AddressOne,
       updateData.Country,
-      updateData.Post
+      updateData.Post,
     );
 
     updateData.AddressOne = normalized.addressLine;

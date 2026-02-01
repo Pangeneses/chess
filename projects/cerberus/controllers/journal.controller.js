@@ -2,9 +2,10 @@ const mongoose = require('mongoose');
 
 const JournalDescModel = require('../models/journal.models');
 
-const UserModel = require('../../kwe/models/user.model');
+const UserModel = require('../models/user.model');
 
-const JOURNAL_IMAGE_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i;
+const JOURNAL_IMAGE_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i;
 
 /* =========================================================
    CREATE OR UPDATE JOURNAL DESCRIPTION
@@ -24,7 +25,7 @@ const updateJournalDesc = async (req, res) => {
     if (JournalBanner !== undefined) {
       if (typeof JournalBanner !== 'string' || !JOURNAL_IMAGE_REGEX.test(JournalBanner)) {
         return res.status(400).json({
-          error: 'JournalBanner must be a UUID with .png, .webp or .jpg extension.'
+          error: 'JournalBanner must be a UUID with .png, .webp or .jpg extension.',
         });
       }
     }
@@ -46,22 +47,22 @@ const updateJournalDesc = async (req, res) => {
       { UserID: userObjectId },
       {
         $set: updates,
-        $setOnInsert: { UserID: userObjectId }
+        $setOnInsert: { UserID: userObjectId },
       },
       {
         new: true,
         upsert: true,
         runValidators: true,
-        setDefaultsOnInsert: true
-      }
+        setDefaultsOnInsert: true,
+      },
     ).lean();
 
     return res.status(200).json({
       message: 'Journal description saved',
       JournalDesc: {
         ...journal,
-        JournalDescID: journal._id.toString()
-      }
+        JournalDescID: journal._id.toString(),
+      },
     });
   } catch (err) {
     console.error('Save journal description failed:', err);
@@ -73,7 +74,6 @@ const updateJournalDesc = async (req, res) => {
    GET JOURNAL DESCRIPTION
    ========================================================= */
 const getJournalDesc = async (req, res) => {
-
   const userId = req.query.UserID;
 
   if (!userId || !mongoose.Types.ObjectId.isValid(userId)) {
@@ -82,7 +82,7 @@ const getJournalDesc = async (req, res) => {
 
   try {
     const journal = await JournalDescModel.findOne({
-      UserID: new mongoose.Types.ObjectId(userId)
+      UserID: new mongoose.Types.ObjectId(userId),
     }).lean();
 
     if (!journal) {
@@ -92,8 +92,8 @@ const getJournalDesc = async (req, res) => {
     return res.status(200).json({
       Journal: {
         ...journal,
-        JournalID: journal._id.toString()
-      }
+        JournalID: journal._id.toString(),
+      },
     });
   } catch (err) {
     console.error('Fetch journal description failed:', err);
@@ -103,5 +103,5 @@ const getJournalDesc = async (req, res) => {
 
 module.exports = {
   updateJournalDesc,
-  getJournalDesc
+  getJournalDesc,
 };

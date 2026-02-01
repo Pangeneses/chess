@@ -5,7 +5,7 @@ const ThreadModel = require('../models/thread.model');
 const PostModel = require('../models/post.model');
 const sanitizers = require('../services/sanitizer.service');
 
-const UserModel = require('../../kwe/models/user.model');
+const UserModel = require('../models/user.model');
 
 const he = require('he');
 

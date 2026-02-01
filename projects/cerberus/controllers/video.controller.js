@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const path = require('path');
 const fs = require('fs/promises');
 
-const UserModel = require('../../kwe/models/user.model');
+const UserModel = require('../models/user.model');
 const VideoModel = require('../models/video.model');
 
 const sanitizers = require('../services/sanitizer.service');
@@ -22,16 +22,14 @@ const newVideo = async (req, res) => {
       VideoCategory,
       VideoHashtags,
       VideoFile,
-      VideoVisibility
+      VideoVisibility,
     } = req.body;
 
     if (!VideoUserID || !mongoose.Types.ObjectId.isValid(VideoUserID)) {
       return res.status(400).json({ error: 'Invalid User ID.' });
     }
 
-    const user = await UserModel.findById(VideoUserID)
-      .select('UserTag')
-      .lean();
+    const user = await UserModel.findById(VideoUserID).select('UserTag').lean();
 
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
@@ -49,7 +47,7 @@ const newVideo = async (req, res) => {
       VideoCategory: cleanedCategory,
       VideoHashtags,
       VideoFile,
-      VideoVisibility
+      VideoVisibility,
     }).save();
 
     return res.status(201).json({
@@ -59,9 +57,8 @@ const newVideo = async (req, res) => {
         VideoID: video._id.toString(),
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
         VideoUserTag: user.UserTag,
-      }
+      },
     });
-
   } catch (err) {
     console.error('Create video failed:', err);
     return res.status(500).json({ error: 'Internal server error' });
@@ -97,10 +94,9 @@ const getVideo = async (req, res) => {
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
         VideoUserTag: user?.UserTag,
         VideoUserBio: user?.UserBio,
-        VideoUserAvatar: user?.UserAvatar
-      }
+        VideoUserAvatar: user?.UserAvatar,
+      },
     });
-
   } catch (err) {
     console.error('Fetch video failed:', err);
     return res.status(500).json({ error: 'Failed to fetch video' });
@@ -121,7 +117,7 @@ const getVideoChunk = async (req, res) => {
       VideoHashtags,
       VideoAccessTier,
       VideoFrom,
-      VideoTo
+      VideoTo,
     } = req.query;
 
     const filter = {};
@@ -130,7 +126,11 @@ const getVideoChunk = async (req, res) => {
       filter.VideoUserID = new mongoose.Types.ObjectId(VideoUserID);
     }
 
-    if (typeof VideoCategory === 'string' && VideoCategory.trim() && VideoCategory !== 'Unspecified') {
+    if (
+      typeof VideoCategory === 'string' &&
+      VideoCategory.trim() &&
+      VideoCategory !== 'Unspecified'
+    ) {
       filter.VideoCategory = VideoCategory.replace(/[\s_]/g, '');
     }
 
@@ -152,7 +152,7 @@ const getVideoChunk = async (req, res) => {
     if (VideoFrom && VideoTo) {
       filter.VideoDate = {
         $gte: new Date(VideoFrom),
-        $lte: new Date(VideoTo)
+        $lte: new Date(VideoTo),
       };
     }
 
@@ -163,32 +163,26 @@ const getVideoChunk = async (req, res) => {
       filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
     }
 
-    const videos = await VideoModel.find(filter)
-      .sort({ _id: sortOrder })
-      .limit(chunkLimit)
-      .lean();
+    const videos = await VideoModel.find(filter).sort({ _id: sortOrder }).limit(chunkLimit).lean();
 
-    const userIds = [...new Set(videos.map(v => v.VideoUserID.toString()))];
+    const userIds = [...new Set(videos.map((v) => v.VideoUserID.toString()))];
 
     const users = await UserModel.find({ _id: { $in: userIds } })
       .select('UserTag UserBio UserAvatar')
       .lean();
 
-    const userMap = Object.fromEntries(
-      users.map(p => [p._id.toString(), p])
-    );
+    const userMap = Object.fromEntries(users.map((p) => [p._id.toString(), p]));
 
     return res.status(200).json({
-      Videos: videos.map(v => ({
+      Videos: videos.map((v) => ({
         ...v,
         VideoID: v._id.toString(),
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(v.VideoCategory),
         VideoUserTag: userMap[v.VideoUserID.toString()]?.UserTag,
         VideoUserBio: userMap[v.VideoUserID.toString()]?.UserBio,
-        VideoUserAvatar: userMap[v.VideoUserID.toString()]?.UserAvatar
-      }))
+        VideoUserAvatar: userMap[v.VideoUserID.toString()]?.UserAvatar,
+      })),
     });
-
   } catch (err) {
     console.error('Chunk fetch failed:', err);
     return res.status(500).json({ error: 'Failed to fetch video chunk' });
@@ -216,14 +210,18 @@ const updateVideoInternal = async (req, res) => {
 
     if (updates.VideoFile) {
       // Validate video filename format
-      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4)$/.test(updates.VideoFile)) {
+      if (
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4)$/.test(
+          updates.VideoFile,
+        )
+      ) {
         return res.status(400).json({ error: 'Invalid video filename format.' });
       }
     }
 
     const updated = await VideoModel.findByIdAndUpdate(id, updates, {
       new: true,
-      runValidators: true
+      runValidators: true,
     });
 
     if (!updated) {
@@ -243,10 +241,9 @@ const updateVideoInternal = async (req, res) => {
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.VideoCategory),
         VideoUserTag: user?.UserTag,
         VideoUserBio: user?.UserBio,
-        VideoUserAvatar: user?.UserAvatar
-      }
+        VideoUserAvatar: user?.UserAvatar,
+      },
     });
-
   } catch (err) {
     console.error('Update failed:', err);
     return res.status(500).json({ error: 'Failed to update video' });
@@ -294,7 +291,7 @@ const uploadVideoFile = (req, res) => {
     success: true,
     filename: req.file.filename,
     url: publicURL,
-    message: 'Video file uploaded successfully'
+    message: 'Video file uploaded successfully',
   });
 };
 
@@ -303,8 +300,12 @@ const uploadVideoFile = (req, res) => {
    ========================================================= */
 const deleteVideoFile = (req, res) => {
   const filename = req.params.filename;
-  
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(filename)) {
+
+  if (
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(
+      filename,
+    )
+  ) {
     return res.status(400).json({ error: 'Invalid filename format' });
   }
 
@@ -319,9 +320,9 @@ const deleteVideoFile = (req, res) => {
       return res.status(500).json({ error: 'Failed to delete file' });
     }
 
-    return res.status(200).json({ 
+    return res.status(200).json({
       success: true,
-      message: 'Video file deleted successfully' 
+      message: 'Video file deleted successfully',
     });
   });
 };
@@ -334,5 +335,5 @@ module.exports = {
   patchVideo,
   deleteVideo,
   uploadVideoFile,
-  deleteVideoFile
+  deleteVideoFile,
 };
