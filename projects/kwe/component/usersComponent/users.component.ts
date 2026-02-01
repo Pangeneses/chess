@@ -41,7 +41,7 @@ export class UsersComponent implements OnDestroy {
 
   /* ---------- tracking ---------- */
 
-  trackLoginFn(_: number, user: Login): string {
+  trackUserFn(_: number, user: Login): string {
     return user.LoginUserID;
   }
 
