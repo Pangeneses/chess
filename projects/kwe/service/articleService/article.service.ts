@@ -8,7 +8,7 @@ import { JournalService } from '@kwe/service/journalService/journal.service';
 import { environment } from '@kwe/environments/environment';
 
 import { EnumCategory } from "@kwe/types/enumTypes/enum.types";
-import { Article, ArticleExtended, ArticleResponse } from 'src/app/types/articleTypes/article.types';
+import { Article, ArticleExtended, ArticleResponse } from '../../types/articleTypes/article.types';
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
