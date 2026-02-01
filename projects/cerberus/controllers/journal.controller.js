@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const JournalDescModel = require('../models/journal.models');
 
-const UserModel = require('../models/users.model');
+const UserModel = require('../models/user.model');
 
 const JOURNAL_IMAGE_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i;
 
