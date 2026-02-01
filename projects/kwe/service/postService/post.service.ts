@@ -6,7 +6,7 @@ import { io, Socket } from 'socket.io-client';
 
 import { environment } from '@kwe/environments/environment';
 
-import { Post } from 'src/app/types/postTypes/post.types';
+import { Post } from '@kwe/types/postTypes/post.types';
 
 @Injectable({ providedIn: 'root' })
 export class PostService {
