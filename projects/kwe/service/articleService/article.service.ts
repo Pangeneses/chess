@@ -126,6 +126,8 @@ export class ArticleService {
     if (options.ArticleTo)
       params = params.set('ArticleTo', new Date(options.ArticleTo).toISOString());
 
+    console.log(params.toString());
+
     return this.http
       .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
       .pipe(
