@@ -70,7 +70,7 @@ export class ComposeComponent implements OnInit {
 
           this.userJournal = journal;
 
-          this.bannerURL = this.JBANNER_REPO + journal.JournalBanner;
+          this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
 
           console.log(this.userJournal.JournalDesc + ' ' + this.bannerURL);
 
