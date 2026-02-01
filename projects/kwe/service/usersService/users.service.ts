@@ -45,11 +45,11 @@ export class UsersService {
 
   /* ---------- state ---------- */
 
-  getCurrentUserss(): Login[] {
+  getCurrentUsers(): Login[] {
     return this.usersSubject.value;
   }
 
-  clearCurrentUserss(): void {
+  clearCurrentUsers(): void {
     this.activeContextKey = '';
     localStorage.removeItem(this.STORAGE_KEY);
     this.usersSubject.next([]);
