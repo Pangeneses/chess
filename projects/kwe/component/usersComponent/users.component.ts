@@ -22,7 +22,7 @@ export class UsersComponent implements OnDestroy {
   private fetching = false;
   private scrollDirection: 'up' | 'down' = 'down';
 
-  selectedLoginID: string | null = null;
+  selectedUserID: string | null = null;
 
   private sub: Subscription;
 
@@ -49,7 +49,7 @@ export class UsersComponent implements OnDestroy {
 
   onRegexInput(): void {
 
-    this.selectedLoginID = null;
+    this.selectedUserID = null;
     this.scrollCursor = null;
 
     // 🔑 context reset belongs here
@@ -119,18 +119,18 @@ export class UsersComponent implements OnDestroy {
   selectUser(userID: string): void {
 
     if (!userID) {
-      this.selectedLoginID = null;
+      this.selectedUserID = null;
       this.userSelected.emit('');
       return;
     }
 
-    if (this.selectedLoginID === userID) {
-      this.selectedLoginID = null;
+    if (this.selectedUserID === userID) {
+      this.selectedUserID = null;
       this.userSelected.emit('');
       return;
     }
 
-    this.selectedLoginID = userID;
+    this.selectedUserID = userID;
     this.userSelected.emit(userID);
   }
 
