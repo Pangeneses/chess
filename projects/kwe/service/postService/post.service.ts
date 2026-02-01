@@ -12,8 +12,8 @@ import { Post } from '@kwe/types/postTypes/post.types';
 export class PostService {
   readonly endpoints = environment.endpoints;
 
-  private readonly postSubject = new BehaviorSubject<Post[]>([]);
-  public readonly post$ = this.postSubject.asObservable();
+  private readonly postsSubject = new BehaviorSubject<Post[]>([]);
+  public readonly posts$ = this.postsSubject.asObservable();
 
   private socket?: Socket;
 
@@ -30,7 +30,7 @@ export class PostService {
     };
   }
 
-  fetchPost(postIDs: string[]): Observable<boolean> {
+  fetchPosts(postIDs: string[]): Observable<boolean> {
     let params = new HttpParams();
 
     postIDs?.forEach((id) => {
@@ -38,12 +38,12 @@ export class PostService {
     });
 
     return this.http.get<Post[]>(`${this.endpoints.cerberus.baseV1}/post/batch`, { params }).pipe(
-      map((res: Post[] | { Post: Post[] }) => {
-        const post = Array.isArray(res) ? res : res?.Post;
-        if (!Array.isArray(post)) throw new Error('Invalid post payload');
+      map((res: Post[] | { Posts: Post[] }) => {
+        const posts = Array.isArray(res) ? res : res?.Posts;
+        if (!Array.isArray(posts)) throw new Error('Invalid post payload');
 
-        const normalized = post.map((p) => this.normalizePost(p));
-        if (normalized.length) this.mergePost(normalized);
+        const normalized = posts.map((p) => this.normalizePost(p));
+        if (normalized.length) this.mergePosts(normalized);
 
         return normalized.length > 0;
       }),
@@ -83,38 +83,38 @@ export class PostService {
   }
 
   private mergePost(post: Post): void {
-    const current = this.postSubject.value;
+    const current = this.postsSubject.value;
     const index = current.findIndex((p) => p.PostID === post.PostID);
 
     const next =
       index >= 0 ? current.map((p) => (p.PostID === post.PostID ? post : p)) : [...current, post];
 
-    this.postSubject.next(this.sortPost(next));
+    this.postsSubject.next(this.sortPosts(next));
   }
 
-  private mergePost(post: Post[]): void {
+  private mergePosts(posts: Post[]): void {
     const map = new Map<string, Post>();
 
-    for (const p of this.postSubject.value) map.set(p.PostID, p);
-    for (const p of post) map.set(p.PostID, p);
+    for (const p of this.postsSubject.value) map.set(p.PostID, p);
+    for (const p of posts) map.set(p.PostID, p);
 
-    this.postSubject.next(this.sortPost([...map.values()]));
+    this.postsSubject.next(this.sortPosts([...map.values()]));
   }
 
-  private sortPost(post: Post[]): Post[] {
-    return [...post].sort((a, b) => +new Date(a.PostDate) - +new Date(b.PostDate));
+  private sortPosts(posts: Post[]): Post[] {
+    return [...posts].sort((a, b) => +new Date(a.PostDate) - +new Date(b.PostDate));
   }
 
-  clearPost(): void {
+  clearPosts(): void {
     localStorage.removeItem('post');
-    this.postSubject.next([]);
+    this.postsSubject.next([]);
   }
 
-  getCurrentPost(): Post[] {
-    return this.postSubject.value;
+  getCurrentPosts(): Post[] {
+    return this.postsSubject.value;
   }
 
   getPostByID(postID: string): Post | null {
-    return this.postSubject.value.find((p) => p.PostID === postID) ?? null;
+    return this.postsSubject.value.find((p) => p.PostID === postID) ?? null;
   }
 }

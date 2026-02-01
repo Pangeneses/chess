@@ -17,5 +17,5 @@ export interface ArticleExtended extends Article {
 }
 
 export interface ArticleResponse {
-  Article: ArticleExtended[];
+  Articles: ArticleExtended[];
 }

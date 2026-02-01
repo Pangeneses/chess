@@ -30,6 +30,7 @@ import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThreadComponent implements OnInit {
+
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
   thread: Thread = {
@@ -39,14 +40,14 @@ export class ThreadComponent implements OnInit {
     ThreadUserAvatar: '',
     ThreadTitle: '',
     ThreadBody: '',
-    ThreadPost: [],
+    ThreadPosts: [],
     ThreadDate: '',
     ThreadAccess: 0,
     ThreadCategory: EnumCategory.Unspecified,
     ThreadHashtags: [],
   };
 
-  post: Post[] = [];
+  posts: Post[] = [];
 
   postTrackFN(index: number, post: Post): string {
     console.log(post.PostID);
@@ -80,30 +81,30 @@ export class ThreadComponent implements OnInit {
   ngOnInit(): void {
     if (!this.thread) return;
 
-    this.fetchPost();
+    this.fetchPosts();
   }
 
-  fetchPost() {
-    const postIDs = this.thread.ThreadPost;
+  fetchPosts() {
+    const postIDs = this.thread.ThreadPosts;
 
     console.log(postIDs);
 
-    this.postService.fetchPost(postIDs).subscribe({
+    this.postService.fetchPosts(postIDs).subscribe({
       next: () => {
-        const post = this.postService.getCurrentPost();
+        const post = this.postService.getCurrentPosts();
 
         console.log(post);
 
         if (post) {
-          this.post.length = 0;
+          this.posts.length = 0;
 
-          this.post = [...post];
+          this.posts = [...post];
 
           this.cdr.markForCheck();
         }
       },
       error: (err) => {
-        console.error('Failed to fetch post', err);
+        console.error('Failed to fetch posts', err);
       },
     });
   }
@@ -121,7 +122,7 @@ export class ThreadComponent implements OnInit {
       next: (updatedThread) => {
         this.thread = updatedThread;
 
-        this.fetchPost();
+        this.fetchPosts();
       },
       error: (err) => {
         console.error('Failed to fetch thread by ID:', err);

@@ -7,7 +7,7 @@ export interface Thread {
   ThreadUserAvatar: string;
   ThreadTitle: string;
   ThreadBody: string;
-  ThreadPost: string[];
+  ThreadPosts: string[];
   ThreadDate: string;
   ThreadAccess: number;
   ThreadCategory: EnumCategory;
@@ -15,5 +15,5 @@ export interface Thread {
 }
 
 export interface ThreadResponse {
-  Thread: Thread[];
+  Threads: Thread[];
 }
