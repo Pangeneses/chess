@@ -4,9 +4,8 @@ const path = require('path');
 const ArticleModel = require('../models/article.model');
 const sanitizers = require('../services/sanitizer.service');
 
-
 const UserModel = require('../models/user.model');
-    
+
 const JournalModel = require('../models/journal.models');
 
 const he = require('he');
@@ -22,16 +21,14 @@ const newArticle = async (req, res) => {
       ArticleBody,
       ArticleCategory,
       ArticleHashtags,
-      ArticleVisibility
+      ArticleVisibility,
     } = req.body;
 
     if (!ArticleUserID || !mongoose.Types.ObjectId.isValid(ArticleUserID)) {
       return res.status(400).json({ error: 'Invalid User ID.' });
     }
 
-    const user = await UserModel.findById(ArticleUserID)
-      .select('UserName')
-      .lean();
+    const user = await UserModel.findById(ArticleUserID).select('UserName').lean();
 
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
@@ -55,7 +52,7 @@ const newArticle = async (req, res) => {
       ArticleBody: cleanedBody,
       ArticleCategory: cleanedCategory,
       ArticleHashtags,
-      ArticleVisibility
+      ArticleVisibility,
     }).save();
 
     return res.status(201).json({
@@ -65,9 +62,8 @@ const newArticle = async (req, res) => {
         ArticleID: article._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
         ArticleUserName: user.UserName,
-      }
+      },
     });
-
   } catch (err) {
     console.error('Create article failed:', err);
     return res.status(500).json({ error: 'Internal server error' });
@@ -92,9 +88,7 @@ const getArticle = async (req, res) => {
     }
 
     // Fetch user data
-    const user = await UserModel.findById(article.ArticleUserID)
-      .select('UserName')
-      .lean();
+    const user = await UserModel.findById(article.ArticleUserID).select('UserName').lean();
 
     // Fetch journal data
     const journal = await JournalModel.findOne({ UserID: article.ArticleUserID })
@@ -108,10 +102,9 @@ const getArticle = async (req, res) => {
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
         ArticleUserName: user?.UserName,
         ArticleJournalDesc: journal?.JournalDesc,
-        ArticleJournalBanner: journal?.JournalBanner
-      }
+        ArticleJournalBanner: journal?.JournalBanner,
+      },
     });
-
   } catch (err) {
     console.error('Fetch article failed:', err);
     return res.status(500).json({ error: 'Failed to fetch article' });
@@ -129,9 +122,9 @@ const getArticleChunk = async (req, res) => {
       direction = 'down',
       FilterUserID,
       FilterCategory,
-      FilterHashtags,
+      FilterHashtag,
       FilterFrom,
-      FilterTo
+      FilterTo,
     } = req.query;
 
     const filter = {};
@@ -140,22 +133,26 @@ const getArticleChunk = async (req, res) => {
       filter.ArticleUserID = new mongoose.Types.ObjectId(FilterUserID);
     }
 
-    if (typeof FilterCategory === 'string' && FilterCategory.trim() && FilterCategory !== 'Unspecified') {
+    if (
+      typeof FilterCategory === 'string' &&
+      FilterCategory.trim() &&
+      FilterCategory !== 'Unspecified'
+    ) {
       filter.ArticleCategory = FilterCategory.replace(/[\s_]/g, '');
     }
 
-    if (typeof FilterHashtags === 'string') {
-      FilterHashtags = [FilterHashtags];
+    if (typeof FilterHashtag === 'string') {
+      FilterHashtag = [FilterHashtag];
     }
 
-    if (Array.isArray(FilterHashtags) && FilterHashtags.length) {
-      filter.ArticleHashtags = { $in: FilterHashtags };
+    if (Array.isArray(FilterHashtag) && FilterHashtag.length) {
+      filter.ArticleHashtags = { $in: FilterHashtag };
     }
 
     if (FilterFrom && FilterTo) {
       filter.ArticleDate = {
         $gte: new Date(FilterFrom),
-        $lte: new Date(FilterTo)
+        $lte: new Date(FilterTo),
       };
     }
 
@@ -171,35 +168,30 @@ const getArticleChunk = async (req, res) => {
       .limit(chunkLimit)
       .lean();
 
-    const userIds = [...new Set(articles.map(a => a.ArticleUserID.toString()))];
+    const userIds = [...new Set(articles.map((a) => a.ArticleUserID.toString()))];
 
     const users = await UserModel.find({ _id: { $in: userIds } })
       .select('UserName')
       .lean();
 
-    const userMap = Object.fromEntries(
-      users.map(u => [u._id.toString(), u])
-    );
+    const userMap = Object.fromEntries(users.map((u) => [u._id.toString(), u]));
 
     const journals = await JournalModel.find({ UserID: { $in: userIds } })
       .select('UserID JournalDesc JournalBanner')
       .lean();
 
-    const journalMap = Object.fromEntries(
-      journals.map(j => [j.UserID.toString(), j])
-    );
+    const journalMap = Object.fromEntries(journals.map((j) => [j.UserID.toString(), j]));
 
     return res.status(200).json({
-      Articles: articles.map(a => ({
+      Articles: articles.map((a) => ({
         ...a,
         ArticleID: a._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),
         ArticleUserName: userMap[a.ArticleUserID.toString()]?.UserName,
         ArticleJournalDesc: journalMap[a.ArticleUserID.toString()]?.JournalDesc,
-        ArticleJournalBanner: journalMap[a.ArticleUserID.toString()]?.JournalBanner
-      }))
+        ArticleJournalBanner: journalMap[a.ArticleUserID.toString()]?.JournalBanner,
+      })),
     });
-
   } catch (err) {
     console.error('Chunk fetch failed:', err);
     return res.status(500).json({ error: 'Failed to fetch article chunk' });
@@ -240,7 +232,7 @@ const updateArticleInternal = async (req, res) => {
 
     const updated = await ArticleModel.findByIdAndUpdate(id, updates, {
       new: true,
-      runValidators: true
+      runValidators: true,
     });
 
     if (!updated) {
@@ -248,9 +240,7 @@ const updateArticleInternal = async (req, res) => {
     }
 
     // Fetch user data
-    const user = await UserModel.findById(updated.ArticleUserID)
-      .select('UserName')
-      .lean();
+    const user = await UserModel.findById(updated.ArticleUserID).select('UserName').lean();
 
     // Fetch journal data
     const journal = await JournalModel.findOne({ UserID: updated.ArticleUserID })
@@ -265,10 +255,9 @@ const updateArticleInternal = async (req, res) => {
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ArticleCategory),
         ArticleUserName: user?.UserName,
         ArticleJournalDesc: journal?.JournalDesc,
-        ArticleJournalBanner: journal?.JournalBanner
-      }
+        ArticleJournalBanner: journal?.JournalBanner,
+      },
     });
-
   } catch (err) {
     console.error('Update failed:', err);
     return res.status(500).json({ error: 'Failed to update article' });
@@ -308,5 +297,5 @@ module.exports = {
   getArticleChunk,
   putArticle,
   patchArticle,
-  deleteArticle
+  deleteArticle,
 };

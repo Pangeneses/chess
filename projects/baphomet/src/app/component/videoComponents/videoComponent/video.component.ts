@@ -11,8 +11,8 @@ import { VideoDataService } from '@kwe/service/videoDataService/video.data.servi
 
 import { environment } from '@kwe/environments/environment';
 
-import { Video } from '@kwe/types/videoTypes/video.types';
-import { VideoFilters } from '@kwe/types/videoTypes/video.types';
+import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
+import { Video, VideoFilters } from '@kwe/types/videoTypes/video.types';
 
 @Component({
   selector: 'app-component-video',
@@ -59,13 +59,19 @@ export class VideoComponent implements OnInit {
     });
   }
 
-  onFiltersChanged(filters: VideoFilters): void {
-    const videoFilters = {
-      VideoCategory: filters.VideoCategory,
-      VideoHashtags: filters?.VideoHashtag,
-      VideoUserID: filters?.VideoUserID,
-      VideoFrom: filters?.VideoFrom,
-      VideoTo: filters?.VideoTo,
+  onFiltersChanged(filters: {
+    FilterUserID?: string;
+    FilterCategory?: EnumCategory;
+    FilterHashtag?: string[];
+    FilterFrom?: string;
+    FilterTo?: string;
+  }): void {
+    const videoFilters: Partial<VideoFilters> = {
+      VideoCategory: filters.FilterCategory,
+      VideoHashtag: filters.FilterHashtag,
+      VideoUserID: filters.FilterUserID,
+      VideoFrom: filters.FilterFrom,
+      VideoTo: filters.FilterTo,
     };
 
     const key = JSON.stringify(videoFilters);

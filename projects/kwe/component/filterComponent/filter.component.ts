@@ -21,7 +21,7 @@ export class FilterComponent implements OnInit {
 
   @Output() filtersChanged = new EventEmitter<{
     FilterCategory?: EnumCategory;
-    FilterHashtags?: string[];
+    FilterHashtag?: string[];
     FilterUserID?: string;
     FilterFrom?: string;
     FilterTo?: string;
@@ -110,7 +110,7 @@ export class FilterComponent implements OnInit {
 
       this.filtersChanged.emit({
         FilterCategory: this.selectedCategory !== EnumCategory.Unspecified ? this.selectedCategory : undefined,
-        FilterHashtags: tagList.length > 0 ? tagList : undefined,
+        FilterHashtag: tagList.length > 0 ? tagList : undefined,
         FilterUserID: this.selectedUser || undefined,
         FilterFrom,
         FilterTo

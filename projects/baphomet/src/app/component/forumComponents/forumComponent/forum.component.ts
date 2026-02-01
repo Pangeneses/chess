@@ -27,7 +27,6 @@ import { Thread } from '@kwe/types/threadTypes/thread.types';
   styleUrl: './forum.component.scss',
 })
 export class ForumComponent {
-
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
   threadChunk: Thread[] = [];
@@ -40,7 +39,7 @@ export class ForumComponent {
     private router: Router,
     private threadService: ThreadService,
   ) {
-    this.threadService.stream$.subscribe(list => {
+    this.threadService.stream$.subscribe((list) => {
       this.threadChunk = list;
     });
   }
@@ -64,11 +63,10 @@ export class ForumComponent {
   onFiltersChanged(filters: {
     FilterUserID?: string;
     FilterCategory?: EnumCategory;
-    FilterHashtags?: string[];
+    FilterHashtag?: string[];
     FilterFrom?: string;
     FilterTo?: string;
   }): void {
-
     const key = JSON.stringify(filters);
     this.hasMore = true;
 
@@ -86,34 +84,31 @@ export class ForumComponent {
     this.fetch(this.firstCursor, undefined, 'up');
   }
 
-  private fetch(
-    cursor?: string,
-    filters?: any,
-    direction?: 'up' | 'down'
-  ): void {
-
+  private fetch(cursor?: string, filters?: any, direction?: 'up' | 'down'): void {
     this.isLoading = true;
 
-    this.threadService.fetchChunk({
-      limit: this.limit,
-      cursor,
-      direction,
-      filters,
-    }).subscribe({
-      next: hasMore => {
-        this.hasMore = hasMore;
-        this.isLoading = false;
-      },
-      error: err => {
-        console.error('Thread fetch failed:', err);
-        this.isLoading = false;
-        this.hasMore = false;
-      }
-    });
+    this.threadService
+      .fetchChunk({
+        limit: this.limit,
+        cursor,
+        direction,
+        filters,
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.hasMore = hasMore;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.error('Thread fetch failed:', err);
+          this.isLoading = false;
+          this.hasMore = false;
+        },
+      });
   }
 
   readThread(threadID: string): void {
-    const thread = this.threadChunk.find(t => t.ThreadID === threadID);
+    const thread = this.threadChunk.find((t) => t.ThreadID === threadID);
     if (thread) {
       this.router.navigate(['/thread'], { state: { thread } });
     }

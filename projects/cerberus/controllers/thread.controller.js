@@ -22,7 +22,7 @@ const newThread = async (req, res) => {
       ThreadAccess,
       ThreadCategory,
       ThreadHashtags,
-      ThreadVisibility
+      ThreadVisibility,
     } = req.body;
 
     if (!mongoose.Types.ObjectId.isValid(ThreadUserID)) {
@@ -51,7 +51,7 @@ const newThread = async (req, res) => {
 
     if (charCount < 100 || charCount > 3000) {
       return res.status(400).json({
-        error: 'ThreadPost must be 100–3000 characters.'
+        error: 'ThreadPost must be 100–3000 characters.',
       });
     }
 
@@ -61,7 +61,7 @@ const newThread = async (req, res) => {
       PostDate: ThreadDate || Date.now(),
       PostToPost: null,
       PostToThread: null,
-      PostVisibility: true
+      PostVisibility: true,
     }).save();
 
     const thread = await new ThreadModel({
@@ -72,7 +72,7 @@ const newThread = async (req, res) => {
       ThreadCategory: cleanedCategory,
       ThreadHashtags,
       ThreadPosts: [post._id],
-      ThreadVisibility: ThreadVisibility ?? true
+      ThreadVisibility: ThreadVisibility ?? true,
     }).save();
 
     post.PostToThread = thread._id;
@@ -83,10 +83,9 @@ const newThread = async (req, res) => {
       Thread: {
         ...thread.toObject(),
         ThreadID: thread._id.toString(),
-        ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory)
-      }
+        ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory),
+      },
     });
-
   } catch (err) {
     console.error('Create thread failed:', err);
     return res.status(500).json({ error: 'Internal server error' });
@@ -114,10 +113,9 @@ const getThread = async (req, res) => {
       Thread: {
         ...thread,
         ThreadID: thread._id.toString(),
-        ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory)
-      }
+        ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory),
+      },
     });
-
   } catch (err) {
     console.error('Fetch thread failed:', err);
     return res.status(500).json({ error: 'Failed to fetch thread' });
@@ -135,9 +133,9 @@ const getThreadChunk = async (req, res) => {
       direction = 'down',
       FilterUserID,
       FilterCategory,
-      FilterHashtags,
+      FilterHashtag,
       FilterFrom,
-      FilterTo
+      FilterTo,
     } = req.query;
 
     const filter = {};
@@ -150,18 +148,18 @@ const getThreadChunk = async (req, res) => {
       filter.ThreadCategory = FilterCategory.replace(/[\s_]/g, '');
     }
 
-    if (typeof FilterHashtags === 'string') {
-      FilterHashtags = [FilterHashtags];
+    if (typeof FilterHashtag === 'string') {
+      FilterHashtag = [FilterHashtag];
     }
 
-    if (Array.isArray(FilterHashtags) && FilterHashtags.length) {
-      filter.ThreadHashtags = { $in: FilterHashtags };
+    if (Array.isArray(FilterHashtag) && FilterHashtag.length) {
+      filter.ThreadHashtags = { $in: FilterHashtag };
     }
 
     if (FilterFrom && FilterTo) {
       filter.ThreadDate = {
         $gte: new Date(FilterFrom),
-        $lte: new Date(FilterTo)
+        $lte: new Date(FilterTo),
       };
     }
 
@@ -170,7 +168,7 @@ const getThreadChunk = async (req, res) => {
 
     if (lastID && mongoose.Types.ObjectId.isValid(lastID)) {
       filter._id = {
-        [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID)
+        [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID),
       };
     }
 
@@ -180,7 +178,7 @@ const getThreadChunk = async (req, res) => {
       .lean();
 
     const formatted = await Promise.all(
-      threads.map(async t => {
+      threads.map(async (t) => {
         const firstPostID = t.ThreadPosts?.[0];
 
         let post = null;
@@ -189,9 +187,7 @@ const getThreadChunk = async (req, res) => {
         if (firstPostID) {
           post = await PostModel.findById(firstPostID).lean();
           if (post?.PostUserID) {
-            user = await UserModel.findById(post.PostUserID)
-              .select('UserName Avatar')
-              .lean();
+            user = await UserModel.findById(post.PostUserID).select('UserName Avatar').lean();
           }
         }
 
@@ -202,13 +198,12 @@ const getThreadChunk = async (req, res) => {
           ThreadBody: post?.PostBody ?? '',
           ThreadUserID: post?.PostUserID?.toString(),
           ThreadUserName: user?.UserName ?? 'Unknown',
-          ThreadUserAvatar: user?.Avatar ?? null
+          ThreadUserAvatar: user?.Avatar ?? null,
         };
-      })
+      }),
     );
 
     return res.status(200).json({ Threads: formatted });
-
   } catch (err) {
     console.error('Thread chunk failed:', err);
     return res.status(500).json({ error: 'Failed to fetch thread chunk' });
@@ -218,5 +213,5 @@ const getThreadChunk = async (req, res) => {
 module.exports = {
   newThread,
   getThread,
-  getThreadChunk
+  getThreadChunk,
 };

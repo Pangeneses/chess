@@ -10,7 +10,7 @@ import { ArticleService } from '@kwe/service/articleService/article.service';
 
 import { environment } from '@kwe/environments/environment';
 
-import { ArticleExtended } from '@kwe/types/articleTypes/article.types'
+import { ArticleExtended } from '@kwe/types/articleTypes/article.types';
 import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
 
 @Component({
@@ -27,7 +27,6 @@ import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
   styleUrl: './repository.component.scss',
 })
 export class RepositoryComponent implements OnInit {
-
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   articleChunk: ArticleExtended[] = [];
@@ -42,15 +41,11 @@ export class RepositoryComponent implements OnInit {
   ) {}
 
   get lastCursor(): string | undefined {
-    return this.articleChunk.length
-      ? (this.articleChunk.at(-1) as any)?._id
-      : undefined;
+    return this.articleChunk.length ? (this.articleChunk.at(-1) as any)?._id : undefined;
   }
 
   get firstCursor(): string | undefined {
-    return this.articleChunk.length
-      ? (this.articleChunk.at(0) as any)?._id
-      : undefined;
+    return this.articleChunk.length ? (this.articleChunk.at(0) as any)?._id : undefined;
   }
 
   articleTrackFN(_: number, article: ArticleExtended): string {
@@ -62,58 +57,63 @@ export class RepositoryComponent implements OnInit {
   onFiltersChanged(filters: {
     FilterUserID?: string;
     FilterCategory?: EnumCategory;
-    FilterHashtags?: string[];
+    FilterHashtag?: string[];
     FilterFrom?: string;
     FilterTo?: string;
   }): void {
-
     this.articleService.clearArticles();
 
-    this.articleService.fetchArticleChunk({
-      limit: this.limit,
-      lastID: undefined,
-      ...filters,
-    }).subscribe({
-      next: (hasMore) => {
-        this.articleChunk = this.articleService.getCurrentArticles();
-        this.hasMoreDown = hasMore;
-      },
-      error: (err) => {
-        console.error('Filter fetch failed:', err);
-      },
-    });
+    this.articleService
+      .fetchArticleChunk({
+        limit: this.limit,
+        lastID: undefined,
+        ...filters,
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.articleChunk = this.articleService.getCurrentArticles();
+          this.hasMoreDown = hasMore;
+        },
+        error: (err) => {
+          console.error('Filter fetch failed:', err);
+        },
+      });
   }
 
   loadOlder(): void {
     if (!this.hasMoreDown) return;
 
-    this.articleService.fetchArticleChunk({
-      limit: this.limit,
-      lastID: this.lastCursor,
-      direction: 'down',
-    }).subscribe({
-      next: (hasMore) => {
-        this.articleChunk = this.articleService.getCurrentArticles();
-        this.hasMoreDown = hasMore;
-      },
-      error: (err) => console.error(err),
-    });
+    this.articleService
+      .fetchArticleChunk({
+        limit: this.limit,
+        lastID: this.lastCursor,
+        direction: 'down',
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.articleChunk = this.articleService.getCurrentArticles();
+          this.hasMoreDown = hasMore;
+        },
+        error: (err) => console.error(err),
+      });
   }
 
   loadNewer(): void {
     if (!this.hasMoreUp) return;
 
-    this.articleService.fetchArticleChunk({
-      limit: this.limit,
-      lastID: this.firstCursor,
-      direction: 'up',
-    }).subscribe({
-      next: (hasMore) => {
-        this.articleChunk = this.articleService.getCurrentArticles();
-        this.hasMoreUp = hasMore;
-      },
-      error: (err) => console.error(err),
-    });
+    this.articleService
+      .fetchArticleChunk({
+        limit: this.limit,
+        lastID: this.firstCursor,
+        direction: 'up',
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.articleChunk = this.articleService.getCurrentArticles();
+          this.hasMoreUp = hasMore;
+        },
+        error: (err) => console.error(err),
+      });
   }
 
   loadMore(): void {
