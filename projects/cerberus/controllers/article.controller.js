@@ -6,7 +6,7 @@ const sanitizers = require('../services/sanitizer.service');
 
 const UserModel = require('../models/user.model');
 
-const JournalModel = require('../models/journal.models');
+const JournalModel = require('../models/journal.model');
 
 const he = require('he');
 
