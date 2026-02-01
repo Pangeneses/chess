@@ -11,7 +11,7 @@ import { VideoDataService } from '@kwe/service/videoDataService/video.data.servi
 
 import { environment } from '@kwe/environments/environment';
 
-import { EnumCategory } from "@kwe/types/enumTypes/enum.types";
+import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-record',
@@ -27,7 +27,6 @@ import { EnumCategory } from "@kwe/types/enumTypes/enum.types";
   styleUrl: './record.component.scss',
 })
 export class RecordComponent implements OnInit {
-
   readonly VIDEO_REPO = environment.endpoints.cerberus.public;
 
   CurrentUser: any = null;
@@ -43,7 +42,7 @@ export class RecordComponent implements OnInit {
   constructor(
     private router: Router,
     private userService: UserService,
-    private videoDataService: VideoDataService
+    private videoDataService: VideoDataService,
   ) {}
 
   ngOnInit(): void {
@@ -89,7 +88,7 @@ export class RecordComponent implements OnInit {
     this.hashtagInput = cleaned
       .split(/\s+/)
       .filter(Boolean)
-      .map(tag => tag.startsWith('#') ? tag : '#' + tag)
+      .map((tag) => (tag.startsWith('#') ? tag : '#' + tag))
       .join(' ');
   }
 
@@ -110,8 +109,8 @@ export class RecordComponent implements OnInit {
 
     return raw
       .split(/[\s,]+/)
-      .map(tag => tag.trim())
-      .filter(tag => /^#[A-Za-z0-9]{1,29}$/.test(tag))
+      .map((tag) => tag.trim())
+      .filter((tag) => /^#[A-Za-z0-9]{1,29}$/.test(tag))
       .slice(0, 5);
   }
 
@@ -149,7 +148,12 @@ export class RecordComponent implements OnInit {
       VideoVisibility: true,
     };
 
-    this.videoDataService.createVideo(this.videoDataService.formBuilder().patchValue(videoData), this.videoFile).subscribe({
+    // Create form and patch values
+    const videoForm = this.videoDataService.formBuilder();
+    videoForm.patchValue(videoData);
+
+    // Now pass the form
+    this.videoDataService.createVideo(videoForm, this.videoFile).subscribe({
       next: () => {
         alert('Video uploaded!');
         this.router.navigate(['/video']);
@@ -164,9 +168,9 @@ export class RecordComponent implements OnInit {
             console.error('Validation details:', err.error.details);
             alert(
               'Validation failed:\n' +
-              Object.entries(err.error.details)
-                .map(([field, info]: any) => `${field}: ${info.message || JSON.stringify(info)}`)
-                .join('\n')
+                Object.entries(err.error.details)
+                  .map(([field, info]: any) => `${field}: ${info.message || JSON.stringify(info)}`)
+                  .join('\n'),
             );
           } else {
             alert('Upload failed: ' + (err.error.error || 'Unknown server error.'));
