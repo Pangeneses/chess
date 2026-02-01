@@ -187,7 +187,7 @@ const getArticleChunk = async (req, res) => {
     console.log(article);
 
     return res.status(200).json({
-      Article: article.map((a) => ({
+      Articles: article.map((a) => ({
         ...a,
         ArticleID: a._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),
