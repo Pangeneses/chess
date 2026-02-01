@@ -83,7 +83,7 @@ export class UsersService {
 
   /* ---------- chunk fetch ---------- */
 
-  getUserssChunk(
+  getUsersChunk(
     regex: string,
     cursor: string | null,
     direction: 'up' | 'down'

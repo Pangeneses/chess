@@ -65,7 +65,7 @@ export class UsersComponent implements OnDestroy {
     this.fetching = true;
 
     this.usersService
-      .getLoginsChunk(this.userRegex, this.scrollCursor, this.scrollDirection)
+      .getUsersChunk(this.userRegex, this.scrollCursor, this.scrollDirection)
       .subscribe({
         next: (users) => {
 
