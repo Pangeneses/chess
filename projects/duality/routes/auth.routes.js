@@ -1,11 +1,13 @@
 
-const usersRoutes = require('./users.routes');
-const imageRoutes = require('./images.routes');
+const usersRoutes = require('./user.routes');
 
 async function authRoutes(fastify, opts) {
   
+  fastify.get('/', async () => {
+    return { message: 'Auth root' };
+  });
+
   fastify.register(usersRoutes,   { prefix: '/users' });
-  fastify.register(imageRoutes,  { prefix: '/images' });
 
 }
 

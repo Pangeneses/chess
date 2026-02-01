@@ -1,0 +1,31 @@
+<div class="filter-container">
+
+  <div class="filter-card">
+
+    <select class="filter-category" [(ngModel)]="selectedCategory" (change)="fetchThreads()">
+      @for (category of categoryOptions; track categoryTrackFN($index, category)) {
+        <option [value]="category.value">
+          {{ category.label }}
+        </option>
+      } @empty {
+        <option disabled>Unspecified</option>
+      }
+    </select>
+
+    <input
+      class="filter-hashtags"
+      type="text"
+      [(ngModel)]="hashtags"
+      (input)="formatHashtags()"
+      placeholder="#hashtags"
+    />
+
+    <app-component-users
+      class="filter-user-selection"
+      (userSelected)="onSelectedUserChange($event)"
+    />
+  </div>
+
+  <app-component-calendar class="filter-calendar" (blurDateRange)="onDateRangeUpdate($event)" />
+  
+</div>

@@ -1,0 +1,77 @@
+<!-- vnew.component.html -->
+<div class="vnew-container">
+
+  <app-component-header class="vnew-header"></app-component-header>
+
+  <div class="vnew-card">
+
+    <div class="vnew-confirm">
+
+      <div class="vnew-confirm-accept" (click)="submitVideo()">
+        <img src="/icons/save.svg" alt="Save" />
+      </div>
+
+      <div class="vnew-confirm-reject" [routerLink]="['/video']" routerLinkActive="active">
+        <img src="/icons/x.svg" alt="X" />
+      </div>
+
+    </div>
+
+    <div class="vnew-performer-info">
+
+      <div class="vnew-video-preview">
+        @if(videoPreviewURL) {
+        <video [src]="videoPreviewURL" controls></video>
+        } @else {
+        <div class="vnew-no-video">No video selected</div>
+        }
+      </div>
+
+      <div class="vnew-details">
+
+        <div class="vnew-details-performer">
+          <p>Performer: {{ CurrentPerformer?.PerformerTag }}</p>
+          <p>Date: {{ today | date: 'longDate' }}</p>
+          <p>Bio: {{ CurrentPerformer?.PerformerBio }}</p>
+        </div>
+
+        <!-- Category Dropdown -->
+        <select class="vnew-category" [(ngModel)]="selectedCategory">
+          @for (cat of categoryOptions; track categoryTrackFN($index, cat)) {
+          <option [value]="cat.value">
+            {{ cat.label }}
+          </option>
+          }
+        </select>
+
+        <!-- Access Tier Dropdown -->
+        <select class="vnew-access-tier" [(ngModel)]="selectedAccessTier">
+          @for (tier of accessTierOptions; track accessTierTrackFN($index, tier)) {
+          <option [value]="tier.value">
+            {{ tier.label }}
+          </option>
+          }
+        </select>
+
+        <input type="text" class="vnew-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
+          (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
+      </div>
+
+    </div>
+
+    <div class="vnew-content">
+
+      <input type="file" accept="video/*" (change)="onVideoFileSelected($event)" class="vnew-file-input" />
+
+      <textarea class="vnew-title" placeholder="VIDEO TITLE" [(ngModel)]="videoTitle"></textarea>
+
+      <textarea class="vnew-description" placeholder="Video description (optional)"
+        [(ngModel)]="videoDescription"></textarea>
+
+    </div>
+
+  </div>
+
+  <app-component-footer class="vnew-footer"></app-component-footer>
+
+</div>

@@ -52,7 +52,7 @@ export class HeaderComponent implements OnInit {
 
   onNavigate001(): void {
 
-    this.router.navigate(['/findex']);
+    this.router.navigate(['/forum']);
 
     this.isHome = false;
 
@@ -60,7 +60,7 @@ export class HeaderComponent implements OnInit {
 
   onNavigate002(): void {
 
-    this.router.navigate(['/aindex']);
+    this.router.navigate(['/repository']);
 
     this.isHome = false;
 

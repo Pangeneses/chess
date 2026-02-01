@@ -5,7 +5,7 @@ import { PhoneNumberUtil, PhoneNumberFormat, PhoneNumberType, AsYouTypeFormatter
 import twemoji from 'twemoji';
 
 @Component({
-  selector: 'lib-component-phone',
+  selector: 'app-component-phone',
   imports: [CommonModule],
   templateUrl: './phone.component.html',
   styleUrls: ['./phone.component.scss']

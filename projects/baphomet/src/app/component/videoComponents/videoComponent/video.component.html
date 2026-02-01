@@ -1,0 +1,63 @@
+<div class="video-container">
+
+  <app-component-header class="video-header"></app-component-header>
+
+  <app-component-filter class="video-nav" (filtersChanged)="onFiltersChanged($event)" />
+
+  <div class="video-list-card">
+
+    <div class="video-list-new" [routerLink]="['/vnew']" routerLinkActive="active">
+      <img src="/icons/video-plus.svg" alt="New Video" />
+    </div>
+
+    <div class="video-listed-container">
+
+      @for (video of videoChunk; track videoTrackFN($index, video)) {
+
+      <div class="video-video-card" (click)="watchVideo(video.VideoID)">
+
+        <div class="video-thumbnail">
+          @if(video.VideoFile){
+          <video [src]="VIDEO_REPO + video.VideoFile" preload="metadata"></video>
+          }
+          @else {
+          <img src="{{VIDEO_REPO}}/thumbnails/default-video.webp" alt="Video Thumbnail" />
+          }
+        </div>
+
+        <div class="video-content">
+
+          <div class="video-title">{{ video.VideoTitle }}</div>
+
+          <div class="video-footer">
+            <div class="video-performer">
+              {{ video.VideoPerformerTag }}
+            </div>
+            <div class="video-date">
+              {{ video.VideoDate.slice(0, 10) }}
+            </div>
+            <div class="video-category">
+              {{ video.VideoCategory }}
+            </div>
+          </div>
+
+          <div class="video-hashtags">
+            {{ video.VideoHashtags.join(' ') }}
+          </div>
+
+        </div>
+
+      </div>
+      } @empty {
+      <div class="video-card">
+        <div class="video-title">No videos found.</div>
+      </div>
+      }
+
+    </div>
+
+  </div>
+
+  <app-component-footer class="video-footer"></app-component-footer>
+
+</div>

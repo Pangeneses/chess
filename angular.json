@@ -7,6 +7,121 @@
   },
   "newProjectRoot": "projects",
   "projects": {
+    "pangeneses": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/pangeneses",
+      "sourceRoot": "projects/pangeneses/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "/srv/pangeneses/client",
+            "browser": "projects/pangeneses/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/pangeneses/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/pangeneses/public",
+                "output": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/kwe/public/icons",
+                "output": "icons"
+              }
+            ],
+            "styles": [
+              "projects/pangeneses/src/styles.scss"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/kwe/environments/environment.ts",
+                  "with": "projects/kwe/environments/environment.prod.ts"
+                }
+              ],
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10MB",
+                  "maximumError": "10MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 6001,
+            "host": "0.0.0.0",
+            "open": false
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "pangeneses:build:production"
+            },
+            "development": {
+              "buildTarget": "pangeneses:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/pangeneses/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/hv4d/public",
+                "output": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/kwe/public/icons",
+                "output": "icons"
+              }
+            ],
+            "styles": [
+              "projects/hv4d/src/styles.scss"
+            ]
+          }
+        }
+      }
+    },
     "hv4d": {
       "projectType": "application",
       "schematics": {
@@ -77,7 +192,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4200,
+            "port": 6002,
             "host": "0.0.0.0",
             "open": false
           },
@@ -117,6 +232,121 @@
             ],
             "styles": [
               "projects/hv4d/src/styles.scss"
+            ]
+          }
+        }
+      }
+    },
+    "baphomet": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/baphomet",
+      "sourceRoot": "projects/baphomet/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "/srv/baphomet/client",
+            "browser": "projects/baphomet/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/baphomet/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/baphomet/public",
+                "output": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/kwe/public/icons",
+                "output": "icons"
+              }
+            ],
+            "styles": [
+              "projects/baphomet/src/styles.scss"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/kwe/environments/environment.ts",
+                  "with": "projects/kwe/environments/environment.prod.ts"
+                }
+              ],
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10MB",
+                  "maximumError": "10MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 6003,
+            "host": "0.0.0.0",
+            "open": false
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "baphomet:build:production"
+            },
+            "development": {
+              "buildTarget": "baphomet:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/baphomet/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/baphomet/public",
+                "output": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/kwe/public/icons",
+                "output": "icons"
+              }
+            ],
+            "styles": [
+              "projects/baphomet/src/styles.scss"
             ]
           }
         }
@@ -192,7 +422,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4300,
+            "port": 6004,
             "host": "0.0.0.0",
             "open": false
           },
@@ -307,7 +537,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4400,
+            "port": 6005,
             "host": "0.0.0.0",
             "open": false
           },
@@ -347,236 +577,6 @@
             ],
             "styles": [
               "projects/hord/src/styles.scss"
-            ]
-          }
-        }
-      }
-    },
-    "trap": {
-      "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
-      "root": "projects/trap",
-      "sourceRoot": "projects/trap/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:application",
-          "options": {
-            "outputPath": "/srv/trap/client",
-            "browser": "projects/trap/src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
-            "tsConfig": "projects/trap/tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/trap/public",
-                "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/kwe/public/icons",
-                "output": "icons"
-              }
-            ],
-            "styles": [
-              "projects/trap/src/styles.scss"
-            ]
-          },
-          "configurations": {
-            "production": {
-              "fileReplacements": [
-                {
-                  "replace": "projects/kwe/environments/environment.ts",
-                  "with": "projects/kwe/environments/environment.prod.ts"
-                }
-              ],
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "10MB",
-                  "maximumError": "10MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "optimization": false,
-              "extractLicenses": false,
-              "sourceMap": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "options": {
-            "port": 4500,
-            "host": "0.0.0.0",
-            "open": false
-          },
-          "configurations": {
-            "production": {
-              "buildTarget": "trap:build:production"
-            },
-            "development": {
-              "buildTarget": "trap:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular/build:extract-i18n"
-        },
-        "test": {
-          "builder": "@angular/build:karma",
-          "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
-            "tsConfig": "projects/trap/tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/trap/public",
-                "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/kwe/public/icons",
-                "output": "icons"
-              }
-            ],
-            "styles": [
-              "projects/trap/src/styles.scss"
-            ]
-          }
-        }
-      }
-    },
-    "baphomet": {
-      "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
-      "root": "projects/baphomet",
-      "sourceRoot": "projects/baphomet/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:application",
-          "options": {
-            "outputPath": "/srv/baphomet/client",
-            "browser": "projects/baphomet/src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
-            "tsConfig": "projects/baphomet/tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/baphomet/public",
-                "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/kwe/public/icons",
-                "output": "icons"
-              }
-            ],
-            "styles": [
-              "projects/baphomet/src/styles.scss"
-            ]
-          },
-          "configurations": {
-            "production": {
-              "fileReplacements": [
-                {
-                  "replace": "projects/kwe/environments/environment.ts",
-                  "with": "projects/kwe/environments/environment.prod.ts"
-                }
-              ],
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "10MB",
-                  "maximumError": "10MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "optimization": false,
-              "extractLicenses": false,
-              "sourceMap": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "options": {
-            "port": 4300,
-            "host": "0.0.0.0",
-            "open": false
-          },
-          "configurations": {
-            "production": {
-              "buildTarget": "baphomet:build:production"
-            },
-            "development": {
-              "buildTarget": "baphomet:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular/build:extract-i18n"
-        },
-        "test": {
-          "builder": "@angular/build:karma",
-          "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
-            "tsConfig": "projects/baphomet/tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/baphomet/public",
-                "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/kwe/public/icons",
-                "output": "icons"
-              }
-            ],
-            "styles": [
-              "projects/baphomet/src/styles.scss"
             ]
           }
         }

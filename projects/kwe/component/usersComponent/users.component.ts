@@ -3,10 +3,10 @@ import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
 import { UsersService } from '../../service/usersService/users.service';
-import { User } from '../../types/userTypes/user.types'
+import { User } from '../../types/loginTypes/login.types'
 
 @Component({
-  selector: 'lib-component-users',
+  selector: 'app-component-users',
   imports: [FormsModule],
   templateUrl: './users.component.html',
   styleUrls: ['./users.component.scss'],

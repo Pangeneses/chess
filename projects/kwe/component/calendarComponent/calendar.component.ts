@@ -3,7 +3,7 @@ import { Component, Output, EventEmitter, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'lib-component-calendar',
+  selector: 'app-component-calendar',
   standalone: true,
   imports: [CommonModule, DatePipe, FormsModule],
   templateUrl: './calendar.component.html',

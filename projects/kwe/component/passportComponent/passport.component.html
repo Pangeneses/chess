@@ -25,15 +25,15 @@
 
     <div class="passport-card">
 
-        @if (passportForm == PassportForm.Login){ <lib-component-login #formLogin (notify)="onLogin()"></lib-component-login> }
-        @if (passportForm == PassportForm.Forgot){ <lib-component-forgot #formForgot></lib-component-forgot> }
-        @if (passportForm == PassportForm.Profile){ <lib-component-profile #formProfile></lib-component-profile> }
-        @if (passportForm == PassportForm.Journal){ <lib-component-journal #formJournal></lib-component-journal> }
-        @if (passportForm == PassportForm.Wallet){ <lib-component-wallet #formWallet></lib-component-wallet> }
-        @if (passportForm == PassportForm.Settings){ <lib-component-settings #formSettings></lib-component-settings> }
-        @if (passportForm == PassportForm.Users){ <lib-component-users #formUsers></lib-component-users> }
-        @if (passportForm == PassportForm.Contact){ <lib-component-contact #formContact></lib-component-contact> }
-        @if (passportForm == PassportForm.Logout){ <lib-component-logout #formLogout></lib-component-logout> }
+        @if (passportForm == PassportForm.Login){ <app-component-login #formLogin (notify)="onLogin()"></app-component-login> }
+        @if (passportForm == PassportForm.Forgot){ <app-component-forgot #formForgot></app-component-forgot> }
+        @if (passportForm == PassportForm.Profile){ <app-component-profile #formProfile></app-component-profile> }
+        @if (passportForm == PassportForm.Journal){ <app-component-journal #formJournal></app-component-journal> }
+        @if (passportForm == PassportForm.Wallet){ <app-component-wallet #formWallet></app-component-wallet> }
+        @if (passportForm == PassportForm.Settings){ <app-component-settings #formSettings></app-component-settings> }
+        @if (passportForm == PassportForm.Users){ <app-component-users #formUsers></app-component-users> }
+        @if (passportForm == PassportForm.Contact){ <app-component-contact #formContact></app-component-contact> }
+        @if (passportForm == PassportForm.Logout){ <app-component-logout #formLogout></app-component-logout> }
 
     </div>
 

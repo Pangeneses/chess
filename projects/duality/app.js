@@ -1,4 +1,3 @@
-// app.js
 require('dotenv').config();
 
 const Fastify = require('fastify');
@@ -9,10 +8,8 @@ const fastifyStatic = require('@fastify/static');
 const path = require('path');
 const fs = require('fs');
 
-const connectDB = require('./db'); // Add the DB connection
-const routes = require('./routes/auth.routes'); // Ensure your routes are properly registered
+const connectDB = require('./db');
 
-// Initialize Fastify instance
 const app = Fastify({
   logger: true,
   bodyLimit: 1_000_000
@@ -27,11 +24,15 @@ app.register(multipart, {
 app.register(fastifyCors, {
   origin: (origin, cb) => {
     const allowedOrigins = [
-      'http://localhost:4200',
-      'http://localhost:4300',
-      'http://localhost:4400',
+      'http://localhost:6001',
+      'http://localhost:6002',
+      'http://localhost:6003',
+      'http://localhost:6004',
+      'http://localhost:6005',
       'https://pangeneses.com',
+      'https://hv4d.pangeneses.com',
       'https://www.pangeneses.com',
+      'https://baphomet.reddragonsociety.com',
       'https://reddragonsociety.com',
       'https://www.reddragonsociety.com',
       'https://houseofreddragon.com',
@@ -49,41 +50,41 @@ app.register(fastifyCors, {
   credentials: false,
 });
 
-// Ensure avatar directory exists
-const avatarDir = path.join(__dirname, './img');
+const dataDir = path.join(__dirname, './data');
 if (!fs.existsSync(avatarDir)) {
   fs.mkdirSync(avatarDir, { recursive: true });
 }
 
-// Request logging (Optional, Fastify has its built-in logger)
+const avatarDir = path.join(__dirname, './avatar');
+if (!fs.existsSync(avatarDir)) {
+  fs.mkdirSync(avatarDir, { recursive: true });
+}
+
 app.addHook('onRequest', (req, reply, done) => {
   console.log(`${req.method} ${req.url}`);
   done();
 });
 
-// Health check route
 app.get('/', async () => {
   return 'API is running 🚀';
 });
-app.register(require('./routes/auth.routes'),  { prefix: '/auth/v1' });
 
-// Static avatar route
-app.register(fastifyStatic, {
-  root: avatarDir,
-  prefix: '/img/',
-});
+app.register(require('./routes/corp.routes'  ), { prefix: '/corp/v1'     });
+app.register(require('./routes/data.routes'  ), { prefix: '/corp/data'   });
+app.register(require('./routes/auth.routes'  ), { prefix: '/auth'        });
+app.register(require('./routes/avatar.routes'), { prefix: '/auth/avatar' });
 
-// Start the server
-const PORT = process.env.PORT || 8080;
+app.register(fastifyStatic, { root: dataDir,   prefix: '/data/',   });
+app.register(fastifyStatic, { root: avatarDir, prefix: '/avatar/', });
+
+const PORT = process.env.PORT || 50001;
 
 const start = async () => {
   try {
     connectDB();
 
-    // 🔴 wait for all plugins + routes to finish registering
     await app.ready();
 
-    // 🔴 NOW this is truthful
     console.log(app.printRoutes());
 
     await app.listen({ port: PORT, host: '0.0.0.0' });

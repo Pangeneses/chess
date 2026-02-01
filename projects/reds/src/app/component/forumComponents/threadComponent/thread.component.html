@@ -1,0 +1,82 @@
+<div class="thread-container">
+
+    <app-component-header class="thread-header"></app-component-header>
+
+    <div class="thread-card">
+
+        @if(!isNewReply) {
+
+        <div class="thread-nav">
+
+            <div class="thread-new" (click)="takeNewReply()">
+                <img src="/icons/save.svg" alt="Save" />
+            </div>
+
+            <div class="thread-close" [routerLink]="['/forum']" routerLinkActive="active">
+                <img src="/icons/x.svg" alt="X" />
+            </div>
+
+        </div>
+
+        }
+
+        @if(isNewReply) {
+
+        <div class="thread-nav">
+
+            <div class="thread-new" (click)="onNewReply()">
+                <img src="/icons/save.svg" alt="Save" />
+            </div>
+
+            <div class="thread-close" (click)="onDiscardReply()">
+                <img src="/icons/trash.svg" alt="Trash" />
+            </div>
+
+        </div>
+
+        }
+
+        <div class="thread-posts">
+
+            <div class="thread-title">{{thread.ThreadTitle}}</div>
+
+            <div class="thread-thread">
+
+                @for (post of this.posts; track postTrackFN($index, post)) {
+
+                <div class="thread-reply-card">
+
+                    <div class="thread-post">
+
+                        <div class="thread-reply" [innerHTML]="CleanNBSP(post.PostBody)"></div>
+
+                        <div class="thread-details">
+                            <div class="thread-username">{{post.PostUserName}}</div>
+                            <div class="thread-post-date">{{ post.PostDate | date:'medium' }}</div>
+                        </div>
+
+                    </div>
+
+                    <div class="thread-avatar">
+                        <img src="{{AVATAR_REPO}}/{{post.PostUserAvatar}}" alt="Thread Image" />
+                    </div>
+
+                </div>
+
+                }
+
+                @if(isNewReply) {
+
+                <app-component-reply class="thread-reply" [CurrentThread]="thread" (closeReply)="onNewReply()" />
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <app-component-footer class="thread-footer"></app-component-footer>
+
+</div>

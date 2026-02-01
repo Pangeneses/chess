@@ -2,14 +2,10 @@ import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { PassportComponent } from '@kwe/component/passportComponent/passport.component';
+import { PassportComponent, PassportForm } from '@kwe/component/passportComponent/passport.component';
 
 import { BaphometStateResetService } from './services/baphometStateResetService/baphomet.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
-
-import { PassportForm } from '@kwe/component/passportComponent/passport.component';
-
-import { environment } from '@kwe/environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -39,8 +35,6 @@ export class AppComponent implements AfterViewInit {
     private router: Router,
     private cdr: ChangeDetectorRef
   ) { }
-
-  landingSrc: string = environment.endpoints.reds.public + '/Debug.mp4';
 
   ngAfterViewInit(): void {
     this.baphometStateResetService.reset();
@@ -90,7 +84,7 @@ export class AppComponent implements AfterViewInit {
     this.isVerify = false;
     this.isLogin = false;
     this.isLoaded = true;
-    this.router.navigate(['/videos']);
+    this.router.navigate(['/forums']);
     this.cdr.detectChanges();
   }
 

@@ -1,0 +1,148 @@
+.engage-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.engage-header {
+  position: absolute;
+  top: 0%;
+  height: 30%;
+  left: 0%;
+  width: 100%;
+}
+
+.engage-card {
+  position: absolute;
+  top: 30%;
+  height: 62%;
+  left: 10%;
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  background-color: #544380;
+  border: 3px solid #544380;
+}
+
+.engage-confirm {
+  position: relative;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 2%;
+}
+
+.engage-confirm img {
+  width: 95%;
+}
+
+.engage-confirm-accept, 
+.engage-confirm-reject {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.engage-thread-info {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 2%;
+  width: 25%;
+}
+
+.engage-detail-split {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+}
+
+.engage-image {
+  flex: 1;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.engage-details {
+  flex: 0 0 40%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.engage-details p {
+  flex: 0 0 1.5em;
+  font-size: 1em;
+  padding: 0.2em;
+  text-wrap: wrap;
+}
+
+.engage-access,
+.engage-category,
+.engage-hashtags {
+  flex: 0 0 20%;
+  width: 100%;
+  font-size: 1em;
+  border: 2px solid #544380;
+}
+
+.engage-content {
+  position: absolute;
+  top: 0;
+  left: 27%;
+  width: 73%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 0.2em;
+  border: 2px solid #544380;
+}
+
+.engage-title {
+  flex: 0 0 8%;
+  font-size: 1.2em;
+  padding: 0.2em;
+  padding-left: 0.45em;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.engage-title::placeholder {
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+}
+
+.engage-footer {
+  position: absolute;
+  bottom: 0%;
+  height: 5%;
+  left: 0%;
+  width: 100%;
+}

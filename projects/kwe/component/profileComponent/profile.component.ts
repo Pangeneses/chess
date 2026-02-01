@@ -10,7 +10,7 @@ import { PhoneComponent } from '../phoneComponent/phone.component';
 import { environment } from '../../../kwe/environments/environment';
 
 @Component({
-  selector: 'lib-component-profile',
+  selector: 'app-component-profile',
   imports: [
     CommonModule,
     ReactiveFormsModule,

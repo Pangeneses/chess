@@ -2,7 +2,7 @@ import { Component, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'lib-component-logout',
+  selector: 'app-component-logout',
   imports: [],
   templateUrl: './logout.component.html',
   styleUrl: './logout.component.scss',

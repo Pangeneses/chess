@@ -1,7 +1,7 @@
 import { Component, Output, ViewChild, ElementRef, EventEmitter } from '@angular/core';
 
 @Component({
-  selector: 'lib-component-contact',
+  selector: 'app-component-contact',
   imports: [],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',

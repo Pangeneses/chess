@@ -2,7 +2,7 @@ import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { SplashComponent } from './component/splashComponent/splash.component';
+import { SplashComponent } from './component/siteComponents/splashComponent/splash.component';
 import { PassportComponent } from '@kwe/component/passportComponent/passport.component';
 
 import { RedsStateResetService } from './services/redsStateResetService/reds.state.reset.service';

@@ -7,7 +7,7 @@ import { UserService } from '../userService/user.service';
 import { environment } from '../../environments/environment';
 
 import { AuthError, AuthErrorCode } from '../../types/authTypes/auth.types';
-import { LoginResponse } from '../../types/loginTypes/login.types'
+import { LoginResponse } from '../../types/uTypes/user.types'
 
 
 @Injectable({ providedIn: 'root' })

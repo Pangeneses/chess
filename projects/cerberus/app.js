@@ -4,22 +4,29 @@ const express = require('express');
 const cors = require("cors");
 const connectDB = require('./db');
 
-const routes = require('./routes');
-const imageRoutes = require('./routes/images.routes');
+const fs = require('fs');
+const path = require('path');
+
+const apiRoutes = require('./routes/api.routes');
+const publicRoutes = require('./routes/public.routes');
 
 const app = express();
 
 app.use(cors({
   origin: [
-    'http://localhost:4200',
-    'http://localhost:4300',
-    'http://localhost:4400',
-    'https://pangeneses.com',
-    'https://www.pangeneses.com',
-    'https://reddragonsociety.com', 
-    'https://www.reddragonsociety.com',
-    'https://houseofreddragon.com',
-    'https://www.houseofreddragon.com',
+      'http://localhost:6001',
+      'http://localhost:6002',
+      'http://localhost:6003',
+      'http://localhost:6004',
+      'http://localhost:6005',
+      'https://pangeneses.com',
+      'https://hv4d.pangeneses.com',
+      'https://www.pangeneses.com',
+      'https://baphomet.reddragonsociety.com',
+      'https://reddragonsociety.com',
+      'https://www.reddragonsociety.com',
+      'https://houseofreddragon.com',
+      'https://www.houseofreddragon.com',
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
@@ -30,12 +37,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json({ limit: '1mb' }));
 
-const fs = require('fs');
-const path = require('path');
-
-const assetsDir = path.join(__dirname, './assets');
-if (!fs.existsSync(assetsDir)) {
-  fs.mkdirSync(assetsDir, { recursive: true });
+const publicDir = path.join(__dirname, './public');
+if (!fs.existsSync(publicDir)) {
+  fs.mkdirSync(publicDir, { recursive: true });
 }
 
 app.use((req, res, next) => {
@@ -47,12 +51,12 @@ app.get('/', (req, res) => {
   res.send('API is running 🚀');
 });
 
-app.use('/api/v1', routes);
-app.use('/api/assets', imageRoutes);
+app.use('/api/v1', apiRoutes);
+app.use('/api/public', publicRoutes);
 
-app.use('/assets', express.static('assets'));
+app.use('/public', express.static('public'));
 
-const PORT = process.env.PORT || 8090;
+const PORT = process.env.PORT || 500002;
 
 connectDB();
 

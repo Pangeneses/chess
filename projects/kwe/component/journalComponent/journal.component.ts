@@ -7,7 +7,7 @@ import { JournalBannerService } from '../../../kwe/service/journalBannerService/
 import { environment } from '../../../kwe/environments/environment';
 
 @Component({
-  selector: 'lib-component-journal',
+  selector: 'app-component-journal',
   imports: [],
   templateUrl: './journal.component.html',
   styleUrl: './journal.component.scss',

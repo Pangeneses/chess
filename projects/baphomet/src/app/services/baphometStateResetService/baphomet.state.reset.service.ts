@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 
 import { AppStateResetService } from '@kwe/service/appStateResetService/app.state.reset.service';
 
-import { ThreadService } from '../threadService/thread.service';
-import { PostService } from '../postService/post.service';
-import { ArticleService } from '../articleService/article.service';
+import { ThreadService } from '@kwe/service/threadService/thread.service';
+import { PostService } from '@kwe/service/postService/post.service';
+import { ArticleService } from '@kwe/service/articleService/article.service';
 
 @Injectable({ providedIn: 'root' })
-export class StrapsStateResetService {
+export class BaphometStateResetService {
 
   constructor(
     private appStateResetService: AppStateResetService,

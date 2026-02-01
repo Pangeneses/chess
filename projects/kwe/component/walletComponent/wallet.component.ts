@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'lib-component-wallet',
+  selector: 'app-component-wallet',
   imports: [],
   templateUrl: './wallet.component.html',
   styleUrl: './wallet.component.scss',

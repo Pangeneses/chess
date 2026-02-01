@@ -1,0 +1,160 @@
+.repository-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.repository-header {
+  position: absolute;
+  top: 0%;
+  height: 30%;
+  left: 0%;
+  width: 100%;
+}
+
+.repository-nav {
+  position: absolute;
+  top: 30%;
+  height: 65%;
+  left: 0%;
+  width: 100%;
+}
+
+.repository-list-card {
+  position: absolute;
+  top: 30%;
+  height: 61%;
+  left: 25%;
+  width: 50%;
+  padding: 0.2em;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15em;
+  background-color: #544380;
+}
+
+.repository-list-new {
+  flex: 0 0 3.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+}
+
+.repository-list-new img {
+  width: 95%;
+}
+
+.repository-listed-container {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  gap: 0.2em;
+  scrollbar-color: #544380 whitesmoke;
+}
+
+.repository-article-card {
+  flex: 1 0 auto;
+  max-height: 11em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+}
+
+.article-content {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.2em;
+  gap: 0.2em;
+  background-color: whitesmoke;
+}
+
+.article-image {
+  flex: 0 0 15.5em;
+  max-height: 11em;
+  min-width: 15.5em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background-color: black;
+}
+
+.article-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.article-title {
+  flex: 1 0 1.4em;
+  font-size: 1.2em;
+  max-height: 3em;
+  min-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  border-bottom: 1px solid black;
+}
+
+.article-body {
+  flex: 0 1 5.6em;
+  font-size: 0.8em;
+  line-height: 1.4em;
+  overflow-y: hidden;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-overflow: ellipsis;
+}
+
+.article-footer {
+  flex: 0 0 0.7em;
+  padding-top: 0.25em;
+  display: flex;
+  flex-direction: row;
+  border-top: 1px solid black;
+}
+
+.article-author {
+  flex: 1;
+  font-size: 0.6em;
+}
+
+.article-date {
+  flex: 1;
+  font-size: 0.6em;
+}
+
+.article-category {
+  flex: 1;
+  font-size: 0.6em;
+}
+
+.article-hashtags {
+  flex: 0 0 0.7em;
+  padding-top: 0.5em;
+  font-size: 0.6em;
+  border-top: 1px solid black;
+}
+
+.repository-footer {
+  position: absolute;
+  bottom: 0%;
+  height: 5%;
+  left: 0%;
+  width: 100%;
+}

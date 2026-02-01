@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'lib-component-settings',
+  selector: 'app-component-settings',
   imports: [],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',

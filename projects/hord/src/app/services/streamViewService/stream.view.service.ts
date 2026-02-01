@@ -3,8 +3,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map, tap, catchError } from 'rxjs/operators';
 
+import { EnumCategory } from "@kwe/types/enumTypes/enum.types";
 import { StreamExtended, StreamResponse } from 'src/app/types/streamTypes/stream.types';
-import { EnumCategory } from 'src/app/types/catagoryTypes/catagory.types';
 
 import { environment } from '@kwe/environments/environment';
 

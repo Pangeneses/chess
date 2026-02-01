@@ -3,10 +3,10 @@ const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
 const VideoSchema = new Schema({
-  VideoPerformerID: {
+  VideoUserID: {
     type: Schema.Types.ObjectId,
-    ref: 'PerformerModel',
-    required: [true, `Video requires PerformerID.`],
+    ref: 'UserModel',
+    required: [true, `Video requires UserID.`],
   },
   VideoTitle: {
     type: String,

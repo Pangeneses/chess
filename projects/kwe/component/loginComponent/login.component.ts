@@ -4,7 +4,7 @@ import { LoginUserService } from '../../service/loginService/login.service';
 import { AuthError, AuthErrorCode } from '../../types/authTypes/auth.types';
 
 @Component({
-  selector: 'lib-component-login',
+  selector: 'app-component-login',
   imports: [CommonModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',

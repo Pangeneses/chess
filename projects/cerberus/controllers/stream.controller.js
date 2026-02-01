@@ -1,0 +1,276 @@
+const mongoose = require('mongoose');
+
+const UserModel = require('../models/user.model');
+const StreamModel = require('../models/stream.model');
+
+const sanitizers = require('../services/sanitizer.service');
+
+/* =========================================================
+   CREATE STREAM
+   ========================================================= */
+const newStream = async (req, res) => {
+  try {
+    const {
+      StreamUserID,
+      StreamTitle,
+      StreamAccessTier,
+      StreamCategory,
+      StreamHashtags,
+      StreamVisibility
+    } = req.body;
+
+    if (!StreamUserID || !mongoose.Types.ObjectId.isValid(StreamUserID)) {
+      return res.status(400).json({ error: 'Invalid User ID.' });
+    }
+
+    const user = await UserModel.findById(StreamUserID)
+      .select('UserTag')
+      .lean();
+
+    if (!user) {
+      return res.status(404).json({ error: 'User not found.' });
+    }
+
+    sanitizers.validateHashtags(StreamHashtags || []);
+
+    const cleanedCategory = StreamCategory.replace(/[\s_]/g, '');
+    sanitizers.validateCategory(cleanedCategory);
+
+    const stream = await new StreamModel({
+      StreamUserID: new mongoose.Types.ObjectId(StreamUserID),
+      StreamTitle,
+      StreamAccessTier,
+      StreamCategory: cleanedCategory,
+      StreamHashtags,
+      StreamVisibility
+    }).save();
+
+    return res.status(201).json({
+      message: 'Stream created',
+      Stream: {
+        ...stream.toObject(),
+        StreamID: stream._id.toString(),
+        StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamCategory),
+        StreamUserTag: user.UserTag,
+      }
+    });
+
+  } catch (err) {
+    console.error('Create stream failed:', err);
+    return res.status(500).json({ error: 'Internal server error' });
+  }
+};
+
+/* =========================================================
+   GET SINGLE STREAM
+   ========================================================= */
+const getStream = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Stream ID' });
+  }
+
+  try {
+    const stream = await StreamModel.findById(id).lean();
+
+    if (!stream) {
+      return res.status(404).json({ error: 'Stream not found' });
+    }
+
+    // Fetch user data
+    const user = await UserModel.findById(stream.StreamUserID)
+      .select('UserTag UserBio UserAvatar')
+      .lean();
+
+    return res.status(200).json({
+      Stream: {
+        ...stream,
+        StreamID: stream._id.toString(),
+        StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamCategory),
+        StreamUserTag: user?.UserTag,
+        StreamUserBio: user?.UserBio,
+        StreamUserAvatar: user?.UserAvatar
+      }
+    });
+
+  } catch (err) {
+    console.error('Fetch stream failed:', err);
+    return res.status(500).json({ error: 'Failed to fetch stream' });
+  }
+};
+
+/* =========================================================
+   GET STREAM CHUNK
+   ========================================================= */
+const getStreamChunk = async (req, res) => {
+  try {
+    let {
+      limit,
+      lastID,
+      direction = 'down',
+      StreamUserID,
+      StreamCategory,
+      StreamHashtags,
+      StreamAccessTier,
+      StreamFrom,
+      StreamTo
+    } = req.query;
+
+    const filter = {};
+
+    if (typeof StreamUserID === 'string' && mongoose.Types.ObjectId.isValid(StreamUserID)) {
+      filter.StreamUserID = new mongoose.Types.ObjectId(StreamUserID);
+    }
+
+    if (typeof StreamCategory === 'string' && StreamCategory.trim() && StreamCategory !== 'Unspecified') {
+      filter.StreamCategory = StreamCategory.replace(/[\s_]/g, '');
+    }
+
+    if (typeof StreamHashtags === 'string') {
+      StreamHashtags = [StreamHashtags];
+    }
+
+    if (Array.isArray(StreamHashtags) && StreamHashtags.length) {
+      filter.StreamHashtags = { $in: StreamHashtags };
+    }
+
+    if (StreamAccessTier !== undefined) {
+      const tier = parseInt(StreamAccessTier);
+      if (!isNaN(tier) && tier >= 0 && tier <= 6) {
+        filter.StreamAccessTier = tier;
+      }
+    }
+
+    if (StreamFrom && StreamTo) {
+      filter.StreamDate = {
+        $gte: new Date(StreamFrom),
+        $lte: new Date(StreamTo)
+      };
+    }
+
+    const chunkLimit = Math.min(parseInt(limit) || 10, 100);
+    const sortOrder = direction === 'up' ? 1 : -1;
+
+    if (lastID && mongoose.Types.ObjectId.isValid(lastID)) {
+      filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
+    }
+
+    const streams = await StreamModel.find(filter)
+      .sort({ _id: sortOrder })
+      .limit(chunkLimit)
+      .lean();
+
+    const userIds = [...new Set(streams.map(s => s.StreamUserID.toString()))];
+
+    const users = await UserModel.find({ _id: { $in: userIds } })
+      .select('UserTag UserBio UserAvatar')
+      .lean();
+
+    const userMap = Object.fromEntries(
+      users.map(p => [p._id.toString(), p])
+    );
+
+    return res.status(200).json({
+      Streams: streams.map(s => ({
+        ...s,
+        StreamID: s._id.toString(),
+        StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(s.StreamCategory),
+        StreamUserTag: userMap[s.StreamUserID.toString()]?.UserTag,
+        StreamUserBio: userMap[s.StreamUserID.toString()]?.UserBio,
+        StreamUserAvatar: userMap[s.StreamUserID.toString()]?.UserAvatar
+      }))
+    });
+
+  } catch (err) {
+    console.error('Chunk fetch failed:', err);
+    return res.status(500).json({ error: 'Failed to fetch stream chunk' });
+  }
+};
+
+/* =========================================================
+   UPDATE / PATCH
+   ========================================================= */
+const updateStreamInternal = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid stream ID' });
+  }
+
+  try {
+    const updates = { ...req.body };
+
+    sanitizers.validateHashtags(updates.StreamHashtags || []);
+
+    if (updates.StreamCategory) {
+      sanitizers.validateCategory(updates.StreamCategory);
+    }
+
+    const updated = await StreamModel.findByIdAndUpdate(id, updates, {
+      new: true,
+      runValidators: true
+    });
+
+    if (!updated) {
+      return res.status(404).json({ error: 'Stream not found' });
+    }
+
+    // Fetch user data
+    const user = await UserModel.findById(updated.StreamUserID)
+      .select('UserTag UserBio UserAvatar')
+      .lean();
+
+    return res.status(200).json({
+      message: 'Stream updated',
+      Stream: {
+        ...updated.toObject(),
+        StreamID: updated._id.toString(),
+        StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.StreamCategory),
+        StreamUserTag: user?.UserTag,
+        StreamUserBio: user?.UserBio,
+        StreamUserAvatar: user?.UserAvatar
+      }
+    });
+
+  } catch (err) {
+    console.error('Update failed:', err);
+    return res.status(500).json({ error: 'Failed to update stream' });
+  }
+};
+
+const putStream = updateStreamInternal;
+const patchStream = updateStreamInternal;
+
+/* =========================================================
+   DELETE
+   ========================================================= */
+const deleteStream = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid stream ID' });
+  }
+
+  try {
+    const deleted = await StreamModel.findByIdAndDelete(id);
+
+    if (!deleted) {
+      return res.status(404).json({ error: 'Stream not found' });
+    }
+
+    return res.status(200).json({ message: 'Stream deleted successfully' });
+  } catch (err) {
+    console.error('Delete failed:', err);
+    return res.status(500).json({ error: 'Failed to delete stream' });
+  }
+};
+
+module.exports = {
+  newStream,
+  getStream,
+  getStreamChunk,
+  putStream,
+  patchStream,
+  deleteStream
+};

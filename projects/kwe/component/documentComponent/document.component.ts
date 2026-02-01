@@ -14,7 +14,7 @@ import {
 import { CommonModule, DOCUMENT } from '@angular/common';
 
 @Component({
-  selector: 'lib-component-document',
+  selector: 'app-component-document',
   imports: [CommonModule],
   templateUrl: './document.component.html',
   styleUrls: ['./document.component.scss'],

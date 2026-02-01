@@ -10,14 +10,14 @@ import { HeadlinesComponent } from './component/headlinesComponent/headlines.com
 /************ USER **************/
 
 /************ FORUM **************/
-import { FIndexComponent } from './component/findexComponent/findex.component';
-import { FReaderComponent } from './component/freaderComponent/freader.component';
-import { FNewComponent } from './component/fnewComponent/fnew.component';
+import { ForumComponent } from './component/forumComponent/forum.component';
+import { ThreadComponent } from './component/threadComponent/thread.component';
+import { EngageComponent } from './component/engageComponent/engage.component';
 
 /************ Journal **************/
-import { AIndexComponent } from './component/aindexComponent/aindex.component';
-import { AReaderComponent } from './component/areaderComponent/areader.component';
-import { ANewComponent } from './component/anewComponent/anew.component';
+import { RepositoryComponent } from './component/repositoryComponent/repository.component';
+import { ArticleComponent } from './component/articleComponent/article.component';
+import { ComposeComponent } from './component/composeComponent/compose.component';
 
 /************ SHOP **************/
 import { FeaturedComponent } from './component/featuredComponent/featured.component';
@@ -25,12 +25,12 @@ import { FeaturedComponent } from './component/featuredComponent/featured.compon
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
   { path: 'headlines', component: HeadlinesComponent },
-  { path: 'findex', component: FIndexComponent },
-  { path: 'freader', component: FReaderComponent },
-  { path: 'fnew', component: FNewComponent },
-  { path: 'aindex', component: AIndexComponent },
-  { path: 'areader', component: AReaderComponent },
-  { path: 'anew', component: ANewComponent },
+  { path: 'forum', component: ForumComponent },
+  { path: 'thread', component: ThreadComponent },
+  { path: 'engage', component: EngageComponent },
+  { path: 'repository', component: RepositoryComponent },
+  { path: 'article', component: ArticleComponent },
+  { path: 'compose', component: ComposeComponent },
   { path: 'featured', component: FeaturedComponent },
   { path: '**', redirectTo: '' }
 ];

@@ -24,7 +24,7 @@ export enum PassportForm {
 }
 
 @Component({
-  selector: 'lib-component-passport',
+  selector: 'app-component-passport',
   imports: [
     LoginComponent,
     ForgotComponent,
