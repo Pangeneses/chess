@@ -70,7 +70,7 @@ export class HeaderComponent implements OnInit {
 
   onNavigate003(): void {
 
-    this.router.navigate(['/video']);
+    this.router.navigate(['/movies']);
 
   }
 

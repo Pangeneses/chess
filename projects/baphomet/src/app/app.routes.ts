@@ -13,6 +13,7 @@ import { ArticleComponent } from './component/articleComponents/articleComponent
 import { ComposeComponent } from './component/articleComponents/composeComponent/compose.component';
 
 /************ VIDEO **************/
+import { MoviesComponent } from './component/videoComponents/moviesComponent/movies.component';
 import { VideoComponent } from './component/videoComponents/videoComponent/video.component';
 import { RecordComponent } from './component/videoComponents/recordComponent/record.component';
 
@@ -31,6 +32,7 @@ export const routes: Routes = [
   { path: 'repository', component: RepositoryComponent },
   { path: 'article', component: ArticleComponent },
   { path: 'compose', component: ComposeComponent },
+  { path: 'movies', component: MoviesComponent },
   { path: 'video', component: VideoComponent },
   { path: 'record', component: RecordComponent },
   { path: 'stream', component: StreamComponent },
