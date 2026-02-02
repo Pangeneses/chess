@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
@@ -9,112 +9,166 @@ import { VideoDataService } from '@kwe/service/videoDataService/video.data.servi
 
 import { environment } from '@kwe/environments/environment';
 
-import { Filter } from '@kwe/types/filterTypes/filter.types';
 import { VideoExtended } from '@kwe/types/videoTypes/video.types';
 
 @Component({
   selector: 'app-component-video',
-  imports: [
-    CommonModule,
-    HeaderComponent,
-    FooterComponent,
-  ],
+  imports: [CommonModule, HeaderComponent, FooterComponent],
   templateUrl: './video.component.html',
   styleUrl: './video.component.scss',
 })
-export class VideoComponent implements OnInit {
+export class VideoComponent implements OnInit, OnDestroy {
+  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
+
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
+  readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  videoChunk: VideoExtended[] = [];
-  hasMoreDown = true;
-  hasMoreUp = true;
+  video: VideoExtended | null = null;
+  isLoading = true;
+  error: string | null = null;
 
-  readonly limit = 10;
+  // Player controls
+  isPlaying = false;
+  currentTime = 0;
+  duration = 0;
+  volume = 1;
+  isMuted = false;
+  isFullscreen = false;
+  showControls = true;
+  controlsTimeout: any;
 
   constructor(
     private router: Router,
+    private route: ActivatedRoute,
     private videoDataService: VideoDataService,
-  ) {}
+  ) {
+    const navigation = this.router.getCurrentNavigation();
+    const state = navigation?.extras?.state;
 
-  get lastCursor(): string | undefined {
-    return this.videoChunk.at(-1)?.VideoID;
-  }
-
-  get firstCursor(): string | undefined {
-    return this.videoChunk.at(0)?.VideoID;
-  }
-
-  videoTrackFN(_: number, video: VideoExtended): string {
-    return video.VideoID;
+    if (state?.['video']) {
+      this.video = state['video'] as VideoExtended;
+      this.isLoading = false;
+    }
   }
 
   ngOnInit(): void {
-    this.videoDataService.videos$.subscribe((list) => {
-      this.videoChunk = list;
+    if (!this.video) {
+      this.route.queryParams.subscribe((params) => {
+        const videoID = params['id'];
+        if (videoID) {
+          this.loadVideo(videoID);
+        } else {
+          this.error = 'No video ID provided';
+          this.isLoading = false;
+        }
+      });
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.controlsTimeout) {
+      clearTimeout(this.controlsTimeout);
+    }
+  }
+
+  loadVideo(videoID: string): void {
+    this.isLoading = true;
+    this.error = null;
+
+    this.videoDataService.getVideoByID(videoID).subscribe({
+      next: (video) => {
+        this.video = video;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Failed to load video:', err);
+        this.error = 'Failed to load video';
+        this.isLoading = false;
+      },
     });
   }
 
-  onFiltersChanged(filters: Filter): void {
-    const key = JSON.stringify(filters);
-    this.videoDataService.resetForFilters(key);
+  togglePlay(): void {
+    if (!this.videoPlayer) return;
 
-    this.videoDataService
-      .fetchChunk({
-        limit: this.limit,
-        cursor: undefined,
-        filters: filters,
-      })
-      .subscribe({
-        next: (hasMore) => {
-          this.hasMoreDown = hasMore;
-        },
-        error: (err) => {
-          console.error('Filter fetch failed:', err);
-        },
-      });
+    const video = this.videoPlayer.nativeElement;
+    if (video.paused) {
+      video.play();
+      this.isPlaying = true;
+    } else {
+      video.pause();
+      this.isPlaying = false;
+    }
   }
 
-  loadOlder(): void {
-    if (!this.hasMoreDown) return;
-
-    this.videoDataService
-      .fetchChunk({
-        limit: this.limit,
-        cursor: this.lastCursor,
-        direction: 'down',
-      })
-      .subscribe({
-        next: (hasMore) => {
-          this.hasMoreDown = hasMore;
-        },
-        error: (err) => console.error(err),
-      });
+  onTimeUpdate(): void {
+    if (!this.videoPlayer) return;
+    const video = this.videoPlayer.nativeElement;
+    this.currentTime = video.currentTime;
+    this.duration = video.duration || 0;
   }
 
-  loadNewer(): void {
-    if (!this.hasMoreUp) return;
-
-    this.videoDataService
-      .fetchChunk({
-        limit: this.limit,
-        cursor: this.firstCursor,
-        direction: 'up',
-      })
-      .subscribe({
-        next: (hasMore) => {
-          this.hasMoreUp = hasMore;
-        },
-        error: (err) => console.error(err),
-      });
+  onVideoEnded(): void {
+    this.isPlaying = false;
   }
 
-  loadMore(): void {
-    this.loadOlder();
+  seek(event: Event): void {
+    if (!this.videoPlayer) return;
+    const input = event.target as HTMLInputElement;
+    const video = this.videoPlayer.nativeElement;
+    video.currentTime = parseFloat(input.value);
   }
 
-  watchVideo(videoID: string): void {
-    this.router.navigate(['/vplayer'], {
-      queryParams: { id: videoID },
-    });
+  setVolume(event: Event): void {
+    if (!this.videoPlayer) return;
+    const input = event.target as HTMLInputElement;
+    const video = this.videoPlayer.nativeElement;
+    const vol = parseFloat(input.value);
+    video.volume = vol;
+    this.volume = vol;
+    this.isMuted = vol === 0;
+  }
+
+  toggleMute(): void {
+    if (!this.videoPlayer) return;
+    const video = this.videoPlayer.nativeElement;
+    video.muted = !video.muted;
+    this.isMuted = video.muted;
+  }
+
+  toggleFullscreen(): void {
+    const container = document.querySelector('.video-player-container');
+    if (!container) return;
+
+    if (!document.fullscreenElement) {
+      container.requestFullscreen();
+      this.isFullscreen = true;
+    } else {
+      document.exitFullscreen();
+      this.isFullscreen = false;
+    }
+  }
+
+  onMouseMove(): void {
+    this.showControls = true;
+    if (this.controlsTimeout) {
+      clearTimeout(this.controlsTimeout);
+    }
+    this.controlsTimeout = setTimeout(() => {
+      if (this.isPlaying) {
+        this.showControls = false;
+      }
+    }, 3000);
+  }
+
+  formatTime(seconds: number): string {
+    if (!seconds || isNaN(seconds)) return '0:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  goBack(): void {
+    this.router.navigate(['/movies']);
   }
 }
