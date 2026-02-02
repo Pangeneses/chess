@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { FilterComponent } from '@kwe/component/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { VideoDataService } from '@kwe/service/videoDataService/video.data.service';
@@ -18,10 +17,7 @@ import { Video } from '@kwe/types/videoTypes/video.types';
   imports: [
     CommonModule,
     HeaderComponent,
-    FilterComponent,
     FooterComponent,
-    RouterLink,
-    RouterLinkActive,
   ],
   templateUrl: './video.component.html',
   styleUrl: './video.component.scss',
