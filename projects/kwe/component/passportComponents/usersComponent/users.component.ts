@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
 import { UsersService } from '@kwe/service/usersService/users.service';
-import { Login } from '../../types/loginTypes/login.types'
+import { Login } from '../../../types/loginTypes/login.types'
 
 @Component({
   selector: 'app-component-users',
