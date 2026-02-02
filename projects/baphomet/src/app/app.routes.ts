@@ -4,6 +4,7 @@ import { Routes } from '@angular/router';
 
 /************ FORUM **************/
 import { ForumComponent } from './component/forumComponents/forumComponent/forum.component';
+import { ThreadComponent } from './component/forumComponents/threadComponent/thread.component';
 import { EngageComponent } from './component/forumComponents/engageComponent/engage.component';
 
 /************ JOURNAL **************/
@@ -25,6 +26,7 @@ import { StreamComponent } from './component/streamComponents/streamComponent/st
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
   { path: 'forum', component: ForumComponent },
+  { path: 'thread', component: ThreadComponent },
   { path: 'engage', component: EngageComponent },
   { path: 'repository', component: RepositoryComponent },
   { path: 'article', component: ArticleComponent },
