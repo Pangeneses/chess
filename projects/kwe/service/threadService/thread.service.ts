@@ -54,7 +54,7 @@ export class ThreadService {
 
   private normalize = (d: any): Thread => ({
     ThreadID: d.ThreadID ?? '',
-    ThreadUserID: d.FilterUserID ?? '',
+    ThreadUserID: d.ThreadUserID ?? '',
     ThreadUserName: d.ThreadUserName ?? '',
     ThreadUserAvatar: d.ThreadUserAvatar ?? '',
     ThreadTitle: d.ThreadTitle ?? '',
@@ -62,8 +62,8 @@ export class ThreadService {
     ThreadPosts: Array.isArray(d.ThreadPost) ? d.ThreadPost : [],
     ThreadDate: d.ThreadDate ?? new Date().toISOString(),
     ThreadAccess: d.ThreadAccess ?? 0,
-    ThreadCategory: d.FilterCategory ?? EnumCategory.Unspecified,
-    ThreadHashtags: Array.isArray(d.FilterHashtags) ? d.FilterHashtags : [],
+    ThreadCategory: d.ThreadCategory ?? EnumCategory.Unspecified,
+    ThreadHashtags: Array.isArray(d.ThreadHashtags) ? d.ThreadHashtags : [],
   });
 
   /* ---------- filter reset ---------- */
