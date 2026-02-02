@@ -32,9 +32,6 @@ export class PostService {
 
   fetchPosts(postIDs: string[]): Observable<Post[]> {
     let params = new HttpParams();
-  console.log('fetchPosts called with:', postIDs);
-  console.log('postIDs type:', typeof postIDs);
-  console.log('postIDs isArray:', Array.isArray(postIDs));
 
     postIDs?.forEach((id) => {
       if (id?.trim()) params = params.append('PostIDs', id.trim());

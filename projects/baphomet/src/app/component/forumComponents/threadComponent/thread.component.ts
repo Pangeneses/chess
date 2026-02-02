@@ -67,8 +67,6 @@ export class ThreadComponent implements OnInit {
 
     if (state?.['thread']) {
       this.thread = state['thread'] as Thread;
-      console.log('Thread from router state:', this.thread);
-      console.log('ThreadPosts:', this.thread.ThreadPosts);
     } else {
       console.error('No thread in router state');
       this.router.navigate(['/']);
@@ -77,7 +75,6 @@ export class ThreadComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.thread) return;
-    console.log('ngOnInit - ThreadPosts:', this.thread.ThreadPosts);
     this.fetchPosts();
   }
 
