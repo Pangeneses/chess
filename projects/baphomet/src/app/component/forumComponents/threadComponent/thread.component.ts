@@ -56,27 +56,28 @@ export class ThreadComponent implements OnInit {
     return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
-constructor(
-  private threadService: ThreadService,
-  private postService: PostService,
-  private router: Router,
-  private cdr: ChangeDetectorRef,
-) {
-  const navigation = this.router.currentNavigation();
-  const state = navigation?.extras?.state;
+  constructor(
+    private threadService: ThreadService,
+    private postService: PostService,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+  ) {
+    const navigation = this.router.currentNavigation();
+    const state = navigation?.extras?.state;
 
-  if (state?.['thread']) {
-    this.thread = state['thread'] as Thread;
-    console.log('Thread from router state:', this.thread);
-    console.log('ThreadPosts:', this.thread.ThreadPosts);
-  } else {
-    console.error('No thread in router state');
-    this.router.navigate(['/']);
+    if (state?.['thread']) {
+      this.thread = state['thread'] as Thread;
+      console.log('Thread from router state:', this.thread);
+      console.log('ThreadPosts:', this.thread.ThreadPosts);
+    } else {
+      console.error('No thread in router state');
+      this.router.navigate(['/']);
+    }
   }
-}
 
   ngOnInit(): void {
     if (!this.thread) return;
+    console.log('ngOnInit - ThreadPosts:', this.thread.ThreadPosts);
     this.fetchPosts();
   }
 
