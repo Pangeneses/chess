@@ -58,10 +58,7 @@ export class ReplyComponent implements OnInit {
         this.CurrentUser = userForm.getRawValue();
 
         if (!this.CurrentUser?.ID) {
-          console.log(this.CurrentUser);
-
           this.closeReply.emit();
-
           return;
         }
       }

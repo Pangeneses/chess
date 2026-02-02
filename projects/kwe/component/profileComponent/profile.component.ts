@@ -150,15 +150,11 @@ export class ProfileComponent implements OnInit, AfterViewInit {
 
   onUpdate() {
 
-    console.log(this.buildSendForm());
-
     const sendForm = this.buildSendForm();
     const avatarBak = sendForm.get('Avatar')?.value;
 
     const currentUser = this.userService.getCurrentUser();
     const hasUser = !!currentUser?.get('ID')?.value;
-
-    console.log(sendForm);
 
     const request$ = hasUser
       ? this.userService.updateUser(sendForm, this.avatarFile)

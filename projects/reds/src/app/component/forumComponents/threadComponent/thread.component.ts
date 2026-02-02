@@ -48,8 +48,6 @@ export class ThreadComponent implements OnInit {
   post: Post[] = [];
 
   postTrackFN(index: number, post: Post): string {
-    console.log(post.PostID);
-
     return post.PostID;
   }
 
@@ -85,13 +83,9 @@ export class ThreadComponent implements OnInit {
   fetchPost() {
     const postIDs = this.thread.ThreadPost;
 
-    console.log(postIDs);
-
     this.postService.fetchPost(postIDs).subscribe({
       next: () => {
         const post = this.postService.getCurrentPost();
-
-        console.log(post);
 
         if (post) {
           this.post.length = 0;

@@ -67,7 +67,6 @@ export class AppComponent implements AfterViewInit {
   }
 
   onSplashEnd(): void {
-    console.log('onSplashEnd called');
     if (!this.isEnter) {
       this.isLanding = true;
       this.isEnter = true;
@@ -76,7 +75,6 @@ export class AppComponent implements AfterViewInit {
   }
 
   navLogin(): void {
-    console.log('navLogin called');
     this.isLanding = false;
     this.isEnter = false;
     this.isPassport = true;
@@ -85,7 +83,6 @@ export class AppComponent implements AfterViewInit {
   }
 
   onLogin(): void {
-    console.log('onLogin called - navigating to /headlines');
     this.isLanding = false;
     this.isEnter = false;
     this.isPassport = false;

@@ -17,7 +17,7 @@ export class RedsStateResetService {
 
   reset(): void {
     this.appStateResetService.reset();
-    this.threadService.clearThread();
+    this.threadService.clearThreads();
     this.postService.clearPost();
     this.articleService.clearArticle();
   }

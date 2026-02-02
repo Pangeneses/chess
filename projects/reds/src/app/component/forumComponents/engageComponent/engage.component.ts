@@ -51,8 +51,6 @@ export class EngageComponent implements OnInit {
 
       this.CurrentUser = userForm.getRawValue();
 
-      console.log(this.CurrentUser.Avatar);
-
       if (this.CurrentUser.Avatar) {
         this.pictureURL =
           `${this.AVATAR_REPO}/${this.CurrentUser.Avatar}`;

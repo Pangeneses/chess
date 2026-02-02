@@ -41,7 +41,7 @@ export class ThreadService {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
   }
 
-  clearThread(): void {
+  clearThreads(): void {
     localStorage.removeItem(this.STORAGE_KEY);
     this.threadSubject.next([]);
   }
@@ -71,7 +71,7 @@ export class ThreadService {
   resetForFilters(filterKey: string): void {
     if (filterKey !== this.activeFilterKey) {
       this.activeFilterKey = filterKey;
-      this.clearThread();
+      this.clearThreads();
     }
   }
 
@@ -126,9 +126,8 @@ export class ThreadService {
     if (f.FilterTo) params = params.set('FilterTo', new Date(f.FilterTo).toISOString());
 
     return this.http
-      .get<ThreadResponse | Thread[]>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
+      .get<ThreadResponse>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
       .pipe(
-        map((res) => (Array.isArray(res) ? res : res.Threads)),
         map((arr) => arr.map(this.normalize)),
         tap((list) => {
           if (list.length) this.merge(list);

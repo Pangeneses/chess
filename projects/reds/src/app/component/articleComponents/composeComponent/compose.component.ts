@@ -65,15 +65,11 @@ export class ComposeComponent implements OnInit {
     this.journalService.getJournalByUserID(this.CurrentUser.ID).subscribe({
       next: (journal: Journal | null) => {
 
-        console.log(journal);
-
         if(journal) {
 
           this.userJournal = journal;
 
           this.bannerURL = this.JBANNER_REPO + journal.JournalBanner;
-
-          console.log(this.userJournal.JournalDesc + ' ' + this.bannerURL);
 
         }
         

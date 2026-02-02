@@ -188,10 +188,6 @@ const getThreadChunk = async (req, res) => {
           }
         }
 
-        console.log(t);
-
-        console.log(post);
-
         return {
           ...t,
           ThreadID: t._id.toString(),
