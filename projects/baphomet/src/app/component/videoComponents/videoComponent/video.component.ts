@@ -10,7 +10,7 @@ import { VideoDataService } from '@kwe/service/videoDataService/video.data.servi
 import { environment } from '@kwe/environments/environment';
 
 import { Filter } from '@kwe/types/filterTypes/filter.types';
-import { Video } from '@kwe/types/videoTypes/video.types';
+import { VideoExtended } from '@kwe/types/videoTypes/video.types';
 
 @Component({
   selector: 'app-component-video',
@@ -25,7 +25,7 @@ import { Video } from '@kwe/types/videoTypes/video.types';
 export class VideoComponent implements OnInit {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
 
-  videoChunk: Video[] = [];
+  videoChunk: VideoExtended[] = [];
   hasMoreDown = true;
   hasMoreUp = true;
 
@@ -44,7 +44,7 @@ export class VideoComponent implements OnInit {
     return this.videoChunk.at(0)?.VideoID;
   }
 
-  videoTrackFN(_: number, video: Video): string {
+  videoTrackFN(_: number, video: VideoExtended): string {
     return video.VideoID;
   }
 

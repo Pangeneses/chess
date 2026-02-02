@@ -3,18 +3,23 @@ import { EnumCategory } from '../enumTypes/enum.types';
 export interface Video {
   VideoID: string;
   VideoUserID: string;
-  VideoUserTag: string;
-  VideoUserBio?: string;
-  VideoUserAvatar?: string;
   VideoTitle: string;
   VideoDate: string;
   VideoAccessTier: number;
-  VideoCategory: EnumCategory;
-  VideoHashtags: string[];
-  VideoFile: string;
+  VideoCategory: string;
+  VideoHashtags?: string[];
   VideoVisibility: boolean;
+  VideoPath: string;
+  VideoThumbnail?: string;
+  VideoDuration?: number;
+}
+
+export interface VideoExtended extends Video {
+  VideoUserTag?: string;
+  VideoUserBio?: string;
+  VideoUserAvatar?: string;
 }
 
 export interface VideosResponse {
-  Videos: Video[];
+  Videos: VideoExtended[];  
 }

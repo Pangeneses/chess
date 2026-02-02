@@ -50,7 +50,7 @@
 
   &:hover:not(:disabled) {
     background: var(--primary-color);
-    
+
     img {
       filter: invert(1);
     }
@@ -172,7 +172,7 @@
   transition: all 0.3s ease;
 
   &:hover:not(:disabled) {
-    background: darken(#dc3545, 10%);
+    background: #b02a37;
   }
 
   &:disabled {
@@ -296,7 +296,7 @@
 
   .record-actions {
     flex-direction: column;
-    
+
     .record-btn {
       width: 100%;
     }

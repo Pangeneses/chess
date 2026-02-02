@@ -21,7 +21,9 @@ const newVideo = async (req, res) => {
       VideoAccessTier,
       VideoCategory,
       VideoHashtags,
-      VideoFile,
+      VideoPath,
+      VideoThumbnail,
+      VideoDuration,
       VideoVisibility,
     } = req.body;
 
@@ -29,7 +31,7 @@ const newVideo = async (req, res) => {
       return res.status(400).json({ error: 'Invalid User ID.' });
     }
 
-    const user = await UserModel.findById(VideoUserID).select('UserTag').lean();
+    const user = await UserModel.findById(VideoUserID).select('UserTag UserBio UserAvatar').lean();
 
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
@@ -46,7 +48,9 @@ const newVideo = async (req, res) => {
       VideoAccessTier,
       VideoCategory: cleanedCategory,
       VideoHashtags,
-      VideoFile,
+      VideoPath,
+      VideoThumbnail,
+      VideoDuration,
       VideoVisibility,
     }).save();
 
@@ -57,6 +61,8 @@ const newVideo = async (req, res) => {
         VideoID: video._id.toString(),
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
         VideoUserTag: user.UserTag,
+        VideoUserBio: user.UserBio,
+        VideoUserAvatar: user.UserAvatar,
       },
     });
   } catch (err) {
@@ -110,7 +116,7 @@ const getVideoChunk = async (req, res) => {
   try {
     let {
       limit,
-      lastID,
+      cursor,
       direction = 'down',
       VideoUserID,
       VideoCategory,
@@ -135,7 +141,7 @@ const getVideoChunk = async (req, res) => {
     }
 
     if (typeof VideoHashtags === 'string') {
-      VideoHashtags = [VideoHashtags];
+      VideoHashtags = VideoHashtags.split(',').map(tag => tag.trim());
     }
 
     if (Array.isArray(VideoHashtags) && VideoHashtags.length) {
@@ -159,22 +165,28 @@ const getVideoChunk = async (req, res) => {
     const chunkLimit = Math.min(parseInt(limit) || 10, 100);
     const sortOrder = direction === 'up' ? 1 : -1;
 
-    if (lastID && mongoose.Types.ObjectId.isValid(lastID)) {
-      filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
+    if (cursor && mongoose.Types.ObjectId.isValid(cursor)) {
+      filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(cursor) };
     }
 
-    const videos = await VideoModel.find(filter).sort({ _id: sortOrder }).limit(chunkLimit).lean();
+    const videos = await VideoModel.find(filter)
+      .sort({ _id: sortOrder })
+      .limit(chunkLimit + 1)
+      .lean();
 
-    const userIds = [...new Set(videos.map((v) => v.VideoUserID.toString()))];
+    const hasMore = videos.length > chunkLimit;
+    const results = hasMore ? videos.slice(0, chunkLimit) : videos;
+
+    const userIds = [...new Set(results.map((v) => v.VideoUserID.toString()))];
 
     const users = await UserModel.find({ _id: { $in: userIds } })
       .select('UserTag UserBio UserAvatar')
       .lean();
 
-    const userMap = Object.fromEntries(users.map((p) => [p._id.toString(), p]));
+    const userMap = Object.fromEntries(users.map((u) => [u._id.toString(), u]));
 
     return res.status(200).json({
-      Videos: videos.map((v) => ({
+      Videos: results.map((v) => ({
         ...v,
         VideoID: v._id.toString(),
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(v.VideoCategory),
@@ -182,6 +194,7 @@ const getVideoChunk = async (req, res) => {
         VideoUserBio: userMap[v.VideoUserID.toString()]?.UserBio,
         VideoUserAvatar: userMap[v.VideoUserID.toString()]?.UserAvatar,
       })),
+      hasMore,
     });
   } catch (err) {
     console.error('Chunk fetch failed:', err);
@@ -202,17 +215,20 @@ const updateVideoInternal = async (req, res) => {
   try {
     const updates = { ...req.body };
 
-    sanitizers.validateHashtags(updates.VideoHashtags || []);
+    if (updates.VideoHashtags) {
+      sanitizers.validateHashtags(updates.VideoHashtags);
+    }
 
     if (updates.VideoCategory) {
+      updates.VideoCategory = updates.VideoCategory.replace(/[\s_]/g, '');
       sanitizers.validateCategory(updates.VideoCategory);
     }
 
-    if (updates.VideoFile) {
+    if (updates.VideoPath) {
       // Validate video filename format
       if (
-        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4)$/.test(
-          updates.VideoFile,
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(
+          updates.VideoPath,
         )
       ) {
         return res.status(400).json({ error: 'Invalid video filename format.' });
@@ -298,7 +314,7 @@ const uploadVideoFile = (req, res) => {
 /* =========================================================
    DELETE VIDEO FILE
    ========================================================= */
-const deleteVideoFile = (req, res) => {
+const deleteVideoFile = async (req, res) => {
   const filename = req.params.filename;
 
   if (
@@ -311,20 +327,19 @@ const deleteVideoFile = (req, res) => {
 
   const filePath = path.join(PUBLIC_VIDEO_DIR, filename);
 
-  fs.unlink(filePath, (err) => {
-    if (err) {
-      if (err.code === 'ENOENT') {
-        return res.status(404).json({ error: 'File not found' });
-      }
-      console.error('Delete failed:', err);
-      return res.status(500).json({ error: 'Failed to delete file' });
-    }
-
+  try {
+    await fs.unlink(filePath);
     return res.status(200).json({
       success: true,
       message: 'Video file deleted successfully',
     });
-  });
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      return res.status(404).json({ error: 'File not found' });
+    }
+    console.error('Delete failed:', err);
+    return res.status(500).json({ error: 'Failed to delete file' });
+  }
 };
 
 module.exports = {
