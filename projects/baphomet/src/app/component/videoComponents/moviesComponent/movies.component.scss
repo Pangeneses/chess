@@ -75,7 +75,11 @@
 }
 
 .movies-content {
-  min-height: 400px;
+  position: relative;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 98%;
 }
 
 .movies-loading,
@@ -189,4 +193,12 @@
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
+}
+
+.movies-footer {
+  position: absolute;
+  bottom: 0%;
+  height: 5%;
+  left: 0%;
+  width: 100%;
 }
