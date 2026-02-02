@@ -6,7 +6,7 @@ import { io, Socket } from 'socket.io-client';
 
 import { environment } from '@kwe/environments/environment';
 
-import { Post } from '@kwe/types/postTypes/post.types';
+import { Post, PostResponse } from '@kwe/types/postTypes/post.types';
 
 @Injectable({ providedIn: 'root' })
 export class PostService {
@@ -37,9 +37,9 @@ export class PostService {
       if (id?.trim()) params = params.append('PostIDs', id.trim());
     });
 
-    return this.http.get<Post[]>(`${this.endpoints.cerberus.baseV1}/post/batch`, { params }).pipe(
-      map((res: Post[] | { Posts: Post[] }) => {
-        const posts = Array.isArray(res) ? res : res?.Posts;
+    return this.http.get<PostResponse>(`${this.endpoints.cerberus.baseV1}/post/batch`, { params }).pipe(
+      map((res: PostResponse) => {
+        const posts = res?.Posts;
         if (!Array.isArray(posts)) throw new Error('Invalid post payload');
 
         const normalized = posts.map((p) => this.normalizePost(p));

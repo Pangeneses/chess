@@ -111,7 +111,7 @@ const getBatch = async (req, res) => {
     // preserve request order
     const ordered = ids.map((id) => enriched.find((p) => p.PostID === id)).filter(Boolean);
 
-    return res.status(200).json({ Post: ordered });
+    return res.status(200).json({ Posts: ordered });
   } catch (err) {
     console.error('Fetch post batch failed:', err);
     return res.status(500).json({ error: 'Failed to fetch post batch' });

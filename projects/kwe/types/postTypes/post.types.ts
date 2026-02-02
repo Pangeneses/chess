@@ -6,3 +6,7 @@ export interface Post {
   PostBody: string;
   PostDate: string;
 }
+
+export interface PostResponse {
+  Posts: Post[];
+}
