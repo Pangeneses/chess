@@ -1,9 +1,7 @@
 <div class="thread-container">
-
   <app-component-header class="thread-header"></app-component-header>
 
   <div class="thread-card">
-  
     @if (!isNewReply) {
       <div class="thread-nav">
         <div class="thread-new" (click)="takeNewReply()">
@@ -44,7 +42,7 @@
             </div>
 
             <div class="thread-avatar">
-              <img src="{{ AVATAR_REPO }}/{{ post.PostUserAvatar }}" alt="Thread Image" />
+              <img src="{{ AVATAR_REPO }}/{{ post.PostUserAvatar }}" alt="Avatar" />
             </div>
           </div>
         }

@@ -9,7 +9,9 @@ import { Thread, ThreadResponse } from '../../types/threadTypes/thread.types';
 
 @Injectable({ providedIn: 'root' })
 export class ThreadService {
+
   readonly endpoints = environment.endpoints;
+  
   private readonly STORAGE_KEY = 'thread_v1';
 
   private threadSubject = new BehaviorSubject<Thread[]>([]);

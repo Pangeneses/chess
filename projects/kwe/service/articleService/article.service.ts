@@ -12,6 +12,7 @@ import { Article, ArticleExtended, ArticleResponse } from '../../types/articleTy
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
+  
   readonly endpoints = environment.endpoints;
 
   private readonly STORAGE_KEY = 'articles_v1';

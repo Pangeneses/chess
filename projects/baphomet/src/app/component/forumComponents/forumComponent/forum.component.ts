@@ -39,11 +39,11 @@ export class ForumComponent implements OnInit {
     private router: Router,
     private threadService: ThreadService,
   ) {
+
     this.threadService.stream$.subscribe((list) => {
-          console.log('>>> Stream updated, thread count:', list.length);  // ← add this
-    console.log('>>> Threads:', list);  // ← add this
       this.threadChunk = list;
     });
+
   }
 
   ngOnInit(): void {

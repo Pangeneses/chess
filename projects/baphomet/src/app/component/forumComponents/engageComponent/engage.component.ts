@@ -44,7 +44,7 @@ export class EngageComponent implements OnInit {
     private threadService: ThreadService,
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit(): void {    
     this.userService.currentUser$.subscribe(userForm => {
       if (!userForm) return;
 

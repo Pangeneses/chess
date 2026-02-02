@@ -30,7 +30,7 @@ export class PostService {
     };
   }
 
-  fetchPosts(postIDs: string[]): Observable<boolean> {
+  fetchPosts(postIDs: string[]): Observable<Post[]> {
     let params = new HttpParams();
 
     postIDs?.forEach((id) => {
@@ -45,7 +45,7 @@ export class PostService {
         const normalized = posts.map((p) => this.normalizePost(p));
         if (normalized.length) this.mergePosts(normalized);
 
-        return normalized.length > 0;
+        return normalized; 
       }),
     );
   }

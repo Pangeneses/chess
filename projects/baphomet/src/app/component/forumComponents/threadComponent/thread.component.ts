@@ -30,7 +30,6 @@ import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThreadComponent implements OnInit {
-
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
   thread: Thread = {
@@ -78,7 +77,6 @@ export class ThreadComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.thread) return;
-
     this.fetchPosts();
   }
 
@@ -86,16 +84,9 @@ export class ThreadComponent implements OnInit {
     const postIDs = this.thread.ThreadPosts;
 
     this.postService.fetchPosts(postIDs).subscribe({
-      next: () => {
-        const post = this.postService.getCurrentPosts();
-
-        if (post) {
-          this.posts.length = 0;
-
-          this.posts = [...post];
-
-          this.cdr.markForCheck();
-        }
+      next: (posts) => {
+        this.posts = [...posts];
+        this.cdr.markForCheck();
       },
       error: (err) => {
         console.error('Failed to fetch posts', err);
