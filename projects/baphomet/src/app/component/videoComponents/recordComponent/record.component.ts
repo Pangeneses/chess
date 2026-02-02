@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -19,8 +19,6 @@ import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
     CommonModule,
     HeaderComponent,
     FooterComponent,
-    RouterLink,
-    RouterLinkActive,
     FormsModule,
   ],
   templateUrl: './record.component.html',
