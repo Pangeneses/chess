@@ -47,7 +47,7 @@ const ThreadSchema = new Schema({
       message: 'Each hashtag must be an alphanumeric string under 30 chars.',
     },
   },
-  ThreadPost: {
+  ThreadPosts: {
     type: [Schema.Types.ObjectId],
     ref: 'PostModel',
     required: true,

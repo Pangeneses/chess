@@ -71,7 +71,7 @@ const newThread = async (req, res) => {
       ThreadAccess,
       ThreadCategory: cleanedCategory,
       ThreadHashtags,
-      ThreadPost: [post._id],
+      ThreadPosts: [post._id],
       ThreadVisibility: ThreadVisibility ?? true,
     }).save();
 
@@ -176,7 +176,7 @@ const getThreadChunk = async (req, res) => {
 
     const formatted = await Promise.all(
       thread.map(async (t) => {
-        const firstPostID = t.ThreadPost?.[0];
+        const firstPostID = t.ThreadPosts?.[0];
 
         let post = null;
         let user = null;
