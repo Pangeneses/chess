@@ -121,9 +121,21 @@ export class ThreadService {
       (tag) => tag.trim() && (params = params.append('FilterHashtags', tag.trim())),
     );
 
-    if (f.FilterFrom) params = params.set('FilterFrom', new Date(f.FilterFrom).toISOString());
+    if (f.FilterFrom) {
+      params = params.set('FilterFrom', new Date(f.FilterFrom).toISOString());
+    } else  {
+      const startOfDay = new Date();
+      startOfDay.setHours(0, 0, 0, 0);
+      params = params.set('FilterFrom', startOfDay.toISOString());
+    }
 
-    if (f.FilterTo) params = params.set('FilterTo', new Date(f.FilterTo).toISOString());
+    if (f.FilterTo) {
+      params = params.set('FilterTo', new Date(f.FilterTo).toISOString());
+    } else {
+      const endOfDay = new Date();
+      endOfDay.setHours(23, 59, 59, 999);
+      params = params.set('FilterTo', endOfDay.toISOString());
+    }
 
     return this.http
       .get<ThreadResponse>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
