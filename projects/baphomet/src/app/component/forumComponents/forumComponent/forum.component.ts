@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -26,7 +26,7 @@ import { Thread } from '@kwe/types/threadTypes/thread.types';
   templateUrl: './forum.component.html',
   styleUrl: './forum.component.scss',
 })
-export class ForumComponent {
+export class ForumComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
   threadChunk: Thread[] = [];
@@ -42,6 +42,10 @@ export class ForumComponent {
     this.threadService.stream$.subscribe((list) => {
       this.threadChunk = list;
     });
+  }
+
+  ngOnInit(): void {
+    this.fetch();
   }
 
   get lastCursor(): string | undefined {
