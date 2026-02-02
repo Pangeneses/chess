@@ -1,7 +1,7 @@
 <div class="app-container">
 
     @if (isSplash) {
-    <app-component-splash class="app-splash" [class.hidden]="!isLanding" (ended)="onSplashEnd()"
+    <app-component-splash class="app-splash" [class.hidden]="!isSplash" (ended)="onSplashEnd()"
         [videoFile]="landingSrc" />
     }
 
