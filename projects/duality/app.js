@@ -32,9 +32,10 @@ app.register(fastifyCors, {
       'https://pangeneses.com',
       'https://hv4d.pangeneses.com',
       'https://www.pangeneses.com',
-      'https://baphomet.reddragonsociety.com',
+      'https://admin.reddragonsociety.com',
       'https://reddragonsociety.com',
       'https://www.reddragonsociety.com',
+      'https://baphomet.houseofreddragon.com',
       'https://houseofreddragon.com',
       'https://www.houseofreddragon.com',
     ];
