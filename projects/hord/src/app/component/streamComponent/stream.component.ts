@@ -2,15 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
-import { HeaderComponent } from '../../../../../trap/src/app/component/headerComponent/header.component';
-import {
-  FilterComponent,
-  ContentFilters,
-} from '../../../../../trap/src/app/component/filterComponent/filter.component';
-import { FooterComponent } from '../../../../../trap/src/app/component/footerComponent/footer.component';
+import { HeaderComponent } from '../headerComponent/header.component';
+import { FilterComponent } from '@kwe/component/filterComponent/filter.component';
+import { FooterComponent } from '../footerComponent/footer.component';
 
 import { StreamViewService } from '../../services/streamViewService/stream.view.service';
-import { StreamExtended } from 'src/app/types/streamTypes/stream.types';
+import { StreamExtended } from '@kwe/types/streamTypes/stream.types';
+import { Filter } from '@kwe/types/filterTypes/filter.types';
 
 import { environment } from '@kwe/environments/environment';
 
@@ -21,7 +19,7 @@ import { environment } from '@kwe/environments/environment';
   styleUrl: './stream.component.scss',
 })
 export class StreamComponent implements OnInit {
-  readonly AVATAR_REPO = environment.endpoints.feeds.public;
+  readonly AVATAR_REPO = environment.endpoints.cerberus.public;
 
   streamChunk: StreamExtended[] = [];
   hasMoreDown = true;
@@ -48,14 +46,14 @@ export class StreamComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  onFiltersChanged(filters: ContentFilters): void {
+  onFiltersChanged(filters: Filter): void {
     // Map generic filters to stream-specific properties
     const streamFilters = {
-      StreamCategory: filters.Category,
-      StreamHashtags: filters.Hashtags,
-      StreamUserID: filters.UserID,
-      StreamFrom: filters.From,
-      StreamTo: filters.To,
+      StreamCategory: filters.FilterCategory,
+      StreamHashtags: filters.FilterHashtag,
+      StreamUserID: filters.FilterUserID,
+      StreamFrom: filters.FilterFrom,
+      StreamTo: filters.FilterTo,
     };
 
     this.streamViewService.clearStreams();

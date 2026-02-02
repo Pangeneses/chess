@@ -1,4 +1,3 @@
-// video.component.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -11,8 +10,8 @@ import { VideoDataService } from '@kwe/service/videoDataService/video.data.servi
 
 import { environment } from '@kwe/environments/environment';
 
-import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
-import { Video, VideoFilters } from '@kwe/types/videoTypes/video.types';
+import { Filter } from '@kwe/types/filterTypes/filter.types';
+import { Video } from '@kwe/types/videoTypes/video.types';
 
 @Component({
   selector: 'app-component-video',
@@ -59,29 +58,15 @@ export class VideoComponent implements OnInit {
     });
   }
 
-  onFiltersChanged(filters: {
-    FilterUserID?: string;
-    FilterCategory?: EnumCategory;
-    FilterHashtag?: string[];
-    FilterFrom?: string;
-    FilterTo?: string;
-  }): void {
-    const videoFilters: Partial<VideoFilters> = {
-      VideoCategory: filters.FilterCategory,
-      VideoHashtag: filters.FilterHashtag,
-      VideoUserID: filters.FilterUserID,
-      VideoFrom: filters.FilterFrom,
-      VideoTo: filters.FilterTo,
-    };
-
-    const key = JSON.stringify(videoFilters);
+  onFiltersChanged(filters: Filter): void {
+    const key = JSON.stringify(filters);
     this.videoDataService.resetForFilters(key);
 
     this.videoDataService
       .fetchChunk({
         limit: this.limit,
         cursor: undefined,
-        filters: videoFilters,
+        filters: filters,
       })
       .subscribe({
         next: (hasMore) => {

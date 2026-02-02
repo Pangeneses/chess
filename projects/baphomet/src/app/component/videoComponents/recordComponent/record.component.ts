@@ -37,6 +37,9 @@ export class RecordComponent implements OnInit {
   videoFile: File | null = null;
   videoPreviewURL: string | null = null;
 
+  isUploading = false;
+  uploadProgress = 0;
+
   today = new Date();
 
   constructor(
@@ -117,30 +120,89 @@ export class RecordComponent implements OnInit {
   onVideoFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files[0]) {
-      this.videoFile = input.files[0];
+      const file = input.files[0];
+
+      // Validate file type
+      const validTypes = ['video/mp4', 'video/webm', 'video/ogg', 'video/quicktime'];
+      if (!validTypes.includes(file.type)) {
+        alert('Please select a valid video file (MP4, WebM, OGG, or MOV)');
+        return;
+      }
+
+      // Validate file size (e.g., max 500MB)
+      const maxSize = 500 * 1024 * 1024; // 500MB in bytes
+      if (file.size > maxSize) {
+        alert('File size must be less than 500MB');
+        return;
+      }
+
+      this.videoFile = file;
 
       // Create preview URL
+      if (this.videoPreviewURL) {
+        URL.revokeObjectURL(this.videoPreviewURL);
+      }
       this.videoPreviewURL = URL.createObjectURL(this.videoFile);
     }
   }
 
-  submitVideo(): void {
-    if (!this.videoTitle || !this.videoFile) {
-      alert('Title and video file are required.');
-      return;
+  removeVideo(): void {
+    if (this.videoPreviewURL) {
+      URL.revokeObjectURL(this.videoPreviewURL);
+    }
+    this.videoFile = null;
+    this.videoPreviewURL = null;
+
+    // Reset file input
+    const fileInput = document.getElementById('videoFileInput') as HTMLInputElement;
+    if (fileInput) {
+      fileInput.value = '';
+    }
+  }
+
+  validateForm(): string | null {
+    if (!this.videoTitle.trim()) {
+      return 'Video title is required';
+    }
+
+    if (this.videoTitle.length < 3) {
+      return 'Video title must be at least 3 characters';
+    }
+
+    if (this.videoTitle.length > 100) {
+      return 'Video title must be less than 100 characters';
+    }
+
+    if (!this.videoFile) {
+      return 'Please select a video file';
     }
 
     if (!this.CurrentUser?.ID) {
-      alert('Cannot submit video: missing user ID.');
+      return 'User not logged in';
+    }
+
+    if (this.selectedCategory === 'Unspecified') {
+      return 'Please select a category';
+    }
+
+    return null;
+  }
+
+  submitVideo(): void {
+    const validationError = this.validateForm();
+    if (validationError) {
+      alert(validationError);
       return;
     }
 
+    if (!this.videoFile) return;
+
+    this.isUploading = true;
+    this.uploadProgress = 0;
+
     const videoData: any = {
       VideoUserID: this.CurrentUser.ID,
-      VideoUserTag: this.CurrentUser.UserTag,
-      VideoUserBio: this.videoDescription || this.CurrentUser.UserBio,
-      VideoUserAvatar: this.CurrentUser.UserAvatar,
-      VideoTitle: this.videoTitle,
+      VideoTitle: this.videoTitle.trim(),
       VideoDate: this.today.toISOString(),
       VideoAccessTier: this.selectedAccessTier,
       VideoCategory: this.selectedCategory as EnumCategory,
@@ -152,13 +214,29 @@ export class RecordComponent implements OnInit {
     const videoForm = this.videoDataService.formBuilder();
     videoForm.patchValue(videoData);
 
-    // Now pass the form
+    // Simulate upload progress (in real app, use HttpClient progress events)
+    const progressInterval = setInterval(() => {
+      if (this.uploadProgress < 90) {
+        this.uploadProgress += 10;
+      }
+    }, 200);
+
+    // Upload video
     this.videoDataService.createVideo(videoForm, this.videoFile).subscribe({
-      next: () => {
-        alert('Video uploaded!');
-        this.router.navigate(['/video']);
+      next: (response) => {
+        clearInterval(progressInterval);
+        this.uploadProgress = 100;
+
+        setTimeout(() => {
+          alert('Video uploaded successfully!');
+          this.router.navigate(['/movies']);
+        }, 500);
       },
       error: (err) => {
+        clearInterval(progressInterval);
+        this.isUploading = false;
+        this.uploadProgress = 0;
+
         console.error('Upload error', err);
 
         if (err.error) {
@@ -182,5 +260,16 @@ export class RecordComponent implements OnInit {
         }
       },
     });
+  }
+
+  cancel(): void {
+    if (this.isUploading) {
+      if (!confirm('Upload in progress. Are you sure you want to cancel?')) {
+        return;
+      }
+    }
+
+    this.removeVideo();
+    this.router.navigate(['/movies']);
   }
 }

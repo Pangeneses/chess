@@ -1,182 +1,304 @@
-// record.component.scss
 .record-container {
-  position: relative;
-  top: 0%;
-  height: 100%;
-  left: 0%;
-  width: 100%;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-.record-header {
-  position: absolute;
-  top: 0%;
-  height: 30%;
-  left: 0%;
-  width: 100%;
-}
-
-.record-card {
-  position: absolute;
-  top: 30%;
-  height: 62%;
-  left: 10%;
-  width: 80%;
-  display: flex;
-  flex-direction: row;
-  background-color: #544380;
-  border: 3px solid #544380;
-}
-
-.record-confirm {
-  position: relative;
-  top: 0;
-  height: 100%;
-  left: 0;
-  width: 2%;
-}
-
-.record-confirm img {
-  width: 95%;
-}
-
-.record-confirm-accept,
-.record-confirm-reject {
-  position: relative;
-  top: 0;
-  height: 50%;
-  left: 0;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: whitesmoke;
-  border: 2px solid #544380;
-  cursor: pointer;
-}
-
-.record-user-info {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  left: 2%;
-  width: 25%;
-}
-
-.record-video-preview {
-  position: relative;
-  top: 0;
-  height: 50%;
-  left: 0;
-  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: black;
-}
-
-.record-video-preview video {
-  max-height: 100%;
-  max-width: 100%;
-}
-
-.record-no-video {
-  color: whitesmoke;
-  font-size: 1em;
-}
-
-.record-details {
-  position: relative;
-  top: 0;
-  height: 50%;
-  left: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.record-details-user {
-  flex: 0 0 40%;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow-y: scroll;
-  background-color: whitesmoke;
-  border: 2px solid #544380;
-}
-
-.record-details p {
-  flex: 0 0 1.5em;
-  font-size: 1em;
-  padding: 0.2em;
-  text-wrap: wrap;
-}
-
-.record-category,
-.record-access-tier,
-.record-hashtags {
-  flex: 0 0 15%;
-  width: 100%;
-  font-size: 1em;
-  border: 2px solid #544380;
+  min-height: 100vh;
 }
 
 .record-content {
-  position: absolute;
-  top: 0;
-  left: 27%;
-  width: 73%;
-  height: 100%;
+  flex: 1;
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  gap: 0.2em;
-  border: 2px solid #544380;
+  justify-content: center;
+  padding: 2rem 1rem;
 }
 
-.record-file-input {
-  flex: 0 0 8%;
-  font-size: 1em;
-  padding: 0.2em;
-  background-color: whitesmoke;
-  border: 2px solid #544380;
+.record-card {
+  width: 100%;
+  max-width: 800px;
+  background: var(--card-background);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.record-header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border-color);
 }
 
 .record-title {
-  flex: 0 0 8%;
-  font-size: 1.2em;
-  padding: 0.2em;
-  padding-left: 0.45em;
-  resize: none;
-  background-color: whitesmoke;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
 }
 
-.record-title::placeholder {
-  font-size: 1.2em;
+.record-cancel-btn {
+  padding: 0.5rem;
+  background: var(--background-secondary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--primary-color);
+    
+    img {
+      filter: invert(1);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.record-form {
   display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.record-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.record-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.record-upload-area {
+  position: relative;
+}
+
+.record-file-input {
+  display: none;
+}
+
+.record-upload-label {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--background-secondary);
+
+  &:hover {
+    border-color: var(--primary-color);
+    background: var(--background-hover);
+  }
 }
 
-.record-description {
-  flex: 1 1 auto;
-  font-size: 1em;
-  padding: 0.2em;
-  resize: none;
-  background-color: whitesmoke;
+.record-upload-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  opacity: 0.6;
 }
 
-.record-footer {
-  position: absolute;
-  bottom: 0%;
-  height: 5%;
-  left: 0%;
+.record-upload-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.record-upload-hint {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.record-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: 12px;
+}
+
+.record-preview-video {
   width: 100%;
+  max-height: 400px;
+  border-radius: 8px;
+  background: #000;
+}
+
+.record-preview-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.record-preview-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.record-preview-size {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-left: 1rem;
+}
+
+.record-remove-btn {
+  padding: 0.5rem 1rem;
+  background: var(--error-color, #dc3545);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled) {
+    background: darken(#dc3545, 10%);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.record-input,
+.record-select {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--input-background);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb), 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.record-char-count,
+.record-hint {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.record-progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: 8px;
+}
+
+.record-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.record-progress-fill {
+  height: 100%;
+  background: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+.record-progress-text {
+  text-align: center;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.record-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.record-btn {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.record-btn-cancel {
+  background: var(--background-secondary);
+  color: var(--text-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--background-hover);
+  }
+}
+
+.record-btn-submit {
+  background: var(--primary-color);
+  color: white;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+@media (max-width: 768px) {
+  .record-card {
+    padding: 1.5rem;
+  }
+
+  .record-title {
+    font-size: 1.5rem;
+  }
+
+  .record-upload-label {
+    padding: 2rem 1rem;
+  }
+
+  .record-actions {
+    flex-direction: column;
+    
+    .record-btn {
+      width: 100%;
+    }
+  }
 }

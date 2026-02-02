@@ -1,50 +1,145 @@
 <div class="video-container">
   <app-component-header class="video-header"></app-component-header>
 
-  <app-component-filter class="video-filter" (filtersChanged)="onFiltersChanged($event)" />
+  <div class="video-content">
+    @if (isLoading) {
+      <div class="video-loading">
+        <div class="loading-spinner"></div>
+        <p>Loading video...</p>
+      </div>
+    }
 
-  <div class="video-list-card">
-    <div class="video-list-new" [routerLink]="['/vnew']" routerLinkActive="active">
-      <img src="/icons/video-plus.svg" alt="New Video" />
-    </div>
+    @if (error) {
+      <div class="video-error">
+        <p>{{ error }}</p>
+        <button class="video-back-btn" (click)="goBack()">Back to Videos</button>
+      </div>
+    }
 
-    <div class="video-listed-container">
-      @for (video of videoChunk; track videoTrackFN($index, video)) {
-        <div class="video-video-card" (click)="watchVideo(video.VideoID)">
-          <div class="video-thumbnail">
-            @if (video.VideoFile) {
-              <video [src]="VIDEO_REPO + video.VideoFile" preload="metadata"></video>
-            } @else {
-              <img src="{{ VIDEO_REPO }}/thumbnails/default-video.webp" alt="Video Thumbnail" />
-            }
-          </div>
+    @if (!isLoading && !error && video) {
+      <div class="video-player-wrapper">
+        <div class="video-player-container" (mousemove)="onMouseMove()">
+          <video
+            #videoPlayer
+            class="video-player"
+            [src]="VIDEO_REPO + '/' + video.VideoPath"
+            (timeupdate)="onTimeUpdate()"
+            (ended)="onVideoEnded()"
+            (click)="togglePlay()"
+          ></video>
 
-          <div class="video-content">
-            <div class="video-title">{{ video.VideoTitle }}</div>
-
-            <div class="video-footer">
-              <div class="video-user">
-                {{ video.VideoUserTag }}
-              </div>
-              <div class="video-date">
-                {{ video.VideoDate.slice(0, 10) }}
-              </div>
-              <div class="video-category">
-                {{ video.VideoCategory }}
-              </div>
+          <div class="video-controls" [class.visible]="showControls">
+            <!-- Progress bar -->
+            <div class="video-progress-container">
+              <input
+                type="range"
+                class="video-progress"
+                min="0"
+                [max]="duration"
+                [value]="currentTime"
+                (input)="seek($event)"
+              />
             </div>
 
+            <!-- Control buttons -->
+            <div class="video-controls-bar">
+              <div class="video-controls-left">
+                <button class="video-control-btn" (click)="togglePlay()">
+                  @if (isPlaying) {
+                    <img src="/icons/pause.svg" alt="Pause" />
+                  } @else {
+                    <img src="/icons/play.svg" alt="Play" />
+                  }
+                </button>
+
+                <div class="video-volume-control">
+                  <button class="video-control-btn" (click)="toggleMute()">
+                    @if (isMuted || volume === 0) {
+                      <img src="/icons/volume-x.svg" alt="Unmute" />
+                    } @else if (volume < 0.5) {
+                      <img src="/icons/volume-1.svg" alt="Volume" />
+                    } @else {
+                      <img src="/icons/volume-2.svg" alt="Volume" />
+                    }
+                  </button>
+                  <input
+                    type="range"
+                    class="video-volume"
+                    min="0"
+                    max="1"
+                    step="0.1"
+                    [value]="volume"
+                    (input)="setVolume($event)"
+                  />
+                </div>
+
+                <div class="video-time">
+                  {{ formatTime(currentTime) }} / {{ formatTime(duration) }}
+                </div>
+              </div>
+
+              <div class="video-controls-right">
+                <button class="video-control-btn" (click)="toggleFullscreen()">
+                  @if (isFullscreen) {
+                    <img src="/icons/minimize.svg" alt="Exit Fullscreen" />
+                  } @else {
+                    <img src="/icons/maximize.svg" alt="Fullscreen" />
+                  }
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video info -->
+        <div class="video-info">
+          <div class="video-info-header">
+            <h1 class="video-title">{{ video.VideoTitle }}</h1>
+            <button class="video-back-btn" (click)="goBack()">
+              <img src="/icons/x.svg" alt="Close" />
+            </button>
+          </div>
+
+          <div class="video-meta">
+            <div class="video-meta-item">
+              <span class="video-category">{{ video.VideoCategory }}</span>
+            </div>
+            <div class="video-meta-item">
+              <span class="video-date">{{ video.VideoDate | date: 'medium' }}</span>
+            </div>
+            <div class="video-meta-item">
+              <span class="video-duration">{{ video.VideoDuration }}s</span>
+            </div>
+          </div>
+
+          @if (video.VideoHashtags && video.VideoHashtags.length > 0) {
             <div class="video-hashtags">
-              {{ video.VideoHashtags.join(' ') }}
+              @for (tag of video.VideoHashtags; track tag) {
+                <span class="video-hashtag">{{ tag }}</span>
+              }
             </div>
-          </div>
+          }
+
+          @if (video.VideoUserTag) {
+            <div class="video-author">
+              <div class="video-author-avatar">
+                @if (video.VideoUserAvatar) {
+                  <img [src]="AVATAR_REPO + '/' + video.VideoUserAvatar" [alt]="video.VideoUserTag" />
+                } @else {
+                  <div class="video-author-avatar-placeholder">{{ video.VideoUserTag.charAt(0).toUpperCase() }}</div>
+                }
+              </div>
+              <div class="video-author-info">
+                <div class="video-author-name">{{ video.VideoUserTag }}</div>
+                @if (video.VideoUserBio) {
+                  <div class="video-author-bio">{{ video.VideoUserBio }}</div>
+                }
+              </div>
+            </div>
+          }
         </div>
-      } @empty {
-        <div class="video-card">
-          <div class="video-title">No videos found.</div>
-        </div>
-      }
-    </div>
+      </div>
+    }
   </div>
 
   <app-component-footer class="video-footer"></app-component-footer>

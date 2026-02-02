@@ -10,8 +10,8 @@ import { ThreadService } from '@kwe/service/threadService/thread.service';
 
 import { environment } from '@kwe/environments/environment';
 
-import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
 import { Thread } from '@kwe/types/threadTypes/thread.types';
+import { Filter } from '@kwe/types/filterTypes/filter.types';
 
 @Component({
   selector: 'app-component-forum',
@@ -39,11 +39,9 @@ export class ForumComponent implements OnInit {
     private router: Router,
     private threadService: ThreadService,
   ) {
-
     this.threadService.stream$.subscribe((list) => {
       this.threadChunk = list;
     });
-
   }
 
   ngOnInit(): void {
@@ -66,13 +64,7 @@ export class ForumComponent implements OnInit {
     return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
-  onFiltersChanged(filters: {
-    FilterUserID?: string;
-    FilterCategory?: EnumCategory;
-    FilterHashtag?: string[];
-    FilterFrom?: string;
-    FilterTo?: string;
-  }): void {
+  onFiltersChanged(filters: Filter): void {
     const key = JSON.stringify(filters);
     this.hasMore = true;
 
@@ -90,7 +82,7 @@ export class ForumComponent implements OnInit {
     this.fetch(this.firstCursor, undefined, 'up');
   }
 
-  private fetch(cursor?: string, filters?: any, direction?: 'up' | 'down'): void {
+  private fetch(cursor?: string, filters?: Filter, direction?: 'up' | 'down'): void {
     this.isLoading = true;
 
     this.threadService

@@ -1,11 +1,11 @@
-// video-data.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
 
-import { Video, VideoFilters } from '@kwe/types/videoTypes/video.types';
+import { Video } from '@kwe/types/videoTypes/video.types';
+import { Filter } from '@kwe/types/filterTypes/filter.types';
 
 import { environment } from '@kwe/environments/environment';
 
@@ -13,18 +13,16 @@ interface FetchChunkOptions {
   limit: number;
   cursor?: string;
   direction?: 'up' | 'down';
-  filters?: Partial<VideoFilters>;
+  filters?: Filter;
 }
 
 @Injectable({ providedIn: 'root' })
 export class VideoDataService {
   private readonly endpoints = environment.endpoints;
 
-  // BehaviorSubject to hold the current list of videos
   private videosSubject = new BehaviorSubject<Video[]>([]);
   public videos$ = this.videosSubject.asObservable();
 
-  // Track current filter key
   private currentFilterKey: string = '';
 
   constructor(
@@ -48,8 +46,6 @@ export class VideoDataService {
       VideoPath: [''],
       VideoThumbnail: [''],
       VideoDuration: [0],
-      VideoViews: [0],
-      VideoLikes: [0],
     });
   }
 
@@ -70,20 +66,22 @@ export class VideoDataService {
     }
 
     if (options.filters) {
-      if (options.filters.VideoCategory) {
-        params = params.set('category', options.filters.VideoCategory);
+      const f = options.filters;
+
+      if (f.FilterCategory) {
+        params = params.set('VideoCategory', f.FilterCategory);
       }
-      if (options.filters.VideoHashtag && options.filters.VideoHashtag.length > 0) {
-        params = params.set('hashtags', options.filters.VideoHashtag.join(','));
+      if (f.FilterHashtag && f.FilterHashtag.length > 0) {
+        params = params.set('VideoHashtags', f.FilterHashtag.join(','));
       }
-      if (options.filters.VideoUserID) {
-        params = params.set('userId', options.filters.VideoUserID);
+      if (f.FilterUserID) {
+        params = params.set('VideoUserID', f.FilterUserID);
       }
-      if (options.filters.VideoFrom) {
-        params = params.set('from', options.filters.VideoFrom);
+      if (f.FilterFrom) {
+        params = params.set('VideoFrom', new Date(f.FilterFrom).toISOString());
       }
-      if (options.filters.VideoTo) {
-        params = params.set('to', options.filters.VideoTo);
+      if (f.FilterTo) {
+        params = params.set('VideoTo', new Date(f.FilterTo).toISOString());
       }
     }
 
@@ -93,10 +91,8 @@ export class VideoDataService {
         const currentList = this.videosSubject.value;
 
         if (options.direction === 'up') {
-          // Prepend newer videos
           this.videosSubject.next([...newVideos, ...currentList]);
         } else {
-          // Append older videos (default)
           this.videosSubject.next([...currentList, ...newVideos]);
         }
       }),
@@ -113,10 +109,8 @@ export class VideoDataService {
   createVideo(videoForm: FormGroup, videoFile: File): Observable<Video> {
     const formData = new FormData();
 
-    // Append video file
     formData.append('video', videoFile);
 
-    // Append video metadata
     const videoData = videoForm.getRawValue();
     Object.keys(videoData).forEach((key) => {
       if (videoData[key] !== null && videoData[key] !== undefined) {

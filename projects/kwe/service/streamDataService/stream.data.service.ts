@@ -3,8 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { Stream, StreamExtended } from '../../types/streamTypes/stream.types';
 import { environment } from '../../environments/environment.prod';
+
+import { Stream, StreamExtended } from '../../types/streamTypes/stream.types';
 
 @Injectable({ providedIn: 'root' })
 export class StreamDataService {

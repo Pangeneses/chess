@@ -1,13 +1,5 @@
 import { EnumCategory } from '../enumTypes/enum.types';
 
-export interface VideoFilters {
-  VideoCategory: EnumCategory;
-  VideoHashtag?: string[];
-  VideoUserID: string;
-  VideoFrom?: string;
-  VideoTo?: string;
-}
-
 export interface Video {
   VideoID: string;
   VideoUserID: string;

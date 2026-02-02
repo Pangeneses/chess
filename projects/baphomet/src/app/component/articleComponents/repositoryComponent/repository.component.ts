@@ -11,7 +11,7 @@ import { ArticleService } from '@kwe/service/articleService/article.service';
 import { environment } from '@kwe/environments/environment';
 
 import { ArticleExtended } from '@kwe/types/articleTypes/article.types';
-import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
+import { Filter } from '@kwe/types/filterTypes/filter.types';
 
 @Component({
   selector: 'app-component-repository',
@@ -54,13 +54,7 @@ export class RepositoryComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  onFiltersChanged(filters: {
-    FilterUserID?: string;
-    FilterCategory?: EnumCategory;
-    FilterHashtag?: string[];
-    FilterFrom?: string;
-    FilterTo?: string;
-  }): void {
+  onFiltersChanged(filters: Filter): void {
     this.articleService.clearArticles();
 
     this.articleService

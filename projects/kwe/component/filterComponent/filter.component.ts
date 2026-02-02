@@ -4,7 +4,8 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { CalendarComponent } from '../../component/calendarComponent/calendar.component';
 import { UsersComponent } from '../../component/usersComponent/users.component';
 
-import { EnumCategory } from '../../types/enumTypes/enum.types';
+import { Filter } from '@kwe/types/filterTypes/filter.types';
+import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-filter',
@@ -13,13 +14,7 @@ import { EnumCategory } from '../../types/enumTypes/enum.types';
   styleUrls: ['./filter.component.scss'],
 })
 export class FilterComponent implements OnInit {
-  @Output() filtersChanged = new EventEmitter<{
-    FilterCategory?: EnumCategory;
-    FilterHashtag?: string[];
-    FilterUserID?: string;
-    FilterFrom?: string;
-    FilterTo?: string;
-  }>();
+  @Output() filtersChanged = new EventEmitter<Filter>();
 
   constructor() {}
 
