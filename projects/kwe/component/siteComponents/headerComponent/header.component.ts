@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -21,6 +21,8 @@ export class HeaderComponent implements OnInit {
   userForm: FormGroup | null = null;
 
   usersName = '';
+
+  @Input() Banner: string = ''; 
 
   constructor(
     private router: Router,
