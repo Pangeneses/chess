@@ -2,7 +2,7 @@ import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { PassportComponent, PassportForm } from '@kwe/component/passportComponent/passport.component';
+import { PassportComponent, PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
 import { BaphometStateResetService } from './services/baphometStateResetService/baphomet.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';

@@ -64,4 +64,10 @@ const StreamSchema = new Schema({
   }
 });
 
-module.exports = mongoose.model("StreamModel", StreamSchema);
+const getStreamModel = (dbName) => {
+  const { getConnection } = require('../db');
+  const connection = getConnection(dbName);
+  return connection.model('StreamModel', StreamSchema);
+};
+
+module.exports = getStreamModel;

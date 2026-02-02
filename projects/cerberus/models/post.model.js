@@ -42,4 +42,10 @@ const PostSchema = new Schema({
   }
 });
 
-module.exports = mongoose.model("PostModel", PostSchema);
+const getPostModel = (dbName) => {
+  const { getConnection } = require('../db');
+  const connection = getConnection(dbName);
+  return connection.model('PostModel', PostSchema);
+};
+
+module.exports = getPostModel;

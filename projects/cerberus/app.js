@@ -2,7 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const cors = require("cors");
-const connectDB = require('./db');
+const { initConnections } = require('./db'); // Changed this line
 
 const fs = require('fs');
 const path = require('path');
@@ -22,9 +22,10 @@ app.use(cors({
       'https://pangeneses.com',
       'https://hv4d.pangeneses.com',
       'https://www.pangeneses.com',
-      'https://baphomet.reddragonsociety.com',
+      'https://admin.reddragonsociety.com',
       'https://reddragonsociety.com',
       'https://www.reddragonsociety.com',
+      'https://baphomet.houseofreddragon.com',
       'https://houseofreddragon.com',
       'https://www.houseofreddragon.com',
   ],
@@ -58,8 +59,8 @@ app.use('/public', express.static('public'));
 
 const PORT = process.env.PORT || 500002;
 
-connectDB();
-
-app.listen(PORT, () => {
-  console.log(`Server started on port ${PORT}`);
+initConnections().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server started on port ${PORT}`);
+  });
 });

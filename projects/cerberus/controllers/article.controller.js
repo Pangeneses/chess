@@ -1,12 +1,11 @@
 const mongoose = require('mongoose');
 const path = require('path');
 
-const ArticleModel = require('../models/article.model');
+const getUserModel = require('../models/user.model');
+const getArticleModel = require('../models/article.model');
+const getJournalModel = require('../models/journal.model');
+
 const sanitizers = require('../services/sanitizer.service');
-
-const UserModel = require('../models/user.model');
-
-const JournalModel = require('../models/journal.model');
 
 const he = require('he');
 
@@ -28,6 +27,8 @@ const newArticle = async (req, res) => {
       return res.status(400).json({ error: 'Invalid User ID.' });
     }
 
+    const UserModel = getUserModel(req.dbName);
+
     const user = await UserModel.findById(ArticleUserID).select('UserName').lean();
 
     if (!user) {
@@ -45,6 +46,8 @@ const newArticle = async (req, res) => {
     if (charCount < 500) {
       return res.status(400).json({ error: 'Article must be at least 500 characters.' });
     }
+
+    const ArticleModel = getArticleModel(req.dbName);
 
     const article = await new ArticleModel({
       ArticleUserID: new mongoose.Types.ObjectId(ArticleUserID),
@@ -81,16 +84,20 @@ const getArticle = async (req, res) => {
   }
 
   try {
-    const article = await ArticleModel.findById(id).lean();
+    const ArticleModel = getArticleModel(req.dbName);
+
+    const article = await ArticleModel.findById(req.params.id);
 
     if (!article) {
       return res.status(404).json({ error: 'Article not found' });
     }
 
-    // Fetch user data
+    const UserModel = getUserModel(req.dbName);
+
     const user = await UserModel.findById(article.ArticleUserID).select('UserName').lean();
 
-    // Fetch journal data
+    const JournalModel = getJournalModel(req.dbName);
+
     const journal = await JournalModel.findOne({ UserID: article.ArticleUserID })
       .select('JournalDesc JournalBanner')
       .lean();
@@ -163,6 +170,8 @@ const getArticleChunk = async (req, res) => {
       filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
     }
 
+    const ArticleModel = getArticleModel(req.dbName);
+
     const article = await ArticleModel.find(filter)
       .sort({ _id: sortOrder })
       .limit(chunkLimit)
@@ -170,11 +179,15 @@ const getArticleChunk = async (req, res) => {
 
     const userIds = [...new Set(article.map((a) => a.ArticleUserID.toString()))];
 
+    const UserModel = getUserModel(req.dbName);
+
     const users = await UserModel.find({ _id: { $in: userIds } })
       .select('UserName')
       .lean();
 
     const userMap = Object.fromEntries(users.map((u) => [u._id.toString(), u]));
+
+    const JournalModel = getJournalModel(req.dbName);
 
     const journals = await JournalModel.find({ UserID: { $in: userIds } })
       .select('UserID JournalDesc JournalBanner')
@@ -230,6 +243,8 @@ const updateArticleInternal = async (req, res) => {
       updates.ArticleBody = cleaned;
     }
 
+    const ArticleModel = getArticleModel(req.dbName);
+
     const updated = await ArticleModel.findByIdAndUpdate(id, updates, {
       new: true,
       runValidators: true,
@@ -238,6 +253,8 @@ const updateArticleInternal = async (req, res) => {
     if (!updated) {
       return res.status(404).json({ error: 'Article not found' });
     }
+
+    const UserModel = getUserModel(req.dbName);
 
     // Fetch user data
     const user = await UserModel.findById(updated.ArticleUserID).select('UserName').lean();
@@ -278,6 +295,8 @@ const deleteArticle = async (req, res) => {
   }
 
   try {
+    const ArticleModel = getArticleModel(req.dbName);
+
     const deleted = await ArticleModel.findByIdAndDelete(id);
 
     if (!deleted) {

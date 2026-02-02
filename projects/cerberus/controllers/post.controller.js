@@ -1,11 +1,11 @@
 const mongoose = require('mongoose');
 const path = require('path');
 
-const ThreadModel = require('../models/thread.model');
-const PostModel = require('../models/post.model');
-const sanitizers = require('../services/sanitizer.service');
+const getUserModel = require('../models/user.model');
+const getPostModel = require('../models/post.model');
+const getThreadModel = require('../models/thread.model');
 
-const UserModel = require('../models/user.model');
+const sanitizers = require('../services/sanitizer.service');
 
 const he = require('he');
 
@@ -37,6 +37,8 @@ const newPost = async (req, res) => {
       });
     }
 
+    const ThreadModel = getThreadModel(req.dbName);
+
     const thread = await ThreadModel.findById(PostThreadID);
 
     if (!thread) {
@@ -45,6 +47,8 @@ const newPost = async (req, res) => {
 
     const lastPostID =
       thread.ThreadPost.length > 0 ? thread.ThreadPost[thread.ThreadPost.length - 1] : null;
+
+    const PostModel = getPostModel(req.dbName);
 
     const post = await new PostModel({
       PostUserID,
@@ -89,10 +93,14 @@ const getBatch = async (req, res) => {
       return res.status(400).json({ error: `Invalid PostID: ${invalid}` });
     }
 
+    const PostModel = getPostModel(req.dbName);
+
     const post = await PostModel.find({ _id: { $in: ids } }).lean();
 
     const enriched = await Promise.all(
       post.map(async (p) => {
+        const UserModel = getUserModel(req.dbName);
+
         const user = await UserModel.findById(p.PostUserID).select('UserName Avatar').lean();
 
         return {

@@ -3,8 +3,8 @@ const mongoose = require('mongoose');
 const path = require('path');
 const fs = require('fs/promises');
 
-const UserModel = require('../models/user.model');
-const VideoModel = require('../models/video.model');
+const getUserModel = require('../models/user.model');
+const getVideoModel = require('../models/video.model');
 
 const sanitizers = require('../services/sanitizer.service');
 
@@ -31,6 +31,8 @@ const newVideo = async (req, res) => {
       return res.status(400).json({ error: 'Invalid User ID.' });
     }
 
+    const UserModel = getUserModel(req.dbName);
+
     const user = await UserModel.findById(VideoUserID).select('UserTag UserBio UserAvatar').lean();
 
     if (!user) {
@@ -41,6 +43,8 @@ const newVideo = async (req, res) => {
 
     const cleanedCategory = VideoCategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
+
+    const VideoModel = getVideoModel(req.dbName);
 
     const video = await new VideoModel({
       VideoUserID: new mongoose.Types.ObjectId(VideoUserID),
@@ -82,13 +86,16 @@ const getVideo = async (req, res) => {
   }
 
   try {
+    const VideoModel = getVideoModel(req.dbName);
+
     const video = await VideoModel.findById(id).lean();
 
     if (!video) {
       return res.status(404).json({ error: 'Video not found' });
     }
 
-    // Fetch user data
+    const UserModel = getUserModel(req.dbName);
+
     const user = await UserModel.findById(video.VideoUserID)
       .select('UserTag UserBio UserAvatar')
       .lean();
@@ -169,6 +176,8 @@ const getVideoChunk = async (req, res) => {
       filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(cursor) };
     }
 
+    const VideoModel = getVideoModel(req.dbName);
+
     const videos = await VideoModel.find(filter)
       .sort({ _id: sortOrder })
       .limit(chunkLimit + 1)
@@ -178,6 +187,8 @@ const getVideoChunk = async (req, res) => {
     const results = hasMore ? videos.slice(0, chunkLimit) : videos;
 
     const userIds = [...new Set(results.map((v) => v.VideoUserID.toString()))];
+
+    const UserModel = getUserModel(req.dbName);
 
     const users = await UserModel.find({ _id: { $in: userIds } })
       .select('UserTag UserBio UserAvatar')
@@ -235,6 +246,8 @@ const updateVideoInternal = async (req, res) => {
       }
     }
 
+    const VideoModel = getVideoModel(req.dbName);
+
     const updated = await VideoModel.findByIdAndUpdate(id, updates, {
       new: true,
       runValidators: true,
@@ -244,7 +257,8 @@ const updateVideoInternal = async (req, res) => {
       return res.status(404).json({ error: 'Video not found' });
     }
 
-    // Fetch user data
+    const UserModel = getUserModel(req.dbName);
+
     const user = await UserModel.findById(updated.VideoUserID)
       .select('UserTag UserBio UserAvatar')
       .lean();
@@ -280,6 +294,8 @@ const deleteVideo = async (req, res) => {
   }
 
   try {
+    const VideoModel = getVideoModel(req.dbName);
+
     const deleted = await VideoModel.findByIdAndDelete(id);
 
     if (!deleted) {

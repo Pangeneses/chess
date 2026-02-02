@@ -66,4 +66,10 @@ const ThreadSchema = new Schema({
   },
 });
 
-module.exports = mongoose.model('ThreadModel', ThreadSchema);
+const getThreadModel = (dbName) => {
+  const { getConnection } = require('../db');
+  const connection = getConnection(dbName);
+  return connection.model('ThreadModel', ThreadSchema);
+};
+
+module.exports = getThreadModel;

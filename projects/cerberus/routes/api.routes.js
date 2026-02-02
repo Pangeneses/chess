@@ -1,6 +1,10 @@
 const express = require('express');
 const router = express.Router();
 
+const subdomainMiddleware = require('../middleware/subdomain.middleware');
+
+router.use(subdomainMiddleware);
+
 const threadRoutes = require('./apiRoutes/thread.routes');
 const postRoutes = require('./apiRoutes/post.routes');
 const articleRoutes = require('./apiRoutes/article.routes');

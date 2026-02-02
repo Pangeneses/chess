@@ -63,4 +63,10 @@ const VideoSchema = new Schema({
   }
 });
 
-module.exports = mongoose.model("VideoModel", VideoSchema);
+const getVideoModel = (dbName) => {
+  const { getConnection } = require('../db');
+  const connection = getConnection(dbName);
+  return connection.model('VideoModel', VideoSchema);
+};
+
+module.exports = getVideoModel;

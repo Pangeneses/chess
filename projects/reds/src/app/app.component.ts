@@ -2,13 +2,13 @@ import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { SplashComponent } from './component/siteComponents/splashComponent/splash.component';
-import { PassportComponent } from '@kwe/component/passportComponent/passport.component';
+import { SplashComponent } from '@kwe/component/siteComponents/splashComponent/splash.component'
+import { PassportComponent } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
 import { RedsStateResetService } from './services/redsStateResetService/reds.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
 
-import { PassportForm } from '@kwe/component/passportComponent/passport.component';
+import { PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
 import { environment } from '@kwe/environments/environment';
 

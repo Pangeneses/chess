@@ -70,4 +70,10 @@ const ArticleSchema = new Schema({
   }
 });
 
-module.exports = mongoose.model("ArticleModel", ArticleSchema);
+const getArticleModel = (dbName) => {
+  const { getConnection } = require('../db');
+  const connection = getConnection(dbName);
+  return connection.model('ArticleModel', ArticleSchema);
+};
+
+module.exports = getArticleModel;

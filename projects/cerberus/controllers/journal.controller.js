@@ -1,8 +1,7 @@
 const mongoose = require('mongoose');
 
-const JournalDescModel = require('../models/journal.model');
-
-const UserModel = require('../models/user.model');
+const getUserModel = require('../models/user.model');
+const getJournalModel = require('../models/journal.model');
 
 const JOURNAL_IMAGE_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i;
@@ -30,6 +29,8 @@ const updateJournalDesc = async (req, res) => {
       }
     }
 
+    const UserModel = getUserModel(req.dbName);
+
     const user = await UserModel.findById(UserID).select('_id').lean();
 
     if (!user) {
@@ -43,7 +44,9 @@ const updateJournalDesc = async (req, res) => {
       updates.JournalBanner = JournalBanner;
     }
 
-    const journal = await JournalDescModel.findOneAndUpdate(
+    const JournalModel = getJournalModel(req.dbName);
+
+    const journal = await JournalModel.findOneAndUpdate(
       { UserID: userObjectId },
       {
         $set: updates,
@@ -81,7 +84,9 @@ const getJournalDesc = async (req, res) => {
   }
 
   try {
-    const journal = await JournalDescModel.findOne({
+    const JournalModel = getJournalModel(req.dbName);
+
+    const journal = await JournalModel.findOne({
       UserID: new mongoose.Types.ObjectId(userId),
     }).lean();
 

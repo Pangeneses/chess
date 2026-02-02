@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
-const UserModel = require('../models/user.model');
-const StreamModel = require('../models/stream.model');
+const getUserModel = require('../models/user.model');
+const getStreamModel = require('../models/stream.model');
 
 const sanitizers = require('../services/sanitizer.service');
 
@@ -23,6 +23,8 @@ const newStream = async (req, res) => {
       return res.status(400).json({ error: 'Invalid User ID.' });
     }
 
+    const UserModel = getUserModel(req.dbName);
+
     const user = await UserModel.findById(StreamUserID).select('UserTag').lean();
 
     if (!user) {
@@ -33,6 +35,8 @@ const newStream = async (req, res) => {
 
     const cleanedCategory = StreamCategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
+        
+    const StreamModel = getStreamModel(req.dbName);
 
     const stream = await new StreamModel({
       StreamUserID: new mongoose.Types.ObjectId(StreamUserID),
@@ -68,14 +72,17 @@ const getStream = async (req, res) => {
     return res.status(400).json({ error: 'Invalid Stream ID' });
   }
 
-  try {
+  try {        
+    const StreamModel = getStreamModel(req.dbName);
+
     const stream = await StreamModel.findById(id).lean();
 
     if (!stream) {
       return res.status(404).json({ error: 'Stream not found' });
     }
 
-    // Fetch user data
+    const UserModel = getUserModel(req.dbName);
+
     const user = await UserModel.findById(stream.StreamUserID)
       .select('UserTag UserBio UserAvatar')
       .lean();
@@ -155,6 +162,8 @@ const getStreamChunk = async (req, res) => {
     if (lastID && mongoose.Types.ObjectId.isValid(lastID)) {
       filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
     }
+        
+    const StreamModel = getStreamModel(req.dbName);
 
     const streams = await StreamModel.find(filter)
       .sort({ _id: sortOrder })
@@ -162,6 +171,8 @@ const getStreamChunk = async (req, res) => {
       .lean();
 
     const userIds = [...new Set(streams.map((s) => s.StreamUserID.toString()))];
+
+    const UserModel = getUserModel(req.dbName);
 
     const users = await UserModel.find({ _id: { $in: userIds } })
       .select('UserTag UserBio UserAvatar')
@@ -203,6 +214,8 @@ const updateStreamInternal = async (req, res) => {
     if (updates.StreamCategory) {
       sanitizers.validateCategory(updates.StreamCategory);
     }
+        
+    const StreamModel = getStreamModel(req.dbName);
 
     const updated = await StreamModel.findByIdAndUpdate(id, updates, {
       new: true,
@@ -213,7 +226,8 @@ const updateStreamInternal = async (req, res) => {
       return res.status(404).json({ error: 'Stream not found' });
     }
 
-    // Fetch user data
+    const UserModel = getUserModel(req.dbName);
+
     const user = await UserModel.findById(updated.StreamUserID)
       .select('UserTag UserBio UserAvatar')
       .lean();
@@ -248,7 +262,9 @@ const deleteStream = async (req, res) => {
     return res.status(400).json({ error: 'Invalid stream ID' });
   }
 
-  try {
+  try {        
+    const StreamModel = getStreamModel(req.dbName);
+
     const deleted = await StreamModel.findByIdAndDelete(id);
 
     if (!deleted) {

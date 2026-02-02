@@ -1,15 +1,29 @@
 const mongoose = require('mongoose');
 
-async function connectDB() {
-  
+const connections = {};
+
+async function initConnections() {
   const start = Date.now();
   
-  await mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log('✅ MongoDB connected'))
-    .catch((err) => console.error('❌ MongoDB connection error:', err));
+  try {
+    connections.reds = await mongoose.createConnection(process.env.REDSDB_URI);
+    console.log('✅ REDS MongoDB connected');
     
-    console.log(`DB connected in ${Date.now() - start}ms`);
-
+    connections.hord = await mongoose.createConnection(process.env.HORDDB_URI);
+    console.log('✅ HORD MongoDB connected');
+    
+    console.log(`✅ All databases connected in ${Date.now() - start}ms`);
+  } catch (err) {
+    console.error('❌ MongoDB connection error:', err);
+    process.exit(1);
+  }
 }
 
-module.exports = connectDB;
+function getConnection(dbName) {
+  if (!connections[dbName]) {
+    throw new Error(`Database connection '${dbName}' not found`);
+  }
+  return connections[dbName];
+}
+
+module.exports = { initConnections, getConnection };

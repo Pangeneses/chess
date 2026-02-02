@@ -38,4 +38,10 @@ const JournalDescSchema = new Schema({
   }
 });
 
-module.exports = mongoose.model("JournalDescModel", JournalDescSchema);
+const getJournalModel = (dbName) => {
+  const { getConnection } = require('../db');
+  const connection = getConnection(dbName);
+  return connection.model('JournalDescModel', JournalDescSchema);
+};
+
+module.exports = getJournalModel;
