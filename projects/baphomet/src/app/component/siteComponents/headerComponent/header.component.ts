@@ -35,7 +35,6 @@ export class HeaderComponent implements OnInit {
       
       if (userForm) {
         this.usersName = userForm.get('UserName')?.value || 'Guest';
-        console.log('User name:', this.usersName);
       } else {
         this.usersName = '';
         console.log('No user logged in');

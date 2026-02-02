@@ -128,6 +128,7 @@ export class ThreadService {
     return this.http
       .get<ThreadResponse>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
       .pipe(
+        map((res) => res.Threads),
         map((arr) => arr.map(this.normalize)),
         tap((list) => {
           if (list.length) this.merge(list);
