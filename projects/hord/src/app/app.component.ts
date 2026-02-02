@@ -41,7 +41,7 @@ export class AppComponent implements AfterViewInit {
     private cdr: ChangeDetectorRef,
   ) {}
 
-  landingSrc: string = '/assets/reds/Debug.mp4';
+  landingSrc: string = this.IMAGE_REPO + '/Landing.mp4';
 
   ngAfterViewInit(): void {
     this.hordStateResetService.reset();
