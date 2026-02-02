@@ -61,7 +61,7 @@ export class ThreadService {
     ThreadUserAvatar: d.ThreadUserAvatar ?? '',
     ThreadTitle: d.ThreadTitle ?? '',
     ThreadBody: d.ThreadBody ?? '',
-    ThreadPosts: Array.isArray(d.ThreadPost) ? d.ThreadPost : [],
+    ThreadPosts: Array.isArray(d.ThreadPosts) ? d.ThreadPosts : [],
     ThreadDate: d.ThreadDate ?? new Date().toISOString(),
     ThreadAccess: d.ThreadAccess ?? 0,
     ThreadCategory: d.ThreadCategory ?? EnumCategory.Unspecified,
