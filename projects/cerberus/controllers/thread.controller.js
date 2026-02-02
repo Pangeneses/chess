@@ -200,7 +200,7 @@ const getThreadChunk = async (req, res) => {
       }),
     );
 
-    return res.status(200).json({ Thread: formatted });
+    return res.status(200).json({ Threads: formatted });
   } catch (err) {
     console.error('Thread chunk failed:', err);
     return res.status(500).json({ error: 'Failed to fetch thread chunk' });
