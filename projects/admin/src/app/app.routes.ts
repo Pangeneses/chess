@@ -1,0 +1,40 @@
+import { Routes } from '@angular/router';
+
+/*********** SITE **************/
+
+/************ FORUM **************/
+import { ForumComponent } from '@kwe/component/forumComponents/forumComponent/forum.component';
+import { ThreadComponent } from '@kwe/component/forumComponents/threadComponent/thread.component';
+import { EngageComponent } from '@kwe/component/forumComponents/engageComponent/engage.component';
+
+/************ JOURNAL **************/
+import { RepositoryComponent } from '@kwe/component/articleComponents/repositoryComponent/repository.component';
+import { ArticleComponent } from '@kwe/component/articleComponents/articleComponent/article.component';
+import { ComposeComponent } from '@kwe/component/articleComponents/composeComponent/compose.component';
+
+/************ VIDEO **************/
+import { MoviesComponent } from '@kwe/component/videoComponents/moviesComponent/movies.component';
+import { VideoComponent } from '@kwe/component/videoComponents/videoComponent/video.component';
+import { RecordComponent } from '@kwe/component/videoComponents/recordComponent/record.component';
+
+/************ STREAM **************/
+import { StreamComponent } from '@kwe/component/streamComponents/streamComponent/stream.component';
+
+
+
+/************ SHOP **************/
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: '/' },
+  { path: 'forum', component: ForumComponent },
+  { path: 'thread', component: ThreadComponent },
+  { path: 'engage', component: EngageComponent },
+  { path: 'repository', component: RepositoryComponent },
+  { path: 'article', component: ArticleComponent },
+  { path: 'compose', component: ComposeComponent },
+  { path: 'movies', component: MoviesComponent },
+  { path: 'video', component: VideoComponent },
+  { path: 'record', component: RecordComponent },
+  { path: 'stream', component: StreamComponent },
+  { path: '**', redirectTo: '' }
+];

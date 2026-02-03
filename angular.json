@@ -237,31 +237,31 @@
         }
       }
     },
-    "baphomet": {
+    "admin": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"
         }
       },
-      "root": "projects/baphomet",
-      "sourceRoot": "projects/baphomet/src",
+      "root": "projects/admin",
+      "sourceRoot": "projects/admin/src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "/srv/baphomet/client",
-            "browser": "projects/baphomet/src/main.ts",
+            "outputPath": "/srv/admin/client",
+            "browser": "projects/admin/src/main.ts",
             "polyfills": [
               "zone.js"
             ],
-            "tsConfig": "projects/baphomet/tsconfig.app.json",
+            "tsConfig": "projects/admin/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/baphomet/public",
+                "input": "projects/admin/public",
                 "output": "public"
               },
               {
@@ -271,7 +271,7 @@
               }
             ],
             "styles": [
-              "projects/baphomet/src/styles.scss"
+              "projects/admin/src/styles.scss"
             ]
           },
           "configurations": {
@@ -313,10 +313,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "baphomet:build:production"
+              "buildTarget": "admin:build:production"
             },
             "development": {
-              "buildTarget": "baphomet:build:development"
+              "buildTarget": "admin:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -331,12 +331,12 @@
               "zone.js",
               "zone.js/testing"
             ],
-            "tsConfig": "projects/baphomet/tsconfig.spec.json",
+            "tsConfig": "projects/admin/tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/baphomet/public",
+                "input": "projects/admin/public",
                 "output": "public"
               },
               {
@@ -346,7 +346,7 @@
               }
             ],
             "styles": [
-              "projects/baphomet/src/styles.scss"
+              "projects/admin/src/styles.scss"
             ]
           }
         }
@@ -462,6 +462,121 @@
             ],
             "styles": [
               "projects/reds/src/styles.scss"
+            ]
+          }
+        }
+      }
+    },
+    "baphomet": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/baphomet",
+      "sourceRoot": "projects/baphomet/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "/srv/baphomet/client",
+            "browser": "projects/baphomet/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/baphomet/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/baphomet/public",
+                "output": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/kwe/public/icons",
+                "output": "icons"
+              }
+            ],
+            "styles": [
+              "projects/baphomet/src/styles.scss"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/kwe/environments/environment.ts",
+                  "with": "projects/kwe/environments/environment.prod.ts"
+                }
+              ],
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10MB",
+                  "maximumError": "10MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 6003,
+            "host": "0.0.0.0",
+            "open": false
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "baphomet:build:production"
+            },
+            "development": {
+              "buildTarget": "baphomet:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/baphomet/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/baphomet/public",
+                "output": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/kwe/public/icons",
+                "output": "icons"
+              }
+            ],
+            "styles": [
+              "projects/baphomet/src/styles.scss"
             ]
           }
         }
