@@ -38,7 +38,7 @@ app.register(fastifyCors, {
       'https://baphomet.houseofreddragon.com',
       'https://houseofreddragon.com',
       'https://www.houseofreddragon.com',
-    ];
+    ],
     
     if (!origin || allowedOrigins.includes(origin)) {
       cb(null, true);
@@ -47,7 +47,7 @@ app.register(fastifyCors, {
     }
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-DB-Origin'],
   credentials: false,
 });
 
