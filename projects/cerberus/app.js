@@ -30,7 +30,7 @@ app.use(cors({
       'https://www.houseofreddragon.com',
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-DB-Origin'],
   credentials: false,
 }));
 
