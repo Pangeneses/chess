@@ -67,11 +67,11 @@ export class AppComponent implements AfterViewInit {
   }
 
   onSplashEnd(): void {
-    if (!this.isEnter) {
-      this.isLanding = true;
-      this.isEnter = true;
-      this.cdr.detectChanges();
-    }
+    this.isLanding = false;
+    this.isEnter = true;
+    this.isPassport = false;
+    this.isLoaded = false;
+    this.cdr.detectChanges();
   }
 
   navLogin(): void {
