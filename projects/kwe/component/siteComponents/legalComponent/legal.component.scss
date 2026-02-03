@@ -42,15 +42,17 @@
 
 .legal-content {
   flex: 1;
-  padding: 0.2em;
+  padding: 3em;
   display: flex;
   flex-direction: column;
-  gap: 0.5em;
+  gap: .75em;
   text-align: justify;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  hyphens: auto;
   overflow-y: scroll;
   scrollbar-color: #544380 whitesmoke;
   background-color: whitesmoke;
+}
+
+.legal-text-default {
+  font-size: 1.0em;
+  line-height: 1.25em;
 }
