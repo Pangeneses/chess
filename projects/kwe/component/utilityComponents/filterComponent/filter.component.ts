@@ -80,17 +80,13 @@ export class FilterComponent implements OnInit {
     this.fetchTimer = setTimeout(() => {
       const tagList = this.hashtags.split(/\s+/).filter((tag) => tag.startsWith('#'));
 
-      const FilterFrom = this.dateRange.FromDate?.toISOString();
-
-      const FilterTo = this.dateRange.ToDate?.toISOString();
-
       this.filtersChanged.emit({
         FilterCategory:
           this.selectedCategory !== EnumCategory.Unspecified ? this.selectedCategory : undefined,
         FilterHashtag: tagList.length > 0 ? tagList : undefined,
         FilterUserID: this.selectedUser || undefined,
-        FilterFrom,
-        FilterTo,
+        FilterFrom: this.dateRange.FromDate?.toISOString(),
+        FilterTo: this.dateRange.ToDate?.toISOString(),
       });
     }, 250);
   }

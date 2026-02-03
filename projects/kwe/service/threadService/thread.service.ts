@@ -9,9 +9,8 @@ import { Thread, ThreadResponse } from '../../types/threadTypes/thread.types';
 
 @Injectable({ providedIn: 'root' })
 export class ThreadService {
-
   readonly endpoints = environment.endpoints;
-  
+
   private readonly STORAGE_KEY = 'thread_v1';
 
   private threadSubject = new BehaviorSubject<Thread[]>([]);
@@ -124,15 +123,15 @@ export class ThreadService {
     );
 
     if (f.FilterFrom) {
-      params = params.set('FilterFrom', new Date(f.FilterFrom).toISOString());
-    } else  {
+      params = params.set('FilterFrom', f.FilterFrom);
+    } else {
       const startOfDay = new Date();
       startOfDay.setHours(0, 0, 0, 0);
       params = params.set('FilterFrom', startOfDay.toISOString());
     }
 
     if (f.FilterTo) {
-      params = params.set('FilterTo', new Date(f.FilterTo).toISOString());
+      params = params.set('FilterTo', f.FilterTo);
     } else {
       const endOfDay = new Date();
       endOfDay.setHours(23, 59, 59, 999);
