@@ -23,11 +23,16 @@
 }
 
 .header-banner-img {
-  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  height: 100%;
 }
 
 .header-landing-img {
   object-fit: contain;
+  position: absolute;
+  inset: 0;
+  height: 100%;
   margin-left: 3%;
 }
 
