@@ -17,7 +17,7 @@ import { environment } from '@kwe/environments/environment.prod';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements AfterViewInit {
-  
+
   IMAGE_REPO = environment.endpoints.hord.public;
 
   PassportForm = PassportForm;
@@ -64,7 +64,7 @@ export class AppComponent implements AfterViewInit {
 
   onSplashEnd(): void {
     this.isSplash = false;
-    this.isVerify = false;
+    this.isVerify = true;
     this.isLogin = false;
     this.isLoaded = false;
     this.cdr.detectChanges();
