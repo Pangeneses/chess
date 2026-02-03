@@ -1,11 +1,10 @@
 const mongoose = require('mongoose');
 
+const getUserModel = require('../models/user.model');
 const getPostModel = require('../models/post.model');
 const getThreadModel = require('../models/thread.model');
 
 const sanitizers = require('../services/sanitizer.service');
-
-const UserModel = require('../models/user.model');
 
 const he = require('he');
 
@@ -54,7 +53,7 @@ const newThread = async (req, res) => {
         error: 'ThreadPost must be 100 - 3000 characters.',
       });
     }
-    
+
     const PostModel = getPostModel(req.dbName);
 
     const post = await new PostModel({
@@ -193,6 +192,8 @@ const getThreadChunk = async (req, res) => {
           const PostModel = getPostModel(req.dbName);
           post = await PostModel.findById(firstPostID).lean();
           if (post?.PostUserID) {
+            const UserModel = getUserModel(req.dbName);
+
             user = await UserModel.findById(post.PostUserID).select('UserName Avatar').lean();
           }
         }
