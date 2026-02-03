@@ -42,7 +42,7 @@ export class AppComponent implements AfterViewInit {
     private cdr: ChangeDetectorRef
   ) { }
 
-  landingSrc: string = environment.endpoints.reds.public + '/Debug.mp4';
+  landingSrc: string = environment.endpoints.reds.public + '/Landing.mp4';
 
   ngAfterViewInit(): void {
     this.redsStateResetService.reset();
@@ -87,8 +87,8 @@ export class AppComponent implements AfterViewInit {
     this.isEnter = false;
     this.isPassport = false;
     this.isLoaded = true;
-    this.router.navigate(['/headlines']).then(success => {
-      console.log('Navigation to /headlines result:', success);
+    this.router.navigate(['/forum']).then(success => {
+      console.log('Navigation to /forum result:', success);
     });
     this.cdr.detectChanges();
   }
