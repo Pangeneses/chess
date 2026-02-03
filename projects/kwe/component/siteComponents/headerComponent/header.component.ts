@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { PassportComponent } from '../../passportComponents/passportComponent/passport.component';
 
 import { UserService } from '../../../service/userService/user.service';
+import { PlatformService } from '../../../service/platformService/platform.service';
 
 import { environment } from '../../../environments/environment';
 
@@ -16,7 +17,7 @@ import { environment } from '../../../environments/environment';
 })
 export class HeaderComponent implements OnInit {
 
-  readonly IMAGE_REPO = environment.endpoints.baphomet.public;
+  readonly IMAGE_REPO: string = '';
 
   userForm: FormGroup | null = null;
 
@@ -26,8 +27,11 @@ export class HeaderComponent implements OnInit {
 
   constructor(
     private router: Router,
-    public userService: UserService,
-  ) { }
+    private userService: UserService,
+    private platformService: PlatformService
+  ) { 
+    this.IMAGE_REPO = environment.endpoints[this.platformService.platform as keyof typeof environment.endpoints].public;
+  }
 
   ngOnInit(): void {
     
