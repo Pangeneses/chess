@@ -3,10 +3,7 @@ import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
 import { SplashComponent } from '@kwe/component/siteComponents/splashComponent/splash.component';
-import {
-  PassportComponent,
-  PassportForm,
-} from '@kwe/component/passportComponents/passportComponent/passport.component';
+import { PassportComponent, PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
 import { HordStateResetService } from './services/hordStateResetService/hord.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
@@ -20,6 +17,7 @@ import { environment } from '@kwe/environments/environment.prod';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements AfterViewInit {
+  
   IMAGE_REPO = environment.endpoints.hord.public;
 
   PassportForm = PassportForm;
@@ -27,7 +25,6 @@ export class AppComponent implements AfterViewInit {
   title = 'House of Red Dragon';
 
   isSplash = true;
-  isEnter = false;
   isVerify = false;
   isLogin = false;
   isLoaded = false;
@@ -54,7 +51,6 @@ export class AppComponent implements AfterViewInit {
       .subscribe((event: NavigationEnd) => {
         if (event.url === '/' && this.hasInitialized && !this.isLoaded) {
           this.isSplash = true;
-          this.isEnter = false;
           this.isVerify = false;
           this.isLogin = false;
           this.isLoaded = false;
@@ -68,17 +64,7 @@ export class AppComponent implements AfterViewInit {
 
   onSplashEnd(): void {
     this.isSplash = false;
-    this.isEnter = true;
     this.isVerify = false;
-    this.isLogin = false;
-    this.isLoaded = false;
-    this.cdr.detectChanges();
-  }
-
-  onEnter(): void {
-    this.isSplash = false;
-    this.isEnter = false;
-    this.isVerify = true;
     this.isLogin = false;
     this.isLoaded = false;
     this.cdr.detectChanges();
@@ -87,7 +73,6 @@ export class AppComponent implements AfterViewInit {
   onAgeVerified(isAdult: boolean): void {
     if (isAdult) {
       this.isSplash = false;
-      this.isEnter = false;
       this.isVerify = false;
       this.isLogin = true;
       this.isLoaded = false;
@@ -100,7 +85,6 @@ export class AppComponent implements AfterViewInit {
 
   onLogin(): void {
     this.isSplash = false;
-    this.isEnter = false;
     this.isVerify = false;
     this.isLogin = false;
     this.isLoaded = true;

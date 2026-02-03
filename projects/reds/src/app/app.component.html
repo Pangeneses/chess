@@ -1,17 +1,23 @@
 <div class="app-container">
 
-    @if (isLanding) {
-    <app-component-splash class="app-splash" [class.hidden]="!isLanding" (ended)="onSplashEnd()"
+    @if (isSplash) {
+    <app-component-splash class="app-splash" [class.hidden]="!isSplash" (ended)="onSplashEnd()"
         [videoFile]="landingSrc" />
     }
 
-    @if (isEnter) {
-    <button class="app-login-button" (click)="this.navLogin()">
-        <p>LOGIN</p>
-    </button>
+    @if (isVerify) {
+      <div class="app-age-gate">
+        <img class="app-verify" src="{{IMAGE_REPO}}/Landing.jpg" />
+        <div class="app-age-gate-title">Mature Content Warning; This Site is Rated R</div>
+        <div class="app-age-gate-text">You must be 18 years or older to enter this site.</div>
+        <div class="app-age-gate-buttons">
+          <button class="app-age-gate-button app-age-gate-button-enter" (click)="onAgeVerified(true)">I am 18+</button>
+          <button class="app-age-gate-button app-age-gate-button-exit" (click)="onAgeVerified(false)">I am not 18+</button>
+        </div>
+      </div>
     }
 
-    @if (isPassport) {
+    @if (isLogin) {
     <app-component-passport class="app-passport" (loggedIn)="onLogin()" [passportForm]="PassportForm.Login"
         [isTabLogin]="true" [isTabForgot]="true" [isTabProfile]="true" [isTabJournal]="false" [isTabWallet]="false"
         [isTabSettings]="false" [isTabUsers]="true" [isTabContact]="true" [isTabLogout]="true">

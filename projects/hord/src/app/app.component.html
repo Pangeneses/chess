@@ -5,11 +5,6 @@
         [videoFile]="landingSrc" />
     }
 
-
-    @if (isEnter) {
-      <img class="app-landing" src="{{IMAGE_REPO}}/Landing.jpg" (click)="onEnter()" />
-    }
-
     @if (isVerify) {
       <div class="app-age-gate">
         <img class="app-verify" src="{{IMAGE_REPO}}/Landing.jpg" />

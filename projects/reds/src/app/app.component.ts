@@ -2,35 +2,31 @@ import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { SplashComponent } from '@kwe/component/siteComponents/splashComponent/splash.component'
-import { PassportComponent } from '@kwe/component/passportComponents/passportComponent/passport.component';
+import { SplashComponent } from '@kwe/component/siteComponents/splashComponent/splash.component';
+import { PassportComponent, PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
 import { RedsStateResetService } from './services/redsStateResetService/reds.state.reset.service';
 import { UserService } from '@kwe/service/userService/user.service';
 
-import { PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
-
-import { environment } from '@kwe/environments/environment';
+import { environment } from '@kwe/environments/environment.prod';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    SplashComponent,
-    PassportComponent,
-    RouterOutlet
-  ],
+  imports: [SplashComponent, PassportComponent, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements AfterViewInit {
+  
+  IMAGE_REPO = environment.endpoints.reds.public;
 
   PassportForm = PassportForm;
 
   title = 'Red Dragon Society';
 
-  isLanding = true;
-  isEnter = false;
-  isPassport = false;
+  isSplash = true;
+  isVerify = false;
+  isLogin = false;
   isLoaded = false;
 
   private hasInitialized = false;
@@ -39,10 +35,10 @@ export class AppComponent implements AfterViewInit {
     private redsStateResetService: RedsStateResetService,
     private userService: UserService,
     private router: Router,
-    private cdr: ChangeDetectorRef
-  ) { }
+    private cdr: ChangeDetectorRef,
+  ) {}
 
-  landingSrc: string = environment.endpoints.reds.public + '/Landing.mp4';
+  landingSrc: string = this.IMAGE_REPO + '/Landing.mp4';
 
   ngAfterViewInit(): void {
     this.redsStateResetService.reset();
@@ -51,12 +47,12 @@ export class AppComponent implements AfterViewInit {
     this.router.navigate(['/'], { replaceUrl: true });
 
     this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
+      .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         if (event.url === '/' && this.hasInitialized && !this.isLoaded) {
-          this.isLanding = true;
-          this.isEnter = false;
-          this.isPassport = false;
+          this.isSplash = true;
+          this.isVerify = false;
+          this.isLogin = false;
           this.isLoaded = false;
           this.userService.setCurrentUser(null);
           this.cdr.detectChanges();
@@ -67,30 +63,32 @@ export class AppComponent implements AfterViewInit {
   }
 
   onSplashEnd(): void {
-    this.isLanding = false;
-    this.isEnter = true;
-    this.isPassport = false;
+    this.isSplash = false;
+    this.isVerify = false;
+    this.isLogin = false;
     this.isLoaded = false;
     this.cdr.detectChanges();
   }
 
-  navLogin(): void {
-    this.isLanding = false;
-    this.isEnter = false;
-    this.isPassport = true;
-    this.isLoaded = false;
-    this.cdr.detectChanges();
+  onAgeVerified(isAdult: boolean): void {
+    if (isAdult) {
+      this.isSplash = false;
+      this.isVerify = false;
+      this.isLogin = true;
+      this.isLoaded = false;
+      localStorage.setItem('ageVerified', 'true');
+      this.cdr.detectChanges();
+    } else {
+      window.location.href = 'https://www.google.com';
+    }
   }
 
   onLogin(): void {
-    this.isLanding = false;
-    this.isEnter = false;
-    this.isPassport = false;
+    this.isSplash = false;
+    this.isVerify = false;
+    this.isLogin = false;
     this.isLoaded = true;
-    this.router.navigate(['/forum']).then(success => {
-      console.log('Navigation to /forum result:', success);
-    });
+    this.router.navigate(['/forum']);
     this.cdr.detectChanges();
   }
-
 }
