@@ -64,7 +64,7 @@ export class AppComponent implements AfterViewInit {
 
   onSplashEnd(): void {
     this.isSplash = false;
-    this.isVerify = false;
+    this.isVerify = true;
     this.isLogin = false;
     this.isLoaded = false;
     this.cdr.detectChanges();
