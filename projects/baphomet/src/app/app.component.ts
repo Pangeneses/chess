@@ -50,6 +50,7 @@ export class AppComponent implements AfterViewInit {
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         if (event.url === '/' && this.hasInitialized && !this.isLoaded) {
+          this.isSplash = true;
           this.isVerify = false;
           this.isLogin = false;
           this.isLoaded = false;
@@ -63,7 +64,7 @@ export class AppComponent implements AfterViewInit {
 
   onSplashEnd(): void {
     this.isSplash = false;
-    this.isVerify = false;
+    this.isVerify = true;
     this.isLogin = false;
     this.isLoaded = false;
     this.cdr.detectChanges();
