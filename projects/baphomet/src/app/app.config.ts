@@ -9,7 +9,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([dbOriginInterceptor('baphomet')])),
+    provideHttpClient(withInterceptors([dbOriginInterceptor('hord')])),
     { provide: PLATFORM_TOKEN, useValue: 'baphomet' },
   ],
 };
