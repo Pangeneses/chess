@@ -1,13 +1,7 @@
 #!/bin/bash
 
-# Check if a commit message is provided
-if [ -z "$1" ]; then
-  echo "Usage: $0 <commit_message>"
-  exit 1
-fi
-
 # Commit message
-COMMIT_MESSAGE=$1
+COMMIT_MESSAGE=$(date +"%Y-%m-%d %H:%M:%S")
 
 # Add all changes to git
 git add .
