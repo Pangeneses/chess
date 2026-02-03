@@ -42,18 +42,17 @@
 
 .tos-content {
   flex: 1;
-  padding: 0.2em;
+  padding: 3em;
   display: flex;
   flex-direction: column;
-  gap: 0.5em;
+  gap: .75em;
   text-align: justify;
   overflow-y: scroll;
   scrollbar-color: #544380 whitesmoke;
   background-color: whitesmoke;
 }
 
-.tos-content p {
-  display: flex;
-  justify-content: center;
-  align-self: center;
+.tos-text-default {
+  font-size: 1.0em;
+  line-height: 1.25em;
 }
