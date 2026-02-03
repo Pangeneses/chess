@@ -12,15 +12,6 @@
   box-sizing: border-box;
 }
 
-.header-banner-backer {
-  position: absolute;
-  overflow: hidden;
-  top: 30%;
-  left: 0%;
-  height: 30%;
-  width: 100%;
-}
-
 .header-banner {
   position: absolute;
   overflow: hidden;
@@ -36,9 +27,8 @@
 }
 
 .header-landing-img {
-  position: absolute;
-  left: 3%;
   object-fit: contain;
+  margin-left: 3%;
 }
 
 .header-user {
