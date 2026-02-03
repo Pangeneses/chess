@@ -38,7 +38,7 @@ app.register(fastifyCors, {
       'https://baphomet.houseofreddragon.com',
       'https://houseofreddragon.com',
       'https://www.houseofreddragon.com',
-    ],
+    ];
     
     if (!origin || allowedOrigins.includes(origin)) {
       cb(null, true);
