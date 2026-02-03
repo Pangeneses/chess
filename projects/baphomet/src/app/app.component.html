@@ -1,12 +1,12 @@
 <div class="app-container">
 
-    @if (isEnter) {
-      <img class="app-landing" src="{{IMAGE_REPO}}/Landing.jpg" (click)="onEnter()" />
+  @if (isSplash) {
+      <img class="app-landing" src="{{IMAGE_REPO}}/Landing.png" (click)="onEnter()" />
     }
 
     @if (isVerify) {
       <div class="app-age-gate">
-        <img class="app-verify" src="{{IMAGE_REPO}}/Landing.jpg" />
+        <img class="app-verify" src="{{IMAGE_REPO}}/Landing.png" />
         <div class="app-age-gate-title">Mature Content Warning; This Site is Rated R</div>
         <div class="app-age-gate-text">You must be 18 years or older to enter this site.</div>
         <div class="app-age-gate-buttons">
