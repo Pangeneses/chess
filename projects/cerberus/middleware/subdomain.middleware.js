@@ -11,3 +11,5 @@ const subdomainMiddleware = (req, res, next) => {
 
   next();
 };
+
+module.exports = subdomainMiddleware;
