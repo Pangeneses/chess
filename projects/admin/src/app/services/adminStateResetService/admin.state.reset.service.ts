@@ -7,7 +7,7 @@ import { PostService } from '@kwe/service/postService/post.service';
 import { ArticleService } from '@kwe/service/articleService/article.service';
 
 @Injectable({ providedIn: 'root' })
-export class BaphometStateResetService {
+export class AdminStateResetService {
   constructor(
     private appStateResetService: AppStateResetService,
     private threadService: ThreadService,
