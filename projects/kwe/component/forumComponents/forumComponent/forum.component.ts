@@ -10,8 +10,8 @@ import { ThreadService } from '../../../service/threadService/thread.service';
 
 import { environment } from '../../../environments/environment';
 
-import { Thread } from '../../../types/threadTypes/thread.types';
 import { Filter } from '../../../types/filterTypes/filter.types';
+import { Thread } from '../../../types/threadTypes/thread.types';
 
 @Component({
   selector: 'app-component-forum',
@@ -39,7 +39,7 @@ export class ForumComponent implements OnInit {
     private router: Router,
     private threadService: ThreadService,
   ) {
-    this.threadService.stream$.subscribe((list) => {
+    this.threadService.threads$.subscribe((list) => {
       this.threadChunk = list;
     });
   }
@@ -82,7 +82,10 @@ export class ForumComponent implements OnInit {
     this.fetch(this.firstCursor, undefined, 'up');
   }
 
-  private fetch(cursor?: string, filters?: Filter, direction?: 'up' | 'down'): void {
+  private fetch(
+    cursor?: string, 
+    filters?: Filter, 
+    direction?: 'up' | 'down'): void {
     this.isLoading = true;
 
     this.threadService

@@ -7,7 +7,7 @@ import { HeaderComponent } from '../../siteComponents/headerComponent/header.com
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { UserService } from '../../../service/userService/user.service';
-import { VideoDataService } from '../../../service/videoDataService/video.data.service';
+import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 
@@ -38,7 +38,7 @@ export class RecordComponent implements OnInit {
   constructor(
     private router: Router,
     private userService: UserService,
-    private videoDataService: VideoDataService,
+    private VideoService: VideoService,
   ) {}
 
   ngOnInit(): void {
@@ -204,7 +204,7 @@ export class RecordComponent implements OnInit {
     };
 
     // Create form and patch values
-    const videoForm = this.videoDataService.formBuilder();
+    const videoForm = this.VideoService.formBuilder();
     videoForm.patchValue(videoData);
 
     // Simulate upload progress (in real app, use HttpClient progress events)
@@ -215,7 +215,7 @@ export class RecordComponent implements OnInit {
     }, 200);
 
     // Upload video
-    this.videoDataService.createVideo(videoForm, this.videoFile).subscribe({
+    this.VideoService.createVideo(videoForm, this.videoFile).subscribe({
       next: (response) => {
         clearInterval(progressInterval);
         this.uploadProgress = 100;

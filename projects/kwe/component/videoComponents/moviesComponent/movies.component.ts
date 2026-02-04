@@ -6,12 +6,12 @@ import { HeaderComponent } from '../../siteComponents/headerComponent/header.com
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { VideoDataService } from '../../../service/videoDataService/video.data.service';
+import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 
 import { Filter } from '../../../types/filterTypes/filter.types';
-import { VideoExtended } from '../../../types/videoTypes/video.types';
+import { Video } from '../../../types/videoTypes/video.types';
 
 @Component({
   selector: 'app-component-movies',
@@ -27,9 +27,9 @@ import { VideoExtended } from '../../../types/videoTypes/video.types';
   styleUrl: './movies.component.scss',
 })
 export class MoviesComponent implements OnInit {
-  readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
+  readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  videoChunk: VideoExtended[] = [];
+  videoChunk: Video[] = [];
 
   isLoading = false;
   hasMore = true;
@@ -37,9 +37,9 @@ export class MoviesComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private videoDataService: VideoDataService,
+    private videoService: VideoService,
   ) {
-    this.videoDataService.videos$.subscribe((list) => {
+    this.videoService.videos$.subscribe((list) => {
       this.videoChunk = list;
     });
   }
@@ -56,15 +56,19 @@ export class MoviesComponent implements OnInit {
     return this.videoChunk.at(0)?.VideoID;
   }
 
-  videoTrackFN(_: number, video: VideoExtended): string {
+  videoTrackFN(_: number, video: Video): string {
     return video.VideoID;
+  }
+
+  CleanNBSP(text: string): string {
+    return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
   onFiltersChanged(filters: Filter): void {
     const key = JSON.stringify(filters);
     this.hasMore = true;
 
-    this.videoDataService.resetForFilters(key);
+    this.videoService.resetForFilters(key);
     this.fetch(undefined, filters);
   }
 
@@ -78,27 +82,28 @@ export class MoviesComponent implements OnInit {
     this.fetch(this.firstCursor, undefined, 'up');
   }
 
-  private fetch(cursor?: string, filters?: Filter, direction?: 'up' | 'down'): void {
+  private fetch(
+    cursor?: string, 
+    filters?: Filter, 
+    direction?: 'up' | 'down'): void {
     this.isLoading = true;
 
-    this.videoDataService
-      .fetchChunk({
-        limit: this.limit,
-        cursor,
-        direction,
-        filters,
-      })
-      .subscribe({
-        next: (hasMore) => {
-          this.hasMore = hasMore;
-          this.isLoading = false;
-        },
-        error: (err) => {
-          console.error('Video fetch failed:', err);
-          this.isLoading = false;
-          this.hasMore = false;
-        },
-      });
+    this.videoService.fetchChunk({
+      limit: this.limit,
+      cursor,
+      direction,
+      filters,
+    }).subscribe({
+      next: (hasMore) => {
+        this.hasMore = hasMore;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Video fetch failed:', err);
+        this.isLoading = false;
+        this.hasMore = false;
+      },
+    });
   }
 
   watchVideo(videoID: string): void {

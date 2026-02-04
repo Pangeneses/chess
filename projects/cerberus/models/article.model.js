@@ -51,6 +51,10 @@ const ArticleSchema = new Schema({
     type: String,
     required: true,
   },
+  ArticleSubcategory: {
+    type: String,
+    required: true,
+  },
   ArticleHashtags: {
     type: [String],
     required: true,

@@ -5,7 +5,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { VideoDataService } from '../../../service/videoDataService/video.data.service';
+import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 
@@ -40,7 +40,7 @@ export class VideoComponent implements OnInit, OnDestroy {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private videoDataService: VideoDataService,
+    private VideoService: VideoService,
   ) {
     const navigation = this.router.getCurrentNavigation();
     const state = navigation?.extras?.state;
@@ -75,7 +75,7 @@ export class VideoComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     this.error = null;
 
-    this.videoDataService.getVideoByID(videoID).subscribe({
+    this.VideoService.getVideoByID(videoID).subscribe({
       next: (video) => {
         this.video = video;
         this.isLoading = false;

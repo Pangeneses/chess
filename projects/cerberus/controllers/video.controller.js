@@ -20,6 +20,7 @@ const newVideo = async (req, res) => {
       VideoTitle,
       VideoAccessTier,
       VideoCategory,
+      VideoSubcategory, 
       VideoHashtags,
       VideoPath,
       VideoThumbnail,
@@ -32,7 +33,6 @@ const newVideo = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-
     const user = await UserModel.findById(VideoUserID).select('UserTag UserBio UserAvatar').lean();
 
     if (!user) {
@@ -42,6 +42,8 @@ const newVideo = async (req, res) => {
     sanitizers.validateHashtags(VideoHashtags || []);
 
     const cleanedCategory = VideoCategory.replace(/[\s_]/g, '');
+    const cleanedSubcategory = VideoSubcategory.replace(/[\s_]/g, ''); 
+
     sanitizers.validateCategory(cleanedCategory);
 
     const VideoModel = getVideoModel(req.dbName);
@@ -51,6 +53,7 @@ const newVideo = async (req, res) => {
       VideoTitle,
       VideoAccessTier,
       VideoCategory: cleanedCategory,
+      VideoSubcategory: cleanedSubcategory,
       VideoHashtags,
       VideoPath,
       VideoThumbnail,
@@ -64,6 +67,7 @@ const newVideo = async (req, res) => {
         ...video.toObject(),
         VideoID: video._id.toString(),
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
+        VideoSubcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
         VideoUserTag: user.UserTag,
         VideoUserBio: user.UserBio,
         VideoUserAvatar: user.UserAvatar,
@@ -127,6 +131,7 @@ const getVideoChunk = async (req, res) => {
       direction = 'down',
       VideoUserID,
       VideoCategory,
+      VideoSubcategory,  
       VideoHashtags,
       VideoAccessTier,
       VideoFrom,
@@ -139,12 +144,12 @@ const getVideoChunk = async (req, res) => {
       filter.VideoUserID = new mongoose.Types.ObjectId(VideoUserID);
     }
 
-    if (
-      typeof VideoCategory === 'string' &&
-      VideoCategory.trim() &&
-      VideoCategory !== 'Unspecified'
-    ) {
+    if (typeof VideoCategory === 'string' && VideoCategory.trim() && VideoCategory !== 'Unspecified') {
       filter.VideoCategory = VideoCategory.replace(/[\s_]/g, '');
+    }
+
+    if (typeof VideoSubcategory === 'string' && VideoSubcategory.trim() && VideoSubcategory !== 'Unspecified') {
+      filter.VideoSubcategory = VideoSubcategory.replace(/[\s_]/g, '');
     }
 
     if (typeof VideoHashtags === 'string') {
@@ -189,7 +194,6 @@ const getVideoChunk = async (req, res) => {
     const userIds = [...new Set(results.map((v) => v.VideoUserID.toString()))];
 
     const UserModel = getUserModel(req.dbName);
-
     const users = await UserModel.find({ _id: { $in: userIds } })
       .select('UserTag UserBio UserAvatar')
       .lean();
@@ -201,6 +205,7 @@ const getVideoChunk = async (req, res) => {
         ...v,
         VideoID: v._id.toString(),
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(v.VideoCategory),
+        VideoSubcategory: sanitizers.insertSpacesBetweenLowerUpper(v.VideoSubcategory), 
         VideoUserTag: userMap[v.VideoUserID.toString()]?.UserTag,
         VideoUserBio: userMap[v.VideoUserID.toString()]?.UserBio,
         VideoUserAvatar: userMap[v.VideoUserID.toString()]?.UserAvatar,
@@ -214,7 +219,7 @@ const getVideoChunk = async (req, res) => {
 };
 
 /* =========================================================
-   UPDATE / PATCH
+   UPDATE / PATCH VIDEO
    ========================================================= */
 const updateVideoInternal = async (req, res) => {
   const { id } = req.params;
@@ -235,13 +240,12 @@ const updateVideoInternal = async (req, res) => {
       sanitizers.validateCategory(updates.VideoCategory);
     }
 
+    if (updates.VideoSubcategory) {
+      updates.VideoSubcategory = updates.VideoSubcategory.replace(/[\s_]/g, '');
+    }
+
     if (updates.VideoPath) {
-      // Validate video filename format
-      if (
-        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(
-          updates.VideoPath,
-        )
-      ) {
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(updates.VideoPath)) {
         return res.status(400).json({ error: 'Invalid video filename format.' });
       }
     }
@@ -258,7 +262,6 @@ const updateVideoInternal = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-
     const user = await UserModel.findById(updated.VideoUserID)
       .select('UserTag UserBio UserAvatar')
       .lean();
@@ -269,6 +272,7 @@ const updateVideoInternal = async (req, res) => {
         ...updated.toObject(),
         VideoID: updated._id.toString(),
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.VideoCategory),
+        VideoSubcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.VideoSubcategory),  
         VideoUserTag: user?.UserTag,
         VideoUserBio: user?.UserBio,
         VideoUserAvatar: user?.UserAvatar,

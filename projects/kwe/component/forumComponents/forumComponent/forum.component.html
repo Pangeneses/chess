@@ -4,8 +4,9 @@
   <app-component-filter class="forum-filter" (filtersChanged)="onFiltersChanged($event)">
   </app-component-filter>
 
-  <div class="forum-list-card">
-    <div class="forum-list-new" [routerLink]="['/engage']" routerLinkActive="active">
+  <div class="forum-card">
+
+    <div class="forum-new" [routerLink]="['/engage']" routerLinkActive="active">
       <img src="icons/message-circle.svg" alt="New Thread" />
     </div>
 

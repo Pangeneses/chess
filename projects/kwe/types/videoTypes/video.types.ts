@@ -1,25 +1,39 @@
-import { CatagoryEnum } from '../enumTypes/enum.types';
+import {
+  CatagoryEnum,
+  NewsEnum,
+  AcademiaEnum,
+  ScienceEnum,
+  ArtsEnum,
+  EntertainmentEnum,
+  RedDragonSociety,
+  HouseOfRedDragon,
+} from '../enumTypes/enum.types';
 
 export interface Video {
   VideoID: string;
   VideoUserID: string;
+  VideoUserName: string;
+  VideoUserBio?: string;
+  VideoUserAvatar: string;
   VideoTitle: string;
+  VideoPlot: string;
   VideoDate: string;
-  VideoAccessTier: number;
-  VideoCategory: string;
-  VideoHashtags?: string[];
-  VideoVisibility: boolean;
-  VideoPath: string;
+  VideoAccess: number;
   VideoThumbnail?: string;
   VideoDuration?: number;
-}
-
-export interface VideoExtended extends Video {
-  VideoUserTag?: string;
-  VideoUserBio?: string;
-  VideoUserAvatar?: string;
+  VideoCategory: CatagoryEnum;
+  VideoSubcategory?:
+    | NewsEnum
+    | AcademiaEnum
+    | ScienceEnum
+    | ArtsEnum
+    | EntertainmentEnum
+    | RedDragonSociety
+    | HouseOfRedDragon;
+  VideoHashtags?: string[];
+  VideoVisibility: boolean;
 }
 
 export interface VideosResponse {
-  Videos: VideoExtended[];
+  Videos: Video[];
 }

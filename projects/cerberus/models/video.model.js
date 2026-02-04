@@ -34,6 +34,10 @@ const VideoSchema = new Schema({
     type: String, 
     required: [true, `Video requires category.`],
   },
+  VideoSubcategory: { 
+    type: String, 
+    required: [true, `Video requires category.`],
+  },
   VideoHashtags: {
     type: [String],
     required: false,

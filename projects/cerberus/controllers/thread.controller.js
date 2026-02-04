@@ -20,6 +20,7 @@ const newThread = async (req, res) => {
       ThreadDate,
       ThreadAccess,
       ThreadCategory,
+      ThreadSubcategory,
       ThreadHashtags,
       ThreadVisibility,
     } = req.body;
@@ -38,6 +39,9 @@ const newThread = async (req, res) => {
 
     const cleanedCategory = ThreadCategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
+
+    const cleanedSubcategory = ThreadSubcategory.replace(/[\s_]/g, '');
+    sanitizers.validateCategory(cleanedSubcategory);
 
     sanitizers.validateHashtags(ThreadHashtags || []);
 
@@ -73,6 +77,7 @@ const newThread = async (req, res) => {
       ThreadDate: ThreadDate || Date.now(),
       ThreadAccess,
       ThreadCategory: cleanedCategory,
+      ThreadSubcategory: cleanedSubcategory,
       ThreadHashtags,
       ThreadPosts: [post._id],
       ThreadVisibility: ThreadVisibility ?? true,
@@ -87,6 +92,7 @@ const newThread = async (req, res) => {
         ...thread.toObject(),
         ThreadID: thread._id.toString(),
         ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory),
+        ThreadSubcategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadSubcategory),
       },
     });
   } catch (err) {
@@ -138,6 +144,7 @@ const getThreadChunk = async (req, res) => {
       direction = 'down',
       FilterUserID,
       FilterCategory,
+      FilterSubcategory,
       FilterHashtag,
       FilterFrom,
       FilterTo,
@@ -151,6 +158,10 @@ const getThreadChunk = async (req, res) => {
 
     if (FilterCategory && FilterCategory !== 'Unspecified') {
       filter.ThreadCategory = FilterCategory.replace(/[\s_]/g, '');
+    }
+
+    if (FilterSubcategory && FilterSubcategory !== 'Unspecified') {
+      filter.ThreadSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
     }
 
     if (typeof FilterHashtag === 'string') {
@@ -202,6 +213,7 @@ const getThreadChunk = async (req, res) => {
           ...t,
           ThreadID: t._id.toString(),
           ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(t.ThreadCategory),
+          ThreadSubcategory: sanitizers.insertSpacesBetweenLowerUpper(t.ThreadSubcategory),
           ThreadBody: post?.PostBody ?? '',
           ThreadUserID: post?.PostUserID?.toString(),
           ThreadUserName: user?.UserName ?? 'Unknown',

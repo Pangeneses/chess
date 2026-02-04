@@ -6,61 +6,44 @@
       
   <div class="movies-card">
     
-    <div class="movies-nav">
-      <div class="movies-new" [routerLink]="['/record']" routerLinkActive="active">
-        <img src="/icons/plus.svg" alt="New" />
-      </div>
+    <div class="forum-list-new" [routerLink]="['/engage']" routerLinkActive="active">
+      <img src="/icons/plus.svg" alt="New Video" />
     </div>
 
-    <div class="movies-content">
-      @if (isLoading && videoChunk.length === 0) {
-        <div class="movies-loading">Loading videos...</div>
-      }
+    <div class="movies-listed-container">
+      @for (video of videoChunk; track videoTrackFN($index, video)) {
+        <div class="movies-video-card" (click)="readVideo(video.VideoID)">
+          <div class="video-content">
+            <div class="video-title" [innerHTML]="CleanNBSP(video.VideoTitle)"></div>
 
-      @if (!isLoading && videoChunk.length === 0) {
-        <div class="movies-empty">No videos found</div>
-      }
+            <div class="video-body" [innerHTML]="CleanNBSP(video.VideoBody)"></div>
 
-      @if (videoChunk.length > 0) {
-        <div class="movies-grid">
-          @for (video of videoChunk; track videoTrackFN($index, video)) {
-            <div class="movies-item" (click)="watchVideo(video.VideoID)">
-              <div class="movies-thumbnail">
-                <img 
-                  [src]="VIDEO_REPO + '/' + video.VideoThumbnail" 
-                  [alt]="video.VideoTitle"
-                  onerror="this.src='/icons/video-placeholder.svg'"
-                />
-                <div class="movies-duration">{{ video.VideoDuration }}s</div>
+            <div class="video-footer">
+              <div class="video-user-name">
+                {{ video.VideoUserName }}
               </div>
-              
-              <div class="movies-info">
-                <div class="movies-title">{{ video.VideoTitle }}</div>
-                <div class="movies-meta">
-                  <span class="movies-category">{{ video.VideoCategory }}</span>
-                  <span class="movies-date">{{ video.VideoDate | date: 'short' }}</span>
-                </div>
+
+              <div class="video-date">
+                {{ video.VideoDate.slice(0, 10) }}
+              </div>
+
+              <div class="video-category">
+                {{ video.VideoCategory }}
               </div>
             </div>
-          }
-        </div>
 
-        <div class="movies-pagination">
-          <button 
-            class="movies-btn-newer" 
-            (click)="loadNewer()"
-            [disabled]="isLoading"
-          >
-            Newer
-          </button>
-          
-          <button 
-            class="movies-btn-older" 
-            (click)="loadOlder()"
-            [disabled]="isLoading || !hasMore"
-          >
-            Older
-          </button>
+            <div class="video-hashtags">
+              {{ video.VideoHashtags.join(' ') }}
+            </div>
+          </div>
+
+          <div class="video-avatar">
+            <img src="{{ AVATAR_REPO }}/{{ video.VideoUserAvatar }}" alt="Avatar" />
+          </div>
+        </div>
+      } @empty {
+        <div class="video-card">
+          <div class="video-title">No video found.</div>
         </div>
       }
     </div>

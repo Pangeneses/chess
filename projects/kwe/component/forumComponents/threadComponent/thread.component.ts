@@ -3,8 +3,9 @@ import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { ReplyComponent } from '../replyComponent/reply.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
+
+import { ReplyComponent } from '../replyComponent/reply.component';
 
 import { ThreadService } from '../../../service/threadService/thread.service';
 import { PostService } from '../../../service/postService/post.service';

@@ -4,17 +4,26 @@ import { BehaviorSubject, Observable, map, tap, catchError, of } from 'rxjs';
 
 import { environment } from '@kwe/environments/environment';
 
-import { CatagoryEnum } from '../../types/enumTypes/enum.types';
+import {
+  CatagoryEnum,
+  NewsEnum,
+  AcademiaEnum,
+  ScienceEnum,
+  ArtsEnum,
+  EntertainmentEnum,
+  RedDragonSociety,
+  HouseOfRedDragon,
+} from '../../types/enumTypes/enum.types';
 import { Thread, ThreadResponse } from '../../types/threadTypes/thread.types';
 
 @Injectable({ providedIn: 'root' })
 export class ThreadService {
-  readonly endpoints = environment.endpoints;
+  private readonly endpoints = environment.endpoints;
 
   private readonly STORAGE_KEY = 'thread_v1';
 
   private threadSubject = new BehaviorSubject<Thread[]>([]);
-  readonly stream$ = this.threadSubject.asObservable();
+  readonly threads$ = this.threadSubject.asObservable();
 
   private activeFilterKey = '';
 
@@ -64,7 +73,19 @@ export class ThreadService {
     ThreadDate: d.ThreadDate ?? new Date().toISOString(),
     ThreadAccess: d.ThreadAccess ?? 0,
     ThreadCategory: d.ThreadCategory ?? CatagoryEnum.Unspecified,
+    ThreadSubcategory:
+      d.ThreadSubcategory &&
+      (Object.values(NewsEnum).includes(d.ThreadSubcategory) ||
+        Object.values(AcademiaEnum).includes(d.ThreadSubcategory) ||
+        Object.values(ScienceEnum).includes(d.ThreadSubcategory) ||
+        Object.values(ArtsEnum).includes(d.ThreadSubcategory) ||
+        Object.values(EntertainmentEnum).includes(d.ThreadSubcategory) ||
+        Object.values(RedDragonSociety).includes(d.ThreadSubcategory) ||
+        Object.values(HouseOfRedDragon).includes(d.ThreadSubcategory))
+        ? d.ThreadSubcategory
+        : undefined,
     ThreadHashtags: Array.isArray(d.ThreadHashtags) ? d.ThreadHashtags : [],
+    ThreadVisibility: true,
   });
 
   /* ---------- filter reset ---------- */
@@ -100,6 +121,14 @@ export class ThreadService {
     filters?: {
       FilterUserID?: string;
       FilterCategory?: CatagoryEnum;
+      FilterSubcategory?:
+        | NewsEnum
+        | AcademiaEnum
+        | ScienceEnum
+        | ArtsEnum
+        | EntertainmentEnum
+        | RedDragonSociety
+        | HouseOfRedDragon;
       FilterHashtags?: string[];
       FilterFrom?: string;
       FilterTo?: string;
@@ -116,6 +145,10 @@ export class ThreadService {
 
     if (f.FilterCategory && f.FilterCategory !== CatagoryEnum.Unspecified) {
       params = params.set('FilterCategory', f.FilterCategory.replace(/[\s_]/g, ''));
+    }
+
+    if (f.FilterSubcategory) {
+      params = params.set('FilterSubcategory', f.FilterSubcategory.replace(/[\s_]/g, ''));
     }
 
     f.FilterHashtags?.forEach(

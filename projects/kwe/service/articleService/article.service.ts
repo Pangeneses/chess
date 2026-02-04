@@ -5,7 +5,16 @@ import { map, tap, catchError } from 'rxjs/operators';
 
 import { environment } from '@kwe/environments/environment';
 
-import { CatagoryEnum } from '@kwe/types/enumTypes/enum.types';
+import {
+  CatagoryEnum,
+  NewsEnum,
+  AcademiaEnum,
+  ScienceEnum,
+  ArtsEnum,
+  EntertainmentEnum,
+  RedDragonSociety,
+  HouseOfRedDragon,
+} from '../../types/enumTypes/enum.types';
 import { Article, ArticleExtended, ArticleResponse } from '../../types/articleTypes/article.types';
 
 @Injectable({ providedIn: 'root' })
@@ -16,9 +25,7 @@ export class ArticleService {
 
   private articlesSubject = new BehaviorSubject<ArticleExtended[]>([]);
 
-  constructor(
-    private http: HttpClient,
-  ) {
+  constructor(private http: HttpClient) {
     this.restore();
   }
 
@@ -54,7 +61,19 @@ export class ArticleService {
     ArticleBody: a.ArticleBody ?? '',
     ArticleDate: a.ArticleDate ?? new Date().toISOString(),
     ArticleCategory: a.ArticleCategory ?? CatagoryEnum.Unspecified,
+    ArticleSubcategory:
+      a.ArticleSubcategory &&
+      (Object.values(NewsEnum).includes(a.ArticleSubcategory) ||
+        Object.values(AcademiaEnum).includes(a.ArticleSubcategory) ||
+        Object.values(ScienceEnum).includes(a.ArticleSubcategory) ||
+        Object.values(ArtsEnum).includes(a.ArticleSubcategory) ||
+        Object.values(EntertainmentEnum).includes(a.ArticleSubcategory) ||
+        Object.values(RedDragonSociety).includes(a.ArticleSubcategory) ||
+        Object.values(HouseOfRedDragon).includes(a.ArticleSubcategory))
+        ? a.ArticleSubcategory
+        : undefined,
     ArticleHashtags: Array.isArray(a.ArticleHashtags) ? a.ArticleHashtags : [],
+    ArticleVisibility: true,
   });
 
   /* ---------- state access ---------- */
@@ -97,6 +116,14 @@ export class ArticleService {
     direction?: 'up' | 'down';
     FilterUserID?: string;
     FilterCategory?: CatagoryEnum;
+    FilterSubcategory?:
+      | NewsEnum
+      | AcademiaEnum
+      | ScienceEnum
+      | ArtsEnum
+      | EntertainmentEnum
+      | RedDragonSociety
+      | HouseOfRedDragon;
     FilterHashtags?: string[];
     FilterFrom?: string;
     FilterTo?: string;
@@ -111,9 +138,14 @@ export class ArticleService {
       params = params.set('ArticleCategory', options.FilterCategory.replace(/[\s_]/g, ''));
     }
 
+    if (options.FilterSubcategory) {
+      params = params.set('ArticleSubcategory', options.FilterSubcategory.replace(/[\s_]/g, ''));
+    }
+
     options.FilterHashtags?.forEach(
       (tag) => tag.trim() && (params = params.append('ArticleHashtags', tag.trim())),
     );
+    
     if (options.FilterFrom) {
       params = params.set('FilterFrom', new Date(options.FilterFrom).toISOString());
     } else {
@@ -134,7 +166,7 @@ export class ArticleService {
       .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
       .pipe(
         map((res) => (Array.isArray(res) ? res : res.Articles)),
-        map((arr) => arr.map(this.normalize)),
+        map((arr) => arr.map(this.normalize)), 
         tap((arr) => {
           if (arr.length) this.mergeAndSet(arr);
         }),

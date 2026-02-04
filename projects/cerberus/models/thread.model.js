@@ -34,6 +34,10 @@ const ThreadSchema = new Schema({
     type: String,
     required: true,
   },
+  ThreadSubcategory: {
+    type: String,
+    required: true,
+  },
   ThreadHashtags: {
     type: [String],
     required: true,

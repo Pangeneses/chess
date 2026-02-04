@@ -19,6 +19,7 @@ const newArticle = async (req, res) => {
       ArticleTitle,
       ArticleBody,
       ArticleCategory,
+      ArticleSubcategory,
       ArticleHashtags,
       ArticleVisibility,
     } = req.body;
@@ -28,7 +29,6 @@ const newArticle = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-
     const user = await UserModel.findById(ArticleUserID).select('UserName').lean();
 
     if (!user) {
@@ -40,6 +40,9 @@ const newArticle = async (req, res) => {
     const cleanedCategory = ArticleCategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
 
+    const cleanedSubcategory = ArticleSubcategory.replace(/[\s_]/g, '');
+    sanitizers.validateCategory(cleanedSubcategory);
+
     const cleanedBody = sanitizers.sanitizeBodyFull(ArticleBody);
     const charCount = he.decode(cleanedBody.replace(/<[^>]*>/g, '')).trim().length;
 
@@ -48,12 +51,12 @@ const newArticle = async (req, res) => {
     }
 
     const ArticleModel = getArticleModel(req.dbName);
-
     const article = await new ArticleModel({
       ArticleUserID: new mongoose.Types.ObjectId(ArticleUserID),
       ArticleTitle,
       ArticleBody: cleanedBody,
       ArticleCategory: cleanedCategory,
+      ArticleSubcategory: cleanedSubcategory,
       ArticleHashtags,
       ArticleVisibility,
     }).save();
@@ -64,6 +67,7 @@ const newArticle = async (req, res) => {
         ...article.toObject(),
         ArticleID: article._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
+        ArticleSubcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory), // Include subcategory
         ArticleUserName: user.UserName,
       },
     });
@@ -129,6 +133,7 @@ const getArticleChunk = async (req, res) => {
       direction = 'down',
       FilterUserID,
       FilterCategory,
+      FilterSubcategory, 
       FilterHashtag,
       FilterFrom,
       FilterTo,
@@ -146,6 +151,14 @@ const getArticleChunk = async (req, res) => {
       FilterCategory !== 'Unspecified'
     ) {
       filter.ArticleCategory = FilterCategory.replace(/[\s_]/g, '');
+    }
+
+    if (
+      typeof FilterSubcategory === 'string' &&
+      FilterSubcategory.trim() &&
+      FilterSubcategory !== 'Unspecified'
+    ) {
+      filter.ArticleSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
     }
 
     if (typeof FilterHashtag === 'string') {
@@ -167,20 +180,19 @@ const getArticleChunk = async (req, res) => {
     const sortOrder = direction === 'up' ? 1 : -1;
 
     if (lastID && mongoose.Types.ObjectId.isValid(lastID)) {
-      filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
+      filter._id = {
+        [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID),
+      };
     }
 
     const ArticleModel = getArticleModel(req.dbName);
-
-    const article = await ArticleModel.find(filter)
+    const articles = await ArticleModel.find(filter)
       .sort({ _id: sortOrder })
       .limit(chunkLimit)
       .lean();
 
-    const userIds = [...new Set(article.map((a) => a.ArticleUserID.toString()))];
-
+    const userIds = [...new Set(articles.map((a) => a.ArticleUserID.toString()))];
     const UserModel = getUserModel(req.dbName);
-
     const users = await UserModel.find({ _id: { $in: userIds } })
       .select('UserName')
       .lean();
@@ -188,7 +200,6 @@ const getArticleChunk = async (req, res) => {
     const userMap = Object.fromEntries(users.map((u) => [u._id.toString(), u]));
 
     const JournalModel = getJournalModel(req.dbName);
-
     const journals = await JournalModel.find({ UserID: { $in: userIds } })
       .select('UserID JournalDesc JournalBanner')
       .lean();
@@ -196,10 +207,11 @@ const getArticleChunk = async (req, res) => {
     const journalMap = Object.fromEntries(journals.map((j) => [j.UserID.toString(), j]));
 
     return res.status(200).json({
-      Articles: article.map((a) => ({
+      Articles: articles.map((a) => ({
         ...a,
         ArticleID: a._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),
+        ArticleSubcategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleSubcategory),
         ArticleUserName: userMap[a.ArticleUserID.toString()]?.UserName,
         ArticleJournalDesc: journalMap[a.ArticleUserID.toString()]?.JournalDesc,
         ArticleJournalBanner: journalMap[a.ArticleUserID.toString()]?.JournalBanner,
@@ -256,10 +268,8 @@ const updateArticleInternal = async (req, res) => {
 
     const UserModel = getUserModel(req.dbName);
 
-    // Fetch user data
     const user = await UserModel.findById(updated.ArticleUserID).select('UserName').lean();
 
-    // Fetch journal data
     const journal = await JournalModel.findOne({ UserID: updated.ArticleUserID })
       .select('UserID JournalDesc JournalBanner')
       .lean();
