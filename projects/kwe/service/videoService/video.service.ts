@@ -192,25 +192,8 @@ export class VideoService {
       .pipe(map((res) => res.Video ?? res));
   }
 
-  createVideo(videoForm: FormGroup, videoFile: File): Observable<Video> {
-    const formData = new FormData();
-
-    formData.append('video', videoFile);
-
-    const videoData = videoForm.getRawValue();
-    Object.keys(videoData).forEach((key) => {
-      if (videoData[key] !== null && videoData[key] !== undefined) {
-        if (key === 'VideoHashtag' && Array.isArray(videoData[key])) {
-          formData.append(key, JSON.stringify(videoData[key]));
-        } else {
-          formData.append(key, videoData[key]);
-        }
-      }
-    });
-
-    return this.http
-      .post<any>(`${this.endpoints.cerberus.baseV1}/video`, formData)
-      .pipe(map((res) => res.Video ?? res));
+  newVideo(video: Video): Observable<any> {
+    return this.http.post(`${this.endpoints.cerberus.baseV1}/video`, video);
   }
 
   updateVideo(id: string, updates: Partial<Video>): Observable<Video> {

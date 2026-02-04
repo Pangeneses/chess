@@ -202,7 +202,7 @@ export class RecordComponent implements OnInit {
       VideoHashtags: this.parseHashtags(this.hashtagInput),
       VideoVisibility: true,
     };
-
+/*
     // Create form and patch values
     const videoForm = this.VideoService.formBuilder();
     videoForm.patchValue(videoData);
@@ -253,6 +253,7 @@ export class RecordComponent implements OnInit {
         }
       },
     });
+    */
   }
 
   cancel(): void {

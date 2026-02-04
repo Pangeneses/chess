@@ -38,7 +38,9 @@ export class ReplyComponent implements OnInit {
     ThreadDate: '',
     ThreadAccess: 0,
     ThreadCategory: CatagoryEnum.Unspecified,
+    ThreadSubcategory: undefined,
     ThreadHashtags: [],
+    ThreadVisibility: true,
   };
 
   readonly AVATAR_REPO = environment.endpoints.auth.public;

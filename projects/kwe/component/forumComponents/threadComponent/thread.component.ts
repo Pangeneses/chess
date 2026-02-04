@@ -44,7 +44,9 @@ export class ThreadComponent implements OnInit {
     ThreadDate: '',
     ThreadAccess: 0,
     ThreadCategory: CatagoryEnum.Unspecified,
+    ThreadSubcategory: undefined,
     ThreadHashtags: [],
+    ThreadVisibility: true,
   };
 
   posts: Post[] = [];

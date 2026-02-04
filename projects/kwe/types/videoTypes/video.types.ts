@@ -30,7 +30,7 @@ export interface Video {
     | EntertainmentEnum
     | RedDragonSociety
     | HouseOfRedDragon;
-  VideoHashtags?: string[];
+  VideoHashtags: string[];
   VideoVisibility: boolean;
 }
 

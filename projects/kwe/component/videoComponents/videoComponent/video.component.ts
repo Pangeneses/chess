@@ -9,7 +9,7 @@ import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 
-import { VideoExtended } from '../../../types/videoTypes/video.types';
+import { Video } from '../../../types/videoTypes/video.types';
 
 @Component({
   selector: 'app-component-video',
@@ -23,7 +23,7 @@ export class VideoComponent implements OnInit, OnDestroy {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  video: VideoExtended | null = null;
+  video: Video | null = null;
   isLoading = true;
   error: string | null = null;
 
@@ -46,7 +46,7 @@ export class VideoComponent implements OnInit, OnDestroy {
     const state = navigation?.extras?.state;
 
     if (state?.['video']) {
-      this.video = state['video'] as VideoExtended;
+      this.video = state['video'] as Video;
       this.isLoading = false;
     }
   }
