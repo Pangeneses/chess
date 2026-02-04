@@ -50,7 +50,7 @@
 
         <div class="video-content">
 
-            <textarea class="video-title" placeholder="ARTICLE TITLE" [(ngModel)]="articleTitle"></textarea>
+            <textarea class="video-title" placeholder="ARTICLE TITLE" [(ngModel)]="videoTitle"></textarea>
 
             <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
             </app-component-document>
