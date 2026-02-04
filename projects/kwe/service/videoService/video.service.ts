@@ -14,7 +14,7 @@ import {
   RedDragonSociety,
   HouseOfRedDragon,
 } from '../../types/enumTypes/enum.types';
-import { Video, VideosResponse } from '@kwe/types/videoTypes/video.types';
+import { Video, VideoExtended, VideosResponse } from '@kwe/types/videoTypes/video.types';
 
 @Injectable({ providedIn: 'root' })
 export class VideoService {
@@ -22,7 +22,7 @@ export class VideoService {
 
   private readonly STORAGE_KEY = 'video_v1';
 
-  private videoSubject = new BehaviorSubject<Video[]>([]);
+  private videoSubject = new BehaviorSubject<VideoExtended[]>([]);
   readonly videos$ = this.videoSubject.asObservable();
 
   private activeFilterKey = '';
@@ -47,7 +47,7 @@ export class VideoService {
     }
   }
 
-  private persist(list: Video[]): void {
+  private persist(list: VideoExtended[]): void {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
   }
 
@@ -56,17 +56,18 @@ export class VideoService {
     this.videoSubject.next([]);
   }
 
-  getSnapshot(): Video[] {
+  getSnapshot(): VideoExtended[] {
     return this.videoSubject.value;
   }
 
   /* ---------- normalization ---------- */
 
-  private normalize = (d: any): Video => ({
+  private normalize = (d: any): VideoExtended => ({
     VideoID: d.VideoID ?? '',
     VideoUserID: d.VideoUserID ?? '',
     VideoUserName: d.VideoUserName ?? '',
     VideoUserAvatar: d.VideoUserAvatar ?? '',
+    VideoUserBio: d.VideoUserBio ?? '',
     VideoTitle: d.VideoTitle ?? '',
     VideoPlot: d.VideoBody ?? '',
     VideoDate: d.VideoDate ?? new Date().toISOString(),
@@ -100,8 +101,8 @@ export class VideoService {
 
   /* ---------- merge + dedupe ---------- */
 
-  private merge(incoming: Video[]): void {
-    const map = new Map<string, Video>();
+  private merge(incoming: VideoExtended[]): void {
+    const map = new Map<string, VideoExtended>();
 
     [...this.videoSubject.value, ...incoming].forEach((t) => map.set(t.VideoID, t));
 
@@ -186,7 +187,7 @@ export class VideoService {
       );
   }
 
-  getVideoByID(id: string): Observable<Video> {
+  getVideoByID(id: string): Observable<VideoExtended> {
     return this.http
       .get<any>(`${this.endpoints.cerberus.baseV1}/video/${id}`)
       .pipe(map((res) => res.Video ?? res));

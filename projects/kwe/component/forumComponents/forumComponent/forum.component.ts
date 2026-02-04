@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -11,12 +10,11 @@ import { ThreadService } from '../../../service/threadService/thread.service';
 import { environment } from '../../../environments/environment';
 
 import { Filter } from '../../../types/filterTypes/filter.types';
-import { Thread } from '../../../types/threadTypes/thread.types';
+import { ThreadExtended } from '../../../types/threadTypes/thread.types';
 
 @Component({
   selector: 'app-component-forum',
   imports: [
-    CommonModule,
     HeaderComponent,
     FilterComponent,
     FooterComponent,
@@ -29,7 +27,7 @@ import { Thread } from '../../../types/threadTypes/thread.types';
 export class ForumComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  threadChunk: Thread[] = [];
+  threadChunk: ThreadExtended[] = [];
 
   isLoading = false;
   hasMore = true;
@@ -56,7 +54,7 @@ export class ForumComponent implements OnInit {
     return this.threadChunk.at(0)?.ThreadID;
   }
 
-  threadTrackFN(_: number, thread: Thread): string {
+  threadTrackFN(_: number, thread: ThreadExtended): string {
     return thread.ThreadID;
   }
 

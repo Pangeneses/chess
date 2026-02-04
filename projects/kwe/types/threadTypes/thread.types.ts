@@ -10,10 +10,7 @@ import {
 } from '../enumTypes/enum.types';
 
 export interface Thread {
-  ThreadID: string;
   ThreadUserID: string;
-  ThreadUserName: string;
-  ThreadUserAvatar: string;
   ThreadTitle: string;
   ThreadBody: string;
   ThreadPosts: string[];
@@ -32,6 +29,12 @@ export interface Thread {
   ThreadVisibility: boolean;
 }
 
+export interface ThreadExtended extends Thread {
+  ThreadID: string;
+  ThreadUserName: string;
+  ThreadUserAvatar: string;
+}
+
 export interface ThreadResponse {
-  Threads: Thread[];
+  Threads: ThreadExtended[];
 }

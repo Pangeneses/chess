@@ -87,14 +87,6 @@ export class ArticleService {
     return this.articlesSubject.value;
   }
 
-  getArticleByID(articleID: string): ArticleExtended | null {
-    const articles = this.getCurrentArticles();
-
-    const article = articles?.find((article) => article.ArticleID === articleID) ?? null;
-
-    return article;
-  }
-
   private mergeAndSet(incoming: ArticleExtended[]): void {
     const map = new Map<string, ArticleExtended>();
 
@@ -173,6 +165,10 @@ export class ArticleService {
         map((arr) => arr.length > 0),
         catchError(() => of(false)),
       );
+  }
+
+  getArticleByID(id: string): Observable<any> {
+    return this.http.get(`${this.endpoints.cerberus.baseV1}/article/${id}`);
   }
 
   postArticle(articleData: Article): Observable<any> {

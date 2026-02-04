@@ -1,13 +1,4 @@
-import { CommonModule } from '@angular/common';
-import {
-  Component,
-  OnInit,
-  AfterViewInit,
-  Output,
-  Input,
-  EventEmitter,
-  ViewChild,
-} from '@angular/core';
+import { Component, OnInit, Output, Input, EventEmitter } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { UserService } from '../../../service/userService/user.service';
@@ -18,16 +9,16 @@ import { DocumentComponent } from '../../../component/utilityComponents/document
 import { environment } from '../../../environments/environment';
 
 import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
-import { Thread } from '../../../types/threadTypes/thread.types';
+import { ThreadExtended } from '../../../types/threadTypes/thread.types';
 
 @Component({
   selector: 'app-component-reply',
-  imports: [CommonModule, FormsModule, DocumentComponent],
+  imports: [FormsModule, DocumentComponent],
   templateUrl: './reply.component.html',
   styleUrl: './reply.component.scss',
 })
 export class ReplyComponent implements OnInit {
-  @Input() CurrentThread: Thread = {
+  @Input() CurrentThread: ThreadExtended = {
     ThreadID: '',
     ThreadUserID: '',
     ThreadUserName: '',

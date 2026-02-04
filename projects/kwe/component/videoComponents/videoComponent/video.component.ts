@@ -1,5 +1,4 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -9,11 +8,11 @@ import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 
-import { Video } from '../../../types/videoTypes/video.types';
+import { VideoExtended } from '../../../types/videoTypes/video.types';
 
 @Component({
   selector: 'app-component-video',
-  imports: [CommonModule, HeaderComponent, FooterComponent],
+  imports: [HeaderComponent, FooterComponent],
   templateUrl: './video.component.html',
   styleUrl: './video.component.scss',
 })
@@ -23,7 +22,7 @@ export class VideoComponent implements OnInit, OnDestroy {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  video: Video | null = null;
+  video: VideoExtended | null = null;
   isLoading = true;
   error: string | null = null;
 
@@ -46,7 +45,7 @@ export class VideoComponent implements OnInit, OnDestroy {
     const state = navigation?.extras?.state;
 
     if (state?.['video']) {
-      this.video = state['video'] as Video;
+      this.video = state['video'] as VideoExtended;
       this.isLoading = false;
     }
   }

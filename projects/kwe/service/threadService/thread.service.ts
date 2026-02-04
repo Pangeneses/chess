@@ -14,7 +14,7 @@ import {
   RedDragonSociety,
   HouseOfRedDragon,
 } from '../../types/enumTypes/enum.types';
-import { Thread, ThreadResponse } from '../../types/threadTypes/thread.types';
+import { Thread, ThreadExtended, ThreadResponse } from '../../types/threadTypes/thread.types';
 
 @Injectable({ providedIn: 'root' })
 export class ThreadService {
@@ -22,7 +22,7 @@ export class ThreadService {
 
   private readonly STORAGE_KEY = 'thread_v1';
 
-  private threadSubject = new BehaviorSubject<Thread[]>([]);
+  private threadSubject = new BehaviorSubject<ThreadExtended[]>([]);
   readonly threads$ = this.threadSubject.asObservable();
 
   private activeFilterKey = '';
@@ -47,7 +47,7 @@ export class ThreadService {
     }
   }
 
-  private persist(list: Thread[]): void {
+  private persist(list: ThreadExtended[]): void {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
   }
 
@@ -56,13 +56,13 @@ export class ThreadService {
     this.threadSubject.next([]);
   }
 
-  getSnapshot(): Thread[] {
+  getSnapshot(): ThreadExtended[] {
     return this.threadSubject.value;
   }
 
   /* ---------- normalization ---------- */
 
-  private normalize = (d: any): Thread => ({
+  private normalize = (d: any): ThreadExtended => ({
     ThreadID: d.ThreadID ?? '',
     ThreadUserID: d.ThreadUserID ?? '',
     ThreadUserName: d.ThreadUserName ?? '',
@@ -99,8 +99,8 @@ export class ThreadService {
 
   /* ---------- merge + dedupe ---------- */
 
-  private merge(incoming: Thread[]): void {
-    const map = new Map<string, Thread>();
+  private merge(incoming: ThreadExtended[]): void {
+    const map = new Map<string, ThreadExtended>();
 
     [...this.threadSubject.value, ...incoming].forEach((t) => map.set(t.ThreadID, t));
 

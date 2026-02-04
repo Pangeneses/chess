@@ -10,11 +10,7 @@ import {
 } from '../enumTypes/enum.types';
 
 export interface Video {
-  VideoID: string;
   VideoUserID: string;
-  VideoUserName: string;
-  VideoUserBio?: string;
-  VideoUserAvatar: string;
   VideoTitle: string;
   VideoPlot: string;
   VideoDate: string;
@@ -34,6 +30,13 @@ export interface Video {
   VideoVisibility: boolean;
 }
 
+export interface VideoExtended extends Video {
+  VideoID: string;
+  VideoUserName: string;
+  VideoUserAvatar: string;
+  VideoUserBio: string;
+}
+
 export interface VideosResponse {
-  Videos: Video[];
+  Videos: VideoExtended[];
 }

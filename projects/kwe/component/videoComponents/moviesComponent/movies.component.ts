@@ -11,7 +11,7 @@ import { VideoService } from '../../../service/videoService/video.service';
 import { environment } from '../../../environments/environment';
 
 import { Filter } from '../../../types/filterTypes/filter.types';
-import { Video } from '../../../types/videoTypes/video.types';
+import { VideoExtended } from '../../../types/videoTypes/video.types';
 
 @Component({
   selector: 'app-component-movies',
@@ -29,7 +29,7 @@ import { Video } from '../../../types/videoTypes/video.types';
 export class MoviesComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  videoChunk: Video[] = [];
+  videoChunk: VideoExtended[] = [];
 
   isLoading = false;
   hasMore = true;
@@ -56,7 +56,7 @@ export class MoviesComponent implements OnInit {
     return this.videoChunk.at(0)?.VideoID;
   }
 
-  videoTrackFN(_: number, video: Video): string {
+  videoTrackFN(_: number, video: VideoExtended): string {
     return video.VideoID;
   }
 

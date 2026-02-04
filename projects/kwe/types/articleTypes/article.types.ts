@@ -10,7 +10,6 @@ import {
 } from '../enumTypes/enum.types';
 
 export interface Article {
-  ArticleID: string;
   ArticleUserID: string;
   ArticleTitle: string;
   ArticleBody: string;
@@ -29,9 +28,10 @@ export interface Article {
 }
 
 export interface ArticleExtended extends Article {
+  ArticleID: string;
   ArticleUserName: string;
-  ArticleJournalDesc: string;
   ArticleJournalBanner: string;
+  ArticleJournalDesc: string;
 }
 
 export interface ArticleResponse {

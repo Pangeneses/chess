@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -12,14 +11,13 @@ import { PostService } from '../../../service/postService/post.service';
 
 import { environment } from '../../../environments/environment';
 
-import { Thread } from '../../../types/threadTypes/thread.types';
-import { Post } from '../../../types/postTypes/post.types';
 import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
+import { ThreadExtended } from '../../../types/threadTypes/thread.types';
+import { Post } from '../../../types/postTypes/post.types';
 
 @Component({
   selector: 'app-component-thread',
   imports: [
-    CommonModule,
     HeaderComponent,
     ReplyComponent,
     FooterComponent,
@@ -33,7 +31,7 @@ import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 export class ThreadComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  thread: Thread = {
+  thread: ThreadExtended = {
     ThreadID: '',
     ThreadUserID: '',
     ThreadUserName: '',
@@ -69,7 +67,7 @@ export class ThreadComponent implements OnInit {
     const state = navigation?.extras?.state;
 
     if (state?.['thread']) {
-      this.thread = state['thread'] as Thread;
+      this.thread = state['thread'] as ThreadExtended;
     } else {
       console.error('No thread in router state');
       this.router.navigate(['/']);
