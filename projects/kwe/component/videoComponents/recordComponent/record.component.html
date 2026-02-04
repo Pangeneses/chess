@@ -1,158 +1,65 @@
-<div class="record-container">
-  <app-component-header class="record-header"></app-component-header>
+<div class="video-container">
 
-  <div class="record-content">
-    <div class="record-card">
-      <div class="record-header-section">
-        <h1 class="record-title">Upload Video</h1>
-        <button class="record-cancel-btn" (click)="cancel()" [disabled]="isUploading">
-          <img src="/icons/x.svg" alt="Cancel" />
-        </button>
-      </div>
+    <app-component-header class="video-header"></app-component-header>
 
-      <form class="record-form" (ngSubmit)="submitVideo()">
-        <!-- Video Upload Section -->
-        <div class="record-section">
-          <label class="record-label">Video File *</label>
-          
-          @if (!videoFile) {
-            <div class="record-upload-area">
-              <input
-                type="file"
-                id="videoFileInput"
-                accept="video/mp4,video/webm,video/ogg,video/quicktime"
-                (change)="onVideoFileSelected($event)"
-                class="record-file-input"
-              />
-              <label for="videoFileInput" class="record-upload-label">
-                <img src="/icons/upload.svg" alt="Upload" class="record-upload-icon" />
-                <span class="record-upload-text">Click to select video file</span>
-                <span class="record-upload-hint">MP4, WebM, OGG, or MOV (max 500MB)</span>
-              </label>
+    <div class="video-card">
+
+        <div class="video-confirm">
+
+            <div class="video-confirm-accept" (click)="submitArticle()">
+                <img src="/icons/save.svg" alt="Save" />
             </div>
-          }
 
-          @if (videoFile && videoPreviewURL) {
-            <div class="record-preview">
-              <video [src]="videoPreviewURL" controls class="record-preview-video"></video>
-              <div class="record-preview-info">
-                <span class="record-preview-name">{{ videoFile.name }}</span>
-                <span class="record-preview-size">{{ (videoFile.size / 1024 / 1024).toFixed(2) }} MB</span>
-              </div>
-              <button 
-                type="button" 
-                class="record-remove-btn" 
-                (click)="removeVideo()"
-                [disabled]="isUploading"
-              >
-                Remove
-              </button>
+            <div class="video-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
+                <img src="/icons/x.svg" alt="X" />
             </div>
-          }
+
         </div>
 
-        <!-- Video Title -->
-        <div class="record-section">
-          <label for="videoTitle" class="record-label">Video Title *</label>
-          <input
-            type="text"
-            id="videoTitle"
-            [(ngModel)]="videoTitle"
-            name="videoTitle"
-            placeholder="Enter video title"
-            class="record-input"
-            maxlength="100"
-            [disabled]="isUploading"
-            required
-          />
-          <span class="record-char-count">{{ videoTitle.length }}/100</span>
-        </div>
+        <div class="video-journal-info">
 
-        <!-- Category -->
-        <div class="record-section">
-          <label for="category" class="record-label">Category *</label>
-          <select
-            id="category"
-            [(ngModel)]="selectedCategory"
-            name="category"
-            class="record-select"
-            [disabled]="isUploading"
-            required
-          >
-            @for (cat of categoryOptions; track categoryTrackFN($index, cat)) {
-              <option [value]="cat.value">{{ cat.label }}</option>
-            }
-          </select>
-        </div>
+            <div class="video-banner">
 
-        <!-- Access Tier -->
-        <div class="record-section">
-          <label for="accessTier" class="record-label">Access Tier</label>
-          <select
-            id="accessTier"
-            [(ngModel)]="selectedAccessTier"
-            name="accessTier"
-            class="record-select"
-            [disabled]="isUploading"
-          >
-            @for (tier of accessTierOptions; track accessTierTrackFN($index, tier)) {
-              <option [value]="tier.value">{{ tier.label }}</option>
-            }
-          </select>
-        </div>
+                <img class="video-image" src="{{bannerURL}}" alt="Article Image" />
 
-        <!-- Hashtags -->
-        <div class="record-section">
-          <label for="hashtags" class="record-label">Hashtags (Optional)</label>
-          <input
-            type="text"
-            id="hashtags"
-            [(ngModel)]="hashtagInput"
-            name="hashtags"
-            placeholder="#example #tags (max 5)"
-            class="record-input"
-            (input)="onHashtagInput($event)"
-            (keydown)="onHashtagKeyDown($event)"
-            [disabled]="isUploading"
-          />
-          <span class="record-hint">Separate hashtags with spaces. Max 5 hashtags.</span>
-        </div>
-
-        <!-- Upload Progress -->
-        @if (isUploading) {
-          <div class="record-progress-section">
-            <div class="record-progress-bar">
-              <div class="record-progress-fill" [style.width.%]="uploadProgress"></div>
             </div>
-            <span class="record-progress-text">Uploading... {{ uploadProgress }}%</span>
-          </div>
-        }
 
-        <!-- Submit Button -->
-        <div class="record-actions">
-          <button
-            type="button"
-            class="record-btn record-btn-cancel"
-            (click)="cancel()"
-            [disabled]="isUploading"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            class="record-btn record-btn-submit"
-            [disabled]="isUploading || !videoFile || !videoTitle"
-          >
-            @if (isUploading) {
-              <span>Uploading...</span>
-            } @else {
-              <span>Upload Video</span>
-            }
-          </button>
+            <div class="video-details">
+
+                <div class="video-details-journal">
+                    <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+                    <p>Date: {{ today | date: 'longDate' }}</p>
+                </div>
+
+                <!-- Category Dropdown -->
+                <select class="video-category" [(ngModel)]="selectedCategory">
+
+                    @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
+                    <option [value]="cat.value">
+                        {{ cat.label }}
+                    </option>
+                    }
+
+                </select>
+
+                <input type="text" class="video-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
+                    (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
+            </div>
+
         </div>
-      </form>
+
+        <div class="video-content">
+
+            <textarea class="video-title" placeholder="ARTICLE TITLE" [(ngModel)]="articleTitle"></textarea>
+
+            <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+            </app-component-document>
+
+
+        </div>
+
     </div>
-  </div>
 
-  <app-component-footer class="record-footer"></app-component-footer>
+    <app-component-footer class="video-footer"></app-component-footer>
+
 </div>

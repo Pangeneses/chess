@@ -1,44 +1,46 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { UserService } from '../../../service/userService/user.service';
-import { VideoService } from '../../../service/videoService/video.service';
+import { VideoService } from '@kwe/service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 
 import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
-  selector: 'app-component-record',
-  imports: [CommonModule, HeaderComponent, FooterComponent, FormsModule],
-  templateUrl: './record.component.html',
-  styleUrl: './record.component.scss',
+  selector: 'app-component-compose',
+  imports: [
+    CommonModule, 
+    DocumentComponent,
+    HeaderComponent,
+    FooterComponent,
+    RouterLink,
+    RouterLinkActive,
+    FormsModule,
+  ],
+  templateUrl: './compose.component.html',
+  styleUrl: './compose.component.scss',
 })
-export class RecordComponent implements OnInit {
-  readonly VIDEO_REPO = environment.endpoints.cerberus.public;
+export class ComposeComponent implements OnInit {
+  readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentUser: any = null;
 
-  videoTitle: string = '';
-  videoDescription: string = '';
+  richTextContent: string = '';
 
-  videoFile: File | null = null;
-  videoPreviewURL: string | null = null;
-
-  isUploading = false;
-  uploadProgress = 0;
-
-  today = new Date();
+  bannerURL = this.JBANNER_REPO + '/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
 
   constructor(
     private router: Router,
     private userService: UserService,
-    private VideoService: VideoService,
+    private videoService: VideoService,
   ) {}
 
   ngOnInit(): void {
@@ -56,25 +58,11 @@ export class RecordComponent implements OnInit {
   }));
   selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
 
-  categoryTrackFN(index: number, category: { label: string; value: string }): string {
+  hashtagInput: string = '';
+
+  CategoryTrackFN(index: number, category: { label: string; value: string }): string {
     return category.value;
   }
-
-  selectedAccessTier: number = 0;
-  accessTierOptions = [
-    { label: 'Free', value: 0 },
-    { label: 'Tier 1', value: 1 },
-    { label: 'Tier 2', value: 2 },
-    { label: 'Tier 3', value: 3 },
-    { label: 'Tier 4', value: 4 },
-    { label: 'Premium', value: 5 },
-  ];
-
-  accessTierTrackFN(index: number, tier: { label: string; value: number }): number {
-    return tier.value;
-  }
-
-  hashtagInput: string = '';
 
   onHashtagInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value;
@@ -91,10 +79,12 @@ export class RecordComponent implements OnInit {
   onHashtagKeyDown(event: KeyboardEvent): void {
     if (event.key === 'Backspace') {
       const val = this.hashtagInput;
+
       const cursor = (event.target as HTMLInputElement).selectionStart ?? val.length;
 
       if (cursor >= 2 && val[cursor - 2] === ' ' && val[cursor - 1] === '#') {
         event.preventDefault();
+
         this.hashtagInput = val.slice(0, cursor - 2) + val.slice(cursor);
       }
     }
@@ -110,126 +100,39 @@ export class RecordComponent implements OnInit {
       .slice(0, 5);
   }
 
-  onVideoFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
-      const file = input.files[0];
+  videoTitle: string = '';
 
-      // Validate file type
-      const validTypes = ['video/mp4', 'video/webm', 'video/ogg', 'video/quicktime'];
-      if (!validTypes.includes(file.type)) {
-        alert('Please select a valid video file (MP4, WebM, OGG, or MOV)');
-        return;
-      }
-
-      // Validate file size (e.g., max 500MB)
-      const maxSize = 500 * 1024 * 1024; // 500MB in bytes
-      if (file.size > maxSize) {
-        alert('File size must be less than 500MB');
-        return;
-      }
-
-      this.videoFile = file;
-
-      // Create preview URL
-      if (this.videoPreviewURL) {
-        URL.revokeObjectURL(this.videoPreviewURL);
-      }
-      this.videoPreviewURL = URL.createObjectURL(this.videoFile);
-    }
-  }
-
-  removeVideo(): void {
-    if (this.videoPreviewURL) {
-      URL.revokeObjectURL(this.videoPreviewURL);
-    }
-    this.videoFile = null;
-    this.videoPreviewURL = null;
-
-    // Reset file input
-    const fileInput = document.getElementById('videoFileInput') as HTMLInputElement;
-    if (fileInput) {
-      fileInput.value = '';
-    }
-  }
-
-  validateForm(): string | null {
-    if (!this.videoTitle.trim()) {
-      return 'Video title is required';
-    }
-
-    if (this.videoTitle.length < 3) {
-      return 'Video title must be at least 3 characters';
-    }
-
-    if (this.videoTitle.length > 100) {
-      return 'Video title must be less than 100 characters';
-    }
-
-    if (!this.videoFile) {
-      return 'Please select a video file';
-    }
-
-    if (!this.CurrentUser?.ID) {
-      return 'User not logged in';
-    }
-
-    if (this.selectedCategory === 'Unspecified') {
-      return 'Please select a category';
-    }
-
-    return null;
-  }
+  today = new Date();
 
   submitVideo(): void {
-    const validationError = this.validateForm();
-    if (validationError) {
-      alert(validationError);
+    if (!this.videoTitle || !this.richTextContent) {
+      alert('Title and content are required.');
+
       return;
     }
 
-    if (!this.videoFile) return;
+    if (!this.CurrentUser?.ID) {
+      alert('Cannot submit video: missing user ID.');
 
-    this.isUploading = true;
-    this.uploadProgress = 0;
+      return;
+    }
 
     const videoData: any = {
       VideoUserID: this.CurrentUser.ID,
-      VideoTitle: this.videoTitle.trim(),
-      VideoDate: this.today.toISOString(),
-      VideoAccessTier: this.selectedAccessTier,
+      VideoTitle: this.videoTitle,
+      VideoBody: this.richTextContent,
       VideoCategory: this.selectedCategory as CatagoryEnum,
+      VideoDate: this.today.toISOString(),
       VideoHashtags: this.parseHashtags(this.hashtagInput),
-      VideoVisibility: true,
     };
-/*
-    // Create form and patch values
-    const videoForm = this.VideoService.formBuilder();
-    videoForm.patchValue(videoData);
 
-    // Simulate upload progress (in real app, use HttpClient progress events)
-    const progressInterval = setInterval(() => {
-      if (this.uploadProgress < 90) {
-        this.uploadProgress += 10;
-      }
-    }, 200);
+    this.videoService.newVideo(videoData).subscribe({
+      next: () => {
+        alert('Video uploaded!');
 
-    // Upload video
-    this.VideoService.createVideo(videoForm, this.videoFile).subscribe({
-      next: (response) => {
-        clearInterval(progressInterval);
-        this.uploadProgress = 100;
-
-        setTimeout(() => {
-          alert('Video uploaded successfully!');
-          this.router.navigate(['/movies']);
-        }, 500);
+        this.router.navigate(['/repository']);
       },
       error: (err) => {
-        clearInterval(progressInterval);
-        this.isUploading = false;
-        this.uploadProgress = 0;
-
         console.error('Upload error', err);
 
         if (err.error) {
@@ -237,6 +140,7 @@ export class RecordComponent implements OnInit {
 
           if (err.error.details) {
             console.error('Validation details:', err.error.details);
+
             alert(
               'Validation failed:\n' +
                 Object.entries(err.error.details)
@@ -253,17 +157,5 @@ export class RecordComponent implements OnInit {
         }
       },
     });
-    */
-  }
-
-  cancel(): void {
-    if (this.isUploading) {
-      if (!confirm('Upload in progress. Are you sure you want to cancel?')) {
-        return;
-      }
-    }
-
-    this.removeVideo();
-    this.router.navigate(['/movies']);
   }
 }
