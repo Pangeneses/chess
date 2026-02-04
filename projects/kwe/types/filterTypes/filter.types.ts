@@ -1,7 +1,7 @@
-import { EnumCategory } from '../enumTypes/enum.types';
+import { CatagoryEnum } from '../enumTypes/enum.types';
 
 export interface Filter {
-  FilterCategory?: EnumCategory;
+  FilterCategory?: CatagoryEnum;
   FilterHashtag?: string[];
   FilterUserID?: string;
   FilterFrom?: string;

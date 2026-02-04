@@ -101,8 +101,18 @@ const UserSchema = new mongoose.Schema(
 
     Role: {
       type: String,
-      enum: ['Admin', 'User'],
-      default: 'User'
+      enum: [ 
+        'Unauthorized',
+        'Banned User',
+        'Suspended User',
+        'New User',
+        'Active User',
+        'Inactive User',
+        'Creator',
+        'Admin',
+        'Baphomet',
+      ],
+      default: 'Unauthorized'
     },
 
     CreatedDate: {

@@ -13,7 +13,7 @@ import { ThreadService } from '../../../service/threadService/thread.service';
 
 import { environment } from '../../../environments/environment';
 
-import { EnumCategory } from '../../../types/enumTypes/enum.types';
+import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-engage',
@@ -62,14 +62,14 @@ export class EngageComponent implements OnInit {
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
-  EnumCategory = EnumCategory;
+  CatagoryEnum = CatagoryEnum;
 
-  categoryOptions = Object.entries(EnumCategory).map(([key, value]) => ({
+  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
     label: value,
     value: key,
   }));
 
-  selectedCategory: keyof typeof EnumCategory = 'Unspecified';
+  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
 
   hashtagInput: string = '';
 
@@ -140,7 +140,7 @@ export class EngageComponent implements OnInit {
       ThreadUserID: this.CurrentUser.ID,
       ThreadTitle: this.threadTitle,
       ThreadBody: this.richTextContent,
-      ThreadCategory: this.selectedCategory as EnumCategory,
+      ThreadCategory: this.selectedCategory as CatagoryEnum,
       ThreadHashtags: this.parseHashtags(this.hashtagInput),
       ThreadAccess: this.access,
       ThreadDate: this.today.toISOString(),

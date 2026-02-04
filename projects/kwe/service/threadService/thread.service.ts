@@ -4,7 +4,7 @@ import { BehaviorSubject, Observable, map, tap, catchError, of } from 'rxjs';
 
 import { environment } from '@kwe/environments/environment';
 
-import { EnumCategory } from '../../types/enumTypes/enum.types';
+import { CatagoryEnum } from '../../types/enumTypes/enum.types';
 import { Thread, ThreadResponse } from '../../types/threadTypes/thread.types';
 
 @Injectable({ providedIn: 'root' })
@@ -63,7 +63,7 @@ export class ThreadService {
     ThreadPosts: Array.isArray(d.ThreadPosts) ? d.ThreadPosts : [],
     ThreadDate: d.ThreadDate ?? new Date().toISOString(),
     ThreadAccess: d.ThreadAccess ?? 0,
-    ThreadCategory: d.ThreadCategory ?? EnumCategory.Unspecified,
+    ThreadCategory: d.ThreadCategory ?? CatagoryEnum.Unspecified,
     ThreadHashtags: Array.isArray(d.ThreadHashtags) ? d.ThreadHashtags : [],
   });
 
@@ -99,7 +99,7 @@ export class ThreadService {
     direction?: 'up' | 'down';
     filters?: {
       FilterUserID?: string;
-      FilterCategory?: EnumCategory;
+      FilterCategory?: CatagoryEnum;
       FilterHashtags?: string[];
       FilterFrom?: string;
       FilterTo?: string;
@@ -114,7 +114,7 @@ export class ThreadService {
 
     if (f.FilterUserID) params = params.set('FilterUserID', f.FilterUserID);
 
-    if (f.FilterCategory && f.FilterCategory !== EnumCategory.Unspecified) {
+    if (f.FilterCategory && f.FilterCategory !== CatagoryEnum.Unspecified) {
       params = params.set('FilterCategory', f.FilterCategory.replace(/[\s_]/g, ''));
     }
 

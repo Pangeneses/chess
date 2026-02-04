@@ -13,7 +13,7 @@ import { environment } from '../../../environments/environment';
 
 import { Thread } from '../../../types/threadTypes/thread.types';
 import { Post } from '../../../types/postTypes/post.types';
-import { EnumCategory } from '../../../types/enumTypes/enum.types';
+import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-thread',
@@ -42,7 +42,7 @@ export class ThreadComponent implements OnInit {
     ThreadPosts: [],
     ThreadDate: '',
     ThreadAccess: 0,
-    ThreadCategory: EnumCategory.Unspecified,
+    ThreadCategory: CatagoryEnum.Unspecified,
     ThreadHashtags: [],
   };
 

@@ -14,7 +14,7 @@ import { JournalService } from '../../../service/journalService/journal.service'
 import { environment } from '../../../environments/environment';
 
 import { Journal } from '../../../types/journalTypes/journal.types';
-import { EnumCategory } from '../../../types/enumTypes/enum.types';
+import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-compose',
@@ -69,12 +69,12 @@ export class ComposeComponent implements OnInit {
     });
   }
 
-  EnumCategory = EnumCategory;
-  categoryOptions = Object.entries(EnumCategory).map(([key, value]) => ({
+  CatagoryEnum = CatagoryEnum;
+  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
     label: value,
     value: key,
   }));
-  selectedCategory: keyof typeof EnumCategory = 'Unspecified';
+  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
 
   hashtagInput: string = '';
 
@@ -141,7 +141,7 @@ export class ComposeComponent implements OnInit {
       ArticleUserID: this.CurrentUser.ID,
       ArticleTitle: this.articleTitle,
       ArticleBody: this.richTextContent,
-      ArticleCategory: this.selectedCategory as EnumCategory,
+      ArticleCategory: this.selectedCategory as CatagoryEnum,
       ArticleDate: this.today.toISOString(),
       ArticleHashtags: this.parseHashtags(this.hashtagInput),
     };

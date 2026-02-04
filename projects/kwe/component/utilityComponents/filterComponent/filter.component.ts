@@ -1,11 +1,13 @@
 import { Component, EventEmitter, Output, OnInit, ViewEncapsulation } from '@angular/core';
-import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule, FormGroup } from '@angular/forms';
 
 import { CalendarComponent } from '../calendarComponent/calendar.component';
 import { UsersComponent } from '../../passportComponents/usersComponent/users.component';
 
+import { UserService } from '@kwe/service/userService/user.service';
+
 import { Filter } from '../../../types/filterTypes/filter.types';
-import { EnumCategory } from '../../../types/enumTypes/enum.types';
+import { RoleEnum, CatagoryEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-filter',
@@ -16,22 +18,43 @@ import { EnumCategory } from '../../../types/enumTypes/enum.types';
 export class FilterComponent implements OnInit {
   @Output() filtersChanged = new EventEmitter<Filter>();
 
-  constructor() {}
+  userForm: FormGroup | null = null;
 
-  ngOnInit() {}
+  userRole = RoleEnum.Unauthorized;
 
-  EnumCategory = EnumCategory;
-  categoryOptions = Object.values(EnumCategory).map((value) => ({
+  constructor(
+    private userService: UserService
+  ) {}
+
+  ngOnInit(): void {
+    
+    this.userService.currentUser$.subscribe((userForm) => {
+    
+      this.userForm = userForm;
+      
+      if (userForm) {
+        this.userRole = userForm.get('Role')?.value || RoleEnum.Unauthorized;
+      } else {
+        this.userRole = RoleEnum.Unauthorized;
+        console.log('No user logged in');
+      }
+    
+    });
+  
+  }
+
+  CatagoryEnum = CatagoryEnum;
+  categoryOptions = Object.values(CatagoryEnum).map((value) => ({
     label: value,
     value: value,
   }));
-  selectedCategory: EnumCategory = EnumCategory.Unspecified;
+  selectedCategory: CatagoryEnum = CatagoryEnum.Unspecified;
 
-  categoryTrackFN(index: number, category: { label: string; value: EnumCategory }): string {
+  categoryTrackFN(index: number, category: { label: string; value: CatagoryEnum }): string {
     return category.value;
   }
 
-  onCategoryChange(category: EnumCategory) {
+  onCategoryChange(category: CatagoryEnum) {
     this.selectedCategory = category;
 
     this.fetchThread();
@@ -82,7 +105,7 @@ export class FilterComponent implements OnInit {
 
       this.filtersChanged.emit({
         FilterCategory:
-          this.selectedCategory !== EnumCategory.Unspecified ? this.selectedCategory : undefined,
+          this.selectedCategory !== CatagoryEnum.Unspecified ? this.selectedCategory : undefined,
         FilterHashtag: tagList.length > 0 ? tagList : undefined,
         FilterUserID: this.selectedUser || undefined,
         FilterFrom: this.dateRange.FromDate?.toISOString(),

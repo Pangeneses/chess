@@ -50,15 +50,11 @@ export class LoginUserService {
         map(() => true),
 
         catchError((err: HttpErrorResponse | AuthError) => {
-          // If it's already an AuthError, just rethrow it
           if (this.isAuthError(err)) {
             return throwError(() => err);
           }
-
-          // Handle HTTP errors
           const code = this.mapHttpErrorToCode(err);
-          const message = err.error?.message ?? this.getDefaultMessage(code);
-          
+          const message = err.error?.message ?? this.getDefaultMessage(code);          
           return throwError(() => this.createAuthError(code, message));
         })
       );

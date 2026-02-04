@@ -1,3 +1,5 @@
+import { RoleEnum } from '../enumTypes/enum.types';
+
 export interface User {
   ID: string;
   Avatar: string;
@@ -17,7 +19,7 @@ export interface User {
   DateOfBirth: string;
   Password?: string;
   ReEnter?: string;
-  Role: string;
+  Role: RoleEnum;
   CreatedDate?: string;
   UpdatedDate?: string;
   token?: string;  

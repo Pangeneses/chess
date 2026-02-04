@@ -5,7 +5,7 @@ import { filter } from 'rxjs';
 import { SplashComponent } from '@kwe/component/siteComponents/splashComponent/splash.component';
 import { PassportComponent, PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
-import { BaphometStateResetService } from './services/baphometStateResetService/baphomet.state.reset.service';
+import { ResetBaphomet } from './reset';
 import { UserService } from '@kwe/service/userService/user.service';
 
 import { environment } from '@kwe/environments/environment.prod';
@@ -32,7 +32,7 @@ export class AppComponent implements AfterViewInit {
   private hasInitialized = false;
 
   constructor(
-    private baphometStateResetService: BaphometStateResetService,
+    private resetBaphomet: ResetBaphomet,
     private userService: UserService,
     private router: Router,
     private cdr: ChangeDetectorRef,
@@ -41,7 +41,7 @@ export class AppComponent implements AfterViewInit {
   landingSrc: string = this.IMAGE_REPO + '/Landing.mp4';
 
   ngAfterViewInit(): void {
-    this.baphometStateResetService.reset();
+    this.resetBaphomet.reset();
     this.userService.setCurrentUser(null);
 
     this.router.navigate(['/'], { replaceUrl: true });

@@ -11,16 +11,11 @@ import { VideoDataService } from '../../../service/videoDataService/video.data.s
 
 import { environment } from '../../../environments/environment';
 
-import { EnumCategory } from '../../../types/enumTypes/enum.types';
+import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-record',
-  imports: [
-    CommonModule,
-    HeaderComponent,
-    FooterComponent,
-    FormsModule,
-  ],
+  imports: [CommonModule, HeaderComponent, FooterComponent, FormsModule],
   templateUrl: './record.component.html',
   styleUrl: './record.component.scss',
 })
@@ -54,12 +49,12 @@ export class RecordComponent implements OnInit {
     });
   }
 
-  EnumCategory = EnumCategory;
-  categoryOptions = Object.entries(EnumCategory).map(([key, value]) => ({
+  CatagoryEnum = CatagoryEnum;
+  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
     label: value,
     value: key,
   }));
-  selectedCategory: keyof typeof EnumCategory = 'Unspecified';
+  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
 
   categoryTrackFN(index: number, category: { label: string; value: string }): string {
     return category.value;
@@ -203,7 +198,7 @@ export class RecordComponent implements OnInit {
       VideoTitle: this.videoTitle.trim(),
       VideoDate: this.today.toISOString(),
       VideoAccessTier: this.selectedAccessTier,
-      VideoCategory: this.selectedCategory as EnumCategory,
+      VideoCategory: this.selectedCategory as CatagoryEnum,
       VideoHashtags: this.parseHashtags(this.hashtagInput),
       VideoVisibility: true,
     };

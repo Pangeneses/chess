@@ -1,4 +1,4 @@
-import { EnumCategory } from '../enumTypes/enum.types';
+import { CatagoryEnum } from '../enumTypes/enum.types';
 
 export interface Thread {
   ThreadID: string;
@@ -10,7 +10,7 @@ export interface Thread {
   ThreadPosts: string[];
   ThreadDate: string;
   ThreadAccess: number;
-  ThreadCategory: EnumCategory;
+  ThreadCategory: CatagoryEnum;
   ThreadHashtags: string[];
 }
 

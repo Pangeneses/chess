@@ -1,4 +1,4 @@
-import { EnumCategory } from '../enumTypes/enum.types';
+import { CatagoryEnum } from '../enumTypes/enum.types';
 
 export interface Video {
   VideoID: string;
@@ -21,5 +21,5 @@ export interface VideoExtended extends Video {
 }
 
 export interface VideosResponse {
-  Videos: VideoExtended[];  
+  Videos: VideoExtended[];
 }

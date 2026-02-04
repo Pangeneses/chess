@@ -12,7 +12,7 @@ import { StreamDataService } from '@kwe/service/streamDataService/stream.data.se
 
 import { environment } from '@kwe/environments/environment';
 
-import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
+import { CatagoryEnum } from '@kwe/types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-stream',
@@ -48,8 +48,8 @@ export class StreamComponent implements OnInit {
     });
   }
 
-  EnumCategory = EnumCategory;
-  selectedCategory: EnumCategory = EnumCategory.Unspecified;
+  CatagoryEnum = CatagoryEnum;
+  selectedCategory: CatagoryEnum = CatagoryEnum.Unspecified;
 
   selectedAccessTier: number = 0;
   accessTierOptions = [

@@ -3,16 +3,13 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map, tap, catchError } from 'rxjs/operators';
 
-import { UserService } from '@kwe/service/userService/user.service';
-import { JournalService } from '@kwe/service/journalService/journal.service';
 import { environment } from '@kwe/environments/environment';
 
-import { EnumCategory } from '@kwe/types/enumTypes/enum.types';
+import { CatagoryEnum } from '@kwe/types/enumTypes/enum.types';
 import { Article, ArticleExtended, ArticleResponse } from '../../types/articleTypes/article.types';
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
-  
   readonly endpoints = environment.endpoints;
 
   private readonly STORAGE_KEY = 'articles_v1';
@@ -21,8 +18,6 @@ export class ArticleService {
 
   constructor(
     private http: HttpClient,
-    private userService: UserService,
-    private journalService: JournalService,
   ) {
     this.restore();
   }
@@ -58,7 +53,7 @@ export class ArticleService {
     ArticleTitle: a.ArticleTitle ?? '',
     ArticleBody: a.ArticleBody ?? '',
     ArticleDate: a.ArticleDate ?? new Date().toISOString(),
-    ArticleCategory: a.ArticleCategory ?? EnumCategory.Unspecified,
+    ArticleCategory: a.ArticleCategory ?? CatagoryEnum.Unspecified,
     ArticleHashtags: Array.isArray(a.ArticleHashtags) ? a.ArticleHashtags : [],
   });
 
@@ -101,7 +96,7 @@ export class ArticleService {
     lastID?: string;
     direction?: 'up' | 'down';
     FilterUserID?: string;
-    FilterCategory?: EnumCategory;
+    FilterCategory?: CatagoryEnum;
     FilterHashtags?: string[];
     FilterFrom?: string;
     FilterTo?: string;
@@ -112,7 +107,7 @@ export class ArticleService {
     if (options.direction) params = params.set('direction', options.direction);
     if (options.FilterUserID) params = params.set('ArticleUserID', options.FilterUserID);
 
-    if (options.FilterCategory && options.FilterCategory !== EnumCategory.Unspecified) {
+    if (options.FilterCategory && options.FilterCategory !== CatagoryEnum.Unspecified) {
       params = params.set('ArticleCategory', options.FilterCategory.replace(/[\s_]/g, ''));
     }
 

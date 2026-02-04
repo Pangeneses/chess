@@ -1,10 +1,10 @@
-import { EnumCategory } from '../enumTypes/enum.types';
+import { CatagoryEnum } from '../enumTypes/enum.types';
 
 export interface Stream {
   StreamUserID: string;
   StreamTitle: string;
   StreamAccessTier: number;
-  StreamCategory: EnumCategory;
+  StreamCategory: CatagoryEnum;
   StreamHashtags: string[];
   StreamVisibility: boolean;
 }

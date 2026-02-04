@@ -17,7 +17,7 @@ import { DocumentComponent } from '../../../component/utilityComponents/document
 
 import { environment } from '../../../environments/environment';
 
-import { EnumCategory } from '../../../types/enumTypes/enum.types';
+import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 import { Thread } from '../../../types/threadTypes/thread.types';
 
 @Component({
@@ -37,7 +37,7 @@ export class ReplyComponent implements OnInit {
     ThreadPosts: [],
     ThreadDate: '',
     ThreadAccess: 0,
-    ThreadCategory: EnumCategory.Unspecified,
+    ThreadCategory: CatagoryEnum.Unspecified,
     ThreadHashtags: [],
   };
 

@@ -2,20 +2,19 @@ import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { SplashComponent } from '@kwe/component/siteComponents/splashComponent/splash.component';
 import {
   PassportComponent,
   PassportForm,
 } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
-import { AdminStateResetService } from './services/adminStateResetService/admin.state.reset.service';
+import { ResetAdmin } from './reset';
 import { UserService } from '@kwe/service/userService/user.service';
 
 import { environment } from '@kwe/environments/environment.prod';
 
 @Component({
   selector: 'app-root',
-  imports: [SplashComponent, PassportComponent, RouterOutlet],
+  imports: [PassportComponent, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
@@ -34,7 +33,7 @@ export class AppComponent implements AfterViewInit {
   private hasInitialized = false;
 
   constructor(
-    private adminStateResetService: AdminStateResetService,
+    private resetAdmin: ResetAdmin,
     private userService: UserService,
     private router: Router,
     private cdr: ChangeDetectorRef,
@@ -43,7 +42,7 @@ export class AppComponent implements AfterViewInit {
   landingSrc: string = this.IMAGE_REPO + '/Landing.mp4';
 
   ngAfterViewInit(): void {
-    this.adminStateResetService.reset();
+    this.resetAdmin.reset();
     this.userService.setCurrentUser(null);
 
     this.router.navigate(['/'], { replaceUrl: true });
