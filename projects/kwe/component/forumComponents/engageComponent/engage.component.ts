@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -17,6 +18,7 @@ import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 @Component({
   selector: 'app-component-engage',
   imports: [
+    CommonModule, 
     DocumentComponent,
     HeaderComponent,
     FooterComponent,

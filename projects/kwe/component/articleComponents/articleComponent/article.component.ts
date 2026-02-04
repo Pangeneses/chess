@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -11,6 +12,7 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-component-article',
   imports: [
+    CommonModule, 
     HeaderComponent,
     FooterComponent,
     RouterLink,

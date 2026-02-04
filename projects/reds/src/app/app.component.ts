@@ -2,7 +2,6 @@ import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { SplashComponent } from '@kwe/component/siteComponents/splashComponent/splash.component';
 import { PassportComponent, PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
 import { ResetReDS } from './reset';
@@ -12,7 +11,7 @@ import { environment } from '@kwe/environments/environment.prod';
 
 @Component({
   selector: 'app-root',
-  imports: [SplashComponent, PassportComponent, RouterOutlet],
+  imports: [PassportComponent, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })

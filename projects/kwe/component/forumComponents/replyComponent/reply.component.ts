@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, Output, Input, EventEmitter } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -13,7 +14,7 @@ import { ThreadExtended } from '../../../types/threadTypes/thread.types';
 
 @Component({
   selector: 'app-component-reply',
-  imports: [FormsModule, DocumentComponent],
+  imports: [CommonModule, FormsModule, DocumentComponent],
   templateUrl: './reply.component.html',
   styleUrl: './reply.component.scss',
 })

@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -18,6 +19,7 @@ import { Post } from '../../../types/postTypes/post.types';
 @Component({
   selector: 'app-component-thread',
   imports: [
+    CommonModule, 
     HeaderComponent,
     ReplyComponent,
     FooterComponent,

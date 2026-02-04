@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 
@@ -12,7 +13,7 @@ import { VideoExtended } from '../../../types/videoTypes/video.types';
 
 @Component({
   selector: 'app-component-video',
-  imports: [HeaderComponent, FooterComponent],
+  imports: [CommonModule, HeaderComponent, FooterComponent],
   templateUrl: './video.component.html',
   styleUrl: './video.component.scss',
 })

@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +19,7 @@ import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 @Component({
   selector: 'app-component-compose',
   imports: [
+    CommonModule, 
     DocumentComponent,
     HeaderComponent,
     FooterComponent,

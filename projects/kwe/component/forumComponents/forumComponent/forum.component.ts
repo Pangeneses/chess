@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -15,6 +16,7 @@ import { ThreadExtended } from '../../../types/threadTypes/thread.types';
 @Component({
   selector: 'app-component-forum',
   imports: [
+    CommonModule, 
     HeaderComponent,
     FilterComponent,
     FooterComponent,

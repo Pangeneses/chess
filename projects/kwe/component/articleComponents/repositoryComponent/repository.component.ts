@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -15,6 +16,7 @@ import { Filter } from '@kwe/types/filterTypes/filter.types';
 @Component({
   selector: 'app-component-repository',
   imports: [
+    CommonModule, 
     HeaderComponent,
     FilterComponent,
     FooterComponent,
