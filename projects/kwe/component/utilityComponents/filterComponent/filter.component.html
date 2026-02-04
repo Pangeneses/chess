@@ -11,8 +11,14 @@
       }
     </select>
 
+    @if (selectedCategory === CatagoryEnum.Unspecified) {
+      <div class="filter-category">
+        <p>Unspecified</p>
+      </div>
+    }
+
     <!-- Conditional Dropdown based on selectedCategory -->
-    @if ('selectedCategory === CatagoryEnum.News') {
+    @if (selectedCategory === CatagoryEnum.News) {
       <select class="filter-category" [(ngModel)]="selectedNewsCategory" (change)="fetchThread()">
         @for (category of newsOptions; track newsCategoryTrackFN($index, category)) {
           <option [value]="category.value">
@@ -24,13 +30,7 @@
       </select>
     }
 
-    @if ('selectedCategory === CatagoryEnum.Unspecified') {
-      <div class="filter-category">
-        <p>Unspecified</p>
-      </div>
-    }
-
-    @if ('selectedCategory === CatagoryEnum.Academia') {
+    @if (selectedCategory === CatagoryEnum.Academia) {
       <select
         class="filter-category"
         [(ngModel)]="selectedAcademiaCategory"
@@ -46,7 +46,7 @@
       </select>
     }
 
-    @if ('selectedCategory === CatagoryEnum.Science') {
+    @if (selectedCategory === CatagoryEnum.Science) {
       <select
         class="filter-category"
         [(ngModel)]="selectedScienceCategory"
@@ -62,7 +62,7 @@
       </select>
     }
 
-    @if ('selectedCategory === CatagoryEnum.Arts') {
+    @if (selectedCategory === CatagoryEnum.Arts) {
       <select class="filter-category" [(ngModel)]="selectedArtsCategory" (change)="fetchThread()">
         @for (category of artsOptions; track artsCategoryTrackFN($index, category)) {
           <option [value]="category.value">
@@ -74,7 +74,7 @@
       </select>
     }
 
-    @if ('selectedCategory === CatagoryEnum.Entertainment') {
+    @if (selectedCategory === CatagoryEnum.Entertainment) {
       <select
         class="filter-category"
         [(ngModel)]="selectedEntertainmentCategory"
@@ -93,7 +93,7 @@
       </select>
     }
 
-    @if ('selectedCategory === CatagoryEnum.RedDragonSociety') {
+    @if (selectedCategory === CatagoryEnum.RedDragonSociety) {
       <select class="filter-category" [(ngModel)]="selectedRedsCategory" (change)="fetchThread()">
         @for (category of redsOptions; track redsCategoryTrackFN($index, category)) {
           <option [value]="category.value">
@@ -105,7 +105,7 @@
       </select>
     }
 
-    @if ('selectedCategory === CatagoryEnum.HouseOfRedDragon') {
+    @if (selectedCategory === CatagoryEnum.HouseOfRedDragon) {
       <select class="filter-category" [(ngModel)]="selectedHordCategory" (change)="fetchThread()">
         @for (category of hordOptions; track hordCategoryTrackFN($index, category)) {
           <option [value]="category.value">
