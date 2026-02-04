@@ -15,7 +15,7 @@ import { environment } from '../../../environments/environment';
 import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
-  selector: 'app-component-compose',
+  selector: 'app-component-record',
   imports: [
     CommonModule, 
     DocumentComponent,
@@ -25,10 +25,10 @@ import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
     RouterLinkActive,
     FormsModule,
   ],
-  templateUrl: './compose.component.html',
-  styleUrl: './compose.component.scss',
+  templateUrl: './record.component.html',
+  styleUrl: './record.component.scss',
 })
-export class ComposeComponent implements OnInit {
+export class RecordComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentUser: any = null;
