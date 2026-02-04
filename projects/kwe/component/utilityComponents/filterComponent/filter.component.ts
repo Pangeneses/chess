@@ -7,7 +7,17 @@ import { UsersComponent } from '../../passportComponents/usersComponent/users.co
 import { UserService } from '@kwe/service/userService/user.service';
 
 import { Filter } from '../../../types/filterTypes/filter.types';
-import { RoleEnum, CatagoryEnum } from '../../../types/enumTypes/enum.types';
+import {
+  RoleEnum,
+  CatagoryEnum,
+  NewsEnum,
+  AcademiaEnum,
+  ScienceEnum,
+  ArtsEnum,
+  EntertainmentEnum,
+  RedDragonSociety,
+  HouseOfRedDragon
+} from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-filter',
@@ -20,28 +30,24 @@ export class FilterComponent implements OnInit {
 
   userForm: FormGroup | null = null;
 
-  userRole = RoleEnum.Unauthorized;
+  userRole: RoleEnum = RoleEnum.Unauthorized;
 
-  constructor(
-    private userService: UserService
-  ) {}
+  constructor(private userService: UserService) {}
 
   ngOnInit(): void {
-    
     this.userService.currentUser$.subscribe((userForm) => {
-    
       this.userForm = userForm;
-      
+
       if (userForm) {
         this.userRole = userForm.get('Role')?.value || RoleEnum.Unauthorized;
       } else {
         this.userRole = RoleEnum.Unauthorized;
         console.log('No user logged in');
       }
-    
     });
-  
   }
+
+  /*******************************************/
 
   CatagoryEnum = CatagoryEnum;
   categoryOptions = Object.values(CatagoryEnum).map((value) => ({
@@ -59,6 +65,156 @@ export class FilterComponent implements OnInit {
 
     this.fetchThread();
   }
+
+  /*******************************************/
+
+  NewsEnum = NewsEnum;
+  newsOptions = Object.values(NewsEnum).map((value) => ({
+    label: value,
+    value: value,
+  }));
+  selectedNewsCategory: NewsEnum = NewsEnum.Unspecified;
+
+  newsCategoryTrackFN(index: number, newsCategory: { label: string; value: NewsEnum }): string {
+    return newsCategory.value;
+  }
+
+  onNewsCategoryChange(newsCategory: NewsEnum) {
+    this.selectedNewsCategory = newsCategory;
+
+    this.fetchThread();
+  }
+
+  /*******************************************/
+
+  AcademiaEnum = AcademiaEnum;
+  academiaOptions = Object.values(AcademiaEnum).map((value) => ({
+    label: value,
+    value: value,
+  }));
+  selectedAcademiaCategory: AcademiaEnum = AcademiaEnum.Unspecified;
+
+  academiaCategoryTrackFN(
+    index: number,
+    academiaCategory: { label: string; value: AcademiaEnum },
+  ): string {
+    return academiaCategory.value;
+  }
+
+  onAcademiaCategoryChange(academiaCategory: AcademiaEnum) {
+    this.selectedAcademiaCategory = academiaCategory;
+
+    this.fetchThread();
+  }
+
+  /*******************************************/
+
+  ScienceEnum = ScienceEnum;
+  scienceOptions = Object.values(ScienceEnum).map((value) => ({
+    label: value,
+    value: value,
+  }));
+  selectedScienceCategory: ScienceEnum = ScienceEnum.Unspecified;
+
+  scienceCategoryTrackFN(
+    index: number,
+    scienceCategory: { label: string; value: ScienceEnum },
+  ): string {
+    return scienceCategory.value;
+  }
+
+  onScienceCategoryChange(scienceCategory: ScienceEnum) {
+    this.selectedScienceCategory = scienceCategory;
+
+    this.fetchThread();
+  }
+
+  /*******************************************/
+
+  ArtsEnum = ArtsEnum;
+  artsOptions = Object.values(ArtsEnum).map((value) => ({
+    label: value,
+    value: value,
+  }));
+  selectedArtsCategory: ArtsEnum = ArtsEnum.Unspecified;
+
+  artsCategoryTrackFN(index: number, artsCategory: { label: string; value: ArtsEnum }): string {
+    return artsCategory.value;
+  }
+
+  onArtsCategoryChange(artsCategory: ArtsEnum) {
+    this.selectedArtsCategory = artsCategory;
+
+    this.fetchThread();
+  }
+
+  /*******************************************/
+
+  EntertainmentEnum = EntertainmentEnum;
+  entertainmentOptions = Object.values(EntertainmentEnum).map((value) => ({
+    label: value,
+    value: value,
+  }));
+  selectedEntertainmentCategory: EntertainmentEnum = EntertainmentEnum.Unspecified;
+
+  entertainmentCategoryTrackFN(
+    index: number,
+    entertainmentCategory: { label: string; value: EntertainmentEnum },
+  ): string {
+    return entertainmentCategory.value;
+  }
+
+  onEntertainmentCategoryChange(entertainmentCategory: EntertainmentEnum) {
+    this.selectedEntertainmentCategory = entertainmentCategory;
+
+    this.fetchThread();
+  }
+
+  /*******************************************/
+
+  RedDragonSociety = RedDragonSociety;
+  redsOptions = Object.values(RedDragonSociety).map((value) => ({
+    label: value,
+    value: value,
+  }));
+  selectedRedsCategory: RedDragonSociety = RedDragonSociety.Unspecified;
+
+  redsCategoryTrackFN(
+    index: number,
+    redsCategory: { label: string; value: RedDragonSociety },
+  ): string {
+    return redsCategory.value;
+  }
+
+  onRedDragonSocietyCategoryChange(redsCategory: RedDragonSociety) {
+    this.selectedRedsCategory = redsCategory;
+
+    this.fetchThread();
+  }
+
+  /*******************************************/
+
+  HouseOfRedDragon = HouseOfRedDragon;
+  hordOptions = Object.values(HouseOfRedDragon).map((value) => ({
+    label: value,
+    value: value,
+  }));
+  selectedHordCategory: HouseOfRedDragon = HouseOfRedDragon.Unspecified;
+
+  hordCategoryTrackFN(
+    index: number,
+    hordCategory: { label: string; value: HouseOfRedDragon },
+  ): string {
+    return hordCategory.value;
+  }
+
+  onHouseOfRedDragonCategoryChange(hordCategory: HouseOfRedDragon) {
+    this.selectedHordCategory = hordCategory;
+
+    this.fetchThread();
+  }
+
+  /*******************************************/
 
   hashtags = '';
 
