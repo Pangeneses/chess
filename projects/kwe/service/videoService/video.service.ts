@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, map, tap, catchError, of } from 'rxjs';
 
-import { environment } from '@kwe/environments/environment';
+import { environment } from '../../environments/environment';
 
 import {
   CatagoryEnum,
@@ -14,7 +14,7 @@ import {
   RedDragonSociety,
   HouseOfRedDragon,
 } from '../../types/enumTypes/enum.types';
-import { Video, VideoExtended, VideosResponse } from '@kwe/types/videoTypes/video.types';
+import { Video, VideoExtended, VideosResponse } from '../../types/videoTypes/video.types';
 
 @Injectable({ providedIn: 'root' })
 export class VideoService {
@@ -22,8 +22,8 @@ export class VideoService {
 
   private readonly STORAGE_KEY = 'video_v1';
 
-  private videoSubject = new BehaviorSubject<VideoExtended[]>([]);
-  readonly videos$ = this.videoSubject.asObservable();
+  private videosSubject = new BehaviorSubject<VideoExtended[]>([]);
+  readonly videos$ = this.videosSubject.asObservable();
 
   private activeFilterKey = '';
 
@@ -40,10 +40,10 @@ export class VideoService {
 
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        this.videoSubject.next(parsed.map(this.normalize));
+        this.videosSubject.next(parsed.map(this.normalize));
       }
     } catch {
-      this.videoSubject.next([]);
+      this.videosSubject.next([]);
     }
   }
 
@@ -53,11 +53,11 @@ export class VideoService {
 
   clearVideos(): void {
     localStorage.removeItem(this.STORAGE_KEY);
-    this.videoSubject.next([]);
+    this.videosSubject.next([]);
   }
 
-  getSnapshot(): VideoExtended[] {
-    return this.videoSubject.value;
+  getVideos(): VideoExtended[] {
+    return this.videosSubject.value;
   }
 
   /* ---------- normalization ---------- */
@@ -104,14 +104,14 @@ export class VideoService {
   private merge(incoming: VideoExtended[]): void {
     const map = new Map<string, VideoExtended>();
 
-    [...this.videoSubject.value, ...incoming].forEach((t) => map.set(t.VideoID, t));
+    [...this.videosSubject.value, ...incoming].forEach((t) => map.set(t.VideoID, t));
 
     const merged = [...map.values()].sort(
       (a, b) => new Date(b.VideoDate).getTime() - new Date(a.VideoDate).getTime(),
     );
 
     this.persist(merged);
-    this.videoSubject.next(merged);
+    this.videosSubject.next(merged);
   }
 
   /* ---------- chunk fetch ---------- */
@@ -186,6 +186,8 @@ export class VideoService {
         catchError(() => of(false)),
       );
   }
+
+  /* ---------- single ---------- */
 
   getVideoByID(id: string): Observable<VideoExtended> {
     return this.http

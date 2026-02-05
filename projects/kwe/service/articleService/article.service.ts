@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map, tap, catchError } from 'rxjs/operators';
 
-import { environment } from '@kwe/environments/environment';
+import { environment } from '../../environments/environment'
 
 import {
   CatagoryEnum,
@@ -24,6 +24,9 @@ export class ArticleService {
   private readonly STORAGE_KEY = 'articles_v1';
 
   private articlesSubject = new BehaviorSubject<ArticleExtended[]>([]);
+  readonly articles$ = this.articlesSubject.asObservable();
+
+  private activeFilterKey = '';
 
   constructor(private http: HttpClient) {
     this.restore();
@@ -47,6 +50,15 @@ export class ArticleService {
 
   private persist(list: ArticleExtended[]): void {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
+  }
+
+  clearArticles(): void {
+    localStorage.removeItem(this.STORAGE_KEY);
+    this.articlesSubject.next([]);
+  }
+
+  getArticles(): ArticleExtended[] {
+    return this.articlesSubject.value;
   }
 
   /* ---------- normalization ---------- */
@@ -75,19 +87,19 @@ export class ArticleService {
     ArticleHashtags: Array.isArray(a.ArticleHashtags) ? a.ArticleHashtags : [],
     ArticleVisibility: true,
   });
-
-  /* ---------- state access ---------- */
-
-  clearArticles(): void {
-    localStorage.removeItem(this.STORAGE_KEY);
-    this.articlesSubject.next([]);
-  }
-
-  getCurrentArticles(): ArticleExtended[] {
-    return this.articlesSubject.value;
-  }
-
-  private mergeAndSet(incoming: ArticleExtended[]): void {
+  
+    /* ---------- filter reset ---------- */
+  
+    resetForFilters(filterKey: string): void {
+      if (filterKey !== this.activeFilterKey) {
+        this.activeFilterKey = filterKey;
+        this.clearArticles();
+      }
+    }
+  
+    /* ---------- merge + dedupe ---------- */
+  
+  private merge(incoming: ArticleExtended[]): void {
     const map = new Map<string, ArticleExtended>();
 
     [...this.articlesSubject.value, ...incoming].forEach((a) => map.set(a.ArticleID, a));
@@ -102,7 +114,7 @@ export class ArticleService {
 
   /* ---------- chunk fetch ---------- */
 
-  fetchArticleChunk(options: {
+  fetchChunk(options: {
     limit: number;
     lastID?: string;
     direction?: 'up' | 'down';
@@ -153,19 +165,21 @@ export class ArticleService {
       endOfDay.setHours(23, 59, 59, 999);
       params = params.set('FilterTo', endOfDay.toISOString());
     }
-
-    return this.http
-      .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
-      .pipe(
-        map((res) => (Array.isArray(res) ? res : res.Articles)),
-        map((arr) => arr.map(this.normalize)), 
-        tap((arr) => {
-          if (arr.length) this.mergeAndSet(arr);
-        }),
-        map((arr) => arr.length > 0),
-        catchError(() => of(false)),
-      );
+    
+        return this.http
+          .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
+          .pipe(
+            map((res) => res.Articles),
+            map((arr) => arr.map(this.normalize)),
+            tap((list) => {
+              if (list.length) this.merge(list);
+            }),
+            map((list) => list.length > 0),
+            catchError(() => of(false)),
+          );
   }
+
+  /* ---------- single ---------- */
 
   getArticleByID(id: string): Observable<any> {
     return this.http.get(`${this.endpoints.cerberus.baseV1}/article/${id}`);

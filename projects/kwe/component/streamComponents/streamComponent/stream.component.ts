@@ -1,70 +1,72 @@
-// stream.component.ts
-import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { FormGroup } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { UserService } from '@kwe/service/userService/user.service';
-import { StreamDataService } from '@kwe/service/streamDataService/stream.data.service';
+import { UserService } from '../../../service/userService/user.service';
+import { StreamService } from '../../../service/streamService/stream.service';
 
-import { environment } from '@kwe/environments/environment';
+import { environment } from '../../../environments/environment';
 
-import { CatagoryEnum } from '@kwe/types/enumTypes/enum.types';
+import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-stream',
-  imports: [CommonModule, HeaderComponent, FooterComponent, FormsModule],
+  imports: [
+    CommonModule, 
+    DocumentComponent,
+    HeaderComponent,
+    FooterComponent,
+    RouterLink,
+    RouterLinkActive,
+    FormsModule,
+  ],
   templateUrl: './stream.component.html',
   styleUrl: './stream.component.scss',
 })
 export class StreamComponent implements OnInit {
-  readonly STREAM_REPO = environment.endpoints.cerberus.public + '/stream';
+  readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentUser: any = null;
 
-  isStreamActive: boolean = false;
-  currentStreamID: string | null = null;
+  richTextContent: string = '';
 
-  streamTitle: string = '';
-
-  today = new Date();
+  bannerURL = this.JBANNER_REPO + '/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
 
   constructor(
+    private router: Router,
     private userService: UserService,
-    private streamDataService: StreamDataService,
+    private streamService: StreamService,
   ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((userForm: FormGroup | null) => {
+    this.userService.currentUser$.subscribe((userForm) => {
       if (userForm) {
         this.CurrentUser = userForm.getRawValue();
-        this.streamTitle = this.CurrentUser.UserTag + ' Live';
-
-        this.checkActiveStream();
       }
     });
   }
 
   CatagoryEnum = CatagoryEnum;
-  selectedCategory: CatagoryEnum = CatagoryEnum.Unspecified;
-
-  selectedAccessTier: number = 0;
-  accessTierOptions = [
-    { label: 'Free', value: 0 },
-    { label: 'Tier 1', value: 1 },
-    { label: 'Tier 2', value: 2 },
-    { label: 'Tier 3', value: 3 },
-    { label: 'Tier 4', value: 4 },
-    { label: 'Premium', value: 5 },
-  ];
+  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
+    label: value,
+    value: key,
+  }));
+  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
 
   hashtagInput: string = '';
 
+  CategoryTrackFN(index: number, category: { label: string; value: string }): string {
+    return category.value;
+  }
+
   onHashtagInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value;
+
     const cleaned = raw.replace(/[^#a-zA-Z0-9 ]/g, '');
 
     this.hashtagInput = cleaned
@@ -72,6 +74,20 @@ export class StreamComponent implements OnInit {
       .filter(Boolean)
       .map((tag) => (tag.startsWith('#') ? tag : '#' + tag))
       .join(' ');
+  }
+
+  onHashtagKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Backspace') {
+      const val = this.hashtagInput;
+
+      const cursor = (event.target as HTMLInputElement).selectionStart ?? val.length;
+
+      if (cursor >= 2 && val[cursor - 2] === ' ' && val[cursor - 1] === '#') {
+        event.preventDefault();
+
+        this.hashtagInput = val.slice(0, cursor - 2) + val.slice(cursor);
+      }
+    }
   }
 
   parseHashtags(raw: string): string[] {
@@ -84,67 +100,61 @@ export class StreamComponent implements OnInit {
       .slice(0, 5);
   }
 
-  checkActiveStream(): void {
-    // Check backend for active stream by user ID
-    // For now, placeholder
-    this.isStreamActive = false;
-  }
+  streamTitle: string = '';
 
-  toggleStream(): void {
-    if (this.isStreamActive) {
-      this.stopStream();
-    } else {
-      this.startStream();
+  today = new Date();
+
+  submitVideo(): void {
+    if (!this.streamTitle || !this.richTextContent) {
+      alert('Title and content are required.');
+
+      return;
     }
-  }
 
-  startStream(): void {
     if (!this.CurrentUser?.ID) {
-      alert('Cannot start stream: missing user ID.');
+      alert('Cannot submit video: missing user ID.');
+
       return;
     }
 
     const streamData: any = {
       StreamUserID: this.CurrentUser.ID,
-      StreamUserTag: this.CurrentUser.UserTag,
-      StreamUserBio: this.CurrentUser.UserBio,
-      StreamUserAvatar: this.CurrentUser.UserAvatar,
       StreamTitle: this.streamTitle,
+      StreamBody: this.richTextContent,
+      StreamCategory: this.selectedCategory as CatagoryEnum,
       StreamDate: this.today.toISOString(),
-      StreamAccessTier: this.selectedAccessTier,
-      StreamCategory: this.selectedCategory,
       StreamHashtags: this.parseHashtags(this.hashtagInput),
-      StreamVisibility: true,
     };
 
-    this.streamDataService.postStream(streamData).subscribe({
-      next: (response) => {
-        this.isStreamActive = true;
-        this.currentStreamID = response.StreamID;
-        alert('Stream started!');
-      },
-      error: (err) => {
-        console.error('Stream start error', err);
-        alert('Failed to start stream: ' + (err.error?.error || err.message || 'Unknown error'));
-      },
-    });
-  }
-
-  stopStream(): void {
-    if (!this.currentStreamID) {
-      alert('No active stream to stop.');
-      return;
-    }
-
-    this.streamDataService.deleteStream(this.currentStreamID).subscribe({
+    this.streamService.newStream(streamData).subscribe({
       next: () => {
-        this.isStreamActive = false;
-        this.currentStreamID = null;
-        alert('Stream stopped!');
+        alert('Video uploaded!');
+
+        this.router.navigate(['/repository']);
       },
       error: (err) => {
-        console.error('Stream stop error', err);
-        alert('Failed to stop stream: ' + (err.error?.error || err.message || 'Unknown error'));
+        console.error('Upload error', err);
+
+        if (err.error) {
+          console.error('Backend error:', err.error);
+
+          if (err.error.details) {
+            console.error('Validation details:', err.error.details);
+
+            alert(
+              'Validation failed:\n' +
+                Object.entries(err.error.details)
+                  .map(([field, info]: any) => `${field}: ${info.message || JSON.stringify(info)}`)
+                  .join('\n'),
+            );
+          } else {
+            alert('Upload failed: ' + (err.error.error || 'Unknown server error.'));
+          }
+        } else if (err.message) {
+          alert('Upload failed: ' + err.message);
+        } else {
+          alert('Upload failed: Unknown error');
+        }
       },
     });
   }

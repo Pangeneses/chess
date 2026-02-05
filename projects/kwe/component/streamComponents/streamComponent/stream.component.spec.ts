@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { StreamComponent } from './stream.component'
+import { StreamComponent } from './stream.component';
 
 describe('StreamComponent', () => {
   let component: StreamComponent;

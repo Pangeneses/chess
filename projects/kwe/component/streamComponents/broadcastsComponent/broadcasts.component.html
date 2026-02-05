@@ -1,0 +1,53 @@
+<div class="movies-container">
+  <app-component-header class="movies-header"></app-component-header>
+  
+  <app-component-filter class="movies-filter" (filtersChanged)="onFiltersChanged($event)">
+  </app-component-filter>
+      
+  <div class="movies-card">
+    
+    <div class="movies-new" [routerLink]="['/record']" routerLinkActive="active">
+      <img src="/icons/plus.svg" alt="New Video" />
+    </div>
+
+    <div class="movies-listed-container">
+      @for (video of videoChunk; track videoTrackFN($index, video)) {
+        <div class="movies-video-card" (click)="watchVideo(video.VideoID)">
+          <div class="video-content">
+            <div class="video-title" [innerHTML]="CleanNBSP(video.VideoTitle)"></div>
+
+            <div class="video-body" [innerHTML]="CleanNBSP(video.VideoPlot)"></div>
+
+            <div class="video-footer">
+              <div class="video-user-name">
+                {{ video.VideoUserName }}
+              </div>
+
+              <div class="video-date">
+                {{ video.VideoDate.slice(0, 10) }}
+              </div>
+
+              <div class="video-category">
+                {{ video.VideoCategory }}
+              </div>
+            </div>
+
+            <div class="video-hashtags">
+              {{ video.VideoHashtags.join(' ') }}
+            </div>
+          </div>
+
+          <div class="video-avatar">
+            <img src="{{ AVATAR_REPO }}/{{ video.VideoUserAvatar }}" alt="Avatar" />
+          </div>
+        </div>
+      } @empty {
+        <div class="video-card">
+          <div class="video-title">No video found.</div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <app-component-footer class="movies-footer"></app-component-footer>
+</div>

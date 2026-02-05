@@ -6,12 +6,12 @@ import { HeaderComponent } from '../../siteComponents/headerComponent/header.com
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { ArticleService } from '@kwe/service/articleService/article.service';
+import { ArticleService } from '../../../service/articleService/article.service';
 
-import { environment } from '@kwe/environments/environment';
+import { environment } from '../../../environments/environment';
 
-import { ArticleExtended } from '@kwe/types/articleTypes/article.types';
-import { Filter } from '@kwe/types/filterTypes/filter.types';
+import { ArticleExtended } from '../../../types/articleTypes/article.types';
+import { Filter } from '../../../types/filterTypes/filter.types';
 
 @Component({
   selector: 'app-component-repository',
@@ -30,15 +30,18 @@ export class RepositoryComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   articleChunk: ArticleExtended[] = [];
+
   hasMoreDown = true;
   hasMoreUp = true;
-
   readonly limit = 10;
 
   constructor(
     private router: Router,
     private articleService: ArticleService,
-  ) {}
+  ) {
+    this.articleService.articles$.subscribe((list) => {
+      this.articleChunk = list;
+    });}
 
   get lastCursor(): string | undefined {
     return this.articleChunk.length ? (this.articleChunk.at(-1) as any)?._id : undefined;

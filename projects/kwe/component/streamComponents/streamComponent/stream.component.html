@@ -1,95 +1,64 @@
 <div class="stream-container">
-  <app-component-header class="stream-header"></app-component-header>
 
-  <div class="stream-card">
-    <div class="stream-controls">
-      <div class="stream-toggle" (click)="toggleStream()" [class.active]="isStreamActive">
-        @if (isStreamActive) {
-          <img src="/icons/circle-stop.svg" alt="Stop Stream" />
-          <span>STOP STREAM</span>
-        } @else {
-          <img src="/icons/circle-play.svg" alt="Start Stream" />
-          <span>START STREAM</span>
-        }
-      </div>
+    <app-component-header class="stream-header"></app-component-header>
 
-      <div class="stream-status" [class.live]="isStreamActive">
-        @if (isStreamActive) {
-          <span class="status-indicator live">● LIVE</span>
-        } @else {
-          <span class="status-indicator offline">● OFFLINE</span>
-        }
-      </div>
-    </div>
+    <div class="stream-card">
 
-    <div class="stream-info">
-      <div class="stream-user-details">
-        <h3>{{ CurrentUser?.UserTag }}</h3>
-        <p>{{ CurrentUser?.UserBio }}</p>
-      </div>
+        <div class="stream-confirm">
 
-      <input
-        type="text"
-        class="stream-title-input"
-        [(ngModel)]="streamTitle"
-        placeholder="Stream Title"
-        [disabled]="isStreamActive"
-      />
+            <div class="stream-confirm-accept" (click)="submitVideo()">
+                <img src="/icons/save.svg" alt="Save" />
+            </div>
 
-      <select class="stream-category" [(ngModel)]="selectedCategory" [disabled]="isStreamActive">
-        @for (cat of CatagoryEnum | keyvalue; track cat.key) {
-          <option [value]="cat.value">{{ cat.value }}</option>
-        }
-      </select>
+            <div class="stream-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
+                <img src="/icons/x.svg" alt="X" />
+            </div>
 
-      <select
-        class="stream-access-tier"
-        [(ngModel)]="selectedAccessTier"
-        [disabled]="isStreamActive"
-      >
-        @for (tier of accessTierOptions; track tier.value) {
-          <option [value]="tier.value">{{ tier.label }}</option>
-        }
-      </select>
-
-      <input
-        type="text"
-        class="stream-hashtags"
-        [(ngModel)]="hashtagInput"
-        placeholder="up to 5 #hashtags"
-        (input)="onHashtagInput($event)"
-        [disabled]="isStreamActive"
-      />
-    </div>
-
-    <div class="stream-preview">
-      <div class="preview-label">VIEWER PREVIEW:</div>
-
-      <div class="preview-card">
-        <div class="preview-thumbnail">
-          @if (isStreamActive) {
-            <div class="live-indicator">LIVE</div>
-            <video class="stream-video" autoplay muted>
-              <!-- Stream feed placeholder -->
-            </video>
-          } @else {
-            <div class="offline-message">Stream Offline</div>
-          }
         </div>
 
-        <div class="preview-info">
-          <div class="preview-title">{{ streamTitle }}</div>
-          <div class="preview-user">{{ CurrentUser?.UserTag }}</div>
-          <div class="preview-description">{{ CurrentUser?.UserBio }}</div>
-          <div class="preview-meta">
-            <span>{{ selectedCategory }}</span>
-            <span>Tier {{ selectedAccessTier }}</span>
-            <span>{{ hashtagInput }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="stream-journal-info">
 
-  <app-component-footer class="stream-footer"></app-component-footer>
+            <div class="stream-banner">
+
+                <img class="stream-image" src="{{bannerURL}}" alt="Video Image" />
+
+            </div>
+
+            <div class="stream-details">
+
+                <div class="stream-details-journal">
+                    <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+                    <p>Date: {{ today | date: 'longDate' }}</p>
+                </div>
+
+                <select class="stream-category" [(ngModel)]="selectedCategory">
+
+                    @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
+                    <option [value]="cat.value">
+                        {{ cat.label }}
+                    </option>
+                    }
+
+                </select>
+
+                <input type="text" class="stream-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
+                    (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
+            </div>
+
+        </div>
+
+        <div class="stream-content">
+
+            <textarea class="stream-title" placeholder="VIDEO TITLE" [(ngModel)]="streamTitle"></textarea>
+
+            <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+            </app-component-document>
+
+
+        </div>
+
+    </div>
+
+    <app-component-footer class="stream-footer"></app-component-footer>
+
 </div>

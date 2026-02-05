@@ -10,10 +10,10 @@ import {
 } from '../enumTypes/enum.types';
 
 export interface Stream {
-  StreamID: string;
   StreamUserID: string;
   StreamTitle: string;
   StreamAccessTier: number;
+  StreamDate: string;
   StreamCategory: CatagoryEnum;
   StreamSubcategory?:
     | NewsEnum
@@ -28,12 +28,12 @@ export interface Stream {
 }
 
 export interface StreamExtended extends Stream {
-  StreamUserTag: string;
+  StreamID: string;
+  StreamUserName: string;
   StreamUserBio: string;
   StreamUserAvatar: string;
-  StreamDate: string;
 }
 
-export interface StreamResponse {
+export interface StreamsResponse {
   Streams: StreamExtended[];
 }

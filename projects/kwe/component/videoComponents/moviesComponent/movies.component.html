@@ -12,38 +12,38 @@
 
     <div class="movies-listed-container">
       @for (video of videoChunk; track videoTrackFN($index, video)) {
-        <div class="movies-video-card" (click)="watchVideo(video.VideoID)">
-          <div class="video-content">
-            <div class="video-title" [innerHTML]="CleanNBSP(video.VideoTitle)"></div>
+        <div class="movies-movies-card" (click)="watchVideo(video.VideoID)">
+          <div class="movies-content">
+            <div class="movies-title" [innerHTML]="CleanNBSP(video.VideoTitle)"></div>
 
-            <div class="video-body" [innerHTML]="CleanNBSP(video.VideoPlot)"></div>
+            <div class="movies-body" [innerHTML]="CleanNBSP(video.VideoPlot)"></div>
 
-            <div class="video-footer">
-              <div class="video-user-name">
+            <div class="movies-footer">
+              <div class="movies-user-name">
                 {{ video.VideoUserName }}
               </div>
 
-              <div class="video-date">
+              <div class="movies-date">
                 {{ video.VideoDate.slice(0, 10) }}
               </div>
 
-              <div class="video-category">
+              <div class="movies-category">
                 {{ video.VideoCategory }}
               </div>
             </div>
 
-            <div class="video-hashtags">
+            <div class="movies-hashtags">
               {{ video.VideoHashtags.join(' ') }}
             </div>
           </div>
 
-          <div class="video-avatar">
+          <div class="movies-avatar">
             <img src="{{ AVATAR_REPO }}/{{ video.VideoUserAvatar }}" alt="Avatar" />
           </div>
         </div>
       } @empty {
-        <div class="video-card">
-          <div class="video-title">No video found.</div>
+        <div class="movies-card">
+          <div class="movies-title">No videos found.</div>
         </div>
       }
     </div>

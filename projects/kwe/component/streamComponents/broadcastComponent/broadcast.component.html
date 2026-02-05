@@ -1,0 +1,44 @@
+<div class="broadcast-container">
+
+  <app-component-header class="broadcast-header"></app-component-header>
+
+  <div class="broadcast-card">
+
+    <div class="broadcast-close" [routerLink]="['/repository']" routerLinkActive="active">
+      <img src="/icons/x.svg" alt="X" />
+    </div>
+
+    <div class="broadcast-journal-info">
+
+      <img class="broadcast-image" src="{{JBANNER_REPO}}/{{CurrentStream?.StreamJournalBanner}}"
+        alt="Stream Image" />
+
+      <div class="broadcast-details">
+        <div class="broadcast-author">User: {{ CurrentStream?.StreamUserName }}</div>
+        <div class="broadcast-date">Date: {{ CurrentStream?.StreamDate.slice(0, 10) }}</div>
+        <div class="broadcast-journal">Details: {{ CurrentStream?.StreamJournalDesc }}</div>
+      </div>
+
+      <div class="broadcast-category">
+        <p>Category: {{ CurrentStream?.StreamCategory }}</p>
+      </div>
+
+      <div class="broadcast-hashtags">
+        @if (CurrentStream?.StreamHashtags?.length > 0) {
+        <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
+        }
+      </div>
+
+    </div>
+
+    <div class="broadcast-content">
+      <div class="broadcast-title" [innerHTML]="CurrentStream?.StreamTitle"></div>
+
+      <div class="broadcast-text-container" [innerHTML]="CurrentStream?.StreamBody"></div>
+    </div>
+
+  </div>
+
+  <app-component-footer class="broadcast-footer"></app-component-footer>
+
+</div>

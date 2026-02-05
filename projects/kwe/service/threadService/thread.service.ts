@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { BehaviorSubject, Observable, map, tap, catchError, of } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { map, tap, catchError } from 'rxjs/operators';
 
-import { environment } from '@kwe/environments/environment';
+import { environment } from '../../environments/environment';
 
 import {
   CatagoryEnum,
@@ -22,8 +23,8 @@ export class ThreadService {
 
   private readonly STORAGE_KEY = 'thread_v1';
 
-  private threadSubject = new BehaviorSubject<ThreadExtended[]>([]);
-  readonly threads$ = this.threadSubject.asObservable();
+  private threadsSubject = new BehaviorSubject<ThreadExtended[]>([]);
+  readonly threads$ = this.threadsSubject.asObservable();
 
   private activeFilterKey = '';
 
@@ -40,10 +41,10 @@ export class ThreadService {
 
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        this.threadSubject.next(parsed.map(this.normalize));
+        this.threadsSubject.next(parsed.map(this.normalize));
       }
     } catch {
-      this.threadSubject.next([]);
+      this.threadsSubject.next([]);
     }
   }
 
@@ -53,11 +54,11 @@ export class ThreadService {
 
   clearThreads(): void {
     localStorage.removeItem(this.STORAGE_KEY);
-    this.threadSubject.next([]);
+    this.threadsSubject.next([]);
   }
 
-  getSnapshot(): ThreadExtended[] {
-    return this.threadSubject.value;
+  getThreads(): ThreadExtended[] {
+    return this.threadsSubject.value;
   }
 
   /* ---------- normalization ---------- */
@@ -102,14 +103,14 @@ export class ThreadService {
   private merge(incoming: ThreadExtended[]): void {
     const map = new Map<string, ThreadExtended>();
 
-    [...this.threadSubject.value, ...incoming].forEach((t) => map.set(t.ThreadID, t));
+    [...this.threadsSubject.value, ...incoming].forEach((t) => map.set(t.ThreadID, t));
 
     const merged = [...map.values()].sort(
       (a, b) => new Date(b.ThreadDate).getTime() - new Date(a.ThreadDate).getTime(),
     );
 
     this.persist(merged);
-    this.threadSubject.next(merged);
+    this.threadsSubject.next(merged);
   }
 
   /* ---------- chunk fetch ---------- */

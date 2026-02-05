@@ -1,38 +1,37 @@
-<div class="video-container">
+<div class="record-container">
 
-    <app-component-header class="video-header"></app-component-header>
+    <app-component-header class="record-header"></app-component-header>
 
-    <div class="video-card">
+    <div class="record-card">
 
-        <div class="video-confirm">
+        <div class="record-confirm">
 
-            <div class="video-confirm-accept" (click)="submitVideo()">
+            <div class="record-confirm-accept" (click)="submitVideo()">
                 <img src="/icons/save.svg" alt="Save" />
             </div>
 
-            <div class="video-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
+            <div class="record-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
                 <img src="/icons/x.svg" alt="X" />
             </div>
 
         </div>
 
-        <div class="video-journal-info">
+        <div class="record-journal-info">
 
-            <div class="video-banner">
+            <div class="record-banner">
 
-                <img class="video-image" src="{{bannerURL}}" alt="Video Image" />
+                <img class="record-image" src="{{bannerURL}}" alt="Video Image" />
 
             </div>
 
-            <div class="video-details">
+            <div class="record-details">
 
-                <div class="video-details-journal">
+                <div class="record-details-journal">
                     <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
                     <p>Date: {{ today | date: 'longDate' }}</p>
                 </div>
 
-                <!-- Category Dropdown -->
-                <select class="video-category" [(ngModel)]="selectedCategory">
+                <select class="record-category" [(ngModel)]="selectedCategory">
 
                     @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
                     <option [value]="cat.value">
@@ -42,15 +41,15 @@
 
                 </select>
 
-                <input type="text" class="video-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
+                <input type="text" class="record-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
                     (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
             </div>
 
         </div>
 
-        <div class="video-content">
+        <div class="record-content">
 
-            <textarea class="video-title" placeholder="ARTICLE TITLE" [(ngModel)]="videoTitle"></textarea>
+            <textarea class="record-title" placeholder="VIDEO TITLE" [(ngModel)]="videoTitle"></textarea>
 
             <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
             </app-component-document>
@@ -60,6 +59,6 @@
 
     </div>
 
-    <app-component-footer class="video-footer"></app-component-footer>
+    <app-component-footer class="record-footer"></app-component-footer>
 
 </div>
