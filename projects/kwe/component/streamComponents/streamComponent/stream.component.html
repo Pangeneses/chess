@@ -1,64 +1,44 @@
 <div class="stream-container">
 
-    <app-component-header class="stream-header"></app-component-header>
+  <app-component-header class="stream-header"></app-component-header>
 
-    <div class="stream-card">
+  <div class="stream-card">
 
-        <div class="stream-confirm">
+    <div class="stream-close" [routerLink]="['/repository']" routerLinkActive="active">
+      <img src="/icons/x.svg" alt="X" />
+    </div>
 
-            <div class="stream-confirm-accept" (click)="submitVideo()">
-                <img src="/icons/save.svg" alt="Save" />
-            </div>
+    <div class="stream-journal-info">
 
-            <div class="stream-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
-                <img src="/icons/x.svg" alt="X" />
-            </div>
+      <img class="stream-image" src="{{JBANNER_REPO}}/{{CurrentStream?.StreamJournalBanner}}"
+        alt="Stream Image" />
 
-        </div>
+      <div class="stream-details">
+        <div class="stream-author">User: {{ CurrentStream?.StreamUserName }}</div>
+        <div class="stream-date">Date: {{ CurrentStream?.StreamDate.slice(0, 10) }}</div>
+        <div class="stream-journal">Details: {{ CurrentStream?.StreamJournalDesc }}</div>
+      </div>
 
-        <div class="stream-journal-info">
+      <div class="stream-category">
+        <p>Category: {{ CurrentStream?.StreamCategory }}</p>
+      </div>
 
-            <div class="stream-banner">
-
-                <img class="stream-image" src="{{bannerURL}}" alt="Video Image" />
-
-            </div>
-
-            <div class="stream-details">
-
-                <div class="stream-details-journal">
-                    <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
-                    <p>Date: {{ today | date: 'longDate' }}</p>
-                </div>
-
-                <select class="stream-category" [(ngModel)]="selectedCategory">
-
-                    @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
-                    <option [value]="cat.value">
-                        {{ cat.label }}
-                    </option>
-                    }
-
-                </select>
-
-                <input type="text" class="stream-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
-                    (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
-            </div>
-
-        </div>
-
-        <div class="stream-content">
-
-            <textarea class="stream-title" placeholder="VIDEO TITLE" [(ngModel)]="streamTitle"></textarea>
-
-            <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
-            </app-component-document>
-
-
-        </div>
+      <div class="stream-hashtags">
+        @if (CurrentStream?.StreamHashtags?.length > 0) {
+        <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
+        }
+      </div>
 
     </div>
 
-    <app-component-footer class="stream-footer"></app-component-footer>
+    <div class="stream-content">
+      <div class="stream-title" [innerHTML]="CurrentStream?.StreamTitle"></div>
+
+      <div class="stream-text-container" [innerHTML]="CurrentStream?.StreamBody"></div>
+    </div>
+
+  </div>
+
+  <app-component-footer class="stream-footer"></app-component-footer>
 
 </div>

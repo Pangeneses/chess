@@ -1,161 +1,82 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { UserService } from '../../../service/userService/user.service';
 import { StreamService } from '../../../service/streamService/stream.service';
 
 import { environment } from '../../../environments/environment';
-
-import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-stream',
   imports: [
     CommonModule, 
-    DocumentComponent,
     HeaderComponent,
     FooterComponent,
     RouterLink,
-    RouterLinkActive,
-    FormsModule,
+    RouterLinkActive
   ],
   templateUrl: './stream.component.html',
-  styleUrl: './stream.component.scss',
+  styleUrls: ['./stream.component.scss'],
 })
 export class StreamComponent implements OnInit {
+
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
-  CurrentUser: any = null;
+  CurrentStream: any | null = null;
+  AuthorPublic: any | null = null;
 
-  richTextContent: string = '';
-
-  bannerURL = this.JBANNER_REPO + '/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
+  loading = true;
+  error: string | null = null;
 
   constructor(
-    private router: Router,
-    private userService: UserService,
+    private route: ActivatedRoute,
     private streamService: StreamService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((userForm) => {
-      if (userForm) {
-        this.CurrentUser = userForm.getRawValue();
+
+    this.route.queryParams.subscribe((params) => {
+
+      const streamID = params['id'];
+
+      if (streamID) {
+
+        this.loadStream(streamID);
+
+      } else {
+
+        this.error = 'No Stream ID provided.';
+
+        this.loading = false;
+
       }
+
     });
+
   }
 
-  CatagoryEnum = CatagoryEnum;
-  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
-    label: value,
-    value: key,
-  }));
-  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
+  loadStream(streamID: string) {
 
-  hashtagInput: string = '';
+    this.loading = true;
 
-  CategoryTrackFN(index: number, category: { label: string; value: string }): string {
-    return category.value;
-  }
+    const streamData = this.streamService.getStreamByID(streamID);
 
-  onHashtagInput(event: Event): void {
-    const raw = (event.target as HTMLInputElement).value;
+    if (!streamData) {
 
-    const cleaned = raw.replace(/[^#a-zA-Z0-9 ]/g, '');
+      this.error = 'Stream not found.';
 
-    this.hashtagInput = cleaned
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((tag) => (tag.startsWith('#') ? tag : '#' + tag))
-      .join(' ');
-  }
-
-  onHashtagKeyDown(event: KeyboardEvent): void {
-    if (event.key === 'Backspace') {
-      const val = this.hashtagInput;
-
-      const cursor = (event.target as HTMLInputElement).selectionStart ?? val.length;
-
-      if (cursor >= 2 && val[cursor - 2] === ' ' && val[cursor - 1] === '#') {
-        event.preventDefault();
-
-        this.hashtagInput = val.slice(0, cursor - 2) + val.slice(cursor);
-      }
-    }
-  }
-
-  parseHashtags(raw: string): string[] {
-    if (!raw) return [];
-
-    return raw
-      .split(/[\s,]+/)
-      .map((tag) => tag.trim())
-      .filter((tag) => /^#[A-Za-z0-9]{1,29}$/.test(tag))
-      .slice(0, 5);
-  }
-
-  streamTitle: string = '';
-
-  today = new Date();
-
-  submitVideo(): void {
-    if (!this.streamTitle || !this.richTextContent) {
-      alert('Title and content are required.');
+      this.loading = false;
 
       return;
+
     }
 
-    if (!this.CurrentUser?.ID) {
-      alert('Cannot submit video: missing user ID.');
+    this.CurrentStream = streamData;
+    this.loading = false;
 
-      return;
-    }
-
-    const streamData: any = {
-      StreamUserID: this.CurrentUser.ID,
-      StreamTitle: this.streamTitle,
-      StreamBody: this.richTextContent,
-      StreamCategory: this.selectedCategory as CatagoryEnum,
-      StreamDate: this.today.toISOString(),
-      StreamHashtags: this.parseHashtags(this.hashtagInput),
-    };
-
-    this.streamService.newStream(streamData).subscribe({
-      next: () => {
-        alert('Video uploaded!');
-
-        this.router.navigate(['/repository']);
-      },
-      error: (err) => {
-        console.error('Upload error', err);
-
-        if (err.error) {
-          console.error('Backend error:', err.error);
-
-          if (err.error.details) {
-            console.error('Validation details:', err.error.details);
-
-            alert(
-              'Validation failed:\n' +
-                Object.entries(err.error.details)
-                  .map(([field, info]: any) => `${field}: ${info.message || JSON.stringify(info)}`)
-                  .join('\n'),
-            );
-          } else {
-            alert('Upload failed: ' + (err.error.error || 'Unknown server error.'));
-          }
-        } else if (err.message) {
-          alert('Upload failed: ' + err.message);
-        } else {
-          alert('Upload failed: Unknown error');
-        }
-      },
-    });
   }
+
 }

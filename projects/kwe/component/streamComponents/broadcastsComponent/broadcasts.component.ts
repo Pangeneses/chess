@@ -6,7 +6,7 @@ import { HeaderComponent } from '../../siteComponents/headerComponent/header.com
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { StreamService } from '../../../service/streamService/stream.service'
+import { StreamService } from '../../../service/streamService/stream.service';
 
 import { environment } from '../../../environments/environment';
 

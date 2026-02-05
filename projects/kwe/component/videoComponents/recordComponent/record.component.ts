@@ -8,7 +8,7 @@ import { DocumentComponent } from '../../utilityComponents/documentComponent/doc
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { UserService } from '../../../service/userService/user.service';
-import { VideoService } from '@kwe/service/videoService/video.service';
+import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 

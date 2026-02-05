@@ -1,32 +1,28 @@
 <div class="broadcasts-container">
   <app-component-header class="broadcasts-header"></app-component-header>
-  
-  <app-component-filter class="broadcasts-filter" (filtersChanged)="onFiltersChanged($event)">
-  </app-component-filter>
-      
-  <div class="broadcasts-card">
-    
-    <div class="broadcasts-new" [routerLink]="['/record']" routerLinkActive="active">
-      <img src="/icons/plus.svg" alt="New Stream" />
+
+  <app-component-filter class="broadcasts-filter" (filtersChanged)="onFiltersChanged($event)" />
+
+  <div class="broadcasts-list-card">
+    <div class="broadcasts-list-new" [routerLink]="['/compose']" routerLinkActive="active">
+      <img src="/icons/file-plus.svg" alt="New Stream" />
     </div>
 
-    <div class="broadcasts-listed-container">
+    <div class="broadcasts-listed">
       @for (stream of streamChunk; track streamTrackFN($index, stream)) {
         <div class="broadcasts-stream-card" (click)="watchStream(stream.StreamID)">
           <div class="stream-content">
-            <div class="stream-title" [innerHTML]="CleanNBSP(stream.StreamTitle)"></div>
+            <div class="stream-title" [innerHTML]="stream.StreamTitle"></div>
 
-            <div class="stream-body" [innerHTML]="CleanNBSP(stream.StreamPlot)"></div>
+            <div class="stream-plot" [innerHTML]="stream.StreamPlot"></div>
 
             <div class="stream-footer">
-              <div class="stream-user-name">
+              <div class="stream-author">
                 {{ stream.StreamUserName }}
               </div>
-
               <div class="stream-date">
                 {{ stream.StreamDate.slice(0, 10) }}
               </div>
-
               <div class="stream-category">
                 {{ stream.StreamCategory }}
               </div>
@@ -37,8 +33,19 @@
             </div>
           </div>
 
-          <div class="stream-avatar">
-            <img src="{{ AVATAR_REPO }}/{{ stream.StreamUserAvatar }}" alt="Avatar" />
+          <div class="stream-image">
+            @if (stream.StreamUserAvatar) {
+              <img
+                src="{{ AVATAR_REPO }}/{{ stream?.StreamUserAvatar }}"
+                alt="Stream Image"
+              />
+            }
+            @if (!stream.StreamUserAvatar) {
+              <img
+                src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
+                alt="Stream Image"
+              />
+            }
           </div>
         </div>
       } @empty {

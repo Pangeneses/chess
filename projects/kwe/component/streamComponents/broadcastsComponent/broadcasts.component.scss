@@ -28,7 +28,7 @@
   width: 100%;
 }
 
-.broadcasts-card {
+.broadcasts-list-card {
   position: absolute;
   top: 30%;
   height: 61%;
@@ -41,7 +41,7 @@
   background-color: #544380;
 }
 
-.broadcasts-new {
+.broadcasts-list-new {
   flex: 0 0 3.5%;
   display: flex;
   align-items: center;
@@ -49,11 +49,11 @@
   background-color: whitesmoke;
 }
 
-.broadcasts-new img {
+.broadcasts-list-new img {
   width: 95%;
 }
 
-.broadcasts-listed-container {
+.broadcasts-listed {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -71,7 +71,7 @@
 }
 
 .stream-content {
-  flex: 1 1 67.5%;
+  flex: 0 1 auto;
   display: flex;
   flex-direction: column;
   padding: 0.2em;
@@ -79,13 +79,14 @@
   background-color: whitesmoke;
 }
 
-.stream-avatar {
-  flex: 1 1 32.5%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
+.stream-image {
+  flex: 0 0 15.5em;
+  max-height: 11em;
+  min-width: 15.5em;
   display: flex;
   justify-content: center;
+  align-items: center;
+  height: 100%;
   background-color: black;
 }
 
@@ -96,26 +97,27 @@
 }
 
 .stream-title {
-  flex: 0 0 1.6em;
+  flex: 1 0 1.4em;
   font-size: 1.2em;
-  max-height: 3.4em;
-  overflow-wrap: normal;
-  word-break: normal;
+  max-height: 3em;
+  min-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
+  display: inline-block;
   border-bottom: 1px solid black;
 }
 
-.stream-body {
-  flex: 0 1 6em;
-  width: 100%;
-  max-width: 100%;
-  min-height: 4.6em;
+.stream-plot {
+  flex: 0 1 5.6em;
+  font-size: 0.8em;
+  line-height: 1.4em;
+  overflow-y: hidden;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
-  overflow-y: auto;
   text-overflow: ellipsis;
 }
 
@@ -127,7 +129,7 @@
   border-top: 1px solid black;
 }
 
-.stream-user-name {
+.stream-author {
   flex: 1;
   font-size: 0.6em;
 }

@@ -1,4 +1,4 @@
-.stream-container {
+.broadcast-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-.stream-header {
+.broadcast-header {
   position: absolute;
   top: 0%;
   height: 30%;
@@ -20,7 +20,7 @@
   width: 100%;
 }
 
-.stream-card {
+.broadcast-card {
   position: absolute;
   top: 30%;
   height: 62%;
@@ -28,98 +28,130 @@
   width: 80%;
   display: flex;
   flex-direction: row;
-  padding: 0.2em;
-  gap: 0.15em;
   background-color: #544380;
+  border: 3px solid #544380;
 }
 
-.stream-close {
-  flex: 0 0 2%;
+.broadcast-confirm {
+  position: relative;
+  top: 0;
   height: 100%;
+  left: 0;
+  width: 2%;
+}
+
+.broadcast-confirm img {
+  width: 95%;
+}
+
+.broadcast-confirm-accept, 
+.broadcast-confirm-reject {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
+  border: 2px solid #544380;
 }
 
-.stream-close img {
-  width: 95%;
-}
-
-.stream-journal-info {
-  flex: 0 0 25%;
+.broadcast-journal-info {
+  position: absolute;
+  top: 0;
   height: 100%;
+  left: 2%;
+  width: 25%;
+}
+
+.broadcast-banner {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.15em;
-}
-
-.stream-image {
-  flex: 0 0 50%;
-  max-width: 100%;
+  align-items: center;
+  justify-content: center;
   background-color: black;
 }
 
-.stream-details {
-  flex: 0 0 30%;
+.broadcast-image {
+  flex: 1;
+  max-height: 100%;
+  max-width: 100%;
+  padding: 0.1em;
+}
+
+.broadcast-details {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.broadcast-details-journal {
+  flex: 0 0 60%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
   overflow-y: scroll;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
   background-color: whitesmoke;
+  border: 2px solid #544380;
 }
 
-.stream-details div {
-  padding: 0.35em;
-  height: 1.5em;
+.broadcast-details p {
+  flex: 0 0 1.5em;
+  font-size: 1em;
+  padding: 0.2em;
+  text-wrap: wrap;
 }
 
-.stream-category,
-.stream-hashtags {
-  flex: 0 1 10%;
+.broadcast-category,
+.broadcast-hashtags {
+  flex: 0 0 20%;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-self: center;
-  padding: 0.35em;
-  background-color: whitesmoke;
+  font-size: 1em;
+  border: 2px solid #544380;
 }
 
-.stream-content {
-  flex: 0 0 73%;
+.broadcast-content {
+  position: absolute;
+  top: 0;
+  left: 27%;
+  width: 73%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.15em;
+  overflow: hidden;
+  gap: 0.2em;
+  border: 2px solid #544380;
 }
 
-.stream-title {
-  flex: 0 0 10%;
-  font-size: 1.4em;
+.broadcast-title {
+  flex: 0 0 8%;
+  font-size: 1.2em;
   padding: 0.2em;
+  padding-left: 0.45em;
+  resize: none;
   background-color: whitesmoke;
 }
 
-.stream-text-container {
-  flex: 0 1 auto;
-  overflow-y: scroll;
-  padding: 0.35em;
-  background-color: whitesmoke;
-  scrollbar-color: #544380 whitesmoke;
+.broadcast-title::placeholder {
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
 }
 
-::ng-deep .stream-text-container p {
-  display: block;
-  flex: 0 0 auto;
-  min-height: auto;
-  height: auto;
-  margin: 0.4em 0;
-  padding: 0.2em;
-  line-height: 1.4;
-}
-
-.stream-footer {
+.broadcast-footer {
   position: absolute;
   bottom: 0%;
   height: 5%;

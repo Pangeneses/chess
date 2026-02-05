@@ -1,44 +1,64 @@
 <div class="broadcast-container">
 
-  <app-component-header class="broadcast-header"></app-component-header>
+    <app-component-header class="broadcast-header"></app-component-header>
 
-  <div class="broadcast-card">
+    <div class="broadcast-card">
 
-    <div class="broadcast-close" [routerLink]="['/repository']" routerLinkActive="active">
-      <img src="/icons/x.svg" alt="X" />
+        <div class="broadcast-confirm">
+
+            <div class="broadcast-confirm-accept" (click)="submitStream()">
+                <img src="/icons/save.svg" alt="Save" />
+            </div>
+
+            <div class="broadcast-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
+                <img src="/icons/x.svg" alt="X" />
+            </div>
+
+        </div>
+
+        <div class="broadcast-journal-info">
+
+            <div class="broadcast-banner">
+
+                <img class="broadcast-image" src="{{bannerURL}}" alt="Stream Image" />
+
+            </div>
+
+            <div class="broadcast-details">
+
+                <div class="broadcast-details-journal">
+                    <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+                    <p>Date: {{ today | date: 'longDate' }}</p>
+                </div>
+
+                <select class="broadcast-category" [(ngModel)]="selectedCategory">
+
+                    @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
+                    <option [value]="cat.value">
+                        {{ cat.label }}
+                    </option>
+                    }
+
+                </select>
+
+                <input type="text" class="broadcast-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
+                    (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
+            </div>
+
+        </div>
+
+        <div class="broadcast-content">
+
+            <textarea class="broadcast-title" placeholder="VIDEO TITLE" [(ngModel)]="streamTitle"></textarea>
+
+            <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+            </app-component-document>
+
+
+        </div>
+
     </div>
 
-    <div class="broadcast-journal-info">
-
-      <img class="broadcast-image" src="{{JBANNER_REPO}}/{{CurrentStream?.StreamJournalBanner}}"
-        alt="Stream Image" />
-
-      <div class="broadcast-details">
-        <div class="broadcast-author">User: {{ CurrentStream?.StreamUserName }}</div>
-        <div class="broadcast-date">Date: {{ CurrentStream?.StreamDate.slice(0, 10) }}</div>
-        <div class="broadcast-journal">Details: {{ CurrentStream?.StreamJournalDesc }}</div>
-      </div>
-
-      <div class="broadcast-category">
-        <p>Category: {{ CurrentStream?.StreamCategory }}</p>
-      </div>
-
-      <div class="broadcast-hashtags">
-        @if (CurrentStream?.StreamHashtags?.length > 0) {
-        <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
-        }
-      </div>
-
-    </div>
-
-    <div class="broadcast-content">
-      <div class="broadcast-title" [innerHTML]="CurrentStream?.StreamTitle"></div>
-
-      <div class="broadcast-text-container" [innerHTML]="CurrentStream?.StreamBody"></div>
-    </div>
-
-  </div>
-
-  <app-component-footer class="broadcast-footer"></app-component-footer>
+    <app-component-footer class="broadcast-footer"></app-component-footer>
 
 </div>

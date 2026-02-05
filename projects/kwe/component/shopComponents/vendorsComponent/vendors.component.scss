@@ -1,0 +1,158 @@
+.vendors-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.vendors-header {
+  position: absolute;
+  top: 0%;
+  height: 30%;
+  left: 0%;
+  width: 100%;
+}
+
+.vendors-filter {
+  position: absolute;
+  top: 30%;
+  height: 65%;
+  left: 0%;
+  width: 100%;
+}
+
+.vendors-card {
+  position: absolute;
+  top: 30%;
+  height: 61%;
+  left: 25%;
+  width: 50%;
+  padding: 0.2em;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15em;
+  background-color: #544380;
+}
+
+.vendors-new {
+  flex: 0 0 3.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+}
+
+.vendors-new img {
+  width: 95%;
+}
+
+.vendors-listed-container {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  gap: 0.2em;
+  scrollbar-color: #544380 whitesmoke;
+}
+
+.vendors-shop-card {
+  flex: 1 0 auto;
+  max-height: 11em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+}
+
+.shop-content {
+  flex: 1 1 67.5%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.2em;
+  gap: 0.2em;
+  background-color: whitesmoke;
+}
+
+.shop-avatar {
+  flex: 1 1 32.5%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  background-color: black;
+}
+
+.shop-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.shop-title {
+  flex: 0 0 1.6em;
+  font-size: 1.2em;
+  max-height: 3.4em;
+  overflow-wrap: normal;
+  word-break: normal;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid black;
+}
+
+.shop-body {
+  flex: 0 1 6em;
+  width: 100%;
+  max-width: 100%;
+  min-height: 4.6em;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  overflow-y: auto;
+  text-overflow: ellipsis;
+}
+
+.shop-footer {
+  flex: 0 0 0.7em;
+  padding-top: 0.25em;
+  display: flex;
+  flex-direction: row;
+  border-top: 1px solid black;
+}
+
+.shop-user-name {
+  flex: 1;
+  font-size: 0.6em;
+}
+
+.shop-date {
+  flex: 1;
+  font-size: 0.6em;
+}
+
+.shop-category {
+  flex: 1;
+  font-size: 0.6em;
+}
+
+.shop-hashtags {
+  flex: 0 0 0.7em;
+  padding-top: 0.5em;
+  font-size: 0.6em;
+  border-top: 1px solid black;
+}
+
+.vendors-footer {
+  position: absolute;
+  bottom: 0%;
+  height: 5%;
+  left: 0%;
+  width: 100%;
+}
