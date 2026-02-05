@@ -16,7 +16,7 @@ import { Filter } from '../../../types/filterTypes/filter.types';
 @Component({
   selector: 'app-component-repository',
   imports: [
-    CommonModule, 
+    CommonModule,
     HeaderComponent,
     FilterComponent,
     FooterComponent,
@@ -41,7 +41,8 @@ export class RepositoryComponent implements OnInit {
   ) {
     this.articleService.articles$.subscribe((list) => {
       this.articleChunk = list;
-    });}
+    });
+  }
 
   get lastCursor(): string | undefined {
     return this.articleChunk.length ? (this.articleChunk.at(-1) as any)?._id : undefined;
@@ -61,14 +62,14 @@ export class RepositoryComponent implements OnInit {
     this.articleService.clearArticles();
 
     this.articleService
-      .fetchArticleChunk({
+      .fetchChunk({
         limit: this.limit,
         lastID: undefined,
         ...filters,
       })
       .subscribe({
         next: (hasMore) => {
-          this.articleChunk = this.articleService.getCurrentArticles();
+          this.articleChunk = this.articleService.getArticles();
           this.hasMoreDown = hasMore;
         },
         error: (err) => {
@@ -81,14 +82,14 @@ export class RepositoryComponent implements OnInit {
     if (!this.hasMoreDown) return;
 
     this.articleService
-      .fetchArticleChunk({
+      .fetchChunk({
         limit: this.limit,
         lastID: this.lastCursor,
         direction: 'down',
       })
       .subscribe({
         next: (hasMore) => {
-          this.articleChunk = this.articleService.getCurrentArticles();
+          this.articleChunk = this.articleService.getArticles();
           this.hasMoreDown = hasMore;
         },
         error: (err) => console.error(err),
@@ -99,14 +100,14 @@ export class RepositoryComponent implements OnInit {
     if (!this.hasMoreUp) return;
 
     this.articleService
-      .fetchArticleChunk({
+      .fetchChunk({
         limit: this.limit,
         lastID: this.firstCursor,
         direction: 'up',
       })
       .subscribe({
         next: (hasMore) => {
-          this.articleChunk = this.articleService.getCurrentArticles();
+          this.articleChunk = this.articleService.getArticles();
           this.hasMoreUp = hasMore;
         },
         error: (err) => console.error(err),
