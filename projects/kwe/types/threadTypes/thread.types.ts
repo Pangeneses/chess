@@ -31,8 +31,8 @@ export interface Thread {
 
 export interface ThreadExtended extends Thread {
   ThreadID: string;
-  ThreadUserName: string;
-  ThreadUserAvatar: string;
+  ThreadUsername: string;
+  ThreadAvatar: string;
 }
 
 export interface ThreadResponse {

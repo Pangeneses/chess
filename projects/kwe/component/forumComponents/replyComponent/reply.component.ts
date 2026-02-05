@@ -22,6 +22,7 @@ export class ReplyComponent implements OnInit {
   @Input() CurrentThread: ThreadExtended = {
     ThreadID: '',
     ThreadUserID: '',
+    ThreadUserBio: '',
     ThreadUserName: '',
     ThreadUserAvatar: '',
     ThreadTitle: '',

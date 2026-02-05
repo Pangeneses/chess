@@ -1,66 +1,59 @@
 <div class="compose-container">
+  <app-component-header class="compose-header"></app-component-header>
 
-    <app-component-header class="compose-header"></app-component-header>
+  <div class="compose-card">
+    <div class="compose-confirm">
+      <div class="compose-confirm-accept" (click)="submitArticle()">
+        <img src="/icons/save.svg" alt="Save" />
+      </div>
 
-    <div class="compose-card">
-
-        <div class="compose-confirm">
-
-            <div class="compose-confirm-accept" (click)="submitArticle()">
-                <img src="/icons/save.svg" alt="Save" />
-            </div>
-
-            <div class="compose-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
-                <img src="/icons/x.svg" alt="X" />
-            </div>
-
-        </div>
-
-        <div class="compose-journal-info">
-
-            <div class="compose-banner">
-
-                <img class="compose-image" src="{{bannerURL}}" alt="Article Image" />
-
-            </div>
-
-            <div class="compose-details">
-
-                <div class="compose-details-journal">
-                    <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
-                    <p>Date: {{ today | date: 'longDate' }}</p>
-                    <p>Details: {{ userJournal?.JournalDesc }}</p>
-                </div>
-
-                <!-- Category Dropdown -->
-                <select class="compose-category" [(ngModel)]="selectedCategory">
-
-                    @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
-                    <option [value]="cat.value">
-                        {{ cat.label }}
-                    </option>
-                    }
-
-                </select>
-
-                <input type="text" class="compose-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
-                    (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
-            </div>
-
-        </div>
-
-        <div class="compose-content">
-
-            <textarea class="compose-title" placeholder="ARTICLE TITLE" [(ngModel)]="articleTitle"></textarea>
-
-            <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
-            </app-component-document>
-
-
-        </div>
-
+      <div class="compose-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
+        <img src="/icons/x.svg" alt="X" />
+      </div>
     </div>
 
-    <app-component-footer class="compose-footer"></app-component-footer>
+    <div class="compose-journal-info">
+      <div class="compose-banner">
+        <img class="compose-image" src="{{ bannerURL }}" alt="Article Image" />
+      </div>
 
+      <div class="compose-details">
+        <div class="compose-details-journal">
+          <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+          <p>Date: {{ today | date: 'longDate' }}</p>
+          <p>Details: {{ userJournal?.JournalDesc }}</p>
+        </div>
+
+        <select class="compose-category" [(ngModel)]="selectedCategory">
+          @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
+            <option [value]="cat.value">
+              {{ cat.label }}
+            </option>
+          }
+        </select>
+
+        <input
+          type="text"
+          class="compose-hashtags"
+          [(ngModel)]="hashtagInput"
+          placeholder="up to 5 #hashtags"
+          (input)="onHashtagInput($event)"
+          (keydown)="onHashtagKeyDown($event)"
+        />
+      </div>
+    </div>
+
+    <div class="compose-content">
+      <textarea
+        class="compose-title"
+        placeholder="ARTICLE TITLE"
+        [(ngModel)]="articleTitle"
+      ></textarea>
+
+      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+      </app-component-document>
+    </div>
+  </div>
+
+  <app-component-footer class="compose-footer"></app-component-footer>
 </div>

@@ -38,6 +38,7 @@ export class ThreadComponent implements OnInit {
     ThreadUserID: '',
     ThreadUserName: '',
     ThreadUserAvatar: '',
+    ThreadUserBio: '',
     ThreadTitle: '',
     ThreadBody: '',
     ThreadPosts: [],
