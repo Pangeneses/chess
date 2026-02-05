@@ -22,6 +22,11 @@ import { BroadcastsComponent } from '@kwe/component/streamComponents/broadcastsC
 import { BroadcastComponent } from '@kwe/component/streamComponents/broadcastComponent/broadcast.component';
 import { StreamComponent } from '@kwe/component/streamComponents/streamComponent/stream.component';
 
+/************ STREAM **************/
+import { VendorsComponent } from '@kwe/component/shopComponents/vendorsComponent/vendors.component';
+import { SellComponent } from '@kwe/component/shopComponents/sellComponent/sell.component';
+import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.component';
+
 /************ SHOP **************/
 
 export const routes: Routes = [
@@ -38,5 +43,8 @@ export const routes: Routes = [
   { path: 'broadcasts', component: BroadcastsComponent },
   { path: 'broadcast', component: BroadcastComponent },
   { path: 'stream', component: StreamComponent },
+  { path: 'vendors', component: VendorsComponent },
+  { path: 'sell', component: SellComponent },
+  { path: 'shop', component: ShopComponent },
   { path: '**', redirectTo: '' }
 ];
