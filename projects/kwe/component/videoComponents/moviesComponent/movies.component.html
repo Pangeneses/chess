@@ -12,7 +12,7 @@
 
     <div class="movies-listed-container">
       @for (video of videoChunk; track videoTrackFN($index, video)) {
-        <div class="movies-card" (click)="watchVideo(video.VideoID)">
+        <div class="movies-video-card" (click)="watchVideo(video.VideoID)">
           <div class="movies-content">
             <div class="movies-title" [innerHTML]="CleanNBSP(video.VideoTitle)"></div>
 
