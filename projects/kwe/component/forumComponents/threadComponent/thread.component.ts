@@ -19,7 +19,7 @@ import { Post } from '../../../types/postTypes/post.types';
 @Component({
   selector: 'app-component-thread',
   imports: [
-    CommonModule, 
+    CommonModule,
     HeaderComponent,
     ReplyComponent,
     FooterComponent,
@@ -36,8 +36,8 @@ export class ThreadComponent implements OnInit {
   thread: ThreadExtended = {
     ThreadID: '',
     ThreadUserID: '',
-    ThreadUserName: '',
-    ThreadUserAvatar: '',
+    ThreadUsername: '',
+    ThreadAvatar: '',
     ThreadUserBio: '',
     ThreadTitle: '',
     ThreadBody: '',

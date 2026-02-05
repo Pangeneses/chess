@@ -204,8 +204,8 @@ const getThreadChunk = async (req, res) => {
           ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(t.ThreadCategory),
           ThreadBody: post?.PostBody ?? '',
           ThreadUserID: post?.PostUserID?.toString(),
-          ThreadUserName: user?.UserName ?? 'Unknown',
-          ThreadUserAvatar: user?.Avatar ?? null,
+          ThreadUsername: user?.UserName ?? 'Unknown',
+          ThreadAvatar: user?.Avatar ?? null,
         };
       }),
     );

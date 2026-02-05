@@ -66,7 +66,7 @@ export class ThreadService {
   private normalize = (d: any): ThreadExtended => ({
     ThreadID: d.ThreadID ?? '',
     ThreadUserID: d.ThreadUserID ?? '',
-    ThreadUsername: d.ThreadUserName ?? '',
+    ThreadUsername: d.ThreadUsername ?? '',
     ThreadAvatar: d.ThreadAvatar ?? '',
     ThreadTitle: d.ThreadTitle ?? '',
     ThreadBody: d.ThreadBody ?? '',

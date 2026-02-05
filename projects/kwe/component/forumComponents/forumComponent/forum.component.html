@@ -5,7 +5,6 @@
   </app-component-filter>
 
   <div class="forum-card">
-
     <div class="forum-new" [routerLink]="['/engage']" routerLinkActive="active">
       <img src="icons/message-circle.svg" alt="New Thread" />
     </div>
@@ -20,7 +19,7 @@
 
             <div class="thread-footer">
               <div class="thread-user-name">
-                {{ thread.ThreadUserName }}
+                {{ thread.ThreadUsername }}
               </div>
 
               <div class="thread-date">
@@ -38,7 +37,7 @@
           </div>
 
           <div class="thread-avatar">
-            <img src="{{ AVATAR_REPO }}/{{ thread.ThreadUserAvatar }}" alt="Avatar" />
+            <img src="{{ AVATAR_REPO }}/{{ thread.ThreadAvatar }}" alt="Avatar" />
           </div>
         </div>
       } @empty {
