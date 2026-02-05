@@ -176,6 +176,8 @@ const getThreadChunk = async (req, res) => {
         [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID),
       };
     }
+    
+        console.log('Filter:', filter);
 
     const ThreadModel = getThreadModel(req.dbName);
 

@@ -172,8 +172,6 @@ export class ThreadService {
       params = params.set('FilterTo', endOfDay.toISOString());
     }
 
-    console.log('Filter:', params);
-
     return this.http
       .get<ThreadResponse>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
       .pipe(
