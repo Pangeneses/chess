@@ -49,10 +49,13 @@ export class ArticleComponent implements OnInit {
       next: (articleData) => {
         if (articleData) {
           this.CurrentArticle = articleData;
+          console.log(this.CurrentArticle);
         } else {
           this.error = 'Article not found.';
+          console.log(this.CurrentArticle);
         }
         this.loading = false;
+          console.log(this.CurrentArticle);
       },
       error: (error) => {
         this.error = 'Error fetching article: ' + (error.message || error);
