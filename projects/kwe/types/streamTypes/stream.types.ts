@@ -12,6 +12,7 @@ import {
 export interface Stream {
   StreamUserID: string;
   StreamTitle: string;
+  StreamPlot: string;
   StreamAccessTier: number;
   StreamDate: string;
   StreamCategory: CatagoryEnum;

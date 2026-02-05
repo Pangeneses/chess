@@ -69,6 +69,7 @@ export class StreamService {
     StreamUserBio: a.StreamUserBio ?? '',
     StreamUserAvatar: a.StreamUserAvatar ?? '',
     StreamTitle: a.StreamTitle ?? '',
+    StreamPlot: a.StreamPlot ?? '',
     StreamAccessTier: a.StreamAccessTier ?? 0,
     StreamDate: a.StreamDate ?? new Date().toISOString(),
     StreamCategory: a.StreamCategory ?? CatagoryEnum.Unspecified,
