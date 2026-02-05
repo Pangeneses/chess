@@ -144,6 +144,8 @@ const getThreadChunk = async (req, res) => {
     } = req.query;
 
     const filter = {};
+    
+        console.log(eq.query);
 
     if (mongoose.Types.ObjectId.isValid(FilterUserID)) {
       filter.ThreadUserID = FilterUserID;
@@ -176,8 +178,6 @@ const getThreadChunk = async (req, res) => {
         [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID),
       };
     }
-    
-        console.log('Filter:', filter);
 
     const ThreadModel = getThreadModel(req.dbName);
 
