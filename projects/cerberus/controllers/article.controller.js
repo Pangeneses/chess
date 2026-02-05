@@ -61,6 +61,8 @@ const newArticle = async (req, res) => {
       ArticleVisibility,
     }).save();
 
+    console.log(article.ArticleDate);
+
     return res.status(201).json({
       message: 'Article created',
       Article: {
