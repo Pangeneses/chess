@@ -82,7 +82,7 @@ export class HeaderComponent implements OnInit {
 
   onNavigate004(): void {
 
-    this.router.navigate(['/stream']);
+    this.router.navigate(['/broadcasts']);
 
   }
 
