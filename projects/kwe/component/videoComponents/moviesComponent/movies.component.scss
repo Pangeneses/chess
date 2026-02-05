@@ -1,4 +1,4 @@
-.broadcasts-container {
+.movies-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-.broadcasts-header {
+.movies-header {
   position: absolute;
   top: 0%;
   height: 30%;
@@ -20,7 +20,7 @@
   width: 100%;
 }
 
-.broadcasts-filter {
+.movies-filter {
   position: absolute;
   top: 30%;
   height: 65%;
@@ -28,7 +28,7 @@
   width: 100%;
 }
 
-.broadcasts-list-card {
+.movies-list-card {
   position: absolute;
   top: 30%;
   height: 61%;
@@ -41,7 +41,7 @@
   background-color: #544380;
 }
 
-.broadcasts-list-new {
+.movies-list-new {
   flex: 0 0 3.5%;
   display: flex;
   align-items: center;
@@ -49,11 +49,11 @@
   background-color: whitesmoke;
 }
 
-.broadcasts-list-new img {
+.movies-list-new img {
   width: 95%;
 }
 
-.broadcasts-listed {
+.movies-listed {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -62,7 +62,7 @@
   scrollbar-color: #544380 whitesmoke;
 }
 
-.broadcasts-stream-card {
+.movies-video-card {
   flex: 1 0 auto;
   max-height: 11em;
   overflow: hidden;
@@ -70,7 +70,7 @@
   flex-direction: row;
 }
 
-.stream-content {
+.video-content {
   flex: 0 1 auto;
   display: flex;
   flex-direction: column;
@@ -79,7 +79,7 @@
   background-color: whitesmoke;
 }
 
-.stream-image {
+.video-image {
   flex: 0 0 15.5em;
   max-height: 11em;
   min-width: 15.5em;
@@ -90,13 +90,13 @@
   background-color: black;
 }
 
-.stream-image img {
+.video-image img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
 }
 
-.stream-title {
+.video-title {
   flex: 1 0 1.4em;
   font-size: 1.2em;
   max-height: 3em;
@@ -110,7 +110,7 @@
   border-bottom: 1px solid black;
 }
 
-.stream-plot {
+.video-plot {
   flex: 0 1 5.6em;
   font-size: 0.8em;
   line-height: 1.4em;
@@ -121,7 +121,7 @@
   text-overflow: ellipsis;
 }
 
-.stream-footer {
+.video-footer {
   flex: 0 0 0.7em;
   padding-top: 0.25em;
   display: flex;
@@ -129,29 +129,29 @@
   border-top: 1px solid black;
 }
 
-.stream-author {
+.video-author {
   flex: 1;
   font-size: 0.6em;
 }
 
-.stream-date {
+.video-date {
   flex: 1;
   font-size: 0.6em;
 }
 
-.stream-category {
+.video-category {
   flex: 1;
   font-size: 0.6em;
 }
 
-.stream-hashtags {
+.video-hashtags {
   flex: 0 0 0.7em;
   padding-top: 0.5em;
   font-size: 0.6em;
   border-top: 1px solid black;
 }
 
-.broadcasts-footer {
+.movies-footer {
   position: absolute;
   bottom: 0%;
   height: 5%;

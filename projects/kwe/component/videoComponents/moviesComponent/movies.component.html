@@ -1,60 +1,60 @@
-<div class="broadcasts-container">
-  <app-component-header class="broadcasts-header"></app-component-header>
+<div class="movies-container">
+  <app-component-header class="movies-header"></app-component-header>
 
-  <app-component-filter class="broadcasts-filter" (filtersChanged)="onFiltersChanged($event)" />
+  <app-component-filter class="movies-filter" (filtersChanged)="onFiltersChanged($event)" />
 
-  <div class="broadcasts-list-card">
-    <div class="broadcasts-list-new" [routerLink]="['/compose']" routerLinkActive="active">
-      <img src="/icons/file-plus.svg" alt="New Stream" />
+  <div class="movies-list-card">
+    <div class="movies-list-new" [routerLink]="['/compose']" routerLinkActive="active">
+      <img src="/icons/file-plus.svg" alt="New Video" />
     </div>
 
-    <div class="broadcasts-listed">
-      @for (stream of streamChunk; track streamTrackFN($index, stream)) {
-        <div class="broadcasts-stream-card" (click)="readStream(stream.StreamID)">
-          <div class="stream-content">
-            <div class="stream-title" [innerHTML]="stream.StreamTitle"></div>
+    <div class="movies-listed">
+      @for (video of videoChunk; track videoTrackFN($index, video)) {
+        <div class="movies-video-card" (click)="readVideo(video.VideoID)">
+          <div class="video-content">
+            <div class="video-title" [innerHTML]="video.VideoTitle"></div>
 
-            <div class="stream-plot" [innerHTML]="stream.StreamPlot"></div>
+            <div class="video-plot" [innerHTML]="video.VideoPlot"></div>
 
-            <div class="stream-footer">
-              <div class="stream-author">
-                {{ stream.StreamUserName }}
+            <div class="video-footer">
+              <div class="video-author">
+                {{ video.VideoUserName }}
               </div>
-              <div class="stream-date">
-                {{ stream.StreamDate.slice(0, 10) }}
+              <div class="video-date">
+                {{ video.VideoDate.slice(0, 10) }}
               </div>
-              <div class="stream-category">
-                {{ stream.StreamCategory }}
+              <div class="video-category">
+                {{ video.VideoCategory }}
               </div>
             </div>
 
-            <div class="stream-hashtags">
-              {{ stream.StreamHashtags.join(' ') }}
+            <div class="video-hashtags">
+              {{ video.VideoHashtags.join(' ') }}
             </div>
           </div>
 
-          <div class="stream-image">
-            @if (stream.StreamJournalBanner) {
+          <div class="video-image">
+            @if (video.VideoJournalBanner) {
               <img
-                src="{{ JBANNER_REPO }}/{{ stream?.StreamJournalBanner }}"
-                alt="Stream Image"
+                src="{{ JBANNER_REPO }}/{{ video?.VideoJournalBanner }}"
+                alt="Video Image"
               />
             }
-            @if (!stream.StreamJournalBanner) {
+            @if (!video.VideoJournalBanner) {
               <img
                 src="{{ JBANNER_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
-                alt="Stream Image"
+                alt="Video Image"
               />
             }
           </div>
         </div>
       } @empty {
-        <div class="stream-card">
-          <div class="stream-title">No stream found.</div>
+        <div class="video-card">
+          <div class="video-title">No video found.</div>
         </div>
       }
     </div>
   </div>
 
-  <app-component-footer class="broadcasts-footer"></app-component-footer>
+  <app-component-footer class="movies-footer"></app-component-footer>
 </div>
