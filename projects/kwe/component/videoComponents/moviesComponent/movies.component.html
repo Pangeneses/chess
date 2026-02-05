@@ -4,9 +4,13 @@
   <app-component-filter class="movies-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="movies-list-card">
+    @if (this.platformService.platform === 'admin' | platformService.platform === 'baphomet') {
     <div class="movies-list-new" [routerLink]="['/compose']" routerLinkActive="active">
       <img src="/icons/file-plus.svg" alt="New Video" />
     </div>
+    } else {
+    <div class="repository-list-new"></div>
+    }
 
     <div class="movies-listed">
       @for (video of videoChunk; track videoTrackFN($index, video)) {

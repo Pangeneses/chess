@@ -4,9 +4,13 @@
   <app-component-filter class="broadcasts-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="broadcasts-list-card">
+    @if (this.platformService.platform === 'admin' | platformService.platform === 'baphomet') {
     <div class="broadcasts-list-new" [routerLink]="['/compose']" routerLinkActive="active">
       <img src="/icons/file-plus.svg" alt="New Stream" />
     </div>
+    } else {
+    <div class="repository-list-new"></div>
+    }
 
     <div class="broadcasts-listed">
       @for (stream of streamChunk; track streamTrackFN($index, stream)) {
