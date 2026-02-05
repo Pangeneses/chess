@@ -7,7 +7,7 @@ import { UserService } from '../userService/user.service';
 import { environment } from '../../environments/environment';
 
 import { AuthError, AuthErrorCode } from '../../types/authTypes/auth.types';
-import { LoginResponse } from '@kwe/types/loginTypes/login.types';
+import { LoginResponse } from '../../types/loginTypes/login.types';
 
 @Injectable({ providedIn: 'root' })
 export class LoginUserService {
@@ -18,8 +18,8 @@ export class LoginUserService {
     private userService: UserService,
   ) {}
 
-  loginUser(userName: string, userPassword: string): Observable<boolean> {
-    if (!userName?.trim() || !userPassword?.trim()) {
+  loginUser(username: string, password: string): Observable<boolean> {
+    if (!username?.trim() || !password?.trim()) {
       return throwError(() =>
         this.createAuthError('INVALID_CREDENTIALS', 'Username and password are required'),
       );
@@ -27,8 +27,8 @@ export class LoginUserService {
 
     return this.http
       .post<LoginResponse>(`${this.endpoints.auth.baseV1}/users/login`, {
-        Username: userName,
-        Password: userPassword,
+        Username: username,
+        Password: password,
       })
       .pipe(
         tap((res) => {

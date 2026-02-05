@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
-import { LoginUserService } from '../../../service/loginService/login.service'
+import { LoginUserService } from '../../../service/loginService/login.service';
 import { AuthError, AuthErrorCode } from '../../../types/authTypes/auth.types';
 
 @Component({
@@ -10,11 +10,10 @@ import { AuthError, AuthErrorCode } from '../../../types/authTypes/auth.types';
   styleUrl: './login.component.scss',
 })
 export class LoginComponent {
-
   @Output() notify = new EventEmitter<void>();
 
-  @ViewChild('userName')
-  userName!: ElementRef<HTMLInputElement>;
+  @ViewChild('username')
+  username!: ElementRef<HTMLInputElement>;
 
   @ViewChild('password')
   password!: ElementRef<HTMLInputElement>;
@@ -22,15 +21,13 @@ export class LoginComponent {
   isLoading = false;
   errorMessage = '';
 
-  constructor(
-    private loginUserService: LoginUserService,
-  ) { }
+  constructor(private loginUserService: LoginUserService) {}
 
   onLogin() {
     this.errorMessage = '';
     this.isLoading = true;
 
-    const username = this.userName?.nativeElement?.value?.trim();
+    const username = this.username?.nativeElement?.value?.trim();
     const password = this.password?.nativeElement?.value?.trim();
 
     if (!username || !password) {
@@ -39,29 +36,27 @@ export class LoginComponent {
       return;
     }
 
-    this.loginUserService
-      .loginUser(username, password)
-      .subscribe({
-        next: () => {
-          this.isLoading = false;
-          this.notify.emit();
-        },
-        error: (err: AuthError) => {
-          this.isLoading = false;
-          this.errorMessage = this.getErrorMessage(err.code);
-        }
-      });
-  } 
+    this.loginUserService.loginUser(username, password).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this.notify.emit();
+      },
+      error: (err: AuthError) => {
+        this.isLoading = false;
+        this.errorMessage = this.getErrorMessage(err.code);
+      },
+    });
+  }
 
   private getErrorMessage(code: AuthErrorCode): string {
     const errorMessages: Record<AuthErrorCode, string> = {
-      'USER_NOT_FOUND': 'Invalid username or password',
-      'INVALID_USER_DATA': 'An error occurred during login. Please try again.',
-      'INVALID_CREDENTIALS': 'Please enter both username and password',
-      'SERVER_ERROR': 'Server error. Please try again later.',
-      'NETWORK_ERROR': 'Network error. Please check your connection.',
-      'UNAUTHORIZED': 'Invalid username or password',
-      'FORBIDDEN': 'Access denied',
+      USER_NOT_FOUND: 'Invalid username or password',
+      INVALID_USER_DATA: 'An error occurred during login. Please try again.',
+      INVALID_CREDENTIALS: 'Please enter both username and password',
+      SERVER_ERROR: 'Server error. Please try again later.',
+      NETWORK_ERROR: 'Network error. Please check your connection.',
+      UNAUTHORIZED: 'Invalid username or password',
+      FORBIDDEN: 'Access denied',
     };
     return errorMessages[code] || 'An unexpected error occurred';
   }

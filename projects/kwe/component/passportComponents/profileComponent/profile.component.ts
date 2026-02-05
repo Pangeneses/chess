@@ -208,7 +208,7 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   }
 
   userBioPlaceholder = 'User Bio';
-  userNamePlaceholder = 'Username';
+  usernamePlaceholder = 'Username';
   firstNamePlaceholder = 'First Name';
   lastNamePlaceholder = 'Last Name';
   addressOnePlaceholder = 'Address One';
@@ -228,7 +228,7 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   }
 
   onUsernameBlur(): void {
-    this.handleBlur('Username', 'userNamePlaceholder', {
+    this.handleBlur('Username', 'usernamePlaceholder', {
       required: 'Username is required',
       minlength: 'At least 8 characters',
       pattern: 'Must follow standard Username pattern a-zA-Z0-9.',
