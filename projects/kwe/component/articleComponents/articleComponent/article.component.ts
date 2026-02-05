@@ -11,18 +11,11 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-component-article',
-  imports: [
-    CommonModule, 
-    HeaderComponent,
-    FooterComponent,
-    RouterLink,
-    RouterLinkActive
-  ],
+  imports: [CommonModule, HeaderComponent, FooterComponent, RouterLink, RouterLinkActive],
   templateUrl: './article.component.html',
   styleUrls: ['./article.component.scss'],
 })
 export class ArticleComponent implements OnInit {
-
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentArticle: any | null = null;
@@ -34,51 +27,40 @@ export class ArticleComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private articleService: ArticleService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
-
     this.route.queryParams.subscribe((params) => {
-
       const articleID = params['id'];
 
       if (articleID) {
-
         this.loadArticle(articleID);
-
       } else {
-
         this.error = 'No Article ID provided.';
-
         this.loading = false;
-
       }
-
     });
-
   }
 
   loadArticle(articleID: string) {
-
     this.loading = true;
 
-    const articleData = this.articleService.getArticleByID(articleID);
-
-    if (!articleData) {
-
-      this.error = 'Article not found.';
-
-      this.loading = false;
-
-      return;
-
-    }
-
-    console.log(articleData);
-
-    this.CurrentArticle = articleData;
-    this.loading = false;
-
+    this.articleService.getArticleByID(articleID).subscribe({
+      next: (articleData) => {
+        if (articleData) {
+          this.CurrentArticle = articleData;
+        } else {
+          this.error = 'Article not found.';
+        }
+        this.loading = false;
+      },
+      error: (error) => {
+        this.error = 'Error fetching article: ' + (error.message || error);
+        this.loading = false;
+      },
+      complete: () => {
+        console.log('Article fetch complete');
+      },
+    });
   }
-
 }
