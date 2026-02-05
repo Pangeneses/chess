@@ -6,6 +6,7 @@ import { HeaderComponent } from '../../siteComponents/headerComponent/header.com
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
+import { PlatformService } from '../../../service/platformService/platform.service';
 import { ArticleService } from '../../../service/articleService/article.service';
 
 import { environment } from '../../../environments/environment';
@@ -35,13 +36,17 @@ export class RepositoryComponent implements OnInit {
   hasMoreUp = true;
   readonly limit = 10;
 
+  platform: string = '';
+
   constructor(
     private router: Router,
+    private platformService: PlatformService,
     private articleService: ArticleService,
   ) {
     this.articleService.articles$.subscribe((list) => {
       this.articleChunk = list;
     });
+    this.platform = this.platformService.platform;
   }
 
   get lastCursor(): string | undefined {

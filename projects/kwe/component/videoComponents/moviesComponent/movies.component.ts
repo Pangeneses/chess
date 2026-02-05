@@ -6,6 +6,7 @@ import { HeaderComponent } from '../../siteComponents/headerComponent/header.com
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
+import { PlatformService } from '../../../service/platformService/platform.service';
 import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
@@ -35,13 +36,17 @@ export class MoviesComponent implements OnInit {
   hasMore = true;
   readonly limit = 10;
 
+  platform: string = '';
+
   constructor(
     private router: Router,
+    private platformService: PlatformService,
     private videoService: VideoService,
   ) {
     this.videoService.videos$.subscribe((list) => {
       this.videoChunk = list;
     });
+    this.platform = this.platformService.platform;
   }
 
   ngOnInit(): void {
