@@ -181,8 +181,12 @@ export class ArticleService {
 
   /* ---------- single ---------- */
 
-  getArticleByID(id: string): Observable<any> {
-    return this.http.get(`${this.endpoints.cerberus.baseV1}/article/${id}`);
+  getArticleByID(id: string): ArticleExtended | null {
+    const currentArticles = this.articlesSubject.value;
+
+    const article = currentArticles.find((article) => article.ArticleID === id);
+
+    return article ?? null;
   }
 
   postArticle(articleData: Article): Observable<any> {
