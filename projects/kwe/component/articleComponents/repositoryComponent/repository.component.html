@@ -4,7 +4,7 @@
   <app-component-filter class="repository-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="repository-list-card">
-    @if (platform === 'admin' | platform === 'baphomet') {
+    @if (platform == 'admin' | platform == 'baphomet') {
     <div class="repository-list-new" [routerLink]="['/compose']" routerLinkActive="active">
       <img src="/icons/file-plus.svg" alt="New Article" />
     </div>
