@@ -1,6 +1,44 @@
 <div class="video-container">
+
   <app-component-header class="video-header"></app-component-header>
 
+  <div class="video-card">
+
+    <div class="video-close" [routerLink]="['/repository']" routerLinkActive="active">
+      <img src="/icons/x.svg" alt="X" />
+    </div>
+
+    <div class="video-journal-info">
+
+      <img class="video-image" src="{{JBANNER_REPO}}/{{CurrentVideo?.VideoJournalBanner}}"
+        alt="Video Image" />
+
+      <div class="video-details">
+        <div class="video-author">User: {{ CurrentVideo?.VideoUserName }}</div>
+        <div class="video-date">Date: {{ CurrentVideo?.VideoDate.slice(0, 10) }}</div>
+        <div class="video-journal">Details: {{ CurrentVideo?.VideoJournalDesc }}</div>
+      </div>
+
+      <div class="video-category">
+        <p>Category: {{ CurrentVideo?.VideoCategory }}</p>
+      </div>
+
+      <div class="video-hashtags">
+        @if (CurrentVideo?.VideoHashtags?.length > 0) {
+        <p>{{ CurrentVideo.VideoHashtags.join(', ') }}</p>
+        }
+      </div>
+
+    </div>
+
+    <div class="video-content">
+      <div class="video-title" [innerHTML]="CurrentVideo?.VideoTitle"></div>
+
+      <div class="video-text-container" [innerHTML]="CurrentVideo?.VideoBody"></div>
+    </div>
+
+  </div>
 
   <app-component-footer class="video-footer"></app-component-footer>
+
 </div>

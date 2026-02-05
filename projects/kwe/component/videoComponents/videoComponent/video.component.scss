@@ -1,6 +1,128 @@
 .video-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.video-header {
+  position: absolute;
+  top: 0%;
+  height: 30%;
+  left: 0%;
+  width: 100%;
+}
+
+.video-card {
+  position: absolute;
+  top: 30%;
+  height: 62%;
+  left: 10%;
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  padding: 0.2em;
+  gap: 0.15em;
+  background-color: #544380;
+}
+
+.video-close {
+  flex: 0 0 2%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+}
+
+.video-close img {
+  width: 95%;
+}
+
+.video-journal-info {
+  flex: 0 0 25%;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  background: #000;
+  gap: 0.15em;
+}
+
+.video-image {
+  flex: 0 0 50%;
+  max-width: 100%;
+  background-color: black;
+}
+
+.video-details {
+  flex: 0 0 30%;
+  width: 100%;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  background-color: whitesmoke;
+}
+
+.video-details div {
+  padding: 0.35em;
+  height: 1.5em;
+}
+
+.video-category,
+.video-hashtags {
+  flex: 0 1 10%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  padding: 0.35em;
+  background-color: whitesmoke;
+}
+
+.video-content {
+  flex: 0 0 73%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+}
+
+.video-title {
+  flex: 0 0 10%;
+  font-size: 1.4em;
+  padding: 0.2em;
+  background-color: whitesmoke;
+}
+
+.video-text-container {
+  flex: 0 1 auto;
+  overflow-y: scroll;
+  padding: 0.35em;
+  background-color: whitesmoke;
+  scrollbar-color: #544380 whitesmoke;
+}
+
+::ng-deep .video-text-container p {
+  display: block;
+  flex: 0 0 auto;
+  min-height: auto;
+  height: auto;
+  margin: 0.4em 0;
+  padding: 0.2em;
+  line-height: 1.4;
+}
+
+.video-footer {
+  position: absolute;
+  bottom: 0%;
+  height: 5%;
+  left: 0%;
+  width: 100%;
 }
