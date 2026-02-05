@@ -4,7 +4,7 @@
   <app-component-filter class="movies-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="movies-list-card">
-    @if (platform === 'admin' | platform === 'baphomet') {
+    @if (platform == 'admin' | platform == 'baphomet') {
     <div class="movies-list-new" [routerLink]="['/compose']" routerLinkActive="active">
       <img src="/icons/file-plus.svg" alt="New Video" />
     </div>
