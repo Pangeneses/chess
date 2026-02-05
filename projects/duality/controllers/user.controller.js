@@ -47,8 +47,6 @@ const scanUsers = async (request, reply) => {
 const loginUser = async (request, reply) => {
   const { Username, Password } = request.body;
 
-  console.log(Username + ' ' + Password)
-
   try {
     if (!Username || !Password) {
       return reply.status(400).send({
