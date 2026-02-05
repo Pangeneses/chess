@@ -1,20 +1,20 @@
 <div class="sell-container">
-
   <app-component-header class="sell-header"></app-component-header>
 
   <div class="sell-card">
-
     <div class="sell-close" [routerLink]="['/repository']" routerLinkActive="active">
       <img src="/icons/x.svg" alt="X" />
     </div>
 
     <div class="sell-journal-info">
-
-      <img class="sell-image" src="{{JBANNER_REPO}}/{{CurrentShop?.ShopJournalBanner}}"
-        alt="Shop Image" />
+      <img
+        class="sell-image"
+        src="{{ JBANNER_REPO }}/{{ CurrentShop?.ShopJournalBanner }}"
+        alt="Shop Image"
+      />
 
       <div class="sell-details">
-        <div class="sell-author">User: {{ CurrentShop?.ShopUserName }}</div>
+        <div class="sell-author">User: {{ CurrentShop?.ShopUsername }}</div>
         <div class="sell-date">Date: {{ CurrentShop?.ShopDate.slice(0, 10) }}</div>
         <div class="sell-journal">Details: {{ CurrentShop?.ShopJournalDesc }}</div>
       </div>
@@ -25,10 +25,9 @@
 
       <div class="sell-hashtags">
         @if (CurrentShop?.ShopHashtags?.length > 0) {
-        <p>{{ CurrentShop.ShopHashtags.join(', ') }}</p>
+          <p>{{ CurrentShop.ShopHashtags.join(', ') }}</p>
         }
       </div>
-
     </div>
 
     <div class="sell-content">
@@ -36,9 +35,7 @@
 
       <div class="sell-text-container" [innerHTML]="CurrentShop?.ShopBody"></div>
     </div>
-
   </div>
 
   <app-component-footer class="sell-footer"></app-component-footer>
-
 </div>

@@ -9,37 +9,33 @@ import { environment } from '../../environments/environment';
 import { AuthError, AuthErrorCode } from '../../types/authTypes/auth.types';
 import { LoginResponse } from '@kwe/types/loginTypes/login.types';
 
-
 @Injectable({ providedIn: 'root' })
 export class LoginUserService {
-
   readonly endpoints = environment.endpoints;
 
   constructor(
     private http: HttpClient,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   loginUser(userName: string, userPassword: string): Observable<boolean> {
-
-    if (!userName?.trim() || !userPassword?.trim()) {    
-      return throwError(() => this.createAuthError(
-        'INVALID_CREDENTIALS',
-        'Username and password are required'
-      ));
+    if (!userName?.trim() || !userPassword?.trim()) {
+      return throwError(() =>
+        this.createAuthError('INVALID_CREDENTIALS', 'Username and password are required'),
+      );
     }
 
     return this.http
       .post<LoginResponse>(`${this.endpoints.auth.baseV1}/users/login`, {
-        UserName: userName,
+        Username: userName,
         Password: userPassword,
       })
       .pipe(
-        tap(res => {
+        tap((res) => {
           if (!res || !res.user) {
             throw this.createAuthError('USER_NOT_FOUND', 'User not found in response');
           }
-          if (!res.user.ID || !res.user.UserName) {
+          if (!res.user.ID || !res.user.Username) {
             throw this.createAuthError('INVALID_USER_DATA', 'Invalid user data received');
           }
 
@@ -54,9 +50,9 @@ export class LoginUserService {
             return throwError(() => err);
           }
           const code = this.mapHttpErrorToCode(err);
-          const message = err.error?.message ?? this.getDefaultMessage(code);          
+          const message = err.error?.message ?? this.getDefaultMessage(code);
           return throwError(() => this.createAuthError(code, message));
-        })
+        }),
       );
   }
 
@@ -77,19 +73,19 @@ export class LoginUserService {
     if (err.status === 401) return 'UNAUTHORIZED';
     if (err.status === 403) return 'FORBIDDEN';
     if (err.status === 0) return 'NETWORK_ERROR';
-    
+
     return (err.error?.code as AuthErrorCode) ?? 'SERVER_ERROR';
   }
 
   private getDefaultMessage(code: AuthErrorCode): string {
     const messages: Record<AuthErrorCode, string> = {
-      'INVALID_CREDENTIALS': 'Invalid username or password',
-      'USER_NOT_FOUND': 'User not found',
-      'INVALID_USER_DATA': 'Invalid user data',
-      'SERVER_ERROR': 'Server error occurred',
-      'NETWORK_ERROR': 'Network error occurred',
-      'UNAUTHORIZED': 'Unauthorized access',
-      'FORBIDDEN': 'Access forbidden',
+      INVALID_CREDENTIALS: 'Invalid username or password',
+      USER_NOT_FOUND: 'User not found',
+      INVALID_USER_DATA: 'Invalid user data',
+      SERVER_ERROR: 'Server error occurred',
+      NETWORK_ERROR: 'Network error occurred',
+      UNAUTHORIZED: 'Unauthorized access',
+      FORBIDDEN: 'Access forbidden',
     };
     return messages[code] || 'An error occurred';
   }

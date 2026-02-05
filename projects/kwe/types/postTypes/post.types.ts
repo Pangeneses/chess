@@ -6,8 +6,8 @@ export interface Post {
 
 export interface PostExtended extends Post {
   PostID: string;
-  PostUserName: string;
-  PostUserAvatar: string;
+  PostUsername: string;
+  PostAvatar: string;
 }
 
 export interface PostResponse {

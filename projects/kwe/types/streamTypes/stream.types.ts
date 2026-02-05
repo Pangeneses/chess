@@ -30,7 +30,7 @@ export interface Stream {
 
 export interface StreamExtended extends Stream {
   StreamID: string;
-  StreamUserName: string;
+  StreamUsername: string;
   StreamUserBio: string;
   StreamUserAvatar: string;
 }

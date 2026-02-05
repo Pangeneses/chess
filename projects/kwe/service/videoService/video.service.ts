@@ -65,7 +65,7 @@ export class VideoService {
   private normalize = (d: any): VideoExtended => ({
     VideoID: d.VideoID ?? '',
     VideoUserID: d.VideoUserID ?? '',
-    VideoUserName: d.VideoUserName ?? '',
+    VideoUsername: d.VideoUsername ?? '',
     VideoUserAvatar: d.VideoUserAvatar ?? '',
     VideoUserBio: d.VideoUserBio ?? '',
     VideoTitle: d.VideoTitle ?? '',

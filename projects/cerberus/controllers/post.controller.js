@@ -101,7 +101,7 @@ const getBatch = async (req, res) => {
       post.map(async (p) => {
         const UserModel = getUserModel(req.dbName);
 
-        const user = await UserModel.findById(p.PostUserID).select('UserName Avatar').lean();
+        const user = await UserModel.findById(p.PostUserID).select('Username Avatar').lean();
 
         return {
           PostID: p._id.toString(),
@@ -110,8 +110,8 @@ const getBatch = async (req, res) => {
           PostToThread: p.PostToThread,
           PostToPost: p.PostToPost,
           PostUserID: p.PostUserID?.toString(),
-          PostUserName: user?.UserName ?? 'Unknown',
-          PostUserAvatar: user?.Avatar ?? null,
+          PostUsername: user?.Username ?? 'Unknown',
+          PostAvatar: user?.Avatar ?? null,
         };
       }),
     );

@@ -4,12 +4,12 @@
   <app-component-filter class="repository-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="repository-list-card">
-    @if (platform == "admin" || platform == "baphomet") {
-    <div class="repository-list-new" [routerLink]="['/compose']" routerLinkActive="active">
-      <img src="/icons/file-plus.svg" alt="New Article" />
-    </div>
+    @if (platform == 'admin' || platform == 'baphomet') {
+      <div class="repository-list-new" [routerLink]="['/compose']" routerLinkActive="active">
+        <img src="/icons/file-plus.svg" alt="New Article" />
+      </div>
     } @else {
-    <div class="repository-list-new"></div>
+      <div class="repository-list-new"></div>
     }
 
     <div class="repository-listed">
@@ -22,7 +22,7 @@
 
             <div class="article-footer">
               <div class="article-author">
-                {{ article.ArticleUserName }}
+                {{ article.ArticleUsername }}
               </div>
               <div class="article-date">
                 {{ article.ArticleDate.slice(0, 10) }}

@@ -1,8 +1,8 @@
-import { User } from "../userTypes/user.types";
+import { User } from '../userTypes/user.types';
 
 export interface Login {
   LoginUserID: string;
-  LoginUserName: string;
+  LoginUsername: string;
 }
 
 export interface LoginResponse {

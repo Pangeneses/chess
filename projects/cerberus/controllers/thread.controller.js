@@ -194,7 +194,7 @@ const getThreadChunk = async (req, res) => {
           if (post?.PostUserID) {
             const UserModel = getUserModel(req.dbName);
 
-            user = await UserModel.findById(post.PostUserID).select('UserName Avatar').lean();
+            user = await UserModel.findById(post.PostUserID).select('Username Avatar').lean();
           }
         }
 
@@ -204,7 +204,7 @@ const getThreadChunk = async (req, res) => {
           ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(t.ThreadCategory),
           ThreadBody: post?.PostBody ?? '',
           ThreadUserID: post?.PostUserID?.toString(),
-          ThreadUsername: user?.UserName ?? 'Unknown',
+          ThreadUsername: user?.Username ?? 'Unknown',
           ThreadAvatar: user?.Avatar ?? null,
         };
       }),

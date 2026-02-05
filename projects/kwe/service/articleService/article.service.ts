@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map, tap, catchError } from 'rxjs/operators';
 
-import { environment } from '../../environments/environment'
+import { environment } from '../../environments/environment';
 
 import {
   CatagoryEnum,
@@ -66,7 +66,7 @@ export class ArticleService {
   private normalize = (a: any): ArticleExtended => ({
     ArticleID: a.ArticleID ?? '',
     ArticleUserID: a.ArticleUserID ?? '',
-    ArticleUserName: a.ArticleUserName ?? '',
+    ArticleUsername: a.ArticleUsername ?? '',
     ArticleJournalDesc: a.ArticleJournalDesc ?? '',
     ArticleJournalBanner: a.ArticleJournalBanner ?? '',
     ArticleTitle: a.ArticleTitle ?? '',
@@ -87,18 +87,18 @@ export class ArticleService {
     ArticleHashtags: Array.isArray(a.ArticleHashtags) ? a.ArticleHashtags : [],
     ArticleVisibility: true,
   });
-  
-    /* ---------- filter reset ---------- */
-  
-    resetForFilters(filterKey: string): void {
-      if (filterKey !== this.activeFilterKey) {
-        this.activeFilterKey = filterKey;
-        this.clearArticles();
-      }
+
+  /* ---------- filter reset ---------- */
+
+  resetForFilters(filterKey: string): void {
+    if (filterKey !== this.activeFilterKey) {
+      this.activeFilterKey = filterKey;
+      this.clearArticles();
     }
-  
-    /* ---------- merge + dedupe ---------- */
-  
+  }
+
+  /* ---------- merge + dedupe ---------- */
+
   private merge(incoming: ArticleExtended[]): void {
     const map = new Map<string, ArticleExtended>();
 
@@ -149,7 +149,7 @@ export class ArticleService {
     options.FilterHashtags?.forEach(
       (tag) => tag.trim() && (params = params.append('ArticleHashtags', tag.trim())),
     );
-    
+
     if (options.FilterFrom) {
       params = params.set('FilterFrom', new Date(options.FilterFrom).toISOString());
     } else {
@@ -165,18 +165,18 @@ export class ArticleService {
       endOfDay.setHours(23, 59, 59, 999);
       params = params.set('FilterTo', endOfDay.toISOString());
     }
-    
-        return this.http
-          .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
-          .pipe(
-            map((res) => res.Articles),
-            map((arr) => arr.map(this.normalize)),
-            tap((list) => {
-              if (list.length) this.merge(list);
-            }),
-            map((list) => list.length > 0),
-            catchError(() => of(false)),
-          );
+
+    return this.http
+      .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
+      .pipe(
+        map((res) => res.Articles),
+        map((arr) => arr.map(this.normalize)),
+        tap((list) => {
+          if (list.length) this.merge(list);
+        }),
+        map((list) => list.length > 0),
+        catchError(() => of(false)),
+      );
   }
 
   /* ---------- single ---------- */

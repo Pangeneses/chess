@@ -1,5 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, AfterViewInit, Output, ViewChild, ElementRef, EventEmitter } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  AfterViewInit,
+  Output,
+  ViewChild,
+  ElementRef,
+  EventEmitter,
+} from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UserService } from '../../../service/userService/user.service';
@@ -11,16 +19,11 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-component-profile',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    PhoneComponent
-  ],
+  imports: [CommonModule, ReactiveFormsModule, PhoneComponent],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss'],
 })
 export class ProfileComponent implements OnInit, AfterViewInit {
-
   form: FormGroup;
 
   currentUser: FormGroup | null = null;
@@ -29,22 +32,19 @@ export class ProfileComponent implements OnInit, AfterViewInit {
 
   constructor(
     private userService: UserService,
-    private avatarService: AvatarService
+    private avatarService: AvatarService,
   ) {
     this.form = userService.formBuilder();
   }
 
   ngOnInit(): void {
-
     this.userService.currentUser$.subscribe((importForm) => {
-
       if (
         !importForm ||
         Object.keys(importForm.value || {}).length === 0 ||
-        importForm.get('UserName')?.value === null ||
-        importForm.get('UserName')?.value === ''
+        importForm.get('Username')?.value === null ||
+        importForm.get('Username')?.value === ''
       ) {
-
         console.log('ℹ️ No current user detected — loading empty profile form.');
 
         this.currentUser = null;
@@ -56,71 +56,52 @@ export class ProfileComponent implements OnInit, AfterViewInit {
         if (this.phone) this.phone.setValue('CA', '');
 
         return;
-
       }
 
       if (this.currentUser && this.currentUser === importForm) {
-
         console.log('⚠️ Duplicate importForm ignored.');
 
         return;
-
       }
 
       this.currentUser = importForm;
       this.form.patchValue(importForm.value);
 
       if (importForm.get('Avatar')?.value !== '') {
-
         this.avatarURL = `${environment.endpoints.auth.public}/${importForm.get('Avatar')?.value}`;
-
       }
 
       const dobValue = importForm.get('DateOfBirth')?.value;
 
       if (dobValue) {
-
         const formattedDOB = dobValue.substring(0, 10);
         this.form.get('DateOfBirth')?.setValue(formattedDOB, { emitEvent: false });
-
       }
 
       const rawPhone: string = importForm.get('Cellphone')?.value || '';
       const region: string = importForm.get('CellphoneRegion')?.value || 'CA';
 
       if (rawPhone) {
-
         setTimeout(() => {
-
           try {
             this.phone.setValue(region, rawPhone);
           } catch (err) {
             console.error('❌ Failed to set stored phone', err);
             this.phone.setValue('CA', '');
           }
-
         }, 50);
-
       }
-
     });
-
   }
 
   ngAfterViewInit(): void {
-
     setTimeout(() => {
-
       const dob = this.form.get('DateOfBirth')?.value;
 
       if (dob) {
-
         this.form.get('DateOfBirth')?.setValue(dob, { emitEvent: true });
-
       }
-
     }, 100);
-
   }
 
   avatarFile: File | null = null;
@@ -129,7 +110,6 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   @Output() notify = new EventEmitter<void>();
 
   private buildSendForm(): FormGroup {
-
     const sendForm = this.userService.formBuilder();
 
     sendForm.patchValue(this.form.getRawValue());
@@ -145,11 +125,9 @@ export class ProfileComponent implements OnInit, AfterViewInit {
     }
 
     return sendForm;
-
   }
 
   onUpdate() {
-
     const sendForm = this.buildSendForm();
     const avatarBak = sendForm.get('Avatar')?.value;
 
@@ -164,7 +142,6 @@ export class ProfileComponent implements OnInit, AfterViewInit {
 
     request$.subscribe({
       next: (res) => {
-
         console.log(`✅ ${hasUser ? 'Update' : 'Create'} user success`, res);
 
         if (hasUser && this.avatarFile) {
@@ -174,9 +151,7 @@ export class ProfileComponent implements OnInit, AfterViewInit {
           });
         }
 
-        this.userService.setCurrentUser(
-          this.userService.toForm(res.user)
-        );
+        this.userService.setCurrentUser(this.userService.toForm(res.user));
 
         this.notify.emit();
       },
@@ -184,43 +159,37 @@ export class ProfileComponent implements OnInit, AfterViewInit {
         console.error(`❌ ${hasUser ? 'PUT' : 'POST'} error`, err);
       },
     });
-
   }
 
   onDelete() {
-
     this.notify.emit();
-
   }
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   onFileSelectTriggered(): void {
-
     this.fileInput.nativeElement.click();
-
   }
 
   onFileSelected(event: Event): void {
-
     const input = event.target as HTMLInputElement;
 
     if (input.files && input.files.length > 0) {
-
       this.avatarFile = input.files[0];
 
       const reader = new FileReader();
 
-      reader.onload = () => this.avatarURL = reader.result as string;
+      reader.onload = () => (this.avatarURL = reader.result as string);
 
       reader.readAsDataURL(this.avatarFile);
-
     }
-
   }
 
-  private handleBlur(field: string, placeholderProp: string, messages: Record<string, string>): void {
-
+  private handleBlur(
+    field: string,
+    placeholderProp: string,
+    messages: Record<string, string>,
+  ): void {
     const control = this.form.get(field);
 
     if (!control) return;
@@ -228,23 +197,18 @@ export class ProfileComponent implements OnInit, AfterViewInit {
     control.markAsTouched();
 
     for (const key of Object.keys(messages)) {
-
       if (control.errors?.[key]) {
-
         control.patchValue('');
 
         (this as any)[placeholderProp] = messages[key];
 
         return;
-
       }
-
     }
-
   }
 
   userBioPlaceholder = 'User Bio';
-  userNamePlaceholder = 'UserName';
+  userNamePlaceholder = 'Username';
   firstNamePlaceholder = 'First Name';
   lastNamePlaceholder = 'Last Name';
   addressOnePlaceholder = 'Address One';
@@ -260,93 +224,72 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   reenterPlaceholder = 'Re-Enter Password';
 
   onUserBioBlur(): void {
-
     this.handleBlur('UserBio', 'userBioPlaceholder', { pattern: 'Must follow standard pattern.' });
-
   }
 
-  onUserNameBlur(): void {
-
-    this.handleBlur('UserName', 'userNamePlaceholder', {
-      required: 'UserName is required',
+  onUsernameBlur(): void {
+    this.handleBlur('Username', 'userNamePlaceholder', {
+      required: 'Username is required',
       minlength: 'At least 8 characters',
-      pattern: 'Must follow standard UserName pattern a-zA-Z0-9.'
+      pattern: 'Must follow standard Username pattern a-zA-Z0-9.',
     });
-
   }
 
   onFirstNameBlur(): void {
-
     this.handleBlur('FirstName', 'firstNamePlaceholder', {
       required: 'First Name is required',
-      pattern: 'Must follow standard pattern a-z A-Z.'
+      pattern: 'Must follow standard pattern a-z A-Z.',
     });
-
   }
 
   onLastNameBlur(): void {
-
     this.handleBlur('LastName', 'lastNamePlaceholder', {
       required: 'Last Name is required',
-      pattern: 'Must follow standard pattern a-z A-Z.'
+      pattern: 'Must follow standard pattern a-z A-Z.',
     });
-
   }
 
   onAddressOneBlur(): void {
-
-    this.handleBlur('AddressOne', 'addressOnePlaceholder', { pattern: 'Must follow standard pattern.' });
-
+    this.handleBlur('AddressOne', 'addressOnePlaceholder', {
+      pattern: 'Must follow standard pattern.',
+    });
   }
 
   onAddressTwoBlur(): void {
-
-    this.handleBlur('AddressTwo', 'addressTwoPlaceholder', { pattern: 'Must follow standard pattern.' });
-
+    this.handleBlur('AddressTwo', 'addressTwoPlaceholder', {
+      pattern: 'Must follow standard pattern.',
+    });
   }
 
   onCityBlur(): void {
-
     this.handleBlur('City', 'cityPlaceholder', { pattern: 'Must follow standard pattern.' });
-
   }
 
   onRegionBlur(): void {
-
     this.handleBlur('Region', 'regionPlaceholder', { pattern: 'Must follow standard pattern.' });
-
   }
 
   onPostBlur(): void {
-
     this.handleBlur('Post', 'postPlaceholder', { pattern: 'Must follow standard pattern.' });
-
   }
 
   onCountryBlur(): void {
-
     this.handleBlur('Country', 'countryPlaceholder', { pattern: 'Must follow standard pattern.' });
-
   }
 
   onEMailBlur(): void {
-
     this.handleBlur('EMail', 'emailPlaceholder', { pattern: 'Must follow standard pattern.' });
-
   }
 
   onCellphoneBlur(): void {
-
     const control = this.form.get('Cellphone');
 
     if (!control) return;
 
     control.markAsTouched();
-
   }
 
   onDateOfBirthBlur(): void {
-
     const control = this.form.get('DateOfBirth');
     if (!control) return;
 
@@ -359,19 +302,15 @@ export class ProfileComponent implements OnInit, AfterViewInit {
     } else {
       this.dateOfBirthPlaceholder = 'Date of Birth (valid)';
     }
-
   }
 
   onPasswordBlur(): void {
-
-    this.handleBlur('Password', 'passwordPlaceholder', { pattern: 'Must follow standard pattern.' });
-
+    this.handleBlur('Password', 'passwordPlaceholder', {
+      pattern: 'Must follow standard pattern.',
+    });
   }
 
   onReEnterBlur(): void {
-
     this.handleBlur('ReEnter', 'reenterPlaceholder', { pattern: 'Must follow standard pattern.' });
-
   }
-
 }

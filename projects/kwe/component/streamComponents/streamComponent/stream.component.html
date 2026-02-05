@@ -1,20 +1,20 @@
 <div class="stream-container">
-
   <app-component-header class="stream-header"></app-component-header>
 
   <div class="stream-card">
-
     <div class="stream-close" [routerLink]="['/repository']" routerLinkActive="active">
       <img src="/icons/x.svg" alt="X" />
     </div>
 
     <div class="stream-journal-info">
-
-      <img class="stream-image" src="{{JBANNER_REPO}}/{{CurrentStream?.StreamJournalBanner}}"
-        alt="Stream Image" />
+      <img
+        class="stream-image"
+        src="{{ JBANNER_REPO }}/{{ CurrentStream?.StreamJournalBanner }}"
+        alt="Stream Image"
+      />
 
       <div class="stream-details">
-        <div class="stream-author">User: {{ CurrentStream?.StreamUserName }}</div>
+        <div class="stream-author">User: {{ CurrentStream?.StreamUsername }}</div>
         <div class="stream-date">Date: {{ CurrentStream?.StreamDate.slice(0, 10) }}</div>
         <div class="stream-journal">Details: {{ CurrentStream?.StreamJournalDesc }}</div>
       </div>
@@ -25,10 +25,9 @@
 
       <div class="stream-hashtags">
         @if (CurrentStream?.StreamHashtags?.length > 0) {
-        <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
+          <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
         }
       </div>
-
     </div>
 
     <div class="stream-content">
@@ -36,9 +35,7 @@
 
       <div class="stream-text-container" [innerHTML]="CurrentStream?.StreamBody"></div>
     </div>
-
   </div>
 
   <app-component-footer class="stream-footer"></app-component-footer>
-
 </div>

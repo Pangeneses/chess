@@ -14,7 +14,7 @@ const scanUsers = async (request, reply) => {
     const flags = 'u';
     const query = {};
 
-    query.UserName = sanitizers.tryCreateRegex(regex || '.*', flags);
+    query.Username = sanitizers.tryCreateRegex(regex || '.*', flags);
 
     if (cursor) {
       try {
@@ -27,14 +27,14 @@ const scanUsers = async (request, reply) => {
 
     const sortDirection = dir === 'down' ? 1 : -1;
 
-    const users = await UserModel.find(query, { _id: 1, UserName: 1 })
+    const users = await UserModel.find(query, { _id: 1, Username: 1 })
       .sort({ _id: sortDirection })
       .limit(parseInt(limit, 10))
       .lean();
 
     const result = dir === 'up' ? users.reverse() : users;
 
-    reply.send(result.map((u) => ({ ID: u._id, UserName: u.UserName })));
+    reply.send(result.map((u) => ({ ID: u._id, Username: u.Username })));
   } catch (err) {
     console.error('Error scanning users:', err);
     reply.status(500).send({ error: 'Failed to scan users' });
@@ -45,10 +45,10 @@ const scanUsers = async (request, reply) => {
    LOGIN USER (unchanged, correct)
    ========================================================= */
 const loginUser = async (request, reply) => {
-  const { UserName, Password } = request.body;
+  const { Username, Password } = request.body;
 
   try {
-    if (!UserName || !Password) {
+    if (!Username || !Password) {
       return reply.status(400).send({
         success: false,
         code: 'MISSING_CREDENTIALS',
@@ -56,7 +56,7 @@ const loginUser = async (request, reply) => {
       });
     }
 
-    const user = await UserModel.findOne({ UserName });
+    const user = await UserModel.findOne({ Username });
 
     if (!user) {
       return reply.status(404).send({
@@ -121,7 +121,7 @@ const createUser = async (request, reply) => {
     formData.AddressOne = normalized.addressLine;
     formData.Post = normalized.postalCode;
 
-    const existing = await UserModel.findOne({ UserName: formData.UserName }).lean();
+    const existing = await UserModel.findOne({ Username: formData.Username }).lean();
     if (existing) {
       return reply.status(409).send({
         success: false,
@@ -249,7 +249,7 @@ const updateUser = async (request, reply) => {
 const getPublicUserByID = async (request, reply) => {
   try {
     const user = await UserModel.findById(request.params.id)
-      .select('UserName FirstName LastName UserBio CreatedDate Country CellphoneRegion')
+      .select('Username FirstName LastName UserBio CreatedDate Country CellphoneRegion')
       .lean();
 
     if (!user) {
@@ -258,7 +258,7 @@ const getPublicUserByID = async (request, reply) => {
 
     reply.status(200).send({
       ID: user._id,
-      UserName: user.UserName,
+      Username: user.Username,
       FirstName: user.FirstName,
       LastName: user.LastName,
       UserBio: user.UserBio,

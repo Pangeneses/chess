@@ -1,17 +1,17 @@
 <div class="vendors-container">
   <app-component-header class="vendors-header"></app-component-header>
-  
+
   <app-component-filter class="vendors-filter" (filtersChanged)="onFiltersChanged($event)">
   </app-component-filter>
-      
+
   <div class="vendors-card">
-    @if (platform == "admin" || platform == "baphomet") {
-    <div class="vendors-new" [routerLink]="['/sell']" routerLinkActive="active">
-      <img src="/icons/plus.svg" alt="New Shop" />
-    </div>
+    @if (platform == 'admin' || platform == 'baphomet') {
+      <div class="vendors-new" [routerLink]="['/sell']" routerLinkActive="active">
+        <img src="/icons/plus.svg" alt="New Shop" />
+      </div>
     } @else {
-    <div class="vendors-new"></div>
-    }    
+      <div class="vendors-new"></div>
+    }
 
     <div class="vendors-listed-container">
       @for (shop of shopChunk; track shopTrackFN($index, shop)) {
@@ -23,7 +23,7 @@
 
             <div class="shop-footer">
               <div class="shop-user-name">
-                {{ shop.ShopUserName }}
+                {{ shop.ShopUsername }}
               </div>
 
               <div class="shop-date">

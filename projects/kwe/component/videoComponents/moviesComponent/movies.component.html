@@ -4,12 +4,12 @@
   <app-component-filter class="movies-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="movies-list-card">
-    @if (platform == "admin" || platform == "baphomet") {
-    <div class="movies-list-new" [routerLink]="['/record']" routerLinkActive="active">
-      <img src="/icons/file-plus.svg" alt="New Video" />
-    </div>
+    @if (platform == 'admin' || platform == 'baphomet') {
+      <div class="movies-list-new" [routerLink]="['/record']" routerLinkActive="active">
+        <img src="/icons/file-plus.svg" alt="New Video" />
+      </div>
     } @else {
-    <div class="movies-list-new"></div>
+      <div class="movies-list-new"></div>
     }
 
     <div class="movies-listed">
@@ -22,7 +22,7 @@
 
             <div class="video-footer">
               <div class="video-author">
-                {{ video.VideoUserName }}
+                {{ video.VideoUsername }}
               </div>
               <div class="video-date">
                 {{ video.VideoDate.slice(0, 10) }}
@@ -39,10 +39,7 @@
 
           <div class="video-image">
             @if (video.VideoUserAvatar) {
-              <img
-                src="{{ AVATAR_REPO }}/{{ video?.VideoUserAvatar }}"
-                alt="Video Image"
-              />
+              <img src="{{ AVATAR_REPO }}/{{ video?.VideoUserAvatar }}" alt="Video Image" />
             }
             @if (!video.VideoUserAvatar) {
               <img

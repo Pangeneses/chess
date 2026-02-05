@@ -1,31 +1,20 @@
 <div class="users-container">
-
   <div class="users-search-box">
-
-    <input
-      class="users-regex"
-      type="text"
-      [(ngModel)]="userRegex"
-      placeholder="Regex..."
-    />
+    <input class="users-regex" type="text" [(ngModel)]="userRegex" placeholder="Regex..." />
 
     <button class="users-search" (click)="onRegexInput()">
       <img src="/icons/search.svg" alt="Search" />
     </button>
-
   </div>
 
   <div class="users-results-box" (scroll)="onScroll($event)">
-
     @for (user of users; track trackUserFn($index, user)) {
       <div
         (click)="selectUser(user.LoginUserID)"
         [class.selected]="user.LoginUserID === selectedUserID"
       >
-        {{ user.LoginUserName }}
+        {{ user.LoginUsername }}
       </div>
     }
-
   </div>
-
 </div>

@@ -4,12 +4,12 @@
   <app-component-filter class="broadcasts-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="broadcasts-list-card">
-    @if (platform == "admin" || platform == "baphomet") {
-    <div class="broadcasts-list-new" [routerLink]="['/broadcast']" routerLinkActive="active">
-      <img src="/icons/file-plus.svg" alt="New Stream" />
-    </div>
+    @if (platform == 'admin' || platform == 'baphomet') {
+      <div class="broadcasts-list-new" [routerLink]="['/broadcast']" routerLinkActive="active">
+        <img src="/icons/file-plus.svg" alt="New Stream" />
+      </div>
     } @else {
-    <div class="broadcasts-list-new"></div>
+      <div class="broadcasts-list-new"></div>
     }
 
     <div class="broadcasts-listed">
@@ -22,7 +22,7 @@
 
             <div class="stream-footer">
               <div class="stream-author">
-                {{ stream.StreamUserName }}
+                {{ stream.StreamUsername }}
               </div>
               <div class="stream-date">
                 {{ stream.StreamDate.slice(0, 10) }}
@@ -39,10 +39,7 @@
 
           <div class="stream-image">
             @if (stream.StreamUserAvatar) {
-              <img
-                src="{{ AVATAR_REPO }}/{{ stream?.StreamUserAvatar }}"
-                alt="Stream Image"
-              />
+              <img src="{{ AVATAR_REPO }}/{{ stream?.StreamUserAvatar }}" alt="Stream Image" />
             }
             @if (!stream.StreamUserAvatar) {
               <img

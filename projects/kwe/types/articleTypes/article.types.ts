@@ -29,7 +29,7 @@ export interface Article {
 
 export interface ArticleExtended extends Article {
   ArticleID: string;
-  ArticleUserName: string;
+  ArticleUsername: string;
   ArticleJournalBanner: string;
   ArticleJournalDesc: string;
 }

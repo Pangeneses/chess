@@ -36,13 +36,13 @@
               <div class="thread-reply" [innerHTML]="CleanNBSP(post.PostBody)"></div>
 
               <div class="thread-details">
-                <div class="thread-username">{{ post.PostUserName }}</div>
+                <div class="thread-username">{{ post.PostUsername }}</div>
                 <div class="thread-post-date">{{ post.PostDate | date: 'medium' }}</div>
               </div>
             </div>
 
             <div class="thread-avatar">
-              <img src="{{ AVATAR_REPO }}/{{ post.PostUserAvatar }}" alt="Avatar" />
+              <img src="{{ AVATAR_REPO }}/{{ post.PostAvatar }}" alt="Avatar" />
             </div>
           </div>
         }

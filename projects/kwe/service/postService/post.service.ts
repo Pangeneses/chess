@@ -61,8 +61,8 @@ export class PostService {
     return {
       PostID: data.PostID ?? '',
       PostUserID: data.PostUserID ?? '',
-      PostUserName: data.PostUserName ?? '',
-      PostUserAvatar: data.PostUserAvatar ?? '',
+      PostUsername: data.PostUsername ?? '',
+      PostAvatar: data.PostAvatar ?? '',
       PostBody: data.PostBody ?? '',
       PostDate: data.PostDate ?? '',
     };
@@ -142,7 +142,7 @@ export class PostService {
     this.socket.on('newPost', (data: any) => {
       const post = this.normalize(data);
 
-      this.merge([post]); 
+      this.merge([post]);
     });
   }
 

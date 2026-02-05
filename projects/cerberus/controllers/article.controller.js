@@ -29,7 +29,7 @@ const newArticle = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-    const user = await UserModel.findById(ArticleUserID).select('UserName').lean();
+    const user = await UserModel.findById(ArticleUserID).select('Username').lean();
 
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
@@ -68,7 +68,7 @@ const newArticle = async (req, res) => {
         ArticleID: article._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
         ArticleSubcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory), // Include subcategory
-        ArticleUserName: user.UserName,
+        ArticleUsername: user.Username,
       },
     });
   } catch (err) {
@@ -98,7 +98,7 @@ const getArticle = async (req, res) => {
 
     const UserModel = getUserModel(req.dbName);
 
-    const user = await UserModel.findById(article.ArticleUserID).select('UserName').lean();
+    const user = await UserModel.findById(article.ArticleUserID).select('Username').lean();
 
     const JournalModel = getJournalModel(req.dbName);
 
@@ -111,7 +111,7 @@ const getArticle = async (req, res) => {
         ...article,
         ArticleID: article._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
-        ArticleUserName: user?.UserName,
+        ArticleUsername: user?.Username,
         ArticleJournalDesc: journal?.JournalDesc,
         ArticleJournalBanner: journal?.JournalBanner,
       },
@@ -133,7 +133,7 @@ const getArticleChunk = async (req, res) => {
       direction = 'down',
       FilterUserID,
       FilterCategory,
-      FilterSubcategory, 
+      FilterSubcategory,
       FilterHashtag,
       FilterFrom,
       FilterTo,
@@ -194,7 +194,7 @@ const getArticleChunk = async (req, res) => {
     const userIds = [...new Set(articles.map((a) => a.ArticleUserID.toString()))];
     const UserModel = getUserModel(req.dbName);
     const users = await UserModel.find({ _id: { $in: userIds } })
-      .select('UserName')
+      .select('Username')
       .lean();
 
     const userMap = Object.fromEntries(users.map((u) => [u._id.toString(), u]));
@@ -212,7 +212,7 @@ const getArticleChunk = async (req, res) => {
         ArticleID: a._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),
         ArticleSubcategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleSubcategory),
-        ArticleUserName: userMap[a.ArticleUserID.toString()]?.UserName,
+        ArticleUsername: userMap[a.ArticleUserID.toString()]?.Username,
         ArticleJournalDesc: journalMap[a.ArticleUserID.toString()]?.JournalDesc,
         ArticleJournalBanner: journalMap[a.ArticleUserID.toString()]?.JournalBanner,
       })),
@@ -268,7 +268,7 @@ const updateArticleInternal = async (req, res) => {
 
     const UserModel = getUserModel(req.dbName);
 
-    const user = await UserModel.findById(updated.ArticleUserID).select('UserName').lean();
+    const user = await UserModel.findById(updated.ArticleUserID).select('Username').lean();
 
     const journal = await JournalModel.findOne({ UserID: updated.ArticleUserID })
       .select('UserID JournalDesc JournalBanner')
@@ -280,7 +280,7 @@ const updateArticleInternal = async (req, res) => {
         ...updated.toObject(),
         ArticleID: updated._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ArticleCategory),
-        ArticleUserName: user?.UserName,
+        ArticleUsername: user?.Username,
         ArticleJournalDesc: journal?.JournalDesc,
         ArticleJournalBanner: journal?.JournalBanner,
       },

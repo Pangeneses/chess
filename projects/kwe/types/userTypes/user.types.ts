@@ -4,7 +4,7 @@ export interface User {
   ID: string;
   Avatar: string;
   UserBio: string;
-  UserName: string;
+  Username: string;
   FirstName: string;
   LastName: string;
   AddressOne: string;
@@ -22,5 +22,5 @@ export interface User {
   Role: RoleEnum;
   CreatedDate?: string;
   UpdatedDate?: string;
-  token?: string;  
+  token?: string;
 }

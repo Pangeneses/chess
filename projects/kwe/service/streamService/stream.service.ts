@@ -65,7 +65,7 @@ export class StreamService {
   private normalize = (a: any): StreamExtended => ({
     StreamID: a.StreamID ?? '',
     StreamUserID: a.StreamUserID ?? '',
-    StreamUserName: a.StreamUserName ?? '',
+    StreamUsername: a.StreamUsername ?? '',
     StreamUserBio: a.StreamUserBio ?? '',
     StreamUserAvatar: a.StreamUserAvatar ?? '',
     StreamTitle: a.StreamTitle ?? '',

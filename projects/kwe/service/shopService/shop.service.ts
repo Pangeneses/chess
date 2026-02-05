@@ -65,7 +65,7 @@ export class ShopService {
   private normalize = (d: any): ShopExtended => ({
     ShopID: d.ShopID ?? '',
     ShopUserID: d.ShopUserID ?? '',
-    ShopUserName: d.ShopUserName ?? '',
+    ShopUsername: d.ShopUsername ?? '',
     ShopUserAvatar: d.ShopUserAvatar ?? '',
     ShopUserBio: d.ShopUserBio ?? '',
     ShopTitle: d.ShopTitle ?? '',

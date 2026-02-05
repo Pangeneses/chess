@@ -14,7 +14,7 @@ import { environment } from '../../../environments/environment';
 
 import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 import { ThreadExtended } from '../../../types/threadTypes/thread.types';
-import { Post } from '../../../types/postTypes/post.types';
+import { PostExtended } from '../../../types/postTypes/post.types';
 
 @Component({
   selector: 'app-component-thread',
@@ -38,7 +38,6 @@ export class ThreadComponent implements OnInit {
     ThreadUserID: '',
     ThreadUsername: '',
     ThreadAvatar: '',
-    ThreadUserBio: '',
     ThreadTitle: '',
     ThreadBody: '',
     ThreadPosts: [],
@@ -50,9 +49,9 @@ export class ThreadComponent implements OnInit {
     ThreadVisibility: true,
   };
 
-  posts: Post[] = [];
+  posts: PostExtended[] = [];
 
-  postTrackFN(index: number, post: Post): string {
+  postTrackFN(index: number, post: PostExtended): string {
     return post.PostID;
   }
 

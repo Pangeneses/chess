@@ -1,20 +1,20 @@
 <div class="article-container">
-
   <app-component-header class="article-header"></app-component-header>
 
   <div class="article-card">
-
     <div class="article-close" [routerLink]="['/repository']" routerLinkActive="active">
       <img src="/icons/x.svg" alt="X" />
     </div>
 
     <div class="article-journal-info">
-
-      <img class="article-image" src="{{JBANNER_REPO}}/{{CurrentArticle?.ArticleJournalBanner}}"
-        alt="Article Image" />
+      <img
+        class="article-image"
+        src="{{ JBANNER_REPO }}/{{ CurrentArticle?.ArticleJournalBanner }}"
+        alt="Article Image"
+      />
 
       <div class="article-details">
-        <div class="article-author">User: {{ CurrentArticle?.ArticleUserName }}</div>
+        <div class="article-author">User: {{ CurrentArticle?.ArticleUsername }}</div>
         <div class="article-date">Date: {{ CurrentArticle?.ArticleDate.slice(0, 10) }}</div>
         <div class="article-journal">Details: {{ CurrentArticle?.ArticleJournalDesc }}</div>
       </div>
@@ -25,10 +25,9 @@
 
       <div class="article-hashtags">
         @if (CurrentArticle?.ArticleHashtags?.length > 0) {
-        <p>{{ CurrentArticle.ArticleHashtags.join(', ') }}</p>
+          <p>{{ CurrentArticle.ArticleHashtags.join(', ') }}</p>
         }
       </div>
-
     </div>
 
     <div class="article-content">
@@ -36,9 +35,7 @@
 
       <div class="article-text-container" [innerHTML]="CurrentArticle?.ArticleBody"></div>
     </div>
-
   </div>
 
   <app-component-footer class="article-footer"></app-component-footer>
-
 </div>

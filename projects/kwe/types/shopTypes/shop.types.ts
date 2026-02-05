@@ -32,7 +32,7 @@ export interface Shop {
 
 export interface ShopExtended extends Shop {
   ShopID: string;
-  ShopUserName: string;
+  ShopUsername: string;
   ShopUserAvatar: string;
   ShopUserBio: string;
 }
