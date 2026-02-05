@@ -120,4 +120,5 @@ const UserSchema = new mongoose.Schema({
   },
 });
 
-module.exports = mongoose.model('UserModel', UserSchema);
+const getUserModel = (dbName) => {
+  const { getConnection } = require('../db');
