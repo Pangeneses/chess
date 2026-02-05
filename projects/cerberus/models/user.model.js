@@ -100,8 +100,18 @@ const UserSchema = new mongoose.Schema({
 
   Role: {
     type: String,
-    enum: ['Admin', 'User'],
-    default: 'User',
+    enum: [
+      'Unauthorized',
+      'Banned User',
+      'Suspended User',
+      'New User',
+      'Active User',
+      'Inactive User',
+      'Creator',
+      'Admin',
+      'Baphomet',
+    ],
+    default: 'Unauthorized',
   },
 
   CreatedDate: {
@@ -110,10 +120,4 @@ const UserSchema = new mongoose.Schema({
   },
 });
 
-const getUserModel = (dbName) => {
-  const { getConnection } = require('../db');
-  const connection = getConnection(dbName);
-  return connection.model('UserModel', UserSchema);
-};
-
-module.exports = getUserModel;
+module.exports = mongoose.model('UserModel', UserSchema);
