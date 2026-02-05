@@ -3,11 +3,6 @@ const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const ThreadSchema = new Schema({
-  ThreadUserID: {
-    type: Schema.Types.ObjectId,
-    ref: 'UserModel',
-    required: true,
-  },
   ThreadTitle: {
     type: String,
     required: [true, `Thread requires title.`],
@@ -67,6 +62,11 @@ const ThreadSchema = new Schema({
     required: false,
     unique: false,
     default: true,
+  },
+  ThreadUserID: {
+    type: Schema.Types.ObjectId,
+    ref: 'UserModel',
+    required: true,
   },
 });
 
