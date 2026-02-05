@@ -10,7 +10,7 @@
 
     <div class="movies-listed">
       @for (video of videoChunk; track videoTrackFN($index, video)) {
-        <div class="movies-video-card" (click)="readVideo(video.VideoID)">
+        <div class="movies-video-card" (click)="watchVideo(video.VideoID)">
           <div class="video-content">
             <div class="video-title" [innerHTML]="video.VideoTitle"></div>
 
@@ -36,13 +36,13 @@
           <div class="video-image">
             @if (video.VideoJournalBanner) {
               <img
-                src="{{ JBANNER_REPO }}/{{ video?.VideoJournalBanner }}"
+                src="{{ AVATAR_REPO }}/{{ video?.VideoJournalBanner }}"
                 alt="Video Image"
               />
             }
             @if (!video.VideoJournalBanner) {
               <img
-                src="{{ JBANNER_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
+                src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
                 alt="Video Image"
               />
             }
