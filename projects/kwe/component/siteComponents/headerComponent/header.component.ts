@@ -16,82 +16,69 @@ import { environment } from '../../../environments/environment';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit {
-
   readonly IMAGE_REPO: string = '';
 
   userForm: FormGroup | null = null;
 
   usersName = '';
 
-  @Input() Banner: string = ''; 
+  @Input() Banner: string = '';
 
   constructor(
     private router: Router,
     private userService: UserService,
-    private platformService: PlatformService
-  ) { 
-    this.IMAGE_REPO = environment.endpoints[this.platformService.platform as keyof typeof environment.endpoints].public;
+    private platformService: PlatformService,
+  ) {
+    this.IMAGE_REPO =
+      environment.endpoints[
+        this.platformService.platform as keyof typeof environment.endpoints
+      ].public;
   }
 
   ngOnInit(): void {
-    
     this.userService.currentUser$.subscribe((userForm) => {
-    
       this.userForm = userForm;
-      
+
       if (userForm) {
         this.usersName = userForm.get('UserName')?.value || 'Guest';
       } else {
         this.usersName = '';
         console.log('No user logged in');
       }
-    
     });
-  
   }
 
   onPassport(): void {
-
     this.isPassport = true;
-
   }
 
   onClosePassport() {
-
     this.isPassport = false;
-
   }
 
   onNavigate001(): void {
-
     this.router.navigate(['/forum']);
-
   }
 
   onNavigate002(): void {
-
     this.router.navigate(['/repository']);
-
   }
 
   onNavigate003(): void {
-
     this.router.navigate(['/movies']);
-
   }
 
   onNavigate004(): void {
-
     this.router.navigate(['/broadcasts']);
-
   }
 
   onNavigate005(): void {
-
-    window.location.href = 'https://houseofreddragon.com';
-
+    if (this.platformService.platform === 'hord') {
+    this.router.navigate(['/vendors']);
+    } else {
+      window.location.href = 'https://houseofreddragon.com';
+    }
   }
 
   isPassport = false;
-
 }
