@@ -49,7 +49,7 @@ export class ArticleComponent implements OnInit {
       next: (articleData) => {
         if (articleData) {
           this.CurrentArticle = articleData;
-          console.log(this.CurrentArticle);
+          console.log('ArticleDate:', this.CurrentArticle?.ArticleDate);
         } else {
           this.error = 'Article not found.';
           console.log(this.CurrentArticle);
