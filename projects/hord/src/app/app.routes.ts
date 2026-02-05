@@ -18,9 +18,9 @@ import { VideoComponent } from '@kwe/component/videoComponents/videoComponent/vi
 import { RecordComponent } from '@kwe/component/videoComponents/recordComponent/record.component';
 
 /************ STREAM **************/
+import { BroadcastsComponent } from '@kwe/component/streamComponents/broadcastsComponent/broadcasts.component';
+import { BroadcastComponent } from '@kwe/component/streamComponents/broadcastComponent/broadcast.component';
 import { StreamComponent } from '@kwe/component/streamComponents/streamComponent/stream.component';
-
-
 
 /************ SHOP **************/
 
@@ -35,6 +35,8 @@ export const routes: Routes = [
   { path: 'movies', component: MoviesComponent },
   { path: 'video', component: VideoComponent },
   { path: 'record', component: RecordComponent },
+  { path: 'broadcasts', component: BroadcastsComponent },
+  { path: 'broadcast', component: BroadcastComponent },
   { path: 'stream', component: StreamComponent },
   { path: '**', redirectTo: '' }
 ];
