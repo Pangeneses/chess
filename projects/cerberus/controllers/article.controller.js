@@ -61,8 +61,6 @@ const newArticle = async (req, res) => {
       ArticleVisibility,
     }).save();
 
-    console.log(article.ArticleDate);
-
     return res.status(201).json({
       message: 'Article created',
       Article: {
@@ -107,6 +105,8 @@ const getArticle = async (req, res) => {
     const journal = await JournalModel.findOne({ UserID: article.ArticleUserID })
       .select('JournalDesc JournalBanner')
       .lean();
+
+    console.log(article.ArticleDate);
 
     return res.status(200).json({
       Article: {
