@@ -106,13 +106,12 @@ const getArticle = async (req, res) => {
       .select('JournalDesc JournalBanner')
       .lean();
 
-    console.log(article.ArticleDate);
+    console.log(journal?.JournalBanner);
 
     return res.status(200).json({
       Article: {
         ...article,
         ArticleID: article._id.toString(),
-        ArticleDate: article.ArticleDate.toISOString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
         ArticleUsername: user?.Username,
         ArticleJournalDesc: journal?.JournalDesc,
