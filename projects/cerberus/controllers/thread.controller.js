@@ -145,7 +145,7 @@ const getThreadChunk = async (req, res) => {
 
     const filter = {};
     
-        console.log(req.query.FilterUserID);
+        console.log(req.query.FilterUserID.toString());
 
     if (mongoose.Types.ObjectId.isValid(FilterUserID)) {
       filter.ThreadUserID = FilterUserID;
