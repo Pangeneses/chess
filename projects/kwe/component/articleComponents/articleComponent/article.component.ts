@@ -74,6 +74,8 @@ export class ArticleComponent implements OnInit {
 
     }
 
+    console.log(articleData);
+
     this.CurrentArticle = articleData;
     this.loading = false;
 
