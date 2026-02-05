@@ -4,7 +4,7 @@
   <app-component-filter class="broadcasts-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="broadcasts-list-card">
-    @if (this.platformService.platform === 'admin' | platformService.platform === 'baphomet') {
+    @if (platform == "admin" || platform == "baphomet") {
     <div class="broadcasts-list-new" [routerLink]="['/compose']" routerLinkActive="active">
       <img src="/icons/file-plus.svg" alt="New Stream" />
     </div>

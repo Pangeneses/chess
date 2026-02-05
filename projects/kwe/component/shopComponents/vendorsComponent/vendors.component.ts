@@ -6,6 +6,7 @@ import { HeaderComponent } from '../../siteComponents/headerComponent/header.com
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
+import { PlatformService } from '../../../service/platformService/platform.service';
 import { ShopService } from '../../../service/shopService/shop.service'
 
 import { environment } from '../../../environments/environment';
@@ -35,13 +36,17 @@ export class VendorsComponent implements OnInit {
   hasMore = true;
   readonly limit = 10;
 
+  platform: string = '';
+
   constructor(
     private router: Router,
+    private platformService: PlatformService,
     private shopService: ShopService,
   ) {
     this.shopService.shops$.subscribe((list) => {
       this.shopChunk = list;
     });
+    this.platform = this.platformService.platform;
   }
 
   ngOnInit(): void {

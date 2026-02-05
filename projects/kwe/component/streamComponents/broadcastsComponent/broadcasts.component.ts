@@ -6,6 +6,7 @@ import { HeaderComponent } from '../../siteComponents/headerComponent/header.com
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
+import { PlatformService } from '../../../service/platformService/platform.service';
 import { StreamService } from '../../../service/streamService/stream.service';
 
 import { environment } from '../../../environments/environment';
@@ -35,13 +36,17 @@ export class BroadcastsComponent implements OnInit {
   hasMore = true;
   readonly limit = 10;
 
+  platform: string = '';
+
   constructor(
     private router: Router,
+    private platformService: PlatformService,
     private streamService: StreamService,
   ) {
     this.streamService.streams$.subscribe((list) => {
       this.streamChunk = list;
     });
+    this.platform = this.platformService.platform;
   }
 
   ngOnInit(): void {

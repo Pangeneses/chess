@@ -5,7 +5,7 @@
   </app-component-filter>
       
   <div class="vendors-card">
-    @if (this.platformService.platform === 'admin' | platformService.platform === 'baphomet') {
+    @if (platform == "admin" || platform == "baphomet") {
     <div class="vendors-new" [routerLink]="['/sell']" routerLinkActive="active">
       <img src="/icons/plus.svg" alt="New Shop" />
     </div>
