@@ -1,4 +1,4 @@
-.movies-container {
+.broadcasts-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-.movies-header {
+.broadcasts-header {
   position: absolute;
   top: 0%;
   height: 30%;
@@ -20,7 +20,7 @@
   width: 100%;
 }
 
-.movies-filter {
+.broadcasts-filter {
   position: absolute;
   top: 30%;
   height: 65%;
@@ -28,7 +28,7 @@
   width: 100%;
 }
 
-.movies-card {
+.broadcasts-list-card {
   position: absolute;
   top: 30%;
   height: 61%;
@@ -41,7 +41,7 @@
   background-color: #544380;
 }
 
-.movies-new {
+.broadcasts-list-new {
   flex: 0 0 3.5%;
   display: flex;
   align-items: center;
@@ -49,11 +49,11 @@
   background-color: whitesmoke;
 }
 
-.movies-new img {
+.broadcasts-list-new img {
   width: 95%;
 }
 
-.movies-listed-container {
+.broadcasts-listed {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -62,7 +62,7 @@
   scrollbar-color: #544380 whitesmoke;
 }
 
-.movies-video-card {
+.broadcasts-stream-card {
   flex: 1 0 auto;
   max-height: 11em;
   overflow: hidden;
@@ -70,8 +70,8 @@
   flex-direction: row;
 }
 
-.video-content {
-  flex: 1 1 67.5%;
+.stream-content {
+  flex: 0 1 auto;
   display: flex;
   flex-direction: column;
   padding: 0.2em;
@@ -79,47 +79,49 @@
   background-color: whitesmoke;
 }
 
-.video-avatar {
-  flex: 1 1 32.5%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
+.stream-image {
+  flex: 0 0 15.5em;
+  max-height: 11em;
+  min-width: 15.5em;
   display: flex;
   justify-content: center;
+  align-items: center;
+  height: 100%;
   background-color: black;
 }
 
-.video-image img {
+.stream-image img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
 }
 
-.video-title {
-  flex: 0 0 1.6em;
+.stream-title {
+  flex: 1 0 1.4em;
   font-size: 1.2em;
-  max-height: 3.4em;
-  overflow-wrap: normal;
-  word-break: normal;
+  max-height: 3em;
+  min-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
+  display: inline-block;
   border-bottom: 1px solid black;
 }
 
-.video-body {
-  flex: 0 1 6em;
-  width: 100%;
-  max-width: 100%;
-  min-height: 4.6em;
+.stream-plot {
+  flex: 0 1 5.6em;
+  font-size: 0.8em;
+  line-height: 1.4em;
+  overflow-y: hidden;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
-  overflow-y: auto;
   text-overflow: ellipsis;
 }
 
-.video-footer {
+.stream-footer {
   flex: 0 0 0.7em;
   padding-top: 0.25em;
   display: flex;
@@ -127,29 +129,29 @@
   border-top: 1px solid black;
 }
 
-.video-user-name {
+.stream-author {
   flex: 1;
   font-size: 0.6em;
 }
 
-.video-date {
+.stream-date {
   flex: 1;
   font-size: 0.6em;
 }
 
-.video-category {
+.stream-category {
   flex: 1;
   font-size: 0.6em;
 }
 
-.video-hashtags {
+.stream-hashtags {
   flex: 0 0 0.7em;
   padding-top: 0.5em;
   font-size: 0.6em;
   border-top: 1px solid black;
 }
 
-.movies-footer {
+.broadcasts-footer {
   position: absolute;
   bottom: 0%;
   height: 5%;
