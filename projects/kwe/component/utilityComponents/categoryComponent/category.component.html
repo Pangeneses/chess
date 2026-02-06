@@ -1,5 +1,5 @@
 <div class="category-container">
-  <select class="category-drpdown" [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+  <select class="category-dropdown" [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
     @for (category of categoryOptions; track categoryTrackFN($index, category)) {
       <option [value]="category.value">
         {{ category.label }}
