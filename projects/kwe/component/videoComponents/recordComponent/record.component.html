@@ -1,64 +1,54 @@
 <div class="record-container">
+  <app-component-header class="record-header"></app-component-header>
 
-    <app-component-header class="record-header"></app-component-header>
+  <div class="record-card">
+    <div class="record-confirm">
+      <div class="record-confirm-accept" (click)="submitVideo()">
+        <img src="/icons/save.svg" alt="Save" />
+      </div>
 
-    <div class="record-card">
-
-        <div class="record-confirm">
-
-            <div class="record-confirm-accept" (click)="submitVideo()">
-                <img src="/icons/save.svg" alt="Save" />
-            </div>
-
-            <div class="record-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
-                <img src="/icons/x.svg" alt="X" />
-            </div>
-
-        </div>
-
-        <div class="record-journal-info">
-
-            <div class="record-banner">
-
-                <img class="record-image" src="{{bannerURL}}" alt="Video Image" />
-
-            </div>
-
-            <div class="record-details">
-
-                <div class="record-details-journal">
-                    <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
-                    <p>Date: {{ today | date: 'longDate' }}</p>
-                </div>
-
-                <select class="record-category" [(ngModel)]="selectedCategory">
-
-                    @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
-                    <option [value]="cat.value">
-                        {{ cat.label }}
-                    </option>
-                    }
-
-                </select>
-
-                <input type="text" class="record-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
-                    (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
-            </div>
-
-        </div>
-
-        <div class="record-content">
-
-            <textarea class="record-title" placeholder="VIDEO TITLE" [(ngModel)]="videoTitle"></textarea>
-
-            <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
-            </app-component-document>
-
-
-        </div>
-
+      <div class="record-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
+        <img src="/icons/x.svg" alt="X" />
+      </div>
     </div>
 
-    <app-component-footer class="record-footer"></app-component-footer>
+    <div class="record-journal-info">
+      <div class="record-banner">
+        <img class="record-image" src="{{ bannerURL }}" alt="Video Image" />
+      </div>
 
+      <div class="record-details">
+        <div class="record-details-journal">
+          <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+          <p>Date: {{ today | date: 'longDate' }}</p>
+        </div>
+
+        <select class="record-category" [(ngModel)]="selectedCategory">
+          @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
+            <option [value]="cat.value">
+              {{ cat.label }}
+            </option>
+          }
+        </select>
+
+        <input
+          type="text"
+          class="record-hashtags"
+          [(ngModel)]="hashtagInput"
+          placeholder="up to 5 #hashtags"
+          (input)="onHashtagInput($event)"
+          (keydown)="onHashtagKeyDown($event)"
+        />
+      </div>
+    </div>
+
+    <div class="record-content">
+      <textarea class="record-title" placeholder="VIDEO TITLE" [(ngModel)]="videoTitle"></textarea>
+
+      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+      </app-component-document>
+    </div>
+  </div>
+
+  <app-component-footer class="record-footer"></app-component-footer>
 </div>

@@ -29,13 +29,13 @@ import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
   styleUrl: './record.component.scss',
 })
 export class RecordComponent implements OnInit {
-  readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
+  readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
 
   CurrentUser: any = null;
 
   richTextContent: string = '';
 
-  bannerURL = this.JBANNER_REPO + '/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
+  bannerURL = this.VIDEO_REPO + '/camera.webp';
 
   constructor(
     private router: Router,
