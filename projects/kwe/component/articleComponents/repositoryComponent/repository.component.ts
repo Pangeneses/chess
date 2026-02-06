@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -27,7 +27,7 @@ import { Filter } from '../../../types/filterTypes/filter.types';
   templateUrl: './repository.component.html',
   styleUrl: './repository.component.scss',
 })
-export class RepositoryComponent {
+export class RepositoryComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   articleChunk: ArticleExtended[] = [];
@@ -48,6 +48,24 @@ export class RepositoryComponent {
       this.articleChunk = list;
     });
     this.platform = this.platformService.platform;
+  }
+
+  ngOnInit(): void {
+    this.articleService
+      .fetchChunk({
+        limit: this.limit,
+        lastID: undefined,
+        filter: undefined,
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.articleChunk = this.articleService.getArticles();
+          this.hasMoreDown = hasMore;
+        },
+        error: (err) => {
+          console.error('Filter fetch failed:', err);
+        },
+      });    
   }
 
   get lastCursor(): string | undefined {

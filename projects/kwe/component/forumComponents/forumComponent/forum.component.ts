@@ -46,7 +46,21 @@ export class ForumComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.fetch();
+    this.threadService
+      .fetchChunk({
+        limit: this.limit,
+        lastID: undefined,
+        filter: undefined,
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.threadChunk = this.threadService.getThreads();
+          this.hasMoreDown = hasMore;
+        },
+        error: (err) => {
+          console.error('Filter fetch failed:', err);
+        },
+      });
   }
 
   get lastCursor(): string | undefined {
