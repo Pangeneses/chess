@@ -33,7 +33,8 @@ export class BroadcastsComponent implements OnInit {
   streamChunk: StreamExtended[] = [];
 
   isLoading = false;
-  hasMore = true;
+  hasMoreDown = true;
+  hasMoreUp = true;
   readonly limit = 10;
 
   platform: string = '';
@@ -50,15 +51,15 @@ export class BroadcastsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.fetch();
+    this.fetch(this.filtered, undefined, undefined);
   }
 
   get lastCursor(): string | undefined {
-    return this.streamChunk.at(-1)?.StreamID;
+    return this.streamChunk.length ? (this.streamChunk.at(-1) as any)?._id : undefined;
   }
 
   get firstCursor(): string | undefined {
-    return this.streamChunk.at(0)?.StreamID;
+    return this.streamChunk.length ? (this.streamChunk.at(0) as any)?._id : undefined;
   }
 
   streamTrackFN(_: number, stream: StreamExtended): string {
@@ -69,28 +70,29 @@ export class BroadcastsComponent implements OnInit {
     return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
-  onFiltersChanged(filters: Filter): void {
-    const key = JSON.stringify(filters);
-    this.hasMore = true;
+  filtered: Filter | undefined = undefined;
 
-    this.streamService.resetForFilters(key);
-    this.fetch(this.lastCursor, 'down', filters);
+  onFiltersChanged(filters: Filter): void {
+    this.streamService.clearStreams();
+
+    this.filtered = filters;
+
+    this.fetch(this.filtered, undefined, 'down');
   }
 
   loadOlder(): void {
-    if (this.isLoading || !this.hasMore) return;
-    this.fetch(this.lastCursor, 'down', undefined);
+    if (!this.hasMoreUp) return;
+
+    this.fetch(this.filtered, this.firstCursor, 'up');
   }
 
   loadNewer(): void {
-    if (this.isLoading) return;
-    this.fetch(this.lastCursor, 'up', undefined);
+    if (!this.hasMoreUp) return;
+
+    this.fetch(this.filtered, this.firstCursor, 'up');
   }
 
-  private fetch(
-    lastID?: string, 
-    direction?: 'up' | 'down', 
-    filter?: Filter): void {
+  private fetch(filter: Filter | undefined, lastID?: string, direction?: 'up' | 'down'): void {
     this.isLoading = true;
 
     this.streamService
@@ -102,19 +104,27 @@ export class BroadcastsComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-          this.hasMore = hasMore;
+          if (direction === 'up') {
+            this.hasMoreUp = hasMore;
+          } else {
+            this.hasMoreDown = hasMore;
+          }
           this.isLoading = false;
         },
         error: (err) => {
           console.error('Stream fetch failed:', err);
+          if (direction === 'up') {
+            this.hasMoreUp = false;
+          } else {
+            this.hasMoreDown = false;
+          }
           this.isLoading = false;
-          this.hasMore = false;
         },
       });
   }
 
   watchStream(streamID: string): void {
-    const stream = this.streamChunk.find((v) => v.StreamID === streamID);
+    const stream = this.streamChunk.find((t) => t.StreamID === streamID);
     if (stream) {
       this.router.navigate(['/stream'], { state: { stream } });
     }

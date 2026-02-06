@@ -33,7 +33,8 @@ export class MoviesComponent implements OnInit {
   videoChunk: VideoExtended[] = [];
 
   isLoading = false;
-  hasMore = true;
+  hasMoreDown = true;
+  hasMoreUp = true;
   readonly limit = 10;
 
   platform: string = '';
@@ -50,15 +51,15 @@ export class MoviesComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.fetch();
+    this.fetch(this.filtered, undefined, undefined);
   }
 
   get lastCursor(): string | undefined {
-    return this.videoChunk.at(-1)?.VideoID;
+    return this.videoChunk.length ? (this.videoChunk.at(-1) as any)?._id : undefined;
   }
 
   get firstCursor(): string | undefined {
-    return this.videoChunk.at(0)?.VideoID;
+    return this.videoChunk.length ? (this.videoChunk.at(0) as any)?._id : undefined;
   }
 
   videoTrackFN(_: number, video: VideoExtended): string {
@@ -69,28 +70,29 @@ export class MoviesComponent implements OnInit {
     return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
-  onFiltersChanged(filters: Filter): void {
-    const key = JSON.stringify(filters);
-    this.hasMore = true;
+  filtered: Filter | undefined = undefined;
 
-    this.videoService.resetForFilters(key);
-    this.fetch(this.lastCursor, 'down', filters);
+  onFiltersChanged(filters: Filter): void {
+    this.videoService.clearVideos();
+
+    this.filtered = filters;
+
+    this.fetch(this.filtered, undefined, 'down');
   }
 
   loadOlder(): void {
-    if (this.isLoading || !this.hasMore) return;
-    this.fetch(this.lastCursor, 'down', undefined);
+    if (!this.hasMoreUp) return;
+
+    this.fetch(this.filtered, this.firstCursor, 'up');
   }
 
   loadNewer(): void {
-    if (this.isLoading) return;
-    this.fetch(this.lastCursor, 'up', undefined);
+    if (!this.hasMoreUp) return;
+
+    this.fetch(this.filtered, this.firstCursor, 'up');
   }
 
-  private fetch(
-    lastID?: string, 
-    direction?: 'up' | 'down', 
-    filter?: Filter): void {
+  private fetch(filter: Filter | undefined, lastID?: string, direction?: 'up' | 'down'): void {
     this.isLoading = true;
 
     this.videoService
@@ -102,19 +104,27 @@ export class MoviesComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-          this.hasMore = hasMore;
+          if (direction === 'up') {
+            this.hasMoreUp = hasMore;
+          } else {
+            this.hasMoreDown = hasMore;
+          }
           this.isLoading = false;
         },
         error: (err) => {
-          console.error('Thread fetch failed:', err);
+          console.error('Video fetch failed:', err);
+          if (direction === 'up') {
+            this.hasMoreUp = false;
+          } else {
+            this.hasMoreDown = false;
+          }
           this.isLoading = false;
-          this.hasMore = false;
         },
       });
   }
 
   watchVideo(videoID: string): void {
-    const video = this.videoChunk.find((v) => v.VideoID === videoID);
+    const video = this.videoChunk.find((t) => t.VideoID === videoID);
     if (video) {
       this.router.navigate(['/video'], { state: { video } });
     }

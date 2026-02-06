@@ -7,7 +7,7 @@ import { FilterComponent } from '../../utilityComponents/filterComponent/filter.
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
-import { ShopService } from '../../../service/shopService/shop.service'
+import { ShopService } from '../../../service/shopService/shop.service';
 
 import { environment } from '../../../environments/environment';
 
@@ -33,7 +33,8 @@ export class VendorsComponent implements OnInit {
   shopChunk: ShopExtended[] = [];
 
   isLoading = false;
-  hasMore = true;
+  hasMoreDown = true;
+  hasMoreUp = true;
   readonly limit = 10;
 
   platform: string = '';
@@ -50,15 +51,15 @@ export class VendorsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.fetch();
+    this.fetch(this.filtered, undefined, undefined);
   }
 
   get lastCursor(): string | undefined {
-    return this.shopChunk.at(-1)?.ShopID;
+    return this.shopChunk.length ? (this.shopChunk.at(-1) as any)?._id : undefined;
   }
 
   get firstCursor(): string | undefined {
-    return this.shopChunk.at(0)?.ShopID;
+    return this.shopChunk.length ? (this.shopChunk.at(0) as any)?._id : undefined;
   }
 
   shopTrackFN(_: number, shop: ShopExtended): string {
@@ -69,28 +70,29 @@ export class VendorsComponent implements OnInit {
     return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
-  onFiltersChanged(filters: Filter): void {
-    const key = JSON.stringify(filters);
-    this.hasMore = true;
+  filtered: Filter | undefined = undefined;
 
-    this.shopService.resetForFilters(key);
-    this.fetch(this.lastCursor, 'down', filters);
+  onFiltersChanged(filters: Filter): void {
+    this.shopService.clearShops();
+
+    this.filtered = filters;
+
+    this.fetch(this.filtered, undefined, 'down');
   }
 
   loadOlder(): void {
-    if (this.isLoading || !this.hasMore) return;
-    this.fetch(this.lastCursor, 'down', undefined);
+    if (!this.hasMoreUp) return;
+
+    this.fetch(this.filtered, this.firstCursor, 'up');
   }
 
   loadNewer(): void {
-    if (this.isLoading) return;
-    this.fetch(this.lastCursor, 'up', undefined);
+    if (!this.hasMoreUp) return;
+
+    this.fetch(this.filtered, this.firstCursor, 'up');
   }
 
-  private fetch(
-    lastID?: string, 
-    direction?: 'up' | 'down', 
-    filter?: Filter): void {
+  private fetch(filter: Filter | undefined, lastID?: string, direction?: 'up' | 'down'): void {
     this.isLoading = true;
 
     this.shopService
@@ -102,19 +104,27 @@ export class VendorsComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-          this.hasMore = hasMore;
+          if (direction === 'up') {
+            this.hasMoreUp = hasMore;
+          } else {
+            this.hasMoreDown = hasMore;
+          }
           this.isLoading = false;
         },
         error: (err) => {
-          console.error('Stream fetch failed:', err);
+          console.error('Shop fetch failed:', err);
+          if (direction === 'up') {
+            this.hasMoreUp = false;
+          } else {
+            this.hasMoreDown = false;
+          }
           this.isLoading = false;
-          this.hasMore = false;
         },
       });
   }
 
   buyItem(shopID: string): void {
-    const shop = this.shopChunk.find((v) => v.ShopID === shopID);
+    const shop = this.shopChunk.find((t) => t.ShopID === shopID);
     if (shop) {
       this.router.navigate(['/shop'], { state: { shop } });
     }

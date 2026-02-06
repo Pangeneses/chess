@@ -99,7 +99,7 @@ export class StreamService {
     limit: number;
     lastID?: string;
     direction?: 'up' | 'down';
-    filter?: Filter;
+    filter: Filter | undefined;
   }): Observable<boolean> {
     let params = new HttpParams().set('limit', options.limit.toString());
 
