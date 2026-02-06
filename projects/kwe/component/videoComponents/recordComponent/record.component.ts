@@ -4,6 +4,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { CategoryComponent } from '../../utilityComponents/categoryComponent/category.component'
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -12,22 +13,13 @@ import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 
-import {
-  RoleEnum,
-  CatagoryEnum,
-  NewsEnum,
-  AcademiaEnum,
-  ScienceEnum,
-  ArtsEnum,
-  EntertainmentEnum,
-  RedDragonSociety,
-  HouseOfRedDragon
-} from '../../../types/enumTypes/enum.types';
+import { RoleEnum,CategoryFilter } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-record',
   imports: [
     CommonModule, 
+    CategoryComponent,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
@@ -60,7 +52,7 @@ export class RecordComponent implements OnInit {
   }
 
 
-  
+
   hashtagInput: string = '';
 
   onHashtagInput(event: Event): void {
