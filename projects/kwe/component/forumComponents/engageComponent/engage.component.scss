@@ -71,19 +71,21 @@
   inset: 0;
   height: 50%;
   width: 100%;
-  display: flex;
-  flex-direction: column;
   background-color: black;
 }
 
 .engage-image {
-  flex: 1;
+  position: relative;
+  inset: 0;
+  object-fit: contain;
   max-height: 100%;
   max-width: 100%;
 }
 
 .engage-details {
-  flex: 1;
+  position: relative;
+  inset: 0;
+  height: auto;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -101,7 +103,9 @@
 
 .engage-access,
 .engage-hashtags {
-  flex: 0 0 2.4em;
+  position: relative;
+  inset: 0;
+  height: 2.4em;
   width: 100%;
   font-size: 1em;
   display: flex;
@@ -111,7 +115,9 @@
 }
 
 .engage-category {
-  flex: 0 0 5.0em;
+  position: relative;
+  inset: 0;
+  height: 5.0em;
   width: 100%;
   border: 2px solid #544380;
 }
