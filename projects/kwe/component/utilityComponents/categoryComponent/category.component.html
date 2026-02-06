@@ -4,29 +4,20 @@
       <option [value]="category.value">
         {{ category.label }}
       </option>
+    }
+  </select>
+
+  <select
+    class="category-dropdown"
+    [(ngModel)]="selectedSubcategory"
+    (change)="onSubcategoryChange()"
+  >
+    @for (subcategory of currentSubcategoryOptions; track subcategoryTrackFN($index, subcategory)) {
+      <option [value]="subcategory.value">
+        {{ subcategory.label }}
+      </option>
     } @empty {
       <option disabled>Unspecified</option>
     }
   </select>
-
-  @if (selectedCategory !== CategoryEnum.Unspecified && currentSubcategoryOptions.length > 0) {
-    <select
-      class="category-dropdown"
-      [(ngModel)]="selectedSubcategory"
-      (change)="onSubcategoryChange()"
-    >
-      @for (
-        subcategory of currentSubcategoryOptions;
-        track subcategoryTrackFN($index, subcategory)
-      ) {
-        <option [value]="subcategory.value">
-          {{ subcategory.label }}
-        </option>
-      } @empty {
-        <option disabled>Unspecified</option>
-      }
-    </select>
-  } @else {
-    <select class="category-dropdown" disabled></select>
-  }
 </div>
