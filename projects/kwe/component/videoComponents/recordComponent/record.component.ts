@@ -35,8 +35,6 @@ export class RecordComponent implements OnInit {
 
   richTextContent: string = '';
 
-  videoURL = this.VIDEO_REPO + '/camera.webp';
-
   constructor(
     private router: Router,
     private userService: UserService,
@@ -104,6 +102,9 @@ export class RecordComponent implements OnInit {
 
   today = new Date();
 
+  videoFile: File | null = null;
+  videoURL = this.VIDEO_REPO + '/camera.webp';
+
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   onFileSelectTriggered(): void {
@@ -114,13 +115,13 @@ export class RecordComponent implements OnInit {
     const input = event.target as HTMLInputElement;
 
     if (input.files && input.files.length > 0) {
-      this.avatarFile = input.files[0];
+      this.videoFile = input.files[0];
 
       const reader = new FileReader();
 
-      reader.onload = () => (this.avatarURL = reader.result as string);
+      reader.onload = () => (this.videoURL = reader.result as string);
 
-      reader.readAsDataURL(this.avatarFile);
+      reader.readAsDataURL(this.videoFile);
     }
   }
 
