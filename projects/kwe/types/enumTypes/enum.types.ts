@@ -21,6 +21,10 @@ export enum CatagoryEnum {
   HouseOfRedDragon = 'House of Red Dragon',
 }
 
+export enum UnspecifiedEnum {
+  Unspecified = 'Unspecified'
+}
+
 export enum NewsEnum {
   Unspecified = 'Unspecified',
   LocalNews = 'Local News',
@@ -85,3 +89,18 @@ export enum RedDragonSociety {
 export enum HouseOfRedDragon {
   Unspecified = 'Unspecified',
 }
+
+export type SubcategoryEnum = 
+  | UnspecifiedEnum
+  | NewsEnum 
+  | AcademiaEnum 
+  | ScienceEnum 
+  | ArtsEnum 
+  | EntertainmentEnum 
+  | RedDragonSociety 
+  | HouseOfRedDragon;
+
+export type CategoryFilter = {
+  category: CatagoryEnum;
+  subcategory: SubcategoryEnum;
+};

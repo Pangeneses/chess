@@ -115,17 +115,10 @@
   text-wrap: wrap;
 }
 
-.record-category,
-.record-hashtags {
+.record-category {
   flex: 0 0 auto;
   width: 100%;
-  font-size: 1em;
-  line-height: 1.25em;
-  padding: 0.25em;
-  display: flex;
-  align-content: center;
-  justify-content: left;
-  border: 2px solid #544380;
+  padding: 0;
 }
 
 .record-content {

@@ -12,7 +12,17 @@ import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 
-import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
+import {
+  RoleEnum,
+  CatagoryEnum,
+  NewsEnum,
+  AcademiaEnum,
+  ScienceEnum,
+  ArtsEnum,
+  EntertainmentEnum,
+  RedDragonSociety,
+  HouseOfRedDragon
+} from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-record',
@@ -49,18 +59,9 @@ export class RecordComponent implements OnInit {
     });
   }
 
-  CatagoryEnum = CatagoryEnum;
-  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
-    label: value,
-    value: key,
-  }));
-  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
 
+  
   hashtagInput: string = '';
-
-  CategoryTrackFN(index: number, category: { label: string; value: string }): string {
-    return category.value;
-  }
 
   onHashtagInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value;
@@ -141,7 +142,7 @@ export class RecordComponent implements OnInit {
     const videoData: any = {
       VideoUserID: this.CurrentUser.ID,
       VideoTitle: this.videoTitle,
-      VideoBody: this.richTextContent,
+      VideoPlot: this.richTextContent,
       VideoCategory: this.selectedCategory as CatagoryEnum,
       VideoDate: this.today.toISOString(),
       VideoHashtags: this.parseHashtags(this.hashtagInput),

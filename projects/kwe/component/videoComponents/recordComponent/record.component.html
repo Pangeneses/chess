@@ -31,21 +31,7 @@
           <p>About: {{ CurrentUser.UserBio }}</p>
         </div>
 
-        <select class="record-category" [(ngModel)]="selectedCategory">
-          @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
-            <option [value]="cat.value">
-              {{ cat.label }}
-            </option>
-          }
-        </select>
-
-        <select class="record-category" [(ngModel)]="selectedCategory">
-          @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
-            <option [value]="cat.value">
-              {{ cat.label }}
-            </option>
-          }
-        </select>
+        <app-component-category class="record-category" (categoryChanged)="onCategoryFilterChange($event)"></app-component-category>
 
         <input
           type="text"

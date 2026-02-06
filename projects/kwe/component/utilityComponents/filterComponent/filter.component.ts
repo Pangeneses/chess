@@ -4,7 +4,7 @@ import { ReactiveFormsModule, FormsModule, FormGroup } from '@angular/forms';
 import { CalendarComponent } from '../calendarComponent/calendar.component';
 import { UsersComponent } from '../../passportComponents/usersComponent/users.component';
 
-import { UserService } from '@kwe/service/userService/user.service';
+import { UserService } from '../../../service/userService/user.service';
 
 import { Filter } from '../../../types/filterTypes/filter.types';
 import {

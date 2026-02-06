@@ -1,0 +1,25 @@
+<div class="category-container">
+  <select class="category-drpdown" [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+    @for (category of categoryOptions; track categoryTrackFN($index, category)) {
+      <option [value]="category.value">
+        {{ category.label }}
+      </option>
+    } @empty {
+      <option disabled>Unspecified</option>
+    }
+  </select>
+
+  @if (selectedCategory !== CatagoryEnum.Unspecified && currentSubcategoryOptions.length > 0) {
+    <select class="category-drpdown" [(ngModel)]="selectedSubcategory" (change)="onSubcategoryChange()">
+      @for (subcategory of currentSubcategoryOptions; track subcategoryTrackFN($index, subcategory)) {
+        <option [value]="subcategory.value">
+          {{ subcategory.label }}
+        </option>
+      } @empty {
+        <option disabled>Unspecified</option>
+      }
+    </select>
+  } @else {
+    <select class="category-drpdown" disabled></select>
+  }
+</div>

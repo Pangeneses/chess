@@ -5,9 +5,9 @@ import { map, tap, catchError } from 'rxjs/operators';
 
 import { io, Socket } from 'socket.io-client';
 
-import { environment } from '@kwe/environments/environment';
+import { environment } from '../../environments/environment';
 
-import { Post, PostExtended, PostResponse } from '@kwe/types/postTypes/post.types';
+import { Post, PostExtended, PostResponse } from '../../types/postTypes/post.types';
 
 @Injectable({ providedIn: 'root' })
 export class PostService {
