@@ -71,23 +71,23 @@
   inset: 0;
   height: 50%;
   width: 100%;
+  display: flex;
+  align-content: center;
+  justify-content: center;
   background-color: black;
 }
 
 .engage-image {
-  position: relative;
+  position: absolute;
   inset: 0;
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
-  display: flex;
-  align-content: center;
-  justify-items: center;
 }
 
 .engage-details {
-  position: relative;
-  inset: 0;
+  position: absolute;
+  top: 0;
   height: calc(100% - 9.8em);
   width: 100%;
   display: flex;
@@ -104,24 +104,35 @@
   text-wrap: wrap;
 }
 
-.engage-access,
-.engage-hashtags {
-  position: relative;
-  inset: 0;
+.engage-access {
+  position: absolute;
+  bottom: 7.4em;
   height: 2.4em;
   width: 100%;
   font-size: 1em;
   display: flex;
-  padding: 0.25em;
+  padding: 0.2em;
   align-content: center;
   border: 2px solid #544380;
 }
 
 .engage-category {
-  position: relative;
-  inset: 0;
+  position: absolute;
+  bottom: 2.4em;
   height: 5.0em;
   width: 100%;
+  border: 2px solid #544380;
+}
+
+.engage-hashtags {
+  position: absolute;
+  bottom: 0em;
+  height: 2.4em;
+  width: 100%;
+  font-size: 1em;
+  display: flex;
+  padding: 0.2em;
+  align-content: center;
   border: 2px solid #544380;
 }
 
