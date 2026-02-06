@@ -4,6 +4,8 @@
   height: 100%;
   left: 0%;
   width: 100%;
+  display: flex;
+  flex-direction: column;
   gap: 0.2em;
 }
 
@@ -14,9 +16,7 @@
 }
 
 .category-dropdown {
-  position: relative;
-  inset: 0;
-  height: 2.4em;
+  flex: 0 0 2.4em;
   width: 100%;
   font-size: 1em;
   padding: 0.25em;
