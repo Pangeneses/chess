@@ -64,22 +64,6 @@ export class RecordComponent implements OnInit {
     });
   }
 
-  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
-
-  toggleFullscreen(event: Event): void {
-    event.stopPropagation();
-
-    const videoElement = this.videoPlayer.nativeElement;
-
-    if (!document.fullscreenElement) {
-      videoElement.requestFullscreen().catch((err) => {
-        console.error(`Error attempting to enable fullscreen: ${err.message}`);
-      });
-    } else {
-      document.exitFullscreen();
-    }
-  }
-
   categoryFilter: CategoryFilter = {
     category: CategoryEnum.Unspecified,
     subcategory: UnspecifiedEnum.Unspecified,
@@ -132,9 +116,25 @@ export class RecordComponent implements OnInit {
   today = new Date();
 
   videoFile: File | null = null;
-  videoURL = this.VIDEO_REPO + '/reds.mp4';
+  videoURL = this.VIDEO_REPO + '/ReDS.mp4';
+
+  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  toggleFullscreen(event: Event): void {
+    event.stopPropagation();
+
+    const videoElement = this.videoPlayer.nativeElement;
+
+    if (!document.fullscreenElement) {
+      videoElement.requestFullscreen().catch((err) => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  }
 
   onFileSelectTriggered(): void {
     this.fileInput.nativeElement.click();
