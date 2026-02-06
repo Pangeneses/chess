@@ -32,7 +32,7 @@ import { RoleEnum, CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../.
   styleUrl: './broadcast.component.scss',
 })
 export class BroadcastComponent implements OnInit {
-  readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
+  readonly STREAM_REPO = environment.endpoints.cerberus.public + '/stream';
 
   CurrentUser: UserExtended | null = null;
 
@@ -40,7 +40,7 @@ export class BroadcastComponent implements OnInit {
 
   richTextContent: string = '';
 
-  bannerURL = this.JBANNER_REPO + '/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
+  bannerURL = this.STREAM_REPO + '/camera.webp';
 
   constructor(
     private router: Router,
