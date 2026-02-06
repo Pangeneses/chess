@@ -3,7 +3,7 @@
     <!-- Category Dropdown -->
     <app-component-category
       class="filter-category"
-      (categoryChanged)="onCategoryChanged($event)"
+      (categoryChanged)="onCategoryChanged($any($event))"
     ></app-component-category>
 
     <!-- Hashtags Input -->

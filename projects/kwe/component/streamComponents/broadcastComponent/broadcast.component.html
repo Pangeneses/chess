@@ -30,7 +30,7 @@
         <!-- Category Dropdown -->
         <app-component-category
           class="broadcast-category"
-          (categoryChanged)="onCategoryChanged($event)"
+          (categoryChanged)="onCategoryChanged($any($event))"
         ></app-component-category>
 
         <input

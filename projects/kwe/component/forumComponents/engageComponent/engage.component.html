@@ -34,11 +34,11 @@
           step="1"
           (keydown)="onAccessChange()"
         />
-        
+
         <!-- Category Dropdown -->
         <app-component-category
           class="filter-category"
-          (categoryChanged)="onCategoryChanged($event)"
+          (categoryChanged)="onCategoryChanged($any($event))"
         ></app-component-category>
 
         <input
