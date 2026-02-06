@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Output, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { CalendarComponent } from '../calendarComponent/calendar.component';
@@ -18,7 +19,7 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 
 @Component({
   selector: 'app-component-filter',
-  imports: [CalendarComponent, CategoryComponent, UsersComponent],
+  imports: [FormsModule, CalendarComponent, CategoryComponent, UsersComponent],
   templateUrl: './filter.component.html',
   styleUrls: ['./filter.component.scss'],
 })
