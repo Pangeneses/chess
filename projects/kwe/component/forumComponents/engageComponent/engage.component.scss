@@ -90,17 +90,14 @@
   width: 100%;
   padding-left: 0.35em;
   display: flex;
-  gap: 0.25em;
   flex-direction: column;
+  gap: 0.25em;
+  font-size: 1em;
+  line-height: 1.2em;
+  text-wrap: wrap;
   overflow-y: scroll;
   background-color: whitesmoke;
   border: 2px solid #544380;
-}
-
-.engage-details p {
-  flex: 0 0 auto;
-  font-size: 1em;
-  text-wrap: wrap;
 }
 
 .engage-access {
