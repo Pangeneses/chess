@@ -44,7 +44,7 @@
   width: 95%;
 }
 
-.record-confirm-accept, 
+.record-confirm-accept,
 .record-confirm-reject {
   position: relative;
   top: 0;
@@ -77,10 +77,40 @@
   background-color: black;
 }
 
+.record-video-container {
+  position: relative;
+  cursor: pointer;
+
+  .fullscreen-button {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
 .record-video {
-  object-fit: contain;
-  max-height: 100%;
-  max-width: 100%;
+  width: 100%;
+  height: auto;
+  cursor: default;
+}
+
+.record-video-placeholder {
+  width: 100%;
+  opacity: 0.5;
 }
 
 .record-creator-details {
@@ -103,7 +133,7 @@
 .record-category {
   position: absolute;
   bottom: 2.4em;
-  height: 5.0em;
+  height: 5em;
   width: 100%;
   border: 2px solid #544380;
 }

@@ -12,10 +12,29 @@
       </div>
     </div>
 
-    <div class="record-creator-tab">
-      <div class="record-detail-split" (click)="onFileSelectTriggered()">
-        <img class="record-video" src="{{ videoURL }}" alt="Video Image" />
-      </div>
+    <div class="record-detail-split">
+        <div class="record-video-container" (click)="onFileSelectTriggered()">
+          @if (videoURL) {
+            <video 
+              #videoPlayer
+              class="record-video" 
+              [src]="videoURL" 
+              controls
+              (click)="$event.stopPropagation()"
+            >
+              Your browser does not support the video tag.
+            </video>
+            <button 
+              class="fullscreen-button" 
+              (click)="toggleFullscreen($event)"
+              title="Toggle Fullscreen"
+            >
+              <img src="/icons/fullscreen.svg" alt="Fullscreen" />
+            </button>
+          } @else {
+            <img class="record-video-placeholder" src="/icons/video-placeholder.svg" alt="Click to select video" />
+          }
+        </div>
       <input
         type="file"
         #fileInput

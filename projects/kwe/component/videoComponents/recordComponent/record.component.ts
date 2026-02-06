@@ -14,7 +14,12 @@ import { VideoService } from '../../../service/videoService/video.service';
 import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
-import { RoleEnum, CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
+import {
+  RoleEnum,
+  CategoryFilter,
+  CategoryEnum,
+  UnspecifiedEnum,
+} from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-record',
@@ -59,7 +64,26 @@ export class RecordComponent implements OnInit {
     });
   }
 
-  categoryFilter: CategoryFilter = { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified };
+  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
+
+  toggleFullscreen(event: Event): void {
+    event.stopPropagation();
+
+    const videoElement = this.videoPlayer.nativeElement;
+
+    if (!document.fullscreenElement) {
+      videoElement.requestFullscreen().catch((err) => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  categoryFilter: CategoryFilter = {
+    category: CategoryEnum.Unspecified,
+    subcategory: UnspecifiedEnum.Unspecified,
+  };
 
   onCategoryChanged(filter: CategoryFilter): void {
     this.categoryFilter = filter;
