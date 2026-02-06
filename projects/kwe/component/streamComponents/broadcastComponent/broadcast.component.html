@@ -7,7 +7,7 @@
         <img src="/icons/save.svg" alt="Save" />
       </div>
 
-      <div class="broadcast-confirm-reject" [routerLink]="['/movies']" routerLinkActive="active">
+      <div class="broadcast-confirm-reject" [routerLink]="['/broadcasts']" routerLinkActive="active">
         <img src="/icons/x.svg" alt="X" />
       </div>
     </div>
@@ -48,7 +48,7 @@
     </div>
 
     <div class="broadcast-content">
-      <textarea class="broadcast-title" placeholder="VIDEO TITLE" [(ngModel)]="streamTitle"></textarea>
+      <textarea class="broadcast-title" placeholder="STREAM TITLE" [(ngModel)]="streamTitle"></textarea>
 
       <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
       </app-component-document>

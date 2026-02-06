@@ -1,4 +1,4 @@
-.record-container {
+.broadcast-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-.record-header {
+.broadcast-header {
   position: absolute;
   top: 0%;
   height: 30%;
@@ -20,7 +20,7 @@
   width: 100%;
 }
 
-.record-card {
+.broadcast-card {
   position: absolute;
   top: 30%;
   height: 62%;
@@ -32,7 +32,7 @@
   border: 3px solid #544380;
 }
 
-.record-confirm {
+.broadcast-confirm {
   position: relative;
   top: 0;
   height: 100%;
@@ -40,12 +40,12 @@
   width: 2%;
 }
 
-.record-confirm img {
+.broadcast-confirm img {
   width: 95%;
 }
 
-.record-confirm-accept, 
-.record-confirm-reject {
+.broadcast-confirm-accept, 
+.broadcast-confirm-reject {
   position: relative;
   top: 0;
   height: 50%;
@@ -58,7 +58,7 @@
   border: 2px solid #544380;
 }
 
-.record-creator-tab {
+.broadcast-creator-tab {
   position: absolute;
   top: 0;
   height: 100%;
@@ -66,7 +66,7 @@
   width: 25%;
 }
 
-.record-detail-split {
+.broadcast-detail-split {
   position: relative;
   inset: 0;
   height: 50%;
@@ -77,13 +77,13 @@
   background-color: black;
 }
 
-.record-video {
+.broadcast-video {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
 }
 
-.record-creator-details {
+.broadcast-creator-details {
   position: absolute;
   top: 0;
   height: calc(100% - 7.4em);
@@ -100,7 +100,7 @@
   border: 2px solid #544380;
 }
 
-.record-category {
+.broadcast-category {
   position: absolute;
   bottom: 2.4em;
   height: 5.0em;
@@ -108,7 +108,7 @@
   border: 2px solid #544380;
 }
 
-.record-hashtags {
+.broadcast-hashtags {
   position: absolute;
   bottom: 0em;
   height: 2.4em;
@@ -120,7 +120,7 @@
   border: 2px solid #544380;
 }
 
-.record-content {
+.broadcast-content {
   position: absolute;
   top: 0;
   left: 27%;
@@ -133,7 +133,7 @@
   border: 2px solid #544380;
 }
 
-.record-title {
+.broadcast-title {
   flex: 0 0 8%;
   font-size: 1.2em;
   padding: 0.2em;
@@ -142,13 +142,13 @@
   background-color: whitesmoke;
 }
 
-.record-title::placeholder {
+.broadcast-title::placeholder {
   font-size: 1.2em;
   display: flex;
   align-items: center;
 }
 
-.record-footer {
+.broadcast-footer {
   position: absolute;
   bottom: 0%;
   height: 5%;
