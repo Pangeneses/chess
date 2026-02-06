@@ -3,6 +3,7 @@ import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { CategoryComponent } from '../../../component/utilityComponents/categoryComponent/category.component';
 import { DocumentComponent } from '../../../component/utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -19,6 +20,7 @@ import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/en
   selector: 'app-component-engage',
   imports: [
     CommonModule,
+    CategoryComponent,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
