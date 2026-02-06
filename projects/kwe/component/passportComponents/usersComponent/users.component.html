@@ -13,7 +13,7 @@
         (click)="user?.ListedUserID && selectUser(user.ListedUserID)"
         [class.selected]="selectedUserID && user?.ListedUserID === selectedUserID"
       >
-        {{ user?.LoginUsername }}
+        {{ user?.LoginUsername || 'Unknown User' }}
       </div>
     }
   </div>
