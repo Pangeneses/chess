@@ -78,26 +78,6 @@
   background-color: black;
 }
 
-.fullscreen-button {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  background: rgba(0, 0, 0, 0.6);
-  border: none;
-  padding: 8px;
-  cursor: pointer;
-  border-radius: 4px;
-
-  &:hover {
-    background: rgba(0, 0, 0, 0.8);
-  }
-
-  img {
-    width: 24px;
-    height: 24px;
-  }
-}
-
 .record-video {
   object-fit: contain;
   max-height: 100%;
