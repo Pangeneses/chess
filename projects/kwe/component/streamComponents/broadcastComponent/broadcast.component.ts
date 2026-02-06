@@ -40,7 +40,7 @@ export class BroadcastComponent implements OnInit {
 
   richTextContent: string = '';
 
-  bannerURL = this.STREAM_REPO + '/camera.webp';
+  streamURL = this.STREAM_REPO + '/camera.webp';
 
   constructor(
     private router: Router,
