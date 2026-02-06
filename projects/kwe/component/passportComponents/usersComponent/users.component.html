@@ -10,7 +10,7 @@
   <div class="users-results-box" (scroll)="onScroll($event)">
     @for (user of users; track trackUserFn($index, user)) {
       <div
-        (click)="selectUser(user?.ListedUserID)"
+        (click)="user?.ListedUserID && selectUser(user.ListedUserID)"
         [class.selected]="selectedUserID && user?.ListedUserID === selectedUserID"
       >
         {{ user?.LoginUsername }}
