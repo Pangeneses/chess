@@ -88,7 +88,9 @@
   top: 0;
   height: calc(100% - 9.8em);
   width: 100%;
+  padding-left: 0.35em;
   display: flex;
+  gap: 0.25em;
   flex-direction: column;
   overflow-y: scroll;
   background-color: whitesmoke;
@@ -96,9 +98,8 @@
 }
 
 .engage-details p {
-  flex: 0 0 1.5em;
+  flex: 0 0 auto;
   font-size: 1em;
-  padding: 0.2em;
   text-wrap: wrap;
 }
 
