@@ -13,7 +13,7 @@
     </div>
 
     <div class="record-creator-tab">
-      <div class="record-preview" (click)="onFileSelectTriggered()">
+      <div class="record-detail-split" (click)="onFileSelectTriggered()">
         <img class="record-video" src="{{ videoURL }}" alt="Video Image" />
       </div>
       <input
@@ -24,7 +24,7 @@
         style="display: none"
       />
 
-      <div class="record-details">
+      <div class="record-detail-split">
         <div class="record-creator-details">
           <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>

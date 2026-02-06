@@ -66,59 +66,58 @@
   width: 25%;
 }
 
-.record-preview {
+.record-detail-split {
   position: relative;
-  top: 0;
+  inset: 0;
   height: 50%;
-  left: 0;
   width: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   background-color: black;
 }
 
 .record-video {
-  flex: 1;
+  object-fit: contain;
   max-height: 100%;
   max-width: 100%;
-  padding: 0.1em;
-}
-
-.record-details {
-  position: relative;
-  top: 0;
-  height: 50%;
-  left: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
 }
 
 .record-creator-details {
-  flex: 1;
+  position: absolute;
+  top: 0;
+  height: calc(100% - 7.4em);
   width: 100%;
+  padding-left: 0.35em;
   display: flex;
   flex-direction: column;
+  gap: 0.25em;
+  font-size: 1em;
+  line-height: 1.2em;
+  text-wrap: wrap;
   overflow-y: scroll;
   background-color: whitesmoke;
   border: 2px solid #544380;
 }
 
-.record-details p {
-  flex: 0 0 1.5em;
-  font-size: 1em;
-  padding: 0.2em;
-  text-wrap: wrap;
+.record-category {
+  position: absolute;
+  bottom: 2.4em;
+  height: 5.0em;
+  width: 100%;
+  border: 2px solid #544380;
 }
 
-.record-category {
-  flex: 0 0 auto;
+.record-hashtags {
+  position: absolute;
+  bottom: 0em;
+  height: 2.4em;
   width: 100%;
-  padding: 0;
+  font-size: 1em;
+  padding-left: 0.35em;
+  display: flex;
+  align-content: center;
+  border: 2px solid #544380;
 }
 
 .record-content {
