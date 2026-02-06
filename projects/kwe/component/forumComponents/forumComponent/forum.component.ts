@@ -16,7 +16,7 @@ import { ThreadExtended } from '../../../types/threadTypes/thread.types';
 @Component({
   selector: 'app-component-forum',
   imports: [
-    CommonModule, 
+    CommonModule,
     HeaderComponent,
     FilterComponent,
     FooterComponent,
@@ -46,21 +46,7 @@ export class ForumComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.threadService
-      .fetchChunk({
-        limit: this.limit,
-        lastID: undefined,
-        filter: undefined,
-      })
-      .subscribe({
-        next: (hasMore) => {
-          this.threadChunk = this.threadService.getThreads();
-          this.hasMoreDown = hasMore;
-        },
-        error: (err) => {
-          console.error('Filter fetch failed:', err);
-        },
-      });
+    this.fetch(this.filtered, undefined, undefined); 
   }
 
   get lastCursor(): string | undefined {
@@ -79,59 +65,56 @@ export class ForumComponent implements OnInit {
     return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
+  filtered: Filter | undefined = undefined;
+
   onFiltersChanged(filters: Filter): void {
     this.threadService.clearThreads();
 
-    this.threadService
-      .fetchChunk({
-        limit: this.limit,
-        lastID: undefined,
-        ...filters,
-      })
-      .subscribe({
-        next: (hasMore) => {
-          this.threadChunk = this.threadService.getThreads();
-          this.hasMoreDown = hasMore;
-        },
-        error: (err) => {
-          console.error('Filter fetch failed:', err);
-        },
-      });
+    this.filtered = filters;
+
+    this.fetch(this.filtered, undefined, 'down');
   }
 
   loadOlder(): void {
-    if (!this.hasMoreDown) return;
+    if (!this.hasMoreUp) return;
 
-    this.threadService
-      .fetchChunk({
-        limit: this.limit,
-        lastID: this.lastCursor,
-        direction: 'down',
-      })
-      .subscribe({
-        next: (hasMore) => {
-          this.threadChunk = this.threadService.getThreads();
-          this.hasMoreDown = hasMore;
-        },
-        error: (err) => console.error(err),
-      });
+    this.fetch(this.filtered, this.firstCursor, 'up');
   }
 
   loadNewer(): void {
     if (!this.hasMoreUp) return;
 
+    this.fetch(this.filtered, this.firstCursor, 'up');
+  }
+
+  private fetch(filter: Filter | undefined, lastID?: string, direction?: 'up' | 'down'): void {
+    this.isLoading = true;
+
     this.threadService
       .fetchChunk({
         limit: this.limit,
-        lastID: this.firstCursor,
-        direction: 'up',
+        lastID,
+        direction,
+        filter,
       })
       .subscribe({
         next: (hasMore) => {
-          this.threadChunk = this.threadService.getThreads();
-          this.hasMoreUp = hasMore;
+          if (direction === 'up') {
+            this.hasMoreUp = hasMore;
+          } else {
+            this.hasMoreDown = hasMore;
+          }
+          this.isLoading = false;
         },
-        error: (err) => console.error(err),
+        error: (err) => {
+          console.error('Thread fetch failed:', err);
+          if (direction === 'up') {
+            this.hasMoreUp = false;
+          } else {
+            this.hasMoreDown = false;
+          }
+          this.isLoading = false;
+        },
       });
   }
 
