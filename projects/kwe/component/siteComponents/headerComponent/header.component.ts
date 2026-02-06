@@ -44,6 +44,8 @@ export class HeaderComponent implements OnInit {
         this.router.navigate(['/']);
         return;
       }
+
+      this.usersName = this.CurrentUser.Username;
     });
   }
 
