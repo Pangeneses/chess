@@ -1,5 +1,5 @@
 .category-container {
-  position: relative;
+  position: absolute;
   top: 0%;
   height: 100%;
   left: 0%;
@@ -13,10 +13,11 @@
 }
 
 .category-dropdown {
-  flex: 0 0 2.4em;
+  position: relative;
+  inset: 0;
+  height: 2.4em;
   width: 100%;
   font-size: 1em;
-  line-height: 1.25em;
   padding: 0.25em;
   display: flex;
   align-content: center;
