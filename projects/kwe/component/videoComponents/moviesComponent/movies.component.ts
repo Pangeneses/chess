@@ -3,7 +3,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { CategoryComponent } from '../../../component/utilityComponents/categoryComponent/category.component';
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -19,7 +18,6 @@ import { VideoExtended } from '../../../types/videoTypes/video.types';
   selector: 'app-component-movies',
   imports: [
     CommonModule,
-    CategoryComponent,
     HeaderComponent,
     FilterComponent,
     FooterComponent,

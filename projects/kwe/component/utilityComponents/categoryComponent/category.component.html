@@ -11,7 +11,7 @@
 
   @if (selectedCategory !== CategoryEnum.Unspecified && currentSubcategoryOptions.length > 0) {
     <select
-      class="category-drpdown"
+      class="category-dropdown"
       [(ngModel)]="selectedSubcategory"
       (change)="onSubcategoryChange()"
     >
@@ -27,6 +27,6 @@
       }
     </select>
   } @else {
-    <select class="category-drpdown" disabled></select>
+    <select class="category-dropdown" disabled></select>
   }
 </div>
