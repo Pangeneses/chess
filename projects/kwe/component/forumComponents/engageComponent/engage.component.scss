@@ -103,11 +103,23 @@
 }
 
 .engage-access,
-.engage-category,
 .engage-hashtags {
-  flex: 0 0 20%;
+  flex: 0 0 2.4em;
   width: 100%;
   font-size: 1em;
+  display: flex;
+  padding: 0.25em;
+  align-content: center;
+  border: 2px solid #544380;
+}
+
+.engage-category {
+  flex: 0 0 5.0em;
+  width: 100%;
+  font-size: 1em;
+  display: flex;
+  padding: 0.25em;
+  align-content: center;
   border: 2px solid #544380;
 }
 
