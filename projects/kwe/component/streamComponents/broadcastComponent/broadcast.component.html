@@ -23,7 +23,7 @@
 
       <div class="broadcast-details">
         <div class="broadcast-details-journal">
-          <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+          <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
         </div>
 

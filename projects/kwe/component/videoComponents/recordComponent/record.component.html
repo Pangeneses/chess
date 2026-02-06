@@ -26,9 +26,9 @@
 
       <div class="record-details">
         <div class="record-creator-details">
-          <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+          <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
-          <p>About: {{ CurrentUser.UserBio }}</p>
+          <p>About: {{ CurrentUser?.UserBio }}</p>
         </div>
 
         <app-component-category

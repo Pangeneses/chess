@@ -19,7 +19,7 @@
 
       <div class="shop-details">
         <div class="shop-details-journal">
-          <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+          <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
         </div>
 

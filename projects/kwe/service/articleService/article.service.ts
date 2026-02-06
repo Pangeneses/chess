@@ -64,7 +64,7 @@ export class ArticleService {
     ArticleTitle: a.ArticleTitle ?? '',
     ArticleBody: a.ArticleBody ?? '',
     ArticleDate: a.ArticleDate ?? new Date().toISOString(),
-    ArticleCategory: a.ArticleCategory ?? { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified },,
+    ArticleCategory: a.ArticleCategory ?? { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified },
     ArticleHashtags: Array.isArray(a.ArticleHashtags) ? a.ArticleHashtags : [],
     ArticleVisibility: true,
   });
