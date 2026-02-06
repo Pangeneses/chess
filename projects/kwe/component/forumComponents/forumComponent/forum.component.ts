@@ -32,7 +32,8 @@ export class ForumComponent implements OnInit {
   threadChunk: ThreadExtended[] = [];
 
   isLoading = false;
-  hasMore = true;
+  hasMoreDown = true;
+  hasMoreUp = true;
   readonly limit = 10;
 
   constructor(
@@ -49,11 +50,11 @@ export class ForumComponent implements OnInit {
   }
 
   get lastCursor(): string | undefined {
-    return this.threadChunk.at(-1)?.ThreadID;
+    return this.threadChunk.length ? (this.threadChunk.at(-1) as any)?._id : undefined;
   }
 
   get firstCursor(): string | undefined {
-    return this.threadChunk.at(0)?.ThreadID;
+    return this.threadChunk.length ? (this.threadChunk.at(0) as any)?._id : undefined;
   }
 
   threadTrackFN(_: number, thread: ThreadExtended): string {
@@ -65,46 +66,58 @@ export class ForumComponent implements OnInit {
   }
 
   onFiltersChanged(filters: Filter): void {
-    const key = JSON.stringify(filters);
-    this.hasMore = true;
-
-    this.threadService.resetForFilters(key);
-    this.fetch(this.lastCursor, 'down', filters);
-  }
-
-  loadOlder(): void {
-    if (this.isLoading || !this.hasMore) return;
-    this.fetch(this.lastCursor, 'down', undefined);
-  }
-
-  loadNewer(): void {
-    if (this.isLoading) return;
-    this.fetch(this.lastCursor, 'up', undefined);
-  }
-
-  private fetch(
-    lastID?: string, 
-    direction?: 'up' | 'down', 
-    filter?: Filter): void {
-    this.isLoading = true;
+    this.threadService.clearThreads();
 
     this.threadService
       .fetchChunk({
         limit: this.limit,
-        lastID,
-        direction,
-        filter,
+        lastID: undefined,
+        ...filters,
       })
       .subscribe({
         next: (hasMore) => {
-          this.hasMore = hasMore;
-          this.isLoading = false;
+          this.threadChunk = this.threadService.getThreads();
+          this.hasMoreDown = hasMore;
         },
         error: (err) => {
-          console.error('Thread fetch failed:', err);
-          this.isLoading = false;
-          this.hasMore = false;
+          console.error('Filter fetch failed:', err);
         },
+      });
+  }
+
+  loadOlder(): void {
+    if (!this.hasMoreDown) return;
+
+    this.threadService
+      .fetchChunk({
+        limit: this.limit,
+        lastID: this.lastCursor,
+        direction: 'down',
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.threadChunk = this.threadService.getThreads();
+          this.hasMoreDown = hasMore;
+        },
+        error: (err) => console.error(err),
+      });
+  }
+
+  loadNewer(): void {
+    if (!this.hasMoreUp) return;
+
+    this.threadService
+      .fetchChunk({
+        limit: this.limit,
+        lastID: this.firstCursor,
+        direction: 'up',
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.threadChunk = this.threadService.getThreads();
+          this.hasMoreUp = hasMore;
+        },
+        error: (err) => console.error(err),
       });
   }
 

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -27,11 +27,12 @@ import { Filter } from '../../../types/filterTypes/filter.types';
   templateUrl: './repository.component.html',
   styleUrl: './repository.component.scss',
 })
-export class RepositoryComponent implements OnInit {
+export class RepositoryComponent {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   articleChunk: ArticleExtended[] = [];
 
+  isLoading = false;
   hasMoreDown = true;
   hasMoreUp = true;
   readonly limit = 10;
@@ -61,7 +62,9 @@ export class RepositoryComponent implements OnInit {
     return article.ArticleID;
   }
 
-  ngOnInit(): void {}
+  CleanNBSP(text: string): string {
+    return text?.replace(/\u00A0/g, ' ') ?? '';
+  }
 
   onFiltersChanged(filters: Filter): void {
     this.articleService.clearArticles();
@@ -119,13 +122,10 @@ export class RepositoryComponent implements OnInit {
       });
   }
 
-  loadMore(): void {
-    this.loadOlder();
-  }
-
-  readArticle(articleID: string): void {
-    this.router.navigate(['/article'], {
-      queryParams: { id: articleID },
-    });
+  readThread(articleID: string): void {
+    const article = this.articleChunk.find((t) => t.ArticleID === articleID);
+    if (article) {
+      this.router.navigate(['/article'], { state: { article } });
+    }
   }
 }
