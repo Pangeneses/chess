@@ -4,6 +4,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { CategoryComponent } from '../../../component/utilityComponents/categoryComponent/category.component';
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -21,6 +22,7 @@ import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/en
   selector: 'app-component-compose',
   imports: [
     CommonModule,
+    CategoryComponent,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
