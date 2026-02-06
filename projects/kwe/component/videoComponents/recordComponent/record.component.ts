@@ -132,7 +132,7 @@ export class RecordComponent implements OnInit {
   today = new Date();
 
   videoFile: File | null = null;
-  videoURL = this.VIDEO_REPO + '/camera.webp';
+  videoURL = this.VIDEO_REPO + '/reds.mp4';
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 

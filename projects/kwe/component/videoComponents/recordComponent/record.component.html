@@ -13,14 +13,14 @@
     </div>
 
     <div class="record-creator-tab">
-      <div class="record-detail-split" (click)="onFileSelectTriggered()">
+      <div class="record-detail-split">
         @if (videoURL) {
           <video
             #videoPlayer
             class="record-video"
             [src]="videoURL"
             controls
-            (click)="$event.stopPropagation()"
+            (click)="onFileSelectTriggered()"
           >
             Your browser does not support the video tag.
           </video>
