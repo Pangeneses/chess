@@ -7,21 +7,37 @@
         <img src="/icons/save.svg" alt="Save" />
       </div>
 
-      <div class="record-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
+      <div class="record-confirm-reject" [routerLink]="['/movies']" routerLinkActive="active">
         <img src="/icons/x.svg" alt="X" />
       </div>
     </div>
 
-    <div class="record-journal-info">
-      <div class="record-banner">
-        <img class="record-image" src="{{ bannerURL }}" alt="Video Image" />
+    <div class="record-creator-tab">
+      <div class="record-preview" (click)="onFileSelectTriggered()">
+        <img class="record-video" src="{{ videoURL }}" alt="Video Image"/>
       </div>
+      <input
+        type="file"
+        #fileInput
+        (change)="onFileSelected($event)"
+        accept=".mp4"
+        style="display: none"
+      />
 
       <div class="record-details">
-        <div class="record-details-journal">
+        <div class="record-creator-details">
           <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
+          <p>About: {{ CurrentUser.UserBio }}</p>
         </div>
+
+        <select class="record-category" [(ngModel)]="selectedCategory">
+          @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
+            <option [value]="cat.value">
+              {{ cat.label }}
+            </option>
+          }
+        </select>
 
         <select class="record-category" [(ngModel)]="selectedCategory">
           @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {

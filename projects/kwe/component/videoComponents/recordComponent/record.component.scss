@@ -58,7 +58,7 @@
   border: 2px solid #544380;
 }
 
-.record-journal-info {
+.record-creator-tab {
   position: absolute;
   top: 0;
   height: 100%;
@@ -66,7 +66,7 @@
   width: 25%;
 }
 
-.record-banner {
+.record-preview {
   position: relative;
   top: 0;
   height: 50%;
@@ -79,7 +79,7 @@
   background-color: black;
 }
 
-.record-image {
+.record-video {
   flex: 1;
   max-height: 100%;
   max-width: 100%;
@@ -98,7 +98,7 @@
   justify-content: center;
 }
 
-.record-details-journal {
+.record-creator-details {
   flex: 0 0 60%;
   width: 100%;
   display: flex;
@@ -117,7 +117,7 @@
 
 .record-category,
 .record-hashtags {
-  flex: 0 0 20%;
+  flex: 0 0 auto;
   width: 100%;
   font-size: 1em;
   border: 2px solid #544380;

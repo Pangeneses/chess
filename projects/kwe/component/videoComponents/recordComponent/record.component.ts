@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -35,7 +35,7 @@ export class RecordComponent implements OnInit {
 
   richTextContent: string = '';
 
-  bannerURL = this.VIDEO_REPO + '/camera.webp';
+  videoURL = this.VIDEO_REPO + '/camera.webp';
 
   constructor(
     private router: Router,
@@ -103,6 +103,26 @@ export class RecordComponent implements OnInit {
   videoTitle: string = '';
 
   today = new Date();
+
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  onFileSelectTriggered(): void {
+    this.fileInput.nativeElement.click();
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files && input.files.length > 0) {
+      this.avatarFile = input.files[0];
+
+      const reader = new FileReader();
+
+      reader.onload = () => (this.avatarURL = reader.result as string);
+
+      reader.readAsDataURL(this.avatarFile);
+    }
+  }
 
   submitVideo(): void {
     if (!this.videoTitle || !this.richTextContent) {
