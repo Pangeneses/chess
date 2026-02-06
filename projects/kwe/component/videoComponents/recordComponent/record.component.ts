@@ -61,7 +61,7 @@ export class RecordComponent implements OnInit {
 
   categoryFilter: CategoryFilter = { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified };
 
-  onCategoryFilterChange(filter: CategoryFilter): void {
+  onCategoryChanged(filter: CategoryFilter): void {
     this.categoryFilter = filter;
   }
 
