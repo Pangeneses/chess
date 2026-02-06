@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { CategoryComponent } from '../../../component/utilityComponents/categoryComponent/category.component';
@@ -20,6 +21,7 @@ import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/en
   selector: 'app-component-engage',
   imports: [
     CommonModule,
+    FormsModule,
     CategoryComponent,
     DocumentComponent,
     HeaderComponent,
