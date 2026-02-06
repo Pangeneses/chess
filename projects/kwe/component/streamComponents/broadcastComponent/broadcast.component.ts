@@ -12,12 +12,13 @@ import { StreamService } from '../../../service/streamService/stream.service';
 
 import { environment } from '../../../environments/environment';
 
-import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
+import { UserExtended } from '../../../types/userTypes/user.types';
+import { RoleEnum, CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-broadcast',
   imports: [
-    CommonModule, 
+    CommonModule,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
@@ -31,7 +32,9 @@ import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 export class BroadcastComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
-  CurrentUser: any = null;
+  CurrentUser: UserExtended | null = null;
+
+  userRole: RoleEnum = RoleEnum.Unauthorized;
 
   richTextContent: string = '';
 
@@ -44,19 +47,26 @@ export class BroadcastComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((userForm) => {
-      if (userForm) {
-        this.CurrentUser = userForm.getRawValue();
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
+
+      if (this.CurrentUser === null) {
+        this.router.navigate(['/']);
+        return;
       }
+
+      this.userRole = this.CurrentUser?.Role || RoleEnum.Unauthorized;
     });
   }
 
-  CatagoryEnum = CatagoryEnum;
-  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
-    label: value,
-    value: key,
-  }));
-  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
+  categoryFilter: CategoryFilter = {
+    category: CategoryEnum.Unspecified,
+    subcategory: UnspecifiedEnum.Unspecified,
+  };
+
+  onCategoryChanged(filter: CategoryFilter): void {
+    this.categoryFilter = filter;
+  }
 
   hashtagInput: string = '';
 
@@ -121,7 +131,7 @@ export class BroadcastComponent implements OnInit {
       StreamUserID: this.CurrentUser.ID,
       StreamTitle: this.streamTitle,
       StreamBody: this.richTextContent,
-      StreamCategory: this.selectedCategory as CatagoryEnum,
+      StreamCategory: this.categoryFilter,
       StreamDate: this.today.toISOString(),
       StreamHashtags: this.parseHashtags(this.hashtagInput),
     };

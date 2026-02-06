@@ -34,6 +34,10 @@ const StreamSchema = new Schema({
     type: String, 
     required: true,
   },
+  StreamSubcategory: { 
+    type: String, 
+    required: true,
+  },
   StreamHashtags: {
     type: [String],
     required: true,

@@ -12,7 +12,7 @@ import { PostService } from '../../../service/postService/post.service';
 
 import { environment } from '../../../environments/environment';
 
-import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
+import { CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
 import { ThreadExtended } from '../../../types/threadTypes/thread.types';
 import { PostExtended } from '../../../types/postTypes/post.types';
 
@@ -43,8 +43,7 @@ export class ThreadComponent implements OnInit {
     ThreadPosts: [],
     ThreadDate: '',
     ThreadAccess: 0,
-    ThreadCategory: CatagoryEnum.Unspecified,
-    ThreadSubcategory: undefined,
+    ThreadCategory: { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified },
     ThreadHashtags: [],
     ThreadVisibility: true,
   };

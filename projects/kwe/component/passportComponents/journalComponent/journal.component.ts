@@ -1,10 +1,13 @@
-import { Component, OnInit, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { UserService } from '../../../service/userService/user.service';
 import { JournalService } from '../../../service/journalService/journal.service'
 import { JournalBannerService } from '../../../service/journalBannerService/journal.banner.service'
 
 import { environment } from '../../../environments/environment';
+
+import { UserExtended } from '../../../types/userTypes/user.types';
 
 @Component({
   selector: 'app-component-journal',
@@ -14,28 +17,26 @@ import { environment } from '../../../environments/environment';
 })
 export class JournalComponent implements OnInit {
 
-  CurrentUser: any = null;
+  CurrentUser: UserExtended | null = null;
 
-  readonly IMAGE_ASSETS = environment.endpoints.reds.public;
+  readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   constructor(
     private userService: UserService,
     private journalService: JournalService,
-    private journalBannerService: JournalBannerService
+    private journalBannerService: JournalBannerService,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
 
-    this.userService.currentUser$.subscribe((userForm) => {
-
-      if (userForm) {
-
-        this.CurrentUser = userForm.getRawValue();
-
+      if (this.CurrentUser === null) {
+        this.router.navigate(['/']);
+        return;
       }
-
     });
-
   }
 
   onUpdate() {
@@ -143,7 +144,7 @@ export class JournalComponent implements OnInit {
   }
 
   bannerFile: File | null = null;
-  bannerURL = this.IMAGE_ASSETS + '/camera.webp';
+  bannerURL = this.JBANNER_REPO + '/camera.webp';
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 

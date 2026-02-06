@@ -10,6 +10,6 @@ export interface PostExtended extends Post {
   PostAvatar: string;
 }
 
-export interface PostResponse {
+export interface PostsResponse {
   Posts: PostExtended[];
 }

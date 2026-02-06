@@ -74,41 +74,43 @@ export class BroadcastsComponent implements OnInit {
     this.hasMore = true;
 
     this.streamService.resetForFilters(key);
-    this.fetch(undefined, filters);
+    this.fetch(this.lastCursor, 'down', filters);
   }
 
   loadOlder(): void {
     if (this.isLoading || !this.hasMore) return;
-    this.fetch(this.lastCursor, undefined, 'down');
+    this.fetch(this.lastCursor, 'down', undefined);
   }
 
   loadNewer(): void {
     if (this.isLoading) return;
-    this.fetch(this.firstCursor, undefined, 'up');
+    this.fetch(this.lastCursor, 'up', undefined);
   }
 
   private fetch(
-    cursor?: string, 
-    filters?: Filter, 
-    direction?: 'up' | 'down'): void {
+    lastID?: string, 
+    direction?: 'up' | 'down', 
+    filter?: Filter): void {
     this.isLoading = true;
 
-    this.streamService.fetchChunk({
-      limit: this.limit,
-      cursor,
-      direction,
-      filters,
-    }).subscribe({
-      next: (hasMore) => {
-        this.hasMore = hasMore;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        console.error('Stream fetch failed:', err);
-        this.isLoading = false;
-        this.hasMore = false;
-      },
-    });
+    this.streamService
+      .fetchChunk({
+        limit: this.limit,
+        lastID,
+        direction,
+        filter,
+      })
+      .subscribe({
+        next: (hasMore) => {
+          this.hasMore = hasMore;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.error('Stream fetch failed:', err);
+          this.isLoading = false;
+          this.hasMore = false;
+        },
+      });
   }
 
   watchStream(streamID: string): void {

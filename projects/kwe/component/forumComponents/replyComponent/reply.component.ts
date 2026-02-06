@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, Output, Input, EventEmitter } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { UserService } from '../../../service/userService/user.service';
 import { PostService } from '../../../service/postService/post.service';
@@ -9,12 +9,13 @@ import { DocumentComponent } from '../../../component/utilityComponents/document
 
 import { environment } from '../../../environments/environment';
 
-import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
+import { UserExtended } from '../../../types/userTypes/user.types';
+import { CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
 import { ThreadExtended } from '../../../types/threadTypes/thread.types';
 
 @Component({
   selector: 'app-component-reply',
-  imports: [CommonModule, FormsModule, DocumentComponent],
+  imports: [CommonModule, DocumentComponent],
   templateUrl: './reply.component.html',
   styleUrl: './reply.component.scss',
 })
@@ -29,8 +30,10 @@ export class ReplyComponent implements OnInit {
     ThreadPosts: [],
     ThreadDate: '',
     ThreadAccess: 0,
-    ThreadCategory: CatagoryEnum.Unspecified,
-    ThreadSubcategory: undefined,
+    ThreadCategory: {
+      category: CategoryEnum.Unspecified,
+      subcategory: UnspecifiedEnum.Unspecified,
+    },
     ThreadHashtags: [],
     ThreadVisibility: true,
   };
@@ -42,27 +45,26 @@ export class ReplyComponent implements OnInit {
   constructor(
     private userService: UserService,
     private postService: PostService,
+    private router: Router,
   ) {}
 
-  CurrentUser: any = null;
+  CurrentUser: UserExtended | null = null;
+
+  @Output() closeReply = new EventEmitter<void>();
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((userForm) => {
-      if (userForm) {
-        this.CurrentUser = userForm.getRawValue();
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
 
-        if (!this.CurrentUser?.ID) {
-          this.closeReply.emit();
-
-          return;
-        }
+      if (this.CurrentUser === null) {
+        this.closeReply.emit();
+        this.router.navigate(['/']);
+        return;
       }
     });
   }
 
   today = new Date();
-
-  @Output() closeReply = new EventEmitter<void>();
 
   onSubmitReply(): void {
     if (!this.CurrentUser?.ID) {

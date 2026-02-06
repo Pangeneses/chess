@@ -5,17 +5,9 @@ import { map, tap, catchError } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
 
-import {
-  CatagoryEnum,
-  NewsEnum,
-  AcademiaEnum,
-  ScienceEnum,
-  ArtsEnum,
-  EntertainmentEnum,
-  RedDragonSociety,
-  HouseOfRedDragon,
-} from '../../types/enumTypes/enum.types';
-import { Article, ArticleExtended, ArticleResponse } from '../../types/articleTypes/article.types';
+import { Filter } from '../../types/filterTypes/filter.types';
+import { CategoryEnum, UnspecifiedEnum } from '../../types/enumTypes/enum.types';
+import { Article, ArticleExtended, ArticlesResponse } from '../../types/articleTypes/article.types';
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
@@ -72,18 +64,7 @@ export class ArticleService {
     ArticleTitle: a.ArticleTitle ?? '',
     ArticleBody: a.ArticleBody ?? '',
     ArticleDate: a.ArticleDate ?? new Date().toISOString(),
-    ArticleCategory: a.ArticleCategory ?? CatagoryEnum.Unspecified,
-    ArticleSubcategory:
-      a.ArticleSubcategory &&
-      (Object.values(NewsEnum).includes(a.ArticleSubcategory) ||
-        Object.values(AcademiaEnum).includes(a.ArticleSubcategory) ||
-        Object.values(ScienceEnum).includes(a.ArticleSubcategory) ||
-        Object.values(ArtsEnum).includes(a.ArticleSubcategory) ||
-        Object.values(EntertainmentEnum).includes(a.ArticleSubcategory) ||
-        Object.values(RedDragonSociety).includes(a.ArticleSubcategory) ||
-        Object.values(HouseOfRedDragon).includes(a.ArticleSubcategory))
-        ? a.ArticleSubcategory
-        : undefined,
+    ArticleCategory: a.ArticleCategory ?? { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified },,
     ArticleHashtags: Array.isArray(a.ArticleHashtags) ? a.ArticleHashtags : [],
     ArticleVisibility: true,
   });
@@ -118,56 +99,50 @@ export class ArticleService {
     limit: number;
     lastID?: string;
     direction?: 'up' | 'down';
-    FilterUserID?: string;
-    FilterCategory?: CatagoryEnum;
-    FilterSubcategory?:
-      | NewsEnum
-      | AcademiaEnum
-      | ScienceEnum
-      | ArtsEnum
-      | EntertainmentEnum
-      | RedDragonSociety
-      | HouseOfRedDragon;
-    FilterHashtags?: string[];
-    FilterFrom?: string;
-    FilterTo?: string;
+    filter?: Filter;
   }): Observable<boolean> {
     let params = new HttpParams().set('limit', options.limit.toString());
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
-    if (options.FilterUserID) params = params.set('ArticleUserID', options.FilterUserID);
+    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
 
-    if (options.FilterCategory && options.FilterCategory !== CatagoryEnum.Unspecified) {
-      params = params.set('ArticleCategory', options.FilterCategory.replace(/[\s_]/g, ''));
+    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
+      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
     }
 
-    if (options.FilterSubcategory) {
-      params = params.set('ArticleSubcategory', options.FilterSubcategory.replace(/[\s_]/g, ''));
+    if (
+      options.filter?.FilterCategory &&
+      options.filter?.FilterCategory.subcategory !== UnspecifiedEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterSubcategory',
+        options.filter.FilterCategory.subcategory.replace(/[\s_]/g, ''),
+      );
     }
 
-    options.FilterHashtags?.forEach(
-      (tag) => tag.trim() && (params = params.append('ArticleHashtags', tag.trim())),
+    options.filter?.FilterHashtag?.forEach(
+      (tag) => tag.trim() && (params = params.append('FilterHashtags', tag.trim())),
     );
 
-    if (options.FilterFrom) {
-      params = params.set('FilterFrom', new Date(options.FilterFrom).toISOString());
+    if (options.filter?.FilterFrom) {
+      params = params.set('FilterFrom', options.filter.FilterFrom);
     } else {
       const startOfDay = new Date();
       startOfDay.setHours(0, 0, 0, 0);
       params = params.set('FilterFrom', startOfDay.toISOString());
     }
 
-    if (options.FilterTo) {
-      params = params.set('FilterTo', new Date(options.FilterTo).toISOString());
+    if (options.filter?.FilterTo) {
+      params = params.set('FilterTo', options.filter.FilterTo);
     } else {
       const endOfDay = new Date();
       endOfDay.setHours(23, 59, 59, 999);
       params = params.set('FilterTo', endOfDay.toISOString());
     }
-
+    
     return this.http
-      .get<ArticleResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
+      .get<ArticlesResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
       .pipe(
         map((res) => res.Articles),
         map((arr) => arr.map(this.normalize)),

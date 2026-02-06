@@ -1,64 +1,51 @@
 <div class="shop-container">
+  <app-component-header class="shop-header"></app-component-header>
 
-    <app-component-header class="shop-header"></app-component-header>
+  <div class="shop-card">
+    <div class="shop-confirm">
+      <div class="shop-confirm-accept" (click)="submitShop()">
+        <img src="/icons/save.svg" alt="Save" />
+      </div>
 
-    <div class="shop-card">
-
-        <div class="shop-confirm">
-
-            <div class="shop-confirm-accept" (click)="submitShop()">
-                <img src="/icons/save.svg" alt="Save" />
-            </div>
-
-            <div class="shop-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
-                <img src="/icons/x.svg" alt="X" />
-            </div>
-
-        </div>
-
-        <div class="shop-journal-info">
-
-            <div class="shop-banner">
-
-                <img class="shop-image" src="{{bannerURL}}" alt="Shop Image" />
-
-            </div>
-
-            <div class="shop-details">
-
-                <div class="shop-details-journal">
-                    <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
-                    <p>Date: {{ today | date: 'longDate' }}</p>
-                </div>
-
-                <select class="shop-category" [(ngModel)]="selectedCategory">
-
-                    @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
-                    <option [value]="cat.value">
-                        {{ cat.label }}
-                    </option>
-                    }
-
-                </select>
-
-                <input type="text" class="shop-hashtags" [(ngModel)]="hashtagInput" placeholder="up to 5 #hashtags"
-                    (input)="onHashtagInput($event)" (keydown)="onHashtagKeyDown($event)" />
-            </div>
-
-        </div>
-
-        <div class="shop-content">
-
-            <textarea class="shop-title" placeholder="VIDEO TITLE" [(ngModel)]="shopTitle"></textarea>
-
-            <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
-            </app-component-document>
-
-
-        </div>
-
+      <div class="shop-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
+        <img src="/icons/x.svg" alt="X" />
+      </div>
     </div>
 
-    <app-component-footer class="shop-footer"></app-component-footer>
+    <div class="shop-journal-info">
+      <div class="shop-banner">
+        <img class="shop-image" src="{{ bannerURL }}" alt="Shop Image" />
+      </div>
 
+      <div class="shop-details">
+        <div class="shop-details-journal">
+          <p>Author: {{ CurrentUser.FirstName }} {{ CurrentUser.LastName }}</p>
+          <p>Date: {{ today | date: 'longDate' }}</p>
+        </div>
+
+        <app-component-category
+          class="shop-category"
+          (categoryChanged)="onCategoryChanged($event)"
+        ></app-component-category>
+
+        <input
+          type="text"
+          class="shop-hashtags"
+          [(ngModel)]="hashtagInput"
+          placeholder="up to 5 #hashtags"
+          (input)="onHashtagInput($event)"
+          (keydown)="onHashtagKeyDown($event)"
+        />
+      </div>
+    </div>
+
+    <div class="shop-content">
+      <textarea class="shop-title" placeholder="VIDEO TITLE" [(ngModel)]="shopTitle"></textarea>
+
+      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+      </app-component-document>
+    </div>
+  </div>
+
+  <app-component-footer class="shop-footer"></app-component-footer>
 </div>

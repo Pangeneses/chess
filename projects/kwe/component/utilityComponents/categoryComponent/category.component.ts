@@ -2,16 +2,18 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import {
-  CatagoryEnum,
+  CategoryEnum,
+  UnspecifiedEnum,
   NewsEnum,
   AcademiaEnum,
   ScienceEnum,
   ArtsEnum,
   EntertainmentEnum,
-  RedDragonSociety,
-  HouseOfRedDragon,
+  ShopEnum,
+  ReDS,
+  HoRD,
   SubcategoryEnum,
-  CategoryFilter,
+  CategoryFilter
 } from '../../../types/enumTypes/enum.types';
 
 @Component({
@@ -24,24 +26,25 @@ import {
 export class CategoryComponent {
   @Output() categoryChanged = new EventEmitter<CategoryFilter>();
 
-  CatagoryEnum = CatagoryEnum;
+  CategoryEnum = CategoryEnum;
 
-  categoryOptions = Object.values(CatagoryEnum).map((value) => ({
+  categoryOptions = Object.values(CategoryEnum).map((value) => ({
     label: value,
     value: value,
   }));
 
-  selectedCategory: CatagoryEnum = CatagoryEnum.Unspecified;
+  selectedCategory: CategoryEnum = CategoryEnum.Unspecified;
 
-  private readonly subcategoryMapping: Record<CatagoryEnum, any> = {
-    [CatagoryEnum.Unspecified]: null,
-    [CatagoryEnum.News]: NewsEnum,
-    [CatagoryEnum.Academia]: AcademiaEnum,
-    [CatagoryEnum.Science]: ScienceEnum,
-    [CatagoryEnum.Arts]: ArtsEnum,
-    [CatagoryEnum.Entertainment]: EntertainmentEnum,
-    [CatagoryEnum.RedDragonSociety]: RedDragonSociety,
-    [CatagoryEnum.HouseOfRedDragon]: HouseOfRedDragon,
+  private readonly subcategoryMapping: Record<CategoryEnum, any> = {
+    [CategoryEnum.Unspecified]: UnspecifiedEnum,
+    [CategoryEnum.News]: NewsEnum,
+    [CategoryEnum.Academia]: AcademiaEnum,
+    [CategoryEnum.Science]: ScienceEnum,
+    [CategoryEnum.Arts]: ArtsEnum,
+    [CategoryEnum.Entertainment]: EntertainmentEnum,
+    [CategoryEnum.Shop]: ShopEnum,
+    [CategoryEnum.ReDS]: ReDS,
+    [CategoryEnum.HoRD]: HoRD,
   };
 
   selectedSubcategory: SubcategoryEnum = NewsEnum.Unspecified;
@@ -59,11 +62,14 @@ export class CategoryComponent {
     }));
   }
 
-  categoryTrackFN(index: number, category: { label: string; value: CatagoryEnum }): string {
+  categoryTrackFN(index: number, category: { label: string; value: CategoryEnum }): string {
     return category.value;
   }
 
-  subcategoryTrackFN(index: number, subcategory: { label: string; value: SubcategoryEnum }): SubcategoryEnum {
+  subcategoryTrackFN(
+    index: number,
+    subcategory: { label: string; value: SubcategoryEnum },
+  ): SubcategoryEnum {
     return subcategory.value;
   }
 

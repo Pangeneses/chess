@@ -5,17 +5,9 @@ import { map, tap, catchError } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
 
-import {
-  CatagoryEnum,
-  NewsEnum,
-  AcademiaEnum,
-  ScienceEnum,
-  ArtsEnum,
-  EntertainmentEnum,
-  RedDragonSociety,
-  HouseOfRedDragon,
-} from '../../types/enumTypes/enum.types';
-import { Thread, ThreadExtended, ThreadResponse } from '../../types/threadTypes/thread.types';
+import { Filter } from '../../types/filterTypes/filter.types';
+import { CategoryEnum, UnspecifiedEnum } from '../../types/enumTypes/enum.types';
+import { Thread, ThreadExtended, ThreadsResponse } from '../../types/threadTypes/thread.types';
 
 @Injectable({ providedIn: 'root' })
 export class ThreadService {
@@ -73,18 +65,10 @@ export class ThreadService {
     ThreadPosts: Array.isArray(d.ThreadPosts) ? d.ThreadPosts : [],
     ThreadDate: d.ThreadDate ?? new Date().toISOString(),
     ThreadAccess: d.ThreadAccess ?? 0,
-    ThreadCategory: d.ThreadCategory ?? CatagoryEnum.Unspecified,
-    ThreadSubcategory:
-      d.ThreadSubcategory &&
-      (Object.values(NewsEnum).includes(d.ThreadSubcategory) ||
-        Object.values(AcademiaEnum).includes(d.ThreadSubcategory) ||
-        Object.values(ScienceEnum).includes(d.ThreadSubcategory) ||
-        Object.values(ArtsEnum).includes(d.ThreadSubcategory) ||
-        Object.values(EntertainmentEnum).includes(d.ThreadSubcategory) ||
-        Object.values(RedDragonSociety).includes(d.ThreadSubcategory) ||
-        Object.values(HouseOfRedDragon).includes(d.ThreadSubcategory))
-        ? d.ThreadSubcategory
-        : undefined,
+    ThreadCategory: d.ThreadCategory ?? {
+      category: CategoryEnum.Unspecified,
+      subcategory: UnspecifiedEnum.Unspecified,
+    },
     ThreadHashtags: Array.isArray(d.ThreadHashtags) ? d.ThreadHashtags : [],
     ThreadVisibility: true,
   });
@@ -115,57 +99,46 @@ export class ThreadService {
 
   /* ---------- chunk fetch ---------- */
 
-  fetchChunk(opts: {
+  fetchChunk(options: {
     limit: number;
-    cursor?: string;
+    lastID?: string;
     direction?: 'up' | 'down';
-    filters?: {
-      FilterUserID?: string;
-      FilterCategory?: CatagoryEnum;
-      FilterSubcategory?:
-        | NewsEnum
-        | AcademiaEnum
-        | ScienceEnum
-        | ArtsEnum
-        | EntertainmentEnum
-        | RedDragonSociety
-        | HouseOfRedDragon;
-      FilterHashtags?: string[];
-      FilterFrom?: string;
-      FilterTo?: string;
-    };
+    filter?: Filter;
   }): Observable<boolean> {
-    let params = new HttpParams().set('limit', opts.limit.toString());
+    let params = new HttpParams().set('limit', options.limit.toString());
 
-    if (opts.cursor) params = params.set('lastID', opts.cursor);
-    if (opts.direction) params = params.set('direction', opts.direction);
+    if (options.lastID) params = params.set('lastID', options.lastID);
+    if (options.direction) params = params.set('direction', options.direction);
+    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
 
-    const f = opts.filters ?? {};
-
-    if (f.FilterUserID) params = params.set('FilterUserID', f.FilterUserID);
-
-    if (f.FilterCategory && f.FilterCategory !== CatagoryEnum.Unspecified) {
-      params = params.set('FilterCategory', f.FilterCategory.replace(/[\s_]/g, ''));
+    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
+      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
     }
 
-    if (f.FilterSubcategory) {
-      params = params.set('FilterSubcategory', f.FilterSubcategory.replace(/[\s_]/g, ''));
+    if (
+      options.filter?.FilterCategory &&
+      options.filter?.FilterCategory.subcategory !== UnspecifiedEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterSubcategory',
+        options.filter.FilterCategory.subcategory.replace(/[\s_]/g, ''),
+      );
     }
 
-    f.FilterHashtags?.forEach(
+    options.filter?.FilterHashtag?.forEach(
       (tag) => tag.trim() && (params = params.append('FilterHashtags', tag.trim())),
     );
 
-    if (f.FilterFrom) {
-      params = params.set('FilterFrom', f.FilterFrom);
+    if (options.filter?.FilterFrom) {
+      params = params.set('FilterFrom', options.filter.FilterFrom);
     } else {
       const startOfDay = new Date();
       startOfDay.setHours(0, 0, 0, 0);
       params = params.set('FilterFrom', startOfDay.toISOString());
     }
 
-    if (f.FilterTo) {
-      params = params.set('FilterTo', f.FilterTo);
+    if (options.filter?.FilterTo) {
+      params = params.set('FilterTo', options.filter.FilterTo);
     } else {
       const endOfDay = new Date();
       endOfDay.setHours(23, 59, 59, 999);
@@ -173,7 +146,7 @@ export class ThreadService {
     }
 
     return this.http
-      .get<ThreadResponse>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
+      .get<ThreadsResponse>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
       .pipe(
         map((res) => res.Threads),
         map((arr) => arr.map(this.normalize)),

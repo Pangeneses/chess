@@ -4,7 +4,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { CategoryComponent } from '../../utilityComponents/categoryComponent/category.component'
+import { CategoryComponent } from '../../utilityComponents/categoryComponent/category.component';
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -13,12 +13,13 @@ import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
 
-import { RoleEnum,CategoryFilter } from '../../../types/enumTypes/enum.types';
+import { UserExtended } from '../../../types/userTypes/user.types';
+import { RoleEnum, CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-record',
   imports: [
-    CommonModule, 
+    CommonModule,
     CategoryComponent,
     DocumentComponent,
     HeaderComponent,
@@ -33,7 +34,9 @@ import { RoleEnum,CategoryFilter } from '../../../types/enumTypes/enum.types';
 export class RecordComponent implements OnInit {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
 
-  CurrentUser: any = null;
+  CurrentUser: UserExtended | null = null;
+
+  userRole: RoleEnum = RoleEnum.Unauthorized;
 
   richTextContent: string = '';
 
@@ -44,14 +47,23 @@ export class RecordComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((userForm) => {
-      if (userForm) {
-        this.CurrentUser = userForm.getRawValue();
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
+
+      if (this.CurrentUser === null) {
+        this.router.navigate(['/']);
+        return;
       }
+
+      this.userRole = this.CurrentUser?.Role || RoleEnum.Unauthorized;
     });
   }
 
+  categoryFilter: CategoryFilter = { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified };
 
+  onCategoryFilterChange(filter: CategoryFilter): void {
+    this.categoryFilter = filter;
+  }
 
   hashtagInput: string = '';
 
@@ -135,7 +147,7 @@ export class RecordComponent implements OnInit {
       VideoUserID: this.CurrentUser.ID,
       VideoTitle: this.videoTitle,
       VideoPlot: this.richTextContent,
-      VideoCategory: this.selectedCategory as CatagoryEnum,
+      VideoCategory: this.categoryFilter,
       VideoDate: this.today.toISOString(),
       VideoHashtags: this.parseHashtags(this.hashtagInput),
     };

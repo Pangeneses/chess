@@ -7,7 +7,7 @@ import {
   PassportForm,
 } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
-import { ResetAdmin } from './reset';
+import { Reset } from './reset';
 import { UserService } from '@kwe/service/userService/user.service';
 
 import { environment } from '@kwe/environments/environment.prod';
@@ -33,7 +33,7 @@ export class AppComponent implements AfterViewInit {
   private hasInitialized = false;
 
   constructor(
-    private resetAdmin: ResetAdmin,
+    private resetAdmin: Reset,
     private userService: UserService,
     private router: Router,
     private cdr: ChangeDetectorRef,

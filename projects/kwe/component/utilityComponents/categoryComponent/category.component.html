@@ -9,9 +9,16 @@
     }
   </select>
 
-  @if (selectedCategory !== CatagoryEnum.Unspecified && currentSubcategoryOptions.length > 0) {
-    <select class="category-drpdown" [(ngModel)]="selectedSubcategory" (change)="onSubcategoryChange()">
-      @for (subcategory of currentSubcategoryOptions; track subcategoryTrackFN($index, subcategory)) {
+  @if (selectedCategory !== CategoryEnum.Unspecified && currentSubcategoryOptions.length > 0) {
+    <select
+      class="category-drpdown"
+      [(ngModel)]="selectedSubcategory"
+      (change)="onSubcategoryChange()"
+    >
+      @for (
+        subcategory of currentSubcategoryOptions;
+        track subcategoryTrackFN($index, subcategory)
+      ) {
         <option [value]="subcategory.value">
           {{ subcategory.label }}
         </option>

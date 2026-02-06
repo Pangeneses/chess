@@ -13,13 +13,14 @@ import { JournalService } from '../../../service/journalService/journal.service'
 
 import { environment } from '../../../environments/environment';
 
+import { UserExtended } from '../../../types/userTypes/user.types';
 import { Journal } from '../../../types/journalTypes/journal.types';
-import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
+import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-compose',
   imports: [
-    CommonModule, 
+    CommonModule,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
@@ -33,7 +34,7 @@ import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 export class ComposeComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
-  CurrentUser: any = null;
+  CurrentUser: UserExtended | null = null;
 
   richTextContent: string = '';
 
@@ -49,32 +50,37 @@ export class ComposeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((userForm) => {
-      if (userForm) {
-        this.CurrentUser = userForm.getRawValue();
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
+
+      if (this.CurrentUser === null) {
+        this.router.navigate(['/']);
+        return;
       }
-    });
 
-    this.journalService.getJournalByUserID(this.CurrentUser.ID).subscribe({
-      next: (journal: Journal | null) => {
-        if (journal) {
-          this.userJournal = journal;
+      this.journalService.getJournalByUserID(this.CurrentUser.ID).subscribe({
+        next: (journal: Journal | null) => {
+          if (journal) {
+            this.userJournal = journal;
 
-          this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
-        }
-      },
-      error: (err) => {
-        console.error('Failed to fetch journal:', err);
-      },
+            this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
+          }
+        },
+        error: (err) => {
+          console.error('Failed to fetch journal:', err);
+        },
+      });
     });
   }
 
-  CatagoryEnum = CatagoryEnum;
-  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
-    label: value,
-    value: key,
-  }));
-  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
+  categoryFilter: CategoryFilter = {
+    category: CategoryEnum.Unspecified,
+    subcategory: UnspecifiedEnum.Unspecified,
+  };
+
+  onCategoryChanged(filter: CategoryFilter): void {
+    this.categoryFilter = filter;
+  }
 
   hashtagInput: string = '';
 
@@ -85,10 +91,8 @@ export class ComposeComponent implements OnInit {
   onHashtagInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value;
 
-    // Allow only letters, numbers, #, and spaces
     const cleaned = raw.replace(/[^#a-zA-Z0-9 ]/g, '');
 
-    // Normalize spacing and hashtags
     this.hashtagInput = cleaned
       .split(/\s+/)
       .filter(Boolean)
@@ -141,7 +145,7 @@ export class ComposeComponent implements OnInit {
       ArticleUserID: this.CurrentUser.ID,
       ArticleTitle: this.articleTitle,
       ArticleBody: this.richTextContent,
-      ArticleCategory: this.selectedCategory as CatagoryEnum,
+      ArticleCategory: this.categoryFilter,
       ArticleDate: this.today.toISOString(),
       ArticleHashtags: this.parseHashtags(this.hashtagInput),
     };

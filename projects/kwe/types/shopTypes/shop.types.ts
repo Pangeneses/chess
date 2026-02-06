@@ -1,13 +1,4 @@
-import {
-  CatagoryEnum,
-  NewsEnum,
-  AcademiaEnum,
-  ScienceEnum,
-  ArtsEnum,
-  EntertainmentEnum,
-  RedDragonSociety,
-  HouseOfRedDragon,
-} from '../enumTypes/enum.types';
+import { ShopEnum } from '../../types/enumTypes/enum.types';
 
 export interface Shop {
   ShopUserID: string;
@@ -17,15 +8,7 @@ export interface Shop {
   ShopAccess: number;
   ShopThumbnail?: string;
   ShopDuration?: number;
-  ShopCategory: CatagoryEnum;
-  ShopSubcategory?:
-    | NewsEnum
-    | AcademiaEnum
-    | ScienceEnum
-    | ArtsEnum
-    | EntertainmentEnum
-    | RedDragonSociety
-    | HouseOfRedDragon;
+  ShopCategory: ShopEnum;
   ShopHashtags: string[];
   ShopVisibility: boolean;
 }

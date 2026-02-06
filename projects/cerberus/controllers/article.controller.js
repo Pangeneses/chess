@@ -244,6 +244,10 @@ const updateArticleInternal = async (req, res) => {
       sanitizers.validateCategory(updates.ArticleCategory);
     }
 
+    if (updates.ArticleSubcategory) {
+      sanitizers.validateCategory(updates.ArticleSubcategory);
+    }
+
     if (updates.ArticleJournalBanner) {
       sanitizers.validateImageFilename(updates.ArticleJournalBanner);
     }
@@ -282,6 +286,7 @@ const updateArticleInternal = async (req, res) => {
         ...updated.toObject(),
         ArticleID: updated._id.toString(),
         ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ArticleCategory),
+        ArticleSubcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ArticleSubcategory),
         ArticleUsername: user?.Username,
         ArticleJournalDesc: journal?.JournalDesc,
         ArticleJournalBanner: journal?.JournalBanner,

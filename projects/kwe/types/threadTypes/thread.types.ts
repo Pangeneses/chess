@@ -1,13 +1,4 @@
-import {
-  CatagoryEnum,
-  NewsEnum,
-  AcademiaEnum,
-  ScienceEnum,
-  ArtsEnum,
-  EntertainmentEnum,
-  RedDragonSociety,
-  HouseOfRedDragon,
-} from '../enumTypes/enum.types';
+import { CategoryFilter } from '../../types/enumTypes/enum.types';
 
 export interface Thread {
   ThreadUserID: string;
@@ -16,15 +7,7 @@ export interface Thread {
   ThreadPosts: string[];
   ThreadDate: string;
   ThreadAccess: number;
-  ThreadCategory: CatagoryEnum;
-  ThreadSubcategory?:
-    | NewsEnum
-    | AcademiaEnum
-    | ScienceEnum
-    | ArtsEnum
-    | EntertainmentEnum
-    | RedDragonSociety
-    | HouseOfRedDragon;
+  ThreadCategory: CategoryFilter,
   ThreadHashtags: string[];
   ThreadVisibility: boolean;
 }
@@ -35,6 +18,6 @@ export interface ThreadExtended extends Thread {
   ThreadAvatar: string;
 }
 
-export interface ThreadResponse {
+export interface ThreadsResponse {
   Threads: ThreadExtended[];
 }

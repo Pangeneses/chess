@@ -15,6 +15,7 @@ const newStream = async (req, res) => {
       StreamTitle,
       StreamAccessTier,
       StreamCategory,
+      StreamSubcategory,
       StreamHashtags,
       StreamVisibility,
     } = req.body;
@@ -35,6 +36,9 @@ const newStream = async (req, res) => {
 
     const cleanedCategory = StreamCategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
+
+    const cleanedSubcategory = StreamSubcategory.replace(/[\s_]/g, '');
+    sanitizers.validateCategory(cleanedSubcategory);
         
     const StreamModel = getStreamModel(req.dbName);
 
@@ -43,6 +47,7 @@ const newStream = async (req, res) => {
       StreamTitle,
       StreamAccessTier,
       StreamCategory: cleanedCategory,
+      StreamSubcategory: cleanedSubcategory,
       StreamHashtags,
       StreamVisibility,
     }).save();
@@ -53,6 +58,7 @@ const newStream = async (req, res) => {
         ...stream.toObject(),
         StreamID: stream._id.toString(),
         StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamCategory),
+        StreamSubcategory: sanitizers.insertSpacesBetweenLowerUpper(stream.cleanedSubcategory),
         StreamUserTag: user.UserTag,
       },
     });
@@ -92,6 +98,7 @@ const getStream = async (req, res) => {
         ...stream,
         StreamID: stream._id.toString(),
         StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamCategory),
+        StreamSubcategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamSubcategory),
         StreamUserTag: user?.UserTag,
         StreamUserBio: user?.UserBio,
         StreamUserAvatar: user?.UserAvatar,
@@ -112,47 +119,56 @@ const getStreamChunk = async (req, res) => {
       limit,
       lastID,
       direction = 'down',
-      StreamUserID,
-      StreamCategory,
-      StreamHashtags,
-      StreamAccessTier,
-      StreamFrom,
-      StreamTo,
+      FilterUserID,
+      FilterCategory,
+      FilterSubcategory,
+      FilterHashtags,
+      FilterAccessTier,
+      FilterFrom,
+      FilterTo,
     } = req.query;
 
     const filter = {};
 
-    if (typeof StreamUserID === 'string' && mongoose.Types.ObjectId.isValid(StreamUserID)) {
-      filter.StreamUserID = new mongoose.Types.ObjectId(StreamUserID);
+    if (typeof FilterUserID === 'string' && mongoose.Types.ObjectId.isValid(FilterUserID)) {
+      filter.StreamUserID = new mongoose.Types.ObjectId(FilterUserID);
     }
 
     if (
-      typeof StreamCategory === 'string' &&
-      StreamCategory.trim() &&
-      StreamCategory !== 'Unspecified'
+      typeof FilterCategory === 'string' &&
+      FilterCategory.trim() &&
+      FilterCategory !== 'Unspecified'
     ) {
-      filter.StreamCategory = StreamCategory.replace(/[\s_]/g, '');
+      filter.StreamCategory = FilterCategory.replace(/[\s_]/g, '');
     }
 
-    if (typeof StreamHashtags === 'string') {
-      StreamHashtags = [StreamHashtags];
+    if (
+      typeof FilterSubcategory === 'string' &&
+      FilterSubcategory.trim() &&
+      FilterSubcategory !== 'Unspecified'
+    ) {
+      filter.StreamSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
     }
 
-    if (Array.isArray(StreamHashtags) && StreamHashtags.length) {
-      filter.StreamHashtags = { $in: StreamHashtags };
+    if (typeof FilterHashtags === 'string') {
+      FilterHashtags = [FilterHashtags];
     }
 
-    if (StreamAccessTier !== undefined) {
-      const tier = parseInt(StreamAccessTier);
+    if (Array.isArray(FilterHashtags) && FilterHashtags.length) {
+      filter.StreamHashtags = { $in: FilterHashtags };
+    }
+
+    if (FilterAccessTier !== undefined) {
+      const tier = parseInt(FilterAccessTier);
       if (!isNaN(tier) && tier >= 0 && tier <= 6) {
         filter.StreamAccessTier = tier;
       }
     }
 
-    if (StreamFrom && StreamTo) {
+    if (FilterFrom && FilterTo) {
       filter.StreamDate = {
-        $gte: new Date(StreamFrom),
-        $lte: new Date(StreamTo),
+        $gte: new Date(FilterFrom),
+        $lte: new Date(FilterTo),
       };
     }
 
@@ -185,6 +201,7 @@ const getStreamChunk = async (req, res) => {
         ...s,
         StreamID: s._id.toString(),
         StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(s.StreamCategory),
+        StreamSubcategory: sanitizers.insertSpacesBetweenLowerUpper(s.StreamSubcategory),
         StreamUserTag: userMap[s.StreamUserID.toString()]?.UserTag,
         StreamUserBio: userMap[s.StreamUserID.toString()]?.UserBio,
         StreamUserAvatar: userMap[s.StreamUserID.toString()]?.UserAvatar,
@@ -238,6 +255,7 @@ const updateStreamInternal = async (req, res) => {
         ...updated.toObject(),
         StreamID: updated._id.toString(),
         StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.StreamCategory),
+        StreamSubcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.StreamSubcategory),
         StreamUserTag: user?.UserTag,
         StreamUserBio: user?.UserBio,
         StreamUserAvatar: user?.UserAvatar,

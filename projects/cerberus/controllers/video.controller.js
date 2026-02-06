@@ -109,6 +109,7 @@ const getVideo = async (req, res) => {
         ...video,
         VideoID: video._id.toString(),
         VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
+        VideoSubcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
         VideoUserTag: user?.UserTag,
         VideoUserBio: user?.UserBio,
         VideoUserAvatar: user?.UserAvatar,
@@ -129,48 +130,48 @@ const getVideoChunk = async (req, res) => {
       limit,
       cursor,
       direction = 'down',
-      VideoUserID,
-      VideoCategory,
-      VideoSubcategory,  
-      VideoHashtags,
-      VideoAccessTier,
-      VideoFrom,
-      VideoTo,
+      FilterUserID,
+      FilterCategory,
+      FilterSubcategory,  
+      FilterHashtags,
+      FilterAccessTier,
+      FilterFrom,
+      FilterTo,
     } = req.query;
 
     const filter = {};
 
-    if (typeof VideoUserID === 'string' && mongoose.Types.ObjectId.isValid(VideoUserID)) {
-      filter.VideoUserID = new mongoose.Types.ObjectId(VideoUserID);
+    if (typeof FilterUserID === 'string' && mongoose.Types.ObjectId.isValid(FilterUserID)) {
+      filter.VideoUserID = new mongoose.Types.ObjectId(FilterUserID);
     }
 
-    if (typeof VideoCategory === 'string' && VideoCategory.trim() && VideoCategory !== 'Unspecified') {
-      filter.VideoCategory = VideoCategory.replace(/[\s_]/g, '');
+    if (typeof FilterCategory === 'string' && FilterCategory.trim() && FilterCategory !== 'Unspecified') {
+      filter.VideoCategory = FilterCategory.replace(/[\s_]/g, '');
     }
 
-    if (typeof VideoSubcategory === 'string' && VideoSubcategory.trim() && VideoSubcategory !== 'Unspecified') {
-      filter.VideoSubcategory = VideoSubcategory.replace(/[\s_]/g, '');
+    if (typeof FilterSubcategory === 'string' && FilterSubcategory.trim() && FilterSubcategory !== 'Unspecified') {
+      filter.VideoSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
     }
 
-    if (typeof VideoHashtags === 'string') {
-      VideoHashtags = VideoHashtags.split(',').map(tag => tag.trim());
+    if (typeof FilterHashtags === 'string') {
+      FilterHashtags = FilterHashtags.split(',').map(tag => tag.trim());
     }
 
-    if (Array.isArray(VideoHashtags) && VideoHashtags.length) {
-      filter.VideoHashtags = { $in: VideoHashtags };
+    if (Array.isArray(FilterHashtags) && FilterHashtags.length) {
+      filter.VideoHashtags = { $in: FilterHashtags };
     }
 
-    if (VideoAccessTier !== undefined) {
-      const tier = parseInt(VideoAccessTier);
+    if (FilterAccessTier !== undefined) {
+      const tier = parseInt(FilterAccessTier);
       if (!isNaN(tier) && tier >= 0 && tier <= 6) {
         filter.VideoAccessTier = tier;
       }
     }
 
-    if (VideoFrom && VideoTo) {
+    if (FilterFrom && FilterTo) {
       filter.VideoDate = {
-        $gte: new Date(VideoFrom),
-        $lte: new Date(VideoTo),
+        $gte: new Date(FilterFrom),
+        $lte: new Date(FilterTo),
       };
     }
 
@@ -242,6 +243,7 @@ const updateVideoInternal = async (req, res) => {
 
     if (updates.VideoSubcategory) {
       updates.VideoSubcategory = updates.VideoSubcategory.replace(/[\s_]/g, '');
+      sanitizers.validateCategory(updates.VideoSubcategory);
     }
 
     if (updates.VideoPath) {

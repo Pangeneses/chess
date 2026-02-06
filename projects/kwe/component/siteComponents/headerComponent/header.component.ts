@@ -1,5 +1,4 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { PassportComponent } from '../../passportComponents/passportComponent/passport.component';
@@ -8,6 +7,8 @@ import { UserService } from '../../../service/userService/user.service';
 import { PlatformService } from '../../../service/platformService/platform.service';
 
 import { environment } from '../../../environments/environment';
+
+import { UserExtended } from '../../../types/userTypes/user.types';
 
 @Component({
   selector: 'app-component-header',
@@ -18,7 +19,7 @@ import { environment } from '../../../environments/environment';
 export class HeaderComponent implements OnInit {
   readonly IMAGE_REPO: string = '';
 
-  userForm: FormGroup | null = null;
+  CurrentUser: UserExtended | null = null;
 
   usersName = '';
 
@@ -36,14 +37,12 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((userForm) => {
-      this.userForm = userForm;
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
 
-      if (userForm) {
-        this.usersName = userForm.get('Username')?.value || 'Guest';
-      } else {
-        this.usersName = '';
-        console.log('No user logged in');
+      if (this.CurrentUser === null) {
+        this.router.navigate(['/']);
+        return;
       }
     });
   }

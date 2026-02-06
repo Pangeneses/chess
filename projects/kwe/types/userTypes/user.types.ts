@@ -1,7 +1,6 @@
 import { RoleEnum } from '../enumTypes/enum.types';
 
 export interface User {
-  ID: string;
   Avatar: string;
   UserBio: string;
   Username: string;
@@ -19,8 +18,27 @@ export interface User {
   DateOfBirth: string;
   Password?: string;
   ReEnter?: string;
+}
+
+export interface UserExtended extends User {
+  ID: string;
   Role: RoleEnum;
   CreatedDate?: string;
   UpdatedDate?: string;
   token?: string;
+}
+
+export interface UsersResponse {
+  Users: User[];
+}
+
+export interface ListedUser {
+  ListedUserID: string;
+  ListedUsername: string;
+}
+
+export interface LoginResponse {
+  success: boolean;
+  user: UserExtended;
+  message?: string;
 }

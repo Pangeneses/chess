@@ -26,7 +26,6 @@ export class SellComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentShop: any | null = null;
-  AuthorPublic: any | null = null;
 
   loading = true;
   error: string | null = null;

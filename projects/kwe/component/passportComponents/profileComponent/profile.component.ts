@@ -17,6 +17,8 @@ import { PhoneComponent } from '../../utilityComponents/phoneComponent/phone.com
 
 import { environment } from '../../../environments/environment';
 
+import { UserExtended } from '../../../types/userTypes/user.types';
+
 @Component({
   selector: 'app-component-profile',
   imports: [CommonModule, ReactiveFormsModule, PhoneComponent],
@@ -26,9 +28,31 @@ import { environment } from '../../../environments/environment';
 export class ProfileComponent implements OnInit, AfterViewInit {
   form: FormGroup;
 
-  currentUser: FormGroup | null = null;
+  currentUser: UserExtended | null = null;
+
+  avatarFile: File | null = null;
+  avatarURL = environment.endpoints.auth.public + '/camera.webp';
+
+  @Output() notify = new EventEmitter<void>();
 
   @ViewChild(PhoneComponent) phone!: PhoneComponent;
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  userBioPlaceholder = 'User Bio';
+  usernamePlaceholder = 'Username';
+  firstNamePlaceholder = 'First Name';
+  lastNamePlaceholder = 'Last Name';
+  addressOnePlaceholder = 'Address One';
+  addressTwoPlaceholder = 'Address Two';
+  cityPlaceholder = 'City';
+  regionPlaceholder = 'Region';
+  postPlaceholder = 'Post';
+  countryPlaceholder = 'Country';
+  emailPlaceholder = 'EMail';
+  cellphonePlaceholder = 'Cellphone';
+  dateOfBirthPlaceholder = 'Date of Birth';
+  passwordPlaceholder = 'Password';
+  reenterPlaceholder = 'Re-Enter Password';
 
   constructor(
     private userService: UserService,
@@ -38,15 +62,8 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((importForm) => {
-      if (
-        !importForm ||
-        Object.keys(importForm.value || {}).length === 0 ||
-        importForm.get('Username')?.value === null ||
-        importForm.get('Username')?.value === ''
-      ) {
-        console.log('ℹ️ No current user detected — loading empty profile form.');
-
+    this.userService.currentUser$.subscribe((user) => {
+      if (!user || user?.Username === null || user?.Username === '') {
         this.currentUser = null;
         this.form = this.userService.formBuilder();
 
@@ -58,28 +75,28 @@ export class ProfileComponent implements OnInit, AfterViewInit {
         return;
       }
 
-      if (this.currentUser && this.currentUser === importForm) {
+      if (this.currentUser && this.currentUser === user) {
         console.log('⚠️ Duplicate importForm ignored.');
 
         return;
       }
 
-      this.currentUser = importForm;
-      this.form.patchValue(importForm.value);
+      this.currentUser = user;
+      this.form.patchValue(user);
 
-      if (importForm.get('Avatar')?.value !== '') {
-        this.avatarURL = `${environment.endpoints.auth.public}/${importForm.get('Avatar')?.value}`;
+      if (user?.Avatar !== '') {
+        this.avatarURL = `${environment.endpoints.auth.public}/${user?.Avatar}`;
       }
 
-      const dobValue = importForm.get('DateOfBirth')?.value;
+      const dobValue = user.DateOfBirth;
 
       if (dobValue) {
         const formattedDOB = dobValue.substring(0, 10);
         this.form.get('DateOfBirth')?.setValue(formattedDOB, { emitEvent: false });
       }
 
-      const rawPhone: string = importForm.get('Cellphone')?.value || '';
-      const region: string = importForm.get('CellphoneRegion')?.value || 'CA';
+      const rawPhone: string = user?.Cellphone || '';
+      const region: string = user?.CellphoneRegion || 'CA';
 
       if (rawPhone) {
         setTimeout(() => {
@@ -104,15 +121,15 @@ export class ProfileComponent implements OnInit, AfterViewInit {
     }, 100);
   }
 
-  avatarFile: File | null = null;
-  avatarURL = '../../assets/camera.webp';
-
-  @Output() notify = new EventEmitter<void>();
-
   private buildSendForm(): FormGroup {
     const sendForm = this.userService.formBuilder();
 
-    sendForm.patchValue(this.form.getRawValue());
+    if (this.currentUser) {
+      sendForm.patchValue(this.currentUser);
+    } else {
+      console.warn('⚠️ No current user — building form from current form values');
+      sendForm.patchValue(this.form.value);
+    }
 
     const phoneData = this.phone.getValue();
 
@@ -131,32 +148,30 @@ export class ProfileComponent implements OnInit, AfterViewInit {
     const sendForm = this.buildSendForm();
     const avatarBak = sendForm.get('Avatar')?.value;
 
-    const currentUser = this.userService.getCurrentUser();
-    const hasUser = !!currentUser?.get('ID')?.value;
-
-    const request$ = hasUser
-      ? this.userService.updateUser(sendForm, this.avatarFile)
-      : this.userService.createUser(sendForm, this.avatarFile);
+    const request$ = this.currentUser
+      ? this.userService.updateUser(sendForm.value, this.avatarFile)
+      : this.userService.createUser(sendForm.value, this.avatarFile);
 
     if (!request$) return;
 
     request$.subscribe({
       next: (res) => {
-        console.log(`✅ ${hasUser ? 'Update' : 'Create'} user success`, res);
+        console.log(`✅ ${this.currentUser ? 'Update' : 'Create'} user success`, res);
 
-        if (hasUser && this.avatarFile) {
+        if (this.currentUser && this.avatarFile) {
           this.avatarService.deleteImageFileFromServer(avatarBak).subscribe({
             next: (res) => console.log('✅ Old avatar deleted', res),
             error: (err) => console.error('❌ Delete old avatar error', err),
           });
         }
 
-        this.userService.setCurrentUser(this.userService.toForm(res.user));
+        this.currentUser = res.user;
+        this.userService.setCurrentUser(res.user);
 
         this.notify.emit();
       },
       error: (err) => {
-        console.error(`❌ ${hasUser ? 'PUT' : 'POST'} error`, err);
+        console.error(`❌ ${this.currentUser ? 'PUT' : 'POST'} error`, err);
       },
     });
   }
@@ -164,8 +179,6 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   onDelete() {
     this.notify.emit();
   }
-
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   onFileSelectTriggered(): void {
     this.fileInput.nativeElement.click();
@@ -206,22 +219,6 @@ export class ProfileComponent implements OnInit, AfterViewInit {
       }
     }
   }
-
-  userBioPlaceholder = 'User Bio';
-  usernamePlaceholder = 'Username';
-  firstNamePlaceholder = 'First Name';
-  lastNamePlaceholder = 'Last Name';
-  addressOnePlaceholder = 'Address One';
-  addressTwoPlaceholder = 'Address Two';
-  cityPlaceholder = 'City';
-  regionPlaceholder = 'Region';
-  postPlaceholder = 'Post';
-  countryPlaceholder = 'Country';
-  emailPlaceholder = 'EMail';
-  cellphonePlaceholder = 'Cellphone';
-  dateOfBirthPlaceholder = 'Date of Birth';
-  passwordPlaceholder = 'Password';
-  reenterPlaceholder = 'Re-Enter Password';
 
   onUserBioBlur(): void {
     this.handleBlur('UserBio', 'userBioPlaceholder', { pattern: 'Must follow standard pattern.' });

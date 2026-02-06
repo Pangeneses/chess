@@ -14,7 +14,7 @@
 
     <div class="record-creator-tab">
       <div class="record-preview" (click)="onFileSelectTriggered()">
-        <img class="record-video" src="{{ videoURL }}" alt="Video Image"/>
+        <img class="record-video" src="{{ videoURL }}" alt="Video Image" />
       </div>
       <input
         type="file"
@@ -31,7 +31,10 @@
           <p>About: {{ CurrentUser.UserBio }}</p>
         </div>
 
-        <app-component-category class="record-category" (categoryChanged)="onCategoryFilterChange($event)"></app-component-category>
+        <app-component-category
+          class="record-category"
+          (categoryChanged)="onCategoryFilterChange($event)"
+        ></app-component-category>
 
         <input
           type="text"

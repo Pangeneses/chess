@@ -1,13 +1,4 @@
-import {
-  CatagoryEnum,
-  NewsEnum,
-  AcademiaEnum,
-  ScienceEnum,
-  ArtsEnum,
-  EntertainmentEnum,
-  RedDragonSociety,
-  HouseOfRedDragon,
-} from '../enumTypes/enum.types';
+import { CategoryFilter } from '../../types/enumTypes/enum.types';
 
 export interface Video {
   VideoUserID: string;
@@ -17,15 +8,7 @@ export interface Video {
   VideoAccess: number;
   VideoThumbnail?: string;
   VideoDuration?: number;
-  VideoCategory: CatagoryEnum;
-  VideoSubcategory?:
-    | NewsEnum
-    | AcademiaEnum
-    | ScienceEnum
-    | ArtsEnum
-    | EntertainmentEnum
-    | RedDragonSociety
-    | HouseOfRedDragon;
+  VideoCategory: CategoryFilter;
   VideoHashtags: string[];
   VideoVisibility: boolean;
 }

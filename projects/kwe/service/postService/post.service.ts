@@ -7,7 +7,7 @@ import { io, Socket } from 'socket.io-client';
 
 import { environment } from '../../environments/environment';
 
-import { Post, PostExtended, PostResponse } from '../../types/postTypes/post.types';
+import { Post, PostExtended, PostsResponse } from '../../types/postTypes/post.types';
 
 @Injectable({ providedIn: 'root' })
 export class PostService {
@@ -106,9 +106,9 @@ export class PostService {
     });
 
     return this.http
-      .get<PostResponse>(`${this.endpoints.cerberus.baseV1}/post/batch`, { params })
+      .get<PostsResponse>(`${this.endpoints.cerberus.baseV1}/post/batch`, { params })
       .pipe(
-        map((res: PostResponse) => {
+        map((res: PostsResponse) => {
           const posts = res?.Posts;
           if (!Array.isArray(posts)) throw new Error('Invalid post payload');
 
@@ -165,7 +165,7 @@ export class PostService {
     return this.http.get(`${this.endpoints.cerberus.baseV1}/post/${id}`);
   }
 
-  newPost(post: PostExtended): Observable<any> {
+  newPost(post: Post): Observable<any> {
     return this.http.post(`${this.endpoints.cerberus.baseV1}/post`, post);
   }
 }

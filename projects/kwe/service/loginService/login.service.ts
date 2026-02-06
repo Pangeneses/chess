@@ -7,7 +7,7 @@ import { UserService } from '../userService/user.service';
 import { environment } from '../../environments/environment';
 
 import { AuthError, AuthErrorCode } from '../../types/authTypes/auth.types';
-import { LoginResponse } from '../../types/loginTypes/login.types';
+import { LoginResponse } from '../../types/userTypes/user.types'
 
 @Injectable({ providedIn: 'root' })
 export class LoginUserService {
@@ -39,8 +39,7 @@ export class LoginUserService {
             throw this.createAuthError('INVALID_USER_DATA', 'Invalid user data received');
           }
 
-          const form = this.userService.toForm(res.user);
-          this.userService.setCurrentUser(form);
+          this.userService.setCurrentUser(res.user);
         }),
 
         map(() => true),

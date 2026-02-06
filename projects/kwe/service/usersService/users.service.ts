@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 
-import { Login } from '../../types/loginTypes/login.types'
+import { ListedUser } from '../../types/userTypes/user.types';
 
 import { environment } from '../../environments/environment';
 
@@ -14,8 +14,8 @@ export class UsersService {
   readonly endpoints = environment.endpoints;
   private readonly STORAGE_KEY = 'currentUsers';
 
-  private usersSubject = new BehaviorSubject<Login[]>([]);
-  public readonly currentLogins$ = this.usersSubject.asObservable();
+  private usersSubject = new BehaviorSubject<ListedUser[]>([]);
+  public readonly currentListedUsers$ = this.usersSubject.asObservable();
 
   private activeContextKey = '';
 
@@ -39,13 +39,13 @@ export class UsersService {
     }
   }
 
-  private persist(list: Login[]): void {
+  private persist(list: ListedUser[]): void {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
   }
 
   /* ---------- state ---------- */
 
-  getCurrentUsers(): Login[] {
+  getCurrentUsers(): ListedUser[] {
     return this.usersSubject.value;
   }
 
@@ -65,15 +65,15 @@ export class UsersService {
 
   /* ---------- dedupe merge ---------- */
 
-  private mergeLogins(incoming: Login[]): void {
-    const map = new Map<string, Login>();
+  private mergeListedUsers(incoming: ListedUser[]): void {
+    const map = new Map<string, ListedUser>();
 
     this.usersSubject.value.forEach(u =>
-      map.set(u.LoginUserID, u)
+      map.set(u.ListedUserID, u)
     );
 
     incoming.forEach(u =>
-      map.set(u.LoginUserID, u)
+      map.set(u.ListedUserID, u)
     );
 
     const merged = Array.from(map.values());
@@ -87,7 +87,7 @@ export class UsersService {
     regex: string,
     cursor: string | null,
     direction: 'up' | 'down'
-  ): Observable<Login[]> {
+  ): Observable<ListedUser[]> {
 
     const params = new HttpParams()
       .set('regex', regex)
@@ -95,9 +95,9 @@ export class UsersService {
       .set('dir', direction);
 
     return this.http
-      .get<Login[]>(`${this.endpoints.auth.baseV1}/users/search`, { params })
+      .get<ListedUser[]>(`${this.endpoints.auth.baseV1}/users/search`, { params })
       .pipe(
-        tap(users => this.mergeLogins(users))
+        tap(users => this.mergeListedUsers(users))
       );
   }
 }

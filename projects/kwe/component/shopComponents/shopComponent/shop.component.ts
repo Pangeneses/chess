@@ -12,12 +12,13 @@ import { ShopService } from '../../../service/shopService/shop.service';
 
 import { environment } from '../../../environments/environment';
 
-import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
+import { UserExtended } from '../../../types/userTypes/user.types';
+import { RoleEnum, CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-shop',
   imports: [
-    CommonModule, 
+    CommonModule,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
@@ -31,7 +32,9 @@ import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 export class ShopComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
-  CurrentUser: any = null;
+  CurrentUser: UserExtended | null = null;
+
+  userRole: RoleEnum = RoleEnum.Unauthorized;
 
   richTextContent: string = '';
 
@@ -44,25 +47,28 @@ export class ShopComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((userForm) => {
-      if (userForm) {
-        this.CurrentUser = userForm.getRawValue();
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
+
+      if (this.CurrentUser === null) {
+        this.router.navigate(['/']);
+        return;
       }
+
+      this.userRole = this.CurrentUser?.Role || RoleEnum.Unauthorized;
     });
   }
 
-  CatagoryEnum = CatagoryEnum;
-  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
-    label: value,
-    value: key,
-  }));
-  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
+  categoryFilter: CategoryFilter = {
+    category: CategoryEnum.Unspecified,
+    subcategory: UnspecifiedEnum.Unspecified,
+  };
+
+  onCategoryChanged(filter: CategoryFilter): void {
+    this.categoryFilter = filter;
+  }
 
   hashtagInput: string = '';
-
-  CategoryTrackFN(index: number, category: { label: string; value: string }): string {
-    return category.value;
-  }
 
   onHashtagInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value;
@@ -121,7 +127,7 @@ export class ShopComponent implements OnInit {
       ShopUserID: this.CurrentUser.ID,
       ShopTitle: this.shopTitle,
       ShopBody: this.richTextContent,
-      ShopCategory: this.selectedCategory as CatagoryEnum,
+      ShopCategory: this.categoryFilter,
       ShopDate: this.today.toISOString(),
       ShopHashtags: this.parseHashtags(this.hashtagInput),
     };

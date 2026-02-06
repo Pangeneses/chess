@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
 import { UsersService } from '../../../service/usersService/users.service';
-import { Login } from '../../../types/loginTypes/login.types'
+import { ListedUser } from '../../../types/userTypes/user.types';
 
 @Component({
   selector: 'app-component-users',
@@ -16,7 +16,7 @@ export class UsersComponent implements OnDestroy {
   @Output() userSelected = new EventEmitter<string>();
 
   userRegex = '';
-  users: Login[] = [];
+  users: ListedUser[] = [];
 
   private scrollCursor: string | null = null;
   private fetching = false;
@@ -27,12 +27,9 @@ export class UsersComponent implements OnDestroy {
   private sub: Subscription;
 
   constructor(private usersService: UsersService) {
-
-    // single source of truth
-    this.sub = this.usersService.currentLogins$.subscribe(list => {
+    this.sub = this.usersService.currentListedUsers$.subscribe(list => {
       this.users = list;
     });
-
   }
 
   ngOnDestroy(): void {
@@ -41,8 +38,8 @@ export class UsersComponent implements OnDestroy {
 
   /* ---------- tracking ---------- */
 
-  trackUserFn(_: number, user: Login): string {
-    return user.LoginUserID;
+  trackUserFn(_: number, user: ListedUser): string {
+    return user.ListedUserID;
   }
 
   /* ---------- search ---------- */
@@ -71,7 +68,7 @@ export class UsersComponent implements OnDestroy {
 
           if (users.length) {
             // cursor always moves forward in fetch direction
-            this.scrollCursor = users[users.length - 1].LoginUserID;
+            this.scrollCursor = users[users.length - 1].ListedUserID;
           }
 
           this.fetching = false;

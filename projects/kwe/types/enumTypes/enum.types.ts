@@ -10,19 +10,20 @@ export enum RoleEnum {
   Baphomet = 'Baphomet',
 }
 
-export enum CatagoryEnum {
+export enum CategoryEnum {
   Unspecified = 'Unspecified',
   News = 'News',
   Academia = 'Academia',
   Science = 'Science',
   Arts = 'Arts',
   Entertainment = 'Entertainment',
-  RedDragonSociety = 'Red Dragon Society',
-  HouseOfRedDragon = 'House of Red Dragon',
+  Shop = 'Shop',
+  ReDS = 'Red Dragon Society',
+  HoRD = 'House of Red Dragon',
 }
 
 export enum UnspecifiedEnum {
-  Unspecified = 'Unspecified'
+  Unspecified = 'Unspecified',
 }
 
 export enum NewsEnum {
@@ -82,25 +83,38 @@ export enum EntertainmentEnum {
   Cooking = 'Cooking',
 }
 
-export enum RedDragonSociety {
+export enum ShopEnum {
+  Unspecified = 'Unspecified',
+  Fashion = 'Fashion',
+  Fragrance = 'Fragrance',
+  Cosmetics = 'Cosmetics',
+  Couture = 'Couture',
+  Furniture = 'Furniture',
+  LiveEvents = 'Live Events',
+  Software = 'Software',
+  HoRD = 'House of Red Dragon',
+}
+
+export enum ReDS {
   Unspecified = 'Unspecified',
 }
 
-export enum HouseOfRedDragon {
+export enum HoRD {
   Unspecified = 'Unspecified',
 }
 
-export type SubcategoryEnum = 
+export type SubcategoryEnum =
   | UnspecifiedEnum
-  | NewsEnum 
-  | AcademiaEnum 
-  | ScienceEnum 
-  | ArtsEnum 
-  | EntertainmentEnum 
-  | RedDragonSociety 
-  | HouseOfRedDragon;
+  | NewsEnum
+  | AcademiaEnum
+  | ScienceEnum
+  | ArtsEnum
+  | EntertainmentEnum
+  | ShopEnum
+  | ReDS
+  | HoRD;
 
 export type CategoryFilter = {
-  category: CatagoryEnum;
+  category: CategoryEnum;
   subcategory: SubcategoryEnum;
 };

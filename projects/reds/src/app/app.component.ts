@@ -2,9 +2,12 @@ import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { PassportComponent, PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
+import {
+  PassportComponent,
+  PassportForm,
+} from '@kwe/component/passportComponents/passportComponent/passport.component';
 
-import { ResetReDS } from './reset';
+import { Reset } from './reset';
 import { UserService } from '@kwe/service/userService/user.service';
 
 import { environment } from '@kwe/environments/environment.prod';
@@ -16,7 +19,6 @@ import { environment } from '@kwe/environments/environment.prod';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements AfterViewInit {
-  
   IMAGE_REPO = environment.endpoints.reds.public;
 
   PassportForm = PassportForm;
@@ -31,7 +33,7 @@ export class AppComponent implements AfterViewInit {
   private hasInitialized = false;
 
   constructor(
-    private resetReDS: ResetReDS,
+    private resetReDS: Reset,
     private userService: UserService,
     private router: Router,
     private cdr: ChangeDetectorRef,

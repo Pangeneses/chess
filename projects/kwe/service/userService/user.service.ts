@@ -10,8 +10,8 @@ import {
 } from '@angular/forms';
 
 import { AvatarService } from '../avatarService/avatar.service';
-
 import { environment } from '../../environments/environment';
+import { User, UserExtended } from '@kwe/types/userTypes/user.types';
 
 @Injectable({
   providedIn: 'root',
@@ -19,9 +19,8 @@ import { environment } from '../../environments/environment';
 export class UserService {
   readonly endpoints = environment.endpoints;
 
-  private currentUserSubject = new BehaviorSubject<FormGroup | null>(null);
-
-  public currentUser$: Observable<FormGroup | null> = this.currentUserSubject.asObservable();
+  private currentUserSubject = new BehaviorSubject<UserExtended | null>(null);
+  public currentUser$: Observable<UserExtended | null> = this.currentUserSubject.asObservable();
 
   constructor(
     private http: HttpClient,
@@ -30,13 +29,8 @@ export class UserService {
     const savedUser = localStorage.getItem('currentUser');
 
     if (savedUser) {
-      const data = JSON.parse(savedUser);
-
-      const userForm = this.formBuilder();
-
-      userForm.patchValue(data);
-
-      this.currentUserSubject.next(userForm);
+      const user: UserExtended = JSON.parse(savedUser);
+      this.currentUserSubject.next(user);
     }
   }
 
@@ -128,46 +122,35 @@ export class UserService {
       Cellphone: [user.Cellphone],
       CellphoneRegion: [user.CellphoneRegion],
       DateOfBirth: [user.DateOfBirth],
-      Role: [user.Role],
     });
   }
 
-  setCurrentUser(userForm: FormGroup | null): void {
-    if (userForm === null) {
+  setCurrentUser(user: UserExtended | null): void {
+    if (user === null) {
       localStorage.removeItem('currentUser');
-
       this.currentUserSubject.next(null);
-
       return;
     }
 
-    localStorage.setItem('currentUser', JSON.stringify(userForm.getRawValue()));
-
-    this.currentUserSubject.next(userForm);
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    this.currentUserSubject.next(user);
   }
 
-  clearCurrentUser() {
+  clearCurrentUser(): void {
     localStorage.removeItem('currentUser');
-
     this.currentUserSubject.next(null);
   }
 
-  getCurrentUser(): FormGroup | null {
+  getCurrentUser(): UserExtended | null {
     return this.currentUserSubject.value;
   }
 
-  createUser(form: FormGroup, avatarFile: File | null): Observable<any> | null {
-    if (!form.dirty && !avatarFile) {
-      console.warn('No changes to update');
-      return null;
-    }
+  createUser(user: User, avatarFile: File | null): Observable<any> | null {
+    if (!this.isValid(user)) return null;
+    if (!this.isValidAuth(user)) return null;
 
-    if (!this.isValid(form)) return null;
-
-    if (!this.isValidAuth(form)) return null;
-
-    const formData = form.getRawValue();
-    delete formData.ID;
+    const payload = { ...user };
+    delete (payload as any).ID;
 
     if (avatarFile) {
       const maxSize = 1048576; // 1 MB
@@ -180,23 +163,19 @@ export class UserService {
       return this.avatarService.sendImageFileToServer(avatarFile).pipe(
         switchMap((res: any) => {
           const uploadedFilename = res.file.filename;
-
-          form.get('Avatar')?.setValue(uploadedFilename);
-          const payload = form.getRawValue();
-          delete payload.ID;
-
+          payload.Avatar = uploadedFilename;
           return this.http.post<any>(`${this.endpoints.auth.baseV1}/users`, payload);
         }),
       );
     }
 
-    return this.http.post<any>(`${this.endpoints.auth.baseV1}/users`, formData);
+    return this.http.post<any>(`${this.endpoints.auth.baseV1}/users`, payload);
   }
 
-  updateUser(form: FormGroup, avatarFile: File | null): Observable<any> | null {
-    if (!this.isValid(form)) return null;
+  updateUser(user: UserExtended, avatarFile: File | null): Observable<any> | null {
+    if (!this.isValid(user)) return null;
 
-    const sendUpdate = (payload: any, ID: string) => {
+    const sendUpdate = (payload: Partial<User>, ID: string) => {
       if (
         !payload.Password ||
         payload.Password.trim() === '' ||
@@ -213,26 +192,23 @@ export class UserService {
     if (avatarFile) {
       const maxSize = 1048576;
 
-      if (avatarFile?.size > maxSize) {
+      if (avatarFile.size > maxSize) {
         alert('Avatar file size is too large! Max size is 1MB.');
-
         return null;
       }
 
       return this.avatarService.sendImageFileToServer(avatarFile).pipe(
         switchMap((res: any) => {
           const uploadedFilename = res.file.filename;
-
-          form.get('Avatar')?.setValue(uploadedFilename);
-
-          const { ID, ...payload } = form.getRawValue();
-
+          const { ID, Role, CreatedDate, UpdatedDate, token, ...payload } = {
+            ...user,
+            Avatar: uploadedFilename,
+          };
           return sendUpdate(payload, ID);
         }),
       );
     } else {
-      const { ID, ...payload } = form.getRawValue();
-
+      const { ID, Role, CreatedDate, UpdatedDate, token, ...payload } = user;
       return sendUpdate(payload, ID);
     }
   }
@@ -241,126 +217,125 @@ export class UserService {
     return this.http.get<any>(`${this.endpoints.auth.baseV1}/users/public/${userID}`);
   }
 
-  isDirty(validateThis: FormGroup): Boolean {
-    if (!validateThis.dirty) {
-      alert('Username, First Name, Last Name, EMail, and Password required.');
-
-      return false;
-    }
-
-    if (!validateThis.get('Username')?.dirty) {
-      alert('Username, First Name, Last Name, EMail, and Password required.');
-
-      return false;
-    } else if (!validateThis.get('FirstName')?.dirty) {
-      alert('Username, First Name, Last Name, EMail, and Password required.');
-
-      return false;
-    } else if (!validateThis.get('LastName')?.dirty) {
-      alert('Username, First Name, Last Name, EMail, and Password required.');
-
-      return false;
-    } else if (!validateThis.get('EMail')?.dirty) {
-      alert('Username, First Name, Last Name, EMail, and Password required.');
-
-      return false;
-    }
-
-    return true;
-  }
-
-  isValid(validateThis: FormGroup): Boolean {
-    if (!validateThis.get('Username')?.valid) {
-      alert('Username is invalid.');
-
-      return false;
-    } else if (!validateThis.get('FirstName')?.valid) {
-      alert('First Name is invalid.');
-
-      return false;
-    } else if (!validateThis.get('LastName')?.valid) {
-      alert('Last Name is invalid.');
-
-      return false;
-    } else if (!validateThis.get('AddressOne')?.valid) {
-      alert('Address One is invalid.');
-
-      return false;
-    } else if (!validateThis.get('AddressTwo')?.valid) {
-      alert('AddressTwo is invalid.');
-
-      return false;
-    } else if (!validateThis.get('City')?.valid) {
-      alert('City is invalid.');
-
-      return false;
-    } else if (!validateThis.get('Region')?.valid) {
-      alert('Region is invalid.');
-
-      return false;
-    } else if (!validateThis.get('Post')?.valid) {
-      alert('Post is invalid.');
-
-      return false;
-    } else if (!validateThis.get('Country')?.valid) {
-      alert('Country is invalid.');
-
-      return false;
-    } else if (!validateThis.get('EMail')?.valid) {
-      alert('EMail is invalid.');
-
-      return false;
-    } else if (!validateThis.get('Cellphone')?.valid) {
-      alert('Cellphone is invalid.');
-
-      return false;
-    } else if (!validateThis.get('CellphoneRegion')?.valid) {
-      alert('CellphoneRegion is invalid.');
-
-      return false;
-    } else if (!validateThis.get('DateOfBirth')?.valid) {
-      alert('Date Of Birth is invalid.');
-
-      return false;
-    } else if (!validateThis.get('UserBio')?.valid) {
-      alert('You re-entered your password wrong.');
-
-      return false;
-    }
-
-    return true;
-  }
-
-  isValidAuth(validateThis: FormGroup): Boolean {
-    if (!validateThis.get('Password')?.value) {
-      alert('Username, First Name, Last Name, EMail, and Password required.');
-
-      return false;
-    } else if (!validateThis.get('ReEnter')?.value) {
-      alert('Username, First Name, Last Name, EMail, and Password required.');
-
-      return false;
-    }
-
-    if (!validateThis.get('Password')?.valid) {
-      alert('Password is invalid.');
-
-      return false;
-    } else if (!validateThis.get('ReEnter')?.valid) {
-      alert('You re-entered your password wrong.');
-
-      return false;
-    }
-
+  isValid(user: User): boolean {
     if (
-      validateThis.get('ReEnter')?.getRawValue() !== validateThis.get('Password')?.getRawValue()
+      !user.Username ||
+      !this.validatePattern(user.Username, /^[a-zA-Z0-9]+$/) ||
+      user.Username.length < 8
     ) {
-      alert('Passwords must match.');
+      alert('Username is invalid. Must be alphanumeric and at least 8 characters.');
+      return false;
+    }
 
+    if (!user.FirstName || !this.validatePattern(user.FirstName, /^[a-zA-Z-]+$/)) {
+      alert('First Name is invalid. Only letters and hyphens allowed.');
+      return false;
+    }
+
+    if (!user.LastName || !this.validatePattern(user.LastName, /^[a-zA-Z-]+$/)) {
+      alert('Last Name is invalid. Only letters and hyphens allowed.');
+      return false;
+    }
+
+    if (user.AddressOne && !this.validatePattern(user.AddressOne, /^[a-zA-Z0-9-. ]+$/)) {
+      alert('Address One is invalid.');
+      return false;
+    }
+
+    if (user.AddressTwo && !this.validatePattern(user.AddressTwo, /^[a-zA-Z0-9-. ]+$/)) {
+      alert('Address Two is invalid.');
+      return false;
+    }
+
+    if (user.City && !this.validatePattern(user.City, /^[a-zA-Z- ]+$/)) {
+      alert('City is invalid.');
+      return false;
+    }
+
+    if (user.Region && !this.validatePattern(user.Region, /^[a-zA-Z- ]+$/)) {
+      alert('Region is invalid.');
+      return false;
+    }
+
+    if (user.Post && !this.validatePattern(user.Post, /^[a-zA-Z0-9 ]+$/)) {
+      alert('Postal code is invalid.');
+      return false;
+    }
+
+    if (user.Country && !this.validatePattern(user.Country, /^[a-zA-Z ]+$/)) {
+      alert('Country is invalid.');
+      return false;
+    }
+
+    if (!user.EMail || !this.validateEmail(user.EMail)) {
+      alert('Email is invalid.');
+      return false;
+    }
+
+    if (user.Cellphone && !this.validatePattern(user.Cellphone, /^\+[0-9]{7,15}$/)) {
+      alert('Cellphone is invalid. Must start with + and be 7-15 digits.');
+      return false;
+    }
+
+    if (user.CellphoneRegion && !this.validatePattern(user.CellphoneRegion, /^[A-Z]{2}$/)) {
+      alert('Cellphone region is invalid. Must be 2 uppercase letters.');
+      return false;
+    }
+
+    if (user.DateOfBirth && !this.validateDate(user.DateOfBirth)) {
+      alert('Date of Birth is invalid. Format: YYYY-MM-DD');
+      return false;
+    }
+
+    if (user.UserBio && !this.validatePattern(user.UserBio, /^[a-zA-Z0-9 .,!?'"()&%:;_\-\n\r]+$/)) {
+      alert('User bio contains invalid characters.');
       return false;
     }
 
     return true;
+  }
+
+  isValidAuth(user: User): boolean {
+    if (!user.Password || user.Password.trim() === '') {
+      alert('Password is required.');
+      return false;
+    }
+
+    if (!user.ReEnter || user.ReEnter.trim() === '') {
+      alert('Re-enter password is required.');
+      return false;
+    }
+
+    if (!this.validatePattern(user.Password, /^((?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,30})$/)) {
+      alert('Password is invalid. Must be 8-30 characters with uppercase, lowercase, and number.');
+      return false;
+    }
+
+    if (!this.validatePattern(user.ReEnter, /^((?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,30})$/)) {
+      alert('Re-entered password is invalid.');
+      return false;
+    }
+
+    if (user.Password !== user.ReEnter) {
+      alert('Passwords must match.');
+      return false;
+    }
+
+    return true;
+  }
+
+  private validatePattern(value: string, pattern: RegExp): boolean {
+    return pattern.test(value);
+  }
+
+  private validateEmail(email: string): boolean {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailPattern.test(email);
+  }
+
+  private validateDate(dateString: string): boolean {
+    const regex = /^(19|20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/;
+    return regex.test(dateString);
   }
 
   dateValidator(control: AbstractControl): ValidationErrors | null {

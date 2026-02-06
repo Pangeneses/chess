@@ -4,16 +4,8 @@ import { BehaviorSubject, Observable, map, tap, catchError, of } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 
-import {
-  CatagoryEnum,
-  NewsEnum,
-  AcademiaEnum,
-  ScienceEnum,
-  ArtsEnum,
-  EntertainmentEnum,
-  RedDragonSociety,
-  HouseOfRedDragon,
-} from '../../types/enumTypes/enum.types';
+import { Filter } from '../../types/filterTypes/filter.types';
+import { CategoryEnum, UnspecifiedEnum } from '../../types/enumTypes/enum.types';
 import { Video, VideoExtended, VideosResponse } from '../../types/videoTypes/video.types';
 
 @Injectable({ providedIn: 'root' })
@@ -74,18 +66,10 @@ export class VideoService {
     VideoAccess: d.VideoAccess ?? 0,
     VideoThumbnail: d.VideoThumbnail ?? undefined,
     VideoDuration: d.VideoDuration ?? undefined,
-    VideoCategory: d.VideoCategory ?? CatagoryEnum.Unspecified,
-    VideoSubcategory:
-      d.VideoSubcategory &&
-      (Object.values(NewsEnum).includes(d.VideoSubcategory) ||
-        Object.values(AcademiaEnum).includes(d.VideoSubcategory) ||
-        Object.values(ScienceEnum).includes(d.VideoSubcategory) ||
-        Object.values(ArtsEnum).includes(d.VideoSubcategory) ||
-        Object.values(EntertainmentEnum).includes(d.VideoSubcategory) ||
-        Object.values(RedDragonSociety).includes(d.VideoSubcategory) ||
-        Object.values(HouseOfRedDragon).includes(d.VideoSubcategory))
-        ? d.VideoSubcategory
-        : undefined,
+    VideoCategory: d.VideoCategory ?? {
+      category: CategoryEnum.Unspecified,
+      subcategory: UnspecifiedEnum.Unspecified,
+    },
     VideoHashtags: Array.isArray(d.VideoHashtags) ? d.VideoHashtags : [],
     VideoVisibility: true,
   });
@@ -116,62 +100,50 @@ export class VideoService {
 
   /* ---------- chunk fetch ---------- */
 
-  fetchChunk(opts: {
+  fetchChunk(options: {
     limit: number;
-    cursor?: string;
+    lastID?: string;
     direction?: 'up' | 'down';
-    filters?: {
-      FilterUserID?: string;
-      FilterCategory?: CatagoryEnum;
-      FilterSubcategory?:
-        | NewsEnum
-        | AcademiaEnum
-        | ScienceEnum
-        | ArtsEnum
-        | EntertainmentEnum
-        | RedDragonSociety
-        | HouseOfRedDragon;
-      FilterHashtags?: string[];
-      FilterFrom?: string;
-      FilterTo?: string;
-    };
+    filter?: Filter;
   }): Observable<boolean> {
-    let params = new HttpParams().set('limit', opts.limit.toString());
+    let params = new HttpParams().set('limit', options.limit.toString());
 
-    if (opts.cursor) {
-      params = params.set('cursor', opts.cursor);
+    if (options.lastID) params = params.set('lastID', options.lastID);
+    if (options.direction) params = params.set('direction', options.direction);
+    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
+
+    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
+      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
     }
 
-    if (opts.direction) {
-      params = params.set('direction', opts.direction);
+    if (
+      options.filter?.FilterCategory &&
+      options.filter?.FilterCategory.subcategory !== UnspecifiedEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterSubcategory',
+        options.filter.FilterCategory.subcategory.replace(/[\s_]/g, ''),
+      );
     }
 
-    if (opts.filters) {
-      const f = opts.filters;
+    options.filter?.FilterHashtag?.forEach(
+      (tag) => tag.trim() && (params = params.append('FilterHashtags', tag.trim())),
+    );
 
-      if (f.FilterCategory) {
-        params = params.set('VideoCategory', f.FilterCategory.replace(/[\s_]/g, ''));
-      }
+    if (options.filter?.FilterFrom) {
+      params = params.set('FilterFrom', options.filter.FilterFrom);
+    } else {
+      const startOfDay = new Date();
+      startOfDay.setHours(0, 0, 0, 0);
+      params = params.set('FilterFrom', startOfDay.toISOString());
+    }
 
-      if (f.FilterSubcategory) {
-        params = params.set('VideoSubcategory', f.FilterSubcategory.replace(/[\s_]/g, ''));
-      }
-
-      if (f.FilterHashtags && f.FilterHashtags.length > 0) {
-        params = params.set('VideoHashtags', f.FilterHashtags.join(','));
-      }
-
-      if (f.FilterUserID) {
-        params = params.set('VideoUserID', f.FilterUserID);
-      }
-
-      if (f.FilterFrom) {
-        params = params.set('FilterFrom', new Date(f.FilterFrom).toISOString());
-      }
-
-      if (f.FilterTo) {
-        params = params.set('FilterTo', new Date(f.FilterTo).toISOString());
-      }
+    if (options.filter?.FilterTo) {
+      params = params.set('FilterTo', options.filter.FilterTo);
+    } else {
+      const endOfDay = new Date();
+      endOfDay.setHours(23, 59, 59, 999);
+      params = params.set('FilterTo', endOfDay.toISOString());
     }
 
     return this.http

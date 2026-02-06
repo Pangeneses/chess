@@ -1,13 +1,4 @@
-import {
-  CatagoryEnum,
-  NewsEnum,
-  AcademiaEnum,
-  ScienceEnum,
-  ArtsEnum,
-  EntertainmentEnum,
-  RedDragonSociety,
-  HouseOfRedDragon,
-} from '../enumTypes/enum.types';
+import { CategoryFilter } from '../../types/enumTypes/enum.types';
 
 export interface Stream {
   StreamUserID: string;
@@ -15,15 +6,7 @@ export interface Stream {
   StreamPlot: string;
   StreamAccessTier: number;
   StreamDate: string;
-  StreamCategory: CatagoryEnum;
-  StreamSubcategory?:
-    | NewsEnum
-    | AcademiaEnum
-    | ScienceEnum
-    | ArtsEnum
-    | EntertainmentEnum
-    | RedDragonSociety
-    | HouseOfRedDragon;
+  StreamCategory: CategoryFilter;
   StreamHashtags: string[];
   StreamVisibility: boolean;
 }

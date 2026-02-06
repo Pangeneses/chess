@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { DocumentComponent } from '../../../component/utilityComponents/documentComponent/document.component';
@@ -13,18 +12,18 @@ import { ThreadService } from '../../../service/threadService/thread.service';
 
 import { environment } from '../../../environments/environment';
 
-import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
+import { UserExtended } from '../../../types/userTypes/user.types';
+import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-engage',
   imports: [
-    CommonModule, 
+    CommonModule,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
     RouterLink,
     RouterLinkActive,
-    FormsModule,
   ],
   templateUrl: './engage.component.html',
   styleUrl: './engage.component.scss',
@@ -32,7 +31,7 @@ import { CatagoryEnum } from '../../../types/enumTypes/enum.types';
 export class EngageComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  CurrentUser: any = null;
+  CurrentUser: UserExtended | null = null;
 
   richTextContent: string = '';
 
@@ -44,10 +43,14 @@ export class EngageComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((userForm) => {
-      if (!userForm) return;
+    this.userService.currentUser$.subscribe((user) => {
 
-      this.CurrentUser = userForm.getRawValue();
+      this.CurrentUser = user;
+
+      if (this.CurrentUser === null) {
+        this.router.navigate(['/']);
+        return;
+      }
 
       if (this.CurrentUser.Avatar) {
         this.pictureURL = `${this.AVATAR_REPO}/${this.CurrentUser.Avatar}`;
@@ -62,14 +65,14 @@ export class EngageComponent implements OnInit {
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
-  CatagoryEnum = CatagoryEnum;
+  categoryFilter: CategoryFilter = {
+    category: CategoryEnum.Unspecified,
+    subcategory: UnspecifiedEnum.Unspecified,
+  };
 
-  categoryOptions = Object.entries(CatagoryEnum).map(([key, value]) => ({
-    label: value,
-    value: key,
-  }));
-
-  selectedCategory: keyof typeof CatagoryEnum = 'Unspecified';
+  onCategoryChanged(filter: CategoryFilter): void {
+    this.categoryFilter = filter;
+  }
 
   hashtagInput: string = '';
 
@@ -136,11 +139,18 @@ export class EngageComponent implements OnInit {
       return;
     }
 
+    if (this.categoryFilter.category === CategoryEnum.Unspecified || 
+    this.categoryFilter.subcategory === UnspecifiedEnum.Unspecified)
+    {
+      alert('Cannot submit thread: required catagory selection.');
+      return;
+    }
+
     const threadData: any = {
       ThreadUserID: this.CurrentUser.ID,
       ThreadTitle: this.threadTitle,
       ThreadBody: this.richTextContent,
-      ThreadCategory: this.selectedCategory as CatagoryEnum,
+      ThreadCategory: this.categoryFilter,
       ThreadHashtags: this.parseHashtags(this.hashtagInput),
       ThreadAccess: this.access,
       ThreadDate: this.today.toISOString(),

@@ -24,13 +24,11 @@
           <p>Details: {{ userJournal?.JournalDesc }}</p>
         </div>
 
-        <select class="compose-category" [(ngModel)]="selectedCategory">
-          @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
-            <option [value]="cat.value">
-              {{ cat.label }}
-            </option>
-          }
-        </select>
+        <!-- Category Dropdown -->
+        <app-component-category
+          class="compose-category"
+          (categoryChanged)="onCategoryChanged($event)"
+        ></app-component-category>
 
         <input
           type="text"

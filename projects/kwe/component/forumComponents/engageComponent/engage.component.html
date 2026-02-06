@@ -34,15 +34,12 @@
           step="1"
           (keydown)="onAccessChange()"
         />
-
+        
         <!-- Category Dropdown -->
-        <select class="engage-category" [(ngModel)]="selectedCategory">
-          @for (cat of categoryOptions; track CategoryTrackFN($index, cat)) {
-            <option [value]="cat.value">
-              {{ cat.label }}
-            </option>
-          }
-        </select>
+        <app-component-category
+          class="filter-category"
+          (categoryChanged)="onCategoryChanged($event)"
+        ></app-component-category>
 
         <input
           type="text"

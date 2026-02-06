@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { Reset } from 'src/app/reset';
+
 @Component({
   selector: 'app-component-logout',
   imports: [],
@@ -8,19 +10,17 @@ import { Router } from '@angular/router';
   styleUrl: './logout.component.scss',
 })
 export class LogoutComponent {
+  constructor(
+    private reset: Reset,
+    private router: Router) {}
 
-  constructor(private router: Router) {}
-
-  onReturn() {
-
-  }
+  onReturn() {}
 
   onLogout() {
-
+    this.reset.reset();
+    
     this.router.navigate(['/']);
 
     window.location.reload();
-
   }
-
 }
