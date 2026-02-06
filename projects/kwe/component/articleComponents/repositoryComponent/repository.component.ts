@@ -140,7 +140,7 @@ export class RepositoryComponent implements OnInit {
       });
   }
 
-  readThread(articleID: string): void {
+  readArticle(articleID: string): void {
     const article = this.articleChunk.find((t) => t.ArticleID === articleID);
     if (article) {
       this.router.navigate(['/article'], { state: { article } });
