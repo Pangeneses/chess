@@ -1,22 +1,28 @@
 const mongoose = require('mongoose');
 
+const path = require('path');
+const fs = require('fs/promises');
+
 const getUserModel = require('../models/user.model');
 const getStreamModel = require('../models/stream.model');
 
 const sanitizers = require('../services/sanitizer.service');
 
+const PUBLIC_VIDEO_DIR = path.join(__dirname, '../public/stream');
+
 /* =========================================================
-   CREATE STREAM
+   CREATE VIDEO
    ========================================================= */
 const newStream = async (req, res) => {
   try {
     const {
       StreamUserID,
       StreamTitle,
-      StreamAccessTier,
+      StreamPlot,
+      StreamDate,
       StreamCategory,
-      StreamSubcategory,
       StreamHashtags,
+      StreamFilename,
       StreamVisibility,
     } = req.body;
 
@@ -25,8 +31,7 @@ const newStream = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-
-    const user = await UserModel.findById(StreamUserID).select('Username').lean();
+    const user = await UserModel.findById(StreamUserID).select('Username UserBio Avatar').lean();
 
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
@@ -34,21 +39,21 @@ const newStream = async (req, res) => {
 
     sanitizers.validateHashtags(StreamHashtags || []);
 
-    const cleanedCategory = StreamCategory.replace(/[\s_]/g, '');
-    sanitizers.validateCategory(cleanedCategory);
+    const cleanedCategory = StreamCategory.category.replace(/[\s_]/g, '');
+    const cleanedSubcategory = StreamCategory.subcategory.replace(/[\s_]/g, '');
 
-    const cleanedSubcategory = StreamSubcategory.replace(/[\s_]/g, '');
-    sanitizers.validateCategory(cleanedSubcategory);
+    sanitizers.validateCategory(cleanedCategory);
 
     const StreamModel = getStreamModel(req.dbName);
 
     const stream = await new StreamModel({
       StreamUserID: new mongoose.Types.ObjectId(StreamUserID),
       StreamTitle,
-      StreamAccessTier,
+      StreamPlot,
       StreamCategory: cleanedCategory,
       StreamSubcategory: cleanedSubcategory,
       StreamHashtags,
+      StreamFilename,
       StreamVisibility,
     }).save();
 
@@ -58,10 +63,12 @@ const newStream = async (req, res) => {
         ...stream.toObject(),
         StreamID: stream._id.toString(),
         StreamCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamSubcategory),
         },
         StreamUsername: user.Username,
+        StreamUserBio: user.UserBio,
+        StreamAvatar: user.Avatar,
       },
     });
   } catch (err) {
@@ -71,7 +78,7 @@ const newStream = async (req, res) => {
 };
 
 /* =========================================================
-   GET SINGLE STREAM
+   GET SINGLE VIDEO
    ========================================================= */
 const getStream = async (req, res) => {
   const { id } = req.params;
@@ -92,7 +99,7 @@ const getStream = async (req, res) => {
     const UserModel = getUserModel(req.dbName);
 
     const user = await UserModel.findById(stream.StreamUserID)
-      .select('Username UserBio UserAvatar')
+      .select('Username UserBio Avatar')
       .lean();
 
     return res.status(200).json({
@@ -100,12 +107,12 @@ const getStream = async (req, res) => {
         ...stream,
         StreamID: stream._id.toString(),
         StreamCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamSubcategory),
         },
         StreamUsername: user?.Username,
         StreamUserBio: user?.UserBio,
-        StreamUserAvatar: user?.UserAvatar,
+        StreamAvatar: user?.Avatar,
       },
     });
   } catch (err) {
@@ -115,19 +122,17 @@ const getStream = async (req, res) => {
 };
 
 /* =========================================================
-   GET STREAM CHUNK
+   GET VIDEO CHUNK
    ========================================================= */
 const getStreamChunk = async (req, res) => {
   try {
     let {
       limit,
-      lastID,
+      cursor,
       direction = 'down',
       FilterUserID,
       FilterCategory,
-      FilterSubcategory,
       FilterHashtags,
-      FilterAccessTier,
       FilterFrom,
       FilterTo,
     } = req.query;
@@ -138,33 +143,22 @@ const getStreamChunk = async (req, res) => {
       filter.StreamUserID = new mongoose.Types.ObjectId(FilterUserID);
     }
 
-    if (
-      typeof FilterCategory === 'string' &&
-      FilterCategory.trim() 
-    ) {
-      filter.StreamCategory = FilterCategory.replace(/[\s_]/g, '');
-    }
+    if (FilterCategory) {
+      if (typeof FilterCategory.category === 'string' && FilterCategory.category.trim()) {
+        filter.StreamCategory = FilterCategory.category.replace(/[\s_]/g, '');
+      }
 
-    if (
-      typeof FilterSubcategory === 'string' &&
-      FilterSubcategory.trim()
-    ) {
-      filter.StreamSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
+      if (typeof FilterCategory.subcategory === 'string' && FilterCategory.subcategory.trim()) {
+        filter.StreamSubcategory = FilterCategory.subcategory.replace(/[\s_]/g, '');
+      }
     }
 
     if (typeof FilterHashtags === 'string') {
-      FilterHashtags = [FilterHashtags];
+      FilterHashtags = FilterHashtags.split(',').map((tag) => tag.trim());
     }
 
     if (Array.isArray(FilterHashtags) && FilterHashtags.length) {
       filter.StreamHashtags = { $in: FilterHashtags };
-    }
-
-    if (FilterAccessTier !== undefined) {
-      const tier = parseInt(FilterAccessTier);
-      if (!isNaN(tier) && tier >= 0 && tier <= 6) {
-        filter.StreamAccessTier = tier;
-      }
     }
 
     if (FilterFrom && FilterTo) {
@@ -177,39 +171,42 @@ const getStreamChunk = async (req, res) => {
     const chunkLimit = Math.min(parseInt(limit) || 10, 100);
     const sortOrder = direction === 'up' ? 1 : -1;
 
-    if (lastID && mongoose.Types.ObjectId.isValid(lastID)) {
-      filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
+    if (cursor && mongoose.Types.ObjectId.isValid(cursor)) {
+      filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(cursor) };
     }
 
     const StreamModel = getStreamModel(req.dbName);
 
     const streams = await StreamModel.find(filter)
       .sort({ _id: sortOrder })
-      .limit(chunkLimit)
+      .limit(chunkLimit + 1)
       .lean();
 
-    const userIds = [...new Set(streams.map((s) => s.StreamUserID.toString()))];
+    const hasMore = streams.length > chunkLimit;
+    const results = hasMore ? streams.slice(0, chunkLimit) : streams;
+
+    const userIds = [...new Set(results.map((v) => v.StreamUserID.toString()))];
 
     const UserModel = getUserModel(req.dbName);
-
     const users = await UserModel.find({ _id: { $in: userIds } })
-      .select('Username UserBio UserAvatar')
+      .select('Username UserBio Avatar')
       .lean();
 
-    const userMap = Object.fromEntries(users.map((p) => [p._id.toString(), p]));
+    const userMap = Object.fromEntries(users.map((u) => [u._id.toString(), u]));
 
     return res.status(200).json({
-      Streams: streams.map((s) => ({
+      Streams: results.map((v) => ({
         ...s,
-        StreamID: s._id.toString(),
+        StreamID: v._id.toString(),
         StreamCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(s.StreamCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(s.StreamSubcategory),
         },
         StreamUsername: userMap[s.StreamUserID.toString()]?.Username,
         StreamUserBio: userMap[s.StreamUserID.toString()]?.UserBio,
-        StreamUserAvatar: userMap[s.StreamUserID.toString()]?.UserAvatar,
+        StreamAvatar: userMap[s.StreamUserID.toString()]?.Avatar,
       })),
+      hasMore,
     });
   } catch (err) {
     console.error('Chunk fetch failed:', err);
@@ -218,7 +215,7 @@ const getStreamChunk = async (req, res) => {
 };
 
 /* =========================================================
-   UPDATE / PATCH
+   UPDATE / PATCH VIDEO
    ========================================================= */
 const updateStreamInternal = async (req, res) => {
   const { id } = req.params;
@@ -230,10 +227,28 @@ const updateStreamInternal = async (req, res) => {
   try {
     const updates = { ...req.body };
 
-    sanitizers.validateHashtags(updates.StreamHashtags || []);
+    if (updates.StreamHashtags) {
+      sanitizers.validateHashtags(updates.StreamHashtags);
+    }
 
-    if (updates.StreamCategory) {
-      sanitizers.validateCategory(updates.StreamCategory);
+    if (updates.StreamCategory.category) {
+      updates.StreamCategory.category = updates.StreamCategory.category.replace(/[\s_]/g, '');
+      sanitizers.validateCategory(updates.StreamCategory.category);
+    }
+
+    if (updates.StreamCategory.subcategory) {
+      updates.StreamCategory.subcategory = updates.StreamCategory.subcategory.replace(/[\s_]/g, '');
+      sanitizers.validateCategory(updates.StreamCategory.subcategory);
+    }
+
+    if (updates.StreamFilename) {
+      if (
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(
+          updates.StreamFile,
+        )
+      ) {
+        return res.status(400).json({ error: 'Invalid stream filename format.' });
+      }
     }
 
     const StreamModel = getStreamModel(req.dbName);
@@ -248,9 +263,8 @@ const updateStreamInternal = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-
     const user = await UserModel.findById(updated.StreamUserID)
-      .select('Username UserBio UserAvatar')
+      .select('Username UserBio Avatar')
       .lean();
 
     return res.status(200).json({
@@ -259,12 +273,12 @@ const updateStreamInternal = async (req, res) => {
         ...updated.toObject(),
         StreamID: updated._id.toString(),
         StreamCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamSubcategory),
         },
         StreamUsername: user?.Username,
         StreamUserBio: user?.UserBio,
-        StreamUserAvatar: user?.UserAvatar,
+        StreamAvatar: user?.Avatar,
       },
     });
   } catch (err) {
@@ -302,6 +316,55 @@ const deleteStream = async (req, res) => {
   }
 };
 
+/* =========================================================
+   UPLOAD VIDEO FILE
+   ========================================================= */
+const uploadStreamFile = (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: 'No file uploaded' });
+  }
+
+  const publicURL = `https://pangeneses.com/public/stream/${req.file.filename}`;
+
+  return res.status(201).json({
+    success: true,
+    filename: req.file.filename,
+    url: publicURL,
+    message: 'Stream file uploaded successfully',
+  });
+};
+
+/* =========================================================
+   DELETE VIDEO FILE
+   ========================================================= */
+const deleteStreamFile = async (req, res) => {
+  const filename = req.params.filename;
+
+  if (
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(
+      filename,
+    )
+  ) {
+    return res.status(400).json({ error: 'Invalid filename format' });
+  }
+
+  const filePath = path.join(PUBLIC_VIDEO_DIR, filename);
+
+  try {
+    await fs.unlink(filePath);
+    return res.status(200).json({
+      success: true,
+      message: 'Stream file deleted successfully',
+    });
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      return res.status(404).json({ error: 'File not found' });
+    }
+    console.error('Delete failed:', err);
+    return res.status(500).json({ error: 'Failed to delete file' });
+  }
+};
+
 module.exports = {
   newStream,
   getStream,
@@ -309,4 +372,6 @@ module.exports = {
   putStream,
   patchStream,
   deleteStream,
+  uploadStreamFile,
+  deleteStreamFile,
 };
