@@ -204,7 +204,7 @@ const getVideoChunk = async (req, res) => {
         },
         VideoUsername: userMap[v.VideoUserID.toString()]?.Username,
         VideoUserBio: userMap[v.VideoUserID.toString()]?.UserBio,
-        VideoAvatar: userMap[v.VideoUserID.toString()]?.UserAvatar,
+        VideoAvatar: userMap[v.VideoUserID.toString()]?.Avatar,
       })),
       hasMore,
     });
@@ -278,7 +278,7 @@ const updateVideoInternal = async (req, res) => {
         },
         VideoUsername: user?.Username,
         VideoUserBio: user?.UserBio,
-        VideoAvatar: user?.UserAvatar,
+        VideoAvatar: user?.Avatar,
       },
     });
   } catch (err) {
