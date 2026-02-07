@@ -1,4 +1,4 @@
-.engage-container {
+.article-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-.engage-header {
+.article-header {
   position: absolute;
   top: 0%;
   height: 30%;
@@ -20,7 +20,7 @@
   width: 100%;
 }
 
-.engage-card {
+.article-card {
   position: absolute;
   top: 30%;
   height: 62%;
@@ -32,7 +32,7 @@
   border: 3px solid #544380;
 }
 
-.engage-confirm {
+.article-confirm {
   position: relative;
   top: 0;
   height: 100%;
@@ -40,15 +40,14 @@
   width: 2%;
 }
 
-.engage-confirm img {
+.article-confirm img {
   width: 95%;
 }
 
-.engage-confirm-accept, 
-.engage-confirm-reject {
+.article-confirm-close {
   position: relative;
   top: 0;
-  height: 50%;
+  height: 100%;
   left: 0;
   width: 100%;
   display: flex;
@@ -58,7 +57,7 @@
   border: 2px solid #544380;
 }
 
-.engage-thread-info {
+.article-thread-info {
   position: absolute;
   top: 0;
   height: 100%;
@@ -66,7 +65,7 @@
   width: 25%;
 }
 
-.engage-detail-split {
+.article-detail-split {
   position: relative;
   inset: 0;
   height: 50%;
@@ -77,13 +76,13 @@
   background-color: black;
 }
 
-.engage-image {
+.article-image {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
 }
 
-.engage-details {
+.article-details {
   position: absolute;
   top: 0;
   height: calc(100% - 9.8em);
@@ -100,7 +99,7 @@
   border: 2px solid #544380;
 }
 
-.engage-access {
+.article-access {
   position: absolute;
   bottom: 7.4em;
   height: 2.4em;
@@ -112,7 +111,7 @@
   border: 2px solid #544380;
 }
 
-.engage-category {
+.article-category {
   position: absolute;
   bottom: 2.4em;
   height: 5.0em;
@@ -120,7 +119,7 @@
   border: 2px solid #544380;
 }
 
-.engage-hashtags {
+.article-hashtags {
   position: absolute;
   bottom: 0em;
   height: 2.4em;
@@ -132,7 +131,7 @@
   border: 2px solid #544380;
 }
 
-.engage-content {
+.article-content {
   position: absolute;
   top: 0;
   left: 27%;
@@ -145,7 +144,7 @@
   border: 2px solid #544380;
 }
 
-.engage-title {
+.article-title {
   flex: 0 0 8%;
   font-size: 1.2em;
   padding: 0.2em;
@@ -154,13 +153,13 @@
   background-color: whitesmoke;
 }
 
-.engage-title::placeholder {
+.article-title::placeholder {
   font-size: 1.2em;
   display: flex;
   align-items: center;
 }
 
-.engage-footer {
+.article-footer {
   position: absolute;
   bottom: 0%;
   height: 5%;
