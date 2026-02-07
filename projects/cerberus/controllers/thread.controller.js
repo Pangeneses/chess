@@ -158,11 +158,11 @@ const getThreadChunk = async (req, res) => {
       filter.ThreadUserID = FilterUserID;
     }
 
-    if (FilterCategory && FilterCategory !== 'Unspecified') {
+    if (FilterCategory) {
       filter.ThreadCategory = FilterCategory.replace(/[\s_]/g, '');
     }
 
-    if (FilterSubcategory && FilterSubcategory !== 'Unspecified') {
+    if (FilterSubcategory) {
       filter.ThreadSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
     }
 

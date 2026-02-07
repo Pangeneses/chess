@@ -140,16 +140,14 @@ const getStreamChunk = async (req, res) => {
 
     if (
       typeof FilterCategory === 'string' &&
-      FilterCategory.trim() &&
-      FilterCategory !== 'Unspecified'
+      FilterCategory.trim() 
     ) {
       filter.StreamCategory = FilterCategory.replace(/[\s_]/g, '');
     }
 
     if (
       typeof FilterSubcategory === 'string' &&
-      FilterSubcategory.trim() &&
-      FilterSubcategory !== 'Unspecified'
+      FilterSubcategory.trim()
     ) {
       filter.StreamSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
     }

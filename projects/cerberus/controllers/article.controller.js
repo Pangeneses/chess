@@ -154,16 +154,14 @@ const getArticleChunk = async (req, res) => {
 
     if (
       typeof FilterCategory === 'string' &&
-      FilterCategory.trim() &&
-      FilterCategory !== 'Unspecified'
+      FilterCategory.trim()
     ) {
       filter.ArticleCategory = FilterCategory.replace(/[\s_]/g, '');
     }
 
     if (
       typeof FilterSubcategory === 'string' &&
-      FilterSubcategory.trim() &&
-      FilterSubcategory !== 'Unspecified'
+      FilterSubcategory.trim()
     ) {
       filter.ArticleSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
     }
