@@ -143,24 +143,14 @@ const getVideoChunk = async (req, res) => {
       filter.VideoUserID = new mongoose.Types.ObjectId(FilterUserID);
     }
 
-    if (
-      typeof FilterCategory.category === 'string' &&
-      FilterCategory.category.trim()
-    ) {
-      filter.VideoCategory = FilterCategory.category.replace(/[\s_]/g, '');
-    }
-    else{
-      filter.VideoCategory = 'Unspecified';
-    }
+    if (FilterCategory) {
+      if (typeof FilterCategory.category === 'string' && FilterCategory.category.trim()) {
+        filter.VideoCategory = FilterCategory.category.replace(/[\s_]/g, '');
+      } 
 
-    if (
-      typeof FilterCategory.subcategory === 'string' &&
-      FilterCategory.subcategory.trim()
-    ) {
-      filter.VideoSubcategory = FilterCategory.subcategory.replace(/[\s_]/g, '');
-    }
-    else{
-      filter.VideoSubcategory = 'Unspecified';
+      if (typeof FilterCategory.subcategory === 'string' && FilterCategory.subcategory.trim()) {
+        filter.VideoSubcategory = FilterCategory.subcategory.replace(/[\s_]/g, '');
+      } 
     }
 
     if (typeof FilterHashtags === 'string') {
