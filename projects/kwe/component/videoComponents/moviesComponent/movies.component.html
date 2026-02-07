@@ -25,7 +25,7 @@
                 {{ video.VideoUsername }}
               </div>
               <div class="video-date">
-                {{ video.VideoDate.slice(0, 10) }}
+                {{ video.VideoDate | date:'yyyy-MM-dd' }}
               </div>
               <div class="video-category">
                 {{ video.VideoCategory.category }}

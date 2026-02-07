@@ -14,7 +14,7 @@
       <div class="article-detail-split">
         <div class="article-details">
           <p>Author: {{ CurrentArticle?.ArticleUsername }}</p>
-          <p>Date: {{ CurrentArticle?.ArticleDate }}</p>
+          <p>Date: {{ CurrentArticle?.ArticleDate | date:'yyyy-MM-dd' }}</p>
           <p>Details: {{ CurrentArticle?.ArticleJournalDesc }}</p>
         </div>
 
