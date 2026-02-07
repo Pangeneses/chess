@@ -59,7 +59,11 @@
         [(ngModel)]="threadTitle"
       ></textarea>
 
-      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+      <app-component-document
+        class="engage-text-container"
+        [html]="richTextContent"
+        (htmlChange)="richTextContent = $event"
+      >
       </app-component-document>
     </div>
   </div>

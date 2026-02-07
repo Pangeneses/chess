@@ -144,8 +144,8 @@
 }
 
 .engage-title {
-  flex: 0 0 8%;
-  font-size: 1.2em;
+  flex: 0 0 10%;
+  font-size: 1.4em;
   padding: 0.2em;
   padding-left: 0.45em;
   resize: none;
@@ -156,6 +156,24 @@
   font-size: 1.2em;
   display: flex;
   align-items: center;
+}
+
+.engage-text-container {
+  flex: 0 1 auto;
+  overflow-y: scroll;
+  padding: 0.35em;
+  background-color: whitesmoke;
+  scrollbar-color: #544380 whitesmoke;
+}
+
+::ng-deep .engage-text-container p {
+  display: block;
+  flex: 0 0 auto;
+  min-height: auto;
+  height: auto;
+  margin: 0.4em 0;
+  padding: 0.2em;
+  line-height: 1.4;
 }
 
 .engage-footer {
