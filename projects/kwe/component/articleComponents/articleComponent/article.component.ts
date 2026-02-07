@@ -71,6 +71,7 @@ export class ArticleComponent implements OnInit {
     }
 
     this.CurrentArticle = articleData;
+  console.log('CurrentArticle set from service:', this.CurrentArticle);
     this.loading = false;
   }
 
