@@ -61,7 +61,7 @@ export class VideoService {
     VideoAvatar: d.VideoAvatar ?? '',
     VideoUserBio: d.VideoUserBio ?? '',
     VideoTitle: d.VideoTitle ?? '',
-    VideoPlot: d.VideoBody ?? '',
+    VideoPlot: d.VideoPlot ?? '',
     VideoDate: d.VideoDate ?? new Date().toISOString(),
     VideoCategory: d.VideoCategory ?? {
       category: CategoryEnum.Unspecified,
