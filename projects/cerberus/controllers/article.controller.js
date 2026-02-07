@@ -67,8 +67,8 @@ const newArticle = async (req, res) => {
         ...article.toObject(),
         ArticleID: article._id.toString(),
         ArticleCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory),
         },
         ArticleUsername: user.Username,
       },
@@ -115,8 +115,8 @@ const getArticle = async (req, res) => {
         ...article,
         ArticleID: article._id.toString(),
         ArticleCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory),
         },
         ArticleUsername: user?.Username,
         ArticleJournalDesc: journal?.JournalDesc,
@@ -218,8 +218,8 @@ const getArticleChunk = async (req, res) => {
         ...a,
         ArticleID: a._id.toString(),
         ArticleCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory),
         },
         ArticleUsername: userMap[a.ArticleUserID.toString()]?.Username,
         ArticleJournalDesc: journalMap[a.ArticleUserID.toString()]?.JournalDesc,
@@ -293,8 +293,8 @@ const updateArticleInternal = async (req, res) => {
         ...updated.toObject(),
         ArticleID: updated._id.toString(),
         ArticleCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory),
         },
         ArticleUsername: user?.Username,
         ArticleJournalDesc: journal?.JournalDesc,
