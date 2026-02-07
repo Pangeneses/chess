@@ -8,7 +8,7 @@
 
     <div class="article-journal-info">
       <div class="article-detail-split">
-        <img src="{{ JBANNER_REPO }}/{{ CurrentArticle?.ArticleJournalBanner }}"/>
+        <img src="{{ JBANNER_REPO }}/{{ CurrentArticle?.ArticleJournalBanner }}" />
       </div>
 
       <div class="article-detail-split">
@@ -30,12 +30,12 @@
           }
         </div>
       </div>
+    </div>
 
-      <div class="article-content">
-        <div class="article-title" [innerHTML]="CurrentArticle?.ArticleTitle"></div>
+    <div class="article-content">
+      <div class="article-title" [innerHTML]="CurrentArticle?.ArticleTitle"></div>
 
-        <div class="article-text-container" [innerHTML]="CurrentArticle?.ArticleBody"></div>
-      </div>
+      <div class="article-text-container" [innerHTML]="CurrentArticle?.ArticleBody"></div>
     </div>
   </div>
 
