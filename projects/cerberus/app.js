@@ -12,6 +12,9 @@ const publicRoutes = require('./routes/public.routes');
 
 const app = express();
 
+app.use(express.json({ limit: '5000mb' }));
+app.use(express.urlencoded({ limit: '5000mb', extended: true }));
+
 app.use(cors({
   origin: [
       'http://localhost:6001',
