@@ -74,7 +74,7 @@
 .article-details {
   position: absolute;
   top: 0;
-  height: calc(100% - 9.8em);
+  height: calc(100% - 7.2em);
   width: 100%;
   padding-left: 0.35em;
   display: flex;
@@ -93,6 +93,7 @@
   bottom: 4.8em;
   height: 2.4em;
   width: 100%;
+  background-color: whitesmoke;
   border: 2px solid #544380;
 }
 
@@ -101,6 +102,7 @@
   bottom: 2.4em;
   height: 2.4em;
   width: 100%;
+  background-color: whitesmoke;
   border: 2px solid #544380;
 }
 
@@ -113,6 +115,7 @@
   padding-left: 0.35em;
   display: flex;
   align-content: center;
+  background-color: whitesmoke;
   border: 2px solid #544380;
 }
 
