@@ -18,12 +18,10 @@ const newVideo = async (req, res) => {
     const {
       VideoUserID,
       VideoTitle,
-      VideoAccessTier,
       VideoCategory,
       VideoHashtags,
-      VideoPath,
-      VideoThumbnail,
-      VideoDuration,
+      VideoFile,
+      VideoPlot,
       VideoVisibility,
     } = req.body;
 
@@ -50,13 +48,11 @@ const newVideo = async (req, res) => {
     const video = await new VideoModel({
       VideoUserID: new mongoose.Types.ObjectId(VideoUserID),
       VideoTitle,
-      VideoAccessTier,
       VideoCategory: cleanedCategory,
       VideoSubcategory: cleanedSubcategory,
       VideoHashtags,
-      VideoPath,
-      VideoThumbnail,
-      VideoDuration,
+      VideoFile,
+      VideoPlot,
       VideoVisibility,
     }).save();
 
@@ -136,7 +132,6 @@ const getVideoChunk = async (req, res) => {
       FilterUserID,
       FilterCategory,
       FilterHashtags,
-      FilterAccessTier,
       FilterFrom,
       FilterTo,
     } = req.query;
@@ -169,13 +164,6 @@ const getVideoChunk = async (req, res) => {
 
     if (Array.isArray(FilterHashtags) && FilterHashtags.length) {
       filter.VideoHashtags = { $in: FilterHashtags };
-    }
-
-    if (FilterAccessTier !== undefined) {
-      const tier = parseInt(FilterAccessTier);
-      if (!isNaN(tier) && tier >= 0 && tier <= 6) {
-        filter.VideoAccessTier = tier;
-      }
     }
 
     if (FilterFrom && FilterTo) {
@@ -258,10 +246,10 @@ const updateVideoInternal = async (req, res) => {
       sanitizers.validateCategory(updates.VideoCategory.subcategory);
     }
 
-    if (updates.VideoPath) {
+    if (updates.VideoFile) {
       if (
         !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(
-          updates.VideoPath,
+          updates.VideoFile,
         )
       ) {
         return res.status(400).json({ error: 'Invalid video filename format.' });

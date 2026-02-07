@@ -14,7 +14,7 @@ const VideoSchema = new Schema({
     trim: true,
     validate: {
         validator: function(v) {
-            return /^[a-zA-Z0-9-;?!' ]+$/.test(v);
+            return /^[a-zA-Z0-9-;?!'. ]+$/.test(v);
         },
         message: props => `Video title shouldn't include special characters.`
     }
@@ -52,6 +52,10 @@ const VideoSchema = new Schema({
         },
         message: props => `Video title shouldn't include special characters.`
     }
+  },
+  VideoPlot: {
+    type: String,
+    required: [false]
   },
   VideoVisibility: {
     type: Boolean,
