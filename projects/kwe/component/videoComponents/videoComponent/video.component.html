@@ -22,7 +22,7 @@
         <div class="video-details">
           <p>Author: {{ CurrentVideo?.VideoUsername }}</p>
           <p>Date: {{ CurrentVideo?.VideoDate }}</p>
-          <p>Details: {{ CurrentVideo?.VideoJournalDesc }}</p>
+          <p>Details: {{ CurrentVideo?.VideoUserBio }}</p>
         </div>
 
         <div class="video-category">
@@ -44,7 +44,7 @@
     <div class="video-content">
       <div class="video-title" [innerHTML]="CurrentVideo?.VideoTitle"></div>
 
-      <div class="video-text-container" [innerHTML]="CurrentVideo?.VideoBody"></div>
+      <div class="video-text-container" [innerHTML]="CurrentVideo?.VideoPlot"></div>
     </div>
   </div>
 
