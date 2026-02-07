@@ -145,18 +145,22 @@ const getVideoChunk = async (req, res) => {
 
     if (
       typeof FilterCategory.category === 'string' &&
-      FilterCategory.category.trim() &&
-      FilterCategory.category !== 'Unspecified'
+      FilterCategory.category.trim()
     ) {
       filter.VideoCategory = FilterCategory.category.replace(/[\s_]/g, '');
+    }
+    else{
+      filter.VideoCategory = 'Unspecified';
     }
 
     if (
       typeof FilterCategory.subcategory === 'string' &&
-      FilterCategory.subcategory.trim() &&
-      FilterCategory.subcategory !== 'Unspecified'
+      FilterCategory.subcategory.trim()
     ) {
       filter.VideoSubcategory = FilterCategory.subcategory.replace(/[\s_]/g, '');
+    }
+    else{
+      filter.VideoSubcategory = 'Unspecified';
     }
 
     if (typeof FilterHashtags === 'string') {
