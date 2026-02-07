@@ -14,15 +14,15 @@
 
     <div class="broadcast-creator-tab">
       <div class="broadcast-detail-split">
-        <stream
+        <video
           #streamPlayer
           class="broadcast-stream"
           [src]="streamURL"
           controls
           (click)="onFileSelectTriggered()"
         >
-          Your browser does not support the stream tag.
-        </stream>
+          Your browser does not support the video tag.
+        </video>
       </div>
       <input
         type="file"
