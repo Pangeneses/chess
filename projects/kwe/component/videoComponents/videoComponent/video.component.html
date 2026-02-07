@@ -1,43 +1,51 @@
 <div class="video-container">
-  <app-component-header class="video-header"></app-component-header>
+  <app-component-header class="video-header" />
 
   <div class="video-card">
-    <div class="video-close" [routerLink]="['/repository']" routerLinkActive="active">
+    <div class="video-close" [routerLink]="['/movies']" routerLinkActive="active">
       <img src="/icons/x.svg" alt="X" />
     </div>
 
     <div class="video-journal-info">
-      <img
-        class="video-image"
-        src="{{ JBANNER_REPO }}/{{ CurrentVideo?.VideoJournalBanner }}"
-        alt="Video Image"
-      />
-
-      <div class="video-details">
-        <div class="video-author">User: {{ CurrentVideo?.VideoUsername }}</div>
-        <div class="video-date">Date: {{ CurrentVideo?.VideoDate.slice(0, 10) }}</div>
-        <div class="video-journal">Details: {{ CurrentVideo?.VideoJournalDesc }}</div>
+      <div class="video-detail-split">
+        <video
+          #videoPlayer
+          class="video-preview"
+          [src]="videoURL"
+          controls
+          (click)="onFileSelectTriggered()"
+        >
+          Your browser does not support the video tag.
+        </video>
       </div>
 
-      <div class="video-category">
-        <p>Category: {{ CurrentVideo?.VideoCategory.category }}</p>
-      </div>
+      <div class="video-detail-split">
+        <div class="video-details">
+          <p>Author: {{ CurrentArticle?.ArticleUsername }}</p>
+          <p>Date: {{ CurrentArticle?.ArticleDate }}</p>
+          <p>Details: {{ CurrentArticle?.ArticleJournalDesc }}</p>
+        </div>
 
-      <div class="video-subcategory">
-        <p>Subcategory: {{ CurrentVideo?.VideoCategory.subcategory }}</p>
-      </div>
+        <div class="video-category">
+          <p>Category: {{ CurrentArticle?.ArticleCategory.category }}</p>
+        </div>
 
-      <div class="video-hashtags">
-        @if (CurrentVideo?.VideoHashtags?.length > 0) {
-          <p>{{ CurrentVideo.VideoHashtags.join(', ') }}</p>
-        }
+        <div class="video-subcategory">
+          <p>Subcategory: {{ CurrentArticle?.ArticleCategory.subcategory }}</p>
+        </div>
+
+        <div class="video-hashtags">
+          @if (CurrentArticle?.ArticleHashtags?.length > 0) {
+            <p>{{ CurrentArticle.ArticleHashtags.join(', ') }}</p>
+          }
+        </div>
       </div>
     </div>
 
     <div class="video-content">
-      <div class="video-title" [innerHTML]="CurrentVideo?.VideoTitle"></div>
+      <div class="video-title" [innerHTML]="CurrentArticle?.ArticleTitle"></div>
 
-      <div class="video-text-container" [innerHTML]="CurrentVideo?.VideoBody"></div>
+      <div class="video-text-container" [innerHTML]="CurrentArticle?.ArticleBody"></div>
     </div>
   </div>
 
