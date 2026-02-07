@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
@@ -11,18 +11,11 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-component-video',
-  imports: [
-    CommonModule, 
-    HeaderComponent,
-    FooterComponent,
-    RouterLink,
-    RouterLinkActive
-  ],
+  imports: [CommonModule, HeaderComponent, FooterComponent, RouterLink, RouterLinkActive],
   templateUrl: './video.component.html',
   styleUrls: ['./video.component.scss'],
 })
 export class VideoComponent implements OnInit {
-
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentVideo: any | null = null;
@@ -33,50 +26,48 @@ export class VideoComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private videoService: VideoService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
+    const navigation = this.router.currentNavigation();
+    const stateVideo = navigation?.extras?.state?.['video'] || history.state?.video;
+
+    if (stateVideo) {
+      this.CurrentVideo = stateVideo;
+      this.loading = false;
+      return;
+    }
 
     this.route.queryParams.subscribe((params) => {
-
       const videoID = params['id'];
 
       if (videoID) {
-
         this.loadVideo(videoID);
-
       } else {
-
-        this.error = 'No Video ID provided.';
-
+        this.error = 'No Article ID provided.';
         this.loading = false;
-
       }
-
     });
-
   }
 
   loadVideo(videoID: string) {
-
     this.loading = true;
 
     const videoData = this.videoService.getVideoByID(videoID);
 
     if (!videoData) {
-
       this.error = 'Video not found.';
-
       this.loading = false;
-
       return;
-
     }
 
     this.CurrentVideo = videoData;
     this.loading = false;
-
   }
 
+  CleanNBSP(text: string): string {
+    return text?.replace(/\u00A0/g, ' ') ?? '';
+  }
 }
