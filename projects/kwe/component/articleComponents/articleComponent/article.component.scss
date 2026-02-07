@@ -90,8 +90,16 @@
 
 .article-category {
   position: absolute;
+  bottom: 4.8em;
+  height: 2.4em;
+  width: 100%;
+  border: 2px solid #544380;
+}
+
+.article-subcategory {
+  position: absolute;
   bottom: 2.4em;
-  height: 5.0em;
+  height: 2.4em;
   width: 100%;
   border: 2px solid #544380;
 }

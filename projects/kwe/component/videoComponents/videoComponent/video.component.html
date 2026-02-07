@@ -20,7 +20,11 @@
       </div>
 
       <div class="video-category">
-        <p>Category: {{ CurrentVideo?.VideoCategory }}</p>
+        <p>Category: {{ CurrentVideo?.VideoCategory.category }}</p>
+      </div>
+
+      <div class="video-subcategory">
+        <p>Subcategory: {{ CurrentVideo?.VideoCategory.subcategory }}</p>
       </div>
 
       <div class="video-hashtags">

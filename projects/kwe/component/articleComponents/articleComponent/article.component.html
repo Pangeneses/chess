@@ -15,13 +15,15 @@
         <div class="article-details">
           <p>Author: {{ CurrentArticle?.ArticleUsername }}</p>
           <p>Date: {{ CurrentArticle?.ArticleDate }}</p>
-          <p>Details: {{ CurrentArticle?.ArticleJournalBanner }}</p>
+          <p>Details: {{ CurrentArticle?.ArticleJournalDesc }}</p>
         </div>
 
-        <!-- Category Dropdown -->
-
         <div class="article-category">
-          <p>Category: {{ CurrentArticle?.ArticleCategory }}</p>
+          <p>Category: {{ CurrentArticle?.ArticleCategory.category }}</p>
+        </div>
+
+        <div class="article-subcategory">
+          <p>Subcategory: {{ CurrentArticle?.ArticleCategory.subcategory }}</p>
         </div>
 
         <div class="article-hashtags">
