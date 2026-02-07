@@ -16,7 +16,7 @@ import { environment } from '../../../environments/environment';
   styleUrls: ['./video.component.scss'],
 })
 export class VideoComponent implements OnInit {
-  readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
+  readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
 
   CurrentVideo: any | null = null;
   AuthorPublic: any | null = null;

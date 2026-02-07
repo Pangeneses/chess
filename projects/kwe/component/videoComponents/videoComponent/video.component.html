@@ -11,7 +11,7 @@
         <video
           #videoPlayer
           class="video-preview"
-          [src]="videoURL"
+          [src]="{{VIDEO_REPO}}/{{ CurrentArticle?.ArticleUsername }}"
           controls
           (click)="onFileSelectTriggered()"
         >
