@@ -20,7 +20,6 @@ const newVideo = async (req, res) => {
       VideoTitle,
       VideoAccessTier,
       VideoCategory,
-      VideoSubcategory, 
       VideoHashtags,
       VideoPath,
       VideoThumbnail,
@@ -41,8 +40,8 @@ const newVideo = async (req, res) => {
 
     sanitizers.validateHashtags(VideoHashtags || []);
 
-    const cleanedCategory = VideoCategory.replace(/[\s_]/g, '');
-    const cleanedSubcategory = VideoSubcategory.replace(/[\s_]/g, ''); 
+    const cleanedCategory = VideoCategory.category.replace(/[\s_]/g, '');
+    const cleanedSubcategory = VideoCategory.subcategory.replace(/[\s_]/g, '');
 
     sanitizers.validateCategory(cleanedCategory);
 
@@ -66,8 +65,10 @@ const newVideo = async (req, res) => {
       Video: {
         ...video.toObject(),
         VideoID: video._id.toString(),
-        VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
-        VideoSubcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
+        VideoCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
+        },
         VideoUserTag: user.UserTag,
         VideoUserBio: user.UserBio,
         VideoUserAvatar: user.UserAvatar,
@@ -108,8 +109,10 @@ const getVideo = async (req, res) => {
       Video: {
         ...video,
         VideoID: video._id.toString(),
-        VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
-        VideoSubcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
+        VideoCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
+        },
         VideoUserTag: user?.UserTag,
         VideoUserBio: user?.UserBio,
         VideoUserAvatar: user?.UserAvatar,
@@ -132,7 +135,6 @@ const getVideoChunk = async (req, res) => {
       direction = 'down',
       FilterUserID,
       FilterCategory,
-      FilterSubcategory,  
       FilterHashtags,
       FilterAccessTier,
       FilterFrom,
@@ -145,16 +147,24 @@ const getVideoChunk = async (req, res) => {
       filter.VideoUserID = new mongoose.Types.ObjectId(FilterUserID);
     }
 
-    if (typeof FilterCategory === 'string' && FilterCategory.trim() && FilterCategory !== 'Unspecified') {
-      filter.VideoCategory = FilterCategory.replace(/[\s_]/g, '');
+    if (
+      typeof FilterCategory.category === 'string' &&
+      FilterCategory.category.trim() &&
+      FilterCategory.category !== 'Unspecified'
+    ) {
+      filter.VideoCategory = FilterCategory.category.replace(/[\s_]/g, '');
     }
 
-    if (typeof FilterSubcategory === 'string' && FilterSubcategory.trim() && FilterSubcategory !== 'Unspecified') {
-      filter.VideoSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
+    if (
+      typeof FilterCategory.subcategory === 'string' &&
+      FilterCategory.subcategory.trim() &&
+      FilterCategory.subcategory !== 'Unspecified'
+    ) {
+      filter.VideoSubcategory = FilterCategory.subcategory.replace(/[\s_]/g, '');
     }
 
     if (typeof FilterHashtags === 'string') {
-      FilterHashtags = FilterHashtags.split(',').map(tag => tag.trim());
+      FilterHashtags = FilterHashtags.split(',').map((tag) => tag.trim());
     }
 
     if (Array.isArray(FilterHashtags) && FilterHashtags.length) {
@@ -205,8 +215,10 @@ const getVideoChunk = async (req, res) => {
       Videos: results.map((v) => ({
         ...v,
         VideoID: v._id.toString(),
-        VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(v.VideoCategory),
-        VideoSubcategory: sanitizers.insertSpacesBetweenLowerUpper(v.VideoSubcategory), 
+        VideoCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
+        },
         VideoUserTag: userMap[v.VideoUserID.toString()]?.UserTag,
         VideoUserBio: userMap[v.VideoUserID.toString()]?.UserBio,
         VideoUserAvatar: userMap[v.VideoUserID.toString()]?.UserAvatar,
@@ -236,18 +248,22 @@ const updateVideoInternal = async (req, res) => {
       sanitizers.validateHashtags(updates.VideoHashtags);
     }
 
-    if (updates.VideoCategory) {
-      updates.VideoCategory = updates.VideoCategory.replace(/[\s_]/g, '');
-      sanitizers.validateCategory(updates.VideoCategory);
+    if (updates.VideoCategory.category) {
+      updates.VideoCategory.category = updates.VideoCategory.category.replace(/[\s_]/g, '');
+      sanitizers.validateCategory(updates.VideoCategory.category);
     }
 
-    if (updates.VideoSubcategory) {
-      updates.VideoSubcategory = updates.VideoSubcategory.replace(/[\s_]/g, '');
-      sanitizers.validateCategory(updates.VideoSubcategory);
+    if (updates.VideoCategory.subcategory) {
+      updates.VideoCategory.subcategory = updates.VideoCategory.subcategory.replace(/[\s_]/g, '');
+      sanitizers.validateCategory(updates.VideoCategory.subcategory);
     }
 
     if (updates.VideoPath) {
-      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(updates.VideoPath)) {
+      if (
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(
+          updates.VideoPath,
+        )
+      ) {
         return res.status(400).json({ error: 'Invalid video filename format.' });
       }
     }
@@ -273,8 +289,10 @@ const updateVideoInternal = async (req, res) => {
       Video: {
         ...updated.toObject(),
         VideoID: updated._id.toString(),
-        VideoCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.VideoCategory),
-        VideoSubcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.VideoSubcategory),  
+        VideoCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
+        },
         VideoUserTag: user?.UserTag,
         VideoUserBio: user?.UserBio,
         VideoUserAvatar: user?.UserAvatar,
