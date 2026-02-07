@@ -146,11 +146,11 @@ const getVideoChunk = async (req, res) => {
     if (FilterCategory) {
       if (typeof FilterCategory.category === 'string' && FilterCategory.category.trim()) {
         filter.VideoCategory = FilterCategory.category.replace(/[\s_]/g, '');
-      } 
+      }
 
       if (typeof FilterCategory.subcategory === 'string' && FilterCategory.subcategory.trim()) {
         filter.VideoSubcategory = FilterCategory.subcategory.replace(/[\s_]/g, '');
-      } 
+      }
     }
 
     if (typeof FilterHashtags === 'string') {
@@ -199,8 +199,8 @@ const getVideoChunk = async (req, res) => {
         ...v,
         VideoID: v._id.toString(),
         VideoCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(v.VideoCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(v.VideoSubcategory),
         },
         VideoUserTag: userMap[v.VideoUserID.toString()]?.UserTag,
         VideoUserBio: userMap[v.VideoUserID.toString()]?.UserBio,
