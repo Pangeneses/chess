@@ -21,7 +21,7 @@
       <div class="video-detail-split">
         <div class="video-details">
           <p>Author: {{ CurrentVideo?.VideoUsername }}</p>
-          <p>Date: {{ CurrentVideo?.VideoDate }}</p>
+          <p>Date: {{ CurrentVideo?.VideoDate | date:'yyyy-MM-dd' }}</p>
           <p>Details: {{ CurrentVideo?.VideoUserBio }}</p>
         </div>
 
