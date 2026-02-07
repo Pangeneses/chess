@@ -31,6 +31,13 @@ const storage = multer.diskStorage({
   destination: (req, _file, cb) => {
     let mediaType = 'other';
 
+    console.log('=== MULTER DESTINATION DEBUG ===');
+    console.log('req.path:', req.path);
+    console.log('pathParts:', pathParts);
+    console.log('mediaType:', mediaType);
+    console.log('destination:', destination);
+    console.log('================================');
+
     if (req.path.includes('/video')) {
       mediaType = 'video';
     } else if (req.path.includes('/jbanner')) {
