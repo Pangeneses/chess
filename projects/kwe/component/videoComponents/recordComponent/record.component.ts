@@ -155,6 +155,10 @@ export class RecordComponent implements OnInit {
   }
 
   submitVideo(): void {
+
+    console.log(this.CurrentUser?.ID, this.videoTitle, this.richTextContent,
+      this.categoryFilter, this.today.toISOString(), this.parseHashtags(this.hashtagInput));
+
     if (!this.videoTitle || !this.richTextContent) {
       alert('Title and content are required.');
 
