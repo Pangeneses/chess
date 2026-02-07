@@ -58,7 +58,7 @@ export class VideoService {
     VideoID: d.VideoID ?? '',
     VideoUserID: d.VideoUserID ?? '',
     VideoUsername: d.VideoUsername ?? '',
-    VideoUserAvatar: d.VideoUserAvatar ?? '',
+    VideoAvatar: d.VideoAvatar ?? '',
     VideoUserBio: d.VideoUserBio ?? '',
     VideoTitle: d.VideoTitle ?? '',
     VideoPlot: d.VideoBody ?? '',

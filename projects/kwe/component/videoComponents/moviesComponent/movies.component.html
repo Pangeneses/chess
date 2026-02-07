@@ -38,10 +38,10 @@
           </div>
 
           <div class="video-image">
-            @if (video.VideoUserAvatar) {
-              <img src="{{ AVATAR_REPO }}/{{ video?.VideoUserAvatar }}" alt="Video Image" />
+            @if (video.VideoAvatar) {
+              <img src="{{ AVATAR_REPO }}/{{ video?.VideoAvatar }}" alt="Video Image" />
             }
-            @if (!video.VideoUserAvatar) {
+            @if (!video.VideoAvatar) {
               <img
                 src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
                 alt="Video Image"

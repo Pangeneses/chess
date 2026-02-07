@@ -14,7 +14,7 @@ export interface Video {
 export interface VideoExtended extends Video {
   VideoID: string;
   VideoUsername: string;
-  VideoUserAvatar: string;
+  VideoAvatar: string;
   VideoUserBio: string;
 }
 

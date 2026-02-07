@@ -26,7 +26,7 @@ const newStream = async (req, res) => {
 
     const UserModel = getUserModel(req.dbName);
 
-    const user = await UserModel.findById(StreamUserID).select('UserTag').lean();
+    const user = await UserModel.findById(StreamUserID).select('Username').lean();
 
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
@@ -61,7 +61,7 @@ const newStream = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
         },
-        StreamUserTag: user.UserTag,
+        StreamUsername: user.Username,
       },
     });
   } catch (err) {
@@ -92,7 +92,7 @@ const getStream = async (req, res) => {
     const UserModel = getUserModel(req.dbName);
 
     const user = await UserModel.findById(stream.StreamUserID)
-      .select('UserTag UserBio UserAvatar')
+      .select('Username UserBio UserAvatar')
       .lean();
 
     return res.status(200).json({
@@ -103,7 +103,7 @@ const getStream = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
         },
-        StreamUserTag: user?.UserTag,
+        StreamUsername: user?.Username,
         StreamUserBio: user?.UserBio,
         StreamUserAvatar: user?.UserAvatar,
       },
@@ -195,7 +195,7 @@ const getStreamChunk = async (req, res) => {
     const UserModel = getUserModel(req.dbName);
 
     const users = await UserModel.find({ _id: { $in: userIds } })
-      .select('UserTag UserBio UserAvatar')
+      .select('Username UserBio UserAvatar')
       .lean();
 
     const userMap = Object.fromEntries(users.map((p) => [p._id.toString(), p]));
@@ -208,7 +208,7 @@ const getStreamChunk = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
         },
-        StreamUserTag: userMap[s.StreamUserID.toString()]?.UserTag,
+        StreamUsername: userMap[s.StreamUserID.toString()]?.Username,
         StreamUserBio: userMap[s.StreamUserID.toString()]?.UserBio,
         StreamUserAvatar: userMap[s.StreamUserID.toString()]?.UserAvatar,
       })),
@@ -252,7 +252,7 @@ const updateStreamInternal = async (req, res) => {
     const UserModel = getUserModel(req.dbName);
 
     const user = await UserModel.findById(updated.StreamUserID)
-      .select('UserTag UserBio UserAvatar')
+      .select('Username UserBio UserAvatar')
       .lean();
 
     return res.status(200).json({
@@ -264,7 +264,7 @@ const updateStreamInternal = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
         },
-        StreamUserTag: user?.UserTag,
+        StreamUsername: user?.Username,
         StreamUserBio: user?.UserBio,
         StreamUserAvatar: user?.UserAvatar,
       },

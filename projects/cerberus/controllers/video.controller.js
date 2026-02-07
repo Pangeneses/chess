@@ -31,7 +31,7 @@ const newVideo = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-    const user = await UserModel.findById(VideoUserID).select('UserTag UserBio UserAvatar').lean();
+    const user = await UserModel.findById(VideoUserID).select('Username UserBio UserAvatar').lean();
 
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
@@ -66,9 +66,9 @@ const newVideo = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
         },
-        VideoUserTag: user.UserTag,
+        VideoUsername: user.Username,
         VideoUserBio: user.UserBio,
-        VideoUserAvatar: user.UserAvatar,
+        VideoAvatar: user.UserAvatar,
       },
     });
   } catch (err) {
@@ -99,7 +99,7 @@ const getVideo = async (req, res) => {
     const UserModel = getUserModel(req.dbName);
 
     const user = await UserModel.findById(video.VideoUserID)
-      .select('UserTag UserBio UserAvatar')
+      .select('Username UserBio UserAvatar')
       .lean();
 
     return res.status(200).json({
@@ -110,9 +110,9 @@ const getVideo = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
         },
-        VideoUserTag: user?.UserTag,
+        VideoUsername: user?.Username,
         VideoUserBio: user?.UserBio,
-        VideoUserAvatar: user?.UserAvatar,
+        VideoAvatar: user?.Avatar,
       },
     });
   } catch (err) {
@@ -189,7 +189,7 @@ const getVideoChunk = async (req, res) => {
 
     const UserModel = getUserModel(req.dbName);
     const users = await UserModel.find({ _id: { $in: userIds } })
-      .select('UserTag UserBio UserAvatar')
+      .select('Username UserBio UserAvatar')
       .lean();
 
     const userMap = Object.fromEntries(users.map((u) => [u._id.toString(), u]));
@@ -202,9 +202,9 @@ const getVideoChunk = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(v.VideoCategory),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(v.VideoSubcategory),
         },
-        VideoUserTag: userMap[v.VideoUserID.toString()]?.UserTag,
+        VideoUsername: userMap[v.VideoUserID.toString()]?.Username,
         VideoUserBio: userMap[v.VideoUserID.toString()]?.UserBio,
-        VideoUserAvatar: userMap[v.VideoUserID.toString()]?.UserAvatar,
+        VideoAvatar: userMap[v.VideoUserID.toString()]?.UserAvatar,
       })),
       hasMore,
     });
@@ -264,7 +264,7 @@ const updateVideoInternal = async (req, res) => {
 
     const UserModel = getUserModel(req.dbName);
     const user = await UserModel.findById(updated.VideoUserID)
-      .select('UserTag UserBio UserAvatar')
+      .select('Username UserBio UserAvatar')
       .lean();
 
     return res.status(200).json({
@@ -276,9 +276,9 @@ const updateVideoInternal = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(video.VideoCategory),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.VideoSubcategory),
         },
-        VideoUserTag: user?.UserTag,
+        VideoUsername: user?.Username,
         VideoUserBio: user?.UserBio,
-        VideoUserAvatar: user?.UserAvatar,
+        VideoAvatar: user?.UserAvatar,
       },
     });
   } catch (err) {
