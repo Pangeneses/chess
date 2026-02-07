@@ -218,8 +218,8 @@ const getArticleChunk = async (req, res) => {
         ...a,
         ArticleID: a._id.toString(),
         ArticleCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleSubcategory),
         },
         ArticleUsername: userMap[a.ArticleUserID.toString()]?.Username,
         ArticleJournalDesc: journalMap[a.ArticleUserID.toString()]?.JournalDesc,
