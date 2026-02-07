@@ -26,38 +26,23 @@
   height: 62%;
   left: 10%;
   width: 80%;
-  display: flex;
-  flex-direction: row;
   background-color: #544380;
   border: 3px solid #544380;
 }
 
-.article-confirm {
+.article-close {
   position: relative;
-  top: 0;
+  inset: 0;
   height: 100%;
-  left: 0;
   width: 2%;
-}
-
-.article-confirm img {
-  width: 95%;
-}
-
-.article-confirm-close {
-  position: relative;
-  top: 0;
-  height: 100%;
-  left: 0;
-  width: 100%;
+  padding: 0.2em;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
-  border: 2px solid #544380;
 }
 
-.article-journal-info {
+.aarticle-journal-info {
   position: absolute;
   top: 0;
   height: 100%;
