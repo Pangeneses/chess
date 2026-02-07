@@ -31,7 +31,7 @@ const newVideo = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-    const user = await UserModel.findById(VideoUserID).select('Username UserBio UserAvatar').lean();
+    const user = await UserModel.findById(VideoUserID).select('Username UserBio Avatar').lean();
 
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
@@ -68,7 +68,7 @@ const newVideo = async (req, res) => {
         },
         VideoUsername: user.Username,
         VideoUserBio: user.UserBio,
-        VideoAvatar: user.UserAvatar,
+        VideoAvatar: user.Avatar,
       },
     });
   } catch (err) {
@@ -99,7 +99,7 @@ const getVideo = async (req, res) => {
     const UserModel = getUserModel(req.dbName);
 
     const user = await UserModel.findById(video.VideoUserID)
-      .select('Username UserBio UserAvatar')
+      .select('Username UserBio Avatar')
       .lean();
 
     return res.status(200).json({
@@ -190,7 +190,7 @@ const getVideoChunk = async (req, res) => {
 
     const UserModel = getUserModel(req.dbName);
     const users = await UserModel.find({ _id: { $in: userIds } })
-      .select('Username UserBio UserAvatar')
+      .select('Username UserBio Avatar')
       .lean();
 
     const userMap = Object.fromEntries(users.map((u) => [u._id.toString(), u]));
@@ -266,7 +266,7 @@ const updateVideoInternal = async (req, res) => {
 
     const UserModel = getUserModel(req.dbName);
     const user = await UserModel.findById(updated.VideoUserID)
-      .select('Username UserBio UserAvatar')
+      .select('Username UserBio Avatar')
       .lean();
 
     return res.status(200).json({
