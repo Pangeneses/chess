@@ -72,7 +72,7 @@
 }
 
 .article-details {
-  position: absolute;
+  position: relative;
   top: 0;
   height: calc(100% - 9.8em);
   width: 100%;
@@ -89,7 +89,7 @@
 }
 
 .article-category {
-  position: absolute;
+  position: relative;
   bottom: 2.4em;
   height: 5.0em;
   width: 100%;
@@ -97,7 +97,7 @@
 }
 
 .article-hashtags {
-  position: absolute;
+  position: relative;
   bottom: 0em;
   height: 2.4em;
   width: 100%;
@@ -109,7 +109,7 @@
 }
 
 .article-content {
-  position: absolute;
+  position: relative;
   top: 0;
   left: 27%;
   width: 73%;
