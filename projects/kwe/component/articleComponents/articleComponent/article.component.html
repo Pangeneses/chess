@@ -1,23 +1,26 @@
 <div class="article-container">
-  <app-component-header class="article-header"></app-component-header>
+  <app-component-header class="article-header" />
 
   <div class="article-card">
-    <div class="article-close" [routerLink]="['/repository']" routerLinkActive="active">
-      <img src="/icons/x.svg" alt="X" />
+    <div class="article-confirm">
+      <div class="article-confirm-close" [routerLink]="['/repository']" routerLinkActive="active">
+        <img src="/icons/x.svg" alt="X" />
+      </div>
     </div>
 
     <div class="article-journal-info">
-      <img
-        class="article-image"
-        src="{{ JBANNER_REPO }}/{{ CurrentArticle?.ArticleJournalBanner }}"
-        alt="Article Image"
-      />
-
-      <div class="article-details">
-        <div class="article-author">User: {{ CurrentArticle?.ArticleUsername }}</div>
-        <div class="article-date">Date: {{ CurrentArticle?.ArticleDate.slice(0, 10) }}</div>
-        <div class="article-journal">Details: {{ CurrentArticle?.ArticleJournalDesc }}</div>
+      <div class="article-detail-split">
+        <img class="article-image" src="{{ bannerURL }}" alt="Article Image" />
       </div>
+
+      <div class="article-detail-split">
+        <div class="article-details">
+          <p>Author: {{ CurrentArticle?.ArticleUsername }}</p>
+          <p>Date: {{ CurrentArticle?.ArticleDate }}</p>
+          <p>Details: {{ CurrentArticle?.ArticleJournalBanner }}</p>
+        </div>
+
+        <!-- Category Dropdown -->
 
       <div class="article-category">
         <p>Category: {{ CurrentArticle?.ArticleCategory }}</p>
@@ -28,12 +31,14 @@
           <p>{{ CurrentArticle.ArticleHashtags.join(', ') }}</p>
         }
       </div>
+      </div>
     </div>
 
     <div class="article-content">
       <div class="article-title" [innerHTML]="CurrentArticle?.ArticleTitle"></div>
 
       <div class="article-text-container" [innerHTML]="CurrentArticle?.ArticleBody"></div>
+    </div>
     </div>
   </div>
 

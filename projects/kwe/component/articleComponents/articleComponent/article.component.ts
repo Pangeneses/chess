@@ -26,7 +26,6 @@ export class ArticleComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentArticle: any | null = null;
-  AuthorPublic: any | null = null;
 
   loading = true;
   error: string | null = null;

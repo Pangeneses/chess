@@ -1,4 +1,4 @@
-.article-container {
+.engage-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-.article-header {
+.engage-header {
   position: absolute;
   top: 0%;
   height: 30%;
@@ -20,7 +20,7 @@
   width: 100%;
 }
 
-.article-card {
+.engage-card {
   position: absolute;
   top: 30%;
   height: 62%;
@@ -28,98 +28,139 @@
   width: 80%;
   display: flex;
   flex-direction: row;
-  padding: 0.2em;
-  gap: 0.15em;
   background-color: #544380;
+  border: 3px solid #544380;
 }
 
-.article-close {
-  flex: 0 0 2%;
+.engage-confirm {
+  position: relative;
+  top: 0;
   height: 100%;
+  left: 0;
+  width: 2%;
+}
+
+.engage-confirm img {
+  width: 95%;
+}
+
+.engage-confirm-accept, 
+.engage-confirm-reject {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
+  border: 2px solid #544380;
 }
 
-.article-close img {
-  width: 95%;
-}
-
-.article-journal-info {
-  flex: 0 0 25%;
+.engage-thread-info {
+  position: absolute;
+  top: 0;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
+  left: 2%;
+  width: 25%;
 }
 
-.article-image {
-  flex: 0 0 50%;
-  max-width: 100%;
+.engage-detail-split {
+  position: relative;
+  inset: 0;
+  height: 50%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: black;
 }
 
-.article-details {
-  flex: 0 0 30%;
+.engage-image {
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.engage-details {
+  position: absolute;
+  top: 0;
+  height: calc(100% - 9.8em);
   width: 100%;
+  padding-left: 0.35em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-size: 1em;
+  line-height: 1.2em;
+  text-wrap: wrap;
   overflow-y: scroll;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
   background-color: whitesmoke;
+  border: 2px solid #544380;
 }
 
-.article-details div {
-  padding: 0.35em;
-  height: 1.5em;
-}
-
-.article-category,
-.article-hashtags {
-  flex: 0 1 10%;
+.engage-access {
+  position: absolute;
+  bottom: 7.4em;
+  height: 2.4em;
   width: 100%;
+  font-size: 1em;
+  padding-left: 0.35em;
   display: flex;
-  flex-direction: column;
-  align-self: center;
-  padding: 0.35em;
-  background-color: whitesmoke;
+  align-content: center;
+  border: 2px solid #544380;
 }
 
-.article-content {
-  flex: 0 0 73%;
+.engage-category {
+  position: absolute;
+  bottom: 2.4em;
+  height: 5.0em;
+  width: 100%;
+  border: 2px solid #544380;
+}
+
+.engage-hashtags {
+  position: absolute;
+  bottom: 0em;
+  height: 2.4em;
+  width: 100%;
+  font-size: 1em;
+  padding-left: 0.35em;
+  display: flex;
+  align-content: center;
+  border: 2px solid #544380;
+}
+
+.engage-content {
+  position: absolute;
+  top: 0;
+  left: 27%;
+  width: 73%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.15em;
+  overflow: hidden;
+  gap: 0.2em;
+  border: 2px solid #544380;
 }
 
-.article-title {
-  flex: 0 0 10%;
-  font-size: 1.4em;
+.engage-title {
+  flex: 0 0 8%;
+  font-size: 1.2em;
   padding: 0.2em;
+  padding-left: 0.45em;
+  resize: none;
   background-color: whitesmoke;
 }
 
-.article-text-container {
-  flex: 0 1 auto;
-  overflow-y: scroll;
-  padding: 0.35em;
-  background-color: whitesmoke;
-  scrollbar-color: #544380 whitesmoke;
+.engage-title::placeholder {
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
 }
 
-::ng-deep .article-text-container p {
-  display: block;
-  flex: 0 0 auto;
-  min-height: auto;
-  height: auto;
-  margin: 0.4em 0;
-  padding: 0.2em;
-  line-height: 1.4;
-}
-
-.article-footer {
+.engage-footer {
   position: absolute;
   bottom: 0%;
   height: 5%;
