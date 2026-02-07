@@ -24,12 +24,6 @@ const VideoSchema = new Schema({
     default: Date.now,
     immutable: true
   },
-  VideoAccessTier: {
-    type: Number,
-    required: [true, `Video requires access tier.`],
-    min: [0, 'User Access Tier must be minimum 0.'],
-    max: [6, 'User Access Tier must be maximum 6.']
-  },
   VideoCategory: { 
     type: String, 
     required: [true, `Video requires category.`],
