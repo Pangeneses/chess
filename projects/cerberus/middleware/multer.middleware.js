@@ -5,10 +5,9 @@ const fs = require('fs');
 
 const PUBLIC_BASE = path.join(__dirname, '../public');
 
-/* Ensure directories exist */
 const ensureDirectories = () => {
   const dirs = ['jbanner', 'video', 'stream', 'other'];
-  dirs.forEach(dir => {
+  dirs.forEach((dir) => {
     const dirPath = path.join(PUBLIC_BASE, dir);
     if (!fs.existsSync(dirPath)) {
       fs.mkdirSync(dirPath, { recursive: true });
@@ -18,31 +17,42 @@ const ensureDirectories = () => {
 
 ensureDirectories();
 
-/* Media type routing */
 const getDestination = (mediaType) => {
   const destinations = {
-    'jbanner': path.join(PUBLIC_BASE, 'jbanner'),
-    'video': path.join(PUBLIC_BASE, 'video'),
-    'stream': path.join(PUBLIC_BASE, 'stream'),
-    'other': path.join(PUBLIC_BASE, 'other')
+    jbanner: path.join(PUBLIC_BASE, 'jbanner'),
+    video: path.join(PUBLIC_BASE, 'video'),
+    stream: path.join(PUBLIC_BASE, 'stream'),
+    other: path.join(PUBLIC_BASE, 'other'),
   };
   return destinations[mediaType] || path.join(PUBLIC_BASE, 'other');
 };
 
-/* Storage config */
 const storage = multer.diskStorage({
   destination: (req, _file, cb) => {
-    const mediaType = req.body.mediaType || req.path.split('/')[1] || 'other';
-    cb(null, getDestination(mediaType));
+    let mediaType = 'other';
+
+    if (req.path.includes('/video')) {
+      mediaType = 'video';
+    } else if (req.path.includes('/jbanner')) {
+      mediaType = 'jbanner';
+    } else if (req.path.includes('/stream')) {
+      mediaType = 'stream';
+    } else if (req.body.mediaType) {
+      mediaType = req.body.mediaType;
+    }
+
+    const destination = getDestination(mediaType);
+    console.log('📁 Uploading to:', destination);
+    cb(null, destination);
   },
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     const filename = `${uuidv4()}${ext}`;
+    console.log('📝 Generated filename:', filename);
     cb(null, filename);
-  }
+  },
 });
 
-/* File validation */
 const ALLOWED_IMAGE = new Set(['.jpg', '.jpeg', '.webp', '.png']);
 const ALLOWED_VIDEO = new Set(['.mp4', '.webm', '.mov']);
 const ALLOWED_AUDIO = new Set(['.mp3', '.wav', '.ogg']);
@@ -66,13 +76,12 @@ const fileFilter = (_req, file, cb) => {
   }
 };
 
-/* Multer instance */
 const upload = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 5 * 1024 * 1024 * 1024
-  }
+    fileSize: 5 * 1024 * 1024 * 1024,
+  },
 });
 
 module.exports = upload;
