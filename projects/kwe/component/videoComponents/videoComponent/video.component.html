@@ -11,9 +11,8 @@
         <video
           #videoPlayer
           class="video-preview"
-          [src]="{{VIDEO_REPO}}/{{ CurrentArticle?.ArticleUsername }}"
+          [src]="{{VIDEO_REPO}}/{{ CurrentVideo?.VideoUsername }}"
           controls
-          (click)="onFileSelectTriggered()"
         >
           Your browser does not support the video tag.
         </video>
@@ -21,31 +20,31 @@
 
       <div class="video-detail-split">
         <div class="video-details">
-          <p>Author: {{ CurrentArticle?.ArticleUsername }}</p>
-          <p>Date: {{ CurrentArticle?.ArticleDate }}</p>
-          <p>Details: {{ CurrentArticle?.ArticleJournalDesc }}</p>
+          <p>Author: {{ CurrentVideo?.VideoUsername }}</p>
+          <p>Date: {{ CurrentVideo?.VideoDate }}</p>
+          <p>Details: {{ CurrentVideo?.VideoJournalDesc }}</p>
         </div>
 
         <div class="video-category">
-          <p>Category: {{ CurrentArticle?.ArticleCategory.category }}</p>
+          <p>Category: {{ CurrentVideo?.VideoCategory.category }}</p>
         </div>
 
         <div class="video-subcategory">
-          <p>Subcategory: {{ CurrentArticle?.ArticleCategory.subcategory }}</p>
+          <p>Subcategory: {{ CurrentVideo?.VideoCategory.subcategory }}</p>
         </div>
 
         <div class="video-hashtags">
-          @if (CurrentArticle?.ArticleHashtags?.length > 0) {
-            <p>{{ CurrentArticle.ArticleHashtags.join(', ') }}</p>
+          @if (CurrentVideo?.VideoHashtags?.length > 0) {
+            <p>{{ CurrentVideo.VideoHashtags.join(', ') }}</p>
           }
         </div>
       </div>
     </div>
 
     <div class="video-content">
-      <div class="video-title" [innerHTML]="CurrentArticle?.ArticleTitle"></div>
+      <div class="video-title" [innerHTML]="CurrentVideo?.VideoTitle"></div>
 
-      <div class="video-text-container" [innerHTML]="CurrentArticle?.ArticleBody"></div>
+      <div class="video-text-container" [innerHTML]="CurrentVideo?.VideoBody"></div>
     </div>
   </div>
 
