@@ -18,10 +18,11 @@ const newVideo = async (req, res) => {
     const {
       VideoUserID,
       VideoTitle,
+      VideoPlot,
+      VideoDate,
       VideoCategory,
       VideoHashtags,
-      VideoFile,
-      VideoPlot,
+      VideoFilename,
       VideoVisibility,
     } = req.body;
 
@@ -48,11 +49,11 @@ const newVideo = async (req, res) => {
     const video = await new VideoModel({
       VideoUserID: new mongoose.Types.ObjectId(VideoUserID),
       VideoTitle,
+      VideoPlot,
       VideoCategory: cleanedCategory,
       VideoSubcategory: cleanedSubcategory,
       VideoHashtags,
-      VideoFile,
-      VideoPlot,
+      VideoFilename,
       VideoVisibility,
     }).save();
 
@@ -246,7 +247,7 @@ const updateVideoInternal = async (req, res) => {
       sanitizers.validateCategory(updates.VideoCategory.subcategory);
     }
 
-    if (updates.VideoFile) {
+    if (updates.VideoFilename) {
       if (
         !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm|mov)$/i.test(
           updates.VideoFile,

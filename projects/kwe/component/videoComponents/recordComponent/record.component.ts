@@ -155,60 +155,54 @@ export class RecordComponent implements OnInit {
   }
 
   submitVideo(): void {
-
-    console.log(this.CurrentUser?.ID, this.videoTitle, this.richTextContent,
-      this.categoryFilter, this.today.toISOString(), this.parseHashtags(this.hashtagInput));
-
     if (!this.videoTitle || !this.richTextContent) {
       alert('Title and content are required.');
-
       return;
     }
 
-    if (!this.CurrentUser?.ID) {
-      alert('Cannot submit video: missing user ID.');
-
+    if (!this.CurrentUser) {
+      alert('Cannot submit video: missing user.');
       return;
     }
 
-    const videoData: any = {
-      VideoUserID: this.CurrentUser.ID,
-      VideoTitle: this.videoTitle,
-      VideoPlot: this.richTextContent,
-      VideoCategory: this.categoryFilter,
-      VideoDate: this.today.toISOString(),
-      VideoHashtags: this.parseHashtags(this.hashtagInput),
-    };
+    if (!this.videoFile) {
+      alert('Please select a video file to upload.');
+      return;
+    }
 
-    this.videoService.newVideo(videoData).subscribe({
-      next: () => {
-        alert('Video uploaded!');
+    const fileFormData = new FormData();
+    fileFormData.append('file', this.videoFile);
 
-        this.router.navigate(['/repository']);
+    this.videoService.uploadVideoFile(fileFormData).subscribe({
+      next: (uploadResponse) => {
+        console.log('File uploaded:', uploadResponse);
+
+        const videoData = {
+          VideoUserID: this.CurrentUser!.ID,
+          VideoTitle: this.videoTitle,
+          VideoPlot: this.richTextContent,
+          VideoDate: this.today.toISOString(),
+          VideoCategory: this.categoryFilter,
+          VideoHashtags: this.parseHashtags(this.hashtagInput),
+          VideoFilename: uploadResponse.filename,
+          VideoVisibility: true,
+        };
+
+        this.videoService.newVideo(videoData).subscribe({
+          next: () => {
+            alert('Video uploaded!');
+            this.router.navigate(['/repository']);
+          },
+          error: (err) => {
+            console.error('Metadata creation error', err);
+            // TODO: Optionally delete the uploaded file here since metadata failed
+            alert('Failed to save video metadata');
+          },
+        });
       },
       error: (err) => {
-        console.error('Upload error', err);
-
-        if (err.error) {
-          console.error('Backend error:', err.error);
-
-          if (err.error.details) {
-            console.error('Validation details:', err.error.details);
-
-            alert(
-              'Validation failed:\n' +
-                Object.entries(err.error.details)
-                  .map(([field, info]: any) => `${field}: ${info.message || JSON.stringify(info)}`)
-                  .join('\n'),
-            );
-          } else {
-            alert('Upload failed: ' + (err.error.error || 'Unknown server error.'));
-          }
-        } else if (err.message) {
-          alert('Upload failed: ' + err.message);
-        } else {
-          alert('Upload failed: Unknown error');
-        }
+        console.error('File upload error', err);
+        alert('Failed to upload video file');
       },
     });
   }

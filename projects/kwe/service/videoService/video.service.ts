@@ -63,13 +63,11 @@ export class VideoService {
     VideoTitle: d.VideoTitle ?? '',
     VideoPlot: d.VideoBody ?? '',
     VideoDate: d.VideoDate ?? new Date().toISOString(),
-    VideoAccess: d.VideoAccess ?? 0,
-    VideoThumbnail: d.VideoThumbnail ?? undefined,
-    VideoDuration: d.VideoDuration ?? undefined,
     VideoCategory: d.VideoCategory ?? {
       category: CategoryEnum.Unspecified,
       subcategory: UnspecifiedEnum.Unspecified,
     },
+    VideoFilename: d.VideoFilename ?? '',
     VideoHashtags: Array.isArray(d.VideoHashtags) ? d.VideoHashtags : [],
     VideoVisibility: true,
   });
@@ -110,10 +108,17 @@ export class VideoService {
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
-    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
+    if (options.filter?.FilterUserID)
+      params = params.set('FilterUserID', options.filter.FilterUserID);
 
-    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
-      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
+    if (
+      options.filter?.FilterCategory &&
+      options.filter?.FilterCategory.category !== CategoryEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterCategory',
+        options.filter.FilterCategory.category.replace(/[\s_]/g, ''),
+      );
     }
 
     if (
@@ -160,6 +165,10 @@ export class VideoService {
   }
 
   /* ---------- single ---------- */
+
+  uploadVideoFile(formData: FormData): Observable<any> {
+    return this.http.post(`${this.endpoints.cerberus.data}/video`, formData);
+  }
 
   getVideoByID(id: string): Observable<VideoExtended> {
     return this.http

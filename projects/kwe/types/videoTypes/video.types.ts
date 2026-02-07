@@ -5,11 +5,9 @@ export interface Video {
   VideoTitle: string;
   VideoPlot: string;
   VideoDate: string;
-  VideoAccess: number;
-  VideoThumbnail?: string;
-  VideoDuration?: number;
   VideoCategory: CategoryFilter;
   VideoHashtags: string[];
+  VideoFilename: string;
   VideoVisibility: boolean;
 }
 
