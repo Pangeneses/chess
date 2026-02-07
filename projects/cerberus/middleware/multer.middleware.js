@@ -29,35 +29,36 @@ const getDestination = (mediaType) => {
 
 const storage = multer.diskStorage({
   destination: (req, _file, cb) => {
-    let mediaType = 'other';
-
     console.log('=== MULTER DESTINATION DEBUG ===');
     console.log('req.path:', req.path);
-    console.log('pathParts:', pathParts);
-    console.log('mediaType:', mediaType);
-    console.log('destination:', destination);
-    console.log('================================');
-
-    if (req.path.includes('/video')) {
+    console.log('req.originalUrl:', req.originalUrl);
+    console.log('req.baseUrl:', req.baseUrl);
+    
+    let mediaType = 'other';
+    
+    if (req.originalUrl.includes('/public/video')) {
       mediaType = 'video';
-    } else if (req.path.includes('/jbanner')) {
+    } else if (req.originalUrl.includes('/public/jbanner')) {
       mediaType = 'jbanner';
-    } else if (req.path.includes('/stream')) {
+    } else if (req.originalUrl.includes('/public/stream')) {
       mediaType = 'stream';
     } else if (req.body.mediaType) {
       mediaType = req.body.mediaType;
     }
-
+    
     const destination = getDestination(mediaType);
-    console.log('📁 Uploading to:', destination);
+    console.log('mediaType:', mediaType);
+    console.log('destination:', destination);
+    console.log('================================');
+    
     cb(null, destination);
   },
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     const filename = `${uuidv4()}${ext}`;
-    console.log('📝 Generated filename:', filename);
+    console.log('Generated filename:', filename);
     cb(null, filename);
-  },
+  }
 });
 
 const ALLOWED_IMAGE = new Set(['.jpg', '.jpeg', '.webp', '.png']);
