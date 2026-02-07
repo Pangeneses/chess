@@ -215,8 +215,8 @@ const getThreadChunk = async (req, res) => {
           ...t,
           ThreadID: t._id.toString(),
           ThreadCategory: {
-            category: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory),
-            subcategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadSubcategory),
+            category: sanitizers.insertSpacesBetweenLowerUpper(t.ThreadCategory),
+            subcategory: sanitizers.insertSpacesBetweenLowerUpper(t.ThreadSubcategory),
           },
           ThreadBody: post?.PostBody ?? '',
           ThreadUserID: post?.PostUserID?.toString(),
