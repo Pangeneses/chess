@@ -36,6 +36,7 @@ export class VideoComponent implements OnInit {
 
     if (stateVideo) {
       this.CurrentVideo = stateVideo;
+      console.log(this.CurrentVideo);
       this.loading = false;
       return;
     }
