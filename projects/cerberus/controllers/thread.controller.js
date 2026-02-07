@@ -91,7 +91,10 @@ const newThread = async (req, res) => {
       Thread: {
         ...thread.toObject(),
         ThreadID: thread._id.toString(),
-        ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory),
+        ThreadCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.ThreadCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ThreadSubcategory),
+        },
       },
     });
   } catch (err) {
@@ -211,8 +214,10 @@ const getThreadChunk = async (req, res) => {
         return {
           ...t,
           ThreadID: t._id.toString(),
-          ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(t.ThreadCategory),
-          ThreadSubcategory: t.ThreadSubcategory ? sanitizers.insertSpacesBetweenLowerUpper(t.ThreadSubcategory) : undefined,
+          ThreadCategory: {
+            category: sanitizers.insertSpacesBetweenLowerUpper(video.ThreadCategory),
+            subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ThreadSubcategory),
+          },
           ThreadBody: post?.PostBody ?? '',
           ThreadUserID: post?.PostUserID?.toString(),
           ThreadUsername: user?.Username ?? 'Unknown',

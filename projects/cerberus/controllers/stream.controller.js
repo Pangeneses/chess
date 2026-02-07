@@ -39,7 +39,7 @@ const newStream = async (req, res) => {
 
     const cleanedSubcategory = StreamSubcategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedSubcategory);
-        
+
     const StreamModel = getStreamModel(req.dbName);
 
     const stream = await new StreamModel({
@@ -57,8 +57,10 @@ const newStream = async (req, res) => {
       Stream: {
         ...stream.toObject(),
         StreamID: stream._id.toString(),
-        StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamCategory),
-        StreamSubcategory: sanitizers.insertSpacesBetweenLowerUpper(stream.cleanedSubcategory),
+        StreamCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
+        },
         StreamUserTag: user.UserTag,
       },
     });
@@ -78,7 +80,7 @@ const getStream = async (req, res) => {
     return res.status(400).json({ error: 'Invalid Stream ID' });
   }
 
-  try {        
+  try {
     const StreamModel = getStreamModel(req.dbName);
 
     const stream = await StreamModel.findById(id).lean();
@@ -97,8 +99,10 @@ const getStream = async (req, res) => {
       Stream: {
         ...stream,
         StreamID: stream._id.toString(),
-        StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamCategory),
-        StreamSubcategory: sanitizers.insertSpacesBetweenLowerUpper(stream.StreamSubcategory),
+        StreamCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
+        },
         StreamUserTag: user?.UserTag,
         StreamUserBio: user?.UserBio,
         StreamUserAvatar: user?.UserAvatar,
@@ -178,7 +182,7 @@ const getStreamChunk = async (req, res) => {
     if (lastID && mongoose.Types.ObjectId.isValid(lastID)) {
       filter._id = { [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID) };
     }
-        
+
     const StreamModel = getStreamModel(req.dbName);
 
     const streams = await StreamModel.find(filter)
@@ -200,8 +204,10 @@ const getStreamChunk = async (req, res) => {
       Streams: streams.map((s) => ({
         ...s,
         StreamID: s._id.toString(),
-        StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(s.StreamCategory),
-        StreamSubcategory: sanitizers.insertSpacesBetweenLowerUpper(s.StreamSubcategory),
+        StreamCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
+        },
         StreamUserTag: userMap[s.StreamUserID.toString()]?.UserTag,
         StreamUserBio: userMap[s.StreamUserID.toString()]?.UserBio,
         StreamUserAvatar: userMap[s.StreamUserID.toString()]?.UserAvatar,
@@ -231,7 +237,7 @@ const updateStreamInternal = async (req, res) => {
     if (updates.StreamCategory) {
       sanitizers.validateCategory(updates.StreamCategory);
     }
-        
+
     const StreamModel = getStreamModel(req.dbName);
 
     const updated = await StreamModel.findByIdAndUpdate(id, updates, {
@@ -254,8 +260,10 @@ const updateStreamInternal = async (req, res) => {
       Stream: {
         ...updated.toObject(),
         StreamID: updated._id.toString(),
-        StreamCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.StreamCategory),
-        StreamSubcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.StreamSubcategory),
+        StreamCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.StreamCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.StreamSubcategory),
+        },
         StreamUserTag: user?.UserTag,
         StreamUserBio: user?.UserBio,
         StreamUserAvatar: user?.UserAvatar,
@@ -280,7 +288,7 @@ const deleteStream = async (req, res) => {
     return res.status(400).json({ error: 'Invalid stream ID' });
   }
 
-  try {        
+  try {
     const StreamModel = getStreamModel(req.dbName);
 
     const deleted = await StreamModel.findByIdAndDelete(id);

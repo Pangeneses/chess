@@ -66,8 +66,10 @@ const newArticle = async (req, res) => {
       Article: {
         ...article.toObject(),
         ArticleID: article._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
-        ArticleSubcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory), // Include subcategory
+        ArticleCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleSubcategory),
+        },
         ArticleUsername: user.Username,
       },
     });
@@ -112,7 +114,10 @@ const getArticle = async (req, res) => {
       Article: {
         ...article,
         ArticleID: article._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
+        ArticleCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleSubcategory),
+        },
         ArticleUsername: user?.Username,
         ArticleJournalDesc: journal?.JournalDesc,
         ArticleJournalBanner: journal?.JournalBanner,
@@ -212,8 +217,10 @@ const getArticleChunk = async (req, res) => {
       Articles: articles.map((a) => ({
         ...a,
         ArticleID: a._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),
-        ArticleSubcategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleSubcategory),
+        ArticleCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleSubcategory),
+        },
         ArticleUsername: userMap[a.ArticleUserID.toString()]?.Username,
         ArticleJournalDesc: journalMap[a.ArticleUserID.toString()]?.JournalDesc,
         ArticleJournalBanner: journalMap[a.ArticleUserID.toString()]?.JournalBanner,
@@ -285,8 +292,10 @@ const updateArticleInternal = async (req, res) => {
       Article: {
         ...updated.toObject(),
         ArticleID: updated._id.toString(),
-        ArticleCategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ArticleCategory),
-        ArticleSubcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ArticleSubcategory),
+        ArticleCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(video.ArticleSubcategory),
+        },
         ArticleUsername: user?.Username,
         ArticleJournalDesc: journal?.JournalDesc,
         ArticleJournalBanner: journal?.JournalBanner,
