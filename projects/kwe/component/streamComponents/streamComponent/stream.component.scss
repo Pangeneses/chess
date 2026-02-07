@@ -26,16 +26,16 @@
   height: 62%;
   left: 10%;
   width: 80%;
-  display: flex;
-  flex-direction: row;
-  padding: 0.2em;
-  gap: 0.15em;
   background-color: #544380;
+  border: 3px solid #544380;
 }
 
 .stream-close {
-  flex: 0 0 2%;
+  position: absolute;
+  inset: 0;
   height: 100%;
+  width: 2%;
+  padding: 0.2em;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -47,51 +47,97 @@
 }
 
 .stream-journal-info {
-  flex: 0 0 25%;
+  position: absolute;
+  top: 0;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
+  left: 2%;
+  width: 25%;
 }
 
-.stream-image {
-  flex: 0 0 50%;
-  max-width: 100%;
+.stream-detail-split {
+  position: relative;
+  inset: 0;
+  height: 50%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: black;
 }
 
+.stream-preview {
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+}
+
 .stream-details {
-  flex: 0 0 30%;
+  position: absolute;
+  top: 0;
+  height: calc(100% - 7.2em);
   width: 100%;
+  padding-left: 0.35em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-size: 1em;
+  line-height: 1.2em;
+  text-wrap: wrap;
   overflow-y: scroll;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
   background-color: whitesmoke;
+  border: 2px solid #544380;
 }
 
-.stream-details div {
-  padding: 0.35em;
-  height: 1.5em;
-}
-
-.stream-category,
-.stream-hashtags {
-  flex: 0 1 10%;
+.stream-category {
+  position: absolute;
+  bottom: 4.8em;
+  height: 2.4em;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-self: center;
+  font-size: 1em;
   padding: 0.35em;
+  display: flex;
+  align-items: center;
   background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.stream-subcategory {
+  position: absolute;
+  bottom: 2.4em;
+  height: 2.4em;
+  width: 100%;
+  font-size: 1em;
+  padding: 0.35em;
+  display: flex;
+  align-items: center;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.stream-hashtags {
+  position: absolute;
+  bottom: 0em;
+  height: 2.4em;
+  width: 100%;
+  font-size: 1em;
+  padding: 0.35em;
+  display: flex;
+  align-items: center;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
 }
 
 .stream-content {
-  flex: 0 0 73%;
+  position: absolute;
+  top: 0;
+  left: 27%;
+  width: 73%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.15em;
+  overflow: hidden;
+  gap: 0.2em;
+  border: 2px solid #544380;
 }
 
 .stream-title {

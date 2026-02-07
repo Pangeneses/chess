@@ -44,7 +44,7 @@
   width: 95%;
 }
 
-.broadcast-confirm-accept, 
+.broadcast-confirm-accept,
 .broadcast-confirm-reject {
   position: relative;
   top: 0;
@@ -68,6 +68,7 @@
 
 .broadcast-detail-split {
   position: relative;
+  cursor: pointer;
   inset: 0;
   height: 50%;
   width: 100%;
@@ -77,10 +78,16 @@
   background-color: black;
 }
 
-.broadcast-video {
+.broadcast-stream {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
+  cursor: default;
+}
+
+.broadcast-stream-placeholder {
+  width: 100%;
+  opacity: 0.5;
 }
 
 .broadcast-creator-details {
@@ -103,7 +110,7 @@
 .broadcast-category {
   position: absolute;
   bottom: 2.4em;
-  height: 5.0em;
+  height: 5em;
   width: 100%;
   border: 2px solid #544380;
 }

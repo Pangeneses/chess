@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { CategoryComponent } from '../../../component/utilityComponents/categoryComponent/category.component';
+import { CategoryComponent } from '../../utilityComponents/categoryComponent/category.component';
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -14,7 +14,12 @@ import { StreamService } from '../../../service/streamService/stream.service';
 import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
-import { RoleEnum, CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
+import {
+  RoleEnum,
+  CategoryFilter,
+  CategoryEnum,
+  UnspecifiedEnum,
+} from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-broadcast',
@@ -32,15 +37,13 @@ import { RoleEnum, CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../.
   styleUrl: './broadcast.component.scss',
 })
 export class BroadcastComponent implements OnInit {
-  readonly STREAM_REPO = environment.endpoints.cerberus.public + '/stream';
+  readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/stream';
 
   CurrentUser: UserExtended | null = null;
 
   userRole: RoleEnum = RoleEnum.Unauthorized;
 
   richTextContent: string = '';
-
-  streamURL = this.STREAM_REPO + '/camera.webp';
 
   constructor(
     private router: Router,
@@ -71,10 +74,6 @@ export class BroadcastComponent implements OnInit {
   }
 
   hashtagInput: string = '';
-
-  CategoryTrackFN(index: number, category: { label: string; value: string }): string {
-    return category.value;
-  }
 
   onHashtagInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value;
@@ -116,57 +115,94 @@ export class BroadcastComponent implements OnInit {
 
   today = new Date();
 
+  streamFile: File | null = null;
+  streamURL = this.VIDEO_REPO + '/ReDS.mp4';
+
+  @ViewChild('streamPlayer') streamPlayer!: ElementRef<HTMLVideoElement>;
+
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  toggleFullscreen(event: Event): void {
+    event.stopPropagation();
+
+    const streamElement = this.streamPlayer.nativeElement;
+
+    if (!document.fullscreenElement) {
+      streamElement.requestFullscreen().catch((err) => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  onFileSelectTriggered(): void {
+    this.fileInput.nativeElement.click();
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files && input.files.length > 0) {
+      this.streamFile = input.files[0];
+
+      const reader = new FileReader();
+
+      reader.onload = () => (this.streamURL = reader.result as string);
+
+      reader.readAsDataURL(this.streamFile);
+    }
+  }
+
   submitStream(): void {
     if (!this.streamTitle || !this.richTextContent) {
       alert('Title and content are required.');
-
       return;
     }
 
-    if (!this.CurrentUser?.ID) {
-      alert('Cannot submit stream: missing user ID.');
-
+    if (!this.CurrentUser) {
+      alert('Cannot submit stream: missing user.');
       return;
     }
 
-    const streamData: any = {
-      StreamUserID: this.CurrentUser.ID,
-      StreamTitle: this.streamTitle,
-      StreamBody: this.richTextContent,
-      StreamCategory: this.categoryFilter,
-      StreamDate: this.today.toISOString(),
-      StreamHashtags: this.parseHashtags(this.hashtagInput),
-    };
+    if (!this.streamFile) {
+      alert('Please select a stream file to upload.');
+      return;
+    }
 
-    this.streamService.newStream(streamData).subscribe({
-      next: () => {
-        alert('Stream uploaded!');
+    const fileFormData = new FormData();
+    fileFormData.append('file', this.streamFile);
 
-        this.router.navigate(['/repository']);
+    this.streamService.uploadStreamFile(fileFormData).subscribe({
+      next: (uploadResponse) => {
+        console.log('File uploaded:', uploadResponse);
+
+        const streamData = {
+          StreamUserID: this.CurrentUser!.ID,
+          StreamTitle: this.streamTitle,
+          StreamPlot: this.richTextContent,
+          StreamDate: this.today.toISOString(),
+          StreamCategory: this.categoryFilter,
+          StreamHashtags: this.parseHashtags(this.hashtagInput),
+          StreamFilename: uploadResponse.filename,
+          StreamVisibility: true,
+        };
+
+        this.streamService.newStream(streamData).subscribe({
+          next: () => {
+            alert('Stream uploaded!');
+            this.router.navigate(['/repository']);
+          },
+          error: (err) => {
+            console.error('Metadata creation error', err);
+            // TODO: Optionally delete the uploaded file here since metadata failed
+            alert('Failed to save stream metadata');
+          },
+        });
       },
       error: (err) => {
-        console.error('Upload error', err);
-
-        if (err.error) {
-          console.error('Backend error:', err.error);
-
-          if (err.error.details) {
-            console.error('Validation details:', err.error.details);
-
-            alert(
-              'Validation failed:\n' +
-                Object.entries(err.error.details)
-                  .map(([field, info]: any) => `${field}: ${info.message || JSON.stringify(info)}`)
-                  .join('\n'),
-            );
-          } else {
-            alert('Upload failed: ' + (err.error.error || 'Unknown server error.'));
-          }
-        } else if (err.message) {
-          alert('Upload failed: ' + err.message);
-        } else {
-          alert('Upload failed: Unknown error');
-        }
+        console.error('File upload error', err);
+        alert('Failed to upload stream file');
       },
     });
   }

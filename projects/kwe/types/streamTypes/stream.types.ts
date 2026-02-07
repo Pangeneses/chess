@@ -4,18 +4,18 @@ export interface Stream {
   StreamUserID: string;
   StreamTitle: string;
   StreamPlot: string;
-  StreamAccessTier: number;
   StreamDate: string;
   StreamCategory: CategoryFilter;
   StreamHashtags: string[];
+  StreamFilename: string;
   StreamVisibility: boolean;
 }
 
 export interface StreamExtended extends Stream {
   StreamID: string;
   StreamUsername: string;
+  StreamAvatar: string;
   StreamUserBio: string;
-  StreamUserAvatar: string;
 }
 
 export interface StreamsResponse {

@@ -7,15 +7,30 @@
         <img src="/icons/save.svg" alt="Save" />
       </div>
 
-      <div class="broadcast-confirm-reject" [routerLink]="['/broadcasts']" routerLinkActive="active">
+      <div class="broadcast-confirm-reject" [routerLink]="['/movies']" routerLinkActive="active">
         <img src="/icons/x.svg" alt="X" />
       </div>
     </div>
 
     <div class="broadcast-creator-tab">
       <div class="broadcast-detail-split">
-        <img class="broadcast-stream" src="{{ streamURL }}" alt="Stream Image" />
+        <stream
+          #streamPlayer
+          class="broadcast-stream"
+          [src]="streamURL"
+          controls
+          (click)="onFileSelectTriggered()"
+        >
+          Your browser does not support the stream tag.
+        </stream>
       </div>
+      <input
+        type="file"
+        #fileInput
+        (change)="onFileSelected($event)"
+        accept=".mp4"
+        style="display: none"
+      />
 
       <div class="broadcast-detail-split">
         <div class="broadcast-creator-details">
@@ -41,7 +56,7 @@
     </div>
 
     <div class="broadcast-content">
-      <textarea class="broadcast-title" placeholder="STREAM TITLE" [(ngModel)]="streamTitle"></textarea>
+      <textarea class="broadcast-title" placeholder="VIDEO TITLE" [(ngModel)]="streamTitle"></textarea>
 
       <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
       </app-component-document>

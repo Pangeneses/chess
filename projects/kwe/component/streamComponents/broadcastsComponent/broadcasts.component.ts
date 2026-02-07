@@ -46,6 +46,8 @@ export class BroadcastsComponent implements OnInit {
   ) {
     this.streamService.streams$.subscribe((list) => {
       this.streamChunk = list;
+    console.log('Streams received:', list);
+    console.log('First stream StreamPlot:', list[0]?.StreamPlot);
     });
     this.platform = this.platformService.platform;
   }

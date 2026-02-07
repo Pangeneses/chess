@@ -5,7 +5,7 @@
 
   <div class="broadcasts-list-card">
     @if (platform == 'admin' || platform == 'baphomet') {
-      <div class="broadcasts-list-new" [routerLink]="['/broadcast']" routerLinkActive="active">
+      <div class="broadcasts-list-new" [routerLink]="['/record']" routerLinkActive="active">
         <img src="/icons/file-plus.svg" alt="New Stream" />
       </div>
     } @else {
@@ -25,10 +25,10 @@
                 {{ stream.StreamUsername }}
               </div>
               <div class="stream-date">
-                {{ stream.StreamDate.slice(0, 10) }}
+                {{ stream.StreamDate | date:'yyyy-MM-dd' }}
               </div>
               <div class="stream-category">
-                {{ stream.StreamCategory }}
+                {{ stream.StreamCategory.category }}
               </div>
             </div>
 
@@ -38,10 +38,10 @@
           </div>
 
           <div class="stream-image">
-            @if (stream.StreamUserAvatar) {
-              <img src="{{ AVATAR_REPO }}/{{ stream?.StreamUserAvatar }}" alt="Stream Image" />
+            @if (stream.StreamAvatar) {
+              <img src="{{ AVATAR_REPO }}/{{ stream?.StreamAvatar }}" alt="Stream Image" />
             }
-            @if (!stream.StreamUserAvatar) {
+            @if (!stream.StreamAvatar) {
               <img
                 src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
                 alt="Stream Image"

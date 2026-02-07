@@ -1,39 +1,50 @@
 <div class="stream-container">
-  <app-component-header class="stream-header"></app-component-header>
+  <app-component-header class="stream-header" />
 
   <div class="stream-card">
-    <div class="stream-close" [routerLink]="['/repository']" routerLinkActive="active">
+    <div class="stream-close" [routerLink]="['/movies']" routerLinkActive="active">
       <img src="/icons/x.svg" alt="X" />
     </div>
 
     <div class="stream-journal-info">
-      <img
-        class="stream-image"
-        src="{{ JBANNER_REPO }}/{{ CurrentStream?.StreamJournalBanner }}"
-        alt="Stream Image"
-      />
-
-      <div class="stream-details">
-        <div class="stream-author">User: {{ CurrentStream?.StreamUsername }}</div>
-        <div class="stream-date">Date: {{ CurrentStream?.StreamDate.slice(0, 10) }}</div>
-        <div class="stream-journal">Details: {{ CurrentStream?.StreamJournalDesc }}</div>
+      <div class="stream-detail-split">
+        <stream
+          #streamPlayer
+          class="stream-preview"
+          [src]="VIDEO_REPO + '/' + CurrentStream?.StreamFilename"
+          controls
+        >
+          Your browser does not support the stream tag.
+        </stream>
       </div>
 
-      <div class="stream-category">
-        <p>Category: {{ CurrentStream?.StreamCategory }}</p>
-      </div>
+      <div class="stream-detail-split">
+        <div class="stream-details">
+          <p>Author: {{ CurrentStream?.StreamUsername }}</p>
+          <p>Date: {{ CurrentStream?.StreamDate | date:'yyyy-MM-dd' }}</p>
+          <p>Details: {{ CurrentStream?.StreamUserBio }}</p>
+        </div>
 
-      <div class="stream-hashtags">
-        @if (CurrentStream?.StreamHashtags?.length > 0) {
-          <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
-        }
+        <div class="stream-category">
+          <p>Category: {{ CurrentStream?.StreamCategory.category }}</p>
+        </div>
+
+        <div class="stream-subcategory">
+          <p>Subcategory: {{ CurrentStream?.StreamCategory.subcategory }}</p>
+        </div>
+
+        <div class="stream-hashtags">
+          @if (CurrentStream?.StreamHashtags?.length > 0) {
+            <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
+          }
+        </div>
       </div>
     </div>
 
     <div class="stream-content">
       <div class="stream-title" [innerHTML]="CurrentStream?.StreamTitle"></div>
 
-      <div class="stream-text-container" [innerHTML]="CurrentStream?.StreamBody"></div>
+      <div class="stream-text-container" [innerHTML]="CurrentStream?.StreamPlot"></div>
     </div>
   </div>
 

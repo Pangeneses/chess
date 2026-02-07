@@ -54,18 +54,21 @@ export class StreamService {
 
   /* ---------- normalization ---------- */
 
-  private normalize = (a: any): StreamExtended => ({
-    StreamID: a.StreamID ?? '',
-    StreamUserID: a.StreamUserID ?? '',
-    StreamUsername: a.StreamUsername ?? '',
-    StreamUserBio: a.StreamUserBio ?? '',
-    StreamUserAvatar: a.StreamUserAvatar ?? '',
-    StreamTitle: a.StreamTitle ?? '',
-    StreamPlot: a.StreamPlot ?? '',
-    StreamAccessTier: a.StreamAccessTier ?? 0,
-    StreamDate: a.StreamDate ?? new Date().toISOString(),
-    StreamCategory: a.StreamCategory ?? { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified },
-    StreamHashtags: Array.isArray(a.StreamHashtags) ? a.StreamHashtags : [],
+  private normalize = (d: any): StreamExtended => ({
+    StreamID: d.StreamID ?? '',
+    StreamUserID: d.StreamUserID ?? '',
+    StreamUsername: d.StreamUsername ?? '',
+    StreamAvatar: d.StreamAvatar ?? '',
+    StreamUserBio: d.StreamUserBio ?? '',
+    StreamTitle: d.StreamTitle ?? '',
+    StreamPlot: d.StreamPlot ?? '',
+    StreamDate: d.StreamDate ?? new Date().toISOString(),
+    StreamCategory: d.StreamCategory ?? {
+      category: CategoryEnum.Unspecified,
+      subcategory: UnspecifiedEnum.Unspecified,
+    },
+    StreamFilename: d.StreamFilename ?? '',
+    StreamHashtags: Array.isArray(d.StreamHashtags) ? d.StreamHashtags : [],
     StreamVisibility: true,
   });
 
@@ -105,10 +108,17 @@ export class StreamService {
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
-    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
+    if (options.filter?.FilterUserID)
+      params = params.set('FilterUserID', options.filter.FilterUserID);
 
-    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
-      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
+    if (
+      options.filter?.FilterCategory &&
+      options.filter?.FilterCategory.category !== CategoryEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterCategory',
+        options.filter.FilterCategory.category.replace(/[\s_]/g, ''),
+      );
     }
 
     if (
@@ -156,10 +166,16 @@ export class StreamService {
 
   /* ---------- single ---------- */
 
-  getStreamByID(id: string): Observable<StreamExtended> {
-    return this.http
-      .get<any>(`${this.endpoints.cerberus.baseV1}/stream/${id}`)
-      .pipe(map((res) => res.Stream ?? res));
+  uploadStreamFile(formData: FormData): Observable<any> {
+    return this.http.post(`${this.endpoints.cerberus.data}/stream`, formData);
+  }
+
+  getStreamByID(id: string): StreamExtended | null {
+    const currentStreams = this.streamsSubject.value;
+
+    const stream = currentStreams.find((stream) => stream.StreamID === id);
+
+    return stream ?? null;
   }
 
   newStream(stream: Stream): Observable<any> {
