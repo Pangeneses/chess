@@ -11,7 +11,7 @@
         <video
           #videoPlayer
           class="video-preview"
-          [src]="{{VIDEO_REPO}}/{{ CurrentVideo?.VideoUsername }}"
+          [src]="VIDEO_REPO + '/' + CurrentVideo?.VideoFilename"
           controls
         >
           Your browser does not support the video tag.
