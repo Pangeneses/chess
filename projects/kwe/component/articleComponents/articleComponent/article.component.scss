@@ -57,7 +57,7 @@
   border: 2px solid #544380;
 }
 
-.article-thread-info {
+.article-journal-info {
   position: absolute;
   top: 0;
   height: 100%;
@@ -96,18 +96,6 @@
   text-wrap: wrap;
   overflow-y: scroll;
   background-color: whitesmoke;
-  border: 2px solid #544380;
-}
-
-.article-access {
-  position: absolute;
-  bottom: 7.4em;
-  height: 2.4em;
-  width: 100%;
-  font-size: 1em;
-  padding-left: 0.35em;
-  display: flex;
-  align-content: center;
   border: 2px solid #544380;
 }
 
@@ -153,10 +141,22 @@
   background-color: whitesmoke;
 }
 
-.article-title::placeholder {
-  font-size: 1.2em;
-  display: flex;
-  align-items: center;
+.article-text-container {
+  flex: 0 1 auto;
+  overflow-y: scroll;
+  padding: 0.35em;
+  background-color: whitesmoke;
+  scrollbar-color: #544380 whitesmoke;
+}
+
+::ng-deep .article-text-container p {
+  display: block;
+  flex: 0 0 auto;
+  min-height: auto;
+  height: auto;
+  margin: 0.4em 0;
+  padding: 0.2em;
+  line-height: 1.4;
 }
 
 .article-footer {
