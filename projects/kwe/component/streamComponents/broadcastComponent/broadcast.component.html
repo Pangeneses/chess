@@ -10,17 +10,19 @@
         (click)="isLive ? stopBroadcast() : startBroadcast()"
       >
         <img
-          [src]="isLive ? '/icons/stop.svg' : '/icons/broadcast.svg'"
+          [src]="isLive ? '/icons/monitor-x.svg' : '/icons/monitor-play.svg'"
           [alt]="isLive ? 'Stop' : 'Start'"
         />
         <span>{{ isLive ? 'End Stream' : 'Go Live' }}</span>
       </div>
 
       <!-- Open viewer preview (only when live) -->
-      <div *ngIf="isLive" class="broadcast-preview-btn" (click)="openViewerPreview()">
-        <img src="/icons/eye.svg" alt="Preview" />
-        <span>Open Viewer</span>
-      </div>
+      @if (isLive) {
+        <div class="broadcast-preview-btn" (click)="openViewerPreview()">
+          <img src="/icons/eye.svg" alt="Preview" />
+          <span>Open Viewer</span>
+        </div>
+      }
 
       <!-- Cancel/Exit -->
       <div
@@ -93,10 +95,7 @@
         [disabled]="isLive"
       ></textarea>
 
-      <app-component-document
-        [html]="richTextContent"
-        (htmlChange)="richTextContent = $event"
-      >
+      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
       </app-component-document>
     </div>
   </div>
