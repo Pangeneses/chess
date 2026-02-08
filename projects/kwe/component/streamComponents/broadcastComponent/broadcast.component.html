@@ -3,7 +3,6 @@
 
   <div class="broadcast-card">
     <div class="broadcast-confirm">
-      <!-- Start/Stop broadcast button -->
       <div
         class="broadcast-confirm-accept"
         [class.live]="isLive"
@@ -16,7 +15,6 @@
         <span>{{ isLive ? 'End Stream' : 'Go Live' }}</span>
       </div>
 
-      <!-- Open viewer preview (only when live) -->
       @if (isLive) {
         <div class="broadcast-preview-btn" (click)="openViewerPreview()">
           <img src="/icons/eye.svg" alt="Preview" />
@@ -24,9 +22,8 @@
         </div>
       }
 
-      <!-- Cancel/Exit -->
       <div
-        class="broadcast-confirm-reject"
+        class="broadcast-confirm-end"
         [routerLink]="['/broadcasts']"
         routerLinkActive="active"
       >
