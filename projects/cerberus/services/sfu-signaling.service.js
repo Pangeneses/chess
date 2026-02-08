@@ -1,38 +1,10 @@
 const socketIO = require('socket.io');
 const { getRouter } = require('./mediasoup.service');
 
+const streams = new Map();
 let io;
 
-const streams = new Map();
-
 function initializeSFUSignaling(server) {
-  io.engine.on('connection_error', (err) => {
-    console.log('ENGINE.IO CONNECTION ERROR:', err.code, err.message);
-    console.log('Error context:', err.context);
-  });
-
-  io.on('connection', (socket) => {
-    console.log('SOCKET.IO CONNECT:', socket.id);
-
-    socket.conn.on('upgrade', () => {
-      console.log('UPGRADE SUCCESS:', socket.id);
-    });
-
-    socket.conn.on('upgradeError', (err) => {
-      console.log('UPGRADE ERROR:', err);
-    });
-
-    socket.on('disconnect', (reason) => {
-      console.log('SOCKET DISCONNECT:', socket.id, 'reason:', reason);
-    });
-  });
-
-  server.on('request', (req, res) => {
-    if (req.url.startsWith('/socket.io/')) {
-      console.log('HTTP HANDSHAKE:', req.method, req.url);
-    }
-  });
-
   io = socketIO(server, {
     path: '/socket.io/',
     transports: ['websocket'],
@@ -64,8 +36,56 @@ function initializeSFUSignaling(server) {
     },
   });
 
+  // Engine.IO debug
+  io.engine.on('connection_error', (err) => {
+    console.log('ENGINE.IO CONNECTION ERROR:', err.code, err.message);
+    console.log('Error context:', err.context);
+  });
+
+  // Log raw HTTP handshake for socket.io
+  server.on('request', (req, res) => {
+    if (req.url.startsWith('/socket.io/')) {
+      console.log('HTTP HANDSHAKE:', req.method, req.url);
+    }
+  });
+
+  // Single connection handler
   io.on('connection', (socket) => {
+    console.log('SOCKET.IO CONNECT:', socket.id);
     console.log('Client connected:', socket.id);
+
+    socket.conn.on('upgrade', () => {
+      console.log('UPGRADE SUCCESS:', socket.id);
+    });
+
+    socket.conn.on('upgradeError', (err) => {
+      console.log('UPGRADE ERROR:', err);
+    });
+
+    socket.on('disconnect', (reason) => {
+      console.log('SOCKET DISCONNECT:', socket.id, 'reason:', reason);
+      console.log('Client disconnected:', socket.id);
+
+      // Cleanup on disconnect
+      streams.forEach((stream, streamId) => {
+        const transport = stream.transports.get(socket.id);
+        if (transport) {
+          transport.close();
+          stream.transports.delete(socket.id);
+        }
+
+        const consumer = stream.consumers.get(socket.id);
+        if (consumer) {
+          consumer.close();
+          stream.consumers.delete(socket.id);
+        }
+
+        if (stream.transports.size === 0) {
+          streams.delete(streamId);
+          io.emit('streamEnded', { streamId });
+        }
+      });
+    });
 
     // Get router capabilities
     socket.on('getRouterRtpCapabilities', (callback) => {
@@ -81,7 +101,7 @@ function initializeSFUSignaling(server) {
           listenIps: [
             {
               ip: '0.0.0.0',
-              announcedIp: 'YOUR_PUBLIC_IP', // Replace with your server's public IP
+              announcedIp: 'YOUR_PUBLIC_IP', // TODO: replace with real public IP
             },
           ],
           enableUdp: true,
@@ -137,7 +157,6 @@ function initializeSFUSignaling(server) {
 
         stream.producerId = producer.id;
 
-        // Notify all viewers that stream is live
         socket.broadcast.emit('streamAvailable', { streamId });
 
         callback({ id: producer.id });
@@ -155,7 +174,7 @@ function initializeSFUSignaling(server) {
           listenIps: [
             {
               ip: '0.0.0.0',
-              announcedIp: 'YOUR_PUBLIC_IP', // Replace with your server's public IP
+              announcedIp: 'YOUR_PUBLIC_IP', // TODO: replace with real public IP
             },
           ],
           enableUdp: true,
@@ -232,40 +251,12 @@ function initializeSFUSignaling(server) {
     socket.on('stopBroadcast', ({ streamId }) => {
       const stream = streams.get(streamId);
       if (stream) {
-        // Close all transports
         stream.transports.forEach((transport) => transport.close());
         streams.delete(streamId);
 
-        // Notify viewers
         io.emit('streamEnded', { streamId });
         console.log(`Stream ended: ${streamId}`);
       }
-    });
-
-    // Cleanup on disconnect
-    socket.on('disconnect', () => {
-      console.log('Client disconnected:', socket.id);
-
-      // Check if broadcaster and cleanup
-      streams.forEach((stream, streamId) => {
-        const transport = stream.transports.get(socket.id);
-        if (transport) {
-          transport.close();
-          stream.transports.delete(socket.id);
-        }
-
-        const consumer = stream.consumers.get(socket.id);
-        if (consumer) {
-          consumer.close();
-          stream.consumers.delete(socket.id);
-        }
-
-        // If no more transports, stream is dead
-        if (stream.transports.size === 0) {
-          streams.delete(streamId);
-          io.emit('streamEnded', { streamId });
-        }
-      });
     });
   });
 
