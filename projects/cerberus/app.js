@@ -5,8 +5,9 @@ const cors = require("cors");
 const { initConnections } = require('./db'); 
 
 const http = require('http');
-const { initialize } = require('./services/mediasoup.service');
-const { initializeSFUSignaling } = require('./services/sfu.service');
+
+const { initializeMediasoup } = require('./services/mediasoup.service');
+const { initializeSFUSignaling } = require('./services/sfu-signaling.service');
 
 const fs = require('fs');
 const path = require('path');
@@ -38,7 +39,7 @@ app.use(cors({
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-DB-Origin'],
-  credentials: true, // Changed to true for socket.io
+  credentials: true, // Changed back to true for socket.io
 }));
 
 const publicDir = path.join(__dirname, './public');
@@ -64,17 +65,28 @@ const server = http.createServer(app);
 
 const PORT = process.env.PORT || 50002;
 
-(async () => {
+async function startServer() {
   try {
+    // Initialize database connections
     await initConnections();
-    await initialize();
-    initializeSFUSignaling(server);
+    console.log('Database connections initialized');
 
+    // Initialize Mediasoup
+    await initializeMediasoup();
+    console.log('Mediasoup initialized');
+
+    // Initialize SFU signaling
+    initializeSFUSignaling(server);
+    console.log('SFU signaling initialized');
+
+    // Start server
     server.listen(PORT, () => {
-      console.log(`Server started on port ${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
     console.error('Failed to start server:', error);
     process.exit(1);
   }
-})();
+}
+
+startServer();
