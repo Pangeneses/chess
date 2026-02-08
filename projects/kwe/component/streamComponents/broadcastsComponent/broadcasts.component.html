@@ -13,8 +13,57 @@
     }
 
     <div class="broadcasts-listed">
-      @for (stream of streamChunk; track streamTrackFN($index, stream)) {
-        <div class="broadcasts-stream-card" (click)="watchStream(stream.StreamID)">
+      @if (hasLiveStreams) {
+        <div class="live-section-header">
+          <span class="live-pulse">🔴</span>
+          <span>Live Now</span>
+        </div>
+        
+        @for (stream of liveStreams; track streamTrackFN($index, stream)) {
+          <div class="broadcasts-stream-card live" (click)="watchStream(stream)">
+            <div class="stream-content">
+              <div class="stream-title-row">
+                <div class="stream-title" [innerHTML]="stream.StreamTitle"></div>
+                <span class="live-badge">LIVE</span>
+              </div>
+
+              <div class="stream-plot" [innerHTML]="stream.StreamPlot"></div>
+
+              <div class="stream-footer">
+                <div class="stream-author">
+                  {{ stream.StreamUsername }}
+                </div>
+                <div class="stream-duration">
+                  {{ getStreamDuration(stream) }}
+                </div>
+                <div class="stream-category">
+                  {{ stream.StreamCategory.category }}
+                </div>
+              </div>
+
+              <div class="stream-hashtags">
+                {{ stream.StreamHashtags.join(' ') }}
+              </div>
+            </div>
+
+            <div class="stream-image">
+              @if (stream.StreamAvatar) {
+                <img src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}" alt="Stream Image" />
+              } @else {
+                <img
+                  src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp"
+                  alt="Stream Image"
+                />
+              }
+            </div>
+          </div>
+        }
+
+        <div class="section-divider"></div>
+      }
+
+      @for (stream of archivedStreams; track streamTrackFN($index, stream)) {
+        <div class="broadcasts-stream-card" (click)="watchStream(stream)">
           <div class="stream-content">
             <div class="stream-title" [innerHTML]="stream.StreamTitle"></div>
 
@@ -39,11 +88,10 @@
 
           <div class="stream-image">
             @if (stream.StreamAvatar) {
-              <img src="{{ AVATAR_REPO }}/{{ stream?.StreamAvatar }}" alt="Stream Image" />
-            }
-            @if (!stream.StreamAvatar) {
+              <img src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}" alt="Stream Image" />
+            } @else {
               <img
-                src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
+                src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp"
                 alt="Stream Image"
               />
             }
@@ -51,7 +99,7 @@
         </div>
       } @empty {
         <div class="stream-card">
-          <div class="stream-title">No stream found.</div>
+          <div class="stream-title">No streams found.</div>
         </div>
       }
     </div>
