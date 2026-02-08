@@ -218,6 +218,11 @@ export class StreamService {
       path: '/socket.io/',
       transports: ['websocket'],
       reconnection: true,
+      forceNew: true,
+      upgrade: false,
+      query: {
+        EIO: 3,
+      },
     });
 
     this.socket.on('connect', () => console.log('Connected to signaling server'));
