@@ -7,14 +7,18 @@ const streams = new Map();
 
 function initializeSFUSignaling(server) {
   io = socketIO(server, {
+    path: '/socket.io/',
     cors: {
       origin: [
         'https://pangeneses.com',
         'https://reddragonsociety.com',
         'https://houseofreddragon.com',
       ],
+      methods: ['GET', 'POST'],
       credentials: true,
     },
+    transports: ['websocket'], // <— IMPORTANT
+    allowEIO3: true, // <— Fixes Angular/Socket.IO v4 handshake mismatch
   });
 
   io.on('connection', (socket) => {
@@ -188,7 +192,7 @@ function initializeSFUSignaling(server) {
         // Close all transports
         stream.transports.forEach((transport) => transport.close());
         streams.delete(streamId);
-        
+
         // Notify viewers
         io.emit('streamEnded', { streamId });
         console.log(`Stream ended: ${streamId}`);
