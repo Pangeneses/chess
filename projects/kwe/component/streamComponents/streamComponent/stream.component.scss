@@ -40,6 +40,12 @@
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #e0e0e0;
+  }
 }
 
 .stream-close img {
@@ -65,10 +71,69 @@
   background-color: black;
 }
 
+.stream-preview-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
 .stream-preview {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.live-indicator {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.live-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(255, 0, 0, 0.95);
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  font-size: 0.9em;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.stream-loading,
+.stream-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: rgba(0, 0, 0, 0.8);
+  
+  p {
+    font-size: 1.2em;
+  }
+}
+
+.stream-error {
+  color: #ff4444;
 }
 
 .stream-details {
@@ -86,6 +151,21 @@
   overflow-y: scroll;
   background-color: whitesmoke;
   border: 2px solid #544380;
+
+  p {
+    margin: 0.25em 0;
+  }
+}
+
+.stream-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75em;
+  color: #666;
+  word-break: break-all;
+  padding: 0.5em;
+  background: #f5f5f5;
+  border-radius: 4px;
+  margin-top: 0.5em;
 }
 
 .stream-category {

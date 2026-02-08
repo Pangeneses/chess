@@ -2,27 +2,52 @@
   <app-component-header class="stream-header" />
 
   <div class="stream-card">
-    <div class="stream-close" [routerLink]="['/movies']" routerLinkActive="active">
+    <div class="stream-close" [routerLink]="['/broadcasts']" routerLinkActive="active">
       <img src="/icons/x.svg" alt="X" />
     </div>
 
     <div class="stream-journal-info">
       <div class="stream-detail-split">
-        <video
-          #streamPlayer
-          class="stream-preview"
-          [src]="VIDEO_REPO + '/' + CurrentStream?.StreamFilename"
-          controls
-        >
-          Your browser does not support the video tag.
-        </video>
+        <!-- Live stream or archived video -->
+        <div class="stream-preview-container">
+          <video
+            #streamPlayer
+            class="stream-preview"
+            [src]="isLiveStream ? null : VIDEO_REPO + '/' + CurrentStream?.StreamFilename"
+            [controls]="!isLiveStream"
+            [autoplay]="isLiveStream"
+            [muted]="false"
+            playsinline
+            (dblclick)="toggleFullscreen($event)"
+          >
+            Your browser does not support the video tag.
+          </video>
+
+          <!-- Live indicator -->
+          <div *ngIf="isLiveStream" class="live-indicator">
+            <span class="live-badge">🔴 LIVE</span>
+          </div>
+
+          <!-- Loading state -->
+          <div *ngIf="loading" class="stream-loading">
+            <p>Loading stream...</p>
+          </div>
+
+          <!-- Error state -->
+          <div *ngIf="error" class="stream-error">
+            <p>{{ error }}</p>
+          </div>
+        </div>
       </div>
 
       <div class="stream-detail-split">
         <div class="stream-details">
           <p>Author: {{ CurrentStream?.StreamUsername }}</p>
-          <p>Date: {{ CurrentStream?.StreamDate | date:'yyyy-MM-dd' }}</p>
+          <p>Date: {{ CurrentStream?.StreamDate | date:'yyyy-MM-dd HH:mm' }}</p>
           <p>Details: {{ CurrentStream?.StreamUserBio }}</p>
+          <p *ngIf="isLiveStream && CurrentStream?.mediasoupStreamId" class="stream-id">
+            Stream ID: {{ CurrentStream.mediasoupStreamId }}
+          </p>
         </div>
 
         <div class="stream-category">

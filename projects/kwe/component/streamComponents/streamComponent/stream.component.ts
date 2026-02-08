@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -8,6 +8,7 @@ import { FooterComponent } from '../../siteComponents/footerComponent/footer.com
 import { StreamService } from '../../../service/streamService/stream.service';
 
 import { environment } from '../../../environments/environment';
+import { StreamExtended } from '../../../types/streamTypes/stream.types';
 
 @Component({
   selector: 'app-component-stream',
@@ -15,14 +16,16 @@ import { environment } from '../../../environments/environment';
   templateUrl: './stream.component.html',
   styleUrls: ['./stream.component.scss'],
 })
-export class StreamComponent implements OnInit {
+export class StreamComponent implements OnInit, OnDestroy {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/stream';
 
-  CurrentStream: any | null = null;
-  AuthorPublic: any | null = null;
+  @ViewChild('streamPlayer') streamPlayer!: ElementRef<HTMLVideoElement>;
+
+  CurrentStream: StreamExtended | null = null;
 
   loading = true;
   error: string | null = null;
+  isLiveStream = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -30,30 +33,36 @@ export class StreamComponent implements OnInit {
     private streamService: StreamService,
   ) {}
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     const navigation = this.router.currentNavigation();
     const stateStream = navigation?.extras?.state?.['stream'] || history.state?.stream;
 
     if (stateStream) {
       this.CurrentStream = stateStream;
-      console.log(this.CurrentStream);
+      this.isLiveStream = stateStream.isLive;
+      console.log('Stream from state:', this.CurrentStream);
+      
+      if (this.isLiveStream) {
+        await this.startWatchingLiveStream(stateStream.mediasoupStreamId);
+      }
+      
       this.loading = false;
       return;
     }
 
-    this.route.queryParams.subscribe((params) => {
+    this.route.queryParams.subscribe(async (params) => {
       const streamID = params['id'];
 
       if (streamID) {
-        this.loadStream(streamID);
+        await this.loadStream(streamID);
       } else {
-        this.error = 'No Article ID provided.';
+        this.error = 'No Stream ID provided.';
         this.loading = false;
       }
     });
   }
 
-  loadStream(streamID: string) {
+  async loadStream(streamID: string): Promise<void> {
     this.loading = true;
 
     const streamData = this.streamService.getStreamByID(streamID);
@@ -65,7 +74,51 @@ export class StreamComponent implements OnInit {
     }
 
     this.CurrentStream = streamData;
+    this.isLiveStream = streamData.isLive;
+
+    if (this.isLiveStream && streamData.mediasoupStreamId) {
+      await this.startWatchingLiveStream(streamData.mediasoupStreamId);
+    }
+
     this.loading = false;
+  }
+
+  async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {
+    try {
+      const remoteStream = await this.streamService.startConsuming(mediasoupStreamId);
+      
+      // Wait for video element to be available
+      setTimeout(() => {
+        if (this.streamPlayer?.nativeElement) {
+          this.streamPlayer.nativeElement.srcObject = remoteStream;
+        }
+      }, 100);
+
+      console.log('Connected to live stream:', mediasoupStreamId);
+    } catch (err) {
+      console.error('Failed to connect to live stream:', err);
+      this.error = 'Failed to connect to live stream';
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.isLiveStream && this.CurrentStream?.mediasoupStreamId) {
+      this.streamService.stopConsuming(this.CurrentStream.mediasoupStreamId);
+    }
+  }
+
+  toggleFullscreen(event: Event): void {
+    event.stopPropagation();
+
+    const streamElement = this.streamPlayer.nativeElement;
+
+    if (!document.fullscreenElement) {
+      streamElement.requestFullscreen().catch((err: Error) => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
   }
 
   CleanNBSP(text: string): string {
