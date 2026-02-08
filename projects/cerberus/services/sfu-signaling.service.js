@@ -10,6 +10,8 @@ function initializeSFUSignaling(server) {
     path: '/socket.io/',
     transports: ['websocket'],
     allowEIO3: true,
+    pingTimeout: 30000,
+    pingInterval: 25000,
     cors: {
       origin: (origin, callback) => {
         const allowed = [
