@@ -6,21 +6,33 @@ let io;
 const streams = new Map();
 
 function initializeSFUSignaling(server) {
-io = socketIO(server, {
-  path: "/socket.io/",
-  allowEIO3: true,
-  cors: {
-    origin: [
-      "https://pangeneses.com",
-      "https://reddragonsociety.com",
-      "https://admin.reddragonsociety.com",
-      "https://houseofreddragon.com",
-      "https://baphomet.houseofreddragon.com",
-    ],
-    methods: ["GET", "POST"]
-  }
-});
-
+  io = socketIO(server, {
+    path: '/socket.io/',
+    transports: ['websocket'],
+    allowEIO3: true,
+    cors: {
+      origin: (origin, callback) => {
+        const allowed = [
+          'https://pangeneses.com',
+          'https://www.pangeneses.com',
+          'https://reddragonsociety.com',
+          'https://www.reddragonsociety.com',
+          'https://admin.reddragonsociety.com',
+          'https://houseofreddragon.com',
+          'https://www.houseofreddragon.com',
+          'https://baphomet.houseofreddragon.com',
+        ];
+        if (!origin || allowed.includes(origin)) {
+          callback(null, true);
+        } else {
+          console.log('❌ Blocked WebSocket origin:', origin);
+          callback('Origin not allowed', false);
+        }
+      },
+      methods: ['GET', 'POST'],
+      credentials: true,
+    },
+  });
 
   io.on('connection', (socket) => {
     console.log('Client connected:', socket.id);
