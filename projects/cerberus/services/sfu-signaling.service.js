@@ -6,20 +6,23 @@ let io;
 const streams = new Map();
 
 function initializeSFUSignaling(server) {
-  io = socketIO(server, {
-    path: '/socket.io/',
-    cors: {
-      origin: [
-        'https://pangeneses.com',
-        'https://reddragonsociety.com',
-        'https://houseofreddragon.com',
-      ],
-      methods: ['GET', 'POST'],
-      credentials: true,
-    },
-    transports: ['websocket'], // <— IMPORTANT
-    allowEIO3: true, // <— Fixes Angular/Socket.IO v4 handshake mismatch
-  });
+io = socketIO(server, {
+  path: "/socket.io/",
+  transports: ["websocket"],
+  allowEIO3: true,
+  cors: {
+    origin: [
+      "https://pangeneses.com",
+      "https://reddragonsociety.com",
+      "https://admin.reddragonsociety.com",
+      "https://houseofreddragon.com",
+      "https://baphomet.houseofreddragon.com",
+    ],
+    methods: ["GET", "POST"],
+    credentials: true
+  }
+});
+
 
   io.on('connection', (socket) => {
     console.log('Client connected:', socket.id);
