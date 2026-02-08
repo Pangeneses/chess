@@ -214,7 +214,7 @@ export class StreamService {
   /* ---------- Socket.io Connection ---------- */
 
   private initializeSocket(): void {
-    this.socket = io(this.endpoints.cerberus.signaling || 'https://pangeneses.com:3001', {
+    this.socket = io(this.endpoints.cerberus.signaling || 'https://pangeneses.com', {
       transports: ['websocket'],
       reconnection: true,
     });

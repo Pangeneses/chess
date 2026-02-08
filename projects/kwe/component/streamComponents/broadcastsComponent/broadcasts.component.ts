@@ -51,9 +51,6 @@ export class BroadcastsComponent implements OnInit, OnDestroy {
     this.streamService.streams$.subscribe((list) => {
       this.streamChunk = list;
       this.separateLiveStreams();
-      console.log('Streams received:', list);
-      console.log('Live streams:', this.liveStreams);
-      console.log('Archived streams:', this.archivedStreams);
     });
     this.platform = this.platformService.platform;
   }
@@ -61,7 +58,6 @@ export class BroadcastsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.fetch(this.filtered, undefined, undefined);
     
-    // Refresh live streams every 30 seconds
     this.refreshSubscription = interval(30000).subscribe(() => {
       if (this.hasLiveStreams) {
         this.fetch(this.filtered, undefined, 'down');

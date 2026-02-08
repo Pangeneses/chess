@@ -3,8 +3,7 @@ const { getRouter } = require('./mediasoup.service');
 
 let io;
 
-// Track active streams
-const streams = new Map(); // streamId → { producerId, transports: Map, consumers: Map }
+const streams = new Map();
 
 function initializeSFUSignaling(server) {
   io = socketIO(server, {

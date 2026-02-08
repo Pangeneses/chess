@@ -39,7 +39,7 @@ app.use(cors({
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-DB-Origin'],
-  credentials: true, // Changed back to true for socket.io
+  credentials: true, 
 }));
 
 const publicDir = path.join(__dirname, './public');
