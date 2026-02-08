@@ -8,7 +8,6 @@ const streams = new Map();
 function initializeSFUSignaling(server) {
 io = socketIO(server, {
   path: "/socket.io/",
-  transports: ["websocket"],
   allowEIO3: true,
   cors: {
     origin: [
@@ -18,8 +17,7 @@ io = socketIO(server, {
       "https://houseofreddragon.com",
       "https://baphomet.houseofreddragon.com",
     ],
-    methods: ["GET", "POST"],
-    credentials: true
+    methods: ["GET", "POST"]
   }
 });
 

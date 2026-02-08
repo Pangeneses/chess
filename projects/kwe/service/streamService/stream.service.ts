@@ -219,18 +219,9 @@ export class StreamService {
       transports: ['websocket'],
       reconnection: true,
     });
-
-    this.socket.on('connect', () => {
-      console.log('Connected to signaling server');
-    });
-
-    this.socket.on('disconnect', () => {
-      console.log('Disconnected from signaling server');
-    });
-
-    this.socket.on('error', (error: any) => {
-      console.error('Socket error:', error);
-    });
+    this.socket.on('connect', () => console.log('Connected to signaling server'));
+    this.socket.on('disconnect', (reason) => console.log('Disconnected:', reason));
+    this.socket.on('connect_error', (err) => console.error('Connect error:', err));
   }
 
   /* ---------- Mediasoup Device Initialization ---------- */
