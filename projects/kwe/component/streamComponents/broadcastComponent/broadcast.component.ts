@@ -45,6 +45,21 @@ export class BroadcastComponent implements OnInit {
 
   richTextContent: string = '';
 
+  @ViewChild('localPreview') localPreview!: ElementRef<HTMLVideoElement>;
+
+  isLive = false;
+  localStream: MediaStream | null = null;
+  streamId: string | null = null;
+
+  categoryFilter: CategoryFilter = {
+    category: CategoryEnum.Unspecified,
+    subcategory: UnspecifiedEnum.Unspecified,
+  };
+
+  hashtagInput: string = '';
+  streamTitle: string = '';
+  today = new Date();
+
   constructor(
     private router: Router,
     private userService: UserService,
@@ -64,16 +79,9 @@ export class BroadcastComponent implements OnInit {
     });
   }
 
-  categoryFilter: CategoryFilter = {
-    category: CategoryEnum.Unspecified,
-    subcategory: UnspecifiedEnum.Unspecified,
-  };
-
   onCategoryChanged(filter: CategoryFilter): void {
     this.categoryFilter = filter;
   }
-
-  hashtagInput: string = '';
 
   onHashtagInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value;
@@ -111,16 +119,6 @@ export class BroadcastComponent implements OnInit {
       .slice(0, 5);
   }
 
-  streamTitle: string = '';
-
-  today = new Date();
-
-  @ViewChild('localPreview') localPreview!: ElementRef<HTMLVideoElement>;
-
-  isLive = false;
-  localStream: MediaStream | null = null;
-  streamId: string | null = null;
-
   async startBroadcast(): Promise<void> {
     if (!this.streamTitle || !this.richTextContent) {
       alert('Title and content are required.');
@@ -143,7 +141,6 @@ export class BroadcastComponent implements OnInit {
         StreamCategory: this.categoryFilter,
         StreamHashtags: this.parseHashtags(this.hashtagInput),
         StreamVisibility: true,
-        // NEW: this will be the Mediasoup stream ID
         isLive: true,
       };
 
@@ -173,7 +170,6 @@ export class BroadcastComponent implements OnInit {
 
   openViewerPreview(): void {
     if (this.streamId) {
-      // Open in new tab/window
       window.open(`/stream?id=${this.streamId}`, '_blank');
     }
   }
@@ -181,10 +177,10 @@ export class BroadcastComponent implements OnInit {
   toggleFullscreen(event: Event): void {
     event.stopPropagation();
 
-    const streamElement = this.streamPlayer.nativeElement;
+    const streamElement = this.localPreview.nativeElement;
 
     if (!document.fullscreenElement) {
-      streamElement.requestFullscreen().catch((err) => {
+      streamElement.requestFullscreen().catch((err: Error) => {
         console.error(`Error attempting to enable fullscreen: ${err.message}`);
       });
     } else {

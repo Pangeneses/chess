@@ -4,24 +4,30 @@
   <div class="broadcast-card">
     <div class="broadcast-confirm">
       <!-- Start/Stop broadcast button -->
-      <div class="broadcast-confirm-accept" (click)="isLive ? stopBroadcast() : startBroadcast()">
-        <img [src]="isLive ? '/icons/stop.svg' : '/icons/broadcast.svg'" 
-             [alt]="isLive ? 'Stop' : 'Start'" />
+      <div
+        class="broadcast-confirm-accept"
+        [class.live]="isLive"
+        (click)="isLive ? stopBroadcast() : startBroadcast()"
+      >
+        <img
+          [src]="isLive ? '/icons/stop.svg' : '/icons/broadcast.svg'"
+          [alt]="isLive ? 'Stop' : 'Start'"
+        />
         <span>{{ isLive ? 'End Stream' : 'Go Live' }}</span>
       </div>
 
       <!-- Open viewer preview (only when live) -->
-      <div *ngIf="isLive" 
-           class="broadcast-preview-btn" 
-           (click)="openViewerPreview()">
+      <div *ngIf="isLive" class="broadcast-preview-btn" (click)="openViewerPreview()">
         <img src="/icons/eye.svg" alt="Preview" />
         <span>Open Viewer</span>
       </div>
 
       <!-- Cancel/Exit -->
-      <div class="broadcast-confirm-reject" 
-           [routerLink]="['/broadcasts']" 
-           routerLinkActive="active">
+      <div
+        class="broadcast-confirm-reject"
+        [routerLink]="['/broadcasts']"
+        routerLinkActive="active"
+      >
         <img src="/icons/x.svg" alt="Cancel" />
       </div>
     </div>
@@ -40,7 +46,7 @@
           >
             Your browser does not support video.
           </video>
-          
+
           <!-- Live indicator overlay -->
           <div *ngIf="isLive" class="live-indicator">
             <span class="live-badge">🔴 LIVE</span>
@@ -80,17 +86,16 @@
     </div>
 
     <div class="broadcast-content">
-      <textarea 
-        class="broadcast-title" 
-        placeholder="STREAM TITLE" 
+      <textarea
+        class="broadcast-title"
+        placeholder="STREAM TITLE"
         [(ngModel)]="streamTitle"
         [disabled]="isLive"
       ></textarea>
 
-      <app-component-document 
-        [html]="richTextContent" 
+      <app-component-document
+        [html]="richTextContent"
         (htmlChange)="richTextContent = $event"
-        [disabled]="isLive"
       >
       </app-component-document>
     </div>
