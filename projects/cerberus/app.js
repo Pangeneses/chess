@@ -3,7 +3,6 @@ require('dotenv').config();
 const express = require('express');
 const cors = require("cors");
 const { initConnections } = require('./db'); 
-
 const http = require('http');
 
 const { initializeMediasoup } = require('./services/mediasoup.service');
@@ -17,25 +16,29 @@ const publicRoutes = require('./routes/public.routes');
 
 const app = express();
 
+const server = http.createServer(app);
+
+initializeSFUSignaling(server);
+
 app.use(express.json({ limit: '5000mb' }));
 app.use(express.urlencoded({ limit: '5000mb', extended: true }));
 
 app.use(cors({
   origin: [
-      'http://localhost:6001',
-      'http://localhost:6002',
-      'http://localhost:6003',
-      'http://localhost:6004',
-      'http://localhost:6005',
-      'https://pangeneses.com',
-      'https://hv4d.pangeneses.com',
-      'https://www.pangeneses.com',
-      'https://admin.reddragonsociety.com',
-      'https://reddragonsociety.com',
-      'https://www.reddragonsociety.com',
-      'https://baphomet.houseofreddragon.com',
-      'https://houseofreddragon.com',
-      'https://www.houseofreddragon.com',
+    'http://localhost:6001',
+    'http://localhost:6002',
+    'http://localhost:6003',
+    'http://localhost:6004',
+    'http://localhost:6005',
+    'https://pangeneses.com',
+    'https://hv4d.pangeneses.com',
+    'https://www.pangeneses.com',
+    'https://admin.reddragonsociety.com',
+    'https://reddragonsociety.com',
+    'https://www.reddragonsociety.com',
+    'https://baphomet.houseofreddragon.com',
+    'https://houseofreddragon.com',
+    'https://www.houseofreddragon.com',
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-DB-Origin'],
@@ -58,26 +61,18 @@ app.get('/', (req, res) => {
 
 app.use('/api/v1', apiRoutes);
 app.use('/api/public', publicRoutes);
-
 app.use('/public', express.static('public'));
-
-initializeSFUSignaling(server);
-
-const server = http.createServer(app);
 
 const PORT = process.env.PORT || 50002;
 
 async function startServer() {
   try {
-    // Initialize database connections
     await initConnections();
     console.log('Database connections initialized');
 
-    // Initialize Mediasoup
     await initializeMediasoup();
     console.log('Mediasoup initialized');
 
-    // Start server
     server.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
