@@ -87,13 +87,22 @@ function initializeSFUSignaling(server) {
     // -----------------------------------------------------
 
     // Router capabilities
-    socket.on('getRouterRtpCapabilities', (callback) => {
-      const router = getRouter();
-      callback(router.rtpCapabilities);
+    socket.on('getRouterRtpCapabilities', (data, callback) => {
+      try {
+        const router = getRouter();
+        if (typeof callback === 'function') {
+          callback(router.rtpCapabilities);
+        } else {
+          console.log('getRouterRtpCapabilities called without ack callback');
+        }
+      } catch (err) {
+        console.error('getRouterRtpCapabilities error:', err);
+        if (typeof callback === 'function') callback({ error: err.message });
+      }
     });
 
     // Producer transport creation
-    socket.on('createProducerTransport', async ({ streamId }, callback) => {
+    socket.on('createProducerTransport', async ({ streamId } = {}, callback) => {
       try {
         const router = getRouter();
         const transport = await router.createWebRtcTransport({
@@ -105,27 +114,38 @@ function initializeSFUSignaling(server) {
 
         ensureStream(streamId).transports.set(socket.id, transport);
 
-        callback({
-          id: transport.id,
-          iceParameters: transport.iceParameters,
-          iceCandidates: transport.iceCandidates,
-          dtlsParameters: transport.dtlsParameters,
-        });
+        if (typeof callback === 'function') {
+          callback({
+            id: transport.id,
+            iceParameters: transport.iceParameters,
+            iceCandidates: transport.iceCandidates,
+            dtlsParameters: transport.dtlsParameters,
+          });
+        } else {
+          console.log('createProducerTransport called without ack callback');
+        }
       } catch (err) {
         console.error('createProducerTransport error:', err);
-        callback({ error: err.message });
+        if (typeof callback === 'function') callback({ error: err.message });
       }
     });
 
     // Producer transport connect
-    socket.on('connectProducerTransport', async ({ streamId, dtlsParameters }, callback) => {
+    socket.on('connectProducerTransport', async ({ streamId, dtlsParameters } = {}, callback) => {
       try {
-        const transport = streams.get(streamId).transports.get(socket.id);
+        const stream = streams.get(streamId);
+        const transport = stream?.transports.get(socket.id);
+
         await transport.connect({ dtlsParameters });
-        callback({ success: true });
+
+        if (typeof callback === 'function') {
+          callback({ success: true });
+        } else {
+          console.log('connectProducerTransport called without ack callback');
+        }
       } catch (err) {
         console.error('connectProducerTransport error:', err);
-        callback({ error: err.message });
+        if (typeof callback === 'function') callback({ error: err.message });
       }
     });
 
@@ -140,17 +160,25 @@ function initializeSFUSignaling(server) {
 
         socket.broadcast.emit('streamAvailable', { streamId });
 
-        callback({ id: producer.id });
+        if (typeof callback === 'function') {
+          callback({ id: producer.id });
+        } else {
+          console.log('produce called without ack callback');
+        }
       } catch (err) {
         console.error('produce error:', err);
-        callback({ error: err.message });
+        if (typeof callback === 'function') callback({ error: err.message });
       }
     });
 
     // Consumer transport creation
-    socket.on('createConsumerTransport', async ({ streamId }, callback) => {
+    socket.on('createConsumerTransport', async ({ streamId } = {}, callback) => {
       try {
-        if (!streams.has(streamId)) return callback({ error: 'Stream not found' });
+        if (!streams.has(streamId)) {
+          if (typeof callback === 'function') callback({ error: 'Stream not found' });
+          else console.log('createConsumerTransport: stream not found, no callback');
+          return;
+        }
 
         const router = getRouter();
         const transport = await router.createWebRtcTransport({
@@ -162,27 +190,38 @@ function initializeSFUSignaling(server) {
 
         streams.get(streamId).transports.set(socket.id, transport);
 
-        callback({
-          id: transport.id,
-          iceParameters: transport.iceParameters,
-          iceCandidates: transport.iceCandidates,
-          dtlsParameters: transport.dtlsParameters,
-        });
+        if (typeof callback === 'function') {
+          callback({
+            id: transport.id,
+            iceParameters: transport.iceParameters,
+            iceCandidates: transport.iceCandidates,
+            dtlsParameters: transport.dtlsParameters,
+          });
+        } else {
+          console.log('createConsumerTransport called without ack callback');
+        }
       } catch (err) {
         console.error('createConsumerTransport error:', err);
-        callback({ error: err.message });
+        if (typeof callback === 'function') callback({ error: err.message });
       }
     });
 
     // Consumer transport connect
-    socket.on('connectConsumerTransport', async ({ streamId, dtlsParameters }, callback) => {
+    socket.on('connectConsumerTransport', async ({ streamId, dtlsParameters } = {}, callback) => {
       try {
-        const transport = streams.get(streamId).transports.get(socket.id);
+        const stream = streams.get(streamId);
+        const transport = stream?.transports.get(socket.id);
+
         await transport.connect({ dtlsParameters });
-        callback({ success: true });
+
+        if (typeof callback === 'function') {
+          callback({ success: true });
+        } else {
+          console.log('connectConsumerTransport called without ack callback');
+        }
       } catch (err) {
         console.error('connectConsumerTransport error:', err);
-        callback({ error: err.message });
+        if (typeof callback === 'function') callback({ error: err.message });
       }
     });
 
@@ -190,7 +229,11 @@ function initializeSFUSignaling(server) {
     socket.on('consume', async ({ streamId, rtpCapabilities }, callback) => {
       try {
         const stream = streams.get(streamId);
-        if (!stream || !stream.producerId) return callback({ error: 'Stream not available' });
+        if (!stream || !stream.producerId) {
+          if (typeof callback === 'function') callback({ error: 'Stream not available' });
+          else console.log('consume: stream not available, no callback');
+          return;
+        }
 
         const transport = stream.transports.get(socket.id);
         const consumer = await transport.consume({
@@ -201,15 +244,19 @@ function initializeSFUSignaling(server) {
 
         stream.consumers.set(socket.id, consumer);
 
-        callback({
-          id: consumer.id,
-          producerId: stream.producerId,
-          kind: consumer.kind,
-          rtpParameters: consumer.rtpParameters,
-        });
+        if (typeof callback === 'function') {
+          callback({
+            id: consumer.id,
+            producerId: stream.producerId,
+            kind: consumer.kind,
+            rtpParameters: consumer.rtpParameters,
+          });
+        } else {
+          console.log('consume called without ack callback');
+        }
       } catch (err) {
         console.error('consume error:', err);
-        callback({ error: err.message });
+        if (typeof callback === 'function') callback({ error: err.message });
       }
     });
 
