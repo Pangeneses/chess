@@ -36,23 +36,38 @@ function initializeSFUSignaling(server) {
     },
   });
 
-  // Engine.IO debug
+  // -----------------------------------------------------
+  // ENGINE.IO DEBUG
+  // -----------------------------------------------------
   io.engine.on('connection_error', (err) => {
     console.log('ENGINE.IO CONNECTION ERROR:', err.code, err.message);
-    console.log('Error context:', err.context);
+    console.log('Context:', err.context);
   });
 
-  // Log raw HTTP handshake for socket.io
-  server.on('request', (req, res) => {
+  io.engine.on('connection', (rawSocket) => {
+    console.log('ENGINE CONNECTION:', rawSocket.id, 'transport:', rawSocket.transport.name);
+
+    rawSocket.on('close', (reason) => {
+      console.log('ENGINE CLOSE:', rawSocket.id, 'reason:', reason);
+    });
+
+    rawSocket.on('error', (err) => {
+      console.log('ENGINE ERROR:', rawSocket.id, err);
+    });
+  });
+
+  // Log raw HTTP handshake
+  server.on('request', (req) => {
     if (req.url.startsWith('/socket.io/')) {
       console.log('HTTP HANDSHAKE:', req.method, req.url);
     }
   });
 
-  // Single connection handler
+  // -----------------------------------------------------
+  // SOCKET.IO CONNECTION
+  // -----------------------------------------------------
   io.on('connection', (socket) => {
     console.log('SOCKET.IO CONNECT:', socket.id);
-    console.log('Client connected:', socket.id);
 
     socket.conn.on('upgrade', () => {
       console.log('UPGRADE SUCCESS:', socket.id);
@@ -64,60 +79,31 @@ function initializeSFUSignaling(server) {
 
     socket.on('disconnect', (reason) => {
       console.log('SOCKET DISCONNECT:', socket.id, 'reason:', reason);
-      console.log('Client disconnected:', socket.id);
-
-      // Cleanup on disconnect
-      streams.forEach((stream, streamId) => {
-        const transport = stream.transports.get(socket.id);
-        if (transport) {
-          transport.close();
-          stream.transports.delete(socket.id);
-        }
-
-        const consumer = stream.consumers.get(socket.id);
-        if (consumer) {
-          consumer.close();
-          stream.consumers.delete(socket.id);
-        }
-
-        if (stream.transports.size === 0) {
-          streams.delete(streamId);
-          io.emit('streamEnded', { streamId });
-        }
-      });
+      cleanupClient(socket.id);
     });
 
-    // Get router capabilities
+    // -----------------------------------------------------
+    // SIGNALING API
+    // -----------------------------------------------------
+
+    // Router capabilities
     socket.on('getRouterRtpCapabilities', (callback) => {
       const router = getRouter();
       callback(router.rtpCapabilities);
     });
 
-    // Broadcaster: Create WebRTC transport for sending
+    // Producer transport creation
     socket.on('createProducerTransport', async ({ streamId }, callback) => {
       try {
         const router = getRouter();
         const transport = await router.createWebRtcTransport({
-          listenIps: [
-            {
-              ip: '0.0.0.0',
-              announcedIp: 'YOUR_PUBLIC_IP', // TODO: replace with real public IP
-            },
-          ],
+          listenIps: [{ ip: '0.0.0.0', announcedIp: 'YOUR_PUBLIC_IP' }],
           enableUdp: true,
           enableTcp: true,
           preferUdp: true,
         });
 
-        if (!streams.has(streamId)) {
-          streams.set(streamId, {
-            producerId: null,
-            transports: new Map(),
-            consumers: new Map(),
-          });
-        }
-
-        streams.get(streamId).transports.set(socket.id, transport);
+        ensureStream(streamId).transports.set(socket.id, transport);
 
         callback({
           id: transport.id,
@@ -125,67 +111,54 @@ function initializeSFUSignaling(server) {
           iceCandidates: transport.iceCandidates,
           dtlsParameters: transport.dtlsParameters,
         });
-      } catch (error) {
-        console.error('createProducerTransport error:', error);
-        callback({ error: error.message });
+      } catch (err) {
+        console.error('createProducerTransport error:', err);
+        callback({ error: err.message });
       }
     });
 
-    // Broadcaster: Connect transport
+    // Producer transport connect
     socket.on('connectProducerTransport', async ({ streamId, dtlsParameters }, callback) => {
       try {
-        const stream = streams.get(streamId);
-        const transport = stream.transports.get(socket.id);
+        const transport = streams.get(streamId).transports.get(socket.id);
         await transport.connect({ dtlsParameters });
         callback({ success: true });
-      } catch (error) {
-        console.error('connectProducerTransport error:', error);
-        callback({ error: error.message });
+      } catch (err) {
+        console.error('connectProducerTransport error:', err);
+        callback({ error: err.message });
       }
     });
 
-    // Broadcaster: Start producing media
+    // Produce media
     socket.on('produce', async ({ streamId, kind, rtpParameters }, callback) => {
       try {
         const stream = streams.get(streamId);
         const transport = stream.transports.get(socket.id);
 
-        const producer = await transport.produce({
-          kind,
-          rtpParameters,
-        });
-
+        const producer = await transport.produce({ kind, rtpParameters });
         stream.producerId = producer.id;
 
         socket.broadcast.emit('streamAvailable', { streamId });
 
         callback({ id: producer.id });
-      } catch (error) {
-        console.error('produce error:', error);
-        callback({ error: error.message });
+      } catch (err) {
+        console.error('produce error:', err);
+        callback({ error: err.message });
       }
     });
 
-    // Viewer: Create WebRTC transport for receiving
+    // Consumer transport creation
     socket.on('createConsumerTransport', async ({ streamId }, callback) => {
       try {
+        if (!streams.has(streamId)) return callback({ error: 'Stream not found' });
+
         const router = getRouter();
         const transport = await router.createWebRtcTransport({
-          listenIps: [
-            {
-              ip: '0.0.0.0',
-              announcedIp: 'YOUR_PUBLIC_IP', // TODO: replace with real public IP
-            },
-          ],
+          listenIps: [{ ip: '0.0.0.0', announcedIp: 'YOUR_PUBLIC_IP' }],
           enableUdp: true,
           enableTcp: true,
           preferUdp: true,
         });
-
-        if (!streams.has(streamId)) {
-          callback({ error: 'Stream not found' });
-          return;
-        }
 
         streams.get(streamId).transports.set(socket.id, transport);
 
@@ -195,38 +168,31 @@ function initializeSFUSignaling(server) {
           iceCandidates: transport.iceCandidates,
           dtlsParameters: transport.dtlsParameters,
         });
-      } catch (error) {
-        console.error('createConsumerTransport error:', error);
-        callback({ error: error.message });
+      } catch (err) {
+        console.error('createConsumerTransport error:', err);
+        callback({ error: err.message });
       }
     });
 
-    // Viewer: Connect transport
+    // Consumer transport connect
     socket.on('connectConsumerTransport', async ({ streamId, dtlsParameters }, callback) => {
       try {
-        const stream = streams.get(streamId);
-        const transport = stream.transports.get(socket.id);
+        const transport = streams.get(streamId).transports.get(socket.id);
         await transport.connect({ dtlsParameters });
         callback({ success: true });
-      } catch (error) {
-        console.error('connectConsumerTransport error:', error);
-        callback({ error: error.message });
+      } catch (err) {
+        console.error('connectConsumerTransport error:', err);
+        callback({ error: err.message });
       }
     });
 
-    // Viewer: Start consuming media
+    // Consume media
     socket.on('consume', async ({ streamId, rtpCapabilities }, callback) => {
       try {
-        const router = getRouter();
         const stream = streams.get(streamId);
-
-        if (!stream || !stream.producerId) {
-          callback({ error: 'Stream not available' });
-          return;
-        }
+        if (!stream || !stream.producerId) return callback({ error: 'Stream not available' });
 
         const transport = stream.transports.get(socket.id);
-
         const consumer = await transport.consume({
           producerId: stream.producerId,
           rtpCapabilities,
@@ -241,26 +207,61 @@ function initializeSFUSignaling(server) {
           kind: consumer.kind,
           rtpParameters: consumer.rtpParameters,
         });
-      } catch (error) {
-        console.error('consume error:', error);
-        callback({ error: error.message });
+      } catch (err) {
+        console.error('consume error:', err);
+        callback({ error: err.message });
       }
     });
 
     // Stop broadcast
     socket.on('stopBroadcast', ({ streamId }) => {
       const stream = streams.get(streamId);
-      if (stream) {
-        stream.transports.forEach((transport) => transport.close());
-        streams.delete(streamId);
+      if (!stream) return;
 
-        io.emit('streamEnded', { streamId });
-        console.log(`Stream ended: ${streamId}`);
-      }
+      stream.transports.forEach((t) => t.close());
+      streams.delete(streamId);
+
+      io.emit('streamEnded', { streamId });
+      console.log(`Stream ended: ${streamId}`);
     });
   });
 
   return io;
+}
+
+// -----------------------------------------------------
+// HELPERS
+// -----------------------------------------------------
+function ensureStream(streamId) {
+  if (!streams.has(streamId)) {
+    streams.set(streamId, {
+      producerId: null,
+      transports: new Map(),
+      consumers: new Map(),
+    });
+  }
+  return streams.get(streamId);
+}
+
+function cleanupClient(socketId) {
+  streams.forEach((stream, streamId) => {
+    const transport = stream.transports.get(socketId);
+    if (transport) {
+      transport.close();
+      stream.transports.delete(socketId);
+    }
+
+    const consumer = stream.consumers.get(socketId);
+    if (consumer) {
+      consumer.close();
+      stream.consumers.delete(socketId);
+    }
+
+    if (stream.transports.size === 0) {
+      streams.delete(streamId);
+      io.emit('streamEnded', { streamId });
+    }
+  });
 }
 
 module.exports = { initializeSFUSignaling };
