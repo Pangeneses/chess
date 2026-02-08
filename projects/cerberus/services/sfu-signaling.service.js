@@ -5,34 +5,34 @@ let io;
 
 const streams = new Map();
 
-io.engine.on('connection_error', (err) => {
-  console.log('ENGINE.IO CONNECTION ERROR:', err.code, err.message);
-  console.log('Error context:', err.context);
-});
-
-io.on('connection', (socket) => {
-  console.log('SOCKET.IO CONNECT:', socket.id);
-
-  socket.conn.on('upgrade', () => {
-    console.log('UPGRADE SUCCESS:', socket.id);
-  });
-
-  socket.conn.on('upgradeError', (err) => {
-    console.log('UPGRADE ERROR:', err);
-  });
-
-  socket.on('disconnect', (reason) => {
-    console.log('SOCKET DISCONNECT:', socket.id, 'reason:', reason);
-  });
-});
-
-server.on('request', (req, res) => {
-  if (req.url.startsWith('/socket.io/')) {
-    console.log('HTTP HANDSHAKE:', req.method, req.url);
-  }
-});
-
 function initializeSFUSignaling(server) {
+  io.engine.on('connection_error', (err) => {
+    console.log('ENGINE.IO CONNECTION ERROR:', err.code, err.message);
+    console.log('Error context:', err.context);
+  });
+
+  io.on('connection', (socket) => {
+    console.log('SOCKET.IO CONNECT:', socket.id);
+
+    socket.conn.on('upgrade', () => {
+      console.log('UPGRADE SUCCESS:', socket.id);
+    });
+
+    socket.conn.on('upgradeError', (err) => {
+      console.log('UPGRADE ERROR:', err);
+    });
+
+    socket.on('disconnect', (reason) => {
+      console.log('SOCKET DISCONNECT:', socket.id, 'reason:', reason);
+    });
+  });
+
+  server.on('request', (req, res) => {
+    if (req.url.startsWith('/socket.io/')) {
+      console.log('HTTP HANDSHAKE:', req.method, req.url);
+    }
+  });
+
   io = socketIO(server, {
     path: '/socket.io/',
     transports: ['websocket'],
