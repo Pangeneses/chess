@@ -5,7 +5,7 @@
     <div class="broadcast-nav">
       @if (!isLive) {
         <div class="broadcast-nav-go-live" [class.live]="isLive" (click)="startBroadcast()">
-          <img [src]="/icons/monitor-play.svg" [alt]="start'" />
+          <img src="/icons/monitor-play.svg" [alt]="start'" />
           <span>Start Stream</span>
         </div>
       } @else {
