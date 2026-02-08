@@ -59,7 +59,7 @@
         </div>
 
         <div class="stream-hashtags">
-          @if (CurrentStream?.StreamHashtags && CurrentStream?.StreamHashtags?.length > 0) {
+          @if (CurrentStream?.StreamHashtags?.length) {
             <p>{{ CurrentStream?.StreamHashtags?.join(', ') }}</p>
           }
         </div>
