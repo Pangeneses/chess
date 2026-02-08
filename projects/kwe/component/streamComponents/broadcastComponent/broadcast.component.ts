@@ -120,14 +120,20 @@ export class BroadcastComponent implements OnInit {
   }
 
   async startBroadcast(): Promise<void> {
+
     if (!this.streamTitle || !this.richTextContent) {
       alert('Title and content are required.');
       return;
     }
 
+    if (this.categoryFilter.category === CategoryEnum.Unspecified) {
+      alert('Please specify category.');
+      return;
+    }
+
     try {
       this.localStream = await navigator.mediaDevices.getUserMedia({
-        video: { width: 1280, height: 720 },
+        video: { width: 1920, height: 1080 },
         audio: true,
       });
 

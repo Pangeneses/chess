@@ -6,12 +6,10 @@
       @if (!isLive) {
         <div class="broadcast-nav-go-live" [class.live]="isLive" (click)="startBroadcast()">
           <img src="/icons/monitor-play.svg" alt="start" />
-          <span>Start Stream</span>
         </div>
       } @else {
         <div class="broadcast-nav-preview" (click)="openViewerPreview()">
           <img src="/icons/eye.svg" alt="Preview" />
-          <span>Open Viewer</span>
         </div>
       }
 
