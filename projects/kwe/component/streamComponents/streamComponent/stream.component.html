@@ -46,7 +46,7 @@
           <p>Date: {{ CurrentStream?.StreamDate | date: 'yyyy-MM-dd HH:mm' }}</p>
           <p>Details: {{ CurrentStream?.StreamUserBio }}</p>
           @if (isLiveStream && CurrentStream?.mediasoupStreamId) {
-            <p class="stream-id">Stream ID: {{ CurrentStream.mediasoupStreamId }}</p>
+            <p class="stream-id">Stream ID: {{ CurrentStream?.mediasoupStreamId }}</p>
           }
         </div>
 
@@ -59,8 +59,8 @@
         </div>
 
         <div class="stream-hashtags">
-          @if (CurrentStream?.StreamHashtags && CurrentStream.StreamHashtags.length > 0) {
-            <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
+          @if (CurrentStream?.StreamHashtags && CurrentStream?.StreamHashtags.length > 0) {
+            <p>{{ CurrentStream?.StreamHashtags.join(', ') }}</p>
           }
         </div>
       </div>
