@@ -61,6 +61,8 @@ app.use('/api/public', publicRoutes);
 
 app.use('/public', express.static('public'));
 
+initializeSFUSignaling(server);
+
 const server = http.createServer(app);
 
 const PORT = process.env.PORT || 50002;
@@ -74,10 +76,6 @@ async function startServer() {
     // Initialize Mediasoup
     await initializeMediasoup();
     console.log('Mediasoup initialized');
-
-    // Initialize SFU signaling
-    initializeSFUSignaling(server);
-    console.log('SFU signaling initialized');
 
     // Start server
     server.listen(PORT, () => {
