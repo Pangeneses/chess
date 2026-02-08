@@ -2,22 +2,13 @@
   <app-component-header class="broadcast-header"></app-component-header>
 
   <div class="broadcast-card">
-
     <div class="broadcast-nav">
-    
-      <div
-        class="broadcast-nav-go-live"
-        [class.live]="isLive"
-        (click)="isLive ? stopBroadcast() : startBroadcast()"
-      >
-        <img
-          [src]="isLive ? '/icons/monitor-x.svg' : '/icons/monitor-play.svg'"
-          [alt]="isLive ? 'Stop' : 'Start'"
-        />
-        <span>{{ isLive ? 'End Stream' : 'Go Live' }}</span>
-      </div>
-
-      @if (isLive) {
+      @if (!isLive) {
+        <div class="broadcast-nav-go-live" [class.live]="isLive" (click)="startBroadcast()">
+          <img [src]="/icons/monitor-play.svg" [alt]="start'" />
+          <span>Start Stream</span>
+        </div>
+      } @else {
         <div class="broadcast-nav-preview" (click)="openViewerPreview()">
           <img src="/icons/eye.svg" alt="Preview" />
           <span>Open Viewer</span>
@@ -26,17 +17,16 @@
 
       <div
         class="broadcast-nav-end"
+        (click)="stopBroadcast()"
         [routerLink]="['/broadcasts']"
         routerLinkActive="active"
       >
-        <img src="/icons/x.svg" alt="Cancel" />
+        <img src="/icons/monitor-x.svg" alt="end" />
       </div>
-    
     </div>
 
     <div class="broadcast-creator-tab">
       <div class="broadcast-detail-split">
-        <!-- Local preview video -->
         <div class="broadcast-preview-container">
           <video
             #localPreview
@@ -48,17 +38,18 @@
           >
             Your browser does not support video.
           </video>
-
-          <!-- Live indicator overlay -->
-          <div *ngIf="isLive" class="live-indicator">
-            <span class="live-badge">🔴 LIVE</span>
-          </div>
-
-          <!-- Placeholder when not streaming -->
-          <div *ngIf="!isLive && !localStream" class="stream-placeholder">
-            <img src="/icons/camera.svg" alt="Camera" />
-            <p>Click "Go Live" to start broadcasting</p>
-          </div>
+          
+          @if (isLive) {
+            <div class="live-indicator">
+              <span class="live-badge">🔴 LIVE</span>
+            </div>
+          }
+          @if (!isLive && !localStream) {
+            <div class="stream-placeholder">
+              <img src="/icons/camera.svg" alt="Camera" />
+              <p>Click "Go Live" to start broadcasting</p>
+            </div>
+          }
         </div>
       </div>
 
