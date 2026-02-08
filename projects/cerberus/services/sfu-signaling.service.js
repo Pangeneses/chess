@@ -24,6 +24,7 @@ function initializeSFUSignaling(server) {
           'https://www.houseofreddragon.com',
           'https://baphomet.houseofreddragon.com',
         ];
+
         if (!origin || allowed.includes(origin)) {
           callback(null, true);
         } else {
