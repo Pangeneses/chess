@@ -115,12 +115,68 @@ export class BroadcastComponent implements OnInit {
 
   today = new Date();
 
-  streamFile: File | null = null;
-  streamURL = this.VIDEO_REPO + '/ReDS.mp4';
+  @ViewChild('localPreview') localPreview!: ElementRef<HTMLVideoElement>;
 
-  @ViewChild('streamPlayer') streamPlayer!: ElementRef<HTMLVideoElement>;
+  isLive = false;
+  localStream: MediaStream | null = null;
+  streamId: string | null = null;
 
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  async startBroadcast(): Promise<void> {
+    if (!this.streamTitle || !this.richTextContent) {
+      alert('Title and content are required.');
+      return;
+    }
+
+    try {
+      this.localStream = await navigator.mediaDevices.getUserMedia({
+        video: { width: 1280, height: 720 },
+        audio: true,
+      });
+
+      this.localPreview.nativeElement.srcObject = this.localStream;
+
+      const streamData = {
+        StreamUserID: this.CurrentUser!.ID,
+        StreamTitle: this.streamTitle,
+        StreamPlot: this.richTextContent,
+        StreamDate: new Date().toISOString(),
+        StreamCategory: this.categoryFilter,
+        StreamHashtags: this.parseHashtags(this.hashtagInput),
+        StreamVisibility: true,
+        // NEW: this will be the Mediasoup stream ID
+        isLive: true,
+      };
+
+      this.streamId = await this.streamService.startProducing(this.localStream, streamData);
+
+      this.isLive = true;
+
+      alert(`Stream live! ID: ${this.streamId}`);
+    } catch (err) {
+      console.error('Broadcast start error:', err);
+      alert('Failed to start broadcast');
+    }
+  }
+
+  stopBroadcast(): void {
+    if (this.localStream) {
+      this.localStream.getTracks().forEach((track) => track.stop());
+    }
+
+    if (this.streamId) {
+      this.streamService.stopProducing(this.streamId);
+    }
+
+    this.isLive = false;
+    this.streamId = null;
+  }
+
+  openViewerPreview(): void {
+    if (this.streamId) {
+      // Open in new tab/window
+      window.open(`/stream?id=${this.streamId}`, '_blank');
+    }
+  }
 
   toggleFullscreen(event: Event): void {
     event.stopPropagation();
@@ -134,76 +190,5 @@ export class BroadcastComponent implements OnInit {
     } else {
       document.exitFullscreen();
     }
-  }
-
-  onFileSelectTriggered(): void {
-    this.fileInput.nativeElement.click();
-  }
-
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-
-    if (input.files && input.files.length > 0) {
-      this.streamFile = input.files[0];
-
-      const reader = new FileReader();
-
-      reader.onload = () => (this.streamURL = reader.result as string);
-
-      reader.readAsDataURL(this.streamFile);
-    }
-  }
-
-  submitStream(): void {
-    if (!this.streamTitle || !this.richTextContent) {
-      alert('Title and content are required.');
-      return;
-    }
-
-    if (!this.CurrentUser) {
-      alert('Cannot submit stream: missing user.');
-      return;
-    }
-
-    if (!this.streamFile) {
-      alert('Please select a stream file to upload.');
-      return;
-    }
-
-    const fileFormData = new FormData();
-    fileFormData.append('file', this.streamFile);
-
-    this.streamService.uploadStreamFile(fileFormData).subscribe({
-      next: (uploadResponse) => {
-        console.log('File uploaded:', uploadResponse);
-
-        const streamData = {
-          StreamUserID: this.CurrentUser!.ID,
-          StreamTitle: this.streamTitle,
-          StreamPlot: this.richTextContent,
-          StreamDate: this.today.toISOString(),
-          StreamCategory: this.categoryFilter,
-          StreamHashtags: this.parseHashtags(this.hashtagInput),
-          StreamFilename: uploadResponse.filename,
-          StreamVisibility: true,
-        };
-
-        this.streamService.newStream(streamData).subscribe({
-          next: () => {
-            alert('Stream uploaded!');
-            this.router.navigate(['/repository']);
-          },
-          error: (err) => {
-            console.error('Metadata creation error', err);
-            // TODO: Optionally delete the uploaded file here since metadata failed
-            alert('Failed to save stream metadata');
-          },
-        });
-      },
-      error: (err) => {
-        console.error('File upload error', err);
-        alert('Failed to upload stream file');
-      },
-    });
   }
 }

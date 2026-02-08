@@ -3,40 +3,63 @@
 
   <div class="broadcast-card">
     <div class="broadcast-confirm">
-      <div class="broadcast-confirm-accept" (click)="submitStream()">
-        <img src="/icons/save.svg" alt="Save" />
+      <!-- Start/Stop broadcast button -->
+      <div class="broadcast-confirm-accept" (click)="isLive ? stopBroadcast() : startBroadcast()">
+        <img [src]="isLive ? '/icons/stop.svg' : '/icons/broadcast.svg'" 
+             [alt]="isLive ? 'Stop' : 'Start'" />
+        <span>{{ isLive ? 'End Stream' : 'Go Live' }}</span>
       </div>
 
-      <div class="broadcast-confirm-reject" [routerLink]="['/movies']" routerLinkActive="active">
-        <img src="/icons/x.svg" alt="X" />
+      <!-- Open viewer preview (only when live) -->
+      <div *ngIf="isLive" 
+           class="broadcast-preview-btn" 
+           (click)="openViewerPreview()">
+        <img src="/icons/eye.svg" alt="Preview" />
+        <span>Open Viewer</span>
+      </div>
+
+      <!-- Cancel/Exit -->
+      <div class="broadcast-confirm-reject" 
+           [routerLink]="['/broadcasts']" 
+           routerLinkActive="active">
+        <img src="/icons/x.svg" alt="Cancel" />
       </div>
     </div>
 
     <div class="broadcast-creator-tab">
       <div class="broadcast-detail-split">
-        <video
-          #streamPlayer
-          class="broadcast-stream"
-          [src]="streamURL"
-          controls
-          (click)="onFileSelectTriggered()"
-        >
-          Your browser does not support the video tag.
-        </video>
+        <!-- Local preview video -->
+        <div class="broadcast-preview-container">
+          <video
+            #localPreview
+            class="broadcast-stream"
+            autoplay
+            muted
+            playsinline
+            (dblclick)="toggleFullscreen($event)"
+          >
+            Your browser does not support video.
+          </video>
+          
+          <!-- Live indicator overlay -->
+          <div *ngIf="isLive" class="live-indicator">
+            <span class="live-badge">🔴 LIVE</span>
+          </div>
+
+          <!-- Placeholder when not streaming -->
+          <div *ngIf="!isLive && !localStream" class="stream-placeholder">
+            <img src="/icons/camera.svg" alt="Camera" />
+            <p>Click "Go Live" to start broadcasting</p>
+          </div>
+        </div>
       </div>
-      <input
-        type="file"
-        #fileInput
-        (change)="onFileSelected($event)"
-        accept=".mp4"
-        style="display: none"
-      />
 
       <div class="broadcast-detail-split">
         <div class="broadcast-creator-details">
           <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
           <p>About: {{ CurrentUser?.UserBio }}</p>
+          <p *ngIf="isLive && streamId" class="stream-id">Stream ID: {{ streamId }}</p>
         </div>
 
         <app-component-category
@@ -51,14 +74,24 @@
           placeholder="up to 5 #hashtags"
           (input)="onHashtagInput($event)"
           (keydown)="onHashtagKeyDown($event)"
+          [disabled]="isLive"
         />
       </div>
     </div>
 
     <div class="broadcast-content">
-      <textarea class="broadcast-title" placeholder="VIDEO TITLE" [(ngModel)]="streamTitle"></textarea>
+      <textarea 
+        class="broadcast-title" 
+        placeholder="STREAM TITLE" 
+        [(ngModel)]="streamTitle"
+        [disabled]="isLive"
+      ></textarea>
 
-      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+      <app-component-document 
+        [html]="richTextContent" 
+        (htmlChange)="richTextContent = $event"
+        [disabled]="isLive"
+      >
       </app-component-document>
     </div>
   </div>

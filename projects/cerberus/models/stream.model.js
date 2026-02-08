@@ -49,14 +49,35 @@ const StreamSchema = new Schema({
       message: 'Each hashtag must be an alphanumeric string under 30 chars.',
     },
   },
+  isLive: {
+    type: Boolean,
+    default: true,
+    required: true,
+  },
+  mediasoupStreamId: {
+    type: String,
+    required: true,
+    unique: true,
+    validate: {
+      validator: function(v) {
+        return typeof v === 'string' && v.length > 0;
+      },
+      message: 'Mediasoup stream ID is required',
+    },
+  },
+  StreamEndedAt: {
+    type: Date,
+    required: false,
+  },
   StreamFilename: {
     type: String,
-    required: [true, `Stream requires filename.`],
+    required: false, 
     validate: {
       validator: function (v) {
-        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.mp4$/.test(v);
+        if (!v) return true;
+        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|webm)$/i.test(v);
       },
-      message: (props) => `Stream filename must be a valid UUID.mp4 format.`,
+      message: (props) => `Stream filename must be a valid UUID.(mp4|webm) format.`,
     },
   },
   StreamVisibility: {
@@ -66,6 +87,10 @@ const StreamSchema = new Schema({
     default: true,
   },
 });
+
+StreamSchema.index({ isLive: 1, StreamDate: -1 });
+StreamSchema.index({ mediasoupStreamId: 1 });
+StreamSchema.index({ StreamUserID: 1, StreamDate: -1 });
 
 const getStreamModel = (dbName) => {
   const { getConnection } = require('../db');

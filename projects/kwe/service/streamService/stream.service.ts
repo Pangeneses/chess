@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { BehaviorSubject, Observable, map, tap, catchError, of } from 'rxjs';
+import { BehaviorSubject, Observable, map, tap, catchError, of, firstValueFrom } from 'rxjs';
+import { io, Socket } from 'socket.io-client';
+import * as mediasoup from 'mediasoup-client';
 
 import { environment } from '../../environments/environment';
 
@@ -19,11 +21,209 @@ export class StreamService {
 
   private activeFilterKey = '';
 
+  private socket!: Socket;
+  private device?: mediasoup.Device;
+  private producerTransport?: mediasoup.types.Transport;
+  private consumerTransport?: mediasoup.types.Transport;
+  private producers: Map<string, mediasoup.types.Producer> = new Map();
+  private consumers: Map<string, mediasoup.types.Consumer> = new Map();
+
   constructor(private http: HttpClient) {
     this.restore();
+    this.initializeSocket();
   }
 
-  /* ---------- persistence ---------- */
+  /* ---------- Socket.io Connection ---------- */
+
+  private initializeSocket(): void {
+    this.socket = io(this.endpoints.cerberus.signaling || 'https://pangeneses.com:3001', {
+      transports: ['websocket'],
+      reconnection: true,
+    });
+
+    this.socket.on('connect', () => {
+      console.log('Connected to signaling server');
+    });
+
+    this.socket.on('disconnect', () => {
+      console.log('Disconnected from signaling server');
+    });
+
+    this.socket.on('error', (error: any) => {
+      console.error('Socket error:', error);
+    });
+  }
+
+  /* ---------- Mediasoup Device Initialization ---------- */
+
+  private async initializeDevice(): Promise<void> {
+    if (this.device?.loaded) return; 
+
+    this.device = new mediasoup.Device();
+
+    const rtpCapabilities = await this.socketRequest<mediasoup.types.RtpCapabilities>(
+      'getRouterRtpCapabilities',
+      {}
+    );
+
+    await this.device.load({ routerRtpCapabilities: rtpCapabilities });
+    console.log('Mediasoup device loaded');
+  }
+
+  /* ---------- Socket.io Promise Wrapper ---------- */
+
+  private socketRequest<T>(event: string, data: any): Promise<T> {
+    return new Promise((resolve, reject) => {
+      this.socket.emit(event, data, (response: any) => {
+        if (response?.error) {
+          reject(new Error(response.error));
+        } else {
+          resolve(response);
+        }
+      });
+    });
+  }
+
+  /* ---------- Producer (Broadcaster) Methods ---------- */
+
+  async startProducing(stream: MediaStream, metadata: any): Promise<string> {
+    await this.initializeDevice();
+
+    const response = await firstValueFrom(
+      this.http.post<any>(`${this.endpoints.cerberus.baseV1}/stream`, {
+        ...metadata,
+        mediasoupStreamId: this.generateStreamId(),
+      })
+    );
+
+    const streamId = response.Stream.mediasoupStreamId;
+
+    const transportParams = await this.socketRequest<any>('createProducerTransport', { streamId });
+    this.producerTransport = this.device!.createSendTransport(transportParams);
+
+    this.producerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
+      try {
+        await this.socketRequest('connectProducerTransport', { streamId, dtlsParameters });
+        callback();
+      } catch (error) {
+        errback(error as Error);
+      }
+    });
+
+    this.producerTransport.on('produce', async ({ kind, rtpParameters }, callback, errback) => {
+      try {
+        const { id } = await this.socketRequest<{ id: string }>('produce', {
+          streamId,
+          kind,
+          rtpParameters,
+        });
+        callback({ id });
+      } catch (error) {
+        errback(error as Error);
+      }
+    });
+
+    const videoTrack = stream.getVideoTracks()[0];
+    const audioTrack = stream.getAudioTracks()[0];
+
+    if (videoTrack) {
+      const videoProducer = await this.producerTransport.produce({ track: videoTrack });
+      this.producers.set(`${streamId}-video`, videoProducer);
+      console.log('Video producer created:', videoProducer.id);
+    }
+
+    if (audioTrack) {
+      const audioProducer = await this.producerTransport.produce({ track: audioTrack });
+      this.producers.set(`${streamId}-audio`, audioProducer);
+      console.log('Audio producer created:', audioProducer.id);
+    }
+
+    return streamId;
+  }
+
+  stopProducing(streamId: string): void {
+    this.producers.get(`${streamId}-video`)?.close();
+    this.producers.get(`${streamId}-audio`)?.close();
+    this.producers.delete(`${streamId}-video`);
+    this.producers.delete(`${streamId}-audio`);
+
+    this.producerTransport?.close();
+    this.producerTransport = undefined;
+
+    this.http.post(`${this.endpoints.cerberus.baseV1}/stream/end`, { mediasoupStreamId: streamId })
+      .subscribe({
+        next: () => console.log('Stream ended successfully'),
+        error: (err) => console.error('Failed to end stream:', err),
+      });
+  }
+
+  /* ---------- Consumer (Viewer) Methods ---------- */
+
+  async startConsuming(streamId: string): Promise<MediaStream> {
+    await this.initializeDevice();
+
+    const transportParams = await this.socketRequest<any>('createConsumerTransport', { streamId });
+    this.consumerTransport = this.device!.createRecvTransport(transportParams);
+
+    this.consumerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
+      try {
+        await this.socketRequest('connectConsumerTransport', { streamId, dtlsParameters });
+        callback();
+      } catch (error) {
+        errback(error as Error);
+      }
+    });
+
+    const mediaStream = new MediaStream();
+
+    for (const kind of ['video', 'audio']) {
+      try {
+        const consumeParams = await this.socketRequest<{
+          id: string;
+          producerId: string;
+          kind: mediasoup.types.MediaKind;
+          rtpParameters: mediasoup.types.RtpParameters;
+        }>('consume', {
+          streamId,
+          kind,
+          rtpCapabilities: this.device!.rtpCapabilities,
+        });
+
+        const consumer = await this.consumerTransport.consume({
+          id: consumeParams.id,
+          producerId: consumeParams.producerId,
+          kind: consumeParams.kind,
+          rtpParameters: consumeParams.rtpParameters,
+        });
+
+        mediaStream.addTrack(consumer.track);
+        this.consumers.set(`${streamId}-${kind}`, consumer);
+        console.log(`${kind} consumer created:`, consumer.id);
+      } catch (error) {
+        console.warn(`Failed to consume ${kind}:`, error);
+      }
+    }
+
+    return mediaStream;
+  }
+
+  stopConsuming(streamId: string): void {
+    this.consumers.get(`${streamId}-video`)?.close();
+    this.consumers.get(`${streamId}-audio`)?.close();
+    this.consumers.delete(`${streamId}-video`);
+    this.consumers.delete(`${streamId}-audio`);
+
+    this.consumerTransport?.close();
+    this.consumerTransport = undefined;
+  }
+
+  /* ---------- Helper: Generate Stream ID ---------- */
+
+  private generateStreamId(): string {
+    return `stream-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+  }
+
+  /* ---------- Persistence ---------- */
 
   private restore(): void {
     try {
@@ -52,7 +252,7 @@ export class StreamService {
     return this.streamsSubject.value;
   }
 
-  /* ---------- normalization ---------- */
+  /* ---------- Normalization ---------- */
 
   private normalize = (d: any): StreamExtended => ({
     StreamID: d.StreamID ?? '',
@@ -69,10 +269,13 @@ export class StreamService {
     },
     StreamFilename: d.StreamFilename ?? '',
     StreamHashtags: Array.isArray(d.StreamHashtags) ? d.StreamHashtags : [],
-    StreamVisibility: true,
+    StreamVisibility: d.StreamVisibility ?? true,
+    isLive: d.isLive ?? false,
+    mediasoupStreamId: d.mediasoupStreamId,
+    StreamEndedAt: d.StreamEndedAt,
   });
 
-  /* ---------- filter reset ---------- */
+  /* ---------- Filter Reset ---------- */
 
   resetForFilters(filterKey: string): void {
     if (filterKey !== this.activeFilterKey) {
@@ -81,7 +284,7 @@ export class StreamService {
     }
   }
 
-  /* ---------- merge + dedupe ---------- */
+  /* ---------- Merge + Dedupe ---------- */
 
   private merge(incoming: StreamExtended[]): void {
     const map = new Map<string, StreamExtended>();
@@ -89,14 +292,14 @@ export class StreamService {
     [...this.streamsSubject.value, ...incoming].forEach((t) => map.set(t.StreamID, t));
 
     const merged = [...map.values()].sort(
-      (a, b) => new Date(b.StreamDate).getTime() - new Date(a.StreamDate).getTime(),
+      (a, b) => new Date(b.StreamDate).getTime() - new Date(a.StreamDate).getTime()
     );
 
     this.persist(merged);
     this.streamsSubject.next(merged);
   }
 
-  /* ---------- chunk fetch ---------- */
+  /* ---------- Chunk Fetch ---------- */
 
   fetchChunk(options: {
     limit: number;
@@ -117,7 +320,7 @@ export class StreamService {
     ) {
       params = params.set(
         'FilterCategory',
-        options.filter.FilterCategory.category.replace(/[\s_]/g, ''),
+        options.filter.FilterCategory.category.replace(/[\s_]/g, '')
       );
     }
 
@@ -127,12 +330,12 @@ export class StreamService {
     ) {
       params = params.set(
         'FilterSubcategory',
-        options.filter.FilterCategory.subcategory.replace(/[\s_]/g, ''),
+        options.filter.FilterCategory.subcategory.replace(/[\s_]/g, '')
       );
     }
 
     options.filter?.FilterHashtag?.forEach(
-      (tag) => tag.trim() && (params = params.append('FilterHashtags', tag.trim())),
+      (tag) => tag.trim() && (params = params.append('FilterHashtags', tag.trim()))
     );
 
     if (options.filter?.FilterFrom) {
@@ -160,21 +363,15 @@ export class StreamService {
           if (list.length) this.merge(list);
         }),
         map((list) => list.length > 0),
-        catchError(() => of(false)),
+        catchError(() => of(false))
       );
   }
 
-  /* ---------- single ---------- */
-
-  uploadStreamFile(formData: FormData): Observable<any> {
-    return this.http.post(`${this.endpoints.cerberus.data}/stream`, formData);
-  }
+  /* ---------- Single Stream Operations ---------- */
 
   getStreamByID(id: string): StreamExtended | null {
     const currentStreams = this.streamsSubject.value;
-
     const stream = currentStreams.find((stream) => stream.StreamID === id);
-
     return stream ?? null;
   }
 
@@ -196,5 +393,15 @@ export class StreamService {
 
   deleteStream(id: string): Observable<any> {
     return this.http.delete(`${this.endpoints.cerberus.baseV1}/stream/${id}`);
+  }
+
+  /* ---------- Cleanup ---------- */
+
+  ngOnDestroy(): void {
+    this.producers.forEach((producer) => producer.close());
+    this.consumers.forEach((consumer) => consumer.close());
+    this.producerTransport?.close();
+    this.consumerTransport?.close();
+    this.socket?.disconnect();
   }
 }

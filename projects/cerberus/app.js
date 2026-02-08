@@ -2,7 +2,11 @@ require('dotenv').config();
 
 const express = require('express');
 const cors = require("cors");
-const { initConnections } = require('./db'); // Changed this line
+const { initConnections } = require('./db'); 
+
+const http = require('http');
+const { initialize } = require('./services/mediasoup.service');
+const { initializeSFUSignaling } = require('./services/sfu.service');
 
 const fs = require('fs');
 const path = require('path');
@@ -34,12 +38,8 @@ app.use(cors({
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-DB-Origin'],
-  credentials: false,
+  credentials: true, // Changed to true for socket.io
 }));
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json({ limit: '1mb' }));
 
 const publicDir = path.join(__dirname, './public');
 if (!fs.existsSync(publicDir)) {
@@ -60,10 +60,21 @@ app.use('/api/public', publicRoutes);
 
 app.use('/public', express.static('public'));
 
-const PORT = process.env.PORT || 500002;
+const server = http.createServer(app);
 
-initConnections().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server started on port ${PORT}`);
-  });
-});
+const PORT = process.env.PORT || 50002;
+
+(async () => {
+  try {
+    await initConnections();
+    await initialize();
+    initializeSFUSignaling(server);
+
+    server.listen(PORT, () => {
+      console.log(`Server started on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to start server:', error);
+    process.exit(1);
+  }
+})();

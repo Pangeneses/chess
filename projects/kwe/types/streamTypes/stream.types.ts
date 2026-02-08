@@ -7,7 +7,7 @@ export interface Stream {
   StreamDate: string;
   StreamCategory: CategoryFilter;
   StreamHashtags: string[];
-  StreamFilename: string;
+  StreamFilename?: string;
   StreamVisibility: boolean;
 }
 
@@ -16,6 +16,9 @@ export interface StreamExtended extends Stream {
   StreamUsername: string;
   StreamAvatar: string;
   StreamUserBio: string;
+  isLive: boolean;
+  mediasoupStreamId?: string;
+  StreamEndedAt?: string;
 }
 
 export interface StreamsResponse {
