@@ -8,7 +8,6 @@
 
     <div class="stream-journal-info">
       <div class="stream-detail-split">
-        <!-- Live stream or archived video -->
         <div class="stream-preview-container">
           <video
             #streamPlayer
@@ -23,17 +22,14 @@
             Your browser does not support the video tag.
           </video>
 
-          <!-- Live indicator -->
           <div *ngIf="isLiveStream" class="live-indicator">
             <span class="live-badge">🔴 LIVE</span>
           </div>
-
-          <!-- Loading state -->
+          
           <div *ngIf="loading" class="stream-loading">
             <p>Loading stream...</p>
           </div>
-
-          <!-- Error state -->
+          
           <div *ngIf="error" class="stream-error">
             <p>{{ error }}</p>
           </div>
