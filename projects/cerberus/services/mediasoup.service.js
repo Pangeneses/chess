@@ -3,55 +3,55 @@ const mediasoup = require('mediasoup');
 let worker;
 let router;
 
-async function createWorker() {
-  worker = await mediasoup.createWorker({
-    logLevel: 'warn',
-    rtcMinPort: 40000,
-    rtcMaxPort: 49999,
-  });
+async function initializeMediasoup() {
+  try {
+    worker = await mediasoup.createWorker({
+      logLevel: 'warn',
+      rtcMinPort: 10000,
+      rtcMaxPort: 10100,
+    });
 
-  console.log('Mediasoup worker PID:', worker.pid);
+    console.log('Mediasoup worker created [pid:%d]', worker.pid);
 
-  worker.on('died', () => {
-    console.error('Mediasoup worker died, exiting in 2 seconds...');
-    setTimeout(() => process.exit(1), 2000);
-  });
+    worker.on('died', () => {
+      console.error('Mediasoup worker died, exiting in 2 seconds... [pid:%d]', worker.pid);
+      setTimeout(() => process.exit(1), 2000);
+    });
 
-  return worker;
-}
+    router = await worker.createRouter({
+      mediaCodecs: [
+        {
+          kind: 'audio',
+          mimeType: 'audio/opus',
+          clockRate: 48000,
+          channels: 2,
+        },
+        {
+          kind: 'video',
+          mimeType: 'video/VP8',
+          clockRate: 90000,
+          parameters: {
+            'x-google-start-bitrate': 1000,
+          },
+        },
+      ],
+    });
 
-async function createRouter() {
-  const mediaCodecs = [
-    {
-      kind: 'audio',
-      mimeType: 'audio/opus',
-      clockRate: 48000,
-      channels: 2,
-    },
-    {
-      kind: 'video',
-      mimeType: 'video/VP8',
-      clockRate: 90000,
-      parameters: {
-        'x-google-start-bitrate': 8000,
-        'x-google-max-bitrate': 8000,
-      },
-    },
-  ];
-
-  router = await worker.createRouter({ mediaCodecs });
-  console.log('Mediasoup router created');
-  return router;
-}
-
-async function initialize() {
-  await createWorker();
-  await createRouter();
-  return { worker, router };
+    console.log('Mediasoup router created');
+  } catch (error) {
+    console.error('Failed to initialize mediasoup:', error);
+    throw error;
+  }
 }
 
 function getRouter() {
+  if (!router) {
+    throw new Error('Router not initialized. Call initializeMediasoup() first.');
+  }
   return router;
 }
 
-module.exports = { initialize, getRouter };
+module.exports = {
+  initializeMediasoup,
+  getRouter,
+};

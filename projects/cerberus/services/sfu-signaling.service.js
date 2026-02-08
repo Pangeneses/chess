@@ -1,5 +1,5 @@
 const socketIO = require('socket.io');
-const { getRouter } = require('mediasoup');
+const { getRouter } = require('./mediasoup.service');
 
 let io;
 
