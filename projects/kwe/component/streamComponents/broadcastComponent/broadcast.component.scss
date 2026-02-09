@@ -145,7 +145,7 @@
 }
 
 .broadcast-creator-details {
-  position: absolute;
+  position: relative;
   top: 0;
   height: 100%;
   width: 100%;
@@ -158,10 +158,6 @@
   overflow-y: scroll;
   background-color: whitesmoke;
   border: 2px solid #544380;
-
-  p {
-    margin: 0.25em 0;
-  }
 }
 
 .stream-id {
@@ -193,12 +189,6 @@
   display: flex;
   align-content: center;
   border: 2px solid #544380;
-
-  &:disabled {
-    background-color: #e0e0e0;
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
 }
 
 .broadcast-content {
