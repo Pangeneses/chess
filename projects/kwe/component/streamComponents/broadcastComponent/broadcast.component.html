@@ -52,11 +52,12 @@
       </div>
 
       <div class="broadcast-detail-split">
+
         <div class="broadcast-creator-details">
           <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
           <p>About: {{ CurrentUser?.UserBio }}</p>
-          <p *ngIf="isLive && streamId" class="stream-id">Stream ID: {{ streamId }}</p>
+          <p class="stream-id">Stream ID: {{ streamId }}</p>
         </div>
 
         <app-component-category
