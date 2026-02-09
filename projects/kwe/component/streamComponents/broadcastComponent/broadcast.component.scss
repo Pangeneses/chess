@@ -186,7 +186,7 @@
   top: 0;
   height: 100%;
   left: calc(2% + 0.15em + 25% + 0.15em);
-  width: calc(100% - 2% + 0.15em + 25% + 0.15em);
+  width: calc(100% - 2% - 0.15em - 25% - 0.15em);
   display: flex;
   flex-direction: column;
   overflow: hidden;
