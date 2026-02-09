@@ -52,27 +52,29 @@
       </div>
 
       <div class="broadcast-details">
-        <div class="broadcast-creator-details">
-          <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
-          <p>Date: {{ today | date: 'longDate' }}</p>
-          <p>About: {{ CurrentUser?.UserBio }}</p>
-          <p class="stream-id">Stream ID: {{ streamId }}</p>
+        <div class="broadcast-details-card">
+          <div class="broadcast-creator-details">
+            <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
+            <p>Date: {{ today | date: 'longDate' }}</p>
+            <p>About: {{ CurrentUser?.UserBio }}</p>
+            <p class="stream-id">Stream ID: {{ streamId }}</p>
+          </div>
+
+          <app-component-category
+            class="broadcast-category"
+            (categoryChanged)="onCategoryChanged($any($event))"
+          ></app-component-category>
+
+          <input
+            type="text"
+            class="broadcast-hashtags"
+            [(ngModel)]="hashtagInput"
+            placeholder="up to 5 #hashtags"
+            (input)="onHashtagInput($event)"
+            (keydown)="onHashtagKeyDown($event)"
+            [disabled]="isLive"
+          />
         </div>
-
-        <app-component-category
-          class="broadcast-category"
-          (categoryChanged)="onCategoryChanged($any($event))"
-        ></app-component-category>
-
-        <input
-          type="text"
-          class="broadcast-hashtags"
-          [(ngModel)]="hashtagInput"
-          placeholder="up to 5 #hashtags"
-          (input)="onHashtagInput($event)"
-          (keydown)="onHashtagKeyDown($event)"
-          [disabled]="isLive"
-        />
       </div>
     </div>
 
