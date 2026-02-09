@@ -69,10 +69,11 @@
   flex: 0 0 50%;
   width: 100%;
   display: flex;
+  flex-direction: column;
 }
 
 .broadcast-stream {
-  float: 1;
+  flex: 1;
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
