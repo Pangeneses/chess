@@ -2,6 +2,7 @@
   <app-component-header class="broadcast-header"></app-component-header>
 
   <div class="broadcast-card">
+
     <div class="broadcast-nav">
       @if (!isLive) {
         <div class="broadcast-nav-go-live" [class.live]="isLive" (click)="startBroadcast()">
@@ -24,6 +25,7 @@
     </div>
 
     <div class="broadcast-creator-details">
+    
       <div class="broadcast-detail-split">
         <video
           #localPreview

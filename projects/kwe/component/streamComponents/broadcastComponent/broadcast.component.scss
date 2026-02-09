@@ -56,28 +56,13 @@
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
-  border: 2px solid #544380;
-  cursor: pointer;
-  transition: background-color 0.2s;
-
-  &:hover {
-    background-color: #e0e0e0;
-  }
-
-  span {
-    font-size: 0.7em;
-    text-align: center;
-    margin-top: 2px;
-    color: #544380;
-    font-weight: bold;
-  }
 }
 
 .broadcast-creator-details {
-  position: absolute;
+  position: relative;
   top: 0;
   height: 100%;
-  left: 2%;
+  left: 0;
   width: 25%;
 }
 
