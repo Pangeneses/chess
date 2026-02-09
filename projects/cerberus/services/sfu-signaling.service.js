@@ -156,18 +156,16 @@ function initializeSFUSignaling(server) {
         const transport = stream.transports.get(socket.id);
 
         const producer = await transport.produce({ kind, rtpParameters });
-        stream.producerId = producer.id;
+
+        // store by kind
+        stream.producers.set(kind, producer);
 
         socket.broadcast.emit('streamAvailable', { streamId });
 
-        if (typeof callback === 'function') {
-          callback({ id: producer.id });
-        } else {
-          console.log('produce called without ack callback');
-        }
+        callback?.({ id: producer.id });
       } catch (err) {
         console.error('produce error:', err);
-        if (typeof callback === 'function') callback({ error: err.message });
+        callback?.({ error: err.message });
       }
     });
 
@@ -282,7 +280,7 @@ function initializeSFUSignaling(server) {
 function ensureStream(streamId) {
   if (!streams.has(streamId)) {
     streams.set(streamId, {
-      producerId: null,
+      producers: new Map(), // kind -> producer
       transports: new Map(),
       consumers: new Map(),
     });
