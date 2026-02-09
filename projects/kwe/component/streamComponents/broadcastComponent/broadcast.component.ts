@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -64,6 +64,7 @@ export class BroadcastComponent implements OnInit {
     private router: Router,
     private userService: UserService,
     private streamService: StreamService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -120,7 +121,6 @@ export class BroadcastComponent implements OnInit {
   }
 
   async startBroadcast(): Promise<void> {
-
     if (!this.streamTitle || !this.richTextContent) {
       alert('Title and content are required.');
       return;
@@ -155,6 +155,8 @@ export class BroadcastComponent implements OnInit {
       this.isLive = true;
 
       alert(`Stream live! ID: ${this.streamId}`);
+
+      this.cdr.detectChanges();
     } catch (err) {
       console.error('Broadcast start error:', err);
       alert('Failed to start broadcast');
