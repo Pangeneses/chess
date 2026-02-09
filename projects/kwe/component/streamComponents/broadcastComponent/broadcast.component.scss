@@ -149,6 +149,7 @@
   top: 0;
   height: calc(100% - 7.2em);
   width: 100%;
+  padding: 0.15em;
   display: flex;
   flex-direction: column;
   gap: 0.25em;
@@ -164,6 +165,7 @@
   bottom: 2.4em;
   height: 4.8em;
   width: 100%;
+  padding: 0.15em;
 }
 
 .broadcast-hashtags {
@@ -172,6 +174,7 @@
   height: 2.4em;
   width: 100%;
   font-size: 1em;
+  padding: 0.15em;
   display: flex;
   align-content: center;
 }
