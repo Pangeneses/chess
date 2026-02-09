@@ -14,8 +14,8 @@
             class="stream-preview"
             [src]="isLiveStream ? null : VIDEO_REPO + '/' + CurrentStream?.StreamFilename"
             [controls]="!isLiveStream"
-            [autoplay]="isLiveStream"
-            [muted]="false"
+            [autoplay]="isLiveStream" 
+            [muted]="isLiveStream"
             playsinline
             (dblclick)="toggleFullscreen($event)"
           >
