@@ -33,9 +33,11 @@
     >
       Your browser does not support video.
     </video>
-    <div class="live-indicator">
-      <span class="live-badge">🔴 LIVE</span>
-    </div>
+    @if (isLive) {
+      <div class="live-indicator">
+        <span class="live-badge">🔴 LIVE</span>
+      </div>
+    }
     @if (!isLive) {
       <div class="broadcast-creator-panel">
         <div class="broadcast-placeholder">
