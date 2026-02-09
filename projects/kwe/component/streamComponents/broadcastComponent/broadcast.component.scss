@@ -26,16 +26,16 @@
   height: 62%;
   left: 10%;
   width: 80%;
-  padding: 0.4em;
+  display: flex;
+  flex-direction: row;
+  padding: 0.15em;
+  gap: 0.15em;
   background-color: #544380;
 }
 
 .broadcast-nav {
-  position: absolute;
-  top: 0;
+  flex: 0 0 2%;
   height: 100%;
-  left: 0;
-  width: 2%;
   display: flex;
   flex-direction: column;
   gap: 0.25em;
@@ -58,17 +58,16 @@
 }
 
 .broadcast-creator-panel {
-  position: absolute;
+  flex: 0 0 25%;
   top: 0;
   height: 100%;
-  left: 2%;
-  width: 25%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
 }
 
 .broadcast-preview {
-  position: relative;
-  top: 0;
-  height: 50%;
+  flex: 0 0 50%;
   width: 100%;
 }
 
@@ -144,9 +143,7 @@
 }
 
 .broadcast-details {
-  position: relative;
-  top: 0;
-  height: 50%;
+  flex: 0 0 50%;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -156,9 +153,9 @@
 .broadcast-creator-details {
   flex: 1;
   width: 100%;
-  padding: 0.15em;
   display: flex;
   flex-direction: column;
+  padding: 0.15em;
   gap: 0.25em;
   font-size: 1em;
   line-height: 1.2em;
