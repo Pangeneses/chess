@@ -26,7 +26,7 @@
 
     <div class="broadcast-creator-panel">
     
-      <div class="broadcast-detail-split">
+      <div class="broadcast-preview">
         <video
           #localPreview
           class="broadcast-stream"
@@ -51,7 +51,7 @@
         }
       </div>
 
-      <div class="broadcast-detail-split">
+      <div class="broadcast-details">
 
         <div class="broadcast-creator-details">
           <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
@@ -75,6 +75,7 @@
           [disabled]="isLive"
         />
       </div>
+
     </div>
 
     <div class="broadcast-content">
