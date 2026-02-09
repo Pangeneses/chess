@@ -103,6 +103,8 @@ export class StreamComponent implements OnInit, OnDestroy {
         el.onloadedmetadata = () => {
           console.log('metadata loaded, calling play()');
           el.play().catch((err) => console.error('play() failed:', err));
+          el.onplaying = () => console.log('video element is playing');
+          el.onpause = () => console.log('video element is paused');
         };
       }, 100);
 
