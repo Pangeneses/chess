@@ -31,7 +31,7 @@
 }
 
 .broadcast-nav {
-  position: relative;
+  position: absolute;
   inset: 0;
   height: 100%;
   width: 2%;
@@ -54,9 +54,10 @@
 }
 
 .broadcast-creator-panel {
-  position: relative;
-  inset: 0.15em;
+  position: absolute;
+  top: 0;
   height: 100%;
+  left: calc(2% + 0.15em);
   width: 25%;
 }
 
@@ -141,10 +142,10 @@
 
 .broadcast-details {
   position: relative;
-  top: 0.15em;
-  height: calc(50% - 0.075em);
-  left: 0;
-  width: 100%;
+  top: 0;
+  height: 100%; 
+  left: calc(2% + 0.15em);
+  width: 25%;
   display: flex;
   flex-direction: column;
   gap: 0.15em;
@@ -179,9 +180,10 @@
 
 .broadcast-content {
   position: relative;
-  inset: 0.15em;
+  top: 0;
   height: 100%;
-  width: calc(100% - 25% - 0.15em - 2% - 0.15em);
+  left: calc(2% + 0.15em + 25% + 0.15em);
+  width: calc(100% - 2% + 0.15em + 25% + 0.15em);
   display: flex;
   flex-direction: column;
   overflow: hidden;
