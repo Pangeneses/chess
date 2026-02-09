@@ -41,11 +41,11 @@ export class StreamComponent implements OnInit, OnDestroy {
       this.CurrentStream = stateStream;
       this.isLiveStream = stateStream.isLive;
       console.log('Stream from state:', this.CurrentStream);
-      
+
       if (this.isLiveStream) {
         await this.startWatchingLiveStream(stateStream.mediasoupStreamId);
       }
-      
+
       this.loading = false;
       return;
     }
@@ -86,12 +86,24 @@ export class StreamComponent implements OnInit, OnDestroy {
   async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {
     try {
       const remoteStream = await this.streamService.startConsuming(mediasoupStreamId);
-      
-      // Wait for video element to be available
+
+      console.log('remote tracks:', remoteStream.getTracks());
+      remoteStream.getTracks().forEach((t) => console.log('track', t.kind, t.readyState));
+
       setTimeout(() => {
-        if (this.streamPlayer?.nativeElement) {
-          this.streamPlayer.nativeElement.srcObject = remoteStream;
+        const el = this.streamPlayer?.nativeElement;
+        if (!el) {
+          console.warn('streamPlayer not ready');
+          return;
         }
+
+        el.srcObject = remoteStream;
+        el.muted = true; // allow autoplay
+
+        el.onloadedmetadata = () => {
+          console.log('metadata loaded, calling play()');
+          el.play().catch((err) => console.error('play() failed:', err));
+        };
       }, 100);
 
       console.log('Connected to live stream:', mediasoupStreamId);
