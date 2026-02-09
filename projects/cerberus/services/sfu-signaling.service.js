@@ -151,11 +151,19 @@ function initializeSFUSignaling(server) {
 
     // Produce media
     socket.on('produce', async ({ streamId, kind, rtpParameters }, callback) => {
+      console.log('PRODUCE REQUEST:', { streamId, kind, socketId: socket.id });
+
       try {
         const stream = streams.get(streamId);
         const transport = stream.transports.get(socket.id);
 
         const producer = await transport.produce({ kind, rtpParameters });
+
+        console.log('PRODUCER STORED:', {
+          streamId,
+          kind,
+          producerId: producer.id,
+        });
 
         // store by kind
         stream.producers.set(kind, producer);
@@ -225,8 +233,15 @@ function initializeSFUSignaling(server) {
 
     // Consume media
     socket.on('consume', async ({ streamId, rtpCapabilities }, callback) => {
+      console.log('CONSUME REQUEST:', { streamId, kind, socketId: socket.id });
+
       try {
         const stream = streams.get(streamId);
+        console.log('STREAM ENTRY:', {
+          exists: !!stream,
+          streamId,
+          producers: stream?.producers ? [...stream.producers.keys()] : null,
+        });
         if (!stream || !stream.producerId) {
           if (typeof callback === 'function') callback({ error: 'Stream not available' });
           else console.log('consume: stream not available, no callback');
@@ -278,6 +293,8 @@ function initializeSFUSignaling(server) {
 // HELPERS
 // -----------------------------------------------------
 function ensureStream(streamId) {
+  console.log('ENSURE STREAM:', streamId);
+
   if (!streams.has(streamId)) {
     streams.set(streamId, {
       producers: new Map(), // kind -> producer
