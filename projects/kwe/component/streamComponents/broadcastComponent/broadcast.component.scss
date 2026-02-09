@@ -35,6 +35,7 @@
   height: 100%;
   left: 0;
   width: 2%;
+  padding: 0.15em;
   display: flex;
   flex-direction: column;
   gap: 0.25em;
@@ -62,6 +63,7 @@
   height: 100%;
   left: 2%;
   width: 25%;
+  padding: 0.15em;
 }
 
 .broadcast-detail-split {
@@ -111,7 +113,7 @@
 }
 
 .stream-placeholder {
-  position: relative;
+  position: absolute;
   inset: 0;
   height: 100%;
   width: 100%;
@@ -177,11 +179,11 @@
   left: 27%;
   width: 73%;
   height: 100%;
+  padding: 0.15em;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   gap: 0.2em;
-  border: 2px solid #544380;
 }
 
 .broadcast-title {
