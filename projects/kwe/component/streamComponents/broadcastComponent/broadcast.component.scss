@@ -107,7 +107,8 @@
 }
 
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -120,19 +121,16 @@
   inset: 0;
   height: 100%;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   color: #666;
   background: #1a1a1a;
-  
+
   img {
     position: absolute;
     top: 25%;
     left: 50%;
     transform: translateX(-50%);
-    width: 6.0em;
-    height: 6.0em;    
+    width: 6em;
+    height: 6em;
     opacity: 0.4;
     filter: brightness(0) invert(1);
   }
@@ -142,8 +140,10 @@
     top: calc(25% + 6.75em);
     left: 50%;
     transform: translateX(-50%);
-    font-size: 1.0em;
+    font-size: 1em;
     opacity: 0.6;
+    display: flex;
+    justify-content: center;
   }
 }
 
@@ -172,7 +172,7 @@
 }
 
 .broadcast-category {
-  flex: 0 0 5.0em;
+  flex: 0 0 5em;
   width: 100%;
 }
 
