@@ -2,7 +2,6 @@
   <app-component-header class="broadcast-header"></app-component-header>
 
   <div class="broadcast-card">
-
     <div class="broadcast-nav">
       @if (!isLive) {
         <div class="broadcast-nav-go-live" [class.live]="isLive" (click)="startBroadcast()">
@@ -25,34 +24,34 @@
     </div>
 
     <div class="broadcast-creator-panel">
-    
       <div class="broadcast-preview">
-        <video
-          #localPreview
-          class="broadcast-stream"
-          autoplay
-          muted
-          playsinline
-          (dblclick)="toggleFullscreen($event)"
-        >
-          Your browser does not support video.
-        </video>
+        <div class="broadcast-preview-card">
+          <video
+            #localPreview
+            class="broadcast-stream"
+            autoplay
+            muted
+            playsinline
+            (dblclick)="toggleFullscreen($event)"
+          >
+            Your browser does not support video.
+          </video>
 
-        @if (isLive) {
-          <div class="live-indicator">
-            <span class="live-badge">🔴 LIVE</span>
-          </div>
-        }
-        @if (!isLive && !localStream) {
-          <div class="stream-placeholder">
-            <img src="/icons/camera.svg" alt="Camera" />
-            <p>Click "Go Live" to start broadcasting</p>
-          </div>
-        }
+          @if (isLive) {
+            <div class="live-indicator">
+              <span class="live-badge">🔴 LIVE</span>
+            </div>
+          }
+          @if (!isLive && !localStream) {
+            <div class="stream-placeholder">
+              <img src="/icons/camera.svg" alt="Camera" />
+              <p>Click "Go Live" to start broadcasting</p>
+            </div>
+          }
+        </div>
       </div>
 
       <div class="broadcast-details">
-
         <div class="broadcast-creator-details">
           <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
@@ -75,7 +74,6 @@
           [disabled]="isLive"
         />
       </div>
-
     </div>
 
     <div class="broadcast-content">
