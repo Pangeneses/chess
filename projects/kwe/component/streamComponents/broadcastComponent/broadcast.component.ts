@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -45,7 +45,7 @@ export class BroadcastComponent implements OnInit {
 
   richTextContent: string = '';
 
-  @ViewChild('localPreview') localPreview!: ElementRef<HTMLVideoElement>;
+  @ViewChild('localPreview', { static: false }) localPreview!: ElementRef<HTMLVideoElement>;
 
   isLive = false;
   localStream: MediaStream | null = null;
@@ -64,7 +64,6 @@ export class BroadcastComponent implements OnInit {
     private router: Router,
     private userService: UserService,
     private streamService: StreamService,
-    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -153,10 +152,10 @@ export class BroadcastComponent implements OnInit {
       this.streamId = await this.streamService.startProducing(this.localStream, streamData);
 
       this.isLive = true;
+      
+      this.localPreview.nativeElement.srcObject = this.localStream;
 
       alert(`Stream live! ID: ${this.streamId}`);
-
-      this.cdr.detectChanges();
     } catch (err) {
       console.error('Broadcast start error:', err);
       alert('Failed to start broadcast');
