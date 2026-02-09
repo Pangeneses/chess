@@ -65,7 +65,7 @@
 .broadcast-preview {
   position: relative;
   top: 0;
-  height: 49.925%;
+  height: calc(50% - 0.075em);
   left: 0;
   width: 100%;
 }
@@ -143,8 +143,8 @@
 
 .broadcast-details {
   position: relative;
-  top: 50.075%;
-  height: 49.925%;
+  top: 0.15em;
+  height: calc(50% - 0.075em);
   left: 0;
   width: 100%;
   display: flex;
