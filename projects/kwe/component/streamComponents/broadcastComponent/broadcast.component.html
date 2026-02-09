@@ -23,32 +23,30 @@
       </div>
     </div>
 
-    <div class="broadcast-creator-tab">
+    <div class="broadcast-creator-details">
       <div class="broadcast-detail-split">
-        <div class="broadcast-preview-container">
-          <video
-            #localPreview
-            class="broadcast-stream"
-            autoplay
-            muted
-            playsinline
-            (dblclick)="toggleFullscreen($event)"
-          >
-            Your browser does not support video.
-          </video>
-          
-          @if (isLive) {
-            <div class="live-indicator">
-              <span class="live-badge">🔴 LIVE</span>
-            </div>
-          }
-          @if (!isLive && !localStream) {
-            <div class="stream-placeholder">
-              <img src="/icons/camera.svg" alt="Camera" />
-              <p>Click "Go Live" to start broadcasting</p>
-            </div>
-          }
-        </div>
+        <video
+          #localPreview
+          class="broadcast-stream"
+          autoplay
+          muted
+          playsinline
+          (dblclick)="toggleFullscreen($event)"
+        >
+          Your browser does not support video.
+        </video>
+
+        @if (isLive) {
+          <div class="live-indicator">
+            <span class="live-badge">🔴 LIVE</span>
+          </div>
+        }
+        @if (!isLive && !localStream) {
+          <div class="stream-placeholder">
+            <img src="/icons/camera.svg" alt="Camera" />
+            <p>Click "Go Live" to start broadcasting</p>
+          </div>
+        }
       </div>
 
       <div class="broadcast-detail-split">
