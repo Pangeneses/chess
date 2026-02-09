@@ -25,52 +25,56 @@
 
     <div class="broadcast-creator-panel">
       <div class="broadcast-preview">
-        <video
-          #localPreview
-          class="broadcast-stream"
-          autoplay
-          muted
-          playsinline
-          (dblclick)="toggleFullscreen($event)"
-        >
-          Your browser does not support video.
-        </video>
+        <div class="broadcast-preview-card">
+          <video
+            #localPreview
+            class="broadcast-stream"
+            autoplay
+            muted
+            playsinline
+            (dblclick)="toggleFullscreen($event)"
+          >
+            Your browser does not support video.
+          </video>
 
-        @if (isLive) {
-          <div class="live-indicator">
-            <span class="live-badge">🔴 LIVE</span>
-          </div>
-        }
-        @if (!isLive && !localStream) {
-          <div class="stream-placeholder">
-            <img src="/icons/camera.svg" alt="Camera" />
-            <p>Click "Go Live" to start broadcasting</p>
-          </div>
-        }
+          @if (isLive) {
+            <div class="live-indicator">
+              <span class="live-badge">🔴 LIVE</span>
+            </div>
+          }
+          @if (!isLive && !localStream) {
+            <div class="stream-placeholder">
+              <img src="/icons/camera.svg" alt="Camera" />
+              <p>Click "Go Live" to start broadcasting</p>
+            </div>
+          }
+        </div>
       </div>
 
       <div class="broadcast-details">
-        <div class="broadcast-creator-details">
-          <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
-          <p>Date: {{ today | date: 'longDate' }}</p>
-          <p>About: {{ CurrentUser?.UserBio }}</p>
-          <p class="stream-id">Stream ID: {{ streamId }}</p>
+        <div class="broadcast-details-card">
+          <div class="broadcast-creator-details">
+            <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
+            <p>Date: {{ today | date: 'longDate' }}</p>
+            <p>About: {{ CurrentUser?.UserBio }}</p>
+            <p class="stream-id">Stream ID: {{ streamId }}</p>
+          </div>
+
+          <app-component-category
+            class="broadcast-category"
+            (categoryChanged)="onCategoryChanged($any($event))"
+          ></app-component-category>
+
+          <input
+            type="text"
+            class="broadcast-hashtags"
+            [(ngModel)]="hashtagInput"
+            placeholder="up to 5 #hashtags"
+            (input)="onHashtagInput($event)"
+            (keydown)="onHashtagKeyDown($event)"
+            [disabled]="isLive"
+          />
         </div>
-
-        <app-component-category
-          class="broadcast-category"
-          (categoryChanged)="onCategoryChanged($any($event))"
-        ></app-component-category>
-
-        <input
-          type="text"
-          class="broadcast-hashtags"
-          [(ngModel)]="hashtagInput"
-          placeholder="up to 5 #hashtags"
-          (input)="onHashtagInput($event)"
-          (keydown)="onHashtagKeyDown($event)"
-          [disabled]="isLive"
-        />
       </div>
     </div>
 
