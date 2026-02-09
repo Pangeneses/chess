@@ -23,21 +23,20 @@
       </div>
     </div>
 
-    @if (isLive) {
-      <video
-        #localPreview
-        class="broadcast-stream"
-        autoplay
-        muted
-        playsinline
-        (dblclick)="toggleFullscreen($event)"
-      >
-        Your browser does not support video.
-      </video>
-      <div class="live-indicator">
-        <span class="live-badge">🔴 LIVE</span>
-      </div>
-    } @else {
+    <video
+      #localPreview
+      class="broadcast-stream"
+      autoplay
+      muted
+      playsinline
+      (dblclick)="toggleFullscreen($event)"
+    >
+      Your browser does not support video.
+    </video>
+    <div class="live-indicator">
+      <span class="live-badge">🔴 LIVE</span>
+    </div>
+    @if (!isLive) {
       <div class="broadcast-creator-panel">
         <div class="broadcast-placeholder">
           <img src="/icons/camera.svg" alt="Camera" />

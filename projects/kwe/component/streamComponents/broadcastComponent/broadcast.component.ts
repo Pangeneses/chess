@@ -153,12 +153,6 @@ export class BroadcastComponent implements OnInit {
 
       this.isLive = true;
 
-      setTimeout(() => {
-        if (this.localPreview) {
-          this.localPreview.nativeElement.srcObject = this.localStream;
-        }
-      });
-
       alert(`Stream live! ID: ${this.streamId}`);
     } catch (err) {
       console.error('Broadcast start error:', err);
