@@ -34,7 +34,6 @@
       >
         Your browser does not support video.
       </video>
-
     } @else {
       <div class="broadcast-creator-panel">
         <div class="broadcast-preview">
@@ -90,19 +89,19 @@
           />
         </div>
       </div>
+
+      <div class="broadcast-content">
+        <textarea
+          class="broadcast-title"
+          placeholder="STREAM TITLE"
+          [(ngModel)]="streamTitle"
+          [disabled]="isLive"
+        ></textarea>
+
+        <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+        </app-component-document>
+      </div>
     }
-
-    <div class="broadcast-content">
-      <textarea
-        class="broadcast-title"
-        placeholder="STREAM TITLE"
-        [(ngModel)]="streamTitle"
-        [disabled]="isLive"
-      ></textarea>
-
-      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
-      </app-component-document>
-    </div>
   </div>
 
   <app-component-footer class="broadcast-footer"></app-component-footer>
