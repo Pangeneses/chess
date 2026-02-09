@@ -26,14 +26,11 @@
   height: 62%;
   left: 10%;
   width: 80%;
-  display: flex;
-  flex-direction: row;
   background-color: #544380;
-  border: 3px solid #544380;
 }
 
 .broadcast-nav {
-  position: relative;
+  position: absolute;
   top: 0;
   height: 100%;
   left: 0;
@@ -60,10 +57,10 @@
 }
 
 .broadcast-creator-details {
-  position: relative;
+  position: absolute;
   top: 0;
   height: 100%;
-  left: 0;
+  left: 2%;
   width: 25%;
 }
 
@@ -143,7 +140,7 @@
 }
 
 .broadcast-creator-details {
-  position: absolute;
+  position: relative;
   top: 0;
   height: calc(100% - 7.2em);
   width: 100%;
@@ -160,21 +157,18 @@
 .broadcast-category {
   position: absolute;
   bottom: 2.4em;
-  height: 5em;
+  height: 4.8em;
   width: 100%;
-  border: 2px solid #544380;
 }
 
 .broadcast-hashtags {
   position: absolute;
-  bottom: 0em;
+  bottom: 0.0em;
   height: 2.4em;
   width: 100%;
   font-size: 1em;
-  padding-left: 0.35em;
   display: flex;
   align-content: center;
-  border: 2px solid #544380;
 }
 
 .broadcast-content {
