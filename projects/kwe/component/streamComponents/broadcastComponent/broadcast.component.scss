@@ -125,7 +125,7 @@
   background: #1a1a1a;
 
   img {
-    position: absolute;
+    position: relative;
     top: 25%;
     left: 50%;
     transform: translateX(-50%);
@@ -136,8 +136,8 @@
   }
 
   p {
-    position: absolute;
-    top: calc(25% + 6.75em);
+    position: relative;
+    top: 0;
     left: 50%;
     transform: translateX(-50%);
     font-size: 1em;
