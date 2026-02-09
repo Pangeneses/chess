@@ -56,7 +56,7 @@
           <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
           <p>About: {{ CurrentUser?.UserBio }}</p>
-          <p class="stream-id">Stream ID: {{ streamId }}</p>
+          <p>Stream ID: {{ streamId }}</p>
         </div>
 
         <app-component-category
