@@ -70,13 +70,6 @@
   width: 100%;
 }
 
-.broadcast-preview-card {
-  position: relative;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-}
-
 .broadcast-stream {
   position: absolute;
   inset: 0;
@@ -150,13 +143,6 @@
 
 .broadcast-details {
   flex: 0 0 1;
-  width: 100%;
-}
-
-.broadcast-details-card {
-  position: relative;
-  inset: 0;
-  height: 100%;
   width: 100%;
   display: flex;
   flex-direction: column;
