@@ -58,10 +58,11 @@ export class StreamComponent implements OnInit, OnDestroy {
 
   async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {
     try {
-      const remoteStream = await this.streamService.startConsuming(mediasoupStreamId);
+      // 1. Get the live MediaStream from mediasoup
+      const mediaStream = await this.streamService.startConsuming(mediasoupStreamId);
 
-      console.log('StreamComponent remote tracks', remoteStream.getTracks());
-      remoteStream.getTracks().forEach((t) => {
+      console.log('StreamComponent remote tracks', mediaStream.getTracks());
+      mediaStream.getTracks().forEach((t) => {
         console.log('StreamComponent track', {
           kind: t.kind,
           readyState: t.readyState,
@@ -69,41 +70,38 @@ export class StreamComponent implements OnInit, OnDestroy {
         });
       });
 
+      // 2. Attach to the <video> element
+      const el = this.streamPlayer?.nativeElement;
+      if (!el) {
+        console.warn('StreamComponent streamPlayer not ready');
+        return;
+      }
+
+      // Remove any file-based src
+      el.removeAttribute('src');
+      el.srcObject = mediaStream;
+      el.muted = true;
+
+      // 3. Force load & play
+      el.load();
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.catch((err) => {
+          console.warn('StreamComponent video play() rejected', err);
+        });
+      }
+
+      // 4. Optional diagnostics
       setTimeout(() => {
-        const el = this.streamPlayer?.nativeElement;
+        console.log('StreamComponent video element dimensions', {
+          videoWidth: el.videoWidth,
+          videoHeight: el.videoHeight,
+        });
+      }, 1000);
 
-        if (!el) {
-          console.warn('StreamComponent streamPlayer not ready');
-          return;
-        }
-
-        console.log('StreamComponent attaching remote stream to video element');
-
-        // Clear any file src and bind the live MediaStream
-        el.removeAttribute('src');
-        el.srcObject = remoteStream;
-        el.muted = true;
-
-        // Force load & play for some browsers
-        el.load();
-        const playPromise = el.play();
-        if (playPromise && typeof playPromise.then === 'function') {
-          playPromise.catch((err) => {
-            console.warn('StreamComponent video play() rejected', err);
-          });
-        }
-
-        setTimeout(() => {
-          console.log('StreamComponent video element dimensions', {
-            videoWidth: el.videoWidth,
-            videoHeight: el.videoHeight,
-          });
-        }, 1000);
-
-        el.onloadedmetadata = () => {
-          console.log('StreamComponent metadata loaded');
-        };
-      }, 100);
+      el.onloadedmetadata = () => {
+        console.log('StreamComponent metadata loaded');
+      };
 
       console.log('StreamComponent connected to live stream', mediasoupStreamId);
     } catch (err) {
