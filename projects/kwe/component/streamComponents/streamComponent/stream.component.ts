@@ -73,7 +73,7 @@ export class StreamComponent implements OnInit, OnDestroy {
         el.muted = true;
 
         el.load();
-        const playPromise = el.play();
+        const playPromise = el.play().catch((err) => console.warn('play() rejected', err));
         if (playPromise?.catch) {
           playPromise.catch((err) => console.warn('video play() rejected', err));
         }
