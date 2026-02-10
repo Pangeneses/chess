@@ -52,7 +52,9 @@
         </div>
       }
 
-      <div class="section-divider"></div>
+      @if (liveStreams) {
+        <div class="section-divider"></div>
+      }
 
       @for (stream of archivedStreams; track streamTrackFN($index, stream)) {
         <div class="broadcasts-stream-card" (click)="watchStream(stream)">
