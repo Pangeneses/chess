@@ -53,6 +53,7 @@ export class LoginUserService {
           ) {
             console.log(this.platform, res.user.Role);
             this.router.navigate(['/']);
+            console.log(this.platform, res.user.Role);
           }
 
           this.userService.setCurrentUser(res.user);
