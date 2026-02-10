@@ -19,7 +19,8 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
 export class StreamComponent implements OnInit, OnDestroy {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/stream';
 
-  @ViewChild('streamPlayer', { static: true }) streamPlayer!: ElementRef<HTMLVideoElement>;
+  @ViewChild('streamPlayer', { static: false })
+  streamPlayer!: ElementRef<HTMLVideoElement>;
 
   CurrentStream: StreamExtended | null = null;
 
@@ -58,54 +59,33 @@ export class StreamComponent implements OnInit, OnDestroy {
 
   async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {
     try {
-      // 1. Get the live MediaStream from mediasoup
       const mediaStream = await this.streamService.startConsuming(mediasoupStreamId);
 
-      console.log('StreamComponent remote tracks', mediaStream.getTracks());
-      mediaStream.getTracks().forEach((t) => {
-        console.log('StreamComponent track', {
-          kind: t.kind,
-          readyState: t.readyState,
-          settings: t.getSettings?.(),
-        });
-      });
+      const attach = () => {
+        const el = this.streamPlayer?.nativeElement;
+        if (!el) return false;
 
-      // 2. Attach to the <video> element
-      const el = this.streamPlayer?.nativeElement;
-      if (!el) {
-        console.warn('StreamComponent streamPlayer not ready');
-        return;
-      }
+        el.removeAttribute('src');
+        el.srcObject = mediaStream;
+        el.muted = true;
 
-      // Remove any file-based src
-      el.removeAttribute('src');
-      el.srcObject = mediaStream;
-      el.muted = true;
+        el.load();
+        const playPromise = el.play();
+        if (playPromise?.catch) {
+          playPromise.catch((err) => console.warn('video play() rejected', err));
+        }
 
-      // 3. Force load & play
-      el.load();
-      const playPromise = el.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise.catch((err) => {
-          console.warn('StreamComponent video play() rejected', err);
-        });
-      }
+        el.onloadedmetadata = () => {
+          console.log('metadata loaded');
+        };
 
-      // 4. Optional diagnostics
-      setTimeout(() => {
-        console.log('StreamComponent video element dimensions', {
-          videoWidth: el.videoWidth,
-          videoHeight: el.videoHeight,
-        });
-      }, 1000);
-
-      el.onloadedmetadata = () => {
-        console.log('StreamComponent metadata loaded');
+        return true;
       };
 
-      console.log('StreamComponent connected to live stream', mediasoupStreamId);
+      if (!attach()) {
+        setTimeout(() => attach(), 0);
+      }
     } catch (err) {
-      console.error('StreamComponent failed to connect to live stream', err);
       this.error = 'Failed to connect to live stream';
     }
   }
