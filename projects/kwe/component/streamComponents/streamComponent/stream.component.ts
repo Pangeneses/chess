@@ -68,6 +68,8 @@ export class StreamComponent implements OnInit, OnDestroy {
         el.muted = true;
         el.removeAttribute('src');
         el.srcObject = mediaStream;
+        
+        this.debugVideoElement(el, mediaStream);
 
         el.load();
         el.play().catch(() => {});
@@ -109,5 +111,88 @@ export class StreamComponent implements OnInit, OnDestroy {
 
   CleanNBSP(text: string): string {
     return text?.replace(/\u00A0/g, ' ') ?? '';
+  }
+
+  private debugVideoElement(el: HTMLVideoElement, mediaStream: MediaStream): void {
+    const tracks = mediaStream.getTracks();
+    const videoTrack = mediaStream.getVideoTracks()[0];
+    const audioTrack = mediaStream.getAudioTracks()[0];
+
+    console.log('DEBUG viewer mediaStream', {
+      id: mediaStream.id,
+      active: mediaStream.active,
+      trackCount: tracks.length,
+    });
+
+    console.log(
+      'DEBUG viewer videoTrack',
+      videoTrack && {
+        id: videoTrack.id,
+        kind: videoTrack.kind,
+        readyState: videoTrack.readyState,
+        settings: videoTrack.getSettings?.(),
+      },
+    );
+
+    console.log(
+      'DEBUG viewer audioTrack',
+      audioTrack && {
+        id: audioTrack.id,
+        kind: audioTrack.kind,
+        readyState: audioTrack.readyState,
+        settings: audioTrack.getSettings?.(),
+      },
+    );
+
+    console.log('DEBUG video element initial', {
+      readyState: el.readyState,
+      paused: el.paused,
+      muted: el.muted,
+      videoWidth: el.videoWidth,
+      videoHeight: el.videoHeight,
+      srcObject: !!el.srcObject,
+    });
+
+    el.onloadedmetadata = () => {
+      console.log('DEBUG onloadedmetadata', {
+        readyState: el.readyState,
+        videoWidth: el.videoWidth,
+        videoHeight: el.videoHeight,
+      });
+    };
+
+    el.onloadeddata = () => {
+      console.log('DEBUG onloadeddata', {
+        readyState: el.readyState,
+        videoWidth: el.videoWidth,
+        videoHeight: el.videoHeight,
+      });
+    };
+
+    el.onplaying = () => {
+      console.log('DEBUG onplaying', {
+        readyState: el.readyState,
+        videoWidth: el.videoWidth,
+        videoHeight: el.videoHeight,
+      });
+    };
+
+    el.onstalled = () => {
+      console.log('DEBUG onstalled');
+    };
+
+    el.onerror = () => {
+      console.log('DEBUG onerror', el.error);
+    };
+
+    setTimeout(() => {
+      console.log('DEBUG video element after 1s', {
+        readyState: el.readyState,
+        paused: el.paused,
+        muted: el.muted,
+        videoWidth: el.videoWidth,
+        videoHeight: el.videoHeight,
+      });
+    }, 1000);
   }
 }
