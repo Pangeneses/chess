@@ -227,6 +227,8 @@ function initializeSFUSignaling(server) {
           paused: false,
         });
 
+        await consumer.resume();
+
         stream.consumers.set(`${socket.id}-${kind}`, consumer);
 
         console.log('Consumer created:', {
