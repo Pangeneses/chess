@@ -7,8 +7,7 @@ import {
   inject,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-// TODO: adjust this import to your actual service path
-import { StreamService } from '../../../services/stream.service';
+import { StreamService } from '../../../service/streamService/stream.service';
 
 interface StreamCategory {
   category?: string;
