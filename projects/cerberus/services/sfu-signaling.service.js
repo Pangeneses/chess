@@ -68,6 +68,8 @@ function initializeSFUSignaling(server) {
           enableUdp: true,
           enableTcp: true,
           preferUdp: true,
+          rtcMinPort: 40000,
+          rtcMaxPort: 41000,
         });
 
         ensureStream(streamId).transports.set(socket.id, transport);
@@ -162,6 +164,8 @@ function initializeSFUSignaling(server) {
           enableUdp: true,
           enableTcp: true,
           preferUdp: true,
+          rtcMinPort: 40000,
+          rtcMaxPort: 41000,
         });
 
         streams.get(streamId).transports.set(socket.id, transport);
