@@ -14,7 +14,7 @@
             class="stream-preview"
             [src]="isLiveStream ? null : VIDEO_REPO + '/' + CurrentStream?.StreamFilename"
             [controls]="!isLiveStream"
-            [autoplay]="isLiveStream" 
+            [autoplay]="isLiveStream"
             [muted]="isLiveStream"
             playsinline
             (dblclick)="toggleFullscreen($event)"
@@ -22,17 +22,23 @@
             Your browser does not support the video tag.
           </video>
 
-          <div *ngIf="isLiveStream" class="live-indicator">
-            <span class="live-badge">🔴 LIVE</span>
-          </div>
-          
-          <div *ngIf="loading" class="stream-loading">
-            <p>Loading stream...</p>
-          </div>
-          
-          <div *ngIf="error" class="stream-error">
-            <p>{{ error }}</p>
-          </div>
+          @if (isLiveStream) {
+            <div class="live-indicator">
+              <span class="live-badge">🔴 LIVE</span>
+            </div>
+          }
+
+          @if (loading) {
+            <div class="stream-loading">
+              <p>Loading stream...</p>
+            </div>
+          }
+
+          @if (error) {
+            <div class="stream-error">
+              <p>{{ error }}</p>
+            </div>
+          }
         </div>
       </div>
 
