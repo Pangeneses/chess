@@ -16,7 +16,11 @@ import { environment } from '../../environments/environment';
 
 import { Filter } from '../../types/filterTypes/filter.types';
 import { CategoryEnum, UnspecifiedEnum } from '../../types/enumTypes/enum.types';
-import { Stream, StreamExtended, StreamsResponse } from '../../types/streamTypes/stream.types';
+import {
+  Stream,
+  StreamExtended,
+  StreamsResponse,
+} from '../../types/streamTypes/stream.types';
 
 @Injectable({ providedIn: 'root' })
 export class StreamService {
@@ -59,7 +63,7 @@ export class StreamService {
 
       if (Array.isArray(parsed)) {
         const normalized = parsed.map(this.normalize);
-        console.log('restore() normalized streams', normalized);
+        console.log('restore() normalized streams length', normalized.length);
         this.streamsSubject.next(normalized);
       } else {
         console.log('restore() parsed value is not an array');
@@ -121,7 +125,7 @@ export class StreamService {
       mediasoupStreamId: d.mediasoupStreamId,
       StreamEndedAt: d.StreamEndedAt,
     };
-    console.log('normalize() input', d, 'output', normalized);
+    console.log('normalize() output', normalized);
     return normalized;
   };
 
@@ -157,7 +161,8 @@ export class StreamService {
     });
 
     const merged = [...map.values()].sort(
-      (a, b) => new Date(b.StreamDate).getTime() - new Date(a.StreamDate).getTime(),
+      (a, b) =>
+        new Date(b.StreamDate).getTime() - new Date(a.StreamDate).getTime(),
     );
 
     console.log('merge() merged length', merged.length);
@@ -205,7 +210,10 @@ export class StreamService {
       options.filter?.FilterCategory &&
       options.filter.FilterCategory.subcategory !== UnspecifiedEnum.Unspecified
     ) {
-      const sub = options.filter.FilterCategory.subcategory.replace(/[\s_]/g, '');
+      const sub = options.filter.FilterCategory.subcategory.replace(
+        /[\s_]/g,
+        '',
+      );
       params = params.set('FilterSubcategory', sub);
       console.log('fetchChunk() FilterSubcategory set', sub);
     }
@@ -250,7 +258,10 @@ export class StreamService {
       }),
       map((arr) => {
         const normalized = arr.map(this.normalize);
-        console.log('fetchChunk() normalized array length', normalized.length);
+        console.log(
+          'fetchChunk() normalized array length',
+          normalized.length,
+        );
         return normalized;
       }),
       tap((list) => {
@@ -354,7 +365,9 @@ export class StreamService {
   /* ---------- Helper: Generate Stream ID ---------- */
 
   private generateStreamId(): string {
-    const id = `stream-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+    const id = `stream-${Date.now()}-${Math.random()
+      .toString(36)
+      .substring(2, 9)}`;
     console.log('generateStreamId() generated', id);
     return id;
   }
@@ -402,14 +415,15 @@ export class StreamService {
       this.device = new mediasoup.Device();
       console.log('initializeDevice() mediasoup.Device created');
 
-      const rtpCapabilities = await this.socketRequest<mediasoup.types.RtpCapabilities>(
-        'getRouterRtpCapabilities',
-        {},
-      );
+      const rtpCapabilities =
+        await this.socketRequest<mediasoup.types.RtpCapabilities>(
+          'getRouterRtpCapabilities',
+          {},
+        );
       console.log('initializeDevice() rtpCapabilities', rtpCapabilities);
 
       await this.device.load({ routerRtpCapabilities: rtpCapabilities });
-      console.log('Mediasoup device loaded');
+      console.log('initializeDevice() Mediasoup device loaded');
     } catch (err) {
       console.error('initializeDevice() error', err);
       throw err;
@@ -422,7 +436,12 @@ export class StreamService {
     console.log('socketRequest() called with event', event, 'data', data);
     return new Promise((resolve, reject) => {
       this.socket.emit(event, data, (response: any) => {
-        console.log('socketRequest() callback for event', event, 'response', response);
+        console.log(
+          'socketRequest() callback for event',
+          event,
+          'response',
+          response,
+        );
         if (response?.error) {
           console.error('socketRequest() error response', response.error);
           reject(new Error(response.error));
@@ -442,6 +461,14 @@ export class StreamService {
     await this.initializeDevice();
     console.log('startProducing() device initialized');
 
+    // Guard: ensure device is fully loaded before touching rtpCapabilities
+    if (!this.device || !this.device.loaded) {
+      console.error(
+        'startProducing() Device not loaded — cannot access rtpCapabilities',
+      );
+      throw new Error('Mediasoup device not loaded');
+    }
+
     const streamId = this.generateStreamId();
     console.log('startProducing() generated streamId', streamId);
 
@@ -458,39 +485,62 @@ export class StreamService {
     console.log('startProducing() stream created response', response);
 
     console.log('startProducing() requesting producer transport parameters');
-    const transportParams = await this.socketRequest<any>('createProducerTransport', { streamId });
+    const transportParams = await this.socketRequest<any>(
+      'createProducerTransport',
+      { streamId },
+    );
     console.log('startProducing() producer transport params', transportParams);
 
-    this.producerTransport = this.device!.createSendTransport(transportParams);
-    console.log('startProducing() producer transport created', this.producerTransport);
+    this.producerTransport = this.device.createSendTransport(transportParams);
+    console.log(
+      'startProducing() producer transport created',
+      this.producerTransport,
+    );
 
-    this.producerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
-      console.log('producerTransport connect event dtlsParameters', dtlsParameters);
-      try {
-        await this.socketRequest('connectProducerTransport', { streamId, dtlsParameters });
-        console.log('producerTransport connected');
-        callback();
-      } catch (error) {
-        console.error('producerTransport connect error', error);
-        errback(error as Error);
-      }
-    });
+    this.producerTransport.on(
+      'connect',
+      async ({ dtlsParameters }, callback, errback) => {
+        console.log(
+          'producerTransport connect event dtlsParameters',
+          dtlsParameters,
+        );
+        try {
+          await this.socketRequest('connectProducerTransport', {
+            streamId,
+            dtlsParameters,
+          });
+          console.log('producerTransport connected');
+          callback();
+        } catch (error) {
+          console.error('producerTransport connect error', error);
+          errback(error as Error);
+        }
+      },
+    );
 
-    this.producerTransport.on('produce', async ({ kind, rtpParameters }, callback, errback) => {
-      console.log('producerTransport produce event kind', kind, 'rtpParameters', rtpParameters);
-      try {
-        const { id } = await this.socketRequest<{ id: string }>('produce', {
-          streamId,
+    this.producerTransport.on(
+      'produce',
+      async ({ kind, rtpParameters }, callback, errback) => {
+        console.log(
+          'producerTransport produce event kind',
           kind,
+          'rtpParameters',
           rtpParameters,
-        });
-        console.log('producerTransport produce success id', id);
-        callback({ id });
-      } catch (error) {
-        console.error('producerTransport produce error', error);
-        errback(error as Error);
-      }
-    });
+        );
+        try {
+          const { id } = await this.socketRequest<{ id: string }>('produce', {
+            streamId,
+            kind,
+            rtpParameters,
+          });
+          console.log('producerTransport produce success id', id);
+          callback({ id });
+        } catch (error) {
+          console.error('producerTransport produce error', error);
+          errback(error as Error);
+        }
+      },
+    );
 
     const videoTrack = stream.getVideoTracks()[0];
     const audioTrack = stream.getAudioTracks()[0];
@@ -498,20 +548,28 @@ export class StreamService {
     console.log('startProducing() videoTrack', videoTrack);
     console.log('startProducing() audioTrack', audioTrack);
 
-    if (videoTrack) {
-      console.log('startProducing() creating video producer');
-      console.log('startProducing() videoTrack settings', videoTrack.getSettings());
-      console.log('startProducing() videoTrack constraints', videoTrack.getConstraints());
-
-      const vp8Codec =
-        this.device?.rtpCapabilities.codecs.find(
+    // Safe VP8 codec lookup (after device.loaded === true)
+    let vp8Codec: mediasoup.types.RtpCodecCapability | null = null;
+    if (this.device.rtpCapabilities?.codecs) {
+      vp8Codec =
+        this.device.rtpCapabilities.codecs.find(
           (c) =>
             c.kind === 'video' &&
-            c.mimeType &&
-            c.mimeType.toLowerCase() === 'video/vp8',
+            c.mimeType?.toLowerCase() === 'video/vp8',
         ) ?? null;
+    }
+    console.log('startProducing() selected vp8Codec', vp8Codec);
 
-      console.log('startProducing() selected vp8Codec', vp8Codec);
+    if (videoTrack) {
+      console.log('startProducing() creating video producer');
+      console.log(
+        'startProducing() videoTrack settings',
+        videoTrack.getSettings(),
+      );
+      console.log(
+        'startProducing() videoTrack constraints',
+        videoTrack.getConstraints(),
+      );
 
       const videoProducer = await this.producerTransport.produce({
         track: videoTrack,
@@ -519,22 +577,34 @@ export class StreamService {
       });
 
       this.producers.set(`${streamId}-video`, videoProducer);
-      console.log('startProducing() video producer created id', videoProducer.id);
+      console.log(
+        'startProducing() video producer created id',
+        videoProducer.id,
+      );
     } else {
       console.log('startProducing() no videoTrack found');
     }
 
     if (audioTrack) {
       console.log('startProducing() creating audio producer');
-      console.log('startProducing() audioTrack settings', audioTrack.getSettings());
-      console.log('startProducing() audioTrack constraints', audioTrack.getConstraints());
+      console.log(
+        'startProducing() audioTrack settings',
+        audioTrack.getSettings(),
+      );
+      console.log(
+        'startProducing() audioTrack constraints',
+        audioTrack.getConstraints(),
+      );
 
       const audioProducer = await this.producerTransport.produce({
         track: audioTrack,
       });
 
       this.producers.set(`${streamId}-audio`, audioProducer);
-      console.log('startProducing() audio producer created id', audioProducer.id);
+      console.log(
+        'startProducing() audio producer created id',
+        audioProducer.id,
+      );
     } else {
       console.log('startProducing() no audioTrack found');
     }
@@ -550,17 +620,29 @@ export class StreamService {
     const audioProducer = this.producers.get(`${streamId}-audio`);
 
     if (videoProducer) {
-      console.log('stopProducing() closing video producer', videoProducer.id);
+      console.log(
+        'stopProducing() closing video producer',
+        videoProducer.id,
+      );
       videoProducer.close();
     } else {
-      console.log('stopProducing() no video producer found for streamId', streamId);
+      console.log(
+        'stopProducing() no video producer found for streamId',
+        streamId,
+      );
     }
 
     if (audioProducer) {
-      console.log('stopProducing() closing audio producer', audioProducer.id);
+      console.log(
+        'stopProducing() closing audio producer',
+        audioProducer.id,
+      );
       audioProducer.close();
     } else {
-      console.log('stopProducing() no audio producer found for streamId', streamId);
+      console.log(
+        'stopProducing() no audio producer found for streamId',
+        streamId,
+      );
     }
 
     this.producers.delete(`${streamId}-video`);
@@ -575,7 +657,12 @@ export class StreamService {
     }
 
     const url = `${this.endpoints.cerberus.baseV1}/stream/end`;
-    console.log('stopProducing() POST', url, 'with mediasoupStreamId', streamId);
+    console.log(
+      'stopProducing() POST',
+      url,
+      'with mediasoupStreamId',
+      streamId,
+    );
 
     this.http.post(url, { mediasoupStreamId: streamId }).subscribe({
       next: (res) => {
@@ -596,24 +683,46 @@ export class StreamService {
     await this.initializeDevice();
     console.log('startConsuming() device initialized');
 
+    if (!this.device || !this.device.loaded) {
+      console.error(
+        'startConsuming() Device not loaded — cannot access rtpCapabilities',
+      );
+      throw new Error('Mediasoup device not loaded');
+    }
+
     console.log('startConsuming() requesting consumer transport params');
-    const transportParams = await this.socketRequest<any>('createConsumerTransport', { streamId });
+    const transportParams = await this.socketRequest<any>(
+      'createConsumerTransport',
+      { streamId },
+    );
     console.log('startConsuming() consumer transport params', transportParams);
 
-    this.consumerTransport = this.device!.createRecvTransport(transportParams);
-    console.log('startConsuming() consumer transport created', this.consumerTransport);
+    this.consumerTransport = this.device.createRecvTransport(transportParams);
+    console.log(
+      'startConsuming() consumer transport created',
+      this.consumerTransport,
+    );
 
-    this.consumerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
-      console.log('consumerTransport connect event dtlsParameters', dtlsParameters);
-      try {
-        await this.socketRequest('connectConsumerTransport', { streamId, dtlsParameters });
-        console.log('consumerTransport connected');
-        callback();
-      } catch (error) {
-        console.error('consumerTransport connect error', error);
-        errback(error as Error);
-      }
-    });
+    this.consumerTransport.on(
+      'connect',
+      async ({ dtlsParameters }, callback, errback) => {
+        console.log(
+          'consumerTransport connect event dtlsParameters',
+          dtlsParameters,
+        );
+        try {
+          await this.socketRequest('connectConsumerTransport', {
+            streamId,
+            dtlsParameters,
+          });
+          console.log('consumerTransport connected');
+          callback();
+        } catch (error) {
+          console.error('consumerTransport connect error', error);
+          errback(error as Error);
+        }
+      },
+    );
 
     const mediaStream = new MediaStream();
     console.log('startConsuming() created empty MediaStream', mediaStream);
@@ -629,10 +738,14 @@ export class StreamService {
         }>('consume', {
           streamId,
           kind,
-          rtpCapabilities: this.device!.rtpCapabilities,
+          rtpCapabilities: this.device.rtpCapabilities,
         });
 
-        console.log('startConsuming() consumeParams for kind', kind, consumeParams);
+        console.log(
+          'startConsuming() consumeParams for kind',
+          kind,
+          consumeParams,
+        );
 
         const consumer = await this.consumerTransport.consume({
           id: consumeParams.id,
@@ -641,15 +754,31 @@ export class StreamService {
           rtpParameters: consumeParams.rtpParameters,
         });
 
-        console.log('startConsuming() consumer created for kind', kind, 'id', consumer.id);
+        console.log(
+          'startConsuming() consumer created for kind',
+          kind,
+          'id',
+          consumer.id,
+        );
 
         mediaStream.addTrack(consumer.track);
-        console.log('startConsuming() added track to mediaStream', consumer.track);
+        console.log(
+          'startConsuming() added track to mediaStream',
+          consumer.track,
+        );
 
         this.consumers.set(`${streamId}-${kind}`, consumer);
-        console.log('startConsuming() stored consumer for key', `${streamId}-${kind}`);
+        console.log(
+          'startConsuming() stored consumer for key',
+          `${streamId}-${kind}`,
+        );
       } catch (error) {
-        console.warn('startConsuming() failed to consume kind', kind, 'error', error);
+        console.warn(
+          'startConsuming() failed to consume kind',
+          kind,
+          'error',
+          error,
+        );
       }
     }
 
@@ -664,17 +793,29 @@ export class StreamService {
     const audioConsumer = this.consumers.get(`${streamId}-audio`);
 
     if (videoConsumer) {
-      console.log('stopConsuming() closing video consumer', videoConsumer.id);
+      console.log(
+        'stopConsuming() closing video consumer',
+        videoConsumer.id,
+      );
       videoConsumer.close();
     } else {
-      console.log('stopConsuming() no video consumer found for streamId', streamId);
+      console.log(
+        'stopConsuming() no video consumer found for streamId',
+        streamId,
+      );
     }
 
     if (audioConsumer) {
-      console.log('stopConsuming() closing audio consumer', audioConsumer.id);
+      console.log(
+        'stopConsuming() closing audio consumer',
+        audioConsumer.id,
+      );
       audioConsumer.close();
     } else {
-      console.log('stopConsuming() no audio consumer found for streamId', streamId);
+      console.log(
+        'stopConsuming() no audio consumer found for streamId',
+        streamId,
+      );
     }
 
     this.consumers.delete(`${streamId}-video`);
@@ -695,13 +836,23 @@ export class StreamService {
     console.log('ngOnDestroy() called');
 
     this.producers.forEach((producer, key) => {
-      console.log('ngOnDestroy() closing producer for key', key, 'id', producer.id);
+      console.log(
+        'ngOnDestroy() closing producer for key',
+        key,
+        'id',
+        producer.id,
+      );
       producer.close();
     });
     this.producers.clear();
 
     this.consumers.forEach((consumer, key) => {
-      console.log('ngOnDestroy() closing consumer for key', key, 'id', consumer.id);
+      console.log(
+        'ngOnDestroy() closing consumer for key',
+        key,
+        'id',
+        consumer.id,
+      );
       consumer.close();
     });
     this.consumers.clear();
