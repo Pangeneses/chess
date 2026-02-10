@@ -156,7 +156,7 @@ export class BroadcastComponent implements OnInit {
       console.log('BroadcastComponent requesting getUserMedia');
       this.localStream = await navigator.mediaDevices.getUserMedia({
         video: { width: 1920, height: 1080 },
-        audio: true,
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       });
 
       console.log('BroadcastComponent localStream tracks', this.localStream.getTracks());
