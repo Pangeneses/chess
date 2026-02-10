@@ -90,7 +90,9 @@ function initializeSFUSignaling(server) {
       }
     });
 
-    socket.on('connectProducerTransport', async ({ streamId, dtlsParameters } = {}, callback) => {
+    socket.on('connectProducerTransport', async (data, callback) => {
+      const { streamId, dtlsParameters } = data;
+
       console.log('connectProducerTransport request:', { streamId, socketId: socket.id });
 
       try {
@@ -104,10 +106,10 @@ function initializeSFUSignaling(server) {
           socketId: socket.id,
         });
 
-        callback?.({ success: true });
+        callback({ success: true });
       } catch (err) {
         console.error('connectProducerTransport error:', err);
-        callback?.({ error: err.message });
+        callback({ error: err.message });
       }
     });
 
