@@ -63,21 +63,14 @@ export class StreamComponent implements OnInit, OnDestroy {
 
       const attach = () => {
         const el = this.streamPlayer?.nativeElement;
-        if (!el) {
-          console.warn('StreamComponent streamPlayer not ready');
-          return false;
-        }
+        if (!el) return false;
 
         el.muted = true;
         el.removeAttribute('src');
         el.srcObject = mediaStream;
 
         el.load();
-        el.play().catch((err) => console.warn('video play() rejected', err));
-
-        el.onloadedmetadata = () => {
-          console.log('metadata loaded');
-        };
+        el.play().catch(() => {});
 
         return true;
       };
@@ -115,7 +108,6 @@ export class StreamComponent implements OnInit, OnDestroy {
   }
 
   CleanNBSP(text: string): string {
-    const cleaned = text?.replace(/\u00A0/g, ' ') ?? '';
-    return cleaned;
+    return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 }
