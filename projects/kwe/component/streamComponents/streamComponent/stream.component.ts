@@ -19,7 +19,7 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
 export class StreamComponent implements OnInit, OnDestroy {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/stream';
 
-  @ViewChild('streamPlayer') streamPlayer!: ElementRef<HTMLVideoElement>;
+  @ViewChild('streamPlayer', { static: true }) streamPlayer!: ElementRef<HTMLVideoElement>;
 
   CurrentStream: StreamExtended | null = null;
 
