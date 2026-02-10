@@ -63,7 +63,10 @@ export class StreamComponent implements OnInit, OnDestroy {
 
       const attach = () => {
         const el = this.streamPlayer?.nativeElement;
-        if (!el) return false;
+        if (!el) {
+          console.warn('StreamComponent streamPlayer not ready');
+          return;
+        }
 
         el.removeAttribute('src');
         el.srcObject = mediaStream;
