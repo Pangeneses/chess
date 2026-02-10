@@ -27,6 +27,8 @@ export class StreamComponent implements OnInit, OnDestroy {
   error: string | null = null;
   isLiveStream = false;
 
+  private querySub: any;
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -45,11 +47,11 @@ export class StreamComponent implements OnInit, OnDestroy {
 
     if (stateStream) {
       this.CurrentStream = stateStream;
-      this.isLiveStream = stateStream.isLive;
+      this.isLiveStream = !!stateStream.isLive;
 
       console.log('StreamComponent using state stream', this.CurrentStream);
 
-      if (this.isLiveStream) {
+      if (this.isLiveStream && stateStream.mediasoupStreamId) {
         console.log('StreamComponent starting live stream from state');
         await this.startWatchingLiveStream(stateStream.mediasoupStreamId);
       }
@@ -58,7 +60,7 @@ export class StreamComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.route.queryParams.subscribe(async (params) => {
+    this.querySub = this.route.queryParams.subscribe(async (params) => {
       console.log('StreamComponent queryParams', params);
 
       const streamID = params['id'];
@@ -90,7 +92,7 @@ export class StreamComponent implements OnInit, OnDestroy {
     }
 
     this.CurrentStream = streamData;
-    this.isLiveStream = streamData.isLive;
+    this.isLiveStream = !!streamData.isLive;
 
     console.log('StreamComponent loaded stream', {
       isLive: this.isLiveStream,
@@ -129,8 +131,20 @@ export class StreamComponent implements OnInit, OnDestroy {
         }
 
         console.log('StreamComponent attaching remote stream to video element');
+
+        // Clear any file src and bind the live MediaStream
+        el.removeAttribute('src');
         el.srcObject = remoteStream;
         el.muted = true;
+
+        // Force load & play for some browsers
+        el.load();
+        const playPromise = el.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.catch((err) => {
+            console.warn('StreamComponent video play() rejected', err);
+          });
+        }
 
         setTimeout(() => {
           console.log('StreamComponent video element dimensions', {
@@ -154,8 +168,15 @@ export class StreamComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     console.log('StreamComponent ngOnDestroy');
 
+    if (this.querySub) {
+      this.querySub.unsubscribe();
+    }
+
     if (this.isLiveStream && this.CurrentStream?.mediasoupStreamId) {
-      console.log('StreamComponent stopping consumption of live stream', this.CurrentStream.mediasoupStreamId);
+      console.log(
+        'StreamComponent stopping consumption of live stream',
+        this.CurrentStream.mediasoupStreamId,
+      );
       this.streamService.stopConsuming(this.CurrentStream.mediasoupStreamId);
     }
   }

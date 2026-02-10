@@ -9,17 +9,30 @@
     <div class="stream-journal-info">
       <div class="stream-detail-split">
         <div class="stream-preview-container">
-          <video
-            #streamPlayer
-            class="stream-preview"
-            src="{{ VIDEO_REPO }} + '/' + {{ CurrentStream?.StreamFilename }}"
-            controls
-            autoplay
-            playsinline
-            (dblclick)="toggleFullscreen($event)"
-          >
-            Your browser does not support the video tag.
-          </video>
+          @if (isLiveStream) {
+            <video
+              #streamPlayer
+              class="stream-preview"
+              controls
+              autoplay
+              playsinline
+              (dblclick)="toggleFullscreen($event)"
+            >
+              Your browser does not support the video tag.
+            </video>
+          } @else {
+            <video
+              #streamPlayer
+              class="stream-preview"
+              [src]="CurrentStream?.StreamFilename ? VIDEO_REPO + '/' + CurrentStream.StreamFilename : null"
+              controls
+              autoplay
+              playsinline
+              (dblclick)="toggleFullscreen($event)"
+            >
+              Your browser does not support the video tag.
+            </video>
+          }
 
           @if (isLiveStream) {
             <div class="live-indicator">
@@ -47,7 +60,7 @@
           <p>Date: {{ CurrentStream?.StreamDate | date: 'yyyy-MM-dd HH:mm' }}</p>
           <p>Details: {{ CurrentStream?.StreamUserBio }}</p>
           @if (isLiveStream && CurrentStream?.mediasoupStreamId) {
-            <p class="stream-id">Stream ID: {{ CurrentStream?.mediasoupStreamId }}</p>
+            <p class="stream-id">Stream ID: {{ CurrentStream.mediasoupStreamId }}</p>
           }
         </div>
 
@@ -61,7 +74,7 @@
 
         <div class="stream-hashtags">
           @if (CurrentStream?.StreamHashtags?.length) {
-            <p>{{ CurrentStream?.StreamHashtags?.join(', ') }}</p>
+            <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
           }
         </div>
       </div>
