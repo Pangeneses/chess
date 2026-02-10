@@ -99,7 +99,10 @@ export class StreamComponent implements OnInit, OnDestroy {
 
         el.srcObject = remoteStream;
         el.muted = true; // allow autoplay
-
+        setTimeout(() => {
+          const el = this.streamPlayer.nativeElement;
+          console.log('videoWidth:', el.videoWidth, 'videoHeight:', el.videoHeight);
+        }, 1000);
         el.onloadedmetadata = () => {
           console.log('metadata loaded, calling play()');
           //el.play().catch((err) => console.error('play() failed:', err));
