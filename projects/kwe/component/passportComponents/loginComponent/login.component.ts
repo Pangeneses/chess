@@ -1,6 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
+import { Router } from '@angular/router';
+
 import { LoginUserService } from '../../../service/loginService/login.service';
+import { PlatformService } from '../../../service/platformService/platform.service';
+
 import { AuthError, AuthErrorCode } from '../../../types/authTypes/auth.types';
 
 @Component({
@@ -21,11 +25,23 @@ export class LoginComponent {
   isLoading = false;
   errorMessage = '';
 
-  constructor(private loginUserService: LoginUserService) {}
+  platform: string = '';
+
+  constructor(
+    private loginUserService: LoginUserService,
+    private platformService: PlatformService,
+    private router: Router,
+  ) {
+    this.platform = this.platformService.platform;
+  }
 
   onLogin() {
     this.errorMessage = '';
     this.isLoading = true;
+
+    if (this.platform == 'baphomet' || this.platform == 'admin') {
+      this.router.navigate(['/']);
+    }
 
     const username = this.username?.nativeElement?.value?.trim();
     const password = this.password?.nativeElement?.value?.trim();
