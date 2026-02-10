@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
@@ -30,7 +30,6 @@ export class StreamComponent implements OnInit, OnDestroy {
   private querySub: any;
 
   constructor(
-    private route: ActivatedRoute,
     private router: Router,
     private streamService: StreamService,
   ) {}
