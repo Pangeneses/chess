@@ -46,14 +46,12 @@ export class LoginUserService {
           if (!res.user.ID || !res.user.Username) {
             throw this.createAuthError('INVALID_USER_DATA', 'Invalid user data received');
           }
-
           if (
             (this.platform === 'baphomet' || this.platform === 'admin') &&
             res.user.Role !== 'Baphomet'
           ) {
-            console.log(this.platform, res.user.Role);
             this.router.navigate(['/']);
-            console.log(this.platform, res.user.Role);
+            throw this.createAuthError('UNAUTHORIZED', 'Not allowed on this platform');
           }
 
           this.userService.setCurrentUser(res.user);
