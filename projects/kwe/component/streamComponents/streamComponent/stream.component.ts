@@ -1,273 +1,138 @@
-import {
-  Component,
-  ElementRef,
-  OnDestroy,
-  OnInit,
-  ViewChild,
-  inject,
-} from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
+
+import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
+
 import { StreamService } from '../../../service/streamService/stream.service';
-
-interface StreamCategory {
-  category?: string;
-  subcategory?: string;
-}
-
-interface Stream {
-  StreamID: string;
-  StreamUserID: string;
-  StreamUsername: string;
-  StreamAvatar: string;
-  StreamUserBio: string;
-  StreamTitle: string;
-  StreamPlot: string;
-  StreamDate: string;
-  StreamCategory?: StreamCategory;
-  StreamFilename?: string;
-  StreamHashtags?: string[];
-  StreamVisibility: boolean;
-  isLive: boolean;
-  mediasoupStreamId?: string;
-  StreamEndedAt?: string;
-}
+import { environment } from '../../../environments/environment';
+import { StreamExtended } from '../../../types/streamTypes/stream.types';
 
 @Component({
-  selector: 'app-stream',
+  selector: 'app-component-stream',
+  imports: [CommonModule, HeaderComponent, FooterComponent, RouterLink, RouterLinkActive],
   templateUrl: './stream.component.html',
   styleUrls: ['./stream.component.scss'],
 })
 export class StreamComponent implements OnInit, OnDestroy {
-  @ViewChild('streamPlayer', { static: true })
-  streamPlayer?: ElementRef<HTMLVideoElement>;
+  readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/stream';
 
-  CurrentStream: Stream | null = null;
+  @ViewChild('streamPlayer') streamPlayer!: ElementRef<HTMLVideoElement>;
 
-  isLiveStream = false;
-  videoSrc: string | null = null;
+  private _stream: StreamExtended | null = null;
 
   loading = true;
   error: string | null = null;
 
-  streamId: string | null = null;
-  hashtags: string | null = null;
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private streamService: StreamService,
+  ) {}
 
-  private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
-  private readonly streamService = inject(StreamService);
+  /* ------------------ GETTERS (fix all template errors) ------------------ */
 
-  // if your StreamService tracks live consumers by key, keep it here
-  private liveStreamKey: string | null = null;
+  get CurrentStream(): StreamExtended | null {
+    return this._stream;
+  }
 
-  ngOnInit(): void {
-    // assume route param is either StreamID or mediasoupStreamId
-    this.route.paramMap.subscribe((params) => {
-      const id = params.get('id');
+  get isLiveStream(): boolean {
+    return !!this._stream?.isLive;
+  }
 
-      if (!id) {
-        this.error = 'Missing stream identifier.';
+  get videoSrc(): string | null {
+    const f = this._stream?.StreamFilename;
+    return f ? `${this.VIDEO_REPO}/${f}` : null;
+  }
+
+  get streamId(): string | null {
+    return this._stream?.mediasoupStreamId ?? null;
+  }
+
+  get hashtags(): string {
+    return this._stream?.StreamHashtags?.join(', ') ?? '';
+  }
+
+  /* ---------------------------------------------------------------------- */
+
+  async ngOnInit(): Promise<void> {
+    const navigation = this.router.currentNavigation();
+    const stateStream = navigation?.extras?.state?.['stream'] || history.state?.stream;
+
+    if (stateStream) {
+      this._stream = stateStream;
+      if (this.isLiveStream && this.streamId) {
+        await this.startWatchingLiveStream(this.streamId);
+      }
+      this.loading = false;
+      return;
+    }
+
+    this.route.queryParams.subscribe(async (params) => {
+      const streamID = params['id'];
+      if (!streamID) {
+        this.error = 'No Stream ID provided.';
         this.loading = false;
         return;
       }
-
-      this.loadStream(id);
+      await this.loadStream(streamID);
     });
   }
 
-  ngOnDestroy(): void {
-    this.teardownLivePlayback();
-  }
-
-  toggleFullscreen(event: Event): void {
-    const video = this.streamPlayer?.nativeElement;
-    if (!video) {
-      return;
-    }
-
-    if (!document.fullscreenElement) {
-      video.requestFullscreen().catch((err) => {
-        console.error('Error attempting to enable full-screen mode:', err);
-      });
-    } else {
-      document.exitFullscreen().catch((err) => {
-        console.error('Error attempting to exit full-screen mode:', err);
-      });
-    }
-
-    event.stopPropagation();
-  }
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // Core stream loading
-  // ──────────────────────────────────────────────────────────────────────────
-
-  private loadStream(id: string): void {
+  async loadStream(streamID: string): Promise<void> {
     this.loading = true;
-    this.error = null;
 
-    /**
-     * You likely already have a way to get the current stream.
-     * Two common patterns:
-     *
-     * 1) From a cached list (streams$) + find():
-     *    this.streamService.streams$.pipe(take(1)).subscribe(...)
-     *
-     * 2) Direct fetch by id:
-     *    this.streamService.getStreamById(id).subscribe(...)
-     *
-     * I’ll implement (1) assuming you have streams$ like BroadcastsComponent.
-     */
-
-    this.streamService.streams$.pipe(/* take(1) if you use rxjs */).subscribe({
-      next: (streams: Stream[]) => {
-        const stream =
-          streams.find((s) => s.StreamID === id) ??
-          streams.find((s) => s.mediasoupStreamId === id);
-
-        if (!stream) {
-          this.error = 'Stream not found.';
-          this.loading = false;
-          return;
-        }
-
-        this.setCurrentStream(stream);
-      },
-      error: (err: unknown) => {
-        console.error('Error loading stream from streams$:', err);
-        this.error = 'Failed to load stream.';
-        this.loading = false;
-      },
-    });
-  }
-
-  private setCurrentStream(stream: Stream): void {
-    this.CurrentStream = stream;
-
-    this.isLiveStream = !!stream.isLive;
-    this.streamId = stream.mediasoupStreamId ?? null;
-
-    this.hashtags = Array.isArray(stream.StreamHashtags)
-      ? stream.StreamHashtags.join(' ')
-      : null;
-
-    if (this.isLiveStream && this.streamId) {
-      this.setupLivePlayback(this.streamId);
-    } else {
-      this.setupVodPlayback(stream);
-    }
-  }
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // VOD playback (non‑live)
-  // ──────────────────────────────────────────────────────────────────────────
-
-  private setupVodPlayback(stream: Stream): void {
-    this.teardownLivePlayback();
-
-    const video = this.streamPlayer?.nativeElement;
-    if (video) {
-      // clear any previous live srcObject
-      video.srcObject = null;
-    }
-
-    // Whatever your VOD URL scheme is, wire it here.
-    // For now, just use StreamFilename directly if present.
-    const filename = stream.StreamFilename || '';
-
-    if (!filename) {
-      this.videoSrc = null;
-      this.error = 'No recorded video available for this stream.';
+    const streamData = this.streamService.getStreamByID(streamID);
+    if (!streamData) {
+      this.error = 'Stream not found.';
       this.loading = false;
       return;
     }
 
-    // Example: if your files are served from /media/streams/
-    // adjust this to your real path.
-    this.videoSrc = filename;
+    this._stream = streamData;
+
+    if (this.isLiveStream && this.streamId) {
+      await this.startWatchingLiveStream(this.streamId);
+    }
+
     this.loading = false;
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // Live playback (mediasoup)
-  // ──────────────────────────────────────────────────────────────────────────
+  async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {
+    try {
+      const remoteStream = await this.streamService.startConsuming(mediasoupStreamId);
 
-  private setupLivePlayback(mediasoupStreamId: string): void {
-    const video = this.streamPlayer?.nativeElement;
-    if (!video) {
-      this.error = 'Video element not available.';
-      this.loading = false;
-      return;
+      setTimeout(() => {
+        const el = this.streamPlayer?.nativeElement;
+        if (!el) return;
+
+        el.srcObject = remoteStream;
+        el.muted = true;
+      }, 100);
+    } catch (err) {
+      this.error = 'Failed to connect to live stream';
     }
-
-    // ensure the <video> tag does not have a stale src URL
-    this.videoSrc = null;
-    video.srcObject = null;
-
-    this.loading = true;
-    this.error = null;
-
-    /**
-     * This part depends on how your StreamService exposes the viewer MediaStream.
-     *
-     * From your logs, you already have:
-     *   startConsuming() called with streamId ...
-     *   viewer mediaStream MediaStream { ... }
-     *
-     * I’ll assume you can get a MediaStream back from a method like:
-     *   this.streamService.startConsuming(mediasoupStreamId)
-     * that returns Promise<MediaStream> or Observable<MediaStream>.
-     *
-     * Adjust this to your actual API; the important bits are:
-     *   - set video.srcObject = mediaStream
-     *   - keep isLiveStream true
-     *   - do NOT set [attr.src] for live (template already does that)
-     */
-
-    // Example with Promise-style API:
-    this.liveStreamKey = mediasoupStreamId;
-
-    this.streamService
-      .startConsuming(mediasoupStreamId)
-      .then((mediaStream: MediaStream) => {
-        if (!this.streamPlayer) {
-          return;
-        }
-
-        const el = this.streamPlayer.nativeElement;
-        el.srcObject = mediaStream;
-
-        // autoplay is already on the element; just ensure play() is called
-        el
-          .play()
-          .catch((err) =>
-            console.warn('Autoplay failed, user gesture may be required:', err),
-          );
-
-        this.loading = false;
-      })
-      .catch((err: unknown) => {
-        console.error('Error starting live consumption:', err);
-        this.error = 'Unable to start live stream.';
-        this.loading = false;
-      });
   }
 
-  private teardownLivePlayback(): void {
-    if (this.liveStreamKey) {
-      try {
-        // again, adjust to your real API
-        this.streamService.stopConsuming(this.liveStreamKey);
-      } catch (err) {
-        console.warn('Error stopping live consumer:', err);
-      }
+  ngOnDestroy(): void {
+    if (this.isLiveStream && this.streamId) {
+      this.streamService.stopConsuming(this.streamId);
     }
+  }
 
-    const video = this.streamPlayer?.nativeElement;
-    if (video && video.srcObject instanceof MediaStream) {
-      video.srcObject.getTracks().forEach((t) => t.stop());
-      video.srcObject = null;
+  toggleFullscreen(event: Event): void {
+    event.stopPropagation();
+    const el = this.streamPlayer.nativeElement;
+
+    if (!document.fullscreenElement) {
+      el.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen();
     }
+  }
 
-    this.liveStreamKey = null;
+  CleanNBSP(text: string): string {
+    return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 }
