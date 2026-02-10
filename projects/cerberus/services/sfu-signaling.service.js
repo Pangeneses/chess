@@ -119,11 +119,11 @@ function initializeSFUSignaling(server) {
         const transport = stream.transports.get(socket.id);
 
         const producer = await transport.produce({ kind, rtpParameters });
-        videoProducer.on('score', (score) => {
+        producer.on('score', (score) => {
           console.log('SERVER PRODUCER SCORE', score);
         });
 
-        videoProducer.on('trace', (trace) => {
+        producer.on('trace', (trace) => {
           console.log('SERVER PRODUCER TRACE', trace);
         });
 
