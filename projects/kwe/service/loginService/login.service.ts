@@ -1,22 +1,30 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { catchError, map, tap, throwError, Observable } from 'rxjs';
 
+import { PlatformService } from '../platformService/platform.service';
 import { UserService } from '../userService/user.service';
 
 import { environment } from '../../environments/environment';
 
 import { AuthError, AuthErrorCode } from '../../types/authTypes/auth.types';
-import { LoginResponse } from '../../types/userTypes/user.types'
+import { LoginResponse } from '../../types/userTypes/user.types';
 
 @Injectable({ providedIn: 'root' })
 export class LoginUserService {
   readonly endpoints = environment.endpoints;
 
+  platform: string = '';
+
   constructor(
     private http: HttpClient,
+    private platformService: PlatformService,
     private userService: UserService,
-  ) {}
+    private router: Router,
+  ) {
+    this.platform = this.platformService.platform;
+  }
 
   loginUser(username: string, password: string): Observable<boolean> {
     if (!username?.trim() || !password?.trim()) {
@@ -37,6 +45,10 @@ export class LoginUserService {
           }
           if (!res.user.ID || !res.user.Username) {
             throw this.createAuthError('INVALID_USER_DATA', 'Invalid user data received');
+          }
+
+          if ((this.platform === 'baphomet' || this.platform === 'admin') && res.user.Role !== 'Baphomet') {
+            this.router.navigate(['/']);
           }
 
           this.userService.setCurrentUser(res.user);
