@@ -9,15 +9,7 @@
     <div class="stream-journal-info">
       <div class="stream-detail-split">
         <div class="stream-preview-container">
-          <video
-            #streamPlayer
-            class="stream-preview"
-            [controls]="!isLiveStream"
-            [autoplay]="isLiveStream"
-            [muted]="isLiveStream"
-            playsinline
-            controls
-          >
+          <video #streamPlayer class="stream-preview" autoplay muted playsinline controls>
             Your browser does not support the video tag.
           </video>
 
