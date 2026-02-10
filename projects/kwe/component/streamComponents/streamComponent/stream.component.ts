@@ -16,9 +16,12 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
   styleUrls: ['./stream.component.scss'],
 })
 export class StreamComponent implements OnInit, OnDestroy {
+  readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/stream';
+
   @ViewChild('streamPlayer') streamPlayer!: ElementRef<HTMLVideoElement>;
 
-  CurrentStream: StreamExtended | null = null;
+  private _stream: StreamExtended | null = null;
+
   loading = true;
   error: string | null = null;
 
@@ -28,30 +31,37 @@ export class StreamComponent implements OnInit, OnDestroy {
     private streamService: StreamService,
   ) {}
 
+  /* ------------------ GETTERS (fix all template errors) ------------------ */
+
+  get CurrentStream(): StreamExtended | null {
+    return this._stream;
+  }
+
   get isLiveStream(): boolean {
-    return !!this.CurrentStream?.isLive;
+    return !!this._stream?.isLive;
   }
 
   get videoSrc(): string | null {
-    const f = this.CurrentStream?.StreamFilename;
-    return f ? `${environment.endpoints.cerberus.public}/stream/${f}` : null;
+    const f = this._stream?.StreamFilename;
+    return f ? `${this.VIDEO_REPO}/${f}` : null;
   }
 
   get streamId(): string | null {
-    return this.CurrentStream?.mediasoupStreamId ?? null;
+    return this._stream?.mediasoupStreamId ?? null;
   }
 
-  get hashtags(): string | null {
-    const tags = this.CurrentStream?.StreamHashtags;
-    return tags && tags.length ? tags.join(', ') : null;
+  get hashtags(): string {
+    return this._stream?.StreamHashtags?.join(', ') ?? '';
   }
+
+  /* ---------------------------------------------------------------------- */
 
   async ngOnInit(): Promise<void> {
     const navigation = this.router.currentNavigation();
     const stateStream = navigation?.extras?.state?.['stream'] || history.state?.stream;
 
     if (stateStream) {
-      this.CurrentStream = stateStream;
+      this._stream = stateStream;
       if (this.isLiveStream && this.streamId) {
         await this.startWatchingLiveStream(this.streamId);
       }
@@ -66,39 +76,41 @@ export class StreamComponent implements OnInit, OnDestroy {
         this.loading = false;
         return;
       }
-
-      const streamData = this.streamService.getStreamByID(streamID);
-      if (!streamData) {
-        this.error = 'Stream not found.';
-        this.loading = false;
-        return;
-      }
-
-      this.CurrentStream = streamData;
-
-      if (this.isLiveStream && this.streamId) {
-        await this.startWatchingLiveStream(this.streamId);
-      }
-
-      this.loading = false;
+      await this.loadStream(streamID);
     });
   }
 
-  async startWatchingLiveStream(id: string): Promise<void> {
+  async loadStream(streamID: string): Promise<void> {
+    this.loading = true;
+
+    const streamData = this.streamService.getStreamByID(streamID);
+    if (!streamData) {
+      this.error = 'Stream not found.';
+      this.loading = false;
+      return;
+    }
+
+    this._stream = streamData;
+
+    if (this.isLiveStream && this.streamId) {
+      await this.startWatchingLiveStream(this.streamId);
+    }
+
+    this.loading = false;
+  }
+
+  async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {
     try {
-      const remoteStream = await this.streamService.startConsuming(id);
+      const remoteStream = await this.streamService.startConsuming(mediasoupStreamId);
 
       setTimeout(() => {
         const el = this.streamPlayer?.nativeElement;
         if (!el) return;
 
-        el.removeAttribute('src');
         el.srcObject = remoteStream;
         el.muted = true;
-        el.load();
-        el.play().catch(() => {});
       }, 100);
-    } catch {
+    } catch (err) {
       this.error = 'Failed to connect to live stream';
     }
   }
@@ -112,10 +124,15 @@ export class StreamComponent implements OnInit, OnDestroy {
   toggleFullscreen(event: Event): void {
     event.stopPropagation();
     const el = this.streamPlayer.nativeElement;
+
     if (!document.fullscreenElement) {
       el.requestFullscreen().catch(() => {});
     } else {
       document.exitFullscreen();
     }
+  }
+
+  CleanNBSP(text: string): string {
+    return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 }
