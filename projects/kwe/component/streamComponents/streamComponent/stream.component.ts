@@ -65,18 +65,15 @@ export class StreamComponent implements OnInit, OnDestroy {
         const el = this.streamPlayer?.nativeElement;
         if (!el) {
           console.warn('StreamComponent streamPlayer not ready');
-          return;
+          return false;
         }
 
+        el.muted = true;
         el.removeAttribute('src');
         el.srcObject = mediaStream;
-        el.muted = true;
 
         el.load();
-        const playPromise = el.play().catch((err) => console.warn('play() rejected', err));
-        if (playPromise?.catch) {
-          playPromise.catch((err) => console.warn('video play() rejected', err));
-        }
+        el.play().catch((err) => console.warn('video play() rejected', err));
 
         el.onloadedmetadata = () => {
           console.log('metadata loaded');
@@ -88,7 +85,7 @@ export class StreamComponent implements OnInit, OnDestroy {
       if (!attach()) {
         setTimeout(() => attach(), 0);
       }
-    } catch (err) {
+    } catch {
       this.error = 'Failed to connect to live stream';
     }
   }
