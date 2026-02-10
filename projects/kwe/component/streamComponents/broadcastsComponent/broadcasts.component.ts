@@ -110,6 +110,24 @@ export class BroadcastsComponent implements OnInit, OnDestroy {
     return cleaned;
   }
 
+  onScroll(e: Event) {
+    const target = e.target as HTMLElement;
+
+    const atBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
+
+    const atTop = target.scrollTop <= 20;
+
+    if (!this.isLoading) {
+      if (atBottom && this.hasMoreDown) {
+        this.loadOlder();
+      }
+
+      if (atTop && this.hasMoreUp) {
+        this.loadNewer();
+      }
+    }
+  }
+
   onFiltersChanged(filters: Filter): void {
     this.streamService.clearStreams();
 

@@ -12,7 +12,7 @@
       <div class="broadcasts-list-new"></div>
     }
 
-    <div class="broadcasts-listed">
+    <div class="broadcasts-listed" (scroll)="onScroll($event)">
       @for (stream of liveStreams; track streamTrackFN($index, stream)) {
         <div class="broadcasts-stream-card live" (click)="watchStream(stream)">
           <div class="stream-content">
@@ -51,7 +51,7 @@
           </div>
         </div>
       }
-      
+
       @if (liveStreams.length > 0) {
         <div class="section-divider"></div>
       }
