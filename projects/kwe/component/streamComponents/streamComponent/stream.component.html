@@ -12,9 +12,7 @@
           <video
             #streamPlayer
             class="stream-preview"
-            [src]="
-              CurrentStream?.StreamFilename ? VIDEO_REPO + '/' + CurrentStream.StreamFilename : null
-            "
+            [src]="VIDEO_REPO + '/' + CurrentStream!.StreamFilename"
             controls
             autoplay
             playsinline
