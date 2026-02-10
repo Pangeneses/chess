@@ -119,6 +119,14 @@ function initializeSFUSignaling(server) {
         const transport = stream.transports.get(socket.id);
 
         const producer = await transport.produce({ kind, rtpParameters });
+        videoProducer.on('score', (score) => {
+          console.log('SERVER PRODUCER SCORE', score);
+        });
+
+        videoProducer.on('trace', (trace) => {
+          console.log('SERVER PRODUCER TRACE', trace);
+        });
+
         stream.producers.set(kind, producer);
 
         console.log('Producer stored:', {
@@ -226,6 +234,9 @@ function initializeSFUSignaling(server) {
           rtpCapabilities,
           paused: false,
         });
+        if (consumer.kind === 'video') {
+          consumer.requestKeyFrame();
+        }
 
         await consumer.resume();
 

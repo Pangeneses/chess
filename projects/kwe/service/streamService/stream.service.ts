@@ -358,6 +358,14 @@ export class StreamService {
     const videoTrack = stream.getVideoTracks()[0];
     const audioTrack = stream.getAudioTracks()[0];
 
+    if (videoTrack) {
+      console.log('PRODUCER VIDEO TRACK DEBUG', {
+        readyState: videoTrack.readyState,
+        settings: videoTrack.getSettings?.(),
+        constraints: videoTrack.getConstraints?.(),
+      });
+    }
+
     let vp8Codec: mediasoup.types.RtpCodecCapability | null = null;
     if (this.device.rtpCapabilities?.codecs) {
       vp8Codec =
@@ -370,6 +378,14 @@ export class StreamService {
       const videoProducer = await this.producerTransport.produce({
         track: videoTrack,
         codec: vp8Codec || undefined,
+      });
+
+      videoProducer.on('trackended', () => {
+        console.error('PRODUCER TRACK ENDED');
+      });
+
+      videoProducer.on('transportclose', () => {
+        console.error('PRODUCER TRANSPORT CLOSED');
       });
 
       this.producers.set(`${streamId}-video`, videoProducer);
