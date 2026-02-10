@@ -9,8 +9,8 @@ async function initializeMediasoup() {
   try {
     worker = await mediasoup.createWorker({
       logLevel: 'warn',
-      rtcMinPort: 10000,
-      rtcMaxPort: 10100,
+      rtcMinPort: 40000,
+      rtcMaxPort: 41000,
     });
 
     console.log('Mediasoup worker created', { pid: worker.pid });
