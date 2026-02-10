@@ -416,41 +416,37 @@ export class StreamService {
       console.log('stopProducing() no producerTransport to close');
     }
 
-    this.http.post(`${this.endpoints.cerberus.baseV1}/stream/end`, { mediasoupStreamId: streamId }).subscribe({
-      next: (res) => {
-        console.log('stopProducing() stream ended successfully', res);
-      },
-      error: (err) => {
-        console.error('stopProducing() failed to end stream', err);
-      },
-    });
+    this.http
+      .post(`${this.endpoints.cerberus.baseV1}/stream/end`, { mediasoupStreamId: streamId })
+      .subscribe({
+        next: (res) => {
+          console.log('stopProducing() stream ended successfully', res);
+        },
+        error: (err) => {
+          console.error('stopProducing() failed to end stream', err);
+        },
+      });
   }
 
   /* ---------- Consumer (Viewer) Methods ---------- */
 
   async startConsuming(streamId: string): Promise<MediaStream> {
     await this.initializeDevice();
-    console.log('startConsuming() device initialized');
 
     if (!this.device || !this.device.loaded) {
-      console.error('startConsuming() Device not loaded — cannot access rtpCapabilities');
       throw new Error('Mediasoup device not loaded');
     }
 
     const transportParams = await this.socketRequest<any>('createConsumerTransport', { streamId });
-    console.log('startConsuming() consumer transport params', transportParams);
 
     this.consumerTransport = this.device.createRecvTransport(transportParams);
-    console.log('startConsuming() consumer transport created', this.consumerTransport);
 
     this.consumerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
-      console.log('consumerTransport connect event dtlsParameters', dtlsParameters);
       try {
         await this.socketRequest('connectConsumerTransport', {
           streamId,
           dtlsParameters,
         });
-        console.log('consumerTransport connected');
         callback();
       } catch (error) {
         console.error('consumerTransport connect error', error);
@@ -461,7 +457,6 @@ export class StreamService {
     const mediaStream = new MediaStream();
 
     for (const kind of ['video', 'audio'] as const) {
-      console.log('startConsuming() attempting to consume kind', kind);
       try {
         const consumeParams = await this.socketRequest<{
           id: string;
@@ -474,8 +469,6 @@ export class StreamService {
           rtpCapabilities: this.device.rtpCapabilities,
         });
 
-        console.log('startConsuming() consumeParams for kind', kind, consumeParams);
-
         const consumer = await this.consumerTransport.consume({
           id: consumeParams.id,
           producerId: consumeParams.producerId,
@@ -483,12 +476,15 @@ export class StreamService {
           rtpParameters: consumeParams.rtpParameters,
         });
 
-        mediaStream.addTrack(consumer.track);
-        console.log('startConsuming() added track to mediaStream', consumer.track);
+        if (consumer.kind === 'video') {
+          try {
+            (consumer as any).requestKeyFrame?.();
+          } catch {}
+        }
 
-        console.log('viewer mediaStream', mediaStream);
-        console.log('viewer tracks', mediaStream.getTracks());
-        console.log('viewer video track', consumer.track, consumer.track.readyState);
+        mediaStream.addTrack(consumer.track);
+
+        mediaStream.addTrack(consumer.track);
 
         this.consumers.set(`${streamId}-${kind}`, consumer);
       } catch (error) {
