@@ -9,18 +9,17 @@
     <div class="stream-journal-info">
       <div class="stream-detail-split">
         <div class="stream-preview-container">
-
           <video
             #streamPlayer
             class="stream-preview"
-            [src]="CurrentStream?.StreamFilename ? VIDEO_REPO + '/' + CurrentStream.StreamFilename : null"
+            [src]="
+              CurrentStream?.StreamFilename ? VIDEO_REPO + '/' + CurrentStream.StreamFilename : null
+            "
             controls
             autoplay
             playsinline
             (dblclick)="toggleFullscreen($event)"
-          >
-            Your browser does not support the video tag.
-          </video>
+          ></video>
 
           @if (isLiveStream) {
             <div class="live-indicator">
