@@ -19,7 +19,9 @@
             autoplay
             playsinline
             (dblclick)="toggleFullscreen($event)"
-          ></video>
+          >
+            Your browser does not support the video tag.
+          </video>
 
           @if (isLiveStream) {
             <div class="live-indicator">
