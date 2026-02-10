@@ -9,10 +9,11 @@
     <div class="stream-journal-info">
       <div class="stream-detail-split">
         <div class="stream-preview-container">
+
           <video
             #streamPlayer
             class="stream-preview"
-            [attr.src]="isLiveStream ? null : videoSrc"
+            [src]="videoSrc"
             controls
             autoplay
             playsinline
