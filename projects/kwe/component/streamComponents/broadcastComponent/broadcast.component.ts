@@ -132,10 +132,19 @@ export class BroadcastComponent implements OnInit {
 
     try {
       this.localStream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: true,
+      });
+      this.localStream = await navigator.mediaDevices.getUserMedia({
         video: { width: 1920, height: 1080 },
         audio: true,
       });
-
+      console.log('Producer video tracks:', this.localStream.getVideoTracks());
+      this.localStream.getVideoTracks().forEach((t) => {
+        console.log('Producer track:', t.kind, t.readyState);
+        console.log('settings:', t.getSettings());
+        console.log('constraints:', t.getConstraints());
+      });
       this.localPreview.nativeElement.srcObject = this.localStream;
 
       const streamData = {
