@@ -64,7 +64,9 @@ function initializeSFUSignaling(server) {
       try {
         const router = getRouter();
         const transport = await router.createWebRtcTransport({
-          listenIps: [{ ip: '0.0.0.0', announcedIp: '66.183.153.24' }],
+          listenIps: [
+            { ip: '0.0.0.0', announcedIp: '192.168.1.70' },
+            { ip: '0.0.0.0', announcedIp: '66.183.153.24' }],
           enableUdp: true,
           enableTcp: true,
           preferUdp: true,
@@ -158,7 +160,9 @@ function initializeSFUSignaling(server) {
 
         const router = getRouter();
         const transport = await router.createWebRtcTransport({
-          listenIps: [{ ip: '0.0.0.0', announcedIp: '66.183.153.24' }],
+          listenIps: [
+            { ip: '0.0.0.0', announcedIp: '192.168.1.70' },
+            { ip: '0.0.0.0', announcedIp: '66.183.153.24' }],
           enableUdp: true,
           enableTcp: true,
           preferUdp: true,
