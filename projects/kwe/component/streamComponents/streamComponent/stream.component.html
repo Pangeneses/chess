@@ -10,14 +10,13 @@
       <div class="stream-detail-split">
         <div class="stream-preview-container">
           <video
-            #streamPlayer
-            class="stream-preview"
-            [src]="isLiveStream ? null : VIDEO_REPO + '/' + CurrentStream?.StreamFilename"
-            [controls]="!isLiveStream"
-            [autoplay]="isLiveStream"
-            [muted]="isLiveStream"
-            playsinline
-            (dblclick)="toggleFullscreen($event)"
+  #streamPlayer
+  class="stream-preview"
+  [src]="null"
+  controls
+  muted
+  playsinline
+  (dblclick)="toggleFullscreen($event)"
           >
             Your browser does not support the video tag.
           </video>
