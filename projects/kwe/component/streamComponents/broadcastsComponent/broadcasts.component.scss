@@ -68,31 +68,6 @@
   scrollbar-color: #544380 whitesmoke;
 }
 
-.live-section-header {
-  flex: 0 0 auto;
-  padding: 0.5em;
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  background-color: #1a1a1a;
-  color: white;
-  font-weight: bold;
-  font-size: 1em;
-}
-
-.live-pulse {
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
 .section-divider {
   flex: 0 0 auto;
   height: 2px;

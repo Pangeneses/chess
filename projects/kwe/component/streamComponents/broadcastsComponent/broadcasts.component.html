@@ -13,12 +13,7 @@
     }
 
     <div class="broadcasts-listed">
-      @if (hasLiveStreams) {
-        <div class="live-section-header">
-          <span class="live-pulse">🔴</span>
-          <span>Live Now</span>
-        </div>
-        
+      @if (hasLiveStreams) {        
         @for (stream of liveStreams; track streamTrackFN($index, stream)) {
           <div class="broadcasts-stream-card live" (click)="watchStream(stream)">
             <div class="stream-content">
