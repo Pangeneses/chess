@@ -36,7 +36,8 @@ export class StreamComponent implements OnInit, OnDestroy {
 
   async ngOnInit(): Promise<void> {
     const navigation = this.router.currentNavigation();
-    const stateStream = navigation?.extras?.state?.['stream'];
+    const stateStream = navigation?.extras?.state?.['stream'] ?? history.state?.stream;
+
     if (!stateStream) {
       this.router.navigate(['/']);
       return;
@@ -53,7 +54,6 @@ export class StreamComponent implements OnInit, OnDestroy {
     }
 
     this.loading = false;
-    return;
   }
 
   async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {
