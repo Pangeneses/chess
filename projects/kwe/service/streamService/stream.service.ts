@@ -64,7 +64,6 @@ export class StreamService {
       mediasoupStreamId: d.mediasoupStreamId,
       StreamEndedAt: d.StreamEndedAt,
     };
-    console.log('normalize() output', normalized);
     return normalized;
   };
 
