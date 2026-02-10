@@ -9,13 +9,12 @@
     <div class="stream-journal-info">
       <div class="stream-detail-split">
         <div class="stream-preview-container">
-          <!-- FIXED: safe navigation + proper [src] binding -->
+
+          <!-- SAFE: every access uses ?. -->
           <video
             #streamPlayer
             class="stream-preview"
-            [src]="
-              CurrentStream?.StreamFilename ? VIDEO_REPO + '/' + CurrentStream.StreamFilename : null
-            "
+            [src]="CurrentStream?.StreamFilename ? VIDEO_REPO + '/' + CurrentStream?.StreamFilename : null"
             controls
             autoplay
             playsinline
@@ -51,7 +50,7 @@
           <p>Details: {{ CurrentStream?.StreamUserBio }}</p>
 
           @if (isLiveStream && CurrentStream?.mediasoupStreamId) {
-            <p class="stream-id">Stream ID: {{ CurrentStream.mediasoupStreamId }}</p>
+            <p class="stream-id">Stream ID: {{ CurrentStream?.mediasoupStreamId }}</p>
           }
         </div>
 
@@ -65,7 +64,7 @@
 
         <div class="stream-hashtags">
           @if (CurrentStream?.StreamHashtags?.length) {
-            <p>{{ CurrentStream.StreamHashtags.join(', ') }}</p>
+            <p>{{ CurrentStream?.StreamHashtags?.join(', ') }}</p>
           }
         </div>
       </div>
