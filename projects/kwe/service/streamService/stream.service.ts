@@ -246,7 +246,7 @@ export class StreamService {
   /* ---------- Socket.io Connection ---------- */
 
   private initializeSocket(): void {
-    this.socket = io('https://pangeneses.com', {
+    this.socket = io('https://media.pangeneses.com', {
       path: '/socket.io/',
       transports: ['websocket'],
       reconnection: true,
