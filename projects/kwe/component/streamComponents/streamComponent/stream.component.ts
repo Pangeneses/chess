@@ -31,18 +31,26 @@ export class StreamComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router,
     private streamService: StreamService,
-  ) {}
+  ) {
+    console.log('StreamComponent constructor');
+  }
 
   async ngOnInit(): Promise<void> {
+    console.log('StreamComponent ngOnInit');
+
     const navigation = this.router.currentNavigation();
     const stateStream = navigation?.extras?.state?.['stream'] || history.state?.stream;
+
+    console.log('StreamComponent stateStream', stateStream);
 
     if (stateStream) {
       this.CurrentStream = stateStream;
       this.isLiveStream = stateStream.isLive;
-      console.log('Stream from state:', this.CurrentStream);
+
+      console.log('StreamComponent using state stream', this.CurrentStream);
 
       if (this.isLiveStream) {
+        console.log('StreamComponent starting live stream from state');
         await this.startWatchingLiveStream(stateStream.mediasoupStreamId);
       }
 
@@ -51,11 +59,15 @@ export class StreamComponent implements OnInit, OnDestroy {
     }
 
     this.route.queryParams.subscribe(async (params) => {
+      console.log('StreamComponent queryParams', params);
+
       const streamID = params['id'];
 
       if (streamID) {
+        console.log('StreamComponent loading stream by ID', streamID);
         await this.loadStream(streamID);
       } else {
+        console.log('StreamComponent no Stream ID provided');
         this.error = 'No Stream ID provided.';
         this.loading = false;
       }
@@ -63,11 +75,15 @@ export class StreamComponent implements OnInit, OnDestroy {
   }
 
   async loadStream(streamID: string): Promise<void> {
+    console.log('StreamComponent loadStream called with', streamID);
+
     this.loading = true;
 
     const streamData = this.streamService.getStreamByID(streamID);
+    console.log('StreamComponent loadStream streamData', streamData);
 
     if (!streamData) {
+      console.log('StreamComponent stream not found');
       this.error = 'Stream not found.';
       this.loading = false;
       return;
@@ -76,7 +92,13 @@ export class StreamComponent implements OnInit, OnDestroy {
     this.CurrentStream = streamData;
     this.isLiveStream = streamData.isLive;
 
+    console.log('StreamComponent loaded stream', {
+      isLive: this.isLiveStream,
+      mediasoupStreamId: streamData.mediasoupStreamId,
+    });
+
     if (this.isLiveStream && streamData.mediasoupStreamId) {
+      console.log('StreamComponent starting live stream');
       await this.startWatchingLiveStream(streamData.mediasoupStreamId);
     }
 
@@ -84,61 +106,80 @@ export class StreamComponent implements OnInit, OnDestroy {
   }
 
   async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {
+    console.log('StreamComponent startWatchingLiveStream', mediasoupStreamId);
+
     try {
       const remoteStream = await this.streamService.startConsuming(mediasoupStreamId);
 
-      console.log('remote tracks:', remoteStream.getTracks());
-      remoteStream.getTracks().forEach((t) => console.log('track', t.kind, t.readyState));
+      console.log('StreamComponent remote tracks', remoteStream.getTracks());
+      remoteStream.getTracks().forEach((t) => {
+        console.log('StreamComponent track', {
+          kind: t.kind,
+          readyState: t.readyState,
+          settings: t.getSettings?.(),
+        });
+      });
 
       setTimeout(() => {
         const el = this.streamPlayer?.nativeElement;
+
         if (!el) {
-          console.warn('streamPlayer not ready');
+          console.warn('StreamComponent streamPlayer not ready');
           return;
         }
 
+        console.log('StreamComponent attaching remote stream to video element');
         el.srcObject = remoteStream;
-        el.muted = true; // allow autoplay
+        el.muted = true;
+
         setTimeout(() => {
-          const el = this.streamPlayer.nativeElement;
-          console.log('videoWidth:', el.videoWidth, 'videoHeight:', el.videoHeight);
+          console.log('StreamComponent video element dimensions', {
+            videoWidth: el.videoWidth,
+            videoHeight: el.videoHeight,
+          });
         }, 1000);
+
         el.onloadedmetadata = () => {
-          console.log('metadata loaded, calling play()');
-          //el.play().catch((err) => console.error('play() failed:', err));
-          //el.onplaying = () => console.log('video element is playing');
-          //el.onpause = () => console.log('video element is paused');
+          console.log('StreamComponent metadata loaded');
         };
       }, 100);
 
-      console.log('Connected to live stream:', mediasoupStreamId);
+      console.log('StreamComponent connected to live stream', mediasoupStreamId);
     } catch (err) {
-      console.error('Failed to connect to live stream:', err);
+      console.error('StreamComponent failed to connect to live stream', err);
       this.error = 'Failed to connect to live stream';
     }
   }
 
   ngOnDestroy(): void {
+    console.log('StreamComponent ngOnDestroy');
+
     if (this.isLiveStream && this.CurrentStream?.mediasoupStreamId) {
+      console.log('StreamComponent stopping consumption of live stream', this.CurrentStream.mediasoupStreamId);
       this.streamService.stopConsuming(this.CurrentStream.mediasoupStreamId);
     }
   }
 
   toggleFullscreen(event: Event): void {
     event.stopPropagation();
+    console.log('StreamComponent toggleFullscreen');
 
     const streamElement = this.streamPlayer.nativeElement;
 
     if (!document.fullscreenElement) {
+      console.log('StreamComponent entering fullscreen');
       streamElement.requestFullscreen().catch((err: Error) => {
-        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+        console.error('StreamComponent fullscreen error', err);
       });
     } else {
+      console.log('StreamComponent exiting fullscreen');
       document.exitFullscreen();
     }
   }
 
   CleanNBSP(text: string): string {
-    return text?.replace(/\u00A0/g, ' ') ?? '';
+    const cleaned = text?.replace(/\u00A0/g, ' ') ?? '';
+    console.log('StreamComponent CleanNBSP', { input: text, output: cleaned });
+    return cleaned;
   }
 }
