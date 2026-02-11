@@ -40,12 +40,6 @@
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
-  cursor: pointer;
-  transition: background-color 0.2s;
-
-  &:hover {
-    background-color: #e0e0e0;
-  }
 }
 
 .stream-close img {

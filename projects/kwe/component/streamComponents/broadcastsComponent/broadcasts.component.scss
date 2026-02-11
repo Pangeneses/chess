@@ -28,7 +28,7 @@
   width: 100%;
 }
 
-.broadcasts-list-card {
+.broadcasts-card {
   position: absolute;
   top: 30%;
   height: 61%;
@@ -41,21 +41,15 @@
   background-color: #544380;
 }
 
-.broadcasts-list-new {
+.broadcasts-new {
   flex: 0 0 3.5%;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
-  cursor: pointer;
-  transition: background-color 0.2s;
-
-  &:hover {
-    background-color: #e0e0e0;
-  }
 }
 
-.broadcasts-list-new img {
+.broadcasts-new img {
   width: 95%;
 }
 
