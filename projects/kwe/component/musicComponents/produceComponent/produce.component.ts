@@ -1,63 +1,74 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { interval, Subscription } from 'rxjs';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { PlatformService } from '../../../service/platformService/platform.service';
-import { StreamService } from '../../../service/streamService/stream.service';
+import { AlbumService } from '../../../service/albumService/album.service';
 
 import { environment } from '../../../environments/environment';
 
-import { Filter } from '../../../types/filterTypes/filter.types';
-import { StreamExtended } from '../../../types/streamTypes/stream.types';
-
 @Component({
   selector: 'app-component-produce',
-  imports: [
-    CommonModule,
-    HeaderComponent,
-    FilterComponent,
-    FooterComponent,
-    RouterLink,
-    RouterLinkActive,
-  ],
+  imports: [CommonModule, HeaderComponent, FooterComponent, RouterLink, RouterLinkActive],
   templateUrl: './produce.component.html',
-  styleUrl: './produce.component.scss',
+  styleUrls: ['./produce.component.scss'],
 })
 export class ProduceComponent implements OnInit {
-  readonly AVATAR_REPO = environment.endpoints.auth.public;
+  readonly ALBUM_REPO = environment.endpoints.cerberus.public + '/album';
 
-  streamChunk: StreamExtended[] = [];
-  liveStreams: StreamExtended[] = [];
+  CurrentProduce: any | null = null;
+  AuthorPublic: any | null = null;
 
-  isLoading = false;
-  hasMoreDown = true;
-  hasMoreUp = true;
-  readonly limit = 10;
-
-  platform: string = '';
+  loading = true;
+  error: string | null = null;
 
   constructor(
+    private route: ActivatedRoute,
     private router: Router,
-    private platformService: PlatformService,
-    private streamService: StreamService,
-  ) {
-    this.platform = this.platformService.platform;
-  }
+    private albumService: AlbumService,
+  ) {}
 
   ngOnInit(): void {
+    const navigation = this.router.currentNavigation();
+    const stateProduce = navigation?.extras?.state?.['produce'] || history.state?.produce;
+
+    if (stateProduce) {
+      this.CurrentProduce = stateProduce;
+      console.log(this.CurrentProduce);
+      this.loading = false;
+      return;
+    }
+
+    this.route.queryParams.subscribe((params) => {
+      const albumID = params['id'];
+
+      if (albumID) {
+        this.loadProduce(albumID);
+      } else {
+        this.error = 'No Album ID provided.';
+        this.loading = false;
+      }
+    });
   }
 
-  onFiltersChanged(filters: Filter): void {
-    //this.streamService.clearStreams();
+  loadProduce(albumID: string) {
+    this.loading = true;
 
-    //this.filtered = filters;
+    const produceData = this.albumService.getAlbumByID(albumID);
 
-    //this.fetch(this.filtered, undefined, 'down');
+    if (!produceData) {
+      this.error = 'Produce not found.';
+      this.loading = false;
+      return;
+    }
+
+    this.CurrentProduce = produceData;
+    this.loading = false;
   }
 
+  CleanNBSP(text: string): string {
+    return text?.replace(/\u00A0/g, ' ') ?? '';
+  }
 }

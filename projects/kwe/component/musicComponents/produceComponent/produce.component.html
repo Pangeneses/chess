@@ -1,10 +1,67 @@
-<div class="produce-container">
-  <app-component-header class="produce-header"></app-component-header>
+<div class="record-container">
+  <app-component-header class="record-header"></app-component-header>
 
-  <app-component-filter class="produce-filter" (filtersChanged)="onFiltersChanged($event)" />
+  <div class="record-card">
+    <div class="record-confirm">
+      <div class="record-confirm-accept" (click)="submitVideo()">
+        <img src="/icons/save.svg" alt="Save" />
+      </div>
 
-  <div class="produce-list-card">
+      <div class="record-confirm-reject" [routerLink]="['/movies']" routerLinkActive="active">
+        <img src="/icons/x.svg" alt="X" />
+      </div>
+    </div>
+
+    <div class="record-creator-tab">
+      <div class="record-detail-split">
+        <video
+          #albumPlayer
+          class="record-album"
+          [src]="albumURL"
+          controls
+          (click)="onFileSelectTriggered()"
+        >
+          Your browser does not support the album tag.
+        </video>
+      </div>
+      <input
+        type="file"
+        #fileInput
+        (change)="onFileSelected($event)"
+        accept=".mp4"
+        style="display: none"
+      />
+
+      <div class="record-detail-split">
+        <div class="record-creator-details">
+          <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
+          <p>Date: {{ today | date: 'longDate' }}</p>
+          <p>About: {{ CurrentUser?.UserBio }}</p>
+        </div>
+
+        <app-component-category
+          class="record-category"
+          (categoryChanged)="onCategoryChanged($any($event))"
+        ></app-component-category>
+
+        <input
+          type="text"
+          class="record-hashtags"
+          [(ngModel)]="hashtagInput"
+          placeholder="up to 5 #hashtags"
+          (input)="onHashtagInput($event)"
+          (keydown)="onHashtagKeyDown($event)"
+        />
+      </div>
+    </div>
+
+    <div class="record-content">
+      <textarea class="record-title" placeholder="VIDEO TITLE" [(ngModel)]="albumTitle"></textarea>
+
+      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+      </app-component-document>
+    </div>
   </div>
 
-  <app-component-footer class="produce-footer"></app-component-footer>
+  <app-component-footer class="record-footer"></app-component-footer>
 </div>

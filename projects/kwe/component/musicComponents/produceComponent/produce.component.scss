@@ -20,25 +20,139 @@
   width: 100%;
 }
 
-.produce-filter {
+.produce-card {
   position: absolute;
   top: 30%;
-  height: 65%;
-  left: 0%;
-  width: 100%;
-}
-
-.produce-list-card {
-  position: absolute;
-  top: 30%;
-  height: 61%;
-  left: 25%;
-  width: 50%;
-  padding: 0.2em;
+  height: 62%;
+  left: 10%;
+  width: 80%;
   display: flex;
   flex-direction: row;
-  gap: 0.15em;
   background-color: #544380;
+  border: 3px solid #544380;
+}
+
+.produce-confirm {
+  position: relative;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 2%;
+}
+
+.produce-confirm img {
+  width: 95%;
+}
+
+.produce-confirm-accept,
+.produce-confirm-reject {
+  position: relative;
+  top: 0;
+  height: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.produce-creator-tab {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 2%;
+  width: 25%;
+}
+
+.produce-detail-split {
+  position: relative;
+  cursor: pointer;
+  inset: 0;
+  height: 50%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+}
+
+.produce-album {
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+  cursor: default;
+}
+
+.produce-album-placeholder {
+  width: 100%;
+  opacity: 0.5;
+}
+
+.produce-creator-details {
+  position: absolute;
+  top: 0;
+  height: calc(100% - 7.4em);
+  width: 100%;
+  padding-left: 0.35em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-size: 1em;
+  line-height: 1.2em;
+  text-wrap: wrap;
+  overflow-y: scroll;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.produce-category {
+  position: absolute;
+  bottom: 2.4em;
+  height: 5em;
+  width: 100%;
+  border: 2px solid #544380;
+}
+
+.produce-hashtags {
+  position: absolute;
+  bottom: 0em;
+  height: 2.4em;
+  width: 100%;
+  font-size: 1em;
+  padding-left: 0.35em;
+  display: flex;
+  align-content: center;
+  border: 2px solid #544380;
+}
+
+.produce-content {
+  position: absolute;
+  top: 0;
+  left: 27%;
+  width: 73%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 0.2em;
+  border: 2px solid #544380;
+}
+
+.produce-title {
+  flex: 0 0 8%;
+  font-size: 1.2em;
+  padding: 0.2em;
+  padding-left: 0.45em;
+  resize: none;
+  background-color: whitesmoke;
+}
+
+.produce-title::placeholder {
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
 }
 
 .produce-footer {
