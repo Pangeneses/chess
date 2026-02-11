@@ -187,4 +187,12 @@ export class AlbumService {
   newAlbum(album: Album): Observable<any> {
     return this.http.post(`${this.endpoints.cerberus.baseV1}/album`, album);
   }
+
+  uploadAlbumFile(formData: FormData): Observable<{ filename: string }> {
+  return this.http.post<{ filename: string }>(
+    `${this.endpoints.cerberus.baseV1}/album/upload`,
+    formData
+  );
+}
+
 }
