@@ -52,4 +52,12 @@ export class TrackComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  onFiltersChanged(filters: Filter): void {
+    //this.streamService.clearStreams();
+
+    //this.filtered = filters;
+
+    //this.fetch(this.filtered, undefined, 'down');
+  }
+
 }
