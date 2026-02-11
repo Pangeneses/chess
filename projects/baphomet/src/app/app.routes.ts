@@ -22,12 +22,17 @@ import { BroadcastsComponent } from '@kwe/component/streamComponents/broadcastsC
 import { BroadcastComponent } from '@kwe/component/streamComponents/broadcastComponent/broadcast.component';
 import { StreamComponent } from '@kwe/component/streamComponents/streamComponent/stream.component';
 
-/************ STREAM **************/
+/************ MUSIC **************/
+import { CollectionComponent } from '@kwe/component/musicComponents/collectionComponent/collection.component';
+import { ProduceComponent } from '@kwe/component/musicComponents/produceComponent/produce.component';
+import { AlbumComponent } from '@kwe/component/musicComponents/albumComponent/album.component';
+
+/************ SHOP **************/
 import { VendorsComponent } from '@kwe/component/shopComponents/vendorsComponent/vendors.component';
 import { SellComponent } from '@kwe/component/shopComponents/sellComponent/sell.component';
 import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.component';
 
-/************ SHOP **************/
+/************ ROUTES **************/
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
@@ -44,6 +49,9 @@ export const routes: Routes = [
   { path: 'broadcast', component: BroadcastComponent },
   { path: 'stream', component: StreamComponent },
   { path: 'vendors', component: VendorsComponent },
+  { path: 'collection', component: CollectionComponent },
+  { path: 'produce', component: ProduceComponent },
+  { path: 'album', component: AlbumComponent },
   { path: 'sell', component: SellComponent },
   { path: 'shop', component: ShopComponent },
   { path: '**', redirectTo: '' }

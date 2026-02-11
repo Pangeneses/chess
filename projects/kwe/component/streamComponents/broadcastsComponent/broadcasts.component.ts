@@ -110,12 +110,20 @@ export class BroadcastsComponent implements OnInit, OnDestroy {
     return cleaned;
   }
 
+  onFiltersChanged(filters: Filter): void {
+    this.streamService.clearStreams();
+
+    this.filtered = filters;
+
+    this.fetch(this.filtered, undefined, 'down');
+  }
+
   onScroll(e: Event) {
     const target = e.target as HTMLElement;
 
-    const atBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 1000;
+    const atBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
 
-    const atTop = target.scrollTop <= 1000;
+    const atTop = target.scrollTop <= 20;
 
     if (!this.isLoading) {
       if (atBottom && this.hasMoreDown) {
@@ -126,14 +134,6 @@ export class BroadcastsComponent implements OnInit, OnDestroy {
         this.loadNewer();
       }
     }
-  }
-
-  onFiltersChanged(filters: Filter): void {
-    this.streamService.clearStreams();
-
-    this.filtered = filters;
-
-    this.fetch(this.filtered, undefined, 'down');
   }
 
   loadOlder(): void {
