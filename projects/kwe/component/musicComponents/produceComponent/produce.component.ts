@@ -16,7 +16,7 @@ import { Filter } from '../../../types/filterTypes/filter.types';
 import { StreamExtended } from '../../../types/streamTypes/stream.types';
 
 @Component({
-  selector: 'app-component-broadcasts',
+  selector: 'app-component-produce',
   imports: [
     CommonModule,
     HeaderComponent,
@@ -25,8 +25,8 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
     RouterLink,
     RouterLinkActive,
   ],
-  templateUrl: './broadcasts.component.html',
-  styleUrl: './broadcasts.component.scss',
+  templateUrl: './produce.component.html',
+  styleUrl: './produce.component.scss',
 })
 export class ProduceComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
@@ -46,22 +46,10 @@ export class ProduceComponent implements OnInit {
     private platformService: PlatformService,
     private streamService: StreamService,
   ) {
-    this.streamService.streams$.subscribe((list) => {
-      this.streamChunk = list;
-      this.separateLiveStreams();
-    });
-
     this.platform = this.platformService.platform;
   }
 
   ngOnInit(): void {
-    this.fetch(this.filtered, undefined, undefined);
-
-    this.refreshSubscription = interval(30000).subscribe(() => {
-      if (this.hasLiveStreams) {
-        this.fetch(this.filtered, undefined, 'down');
-      }
-    });
   }
 
 }
