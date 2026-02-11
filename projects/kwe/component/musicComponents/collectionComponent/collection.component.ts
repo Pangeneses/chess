@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { interval, Subscription } from 'rxjs';
 
@@ -8,12 +8,12 @@ import { FilterComponent } from '../../utilityComponents/filterComponent/filter.
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
-import { StreamService } from '../../../service/streamService/stream.service';
+import { AlbumService } from '../../../service/albumService/album.service';
 
 import { environment } from '../../../environments/environment';
 
 import { Filter } from '../../../types/filterTypes/filter.types';
-import { StreamExtended } from '../../../types/streamTypes/stream.types';
+import { AlbumExtended } from '../../../types/albumTypes/album.types';
 
 @Component({
   selector: 'app-component-collection',
@@ -31,8 +31,7 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
 export class CollectionComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  streamChunk: StreamExtended[] = [];
-  liveStreams: StreamExtended[] = [];
+  albumChunk: AlbumExtended[] = [];
 
   isLoading = false;
   hasMoreDown = true;
@@ -44,7 +43,7 @@ export class CollectionComponent implements OnInit {
   constructor(
     private router: Router,
     private platformService: PlatformService,
-    private streamService: StreamService,
+    private albumService: AlbumService,
   ) {
     this.platform = this.platformService.platform;
   }
@@ -52,12 +51,81 @@ export class CollectionComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  onFiltersChanged(filters: Filter): void {
-    //this.streamService.clearStreams();
-
-    //this.filtered = filters;
-
-    //this.fetch(this.filtered, undefined, 'down');
+  albumTrackFN(_: number, album: AlbumExtended): string {
+    return album.AlbumID;
   }
 
+  CleanNBSP(text: string): string {
+    return text?.replace(/\u00A0/g, ' ') ?? '';
+  }
+
+  get lastCursor(): string | undefined {
+    const cursor = this.albumChunk.length ? (this.albumChunk.at(-1) as any)?._id : undefined;
+    return cursor;
+  }
+
+  get firstCursor(): string | undefined {
+    const cursor = this.albumChunk.length ? (this.albumChunk.at(0) as any)?._id : undefined;
+    return cursor;
+  }
+
+  filtered: Filter | undefined = undefined;
+
+  onFiltersChanged(filters: Filter): void {
+    this.albumService.clearAlbums();
+
+    this.filtered = filters;
+
+    this.fetch(this.filtered, undefined, 'down');
+  }
+
+  loadOlder(): void {
+    if (!this.hasMoreUp) return;
+
+    this.fetch(this.filtered, this.firstCursor, 'up');
+  }
+
+  loadNewer(): void {
+    if (!this.hasMoreUp) return;
+
+    this.fetch(this.filtered, this.firstCursor, 'up');
+  }
+
+  private fetch(filter: Filter | undefined, lastID?: string, direction?: 'up' | 'down'): void {
+    this.isLoading = true;
+
+    this.albumService
+      .fetchChunk({
+        limit: this.limit,
+        lastID,
+        direction,
+        filter,
+      })
+      .subscribe({
+        next: (hasMore) => {
+          if (direction === 'up') {
+            this.hasMoreUp = hasMore;
+          } else {
+            this.hasMoreDown = hasMore;
+          }
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.error('Album fetch failed:', err);
+          if (direction === 'up') {
+            this.hasMoreUp = false;
+          } else {
+            this.hasMoreDown = false;
+          }
+          this.isLoading = false;
+        },
+      });
+  }
+
+  watchAlbum(albumID: string): void {
+    const album = this.albumChunk.find((t) => t.AlbumID === albumID);
+    if (album) {
+      this.router.navigate(['/album'], { state: { album } });
+    }
+  }
 }

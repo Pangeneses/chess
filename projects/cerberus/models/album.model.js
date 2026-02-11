@@ -1,240 +1,110 @@
 const mongoose = require('mongoose');
 
-const getUserModel = require('../models/user.model');
-const getPostModel = require('../models/post.model');
-const getThreadModel = require('../models/thread.model');
+const Schema = mongoose.Schema;
 
-const sanitizers = require('../services/sanitizer.service');
-
-const he = require('he');
-
-/* =========================================================
-   CREATE NEW THREAD (with first post)
-   ========================================================= */
-const newThread = async (req, res) => {
-  try {
-    const {
-      ThreadUserID,
-      ThreadTitle,
-      ThreadBody,
-      ThreadDate,
-      ThreadAccess,
-      ThreadCategory,
-      ThreadSubcategory,
-      ThreadHashtags,
-      ThreadVisibility,
-    } = req.body;
-
-    if (!mongoose.Types.ObjectId.isValid(ThreadUserID)) {
-      return res.status(400).json({ error: 'Valid ThreadUserID is required.' });
-    }
-
-    if (typeof ThreadAccess !== 'number' || ThreadAccess < 0 || ThreadAccess > 60) {
-      return res.status(400).json({ error: 'ThreadAccess must be 0 - 60.' });
-    }
-
-    if (!ThreadTitle || typeof ThreadTitle !== 'string') {
-      return res.status(400).json({ error: 'ThreadTitle is required.' });
-    }
-
-    const cleanedCategory = ThreadCategory.replace(/[\s_]/g, '');
-    sanitizers.validateCategory(cleanedCategory);
-
-    const cleanedSubcategory = ThreadSubcategory.replace(/[\s_]/g, '');
-    sanitizers.validateCategory(cleanedSubcategory);
-
-    sanitizers.validateHashtags(ThreadHashtags || []);
-
-    if (!ThreadBody || typeof ThreadBody !== 'string') {
-      return res.status(400).json({ error: 'ThreadBody is required.' });
-    }
-
-    const cleanedBody = sanitizers.sanitizeBodyFull(ThreadBody);
-    const charCount = he.decode(cleanedBody.replace(/<[^>]*>/g, '')).trim().length;
-
-    if (charCount < 100 || charCount > 3000) {
-      return res.status(400).json({
-        error: 'ThreadPost must be 100 - 3000 characters.',
-      });
-    }
-
-    const PostModel = getPostModel(req.dbName);
-
-    const post = await new PostModel({
-      PostUserID: ThreadUserID,
-      PostBody: cleanedBody,
-      PostDate: ThreadDate || Date.now(),
-      PostToPost: null,
-      PostToThread: null,
-      PostVisibility: true,
-    }).save();
-
-    const ThreadModel = getThreadModel(req.dbName);
-
-    const thread = await new ThreadModel({
-      ThreadUserID,
-      ThreadTitle,
-      ThreadDate: ThreadDate || Date.now(),
-      ThreadAccess,
-      ThreadCategory: cleanedCategory,
-      ThreadSubcategory: cleanedSubcategory,
-      ThreadHashtags,
-      ThreadPosts: [post._id],
-      ThreadVisibility: ThreadVisibility ?? true,
-    }).save();
-
-    post.PostToThread = thread._id;
-    await post.save();
-
-    return res.status(201).json({
-      message: 'Thread created',
-      Thread: {
-        ...thread.toObject(),
-        ThreadID: thread._id.toString(),
-        ThreadCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadSubcategory),
-        },
+const AlbumSchema = new Schema({
+  AlbumUserID: {
+    type: Schema.Types.ObjectId,
+    ref: 'UserModel',
+    required: true,
+  },
+  AlbumBandName: {
+    type: String,
+    required: true,
+    unique: false,
+    minlength: 3,
+    maxlength: 50,
+    validate: {
+      validator: function (v) {
+        return /^[a-zA-Z0-9 ]+$/.test(v);
       },
-    });
-  } catch (err) {
-    console.error('Create thread failed:', err);
-    return res.status(500).json({ error: 'Internal server error' });
-  }
-};
-
-/* =========================================================
-   GET SINGLE THREAD
-   ========================================================= */
-const getThread = async (req, res) => {
-  const { id } = req.params;
-
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: 'Invalid Thread ID' });
-  }
-
-  try {
-    const ThreadModel = getThreadModel(req.dbName);
-
-    const thread = await ThreadModel.findById(id).lean();
-
-    if (!thread) {
-      return res.status(404).json({ error: 'Thread not found' });
-    }
-
-    return res.status(200).json({
-      Thread: {
-        ...thread,
-        ThreadID: thread._id.toString(),
-        ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory),
+      message: (props) => `Band name shouldn't include special characters.`,
+    },
+  },
+  AlbumTitle: {
+    type: String,
+    required: [true, `Album requires title.`],
+    trim: true,
+    validate: {
+      validator: function (v) {
+        return /^[a-zA-Z0-9-;?!' ]+$/.test(v);
       },
-    });
-  } catch (err) {
-    console.error('Fetch thread failed:', err);
-    return res.status(500).json({ error: 'Failed to fetch thread' });
-  }
+      message: (props) => `Album title shouldn't include special characters.`,
+    },
+  },
+  AlbumInfo: {
+    type: [String],
+    required: true,
+    validate: {
+      validator: (arr) =>
+        Array.isArray(arr) &&
+        arr.every(
+          (tag) => typeof tag === 'string' && /^#[a-zA-Z0-9:,. ]{1,29}$/.test(tag),
+        ),
+      message: 'Each hashtag must be an alphanumeric string.',
+    },
+  },
+  AlbumCover: {
+    type: String,
+    required: false,
+    trim: true,
+    validate: {
+      validator: function (v) {
+        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i.test(v);
+      },
+      message: props => `ArticleJournalBanner must be a UUID with .webp, .jpg, or .png extension.`
+    },
+    default: "d741b779-9c57-472a-a983-5c1dcaef7426.webp"
+  },
+  AlbumTracks: {
+    type: [Schema.Types.ObjectId],
+    ref: 'TrackModel',
+    required: true,
+    validate: {
+      validator: function (arr) {
+        return Array.isArray(arr) && arr.length >= 1;
+      },
+      message: 'Album must be initialized with exactly one track.',
+    },
+  },
+  AlbumDate: {
+    type: Date,
+    default: Date.now,
+    immutable: true,
+  },
+  AlbumCategory: {
+    type: String,
+    required: true,
+  },
+  AlbumSubcategory: {
+    type: String,
+    required: true,
+  },
+  AlbumHashtags: {
+    type: [String],
+    required: true,
+    validate: {
+      validator: (arr) =>
+        Array.isArray(arr) &&
+        arr.length <= 10 &&
+        arr.every(
+          (tag) => typeof tag === 'string' && tag.length <= 30 && /^#[a-zA-Z0-9]{1,29}$/.test(tag),
+        ),
+      message: 'Each hashtag must be an alphanumeric string under 30 chars.',
+    },
+  },
+  AlbumVisibility: {
+    type: Boolean,
+    required: false,
+    unique: false,
+    default: true,
+  },
+});
+
+const getAlbumModel = (dbName) => {
+  const { getConnection } = require('../db');
+  const connection = getConnection(dbName);
+  return connection.model('AlbumModel', AlbumSchema);
 };
 
-/* =========================================================
-   GET THREAD CHUNK
-   ========================================================= */
-const getThreadChunk = async (req, res) => {
-  try {
-    let {
-      limit,
-      lastID,
-      direction = 'down',
-      FilterUserID,
-      FilterCategory,
-      FilterSubcategory,
-      FilterHashtag,
-      FilterFrom,
-      FilterTo,
-    } = req.query;
-
-    const filter = {};
-
-    if (mongoose.Types.ObjectId.isValid(FilterUserID)) {
-      filter.ThreadUserID = FilterUserID;
-    }
-
-    if (FilterCategory) {
-      filter.ThreadCategory = FilterCategory.replace(/[\s_]/g, '');
-    }
-
-    if (FilterSubcategory) {
-      filter.ThreadSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
-    }
-
-    if (typeof FilterHashtag === 'string') {
-      FilterHashtag = [FilterHashtag];
-    }
-
-    if (Array.isArray(FilterHashtag) && FilterHashtag.length) {
-      filter.ThreadHashtags = { $in: FilterHashtag };
-    }
-
-    if (FilterFrom && FilterTo) {
-      filter.ThreadDate = {
-        $gte: new Date(FilterFrom),
-        $lte: new Date(FilterTo),
-      };
-    }
-
-    const chunkLimit = Math.min(parseInt(limit) || 10, 100);
-    const sortOrder = direction === 'up' ? 1 : -1;
-
-    if (lastID && mongoose.Types.ObjectId.isValid(lastID)) {
-      filter._id = {
-        [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID),
-      };
-    }
-
-    const ThreadModel = getThreadModel(req.dbName);
-
-    const thread = await ThreadModel.find(filter).sort({ _id: sortOrder }).limit(chunkLimit).lean();
-
-    const formatted = await Promise.all(
-      thread.map(async (t) => {
-        const firstPostID = t.ThreadPosts?.[0];
-
-        let post = null;
-        let user = null;
-
-        if (firstPostID) {
-          const PostModel = getPostModel(req.dbName);
-          post = await PostModel.findById(firstPostID).lean();
-          if (post?.PostUserID) {
-            const UserModel = getUserModel(req.dbName);
-
-            user = await UserModel.findById(post.PostUserID).select('Username Avatar').lean();
-          }
-        }
-
-        return {
-          ...t,
-          ThreadID: t._id.toString(),
-          ThreadCategory: {
-            category: sanitizers.insertSpacesBetweenLowerUpper(t.ThreadCategory),
-            subcategory: sanitizers.insertSpacesBetweenLowerUpper(t.ThreadSubcategory),
-          },
-          ThreadBody: post?.PostBody ?? '',
-          ThreadUserID: post?.PostUserID?.toString(),
-          ThreadUsername: user?.Username ?? 'Unknown',
-          ThreadAvatar: user?.Avatar ?? null,
-        };
-      }),
-    );
-
-    return res.status(200).json({ Threads: formatted });
-  } catch (err) {
-    console.error('Thread chunk failed:', err);
-    return res.status(500).json({ error: 'Failed to fetch thread chunk' });
-  }
-};
-
-module.exports = {
-  newThread,
-  getThread,
-  getThreadChunk,
-};
+module.exports = getAlbumModel;

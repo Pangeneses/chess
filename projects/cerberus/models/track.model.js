@@ -2,14 +2,14 @@ const mongoose = require("mongoose");
 
 const Schema = mongoose.Schema;
 
-const PostSchema = new Schema({
-  PostUserID: {
+const TrackSchema = new Schema({
+  TrackUserID: {
     type: Schema.Types.ObjectId,
     ref: 'UserModel',
     required: true,
     unique: false
   },
-  PostBody: {
+  TrackInfo: {
     type: String,
     required: true,
     trim: false,
@@ -17,24 +17,24 @@ const PostSchema = new Schema({
     maxlength: 3000,
     unique: false
   },
-  PostDate: {
+  TrackDate: {
     type: Date,
     default: Date.now,
     immutable: true,
     unique: false
   },
-  PostToThread: {
+  TrackToThread: {
     type: Schema.Types.ObjectId,
     required: false,
     default: null
   },
-  PostToPost: {
+  TrackToTrack: {
     type: Schema.Types.ObjectId,
     required: function () {
-      return this.PostToThread !== null;
+      return this.TrackToThread !== null;
     }
   },
-  PostVisibility: {
+  TrackVisibility: {
     type: Boolean,
     required: false,
     unique: false,
@@ -42,10 +42,10 @@ const PostSchema = new Schema({
   }
 });
 
-const getPostModel = (dbName) => {
+const getTrackModel = (dbName) => {
   const { getConnection } = require('../db');
   const connection = getConnection(dbName);
-  return connection.model('PostModel', PostSchema);
+  return connection.model('TrackModel', TrackSchema);
 };
 
-module.exports = getPostModel;
+module.exports = getTrackModel;

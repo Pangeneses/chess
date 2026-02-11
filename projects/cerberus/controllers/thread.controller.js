@@ -126,7 +126,10 @@ const getThread = async (req, res) => {
       Thread: {
         ...thread,
         ThreadID: thread._id.toString(),
-        ThreadCategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory),
+        ThreadCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(thread.ThreadSubcategory),
+        },
       },
     });
   } catch (err) {

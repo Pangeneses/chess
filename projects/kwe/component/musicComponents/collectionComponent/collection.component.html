@@ -14,37 +14,37 @@
 
     <div class="collection-listed">
       @for (album of albumChunk; track albumTrackFN($index, album)) {
-        <div class="collection-album-card" (click)="watchVideo(album.VideoID)">
+        <div class="collection-album-card" (click)="listenAlbum(album.AlbumID)">
           <div class="album-content">
-            <div class="album-title" [innerHTML]="album.VideoTitle"></div>
+            <div class="album-title" [innerHTML]="album.AlbumTitle"></div>
 
-            <div class="album-info" [innerHTML]="album.VideoPlot"></div>
+            <div class="album-info" [innerHTML]="album.AlbumPlot"></div>
 
             <div class="album-footer">
               <div class="album-author">
-                {{ album.VideoUsername }}
+                {{ album.AlbumUsername }}
               </div>
               <div class="album-date">
-                {{ album.VideoDate | date:'yyyy-MM-dd' }}
+                {{ album.AlbumDate | date:'yyyy-MM-dd' }}
               </div>
               <div class="album-category">
-                {{ album.VideoCategory.category }}
+                {{ album.AlbumCategory.category }}
               </div>
             </div>
 
             <div class="album-hashtags">
-              {{ album.VideoHashtags.join(' ') }}
+              {{ album.AlbumHashtags.join(' ') }}
             </div>
           </div>
 
           <div class="album-image">
-            @if (album.VideoAvatar) {
-              <img src="{{ AVATAR_REPO }}/{{ album?.VideoAvatar }}" alt="Video Image" />
+            @if (album.AlbumAvatar) {
+              <img src="{{ AVATAR_REPO }}/{{ album?.AlbumAvatar }}" alt="Album Image" />
             }
-            @if (!album.VideoAvatar) {
+            @if (!album.AlbumAvatar) {
               <img
                 src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
-                alt="Video Image"
+                alt="Album Image"
               />
             }
           </div>
