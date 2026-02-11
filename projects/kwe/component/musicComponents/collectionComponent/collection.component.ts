@@ -122,7 +122,7 @@ export class CollectionComponent implements OnInit {
       });
   }
 
-  watchAlbum(albumID: string): void {
+  listenToAlbum(albumID: string): void {
     const album = this.albumChunk.find((t) => t.AlbumID === albumID);
     if (album) {
       this.router.navigate(['/album'], { state: { album } });
