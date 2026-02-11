@@ -4,6 +4,13 @@
   <app-component-filter class="collection-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="collection-list-card">
+    @if (platform == 'admin' || platform == 'baphomet') {
+      <div class="collection-list-new" [routerLink]="['/record']" routerLinkActive="active">
+        <img src="/icons/turntable.svg" alt="New Stream" />
+      </div>
+    } @else {
+      <div class="collection-list-new"></div>
+    }
   </div>
 
   <app-component-footer class="collection-footer"></app-component-footer>
