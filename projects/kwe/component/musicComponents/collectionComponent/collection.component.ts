@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { interval, Subscription } from 'rxjs';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
@@ -29,7 +28,7 @@ import { AlbumExtended } from '../../../types/albumTypes/album.types';
   styleUrl: './collection.component.scss',
 })
 export class CollectionComponent implements OnInit {
-  readonly AVATAR_REPO = environment.endpoints.auth.public;
+  readonly ALBUM_COVER_REPO = environment.endpoints.auth.public + '/cover';
 
   albumChunk: AlbumExtended[] = [];
 
@@ -38,7 +37,9 @@ export class CollectionComponent implements OnInit {
   hasMoreUp = true;
   readonly limit = 10;
 
-  platform: string = '';
+  platform = '';
+
+  filtered: Filter | undefined = undefined;
 
   constructor(
     private router: Router,
@@ -48,50 +49,72 @@ export class CollectionComponent implements OnInit {
     this.platform = this.platformService.platform;
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
+  /* ---------------------------------------------
+     TrackBy for ngFor
+  --------------------------------------------- */
   albumTrackFN(_: number, album: AlbumExtended): string {
     return album.AlbumID;
   }
 
+  /* ---------------------------------------------
+     Clean NBSP
+  --------------------------------------------- */
   CleanNBSP(text: string): string {
     return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
+  /* ---------------------------------------------
+     Cursors 
+  --------------------------------------------- */
   get lastCursor(): string | undefined {
-    const cursor = this.albumChunk.length ? (this.albumChunk.at(-1) as any)?._id : undefined;
-    return cursor;
+    return this.albumChunk.at(-1)?.AlbumID;
   }
 
   get firstCursor(): string | undefined {
-    const cursor = this.albumChunk.length ? (this.albumChunk.at(0) as any)?._id : undefined;
-    return cursor;
+    return this.albumChunk.at(0)?.AlbumID;
   }
 
-  filtered: Filter | undefined = undefined;
-
+  /* ---------------------------------------------
+     Filters changed
+  --------------------------------------------- */
   onFiltersChanged(filters: Filter): void {
     this.albumService.clearAlbums();
-
     this.filtered = filters;
 
-    this.fetch(this.filtered, undefined, 'down');
+    // Reset state
+    this.albumChunk = [];
+    this.hasMoreDown = true;
+    this.hasMoreUp = true;
+
+    this.fetch(filters, undefined, 'down');
   }
 
+  /* ---------------------------------------------
+     Load older (scroll up)
+  --------------------------------------------- */
   loadOlder(): void {
-    if (!this.hasMoreUp) return;
-
+    if (!this.hasMoreUp || this.isLoading) return;
     this.fetch(this.filtered, this.firstCursor, 'up');
   }
 
+  /* ---------------------------------------------
+     Load newer (scroll down)
+  --------------------------------------------- */
   loadNewer(): void {
-    if (!this.hasMoreUp) return;
-
-    this.fetch(this.filtered, this.firstCursor, 'up');
+    if (!this.hasMoreDown || this.isLoading) return;
+    this.fetch(this.filtered, this.lastCursor, 'down');
   }
 
-  private fetch(filter: Filter | undefined, lastID?: string, direction?: 'up' | 'down'): void {
+  /* ---------------------------------------------
+     Fetch chunk 
+  --------------------------------------------- */
+  private fetch(
+    filter: Filter | undefined,
+    lastID?: string,
+    direction: 'up' | 'down' = 'down',
+  ): void {
     this.isLoading = true;
 
     this.albumService
@@ -108,22 +131,25 @@ export class CollectionComponent implements OnInit {
           } else {
             this.hasMoreDown = hasMore;
           }
+
           this.isLoading = false;
         },
         error: (err) => {
           console.error('Album fetch failed:', err);
-          if (direction === 'up') {
-            this.hasMoreUp = false;
-          } else {
-            this.hasMoreDown = false;
-          }
+
+          if (direction === 'up') this.hasMoreUp = false;
+          else this.hasMoreDown = false;
+
           this.isLoading = false;
         },
       });
   }
 
+  /* ---------------------------------------------
+     Navigate to album (set-theoretic: element selection)
+  --------------------------------------------- */
   listenToAlbum(albumID: string): void {
-    const album = this.albumChunk.find((t) => t.AlbumID === albumID);
+    const album = this.albumChunk.find((a) => a.AlbumID === albumID);
     if (album) {
       this.router.navigate(['/album'], { state: { album } });
     }

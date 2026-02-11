@@ -12,7 +12,6 @@ import { Album, AlbumExtended, AlbumsResponse } from '../../types/albumTypes/alb
 @Injectable({ providedIn: 'root' })
 export class AlbumService {
   private readonly endpoints = environment.endpoints;
-
   private readonly STORAGE_KEY = 'album_v1';
 
   private albumsSubject = new BehaviorSubject<AlbumExtended[]>([]);
@@ -24,8 +23,9 @@ export class AlbumService {
     this.restore();
   }
 
-  /* ---------- persistence ---------- */
-
+  /* -------------------------------------------------------
+     Persistence
+  ------------------------------------------------------- */
   private restore(): void {
     try {
       const raw = localStorage.getItem(this.STORAGE_KEY);
@@ -53,27 +53,38 @@ export class AlbumService {
     return this.albumsSubject.value;
   }
 
-  /* ---------- normalization ---------- */
-
+  /* -------------------------------------------------------
+     Normalization
+  ------------------------------------------------------- */
   private normalize = (d: any): AlbumExtended => ({
     AlbumID: d.AlbumID ?? '',
     AlbumUserID: d.AlbumUserID ?? '',
     AlbumUsername: d.AlbumUsername ?? '',
-    AlbumAvatar: d.AlbumAvatar ?? '',
+    AlbumBandName: d.AlbumBandName ?? '',
+    AlbumCover: d.AlbumCover ?? '',
     AlbumTitle: d.AlbumTitle ?? '',
-    AlbumInfo: d.AlbumInfo ?? '',
+
+    // FIXED: AlbumInfo is an array of strings
+    AlbumInfo: Array.isArray(d.AlbumInfo) ? d.AlbumInfo : [],
+
+    // FIXED: AlbumTracks is always an array
     AlbumTracks: Array.isArray(d.AlbumTracks) ? d.AlbumTracks : [],
+
     AlbumDate: d.AlbumDate ?? new Date().toISOString(),
+
+    // FIXED: AlbumCategory is { category, subcategory }
     AlbumCategory: d.AlbumCategory ?? {
       category: CategoryEnum.Unspecified,
       subcategory: UnspecifiedEnum.Unspecified,
     },
+
     AlbumHashtags: Array.isArray(d.AlbumHashtags) ? d.AlbumHashtags : [],
-    AlbumVisibility: true,
+    AlbumVisibility: d.AlbumVisibility ?? true,
   });
 
-  /* ---------- filter reset ---------- */
-
+  /* -------------------------------------------------------
+     Filter Reset
+  ------------------------------------------------------- */
   resetForFilters(filterKey: string): void {
     if (filterKey !== this.activeFilterKey) {
       this.activeFilterKey = filterKey;
@@ -81,8 +92,9 @@ export class AlbumService {
     }
   }
 
-  /* ---------- merge + dedupe ---------- */
-
+  /* -------------------------------------------------------
+     Merge + Dedupe
+  ------------------------------------------------------- */
   private merge(incoming: AlbumExtended[]): void {
     const map = new Map<string, AlbumExtended>();
 
@@ -96,8 +108,9 @@ export class AlbumService {
     this.albumsSubject.next(merged);
   }
 
-  /* ---------- chunk fetch ---------- */
-
+  /* -------------------------------------------------------
+     Chunk Fetch
+  ------------------------------------------------------- */
   fetchChunk(options: {
     limit: number;
     lastID?: string;
@@ -108,15 +121,27 @@ export class AlbumService {
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
-    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
 
-    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
-      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
+    /* ---------- FilterUserID ---------- */
+    if (options.filter?.FilterUserID) {
+      params = params.set('FilterUserID', options.filter.FilterUserID);
     }
 
+    /* ---------- Category ---------- */
     if (
       options.filter?.FilterCategory &&
-      options.filter?.FilterCategory.subcategory !== UnspecifiedEnum.Unspecified
+      options.filter.FilterCategory.category !== CategoryEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterCategory',
+        options.filter.FilterCategory.category.replace(/[\s_]/g, ''),
+      );
+    }
+
+    /* ---------- Subcategory ---------- */
+    if (
+      options.filter?.FilterCategory &&
+      options.filter.FilterCategory.subcategory !== UnspecifiedEnum.Unspecified
     ) {
       params = params.set(
         'FilterSubcategory',
@@ -124,24 +149,19 @@ export class AlbumService {
       );
     }
 
-    options.filter?.FilterHashtag?.forEach(
-      (tag) => tag.trim() && (params = params.append('FilterHashtags', tag.trim())),
-    );
+    /* ---------- Hashtags ---------- */
+    options.filter?.FilterHashtag?.forEach((tag) => {
+      const trimmed = tag.trim();
+      if (trimmed) params = params.append('FilterHashtag', trimmed);
+    });
 
+    /* ---------- Date Range ---------- */
     if (options.filter?.FilterFrom) {
       params = params.set('FilterFrom', options.filter.FilterFrom);
-    } else {
-      const startOfDay = new Date();
-      startOfDay.setHours(0, 0, 0, 0);
-      params = params.set('FilterFrom', startOfDay.toISOString());
     }
 
     if (options.filter?.FilterTo) {
       params = params.set('FilterTo', options.filter.FilterTo);
-    } else {
-      const endOfDay = new Date();
-      endOfDay.setHours(23, 59, 59, 999);
-      params = params.set('FilterTo', endOfDay.toISOString());
     }
 
     return this.http
@@ -152,13 +172,14 @@ export class AlbumService {
         tap((list) => {
           if (list.length) this.merge(list);
         }),
-        map((list) => list.length > 0),
+        map((list) => list.length > 0), // <-- boolean returned to component
         catchError(() => of(false)),
       );
   }
 
-  /* ---------- single ---------- */
-
+  /* -------------------------------------------------------
+     Single Album
+  ------------------------------------------------------- */
   getAlbumByID(id: string): Observable<any> {
     return this.http.get(`${this.endpoints.cerberus.baseV1}/album/${id}`);
   }

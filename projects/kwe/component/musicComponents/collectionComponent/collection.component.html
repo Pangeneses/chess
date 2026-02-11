@@ -18,7 +18,7 @@
           <div class="album-content">
             <div class="album-title" [innerHTML]="album.AlbumTitle"></div>
 
-            <div class="album-info" [innerHTML]="album.AlbumPlot"></div>
+            <div class="album-info"></div>
 
             <div class="album-footer">
               <div class="album-author">
@@ -38,12 +38,12 @@
           </div>
 
           <div class="album-image">
-            @if (album.AlbumAvatar) {
-              <img src="{{ AVATAR_REPO }}/{{ album?.AlbumAvatar }}" alt="Album Image" />
+            @if (album.AlbumCover) {
+              <img src="{{ ALBUM_COVER_REPO }}/{{ album?.AlbumCover }}" alt="Album Image" />
             }
-            @if (!album.AlbumAvatar) {
+            @if (!album.AlbumCover) {
               <img
-                src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
+                src="{{ ALBUM_COVER_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
                 alt="Album Image"
               />
             }
