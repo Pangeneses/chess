@@ -113,9 +113,9 @@ export class BroadcastsComponent implements OnInit, OnDestroy {
   onScroll(e: Event) {
     const target = e.target as HTMLElement;
 
-    const atBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 5;
+    const atBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 1000;
 
-    const atTop = target.scrollTop <= 5;
+    const atTop = target.scrollTop <= 1000;
 
     if (!this.isLoading) {
       if (atBottom && this.hasMoreDown) {
