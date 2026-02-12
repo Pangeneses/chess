@@ -46,7 +46,7 @@
 .produce-track-bitdepth-lbl,
 .produce-track-samplerate-lbl,
 .produce-track-channels-lbl {
-  flex: 0 0 30%;
+  flex: 0 0 28%;
   display: flex;
   align-items: center;
   border: 1px solid black;
@@ -64,7 +64,7 @@
 .produce-track-samplerate,
 .produce-track-bitdepth,
 .produce-track-channels {
-  flex: 0 0 70%;
+  flex: 1 1 72%;
   display: flex;
   align-items: center;
   border: 1px solid black;
