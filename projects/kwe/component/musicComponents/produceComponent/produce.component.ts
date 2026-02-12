@@ -140,7 +140,7 @@ export class ProduceComponent implements OnInit {
   tracks: TrackComponent[] = [];
 
   trackTrackFN(_: number, track: TrackComponent): string {
-    return track.;
+    return 'track';
   }
 
 
