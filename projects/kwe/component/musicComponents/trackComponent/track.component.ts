@@ -79,7 +79,7 @@ export class TrackComponent implements OnInit {
     private trackService: TrackService,
   ) {
     this.platform = this.platformService.platform;
-    this.track.TrackNumber = this.trackID;
+    this.trackID = this.track.TrackNumber;
   }
 
   ngOnInit(): void {}
