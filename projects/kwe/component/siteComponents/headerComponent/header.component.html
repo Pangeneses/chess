@@ -42,7 +42,7 @@
       <p class="header-navigation-text">H.o.R.D.</p>
     </div>
 
-    @if (platform !== 'reds' || platform !== 'admin') {
+    @if (platform !== 'reds' && platform !== 'admin') {
       <div class="header-navigation" (click)="onNavigate005()">
         <img src="icons/music-4.svg" alt="Music" class="svg-red" />
         <p class="header-navigation-text">Music</p>
