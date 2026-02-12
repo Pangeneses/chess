@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import {
   CategoryEnum,
@@ -8,6 +9,7 @@ import {
   AcademiaEnum,
   ScienceEnum,
   ArtsEnum,
+  MusicEnum,
   EntertainmentEnum,
   ShopEnum,
   ReDS,
@@ -28,6 +30,18 @@ export class CategoryComponent {
 
   CategoryEnum = CategoryEnum;
 
+  constructor(
+    private router: Router,
+  ) {
+    if (this.isProducePage) {
+      this.selectedCategory = CategoryEnum.Music;
+    }
+  }
+
+  get isProducePage(): boolean {
+    return this.router.url === '/produce';
+  }
+
   categoryOptions = Object.values(CategoryEnum).map((value) => ({
     label: value,
     value: value,
@@ -41,6 +55,7 @@ export class CategoryComponent {
     [CategoryEnum.Academia]: AcademiaEnum,
     [CategoryEnum.Science]: ScienceEnum,
     [CategoryEnum.Arts]: ArtsEnum,
+    [CategoryEnum.Music]: MusicEnum,
     [CategoryEnum.Entertainment]: EntertainmentEnum,
     [CategoryEnum.Shop]: ShopEnum,
     [CategoryEnum.ReDS]: ReDS,

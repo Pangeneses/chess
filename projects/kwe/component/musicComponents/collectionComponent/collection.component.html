@@ -4,7 +4,7 @@
   <app-component-filter class="collection-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="collection-list-card">
-    @if (platform == 'admin' || platform == 'baphomet') {
+    @if (platform == 'baphomet') {
       <div class="collection-list-new" [routerLink]="['/produce']" routerLinkActive="active">
         <img src="/icons/turntable.svg" alt="New Stream" />
       </div>

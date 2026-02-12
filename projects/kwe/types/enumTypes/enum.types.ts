@@ -16,6 +16,7 @@ export enum CategoryEnum {
   Academia = 'Academia',
   Science = 'Science',
   Arts = 'Arts',
+  Music = 'Music',
   Entertainment = 'Entertainment',
   Shop = 'Shop',
   ReDS = 'Red Dragon Society',
@@ -72,6 +73,71 @@ export enum ArtsEnum {
   Literature = 'Literature',
   Crafting = 'Crafting',
 }
+
+export enum MusicEnum {
+  Unspecified = 'Unspecified',
+
+  // Classical / Stage / Score
+  Classical = 'Classical',
+  Opera = 'Opera',
+  Stage = 'Stage',
+  Soundtrack = 'Soundtrack',
+  Score = 'Score',
+  Orchestral = 'Orchestral',
+  Choral = 'Choral',
+
+  // Jazz / Blues
+  Jazz = 'Jazz',
+  Blues = 'Blues',
+  Soul = 'Soul',
+  Funk = 'Funk',
+
+  // Pop
+  Pop = 'Pop',
+  SynthPop = 'SynthPop',
+  KPop = 'KPop',
+
+  // Electronic
+  EDM = 'EDM',
+  House = 'House',
+  Techno = 'Techno',
+  Trance = 'Trance',
+  DrumAndBass = 'DrumAndBass',
+  Dubstep = 'Dubstep',
+  Ambient = 'Ambient',
+  Synthwave = 'Synthwave',
+  Industrial = 'Industrial',
+
+  // Hip-Hop / Urban
+  HipHop = 'HipHop',
+  Rap = 'Rap',
+  Trap = 'Trap',
+  RnB = 'RnB',
+
+  // Folk / World
+  Folk = 'Folk',
+  Country = 'Country',
+  World = 'World',
+  Reggae = 'Reggae',
+  Latin = 'Latin',
+
+  // Rock / Metal
+  Rock = 'Rock',
+  Alternative = 'Alternative',
+  Indie = 'Indie',
+  Punk = 'Punk',
+  Metal = 'Metal',
+  HardRock = 'HardRock',
+  ProgressiveRock = 'ProgressiveRock',
+  ProgressiveMetal = 'ProgressiveMetal',
+
+  // Experimental
+  Experimental = 'Experimental',
+  AvantGarde = 'AvantGarde',
+  Noise = 'Noise',
+  SoundArt = 'SoundArt',
+}
+
 
 export enum EntertainmentEnum {
   Unspecified = 'Unspecified',

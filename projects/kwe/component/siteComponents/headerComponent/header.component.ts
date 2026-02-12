@@ -52,10 +52,6 @@ export class HeaderComponent implements OnInit {
     });
   }
 
-  get isProducePage(): boolean {
-    return this.router.url === '/produce';
-  }
-
   onPassport(): void {
     this.isPassport = true;
   }
