@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -45,8 +45,10 @@ export class TrackComponent implements OnInit {
 
   platform: string = '';
 
+  @Input('trackID') trackID!: number;
+
   track: Track = {
-    TrackNumber: 0,
+    TrackNumber: this.trackID,
     TrackUserID: '',
     TrackAlbumID: '',
     TrackTitle: '',
