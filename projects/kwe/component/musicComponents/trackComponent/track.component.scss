@@ -59,6 +59,14 @@
   border: 1px solid black;
 }
 
+.produce-info {
+  flex: 0 0 10.0em;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  border: 1px solid black;
+}
+
 .produce-track-video-info,
 .produce-track-audio-info,
 .produce-track-video {
