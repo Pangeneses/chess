@@ -38,6 +38,7 @@ import {
 })
 export class ProduceComponent implements OnInit {
   readonly ALBUM_REPO = environment.endpoints.cerberus.public + '/album';
+  readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
   CurrentUser: UserExtended | null = null;
   userRole: RoleEnum = RoleEnum.Unauthorized;
@@ -53,12 +54,6 @@ export class ProduceComponent implements OnInit {
   hashtagInput = '';
 
   today = new Date();
-
-  albumFile: File | null = null;
-  albumURL = this.ALBUM_REPO + '/ReDS.mp4';
-
-  @ViewChild('albumPlayer') albumPlayer!: ElementRef<HTMLVideoElement>;
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   constructor(
     private router: Router,
@@ -123,21 +118,12 @@ export class ProduceComponent implements OnInit {
   }
 
   /* ---------------------------------------------
-     File Upload
+     Cover
   --------------------------------------------- */
-  toggleFullscreen(event: Event): void {
-    event.stopPropagation();
+  coverFile: File | null = null;
+  coverURL = this.COVER_REPO + '/camera.webp';
 
-    const albumElement = this.albumPlayer.nativeElement;
-
-    if (!document.fullscreenElement) {
-      albumElement.requestFullscreen().catch((err) => {
-        console.error(`Error attempting to enable fullscreen: ${err.message}`);
-      });
-    } else {
-      document.exitFullscreen();
-    }
-  }
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   onFileSelectTriggered(): void {
     this.fileInput.nativeElement.click();
@@ -147,11 +133,11 @@ export class ProduceComponent implements OnInit {
     const input = event.target as HTMLInputElement;
 
     if (input.files && input.files.length > 0) {
-      this.albumFile = input.files[0];
+      this.coverFile = input.files[0];
 
       const reader = new FileReader();
-      reader.onload = () => (this.albumURL = reader.result as string);
-      reader.readAsDataURL(this.albumFile);
+      reader.onload = () => (this.coverURL = reader.result as string);
+      reader.readAsDataURL(this.coverFile);
     }
   }
 
@@ -169,13 +155,13 @@ export class ProduceComponent implements OnInit {
       return;
     }
 
-    if (!this.albumFile) {
+    if (!this.coverFile) {
       alert('Please select an album file to upload.');
       return;
     }
 
     const fileFormData = new FormData();
-    fileFormData.append('file', this.albumFile);
+    fileFormData.append('file', this.coverFile);
 
     this.albumService.uploadAlbumFile(fileFormData).subscribe({
       next: (uploadResponse) => {
