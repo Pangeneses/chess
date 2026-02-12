@@ -156,7 +156,7 @@
 }
 
 .produce-tracks {
-  flex: 0 0 50%;
+  flex: 0 0 calc(50% - 0.6em);
   display: flex;
   flex-direction: column;
   gap: 0.25em;
