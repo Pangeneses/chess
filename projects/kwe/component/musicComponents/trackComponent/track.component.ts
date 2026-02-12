@@ -13,6 +13,14 @@ import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
 import { RoleEnum } from '../../../types/enumTypes/enum.types';
+import {
+  VideoCodecEnum,
+  BitRate,
+  AudioCodecEnum,
+  SampleRate,
+  BitDepth,
+  ContainerEnum,
+} from '../../../types/mediaTypes/media.types';
 import { Track } from '../../../types/trackTypes/track.types';
 
 @Component({
@@ -45,8 +53,7 @@ export class TrackComponent implements OnInit {
     this.platform = this.platformService.platform;
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   trackTitle: string = '';
 
@@ -112,14 +119,29 @@ export class TrackComponent implements OnInit {
 
     this.trackService.uploadVideoFile(fileFormData).subscribe({
       next: (uploadResponse) => {
-        console.log('File uploaded:', uploadResponse);
-        
         const trackData: Track = {
+          TrackNumber: 0,
           TrackUserID: this.CurrentUser!.ID,
           TrackAlbumID: '',
           TrackTitle: this.trackTitle,
-          TrackInfo: [],
-          TrackFilename: '',
+          TrackContainer: {
+            video: {
+              vcodec: VideoCodecEnum.Unspecified,
+              bitrate: BitRate.Unspecified,
+              width: 0,
+              height: 0,
+              fps: 0,
+            },
+            audio: {
+              acodec: AudioCodecEnum.Unspecified,
+              samplerate: SampleRate.Unspecified,
+              bitDepth: BitDepth.Unspecified,
+              channels: 0,
+            },
+            duration: 0,
+            container: ContainerEnum.Unspecified,
+          },
+          TrackFilename: uploadResponse,
           TrackDate: this.today.toISOString(),
         };
 
