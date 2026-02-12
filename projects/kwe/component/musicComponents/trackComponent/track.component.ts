@@ -79,6 +79,7 @@ export class TrackComponent implements OnInit {
     private trackService: TrackService,
   ) {
     this.platform = this.platformService.platform;
+    this.track.TrackNumber = this.trackID;
   }
 
   ngOnInit(): void {}
@@ -123,8 +124,6 @@ export class TrackComponent implements OnInit {
       reader.readAsDataURL(this.trackFile);
     }
   }
-
-
 
   submitVideo(): void {
     if (!this.track.TrackTitle) {
