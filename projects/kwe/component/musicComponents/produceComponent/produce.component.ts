@@ -166,8 +166,9 @@ export class ProduceComponent implements OnInit {
   }
 
   onNewTrack(): void {
-    const nextId = this.trackIDs.length = 1;
+    const nextId = this.trackIDs.length + 1;
     this.trackIDs.push(nextId);
+    console.log(this.trackIDs);
   }
 
   /* ---------------------------------------------
