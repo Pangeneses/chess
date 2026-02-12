@@ -79,11 +79,11 @@ export class TrackComponent implements OnInit {
     private trackService: TrackService,
   ) {
     this.platform = this.platformService.platform;
-    console.log(this.trackID);
-    this.track.TrackNumber = this.trackID;
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.track.TrackNumber = this.trackID;
+  }
 
   today = new Date();
 
