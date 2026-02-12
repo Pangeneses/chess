@@ -173,6 +173,7 @@
 .produce-credit-credit-lbl {
   flex: 0 0 10.0em;
   display: flex;
+  padding-left: 0.2em;
   align-items: center;
   border: 2px solid black;
 }
@@ -181,6 +182,7 @@
   flex: 0 0 1.5em;
   display: flex;
   align-items: center;
+  justify-content: center;
   border: 2px solid black;
 }
 
@@ -188,6 +190,7 @@
 .produce-credit-credit {
   flex: 1;
   display: flex;
+  padding-left: 0.2em;
   align-items: center;
   border: 2px solid black;
 
