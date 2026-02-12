@@ -157,8 +157,18 @@
   background-color: whitesmoke;
 }
 
+.produce-add-credit {
+  flex: 0 0 5%;
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+}
+
 .produce-tracks {
-  flex: 0 0 calc(50% - 0.6em);
+  flex: 0 0 calc(45% - 0.6em);
   width: 100%;
   display: flex;
   flex-direction: column;
