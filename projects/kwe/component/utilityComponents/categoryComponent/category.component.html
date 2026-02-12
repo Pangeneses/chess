@@ -11,9 +11,10 @@
     class="category-dropdown"
     [(ngModel)]="selectedSubcategory"
     (change)="onSubcategoryChange()"
+    [disabled]="isProducePage"
   >
     @for (subcategory of currentSubcategoryOptions; track subcategoryTrackFN($index, subcategory)) {
-      <option [disabled]="isProducePage" [value]="subcategory.value">
+      <option [value]="subcategory.value">
         {{ subcategory.label }}
       </option>
     } @empty {
