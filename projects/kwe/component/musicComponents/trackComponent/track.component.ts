@@ -21,7 +21,7 @@ import {
   BitDepth,
   ContainerEnum,
 } from '../../../types/mediaTypes/media.types';
-import { Track } from '../../../types/trackTypes/track.types';
+import { Track, TrackExtended } from '../../../types/trackTypes/track.types';
 
 @Component({
   selector: 'app-component-track',
@@ -45,6 +45,32 @@ export class TrackComponent implements OnInit {
 
   platform: string = '';
 
+  track: Track = {
+    TrackNumber: 0,
+    TrackUserID: '',
+    TrackAlbumID: '',
+    TrackTitle: '',
+    TrackContainer: {
+      video: {
+        vcodec: VideoCodecEnum.Unspecified,
+        bitrate: BitRate.Unspecified,
+        width: 0,
+        height: 0,
+        fps: 0,
+      },
+      audio: {
+        acodec: AudioCodecEnum.Unspecified,
+        samplerate: SampleRate.Unspecified,
+        bitDepth: BitDepth.Unspecified,
+        channels: 0,
+      },
+      duration: 0,
+      container: ContainerEnum.Unspecified,
+    },
+    TrackFilename: '',
+    TrackDate: '',
+  };
+
   constructor(
     private router: Router,
     private platformService: PlatformService,
@@ -54,8 +80,6 @@ export class TrackComponent implements OnInit {
   }
 
   ngOnInit(): void {}
-
-  trackTitle: string = '';
 
   today = new Date();
 
@@ -98,8 +122,10 @@ export class TrackComponent implements OnInit {
     }
   }
 
+
+
   submitVideo(): void {
-    if (!this.trackTitle) {
+    if (!this.track.TrackTitle) {
       alert('Title and info are required.');
       return;
     }
@@ -123,7 +149,7 @@ export class TrackComponent implements OnInit {
           TrackNumber: 0,
           TrackUserID: this.CurrentUser!.ID,
           TrackAlbumID: '',
-          TrackTitle: this.trackTitle,
+          TrackTitle: this.track.TrackTitle,
           TrackContainer: {
             video: {
               vcodec: VideoCodecEnum.Unspecified,

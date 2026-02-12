@@ -12,23 +12,69 @@
   box-sizing: border-box;
 }
 
-.track-list-card {
-  position: absolute;
-  top: 30%;
-  height: 61%;
-  left: 25%;
-  width: 50%;
-  padding: 0.2em;
+
+.produce-track-info {
+  flex: 0 0 3.0em;
+  width: 100%;
   display: flex;
-  flex-direction: row;
-  gap: 0.15em;
-  background-color: #544380;
+  flex-direction: column;
+  gap: 0.2em;
+  border: 1px solid black;
 }
 
-.track-footer {
-  position: absolute;
-  bottom: 0%;
-  height: 5%;
-  left: 0%;
+.produce-track-header,
+.produce-container-info {
+  flex: 0 0 1.5em;
   width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.2em;
+  border: 1px solid black;
+}
+
+.produce-track-video-info,
+.produce-track-audio-info,
+.produce-track-video {
+  flex: 0 0 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+
+}
+
+.produce-track-index-lbl,
+.produce-track-title-lbl,
+.produce-track-container-lbl,
+.produce-track-duration-lbl,
+.produce-track-codec-lbl,
+.produce-track-resolution-lbl,
+.produce-track-fps-lbl,
+.produce-track-acodec-lbl,
+.produce-track-bitdepth-lbl,
+.produce-track-samplerate-lbl,
+.produce-track-channels-lbl {
+  flex: 0 0 15%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border: 1px solid black;
+}
+
+.produce-track-index,
+.produce-track-title,
+.produce-track-container,
+.produce-track-duration,
+.produce-track-codec,
+.produce-track-resolution,
+.produce-track-fps,
+.produce-track-acodec,
+.produce-track-samplerate,
+.produce-track-bitdepth,
+.produce-track-channels {
+  flex: 0 0 90%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border: 1px solid black;
 }

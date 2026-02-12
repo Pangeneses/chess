@@ -51,7 +51,6 @@ export class ProduceComponent implements OnInit {
   CurrentUser: UserExtended | null = null;
   userRole: RoleEnum = RoleEnum.Unauthorized;
 
-  richTextContent = '';
   albumTitle = '';
 
   categoryFilter: CategoryFilter = {
@@ -160,74 +159,20 @@ export class ProduceComponent implements OnInit {
   /*----------------------------------------------
      Tracks
   --------------------------------------------- */
-  tracks: TrackExtended[] = [
-    {
-      TrackID: '0',
-      TrackNumber: 0,
-      TrackUserID: '',
-      TrackAlbumID: '',
-      TrackTitle: '',
-      TrackContainer: {
-        video: {
-          vcodec: VideoCodecEnum.Unspecified,
-          bitrate: BitRate.Unspecified,
-          width: 0,
-          height: 0,
-          fps: 0,
-        },
-        audio: {
-          acodec: AudioCodecEnum.Unspecified,
-          samplerate: SampleRate.Unspecified,
-          bitDepth: BitDepth.Unspecified,
-          channels: 0,
-        },
-        duration: 0,
-        container: ContainerEnum.Unspecified,
-      },
-      TrackFilename: '',
-      TrackDate: '',
-    },
-  ];
+  trackIDs: number[] = [0];  
 
-  trackTrackFN(_: number, track: TrackExtended): number {
-    return track.TrackNumber;
+  trackTrackFN(_: number, trackID: number): number {
+    return trackID;
   }
 
   onNewTrack(): void {
-    const nextId = this.tracks.length;
-    this.tracks.push(    {
-      TrackID: '',
-      TrackNumber: nextId,
-      TrackUserID: '',
-      TrackAlbumID: '',
-      TrackTitle: '',
-      TrackContainer: {
-        video: {
-          vcodec: VideoCodecEnum.Unspecified,
-          bitrate: BitRate.Unspecified,
-          width: 0,
-          height: 0,
-          fps: 0,
-        },
-        audio: {
-          acodec: AudioCodecEnum.Unspecified,
-          samplerate: SampleRate.Unspecified,
-          bitDepth: BitDepth.Unspecified,
-          channels: 0,
-        },
-        duration: 0,
-        container: ContainerEnum.Unspecified,
-      },
-      TrackFilename: '',
-      TrackDate: '',
-    });
   }
 
   /* ---------------------------------------------
      Submit Album
   --------------------------------------------- */
   submitAlbum(): void {
-    if (!this.albumTitle || !this.richTextContent) {
+    if (!this.albumTitle) {
       alert('Title and content are required.');
       return;
     }
