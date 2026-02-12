@@ -20,6 +20,7 @@ import {
   CategoryEnum,
   UnspecifiedEnum,
 } from '../../../types/enumTypes/enum.types';
+import { TrackExtended } from '../../../types/trackTypes/track.types';
 
 @Component({
   selector: 'app-component-produce',
@@ -135,18 +136,49 @@ export class ProduceComponent implements OnInit {
   }
 
   /*----------------------------------------------
-     Track
+     Credits
   --------------------------------------------- */
-  tracks: TrackComponent[] = [];
+  credits: { _id: number; job: string; credit: string }[] = [{ _id: 0, job: '', credit: '' }];
 
-  trackTrackFN(_: number, track: TrackComponent): string {
-    return 'track';
+  trackCreditsFN(_: number, credits: { _id: number; job: string; credit: string }): number {
+    return credits._id;
   }
 
+  onNewCredit(): void {
+    const nextId = this.credits.length;
+    this.credits.push({ _id: nextId, job: '', credit: '' });
+  }
 
+  /*----------------------------------------------
+     Tracks
+  --------------------------------------------- */
+  tracks: TrackExtended[] = [
+    {
+      TrackID: '0',
+      TrackUserID: '',
+      TrackAlbumID: '',
+      TrackTitle: '',
+      TrackInfo: [],
+      TrackFilename: '',
+      TrackDate: '',
+    },
+  ];
+
+  trackTrackFN(_: number, track: TrackExtended): string {
+    return track.TrackID;
+  }
 
   onNewTrack(): void {
-
+    const nextId = this.tracks.length;
+    this.tracks.push({
+      TrackID: '0',
+      TrackUserID: '',
+      TrackAlbumID: '',
+      TrackTitle: '',
+      TrackInfo: [],
+      TrackFilename: '',
+      TrackDate: '',
+    });
   }
 
   /* ---------------------------------------------
