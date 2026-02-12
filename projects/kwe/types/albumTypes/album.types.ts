@@ -5,7 +5,7 @@ export interface Album {
   AlbumBandName: string;
   AlbumCover: string;
   AlbumTitle: string;
-  AlbumCredits: string[];
+  AlbumCredits: { title: string, credit: string }[];
   AlbumTracks: string[];
   AlbumDate: string;
   AlbumCategory: CategoryFilter;

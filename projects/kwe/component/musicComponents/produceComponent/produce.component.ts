@@ -198,7 +198,7 @@ export class ProduceComponent implements OnInit {
           AlbumUserID: this.CurrentUser!.ID,
           AlbumBandName: this.CurrentUser!.Username,
           AlbumTitle: this.albumTitle,
-          AlbumCredits: [this.richTextContent],
+          AlbumCredits: [ { title: '', credit: '' }],
           AlbumCover: uploadResponse.filename,
           AlbumTracks: [],
           AlbumDate: this.today.toISOString(),
