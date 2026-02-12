@@ -61,7 +61,7 @@
         <img src="/icons/plus.svg" alt="Add" />
       </div>
       <div class="produce-tracks">
-        @for (track of tracks; track trackTracksFN($index, track)) {
+        @for (track of tracks; track trackTrackFN($index, track)) {
           <div class="produce-track">
             <div class="produce-track-index">{{ track.TrackID }}</div>
           </div>
