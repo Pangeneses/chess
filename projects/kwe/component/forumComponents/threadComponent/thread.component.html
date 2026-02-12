@@ -30,7 +30,7 @@
       <div class="thread-title">{{ thread.ThreadTitle }}</div>
 
       <div class="thread-thread">
-        @for (post of this.posts; track postTrackFN($index, post)) {
+        @for (post of posts; track postTrackFN($index, post)) {
           <div class="thread-reply-card">
             <div class="thread-post">
               <div class="thread-reply" [innerHTML]="CleanNBSP(post.PostBody)"></div>

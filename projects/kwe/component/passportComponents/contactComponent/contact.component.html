@@ -20,7 +20,7 @@
 
             <div class="contact-issue-tabs">
 
-                <div class="contact-issue-tab" (click)="this.onAppendImageOne()">
+                <div class="contact-issue-tab" (click)="onAppendImageOne()">
                     <div class="contact-issue-tab-button" style="border-right: 3px solid black">
                         <img src="/icons/image.svg" alt="Image" />
                     </div>
@@ -29,7 +29,7 @@
                     </div>
                 </div>
 
-                <div class="contact-issue-tab" (click)="this.onAppendImageTwo()">
+                <div class="contact-issue-tab" (click)="onAppendImageTwo()">
                     <div class="contact-issue-tab-button" style="border-right: 3px solid black">
                         <img src="/icons/image.svg" alt="Image" />
                     </div>
@@ -38,7 +38,7 @@
                     </div>
                 </div>
 
-                <div class="contact-issue-tab" (click)="this.onAppendImageThree()">
+                <div class="contact-issue-tab" (click)="onAppendImageThree()">
                     <div class="contact-issue-tab-button" style="border-right: 3px solid black">
                         <img src="/icons/image.svg" alt="Image" />
                     </div>
@@ -47,7 +47,7 @@
                     </div>
                 </div>
 
-                <div class="contact-issue-tab" (click)="this.onAppendImageFour()">
+                <div class="contact-issue-tab" (click)="onAppendImageFour()">
                     <div class="contact-issue-tab-button" style="border-right: 3px solid black">
                         <img src="/icons/image.svg" alt="Image" />
                     </div>
@@ -59,7 +59,7 @@
             </div>
 
             <div class="contact-issue-picture"></div>
-            <input type="file" #fileInput (change)="this.onFileSelected($event)" accept=".jpg,.webp"
+            <input type="file" #fileInput (change)="onFileSelected($event)" accept=".jpg,.webp"
                 style="display: none" />
 
         </div>

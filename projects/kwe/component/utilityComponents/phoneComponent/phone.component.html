@@ -2,7 +2,7 @@
 
     <div class="phone-flag" [innerHTML]="flagEmoji"></div>
     <div class="phone-code">{{ dialCode }}</div>
-    <img class="phone-down" src="/icons/chevron-up.svg" (click)="this.selectACountry()" />
+    <img class="phone-down" src="/icons/chevron-up.svg" (click)="selectACountry()" />
 
     <input class="phone-input" #phoneInput type="tel" [placeholder]="placeholder" (input)="onInput($event)" />
 
@@ -10,7 +10,7 @@
         <img src="/icons/phone.svg" />
     </div>
 
-    @if (this.selectCountry) {
+    @if (selectCountry) {
 
     <div class="phone-selection-card">
 
