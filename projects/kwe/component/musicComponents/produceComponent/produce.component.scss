@@ -148,6 +148,26 @@
   align-items: center;
 }
 
+.produce-tracks {
+  flex: 1;
+  background-color: whitesmoke;
+}
+
+.produce-add-track {
+  position: relative;
+  bottom: 0;
+  height: 3.0em;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.produce-add-track img {
+  height: 90%;
+}
+
 .produce-footer {
   position: absolute;
   bottom: 0%;
