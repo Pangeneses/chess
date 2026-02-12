@@ -1,5 +1,10 @@
 <div class="category-container">
-  <select class="category-dropdown" [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+  <select
+    class="category-dropdown"
+    [(ngModel)]="selectedCategory"
+    (change)="onCategoryChange()"
+    [disabled]="isProducePage"
+  >
     @for (category of categoryOptions; track categoryTrackFN($index, category)) {
       <option [value]="category.value">
         {{ category.label }}
@@ -11,7 +16,6 @@
     class="category-dropdown"
     [(ngModel)]="selectedSubcategory"
     (change)="onSubcategoryChange()"
-    [disabled]="isProducePage"
   >
     @for (subcategory of currentSubcategoryOptions; track subcategoryTrackFN($index, subcategory)) {
       <option [value]="subcategory.value">

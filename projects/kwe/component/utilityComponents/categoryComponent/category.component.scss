@@ -25,4 +25,11 @@
   justify-content: left;
   background-color: whitesmoke;
   border-color: whitesmoke;
+
+  :disabled { 
+    color: black; 
+    background-color: whitesmoke;
+    border-color: whitesmoke; 
+    opacity: 1;
+  }
 }
