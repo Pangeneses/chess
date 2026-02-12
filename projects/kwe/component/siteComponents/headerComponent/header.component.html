@@ -42,10 +42,12 @@
       <p class="header-navigation-text">H.o.R.D.</p>
     </div>
 
-    <div class="header-navigation" (click)="onNavigate005()">
-      <img src="icons/music-4.svg" alt="Music" class="svg-red" />
-      <p class="header-navigation-text">Music</p>
-    </div>
+    @if (platform !== 'reds' || platform !== 'admin') {
+      <div class="header-navigation" (click)="onNavigate005()">
+        <img src="icons/music-4.svg" alt="Music" class="svg-red" />
+        <p class="header-navigation-text">Music</p>
+      </div>
+    }
 
     <div class="header-navigation" (click)="onNavigate004()">
       <img src="icons/tv.svg" alt="Streams" class="svg-red" />

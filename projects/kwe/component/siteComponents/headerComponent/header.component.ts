@@ -19,6 +19,8 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 export class HeaderComponent implements OnInit {
   readonly IMAGE_REPO: string = '';
 
+  platform = '';
+
   CurrentUser: UserExtended | null = null;
 
   usersName = '';
@@ -30,6 +32,7 @@ export class HeaderComponent implements OnInit {
     private userService: UserService,
     private platformService: PlatformService,
   ) {
+    this.platform = this.platformService.platform;
     this.IMAGE_REPO =
       environment.endpoints[
         this.platformService.platform as keyof typeof environment.endpoints
@@ -47,6 +50,10 @@ export class HeaderComponent implements OnInit {
 
       this.usersName = this.CurrentUser.Username;
     });
+  }
+
+  get isProducePage(): boolean {
+    return this.router.url === '/produce';
   }
 
   onPassport(): void {
