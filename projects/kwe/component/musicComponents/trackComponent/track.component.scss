@@ -80,7 +80,7 @@
 }
 
 .produce-tag {
-  flex: 1;
+  flex: 0 0 1.5em;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -95,7 +95,6 @@
 .produce-track-samplerate-lbl,
 .produce-track-channels-lbl {
   flex: 0 0 30%;
-  height: 1.5em;
   display: flex;
   align-items: center;
   border: 1px solid black;
@@ -108,7 +107,6 @@
 .produce-track-bitdepth,
 .produce-track-channels {
   flex: 0 0 70%;
-  height: 1.5em;
   display: flex;
   align-items: center;
   border: 1px solid black;
