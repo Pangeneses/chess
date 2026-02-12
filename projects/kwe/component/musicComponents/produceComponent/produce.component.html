@@ -67,7 +67,7 @@
       </div>
       <div class="produce-tracks">
         @for (trackID of trackIDs; track trackTrackFN($index, trackID)) {
-          <app-component-track class="produce-track" [trackID]="trackID"></app-component-track>
+          <app-component-track class="produce-track" [trackID]=trackID></app-component-track>
         }
       </div>
       <div class="produce-add-track" (click)="onNewTrack()">
