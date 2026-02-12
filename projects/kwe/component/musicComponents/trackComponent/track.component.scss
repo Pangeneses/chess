@@ -19,14 +19,20 @@
 }
 
 .produce-track-container-info,
-.produce-track-codec-info,
+.produce-track-codec-info {
+  flex: 0 0 33%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+}
+
 .produce-track-video {
   flex: 0 0 33%;
   height: 100%;
   display: flex;
   flex-direction: column;
   border: 1px solid black;
-
 }
 
 .produce-tag {
