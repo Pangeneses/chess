@@ -26,7 +26,7 @@
   background-color: whitesmoke;
   border-color: whitesmoke;
 
-  :disabled { 
+  &.disabled, &:disabled {
     color: black; 
     background-color: whitesmoke;
     border-color: whitesmoke; 
