@@ -2,13 +2,13 @@ import { CategoryFilter } from '../enumTypes/enum.types';
 
 export interface Album {
   AlbumUserID: string;
-  AlbumBandName: string; 
-  AlbumTitle: string;
-  AlbumInfo: string[];
+  AlbumBandName: string;
   AlbumCover: string;
+  AlbumTitle: string;
+  AlbumCredits: string[];
   AlbumTracks: string[];
   AlbumDate: string;
-  AlbumCategory: CategoryFilter,
+  AlbumCategory: CategoryFilter;
   AlbumHashtags: string[];
   AlbumVisibility: boolean;
 }

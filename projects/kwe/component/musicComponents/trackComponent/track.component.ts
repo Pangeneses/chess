@@ -1,19 +1,19 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { interval, Subscription } from 'rxjs';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
-import { StreamService } from '../../../service/streamService/stream.service';
+import { TrackService } from '../../../service/trackService/track.service';
 
 import { environment } from '../../../environments/environment';
 
-import { Filter } from '../../../types/filterTypes/filter.types';
-import { StreamExtended } from '../../../types/streamTypes/stream.types';
+import { UserExtended } from '../../../types/userTypes/user.types';
+import { RoleEnum } from '../../../types/enumTypes/enum.types';
+import { Track } from '../../../types/trackTypes/track.types';
 
 @Component({
   selector: 'app-component-track',
@@ -29,22 +29,18 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
   styleUrl: './track.component.scss',
 })
 export class TrackComponent implements OnInit {
-  readonly AVATAR_REPO = environment.endpoints.auth.public;
+  readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
 
-  streamChunk: StreamExtended[] = [];
-  liveStreams: StreamExtended[] = [];
+  CurrentUser: UserExtended | null = null;
 
-  isLoading = false;
-  hasMoreDown = true;
-  hasMoreUp = true;
-  readonly limit = 10;
+  userRole: RoleEnum = RoleEnum.Unauthorized;
 
   platform: string = '';
 
   constructor(
     private router: Router,
     private platformService: PlatformService,
-    private streamService: StreamService,
+    private trackService: TrackService,
   ) {
     this.platform = this.platformService.platform;
   }
@@ -52,12 +48,97 @@ export class TrackComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  onFiltersChanged(filters: Filter): void {
-    //this.streamService.clearStreams();
+  trackTitle: string = '';
 
-    //this.filtered = filters;
+  today = new Date();
 
-    //this.fetch(this.filtered, undefined, 'down');
+  trackFile: File | null = null;
+  trackURL = this.TRACK_REPO + '/ReDS.mp4';
+
+  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
+
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  toggleFullscreen(event: Event): void {
+    event.stopPropagation();
+
+    const videoElement = this.videoPlayer.nativeElement;
+
+    if (!document.fullscreenElement) {
+      videoElement.requestFullscreen().catch((err) => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
   }
 
+  onFileSelectTriggered(): void {
+    this.fileInput.nativeElement.click();
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files && input.files.length > 0) {
+      this.trackFile = input.files[0];
+
+      const reader = new FileReader();
+
+      reader.onload = () => (this.trackURL = reader.result as string);
+
+      reader.readAsDataURL(this.trackFile);
+    }
+  }
+
+  submitVideo(): void {
+    if (!this.trackTitle) {
+      alert('Title and info are required.');
+      return;
+    }
+
+    if (!this.CurrentUser) {
+      alert('Cannot submit video: missing user.');
+      return;
+    }
+
+    if (!this.trackFile) {
+      alert('Please select a video file to upload.');
+      return;
+    }
+
+    const fileFormData = new FormData();
+    fileFormData.append('file', this.trackFile);
+
+    this.trackService.uploadVideoFile(fileFormData).subscribe({
+      next: (uploadResponse) => {
+        console.log('File uploaded:', uploadResponse);
+        
+        const trackData: Track = {
+          TrackUserID: this.CurrentUser!.ID,
+          TrackAlbumID: '',
+          TrackTitle: this.trackTitle,
+          TrackInfo: [],
+          TrackFilename: '',
+          TrackDate: this.today.toISOString(),
+        };
+
+        this.trackService.newTrack(trackData).subscribe({
+          next: () => {
+            alert('Video uploaded!');
+            this.router.navigate(['/repository']);
+          },
+          error: (err) => {
+            console.error('Metadata creation error', err);
+            // TODO: Optionally delete the uploaded file here since metadata failed
+            alert('Failed to save video metadata');
+          },
+        });
+      },
+      error: (err) => {
+        console.error('File upload error', err);
+        alert('Failed to upload video file');
+      },
+    });
+  }
 }

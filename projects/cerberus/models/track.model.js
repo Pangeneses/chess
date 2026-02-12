@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
 const Schema = mongoose.Schema;
 
@@ -7,39 +7,57 @@ const TrackSchema = new Schema({
     type: Schema.Types.ObjectId,
     ref: 'UserModel',
     required: true,
-    unique: false
+    unique: false,
+  },
+  TrackAlbumID: {
+    type: Schema.Types.ObjectId,
+    ref: 'AlbumModel',
+    required: true,
+    unique: false,
+  },
+  TrackTitle: {
+    type: String,
+    required: [true, `Album requires title.`],
+    trim: true,
+    validate: {
+      validator: function (v) {
+        return /^[a-zA-Z0-9-;?!' ]+$/.test(v);
+      },
+      message: (props) => `Album title shouldn't include special characters.`,
+    },
   },
   TrackInfo: {
-    type: String,
+    type: [String],
     required: true,
-    trim: false,
-    minlength: 0,
-    maxlength: 3000,
-    unique: false
+    validate: {
+      validator: (arr) =>
+        Array.isArray(arr) &&
+        arr.every((tag) => typeof tag === 'string' && /^#[a-zA-Z0-9:,. ]{1,29}$/.test(tag)),
+      message: 'Each hashtag must be an alphanumeric string.',
+    },
+  },
+  TrackFilename: {
+    type: String,
+    required: [true, `Track requires filename.`],
+    validate: {
+      validator: function (v) {
+        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.mp4$/.test(v);
+      },
+      message: (props) => `Video filename must be a valid UUID.mkv format.`,
+    },
   },
   TrackDate: {
     type: Date,
     default: Date.now,
     immutable: true,
-    unique: false
-  },
-  TrackToThread: {
-    type: Schema.Types.ObjectId,
-    required: false,
-    default: null
-  },
-  TrackToTrack: {
-    type: Schema.Types.ObjectId,
-    required: function () {
-      return this.TrackToThread !== null;
-    }
+    unique: false,
   },
   TrackVisibility: {
     type: Boolean,
     required: false,
     unique: false,
-    default: true
-  }
+    default: true,
+  },
 });
 
 const getTrackModel = (dbName) => {

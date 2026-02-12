@@ -1,4 +1,4 @@
-.track-container {
+.album-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-.track-header {
+.album-header {
   position: absolute;
   top: 0%;
   height: 30%;
@@ -20,7 +20,7 @@
   width: 100%;
 }
 
-.track-filter {
+.album-filter {
   position: absolute;
   top: 30%;
   height: 65%;
@@ -28,7 +28,7 @@
   width: 100%;
 }
 
-.track-list-card {
+.album-list-card {
   position: absolute;
   top: 30%;
   height: 61%;
@@ -41,7 +41,22 @@
   background-color: #544380;
 }
 
-.track-footer {
+.album-add-track {
+  position: relative;
+  bottom: 0;
+  height: 3.0em;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.album-add-track img {
+  height: 90%;
+}
+
+.album-footer {
   position: absolute;
   bottom: 0%;
   height: 5%;

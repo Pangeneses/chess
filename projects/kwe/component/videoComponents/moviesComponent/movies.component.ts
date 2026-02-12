@@ -46,8 +46,6 @@ export class MoviesComponent implements OnInit {
   ) {
     this.videoService.videos$.subscribe((list) => {
       this.videoChunk = list;
-    console.log('Videos received:', list);
-    console.log('First video VideoPlot:', list[0]?.VideoPlot);
     });
     this.platform = this.platformService.platform;
   }

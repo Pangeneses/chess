@@ -15,9 +15,8 @@ const newAlbum = async (req, res) => {
       AlbumUserID,
       AlbumBandName,
       AlbumTitle,
-      AlbumInfo,
+      AlbumCredits,
       AlbumCover,
-      AlbumTracks,
       AlbumDate,
       AlbumCategory,
       AlbumHashtags,
@@ -41,8 +40,8 @@ const newAlbum = async (req, res) => {
       return res.status(400).json({ error: 'AlbumTitle is required.' });
     }
 
-    if (!Array.isArray(AlbumInfo) || AlbumInfo.some((i) => typeof i !== 'string')) {
-      return res.status(400).json({ error: 'AlbumInfo must be an array of strings.' });
+    if (!Array.isArray(AlbumCredits) || AlbumCredits.some((i) => typeof i !== 'string')) {
+      return res.status(400).json({ error: 'AlbumCredits must be an array of strings.' });
     }
 
     if (
@@ -71,7 +70,7 @@ const newAlbum = async (req, res) => {
       AlbumUserID,
       AlbumBandName,
       AlbumTitle,
-      AlbumInfo,
+      AlbumCredits,
       AlbumCover,
       AlbumTracks: [],
       AlbumDate: AlbumDate || Date.now(),

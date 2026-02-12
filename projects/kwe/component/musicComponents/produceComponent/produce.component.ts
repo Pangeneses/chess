@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { CategoryComponent } from '../../utilityComponents/categoryComponent/category.component';
-import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
+import { TrackComponent } from '../../../component/musicComponents/trackComponent/track.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { UserService } from '../../../service/userService/user.service';
@@ -26,7 +26,7 @@ import {
   imports: [
     CommonModule,
     CategoryComponent,
-    DocumentComponent,
+    TrackComponent,
     HeaderComponent,
     FooterComponent,
     RouterLink,
@@ -37,7 +37,6 @@ import {
   styleUrl: './produce.component.scss',
 })
 export class ProduceComponent implements OnInit {
-  readonly ALBUM_REPO = environment.endpoints.cerberus.public + '/album';
   readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
   CurrentUser: UserExtended | null = null;
@@ -74,16 +73,10 @@ export class ProduceComponent implements OnInit {
     });
   }
 
-  /* ---------------------------------------------
-     Category
-  --------------------------------------------- */
   onCategoryChanged(filter: CategoryFilter): void {
     this.categoryFilter = filter;
   }
 
-  /* ---------------------------------------------
-     Hashtags
-  --------------------------------------------- */
   onHashtagInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value;
     const cleaned = raw.replace(/[^#a-zA-Z0-9 ]/g, '');
@@ -141,6 +134,21 @@ export class ProduceComponent implements OnInit {
     }
   }
 
+  /*----------------------------------------------
+     Track
+  --------------------------------------------- */
+  tracks: TrackComponent[] = [];
+
+  trackTrackFN(_: number, track: TrackComponent): string {
+    return track.;
+  }
+
+
+
+  onNewTrack(): void {
+
+  }
+
   /* ---------------------------------------------
      Submit Album
   --------------------------------------------- */
@@ -167,15 +175,11 @@ export class ProduceComponent implements OnInit {
       next: (uploadResponse) => {
         console.log('File uploaded:', uploadResponse);
 
-        /* ---------------------------------------------
-           FIXED: Album creation payload
-           Matches backend + AlbumService.normalize
-        --------------------------------------------- */
         const albumData = {
           AlbumUserID: this.CurrentUser!.ID,
           AlbumBandName: this.CurrentUser!.Username,
           AlbumTitle: this.albumTitle,
-          AlbumInfo: [this.richTextContent],
+          AlbumCredits: [this.richTextContent],
           AlbumCover: uploadResponse.filename,
           AlbumTracks: [],
           AlbumDate: this.today.toISOString(),

@@ -50,8 +50,18 @@
     <div class="produce-content">
       <textarea class="produce-title" placeholder="ALBUM TITLE" [(ngModel)]="albumTitle"></textarea>
 
-      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
-      </app-component-document>
+      <div class="produce-credits">
+
+      </div>
+
+      <div class="produce-tracks">
+
+
+        <div class="produce-new-track" (click)="onNewTrack()">
+
+        </div>
+
+      </div>
     </div>
   </div>
 

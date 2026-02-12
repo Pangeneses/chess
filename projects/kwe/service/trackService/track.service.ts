@@ -3,15 +3,14 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { io, Socket } from 'socket.io-client';
-
 import { environment } from '../../environments/environment';
 
 import { Track, TrackExtended, TracksResponse } from '../../types/trackTypes/track.types';
 
 @Injectable({ providedIn: 'root' })
 export class TrackService {
-  readonly endpoints = environment.endpoints;
+  readonly TRACK_API = environment.endpoints.cerberus.baseV1 + '/track';
+  readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
 
   private readonly STORAGE_KEY = 'tracks_v1';
 
@@ -19,8 +18,6 @@ export class TrackService {
   public readonly tracks$ = this.tracksSubject.asObservable();
 
   private activeFilterKey = '';
-
-  private socket?: Socket;
 
   constructor(private http: HttpClient) {
     this.restore();
@@ -60,8 +57,11 @@ export class TrackService {
   private normalize(data: any): TrackExtended {
     return {
       TrackID: data.TrackID ?? '',
-      TrackURL: data.TrackURL ?? '',
       TrackUserID: data.TrackUserID ?? '',
+      TrackAlbumID: data.TrackAlbumID ?? '',
+      TrackTitle: data.TrackTitle ?? '',
+      TrackInfo: Array.isArray(data.TrackInfo) ? data.TrackInfo : [],
+      TrackFilename: data.TrackFilename ?? '',
       TrackDate: data.TrackDate ?? '',
     };
   }
@@ -104,7 +104,7 @@ export class TrackService {
     });
 
     return this.http
-      .get<TracksResponse>(`${this.endpoints.cerberus.baseV1}/track/batch`, { params })
+      .get<TracksResponse>(`${this.TRACK_API}/batch`, { params })
       .pipe(
         map((res: TracksResponse) => {
           const tracks = res?.Tracks;
@@ -124,46 +124,15 @@ export class TrackService {
 
   /* ---------- single ---------- */
 
-  newReply(payload: any): Observable<any> {
-    return this.http.post(`${this.endpoints.cerberus.baseV1}/track`, payload);
+  newTrack(track: Track): Observable<any> {
+    return this.http.post(`${this.TRACK_API}`, track);
   }
 
-  /* ---------- live ---------- */
-
-  connect(): void {
-    if (this.socket) return;
-
-    this.socket = io(this.endpoints.reds.app, {
-      transports: ['websocket'],
-    });
-
-    this.socket.on('newTrack', (data: any) => {
-      const track = this.normalize(data);
-
-      this.merge([track]);
-    });
-  }
-
-  disconnect(): void {
-    this.socket?.disconnect();
-    this.socket = undefined;
-  }
-
-  joinTrack(trackID: string): void {
-    if (!this.socket) return;
-    this.socket.emit('joinTrack', trackID);
-  }
-
-  leaveTrack(trackID: string): void {
-    if (!this.socket) return;
-    this.socket.emit('leaveTrack', trackID);
+  uploadVideoFile(formData: FormData): Observable<any> {
+    return this.http.post(`${this.TRACK_REPO}/`, formData);
   }
 
   getTrackByID(id: string): Observable<any> {
-    return this.http.get(`${this.endpoints.cerberus.baseV1}/track/${id}`);
-  }
-
-  newTrack(track: Track): Observable<any> {
-    return this.http.post(`${this.endpoints.cerberus.baseV1}/track`, track);
+    return this.http.get(`${this.TRACK_API}/${id}`);
   }
 }

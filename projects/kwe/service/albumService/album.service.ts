@@ -63,21 +63,13 @@ export class AlbumService {
     AlbumBandName: d.AlbumBandName ?? '',
     AlbumCover: d.AlbumCover ?? '',
     AlbumTitle: d.AlbumTitle ?? '',
-
-    // FIXED: AlbumInfo is an array of strings
-    AlbumInfo: Array.isArray(d.AlbumInfo) ? d.AlbumInfo : [],
-
-    // FIXED: AlbumTracks is always an array
+    AlbumCredits: Array.isArray(d.AlbumCredits) ? d.AlbumCredits : [],
     AlbumTracks: Array.isArray(d.AlbumTracks) ? d.AlbumTracks : [],
-
     AlbumDate: d.AlbumDate ?? new Date().toISOString(),
-
-    // FIXED: AlbumCategory is { category, subcategory }
     AlbumCategory: d.AlbumCategory ?? {
       category: CategoryEnum.Unspecified,
       subcategory: UnspecifiedEnum.Unspecified,
     },
-
     AlbumHashtags: Array.isArray(d.AlbumHashtags) ? d.AlbumHashtags : [],
     AlbumVisibility: d.AlbumVisibility ?? true,
   });
@@ -189,10 +181,9 @@ export class AlbumService {
   }
 
   uploadAlbumFile(formData: FormData): Observable<{ filename: string }> {
-  return this.http.post<{ filename: string }>(
-    `${this.endpoints.cerberus.baseV1}/album/upload`,
-    formData
-  );
-}
-
+    return this.http.post<{ filename: string }>(
+      `${this.endpoints.cerberus.baseV1}/album/upload`,
+      formData,
+    );
+  }
 }

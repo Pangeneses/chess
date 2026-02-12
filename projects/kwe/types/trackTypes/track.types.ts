@@ -1,8 +1,9 @@
 export interface Track {
   TrackUserID: string;
   TrackAlbumID: string;
-  TrackURL: string;
+  TrackTitle: string;
   TrackInfo: string[];
+  TrackFilename: string;
   TrackDate: string;
 }
 

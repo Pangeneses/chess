@@ -12,13 +12,7 @@ const sanitizers = require('../services/sanitizer.service');
    ========================================================= */
 const newTrack = async (req, res) => {
   try {
-    const {
-      TrackUserID,
-      TrackAlbumID,
-      TrackURL,
-      TrackInfo,
-      TrackDate
-    } = req.body;
+    const { TrackUserID, TrackAlbumID, TrackTitle, TrackInfo, TrackFilename, TrackDate } = req.body;
 
     /* ------------------ Validate IDs ------------------ */
     if (!mongoose.Types.ObjectId.isValid(TrackUserID)) {
@@ -29,14 +23,19 @@ const newTrack = async (req, res) => {
       return res.status(400).json({ error: 'Valid TrackAlbumID is required.' });
     }
 
-    /* ------------------ Validate URL ------------------ */
-    if (!TrackURL || typeof TrackURL !== 'string') {
-      return res.status(400).json({ error: 'Track URL is required.' });
+    /* ------------------ Validate Title ------------------ */
+    if (!TrackTitle || typeof TrackTitle !== 'string') {
+      return res.status(400).json({ error: 'Track title is required.' });
     }
 
     /* ------------------ Validate TrackInfo (array of strings) ------------------ */
-    if (!Array.isArray(TrackInfo) || TrackInfo.some(i => typeof i !== 'string')) {
+    if (!Array.isArray(TrackInfo) || TrackInfo.some((i) => typeof i !== 'string')) {
       return res.status(400).json({ error: 'TrackInfo must be an array of strings.' });
+    }
+
+    /* ------------------ Validate URL ------------------ */
+    if (!TrackFilename || typeof TrackFilename !== 'string') {
+      return res.status(400).json({ error: 'Track URL is required.' });
     }
 
     /* ------------------ Validate Album Exists ------------------ */
@@ -53,8 +52,9 @@ const newTrack = async (req, res) => {
     const track = await new TrackModel({
       TrackUserID,
       TrackAlbumID,
-      TrackURL,
+      TrackTitle,
       TrackInfo,
+      TrackFilename,
       TrackDate: TrackDate || Date.now(),
       TrackVisibility: true,
     }).save();
@@ -70,7 +70,6 @@ const newTrack = async (req, res) => {
         TrackID: track._id.toString(),
       },
     });
-
   } catch (err) {
     console.error('Create track failed:', err);
     return res.status(500).json({ error: 'Internal server error' });
@@ -91,7 +90,7 @@ const getBatch = async (req, res) => {
     const ids = Array.isArray(TrackIDs) ? TrackIDs : [TrackIDs];
 
     /* ------------------ Validate IDs ------------------ */
-    const invalid = ids.find(id => !mongoose.Types.ObjectId.isValid(id));
+    const invalid = ids.find((id) => !mongoose.Types.ObjectId.isValid(id));
     if (invalid) {
       return res.status(400).json({ error: `Invalid TrackID: ${invalid}` });
     }
@@ -112,16 +111,13 @@ const getBatch = async (req, res) => {
           TrackID: t._id.toString(),
           TrackUsername: user?.Username || null,
         };
-      })
+      }),
     );
 
     /* ------------------ Preserve Request Order ------------------ */
-    const ordered = ids
-      .map(id => enriched.find(t => t.TrackID === id))
-      .filter(Boolean);
+    const ordered = ids.map((id) => enriched.find((t) => t.TrackID === id)).filter(Boolean);
 
     return res.status(200).json({ Tracks: ordered });
-
   } catch (err) {
     console.error('Fetch track batch failed:', err);
     return res.status(500).json({ error: 'Failed to fetch track batch' });

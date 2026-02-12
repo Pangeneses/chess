@@ -46,28 +46,24 @@ export class CollectionComponent implements OnInit {
     private platformService: PlatformService,
     private albumService: AlbumService,
   ) {
+    this.albumService.albums$.subscribe((list) => {
+      this.albumChunk = list;
+    });
     this.platform = this.platformService.platform;
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.fetch(this.filtered, undefined, undefined);
+  }
 
-  /* ---------------------------------------------
-     TrackBy for ngFor
-  --------------------------------------------- */
   albumTrackFN(_: number, album: AlbumExtended): string {
     return album.AlbumID;
   }
 
-  /* ---------------------------------------------
-     Clean NBSP
-  --------------------------------------------- */
   CleanNBSP(text: string): string {
     return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
-  /* ---------------------------------------------
-     Cursors 
-  --------------------------------------------- */
   get lastCursor(): string | undefined {
     return this.albumChunk.at(-1)?.AlbumID;
   }
@@ -77,7 +73,7 @@ export class CollectionComponent implements OnInit {
   }
 
   /* ---------------------------------------------
-     Filters changed
+     Fetch chunk 
   --------------------------------------------- */
   onFiltersChanged(filters: Filter): void {
     this.albumService.clearAlbums();
@@ -91,25 +87,15 @@ export class CollectionComponent implements OnInit {
     this.fetch(filters, undefined, 'down');
   }
 
-  /* ---------------------------------------------
-     Load older (scroll up)
-  --------------------------------------------- */
   loadOlder(): void {
     if (!this.hasMoreUp || this.isLoading) return;
     this.fetch(this.filtered, this.firstCursor, 'up');
   }
 
-  /* ---------------------------------------------
-     Load newer (scroll down)
-  --------------------------------------------- */
   loadNewer(): void {
     if (!this.hasMoreDown || this.isLoading) return;
     this.fetch(this.filtered, this.lastCursor, 'down');
   }
-
-  /* ---------------------------------------------
-     Fetch chunk 
-  --------------------------------------------- */
   private fetch(
     filter: Filter | undefined,
     lastID?: string,
@@ -146,7 +132,7 @@ export class CollectionComponent implements OnInit {
   }
 
   /* ---------------------------------------------
-     Navigate to album (set-theoretic: element selection)
+     Navigate to album
   --------------------------------------------- */
   listenToAlbum(albumID: string): void {
     const album = this.albumChunk.find((a) => a.AlbumID === albumID);
