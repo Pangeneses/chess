@@ -1,5 +1,5 @@
 <div class="track-container">
-  <div class="produce-track-video-info">
+  <div class="produce-track-container-info">
     <div class="produce-tag">
       <div class="produce-track-index-lbl">Index</div>
       <div class="produce-track-index">{{ track.TrackNumber }}</div>
@@ -21,11 +21,6 @@
     </div>
 
     <div class="produce-tag">
-      <div class="produce-track-vcodec-lbl">Video Codec</div>
-      <div class="produce-track-vcodec">{{ track.TrackContainer.video.vcodec }}</div>
-    </div>
-
-    <div class="produce-tag">
       <div class="produce-track-resolution-lbl">Resolution</div>
       <div class="produce-track-resolution">
         {{ track.TrackContainer.video.width }} × {{ track.TrackContainer.video.height }}
@@ -38,7 +33,19 @@
     </div>
   </div>
 
-  <div class="produce-track-audio-info">
+  <div class="produce-track-codec-info">
+    <div class="produce-tag">
+      <div class="produce-track-vcodec-lbl">Video Codec</div>
+      <div class="produce-track-vcodec">{{ track.TrackContainer.video.vcodec }}</div>
+    </div>
+
+    <div class="produce-tag">
+      <div class="produce-track-bitrate-lbl">Bitate</div>
+      <div class="produce-track-bitrate">r
+        {{ track.TrackContainer.audio.samplerate }}
+      </div>
+    </div>
+
     <div class="produce-tag">
       <div class="produce-track-acodec-lbl">Audio Codec</div>
       <div class="produce-track-acodec">{{ track.TrackContainer.audio.acodec }}</div>
