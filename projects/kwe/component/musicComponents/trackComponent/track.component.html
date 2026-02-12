@@ -69,16 +69,14 @@
     </div>
   </div>
 
-  <div class="produce-track-video">
-    <video #videoPlayer class="produce-video" [src]="" controls (click)="onFileSelectTriggered()">
-      Your browser does not support the video tag.
-    </video>
-    <input
-      type="file"
-      #videoInput
-      (change)="onFileSelected($event)"
-      accept=".mp4"
-      style="display: none"
-    />
-  </div>
+  <video #videoPlayer class="produce-video" [src]="" controls (click)="onFileSelectTriggered()">
+    Your browser does not support the video tag.
+  </video>
+  <input
+    type="file"
+    #videoInput
+    (change)="onFileSelected($event)"
+    accept=".mp4"
+    style="display: none"
+  />
 </div>

@@ -26,10 +26,6 @@
   border: 1px solid black;
 }
 
-.produce-track-video {
-  flex: 1;
-}
-
 .produce-tag {
   flex: 0 0 1;
   width: 100%;
@@ -72,4 +68,9 @@
   display: flex;
   align-items: center;
   border: 1px solid black;
+}
+
+.produce-track-video {
+  flex: 1;
+  height: 100%;
 }
