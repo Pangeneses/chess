@@ -72,7 +72,14 @@
 
 .produce-video {
   flex: 1;
-  height: 8.0em;
+  height: 10.0em;
+  display: flex;
+  align-items: center;
+  background-color: black;
+}
+
+.produce-video {
+  flex: 1;
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
