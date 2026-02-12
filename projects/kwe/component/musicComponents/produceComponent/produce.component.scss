@@ -151,10 +151,46 @@
 .produce-credits {
   flex: 0 0 calc(50% - 13% - 0.5em);
   width: 100%;
+  overflow-y: scroll;
   display: flex;
   flex-direction: column;
   gap: 0.25em;
+  padding: 0.2em;
   background-color: whitesmoke;
+}
+
+.produce-credit {
+  flex: 0 0 1.5em;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  padding: 0.15em;
+  border: 2px solid black;
+}
+
+.produce-credit-index-lbl,
+.produce-credit-title-lbl,
+.produce-credit-credit-lbl {
+  flex: 0 0 10.0em;
+  display: flex;
+  align-items: center;
+  border: 2px solid black;
+}
+
+.produce-credit-index {
+  flex: 0 0 1.5em;
+  display: flex;
+  align-items: center;
+  border: 2px solid black;
+}
+
+.produce-credit-title,
+.produce-credit-credit {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border: 2px solid black;
+
 }
 
 .produce-add-credit {
