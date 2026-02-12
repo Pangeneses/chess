@@ -37,6 +37,28 @@
   border: 1px solid black;
 }
 
+.produce-track-index-lbl,
+.produce-track-title-lbl,
+.produce-track-container-lbl,
+.produce-track-duration-lbl{
+  flex: 0 0 15%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border: 1px solid black;
+}
+
+.produce-track-index,
+.produce-track-title,
+.produce-track-container,
+.produce-track-duration {
+  flex: 0 0 35%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border: 1px solid black;
+}
+
 .produce-track-video-info,
 .produce-track-audio-info,
 .produce-track-video {
@@ -47,11 +69,6 @@
   border: 1px solid black;
 
 }
-
-.produce-track-index-lbl,
-.produce-track-title-lbl,
-.produce-track-container-lbl,
-.produce-track-duration-lbl,
 .produce-track-codec-lbl,
 .produce-track-resolution-lbl,
 .produce-track-fps-lbl,
@@ -65,11 +82,6 @@
   align-items: center;
   border: 1px solid black;
 }
-
-.produce-track-index,
-.produce-track-title,
-.produce-track-container,
-.produce-track-duration,
 .produce-track-codec,
 .produce-track-resolution,
 .produce-track-fps,
@@ -77,7 +89,7 @@
 .produce-track-samplerate,
 .produce-track-bitdepth,
 .produce-track-channels {
-  flex: 0 0 90%;
+  flex: 0 0 85%;
   height: 100%;
   display: flex;
   align-items: center;
