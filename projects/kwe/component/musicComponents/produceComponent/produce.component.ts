@@ -138,15 +138,15 @@ export class ProduceComponent implements OnInit {
   /*----------------------------------------------
      Credits
   --------------------------------------------- */
-  credits: { _id: number; job: string; credit: string }[] = [{ _id: 0, job: '', credit: '' }];
+  credits: { _id: number; title: string; credit: string }[] = [{ _id: 0, title: '', credit: '' }];
 
-  trackCreditsFN(_: number, credits: { _id: number; job: string; credit: string }): number {
+  trackCreditsFN(_: number, credits: { _id: number; title: string; credit: string }): number {
     return credits._id;
   }
 
   onNewCredit(): void {
     const nextId = this.credits.length;
-    this.credits.push({ _id: nextId, job: '', credit: '' });
+    this.credits.push({ _id: nextId, title: '', credit: '' });
   }
 
   /*----------------------------------------------
