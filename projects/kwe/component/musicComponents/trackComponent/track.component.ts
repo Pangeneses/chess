@@ -48,7 +48,7 @@ export class TrackComponent implements OnInit {
   @Input('trackID') trackID!: number;
 
   track: Track = {
-    TrackNumber: this.trackID,
+    TrackNumber: 0,
     TrackUserID: '',
     TrackAlbumID: '',
     TrackTitle: '',
