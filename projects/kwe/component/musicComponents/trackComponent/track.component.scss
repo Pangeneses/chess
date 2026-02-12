@@ -5,7 +5,7 @@
   left: 0%;
   width: 100%;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   padding: 0.15em;
   gap: 0.15em;
   overflow-y: scroll;
@@ -16,56 +16,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-
-.produce-track-info {
-  flex: 0 0 3.0em;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2em;
-  border: 1px solid black;
-}
-
-.produce-track-header,
-.produce-container-info {
-  flex: 0 0 1.5em;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  gap: 0.2em;
-  border: 1px solid black;
-}
-
-.produce-track-index-lbl,
-.produce-track-title-lbl,
-.produce-track-container-lbl,
-.produce-track-duration-lbl{
-  flex: 0 0 15%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  border: 1px solid black;
-}
-
-.produce-track-index,
-.produce-track-title,
-.produce-track-container,
-.produce-track-duration {
-  flex: 0 0 35%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  border: 1px solid black;
-}
-
-.produce-info {
-  flex: 0 0 10.0em;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  border: 1px solid black;
 }
 
 .produce-track-video-info,
@@ -87,6 +37,10 @@
   border: 1px solid black;
 }
 
+.produce-track-index-lbl,
+.produce-track-title-lbl,
+.produce-track-container-lbl,
+.produce-track-duration-lbl
 .produce-track-codec-lbl,
 .produce-track-resolution-lbl,
 .produce-track-fps-lbl,
@@ -99,6 +53,11 @@
   align-items: center;
   border: 1px solid black;
 }
+
+.produce-track-index,
+.produce-track-title,
+.produce-track-container,
+.produce-track-duration,
 .produce-track-codec,
 .produce-track-resolution,
 .produce-track-fps,
