@@ -5,6 +5,14 @@ import { map } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
 
+import {
+  VideoCodecEnum,
+  BitRate,
+  AudioCodecEnum,
+  SampleRate,
+  BitDepth,
+  ContainerEnum
+} from '../../types/mediaTypes/media.types';
 import { Track, TrackExtended, TracksResponse } from '../../types/trackTypes/track.types';
 
 @Injectable({ providedIn: 'root' })
@@ -54,17 +62,35 @@ export class TrackService {
 
   /* ---------- normalization ---------- */
 
-  private normalize(data: any): TrackExtended {
-    return {
-      TrackID: data.TrackID ?? '',
-      TrackUserID: data.TrackUserID ?? '',
-      TrackAlbumID: data.TrackAlbumID ?? '',
-      TrackTitle: data.TrackTitle ?? '',
-      TrackInfo: Array.isArray(data.TrackInfo) ? data.TrackInfo : [],
-      TrackFilename: data.TrackFilename ?? '',
-      TrackDate: data.TrackDate ?? '',
-    };
-  }
+private normalize(data: any): TrackExtended {
+  return {
+    TrackID: data.TrackID ?? '',
+    TrackNumber: data.TrackNumber ?? '',
+    TrackUserID: data.TrackUserID ?? '',
+    TrackAlbumID: data.TrackAlbumID ?? '',
+    TrackTitle: data.TrackTitle ?? '',
+    TrackFilename: data.TrackFilename ?? '',
+    TrackContainer: data.TrackContainer ?? {
+      video: {
+        vcodec: VideoCodecEnum.Unspecified,
+        bitrate: BitRate.Unspecified,
+        width: 0,
+        height: 0,
+        fps: 0,
+      },
+      audio: {
+        acodec: AudioCodecEnum.Unspecified,
+        samplerate: SampleRate.Unspecified,
+        bitDepth: BitDepth.Unspecified,
+        channels: 0,
+      },
+      duration: 0,
+      container: ContainerEnum.Unspecified,
+    },
+    TrackDate: data.TrackDate ?? '',
+  };
+}
+
 
   /* ---------- filter reset ---------- */
 

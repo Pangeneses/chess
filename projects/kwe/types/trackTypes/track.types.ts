@@ -1,9 +1,12 @@
+import { MediaMetadata } from "../mediaTypes/media.types";
+
 export interface Track {
   TrackUserID: string;
+  TrackNumber: number;
   TrackAlbumID: string;
   TrackTitle: string;
-  TrackInfo: string[];
   TrackFilename: string;
+  TrackContainer: MediaMetadata;
   TrackDate: string;
 }
 

@@ -20,6 +20,14 @@ import {
   CategoryEnum,
   UnspecifiedEnum,
 } from '../../../types/enumTypes/enum.types';
+import {
+  VideoCodecEnum,
+  BitRate,
+  AudioCodecEnum,
+  SampleRate,
+  BitDepth,
+  ContainerEnum,
+} from '../../../types/mediaTypes/media.types';
 import { TrackExtended } from '../../../types/trackTypes/track.types';
 
 @Component({
@@ -155,27 +163,61 @@ export class ProduceComponent implements OnInit {
   tracks: TrackExtended[] = [
     {
       TrackID: '0',
+      TrackNumber: 0,
       TrackUserID: '',
       TrackAlbumID: '',
       TrackTitle: '',
-      TrackInfo: [],
+      TrackContainer: {
+        video: {
+          vcodec: VideoCodecEnum.Unspecified,
+          bitrate: BitRate.Unspecified,
+          width: 0,
+          height: 0,
+          fps: 0,
+        },
+        audio: {
+          acodec: AudioCodecEnum.Unspecified,
+          samplerate: SampleRate.Unspecified,
+          bitDepth: BitDepth.Unspecified,
+          channels: 0,
+        },
+        duration: 0,
+        container: ContainerEnum.Unspecified,
+      },
       TrackFilename: '',
       TrackDate: '',
     },
   ];
 
-  trackTrackFN(_: number, track: TrackExtended): string {
-    return track.TrackID;
+  trackTrackFN(_: number, track: TrackExtended): number {
+    return track.TrackNumber;
   }
 
   onNewTrack(): void {
     const nextId = this.tracks.length;
-    this.tracks.push({
-      TrackID: '0',
+    this.tracks.push(    {
+      TrackID: '',
+      TrackNumber: nextId,
       TrackUserID: '',
       TrackAlbumID: '',
       TrackTitle: '',
-      TrackInfo: [],
+      TrackContainer: {
+        video: {
+          vcodec: VideoCodecEnum.Unspecified,
+          bitrate: BitRate.Unspecified,
+          width: 0,
+          height: 0,
+          fps: 0,
+        },
+        audio: {
+          acodec: AudioCodecEnum.Unspecified,
+          samplerate: SampleRate.Unspecified,
+          bitDepth: BitDepth.Unspecified,
+          channels: 0,
+        },
+        duration: 0,
+        container: ContainerEnum.Unspecified,
+      },
       TrackFilename: '',
       TrackDate: '',
     });
