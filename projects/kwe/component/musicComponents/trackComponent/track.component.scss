@@ -19,7 +19,7 @@
 
 .produce-track-container-info,
 .produce-track-codec-info {
-  flex: 0 0 37%;
+  flex: 1 1 37%;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -71,7 +71,7 @@
 }
 
 .produce-track-video {
-  flex: 1;
+  flex: 0 0 22%;
   contain: content;
   height: 100%;
 }
