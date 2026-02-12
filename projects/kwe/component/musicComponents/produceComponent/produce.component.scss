@@ -157,11 +157,9 @@
 }
 
 .produce-add-track {
-  position: relative;
-  bottom: 0;
-  height: 3.0em;
-  left: 0;
+  flex: 0 0 3.0em;
   width: 100%;
+  justify-self: end;
   display: flex;
   align-items: center;
   justify-content: center;
