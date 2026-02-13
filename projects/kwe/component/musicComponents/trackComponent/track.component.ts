@@ -179,6 +179,7 @@ export class TrackComponent implements OnInit {
       const video: any = tracks.find((t) => t['@type'] === 'Video') || {};
       const audio: any = tracks.find((t) => t['@type'] === 'Audio') || {};
 
+          console.log(audio!.BitDepth);
       // Return the extracted metadata
       return {
         video: {
