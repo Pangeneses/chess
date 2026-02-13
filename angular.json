@@ -21,6 +21,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "serviceWorker": false,
             "outputPath": "/srv/pangeneses/client",
             "browser": "projects/pangeneses/src/main.ts",
             "polyfills": [
@@ -136,6 +137,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "serviceWorker": false,
             "outputPath": "/srv/hv4d/client",
             "browser": "projects/hv4d/src/main.ts",
             "polyfills": [
@@ -251,6 +253,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "serviceWorker": false,
             "outputPath": "/srv/admin/client",
             "browser": "projects/admin/src/main.ts",
             "polyfills": [
@@ -366,6 +369,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "serviceWorker": false,
             "outputPath": "/srv/reds/client",
             "browser": "projects/reds/src/main.ts",
             "polyfills": [
@@ -481,6 +485,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "serviceWorker": false,
             "outputPath": "/srv/baphomet/client",
             "browser": "projects/baphomet/src/main.ts",
             "polyfills": [
@@ -596,6 +601,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "serviceWorker": false,
             "outputPath": "/srv/hord/client",
             "browser": "projects/hord/src/main.ts",
             "polyfills": [
