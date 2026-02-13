@@ -67,8 +67,8 @@ export class TrackComponent implements OnInit {
 
     if (!this.ffmpegLoaded) {
       await this.ffmpeg.load({
-        coreURL: 'https://app.unpkg.com/@ffmpeg/core@0.12.10/files/dist/umd/ffmpeg-core.js',
-        wasmURL: 'https://app.unpkg.com/@ffmpeg/core@0.12.10/files/dist/umd/ffmpeg-core.wasm',
+        coreURL: 'https://app.unpkg.com/@ffmpeg/core@0.12.9/files/dist/umd/ffmpeg-core.js',
+        wasmURL: 'https://app.unpkg.com/@ffmpeg/core@0.12.9/files/dist/umd/ffmpeg-core.wasm',
       });
 
       this.ffmpeg.on('log', ({ type, message }) => {
