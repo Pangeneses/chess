@@ -39,7 +39,7 @@ app.register(fastifyCors, {
       'https://houseofreddragon.com',
       'https://www.houseofreddragon.com',
     ];
-    
+
     if (!origin || allowedOrigins.includes(origin)) {
       cb(null, true);
     } else {
@@ -48,7 +48,7 @@ app.register(fastifyCors, {
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-DB-Origin'],
-  credentials: false,
+  credentials: true,
 });
 
 const dataDir = path.join(__dirname, './data');

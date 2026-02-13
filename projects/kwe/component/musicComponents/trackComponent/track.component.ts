@@ -151,7 +151,8 @@ export class TrackComponent implements OnInit {
     const options: MediaInfoFactoryOptions<'object'> = {
       format: 'object', // Output as an object
       locateFile: (path: string, prefix: string) => {
-        return `https://pangeneses.com/data/${path}`; // Modify this path as needed
+        // Return the full URL for the WASM file
+        return `https://pangeneses.com/data/${path}`;
       },
     };
 
