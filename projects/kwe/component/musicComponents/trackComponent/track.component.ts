@@ -20,8 +20,12 @@ import {
   SampleRate,
   BitDepth,
   ContainerEnum,
+  MediaMetadata,
 } from '../../../types/mediaTypes/media.types';
 import { Track, TrackExtended } from '../../../types/trackTypes/track.types';
+
+import { FFmpeg } from '@ffmpeg/ffmpeg';
+import { fetchFile } from '@ffmpeg/util';
 
 @Component({
   selector: 'app-component-track',
@@ -47,31 +51,8 @@ export class TrackComponent implements OnInit {
 
   @Input('trackID') trackID!: number;
 
-  track: Track = {
-    TrackNumber: 0,
-    TrackUserID: '',
-    TrackAlbumID: '',
-    TrackTitle: '',
-    TrackContainer: {
-      video: {
-        vcodec: VideoCodecEnum.Unspecified,
-        bitrate: BitRate.Unspecified,
-        width: 0,
-        height: 0,
-        fps: 0,
-      },
-      audio: {
-        acodec: AudioCodecEnum.Unspecified,
-        samplerate: SampleRate.Unspecified,
-        bitDepth: BitDepth.Unspecified,
-        channels: 0,
-      },
-      duration: 0,
-      container: ContainerEnum.Unspecified,
-    },
-    TrackFilename: '',
-    TrackDate: '',
-  };
+  ffmpeg = new FFmpeg();
+  ffmpegLoaded = false;
 
   constructor(
     private router: Router,
@@ -81,8 +62,16 @@ export class TrackComponent implements OnInit {
     this.platform = this.platformService.platform;
   }
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     this.track.TrackNumber = this.trackID;
+
+    if (!this.ffmpegLoaded) {
+      await this.ffmpeg.load({
+        coreURL: 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/ffmpeg-core.js',
+        wasmURL: 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/ffmpeg-core.wasm',
+      });
+      this.ffmpegLoaded = true;
+    }
   }
 
   today = new Date();
@@ -108,21 +97,203 @@ export class TrackComponent implements OnInit {
     }
   }
 
+  trackMetadata: MediaMetadata = {
+    video: {
+      vcodec: VideoCodecEnum.Unspecified,
+      bitrate: BitRate.Unspecified,
+      width: 0,
+      height: 0,
+      fps: 0,
+    },
+    audio: {
+      acodec: AudioCodecEnum.Unspecified,
+      samplerate: SampleRate.Unspecified,
+      bitDepth: BitDepth.Unspecified,
+      channels: 0,
+    },
+    duration: 0,
+    container: ContainerEnum.Unspecified,
+  };
+
+  track: Track = {
+    TrackNumber: 0,
+    TrackUserID: '',
+    TrackAlbumID: '',
+    TrackTitle: '',
+    TrackContainer: this.trackMetadata,
+    TrackFilename: '',
+    TrackDate: '',
+  };
+
   onFileSelectTriggered(): void {
     this.fileInput.nativeElement.click();
   }
 
-  onFileSelected(event: Event): void {
+  async onFileSelected(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
 
     if (input.files && input.files.length > 0) {
       this.trackFile = input.files[0];
 
       const reader = new FileReader();
-
       reader.onload = () => (this.trackURL = reader.result as string);
-
       reader.readAsDataURL(this.trackFile);
+
+      this.trackMetadata = await this.probeMediaMetadataFFmpeg(this.trackFile);
+      console.log('Metadata:', this.trackMetadata);
+    }
+  }
+
+  ffmpegLogBuffer: string[] = [];
+
+  private async probeMediaMetadataFFmpeg(file: File): Promise<MediaMetadata> {
+    if (!this.ffmpegLoaded) {
+      throw new Error('FFmpeg not loaded');
+    }
+
+    // Clear previous logs
+    this.ffmpegLogBuffer = [];
+
+    // Write file into FFmpeg FS
+    await this.ffmpeg.writeFile('input', await fetchFile(file));
+
+    // Run ffprobe-equivalent
+    try {
+      await this.ffmpeg.exec(['-i', 'input']);
+    } catch {
+      // FFmpeg always throws on -i without output, ignore
+    }
+
+    const logs = this.ffmpegLogBuffer.join('\n');
+
+    // Parse metadata
+    const vcodec = this.parseVideoCodec(logs);
+    const acodec = this.parseAudioCodec(logs);
+    const width = this.parseWidth(logs);
+    const height = this.parseHeight(logs);
+    const fps = this.parseFPS(logs);
+    const bitrate = this.parseBitrate(logs);
+    const samplerate = this.parseSampleRate(logs);
+    const channels = this.parseChannels(logs);
+    const bitDepth = this.parseBitDepth(logs);
+    const duration = this.parseDuration(logs);
+
+    return {
+      video: {
+        vcodec,
+        bitrate,
+        width,
+        height,
+        fps,
+      },
+      audio: {
+        acodec,
+        samplerate,
+        bitDepth,
+        channels,
+      },
+      duration,
+      container: this.detectContainer(file.name),
+    };
+  }
+
+  private parseVideoCodec(log: string): VideoCodecEnum {
+    if (/Video: h264/i.test(log)) return VideoCodecEnum.H264;
+    if (/Video: hevc|h265/i.test(log)) return VideoCodecEnum.H265;
+    if (/Video: vp9/i.test(log)) return VideoCodecEnum.VP9;
+    if (/Video: av1/i.test(log)) return VideoCodecEnum.AV1;
+    if (/Video: mpeg4/i.test(log)) return VideoCodecEnum.MPEG4;
+    if (/Video: prores/i.test(log)) return VideoCodecEnum.ProRes;
+    if (/Video: dnxhd/i.test(log)) return VideoCodecEnum.DNxHD;
+    return VideoCodecEnum.Unspecified;
+  }
+
+  private parseAudioCodec(log: string): AudioCodecEnum {
+    if (/Audio: flac/i.test(log)) return AudioCodecEnum.FLAC;
+    if (/Audio: pcm/i.test(log)) return AudioCodecEnum.PCM;
+    if (/Audio: mp3/i.test(log)) return AudioCodecEnum.MP3;
+    if (/Audio: aac/i.test(log)) return AudioCodecEnum.AAC;
+    if (/Audio: opus/i.test(log)) return AudioCodecEnum.OPUS;
+    if (/Audio: ogg/i.test(log)) return AudioCodecEnum.OGG;
+    if (/Audio: alac/i.test(log)) return AudioCodecEnum.ALAC;
+    if (/Audio: ac3/i.test(log)) return AudioCodecEnum.AC3;
+    if (/Audio: eac3/i.test(log)) return AudioCodecEnum.EAC3;
+    if (/Audio: truehd/i.test(log)) return AudioCodecEnum.TRUEHD;
+    if (/Audio: dts/i.test(log)) return AudioCodecEnum.DTS;
+    return AudioCodecEnum.Unspecified;
+  }
+  private parseWidth(log: string): number {
+    const match = log.match(/, (\d+)x\d+/);
+    return match ? parseInt(match[1], 10) : 0;
+  }
+
+  private parseHeight(log: string): number {
+    const match = log.match(/, \d+x(\d+)/);
+    return match ? parseInt(match[1], 10) : 0;
+  }
+
+  private parseFPS(log: string): number {
+    const match = log.match(/(\d+(?:\.\d+)?) fps/);
+    return match ? Math.round(parseFloat(match[1])) : 0;
+  }
+  private parseBitrate(log: string): BitRate {
+    const match = log.match(/bitrate: (\d+) kb\/s/);
+    if (!match) return BitRate.Unspecified;
+
+    const kbps = parseInt(match[1], 10);
+
+    if (kbps < 1000) return BitRate.V500K;
+    if (kbps < 2000) return BitRate.V1M;
+    if (kbps < 4000) return BitRate.V2M;
+    if (kbps < 6000) return BitRate.V4M;
+    if (kbps < 8000) return BitRate.V6M;
+    if (kbps < 12000) return BitRate.V8M;
+    if (kbps < 16000) return BitRate.V12M;
+    if (kbps < 20000) return BitRate.V16M;
+    if (kbps < 35000) return BitRate.V20M;
+    if (kbps < 50000) return BitRate.V35M;
+    if (kbps < 100000) return BitRate.V50M;
+    return BitRate.V100M;
+  }
+  private parseSampleRate(log: string): SampleRate {
+    const match = log.match(/(\d+) Hz/);
+    if (!match) return SampleRate.Unspecified;
+
+    const sr = parseInt(match[1], 10);
+    return sr as SampleRate;
+  }
+  private parseChannels(log: string): number {
+    const match = log.match(/Audio:.*?, (\d+) channels/);
+    return match ? parseInt(match[1], 10) : 0;
+  }
+  private parseBitDepth(log: string): BitDepth {
+    const match = log.match(/(\d+)-bit/);
+    return match ? (parseInt(match[1], 10) as BitDepth) : BitDepth.Unspecified;
+  }
+  private parseDuration(log: string): number {
+    const match = log.match(/Duration: (\d+):(\d+):(\d+\.\d+)/);
+    if (!match) return 0;
+
+    const [_, h, m, s] = match;
+    return parseInt(h) * 3600 + parseInt(m) * 60 + parseFloat(s);
+  }
+
+  private detectContainer(filename: string): ContainerEnum {
+    const ext = filename.split('.').pop()?.toLowerCase();
+
+    switch (ext) {
+      case 'mp4':
+        return ContainerEnum.MP4;
+      case 'mkv':
+        return ContainerEnum.MKV;
+      case 'mov':
+        return ContainerEnum.MOV;
+      case 'avi':
+        return ContainerEnum.AVI;
+      case 'webm':
+        return ContainerEnum.WEBM;
+      default:
+        return ContainerEnum.Unspecified;
     }
   }
 
