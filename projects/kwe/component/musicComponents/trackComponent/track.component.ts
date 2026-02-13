@@ -13,6 +13,7 @@ import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
 import { RoleEnum } from '../../../types/enumTypes/enum.types';
+
 import {
   VideoCodecEnum,
   BitRate,
@@ -22,10 +23,10 @@ import {
   ContainerEnum,
   MediaMetadata,
 } from '../../../types/mediaTypes/media.types';
-import { Track, TrackExtended } from '../../../types/trackTypes/track.types';
 
-import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { fetchFile } from '@ffmpeg/util';
+import { Track } from '../../../types/trackTypes/track.types';
+
+import MediaInfo from 'mediainfo.js';
 
 @Component({
   selector: 'app-component-track',
@@ -44,66 +45,14 @@ export class TrackComponent implements OnInit {
   readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
 
   CurrentUser: UserExtended | null = null;
-
   userRole: RoleEnum = RoleEnum.Unauthorized;
 
   platform: string = '';
 
   @Input('trackID') trackID!: number;
 
-  ffmpeg = new FFmpeg();
-  ffmpegLoaded = false;
-
-  constructor(
-    private router: Router,
-    private platformService: PlatformService,
-    private trackService: TrackService,
-  ) {
-    this.platform = this.platformService.platform;
-  }
-
-  async ngOnInit(): Promise<void> {
-    this.track.TrackNumber = this.trackID;
-
-    if (!this.ffmpegLoaded) {
-      console.log('TrackComponent ngOnInit fired');
-
-      await this.ffmpeg.load({
-        coreURL: 'assets/ffmpeg/ffmpeg-core.js',
-        wasmURL: 'assets/ffmpeg/ffmpeg-core.wasm',
-      });
-
-      this.ffmpeg.on('log', ({ type, message }) => {
-        this.ffmpegLogBuffer.push(message);
-      });
-
-      this.ffmpegLoaded = true;
-    }
-  }
-
-  today = new Date();
-
   trackFile: File | null = null;
-  trackURL = this.TRACK_REPO + '/ReDS.mp4';
-
-  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
-
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
-
-  toggleFullscreen(event: Event): void {
-    event.stopPropagation();
-
-    const videoElement = this.videoPlayer.nativeElement;
-
-    if (!document.fullscreenElement) {
-      videoElement.requestFullscreen().catch((err) => {
-        console.error(`Error attempting to enable fullscreen: ${err.message}`);
-      });
-    } else {
-      document.exitFullscreen();
-    }
-  }
-
+  trackURL: string = this.TRACK_REPO + '/ReDS.mp4';
   trackMetadata: MediaMetadata = {
     video: {
       vcodec: VideoCodecEnum.Unspecified,
@@ -132,6 +81,42 @@ export class TrackComponent implements OnInit {
     TrackDate: '',
   };
 
+  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  constructor(
+    private router: Router,
+    private platformService: PlatformService,
+    private trackService: TrackService,
+  ) {
+    this.platform = this.platformService.platform;
+  }
+
+  async ngOnInit(): Promise<void> {
+    if (this.trackID) {
+      this.track.TrackNumber = this.trackID;
+    }
+
+    // Ensure the track is initialized
+    this.track = { ...this.track, TrackNumber: this.trackID, TrackTitle: '' };
+  }
+
+  today = new Date();
+
+  toggleFullscreen(event: Event): void {
+    event.stopPropagation();
+
+    const videoElement = this.videoPlayer.nativeElement;
+
+    if (!document.fullscreenElement) {
+      videoElement.requestFullscreen().catch((err) => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
   onFileSelectTriggered(): void {
     this.fileInput.nativeElement.click();
   }
@@ -143,146 +128,132 @@ export class TrackComponent implements OnInit {
       this.trackFile = input.files[0];
 
       const reader = new FileReader();
-      reader.onload = () => (this.trackURL = reader.result as string);
+      reader.onload = () => {
+        if (reader.result) {
+          this.trackURL = reader.result as string;
+        }
+      };
       reader.readAsDataURL(this.trackFile);
 
-      this.trackMetadata = await this.probeMediaMetadataFFmpeg(this.trackFile);
+      this.trackMetadata = await this.probeMediaMetadata(this.trackFile);
       console.log('Metadata:', this.trackMetadata);
     }
   }
 
-  ffmpegLogBuffer: string[] = [];
+  private async probeMediaMetadata(file: File): Promise<MediaMetadata> {
+    const mediaInfo = await MediaInfo({ format: 'object' });
 
-  private async probeMediaMetadataFFmpeg(file: File): Promise<MediaMetadata> {
-    if (!this.ffmpegLoaded) {
-      throw new Error('FFmpeg not loaded');
-    }
+    const result = await mediaInfo.analyzeData(
+      () => file.size,
+      async (size, offset) => {
+        const buffer = await file.slice(offset, offset + size).arrayBuffer();
+        return new Uint8Array(buffer);
+      },
+    );
 
-    // Clear previous logs
-    this.ffmpegLogBuffer = [];
+    const tracks = Array.isArray(result?.media?.track) ? result.media.track : [];
 
-    // Write file into FFmpeg FS
-    await this.ffmpeg.writeFile('input', await fetchFile(file));
-
-    // Run ffprobe-equivalent
-    try {
-      await this.ffmpeg.exec(['-i', 'input']);
-    } catch {
-      // FFmpeg always throws on -i without output, ignore
-    }
-
-    const logs = this.ffmpegLogBuffer.join('\n');
-
-    // Parse metadata
-    const vcodec = this.parseVideoCodec(logs);
-    const acodec = this.parseAudioCodec(logs);
-    const width = this.parseWidth(logs);
-    const height = this.parseHeight(logs);
-    const fps = this.parseFPS(logs);
-    const bitrate = this.parseBitrate(logs);
-    const samplerate = this.parseSampleRate(logs);
-    const channels = this.parseChannels(logs);
-    const bitDepth = this.parseBitDepth(logs);
-    const duration = this.parseDuration(logs);
+    const general: any = tracks.find((t) => t['@type'] === 'General') || {};
+    const video: any = tracks.find((t) => t['@type'] === 'Video') || {};
+    const audio: any = tracks.find((t) => t['@type'] === 'Audio') || {};
 
     return {
       video: {
-        vcodec,
-        bitrate,
-        width,
-        height,
-        fps,
+        vcodec: this.mapVideoCodec(video?.Format),
+        bitrate: this.mapBitrate(video?.BitRate ? video.BitRate.toString() : undefined),
+        width: video?.Width ? parseInt(video.Width.toString(), 10) : 0,
+        height: video?.Height ? parseInt(video.Height.toString(), 10) : 0,
+        fps: video?.FrameRate ? Math.round(parseFloat(video.FrameRate.toString())) : 0,
       },
       audio: {
-        acodec,
-        samplerate,
-        bitDepth,
-        channels,
+        acodec: this.mapAudioCodec(audio?.Format),
+        samplerate: this.mapSampleRate(
+          audio?.SamplingRate ? audio.SamplingRate.toString() : undefined,
+        ),
+        bitDepth: this.mapBitDepth(audio?.BitDepth ? audio.BitDepth.toString() : undefined),
+        channels: audio?.Channels ? parseInt(audio.Channels.toString(), 10) : 0,
       },
-      duration,
+      duration: general?.Duration ? parseFloat(general.Duration.toString()) / 1000 : 0,
       container: this.detectContainer(file.name),
     };
   }
 
-  private parseVideoCodec(log: string): VideoCodecEnum {
-    if (/Video: h264/i.test(log)) return VideoCodecEnum.H264;
-    if (/Video: hevc|h265/i.test(log)) return VideoCodecEnum.H265;
-    if (/Video: vp9/i.test(log)) return VideoCodecEnum.VP9;
-    if (/Video: av1/i.test(log)) return VideoCodecEnum.AV1;
-    if (/Video: mpeg4/i.test(log)) return VideoCodecEnum.MPEG4;
-    if (/Video: prores/i.test(log)) return VideoCodecEnum.ProRes;
-    if (/Video: dnxhd/i.test(log)) return VideoCodecEnum.DNxHD;
+  private mapVideoCodec(format?: string): VideoCodecEnum {
+    if (!format) return VideoCodecEnum.Unspecified;
+
+    const f = format.toLowerCase();
+
+    if (f.includes('avc') || f.includes('h.264') || f.includes('h264')) return VideoCodecEnum.H264;
+    if (f.includes('hevc') || f.includes('h.265') || f.includes('h265')) return VideoCodecEnum.H265;
+    if (f.includes('vp9')) return VideoCodecEnum.VP9;
+    if (f.includes('av1')) return VideoCodecEnum.AV1;
+    if (f.includes('mpeg-4') || f.includes('mpeg4')) return VideoCodecEnum.MPEG4;
+    if (f.includes('prores')) return VideoCodecEnum.ProRes;
+    if (f.includes('dnxhd') || f.includes('dnxhr')) return VideoCodecEnum.DNxHD;
+
     return VideoCodecEnum.Unspecified;
   }
 
-  private parseAudioCodec(log: string): AudioCodecEnum {
-    if (/Audio: flac/i.test(log)) return AudioCodecEnum.FLAC;
-    if (/Audio: pcm/i.test(log)) return AudioCodecEnum.PCM;
-    if (/Audio: mp3/i.test(log)) return AudioCodecEnum.MP3;
-    if (/Audio: aac/i.test(log)) return AudioCodecEnum.AAC;
-    if (/Audio: opus/i.test(log)) return AudioCodecEnum.OPUS;
-    if (/Audio: ogg/i.test(log)) return AudioCodecEnum.OGG;
-    if (/Audio: alac/i.test(log)) return AudioCodecEnum.ALAC;
-    if (/Audio: ac3/i.test(log)) return AudioCodecEnum.AC3;
-    if (/Audio: eac3/i.test(log)) return AudioCodecEnum.EAC3;
-    if (/Audio: truehd/i.test(log)) return AudioCodecEnum.TRUEHD;
-    if (/Audio: dts/i.test(log)) return AudioCodecEnum.DTS;
+  private mapAudioCodec(format?: string): AudioCodecEnum {
+    if (!format) return AudioCodecEnum.Unspecified;
+
+    const f = format.toLowerCase();
+
+    if (f.includes('pcm')) return AudioCodecEnum.PCM;
+    if (f.includes('wav')) return AudioCodecEnum.WAV;
+    if (f.includes('flac')) return AudioCodecEnum.FLAC;
+    if (f.includes('alac')) return AudioCodecEnum.ALAC;
+    if (f.includes('mp3')) return AudioCodecEnum.MP3;
+    if (f.includes('aac')) return AudioCodecEnum.AAC;
+    if (f.includes('opus')) return AudioCodecEnum.OPUS;
+    if (f.includes('ogg')) return AudioCodecEnum.OGG;
+
+    if (f.includes('ac-3') || f.includes('ac3')) return AudioCodecEnum.AC3;
+    if (f.includes('e-ac-3') || f.includes('eac3')) return AudioCodecEnum.EAC3;
+    if (f.includes('truehd')) return AudioCodecEnum.TRUEHD;
+
+    if (f.includes('dts-hd') || f.includes('dtshd')) return AudioCodecEnum.DTSHD;
+    if (f.includes('dts')) return AudioCodecEnum.DTS;
+
+    if (f.includes('dsd')) return AudioCodecEnum.DSD;
+    if (f.includes('mqa')) return AudioCodecEnum.MQA;
+
     return AudioCodecEnum.Unspecified;
   }
-  private parseWidth(log: string): number {
-    const match = log.match(/, (\d+)x\d+/);
-    return match ? parseInt(match[1], 10) : 0;
+
+  private mapBitrate(bps?: string): BitRate {
+    if (!bps) return BitRate.Unspecified;
+
+    const kbps = Math.round(parseInt(bps, 10) / 1000);
+
+    if (kbps < 500) return BitRate.V500K;
+    if (kbps < 1000) return BitRate.V1M;
+    if (kbps < 2000) return BitRate.V2M;
+    if (kbps < 4000) return BitRate.V4M;
+    if (kbps < 6000) return BitRate.V6M;
+    if (kbps < 8000) return BitRate.V8M;
+    if (kbps < 12000) return BitRate.V12M;
+    if (kbps < 16000) return BitRate.V16M;
+    if (kbps < 20000) return BitRate.V20M;
+    if (kbps < 35000) return BitRate.V35M;
+    if (kbps < 50000) return BitRate.V50M;
+    if (kbps < 100000) return BitRate.V100M;
+
+    return BitRate.Lossless;
   }
 
-  private parseHeight(log: string): number {
-    const match = log.match(/, \d+x(\d+)/);
-    return match ? parseInt(match[1], 10) : 0;
+  private mapSampleRate(sr?: string): SampleRate {
+    if (!sr) return SampleRate.Unspecified;
+
+    const value = parseInt(sr, 10);
+    return (SampleRate[value] as SampleRate) ?? SampleRate.Unspecified;
   }
 
-  private parseFPS(log: string): number {
-    const match = log.match(/(\d+(?:\.\d+)?) fps/);
-    return match ? Math.round(parseFloat(match[1])) : 0;
-  }
-  private parseBitrate(log: string): BitRate {
-    const match = log.match(/bitrate: (\d+) kb\/s/);
-    if (!match) return BitRate.Unspecified;
+  private mapBitDepth(depth?: string): BitDepth {
+    if (!depth) return BitDepth.Unspecified;
 
-    const kbps = parseInt(match[1], 10);
-
-    if (kbps < 1000) return BitRate.V500K;
-    if (kbps < 2000) return BitRate.V1M;
-    if (kbps < 4000) return BitRate.V2M;
-    if (kbps < 6000) return BitRate.V4M;
-    if (kbps < 8000) return BitRate.V6M;
-    if (kbps < 12000) return BitRate.V8M;
-    if (kbps < 16000) return BitRate.V12M;
-    if (kbps < 20000) return BitRate.V16M;
-    if (kbps < 35000) return BitRate.V20M;
-    if (kbps < 50000) return BitRate.V35M;
-    if (kbps < 100000) return BitRate.V50M;
-    return BitRate.V100M;
-  }
-  private parseSampleRate(log: string): SampleRate {
-    const match = log.match(/(\d+) Hz/);
-    if (!match) return SampleRate.Unspecified;
-
-    const sr = parseInt(match[1], 10);
-    return sr as SampleRate;
-  }
-  private parseChannels(log: string): number {
-    const match = log.match(/Audio:.*?, (\d+) channels/);
-    return match ? parseInt(match[1], 10) : 0;
-  }
-  private parseBitDepth(log: string): BitDepth {
-    const match = log.match(/(\d+)-bit/);
-    return match ? (parseInt(match[1], 10) as BitDepth) : BitDepth.Unspecified;
-  }
-  private parseDuration(log: string): number {
-    const match = log.match(/Duration: (\d+):(\d+):(\d+\.\d+)/);
-    if (!match) return 0;
-
-    const [_, h, m, s] = match;
-    return parseInt(h) * 3600 + parseInt(m) * 60 + parseFloat(s);
+    const value = parseInt(depth, 10);
+    return (BitDepth[value] as BitDepth) ?? BitDepth.Unspecified;
   }
 
   private detectContainer(filename: string): ContainerEnum {
@@ -330,23 +301,7 @@ export class TrackComponent implements OnInit {
           TrackUserID: this.CurrentUser!.ID,
           TrackAlbumID: '',
           TrackTitle: this.track.TrackTitle,
-          TrackContainer: {
-            video: {
-              vcodec: VideoCodecEnum.Unspecified,
-              bitrate: BitRate.Unspecified,
-              width: 0,
-              height: 0,
-              fps: 0,
-            },
-            audio: {
-              acodec: AudioCodecEnum.Unspecified,
-              samplerate: SampleRate.Unspecified,
-              bitDepth: BitDepth.Unspecified,
-              channels: 0,
-            },
-            duration: 0,
-            container: ContainerEnum.Unspecified,
-          },
+          TrackContainer: this.trackMetadata,
           TrackFilename: uploadResponse,
           TrackDate: this.today.toISOString(),
         };
@@ -358,7 +313,6 @@ export class TrackComponent implements OnInit {
           },
           error: (err) => {
             console.error('Metadata creation error', err);
-            // TODO: Optionally delete the uploaded file here since metadata failed
             alert('Failed to save video metadata');
           },
         });
