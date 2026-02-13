@@ -27,6 +27,15 @@ import {
 import { Track } from '../../../types/trackTypes/track.types';
 
 import MediaInfo from 'mediainfo.js';
+import { FormatType } from 'mediainfo.js';
+
+interface MediaInfoFactoryOptions<TFormat extends FormatType> {
+  coverData?: boolean; // Output cover data as base64
+  chunkSize?: number; // Chunk size used by analyzeData
+  format?: TFormat; // Result format
+  full?: boolean; // Full information display
+  locateFile?: (path: string, prefix: string) => string; // Custom file location function
+}
 
 @Component({
   selector: 'app-component-track',
@@ -97,7 +106,6 @@ export class TrackComponent implements OnInit {
       this.track.TrackNumber = this.trackID;
     }
 
-    // Ensure the track is initialized
     this.track = { ...this.track, TrackNumber: this.trackID, TrackTitle: '' };
   }
 
@@ -139,43 +147,58 @@ export class TrackComponent implements OnInit {
       console.log('Metadata:', this.trackMetadata);
     }
   }
-
   private async probeMediaMetadata(file: File): Promise<MediaMetadata> {
-    const mediaInfo = await MediaInfo({ format: 'object' });
-
-    const result = await mediaInfo.analyzeData(
-      () => file.size,
-      async (size, offset) => {
-        const buffer = await file.slice(offset, offset + size).arrayBuffer();
-        return new Uint8Array(buffer);
+    const options: MediaInfoFactoryOptions<'object'> = {
+      format: 'object', // Output as an object
+      locateFile: (path: string, prefix: string) => {
+        return `/assets/wasm/${path}`; // Modify this path as needed
       },
-    );
-
-    const tracks = Array.isArray(result?.media?.track) ? result.media.track : [];
-
-    const general: any = tracks.find((t) => t['@type'] === 'General') || {};
-    const video: any = tracks.find((t) => t['@type'] === 'Video') || {};
-    const audio: any = tracks.find((t) => t['@type'] === 'Audio') || {};
-
-    return {
-      video: {
-        vcodec: this.mapVideoCodec(video?.Format),
-        bitrate: this.mapBitrate(video?.BitRate ? video.BitRate.toString() : undefined),
-        width: video?.Width ? parseInt(video.Width.toString(), 10) : 0,
-        height: video?.Height ? parseInt(video.Height.toString(), 10) : 0,
-        fps: video?.FrameRate ? Math.round(parseFloat(video.FrameRate.toString())) : 0,
-      },
-      audio: {
-        acodec: this.mapAudioCodec(audio?.Format),
-        samplerate: this.mapSampleRate(
-          audio?.SamplingRate ? audio.SamplingRate.toString() : undefined,
-        ),
-        bitDepth: this.mapBitDepth(audio?.BitDepth ? audio.BitDepth.toString() : undefined),
-        channels: audio?.Channels ? parseInt(audio.Channels.toString(), 10) : 0,
-      },
-      duration: general?.Duration ? parseFloat(general.Duration.toString()) / 1000 : 0,
-      container: this.detectContainer(file.name),
     };
+
+    try {
+      // Initialize MediaInfo with the options
+      const mediaInfo = await MediaInfo(options);
+
+      // Analyze the file data asynchronously
+      const result = await mediaInfo.analyzeData(
+        () => file.size,
+        async (size, offset) => {
+          const buffer = await file.slice(offset, offset + size).arrayBuffer();
+          return new Uint8Array(buffer);
+        },
+      );
+
+      // Extract the tracks (video, audio, and general)
+      const tracks = Array.isArray(result?.media?.track) ? result.media.track : [];
+
+      const general: any = tracks.find((t) => t['@type'] === 'General') || {};
+      const video: any = tracks.find((t) => t['@type'] === 'Video') || {};
+      const audio: any = tracks.find((t) => t['@type'] === 'Audio') || {};
+
+      // Return the extracted metadata
+      return {
+        video: {
+          vcodec: this.mapVideoCodec(video?.Format),
+          bitrate: this.mapBitrate(video?.BitRate ? video.BitRate.toString() : undefined),
+          width: video?.Width ? parseInt(video.Width.toString(), 10) : 0,
+          height: video?.Height ? parseInt(video.Height.toString(), 10) : 0,
+          fps: video?.FrameRate ? Math.round(parseFloat(video.FrameRate.toString())) : 0,
+        },
+        audio: {
+          acodec: this.mapAudioCodec(audio?.Format),
+          samplerate: this.mapSampleRate(
+            audio?.SamplingRate ? audio.SamplingRate.toString() : undefined,
+          ),
+          bitDepth: this.mapBitDepth(audio?.BitDepth ? audio.BitDepth.toString() : undefined),
+          channels: audio?.Channels ? parseInt(audio.Channels.toString(), 10) : 0,
+        },
+        duration: general?.Duration ? parseFloat(general.Duration.toString()) / 1000 : 0,
+        container: this.detectContainer(file.name),
+      };
+    } catch (error) {
+      console.error('Error initializing MediaInfo:', error);
+      throw new Error('Failed to probe media metadata.');
+    }
   }
 
   private mapVideoCodec(format?: string): VideoCodecEnum {
