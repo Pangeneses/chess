@@ -30,11 +30,11 @@ import MediaInfo from 'mediainfo.js';
 import { FormatType } from 'mediainfo.js';
 
 interface MediaInfoFactoryOptions<TFormat extends FormatType> {
-  coverData?: boolean; 
+  coverData?: boolean;
   chunkSize?: number;
-  format?: TFormat; 
+  format?: TFormat;
   full?: boolean;
-  locateFile?: (path: string, prefix: string) => string; 
+  locateFile?: (path: string, prefix: string) => string;
 }
 
 @Component({
@@ -76,7 +76,7 @@ export class TrackComponent implements OnInit {
       bitDepth: BitDepth.Unspecified,
       channels: 0,
     },
-    duration: 0,
+    duration: '',
     container: ContainerEnum.Unspecified,
   };
 
@@ -155,7 +155,7 @@ export class TrackComponent implements OnInit {
 
   private async probeMediaMetadata(file: File): Promise<MediaMetadata> {
     const options: MediaInfoFactoryOptions<'object'> = {
-      format: 'object', 
+      format: 'object',
       locateFile: (path: string, prefix: string) => {
         return `https://pangeneses.com/data/${path}`;
       },
@@ -196,7 +196,9 @@ export class TrackComponent implements OnInit {
           bitDepth: this.mapBitDepth(audio?.BitDepth ? audio.BitDepth.toString() : undefined),
           channels: audio?.Channels ? parseInt(audio.Channels.toString(), 10) : 0,
         },
-        duration: general?.Duration ? parseFloat(general.Duration.toString()) / 1000 : 0,
+        duration: this.formatDuration(
+          general?.Duration ? parseFloat(general.Duration.toString()) / 1000 : 0,
+        ),
         container: this.detectContainer(file.name),
       };
     } catch (error) {
@@ -300,6 +302,18 @@ export class TrackComponent implements OnInit {
       default:
         return ContainerEnum.Unspecified;
     }
+  }
+
+  private formatDuration(totalSeconds: number): string {
+    if (!totalSeconds || isNaN(totalSeconds)) return '00:00:00';
+
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = Math.floor(totalSeconds % 60);
+
+    const pad = (n: number) => n.toString().padStart(2, '0');
+
+    return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
   }
 
   submitVideo(): void {

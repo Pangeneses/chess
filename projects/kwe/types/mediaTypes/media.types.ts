@@ -189,6 +189,6 @@ export enum ContainerEnum {
 export interface MediaMetadata {
   video: VideoCodec;
   audio: AudioCodec;
-  duration: number;
+  duration: string;
   container: ContainerEnum;
 }
