@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, Input, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -30,11 +30,11 @@ import MediaInfo from 'mediainfo.js';
 import { FormatType } from 'mediainfo.js';
 
 interface MediaInfoFactoryOptions<TFormat extends FormatType> {
-  coverData?: boolean; // Output cover data as base64
-  chunkSize?: number; // Chunk size used by analyzeData
-  format?: TFormat; // Result format
-  full?: boolean; // Full information display
-  locateFile?: (path: string, prefix: string) => string; // Custom file location function
+  coverData?: boolean; 
+  chunkSize?: number;
+  format?: TFormat; 
+  full?: boolean;
+  locateFile?: (path: string, prefix: string) => string; 
 }
 
 @Component({
@@ -97,6 +97,7 @@ export class TrackComponent implements OnInit {
     private router: Router,
     private platformService: PlatformService,
     private trackService: TrackService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
   }
@@ -145,22 +146,24 @@ export class TrackComponent implements OnInit {
 
       this.trackMetadata = await this.probeMediaMetadata(this.trackFile);
       console.log('Metadata:', this.trackMetadata);
+
+      this.track.TrackContainer = this.trackMetadata;
+
+      this.cdr.detectChanges();
     }
   }
+
   private async probeMediaMetadata(file: File): Promise<MediaMetadata> {
     const options: MediaInfoFactoryOptions<'object'> = {
-      format: 'object', // Output as an object
+      format: 'object', 
       locateFile: (path: string, prefix: string) => {
-        // Return the full URL for the WASM file
         return `https://pangeneses.com/data/${path}`;
       },
     };
 
     try {
-      // Initialize MediaInfo with the options
       const mediaInfo = await MediaInfo(options);
 
-      // Analyze the file data asynchronously
       const result = await mediaInfo.analyzeData(
         () => file.size,
         async (size, offset) => {
