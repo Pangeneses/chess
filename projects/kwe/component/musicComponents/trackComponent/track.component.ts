@@ -69,8 +69,8 @@ export class TrackComponent implements OnInit {
       console.log('TrackComponent ngOnInit fired');
 
       await this.ffmpeg.load({
-        coreURL: 'assets/ffmpeg-core.js',
-        wasmURL: 'assets/ffmpeg-core.wasm',
+        coreURL: 'assets/ffmpeg/ffmpeg-core.js',
+        wasmURL: 'assets/ffmpeg/ffmpeg-core.wasm',
       });
 
       this.ffmpeg.on('log', ({ type, message }) => {
