@@ -123,7 +123,6 @@
         }
       }
     },
-
     "hv4d": {
       "projectType": "application",
       "schematics": {
@@ -240,7 +239,6 @@
         }
       }
     },
-
     "admin": {
       "projectType": "application",
       "schematics": {
@@ -273,11 +271,6 @@
                 "glob": "**/*",
                 "input": "projects/kwe/public/icons",
                 "output": "icons"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/@ffmpeg/core/dist/umd",
-                "output": "assets/ffmpeg"
               }
             ],
             "styles": [
@@ -353,11 +346,6 @@
                 "glob": "**/*",
                 "input": "projects/kwe/public/icons",
                 "output": "icons"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/@ffmpeg/core/dist/umd",
-                "output": "assets/ffmpeg"
               }
             ],
             "styles": [
@@ -367,7 +355,6 @@
         }
       }
     },
-
     "reds": {
       "projectType": "application",
       "schematics": {
@@ -400,11 +387,6 @@
                 "glob": "**/*",
                 "input": "projects/kwe/public/icons",
                 "output": "icons"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/@ffmpeg/core/dist/umd",
-                "output": "assets/ffmpeg"
               }
             ],
             "styles": [
@@ -480,11 +462,6 @@
                 "glob": "**/*",
                 "input": "projects/kwe/public/icons",
                 "output": "icons"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/@ffmpeg/core/dist/umd",
-                "output": "assets/ffmpeg"
               }
             ],
             "styles": [
@@ -494,7 +471,6 @@
         }
       }
     },
-
     "baphomet": {
       "projectType": "application",
       "schematics": {
@@ -527,11 +503,6 @@
                 "glob": "**/*",
                 "input": "projects/kwe/public/icons",
                 "output": "icons"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/@ffmpeg/core/dist/umd",
-                "output": "assets/ffmpeg"
               }
             ],
             "styles": [
@@ -607,11 +578,6 @@
                 "glob": "**/*",
                 "input": "projects/kwe/public/icons",
                 "output": "icons"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/@ffmpeg/core/dist/umd",
-                "output": "assets/ffmpeg"
               }
             ],
             "styles": [
@@ -728,11 +694,6 @@
                 "glob": "**/*",
                 "input": "projects/kwe/public/icons",
                 "output": "icons"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/@ffmpeg/core/dist/umd",
-                "output": "assets/ffmpeg"
               }
             ],
             "styles": [
