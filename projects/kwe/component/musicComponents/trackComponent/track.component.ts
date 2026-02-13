@@ -67,8 +67,8 @@ export class TrackComponent implements OnInit {
 
     if (!this.ffmpegLoaded) {
       await this.ffmpeg.load({
-        coreURL: '/assets/ffmpeg/ffmpeg-core.js',
-        wasmURL: '/assets/ffmpeg/ffmpeg-core.wasm',
+        coreURL: 'https://pangeneses.com/data/ffmpeg/ffmpeg-core.js',
+        wasmURL: 'https://pangeneses.com/data/ffmpeg/ffmpeg-core.wasm',
       });
 
       this.ffmpeg.on('log', ({ type, message }) => {
