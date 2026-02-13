@@ -196,9 +196,7 @@ export class TrackComponent implements OnInit {
           bitDepth: this.mapBitDepth(audio?.BitDepth ? audio.BitDepth.toString() : undefined),
           channels: audio?.Channels ? parseInt(audio.Channels.toString(), 10) : 0,
         },
-        duration: this.formatDuration(
-          general?.Duration ? parseFloat(general.Duration.toString()) / 1000 : 0,
-        ),
+        duration: this.formatDuration(parseFloat(general.Duration.toString())),
         container: this.detectContainer(file.name),
       };
     } catch (error) {
