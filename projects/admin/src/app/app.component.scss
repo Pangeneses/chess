@@ -7,10 +7,11 @@
 }
 
 .app-splash {
-  position: relative;
-  inset: 0;
-  height: 100vh;
-  width: 100vw;
+  position: absolute;
+  top: 50%;
+  height: 90%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   background-color: black;
 }
 
