@@ -6,6 +6,8 @@
   width: 100%;
   display: flex;
   flex-direction: row;
+  padding: 0.15em;
+  gap: 0.15em;
   border: 2px solid black;
 }
 
@@ -45,7 +47,6 @@
 .track-samplerate-lbl,
 .track-channels-lbl {
   flex: 0 0 7.0em;
-  padding-left: 0.4em;
   display: flex;
   align-items: center;
   border: 1px solid black;
