@@ -40,7 +40,7 @@ export class ShowcaseComponent implements OnInit {
   richTextContent: string = 'Enter about information here.';
 
   abannerFile: File | null = null;
-  abannerURL = environment.endpoints.cerberus.public + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
+  abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
 
   constructor(
     private router: Router,
