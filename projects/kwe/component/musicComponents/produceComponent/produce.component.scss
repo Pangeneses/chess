@@ -138,21 +138,14 @@
   font-size: 1.5em;
   padding-left: 0.5em;
   display: flex;
-  align-items: center;   
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;  
   background-color: whitesmoke;
 }
 
-.produce-title-text {
-  white-space: nowrap;       
-  overflow: hidden;          
-  text-overflow: ellipsis;   
-  flex: 1 1 auto;            
-  min-width: 0;      
-}
-
-.produce-title {
-  position: relative;
-}
 
 .produce-title:empty::before {
   content: attr(data-placeholder);

@@ -1,10 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild, Input, ElementRef, ChangeDetectorRef } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-
-import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
-import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
+import { Router } from '@angular/router';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
 import { MediaService } from '../../../service/mediaService/media.service';
@@ -31,11 +27,6 @@ import { Track } from '../../../types/trackTypes/track.types';
   selector: 'app-component-track',
   imports: [
     CommonModule,
-    HeaderComponent,
-    FilterComponent,
-    FooterComponent,
-    RouterLink,
-    RouterLinkActive,
   ],
   templateUrl: './track.component.html',
   styleUrl: './track.component.scss',
