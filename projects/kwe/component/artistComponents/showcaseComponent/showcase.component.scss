@@ -26,24 +26,27 @@
 .showcase-artist {
   position: absolute;
   top: 45%;
-  height: 3.0em;
-  left: 0;
+  height: 3em;
+  left: 50%;
+  transform: translateX(-50%);
   width: 100%;
-  font-size: 3.0em;
-  line-height: 3.0em;
+  max-width: 100%;
+  
+  font-size: 3em;
+  line-height: 1.1em;
+
+  text-align: center;     
   resize: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
+  background: transparent;
   outline: none;
-  box-shadow: none;
   border: none;
   color: red;
 }
 
+
 .showcase-artist::placeholder {
-  font-size: 3.0em;
+  font-size: inherit; 
+  line-height: inherit;
   color: red;
 }
 
