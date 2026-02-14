@@ -37,7 +37,7 @@
 .track-bitrate-lbl,
 .track-index-lbl,
 .track-title-lbl,
-.track-container-lbl,
+.track-media-container-lbl,
 .track-duration-lbl,
 .track-vcodec-lbl,
 .track-resolution-lbl,
@@ -47,6 +47,7 @@
 .track-samplerate-lbl,
 .track-channels-lbl {
   flex: 0 0 7.0em;
+  padding-left: 0.4em;
   display: flex;
   align-items: center;
   border: 1px solid black;
@@ -55,7 +56,7 @@
 .track-bitrate,
 .track-index,
 .track-title,
-.track-container,
+.track-media-container,
 .track-duration,
 .track-vcodec,
 .track-resolution,
