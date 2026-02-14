@@ -87,11 +87,43 @@
   max-width: 100%;
 }
 
-.trac-requirements {
-  position: absolute;
+.track-requirements-req {
+  position: static;
   top: 50%;
   height: 65%;
   left: 50%;
   width: 35%;
   transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: row;
+  padding: 0.15emem;
+  gap: 0.15em;
+}
+
+.track-close-req {
+  flex: 0 0 2.5em;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-close-req img {
+  width: 95%;
+}
+
+.track-requirements {
+  position: static;
+  top: 50%;
+  height: 65%;
+  left: 50%;
+  width: 35%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  font-size: 1.0em;
+  line-height: 1.5em;
+  justify-items: center;
+  padding-top: 5.0em;
+  padding: 0.4em;
 }
