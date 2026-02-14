@@ -150,7 +150,7 @@ export class ProduceComponent implements OnInit {
   /*----------------------------------------------
      Tracks
   --------------------------------------------- */
-  trackIDs: number[] = [0];  
+  trackIDs: number[] = [0];
 
   trackTrackFN(_: number, trackID: number): number {
     return trackID;
@@ -191,7 +191,7 @@ export class ProduceComponent implements OnInit {
           AlbumUserID: this.CurrentUser!.ID,
           AlbumBandName: this.CurrentUser!.Username,
           AlbumTitle: this.albumTitle,
-          AlbumCredits: [ { title: '', credit: '' }],
+          AlbumCredits: [{ title: '', credit: '' }],
           AlbumCover: uploadResponse.filename,
           AlbumTracks: [],
           AlbumDate: this.today.toISOString(),
@@ -219,5 +219,11 @@ export class ProduceComponent implements OnInit {
         alert('Failed to upload album file');
       },
     });
+  }
+
+  preventEnter(event: KeyboardEvent) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+    }
   }
 }

@@ -49,7 +49,12 @@
 
     <div class="produce-content">
       <div class="produce-title">
-        <textarea class="produce-title-text" placeholder="ALBUM TITLE">{{ albumTitle }}</textarea>
+        <textarea
+          class="produce-title-text"
+          placeholder="ALBUM TITLE"
+          (keydown)="preventEnter($event)"
+          >{{ albumTitle }}</textarea
+        >
       </div>
 
       <div class="produce-credits">

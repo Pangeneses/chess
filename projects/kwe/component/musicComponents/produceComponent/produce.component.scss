@@ -141,13 +141,13 @@
 
 .produce-title-text {
   flex: 0 0 1.5em;
-  max-height: 1.5em;
+  height: 1.5em;
   width: 100%;
   font-size: 1.5em;
   line-height: 1.5em;
-  overflow: hidden;
   resize: none;
   text-overflow: ellipsis;
+  overflow: hidden;
   white-space: nowrap;
   min-width: 0;
   outline: none; 
