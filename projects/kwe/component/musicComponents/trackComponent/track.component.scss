@@ -125,12 +125,14 @@
 .track-requirements {
   flex: 1;
   height: 100%;
+  padding: 5.0em;
   display: flex;
   flex-direction: column;
-  font-size: 1.0em;
-  line-height: 1.5em;
-  justify-items: center;
-  padding-top: 5.0em;
-  padding: 0.4em;
   background-color: whitesmoke;
+}
+
+.track-requirements {
+  flex: 0 0 1.5em;
+  font-size: 1.0em;
+  align-items: center;
 }
