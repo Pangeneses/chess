@@ -49,8 +49,7 @@
   flex: 0 0 7.0em;
   padding-left: 0.5em;
   display: flex;
-  top: 50%;
-  transform: translateY(-50%);
+  align-items: center;
   border: 1px solid black;
 }
 
@@ -69,8 +68,7 @@
   flex: 1;
   padding-left: 0.5em;
   display: flex;
-  top: 50%;
-  transform: translateY(-50%);
+  align-items: center;
   border: 1px solid black;
 }
 
