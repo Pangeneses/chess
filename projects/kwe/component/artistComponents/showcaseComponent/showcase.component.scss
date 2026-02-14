@@ -32,28 +32,36 @@
   font-size: 3.0em;
   line-height: 3.0em;
   resize: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  outline: none;
+  box-shadow: none;
+  border: none;
   color: red;
 }
 
 .showcase-artist::placeholder {
   font-size: 3.0em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   color: red;
 }
 
 .showcase-about {
   position: absolute;
-  top: 50%;
+  top: 65%;
   height: 8.0em;
   left: 35%;
   width: 30%;
+  background-color: transparent;
+  outline: none;
+  box-shadow: none;
+  border: none;
 }
 
 .showcase-about-editor {
   position: absolute;
-  top: 50%;
+  top: 65%;
   height: 8.0em;
   left: 35%;
   width: 30%;
@@ -61,7 +69,7 @@
 
 .showcase-confirm {
   position: relative;
-  top: 80%;
+  top: 90%;
   height: 3.0em;
   left: 50%;
   width: 20%;
