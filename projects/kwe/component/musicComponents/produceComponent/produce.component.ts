@@ -226,4 +226,34 @@ export class ProduceComponent implements OnInit {
       event.preventDefault();
     }
   }
+
+  onBlur(event: Event) {
+    const el = event.target as HTMLTextAreaElement;
+
+    el.scrollTop = 0;
+    el.scrollLeft = 0;
+
+    const maxWidth = el.clientWidth;
+
+    const measure = document.createElement('span');    
+    measure.style.visibility = 'hidden';
+    measure.style.whiteSpace = 'nowrap';
+    measure.style.font = getComputedStyle(el).font;
+
+    document.body.appendChild(measure);
+
+    let text = el.value;
+    
+    measure.textContent = text;
+    
+    while (measure.offsetWidth > maxWidth && text.length > 0) {
+      text = text.slice(0, -1);
+      measure.textContent = text + '…';
+    
+    }
+    
+    el.value = text;
+    
+    document.body.removeChild(measure);
+  }
 }
