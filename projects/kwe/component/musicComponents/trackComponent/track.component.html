@@ -1,76 +1,76 @@
 <div class="track-container">
-  <div class="produce-track-container-info">
-    <div class="produce-tag">
-      <div class="produce-track-index-lbl">Index</div>
-      <div class="produce-track-index">{{ track.TrackNumber }}</div>
+  <div class="track-container-info">
+    <div class="track-tag">
+      <div class="track-index-lbl">Index</div>
+      <div class="track-index">{{ track.TrackNumber }}</div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-title-lbl">Title</div>
-      <div class="produce-track-title" contenteditable="true">{{ track.TrackTitle }}</div>
+    <div class="track-tag">
+      <div class="track-title-lbl">Title</div>
+      <div class="track-title" contenteditable="true">{{ track.TrackTitle }}</div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-container-lbl">Container</div>
-      <div class="produce-track-container">{{ track.TrackContainer.container }}</div>
+    <div class="track-tag">
+      <div class="track-container-lbl">Container</div>
+      <div class="track-container">{{ track.TrackContainer.container }}</div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-duration-lbl">Duration</div>
-      <div class="produce-track-duration">{{ track.TrackContainer.duration }}</div>
+    <div class="track-tag">
+      <div class="track-duration-lbl">Duration</div>
+      <div class="track-duration">{{ track.TrackContainer.duration }}</div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-resolution-lbl">Resolution</div>
-      <div class="produce-track-resolution">
+    <div class="track-tag">
+      <div class="track-resolution-lbl">Resolution</div>
+      <div class="track-resolution">
         {{ track.TrackContainer.video.width }} × {{ track.TrackContainer.video.height }}
       </div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-fps-lbl">FPS</div>
-      <div class="produce-track-fps">{{ track.TrackContainer.video.fps }}</div>
+    <div class="track-tag">
+      <div class="track-fps-lbl">FPS</div>
+      <div class="track-fps">{{ track.TrackContainer.video.fps }}</div>
     </div>
   </div>
 
-  <div class="produce-track-codec-info">
-    <div class="produce-tag">
-      <div class="produce-track-vcodec-lbl">Video Codec</div>
-      <div class="produce-track-vcodec">{{ track.TrackContainer.video.vcodec }}</div>
+  <div class="track-codec-info">
+    <div class="track-tag">
+      <div class="track-vcodec-lbl">Video Codec</div>
+      <div class="track-vcodec">{{ track.TrackContainer.video.vcodec }}</div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-bitrate-lbl">Bitrate</div>
-      <div class="produce-track-bitrate">
+    <div class="track-tag">
+      <div class="track-bitrate-lbl">Bitrate</div>
+      <div class="track-bitrate">
         {{ track.TrackContainer.video.bitrate }}
       </div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-acodec-lbl">Audio Codec</div>
-      <div class="produce-track-acodec">{{ track.TrackContainer.audio.acodec }}</div>
+    <div class="track-tag">
+      <div class="track-acodec-lbl">Audio Codec</div>
+      <div class="track-acodec">{{ track.TrackContainer.audio.acodec }}</div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-samplerate-lbl">Sample Rate</div>
-      <div class="produce-track-samplerate">
+    <div class="track-tag">
+      <div class="track-samplerate-lbl">Sample Rate</div>
+      <div class="track-samplerate">
         {{ track.TrackContainer.audio.samplerate }}
       </div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-bitdepth-lbl">Bit Depth</div>
-      <div class="produce-track-bitdepth">{{ track.TrackContainer.audio.bitDepth }}</div>
+    <div class="track-tag">
+      <div class="track-bitdepth-lbl">Bit Depth</div>
+      <div class="track-bitdepth">{{ track.TrackContainer.audio.bitDepth }}</div>
     </div>
 
-    <div class="produce-tag">
-      <div class="produce-track-channels-lbl">Channels</div>
-      <div class="produce-track-channels">{{ track.TrackContainer.audio.channels }}</div>
+    <div class="track-tag">
+      <div class="track-channels-lbl">Channels</div>
+      <div class="track-channels">{{ track.TrackContainer.audio.channels }}</div>
     </div>
   </div>
 
-  <div class="produce-video-container" (click)="onFileSelectTriggered()">
-    <video #videoPlayer class="produce-video" [src]="trackURL" controls playsinline>
+  <div class="track-video-container" (click)="onFileSelectTriggered()">
+    <video #videoPlayer class="track-video" [src]="trackURL" controls playsinline>
       Your browser does not support the video tag.
     </video>
     <input
@@ -81,4 +81,16 @@
       style="display: none"
     />
   </div>
+
+  @if (isFailed) {
+    <div class="track-requirements">
+      <p>vcodec: mp4 or mkv</p>
+      <p>bitrate: 20Mbps or less</p>
+      <p>resolution: 1440p or less</p>
+      <p>framerate: 30fps or less</p>
+      <p>acodec: any</p>
+      <p>samplerate: 96khz or less (where applicable) SR96000</p>
+      <p>bit depth: 24 bit or less</p>
+    </div>
+  }
 </div>

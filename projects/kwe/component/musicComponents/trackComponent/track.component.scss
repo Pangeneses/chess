@@ -17,8 +17,8 @@
   box-sizing: border-box;
 }
 
-.produce-track-container-info,
-.produce-track-codec-info {
+.track-container-info,
+.track-codec-info {
   flex: 1 1 35%;
   height: 100%;
   display: flex;
@@ -26,7 +26,7 @@
   border: 1px solid black;
 }
 
-.produce-tag {
+.track-tag {
   flex: 1;
   width: 100%;
   display: flex;
@@ -34,18 +34,18 @@
   border: 1px solid black;
 }
 
-.produce-track-bitrate-lbl,
-.produce-track-index-lbl,
-.produce-track-title-lbl,
-.produce-track-container-lbl,
-.produce-track-duration-lbl,
-.produce-track-vcodec-lbl,
-.produce-track-resolution-lbl,
-.produce-track-fps-lbl,
-.produce-track-acodec-lbl,
-.produce-track-bitdepth-lbl,
-.produce-track-samplerate-lbl,
-.produce-track-channels-lbl {
+.track-bitrate-lbl,
+.track-index-lbl,
+.track-title-lbl,
+.track-container-lbl,
+.track-duration-lbl,
+.track-vcodec-lbl,
+.track-resolution-lbl,
+.track-fps-lbl,
+.track-acodec-lbl,
+.track-bitdepth-lbl,
+.track-samplerate-lbl,
+.track-channels-lbl {
   flex: 0 0 7.0em;
   padding-left: 0.4em;
   display: flex;
@@ -53,18 +53,18 @@
   border: 1px solid black;
 }
 
-.produce-track-bitrate,
-.produce-track-index,
-.produce-track-title,
-.produce-track-container,
-.produce-track-duration,
-.produce-track-vcodec,
-.produce-track-resolution,
-.produce-track-fps,
-.produce-track-acodec,
-.produce-track-samplerate,
-.produce-track-bitdepth,
-.produce-track-channels {
+.track-bitrate,
+.track-index,
+.track-title,
+.track-container,
+.track-duration,
+.track-vcodec,
+.track-resolution,
+.track-fps,
+.track-acodec,
+.track-samplerate,
+.track-bitdepth,
+.track-channels {
   flex: 1;
   padding-left: 0.4em;
   display: flex;
@@ -72,7 +72,7 @@
   border: 1px solid black;
 }
 
-.produce-video {
+.track-video {
   flex: 1;
   height: 10.0em;
   display: flex;
@@ -80,9 +80,18 @@
   background-color: black;
 }
 
-.produce-video {
+.track-video {
   flex: 1;
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
+}
+
+.trac-requirements {
+  position: static;
+  top: 50%;
+  height: 65%;
+  left: 50%;
+  width: 35%;
+  transform: translate(-50%, -50%);
 }

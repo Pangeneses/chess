@@ -7,7 +7,7 @@ import { FilterComponent } from '../../utilityComponents/filterComponent/filter.
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
-import { MediaService } from '../../../service/mediaService/media.service'
+import { MediaService } from '../../../service/mediaService/media.service';
 import { TrackService } from '../../../service/trackService/track.service';
 
 import { environment } from '../../../environments/environment';
@@ -139,10 +139,106 @@ export class TrackComponent implements OnInit {
       this.trackMetadata = await this.mediaService.probeMediaMetadata(this.trackFile);
       console.log('Metadata:', this.trackMetadata);
 
-      this.track.TrackContainer = this.trackMetadata;
+      if (this.isValidTrackMetadata(this.trackMetadata)) {
+        this.track.TrackContainer = this.trackMetadata;
+      }
 
       this.cdr.detectChanges();
     }
+  }
+
+  isValidContainer = true;
+  isValidVCodec = true;
+  isValidBitrate = true;
+  isValidWidth = true;
+  isValidHeight = true;
+  isValidFPS = true;
+  isValidSamplerate = true;
+  isValidBitDepth= true;
+  isValidAChannels = true;
+
+  isValidTrackMetadata(meta: MediaMetadata): boolean {
+    const { video, audio, container } = meta;
+
+    const validContainers = [ContainerEnum.MP4, ContainerEnum.MKV];
+    if (!validContainers.includes(container)) {
+      this.isValidContainer = false;
+    }
+
+    // --- Video codec: must be H.264 or H.265 (your "mp4 or mkv" implies these) ---
+    const validVCodecs = [VideoCodecEnum.H264, VideoCodecEnum.H265];
+    if (!validVCodecs.includes(video.vcodec)) {
+      this.isValidVCodec = false;
+    }
+
+    // --- Bitrate: must be <= 20 Mbps ---
+    const maxBitrates = [
+      BitRate.V500K,
+      BitRate.V1M,
+      BitRate.V2M,
+      BitRate.V4M,
+      BitRate.V6M,
+      BitRate.V8M,
+      BitRate.V12M,
+      BitRate.V16M,
+      BitRate.V20M,
+    ];
+    if (!maxBitrates.includes(video.bitrate)) {
+      this.isValidBitrate = false;
+    }
+
+    // --- Resolution: height <= 1440p ---
+    if (video.width > 2560) {
+      this.isValidWidth = false;
+    }
+    if (video.height > 1440) {
+      this.isValidHeight = false;
+    }
+
+    // --- FPS: must be exactly 30 ---
+    if (video.fps !== 30) {
+      this.isValidFPS = false;
+    }
+
+    // --- Audio codec: ANY is allowed ---
+    // (no check needed)
+
+    // --- Sample rate: <= 96 kHz ---
+    if (audio.samplerate !== SampleRate.Unspecified && audio.samplerate > SampleRate.SR96000)  {
+      this.isValidSamplerate = false;
+    }
+
+    // --- Bit depth: <= 24-bit ---
+    if (audio.bitDepth !== BitDepth.Unspecified && audio.bitDepth > BitDepth.BD24)  {
+      this.isValidBitDepth = false;
+    }
+
+    if(audio.channels == 0){
+      this.isValidAChannels = false;
+    }
+
+    if (
+      this.isValidContainer == false ||
+      this.isValidVCodec == false ||
+      this.isValidBitrate == false ||
+      this.isValidWidth == false ||
+      this.isValidHeight == false ||
+      this.isValidFPS == false ||
+      this.isValidSamplerate == false ||
+      this.isValidBitDepth == false
+    ) {
+      this.isFailed = true;
+      this.trackURL = this.TRACK_REPO + '/ReDS.mp4';
+      return false;
+    }
+
+    return true;
+  }
+
+  isFailed = false;
+
+  toggleOffFailWarning() {
+    this.isFailed = false;
   }
 
   submitVideo(): void {
