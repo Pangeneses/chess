@@ -98,7 +98,6 @@
   flex-direction: row;
   padding: 0.15emem;
   gap: 0.15em;
-  z-index: 100;
 }
 
 .track-close-req {
@@ -114,12 +113,8 @@
 }
 
 .track-requirements {
-  position: static;
-  top: 50%;
-  height: 65%;
-  left: 50%;
-  width: 35%;
-  transform: translate(-50%, -50%);
+  flex: 1;
+  height: 100%;
   display: flex;
   flex-direction: column;
   font-size: 1.0em;
