@@ -37,7 +37,7 @@ export class ShowcaseComponent implements OnInit {
 
   CurrentUser: UserExtended | null = null;
 
-  richTextContent: string = 'Enter about information here.';
+  richTextContent: string = '';
 
   abannerFile: File | null = null;
   abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';

@@ -3,13 +3,13 @@
     <img src="{{ abannerURL }}" alt="Banner" />
   </div>
 
+  <textarea class="showcase-artist" placeholder="ARTIST">{{ artistName }}</textarea>
+
   <textarea
     class="showcase-about"
     placeholder="Write something about the artist…"
     (input)="autoSize($event)"
-  ></textarea>
-
-  <textarea class="showcase-about">{{ richTextContent }}</textarea>
+  >{{ richTextContent }}</textarea>
 
   <div class="showcase-confirm">
     <div class="showcase-confirm-accept" (click)="submitArtist()">
