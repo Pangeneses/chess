@@ -217,6 +217,17 @@ export class TrackComponent implements OnInit {
       this.isValidAChannels = false;
     }
 
+    console.log(
+      this.isValidContainer,
+      this.isValidVCodec,
+      this.isValidBitrate,
+      this.isValidWidth,
+      this.isValidHeight,
+      this.isValidFPS,
+      this.isValidSamplerate,
+      this.isValidBitDepth
+    )
+
     if (
       this.isValidContainer == false ||
       this.isValidVCodec == false ||
