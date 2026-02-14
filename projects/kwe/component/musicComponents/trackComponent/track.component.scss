@@ -87,6 +87,14 @@
   max-width: 100%;
 }
 
+.track-blur {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(10px);
+}
+
 .track-requirements-card {
   position: fixed;
   top: 50%;
@@ -101,16 +109,8 @@
   background-color: #544380;
 }
 
-.track-blur {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  backdrop-filter: blur(10px);
-}
-
 .track-close-req {
-  flex: 0 0 2.5em;
+  flex: 0 0 2.0em;
   height: 100%;
   display: flex;
   align-items: center;
@@ -119,11 +119,11 @@
 }
 
 .track-close-req img {
-  width: 95%;
+  width: 90%;
 }
 
 .track-requirements {
-  flex: 1 0 calc(100% - 2.5em);
+  flex: 1;
   height: 100%;
   padding: 5.0em;
   display: flex;
@@ -132,7 +132,7 @@
 }
 
 .track-requirements {
-  flex: 0 0 1.5em;
+  flex: 0 0 2.0em;
   font-size: 1.0em;
   align-items: center;
 }
