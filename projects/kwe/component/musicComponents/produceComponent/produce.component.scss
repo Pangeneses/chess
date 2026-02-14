@@ -139,21 +139,25 @@
   padding-left: 0.5em;
   display: flex;
   align-items: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;  
   background-color: whitesmoke;
+  overflow: hidden;
+  min-width: 0;
 }
 
-.produce-title:empty::before {
+.produce-title-text {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+  position: relative;
+}
+
+.produce-title-text:empty::before {
   content: attr(data-placeholder);
   color: #888;
   pointer-events: none;
-  position: absolute;
-  left: 0.5em;
-  top: 50%;
-  transform: translateY(-50%);
   white-space: nowrap;
 }
 
@@ -180,7 +184,7 @@
 .produce-credit-index-lbl,
 .produce-credit-title-lbl,
 .produce-credit-credit-lbl {
-  flex: 0 0 7.0em;
+  flex: 0 0 7em;
   display: flex;
   padding-left: 0.2em;
   align-items: center;
@@ -202,7 +206,6 @@
   padding-left: 0.2em;
   align-items: center;
   border: 1px solid black;
-
 }
 
 .produce-add-credit {
@@ -225,7 +228,7 @@
 }
 
 .produce-track {
-  flex: 0 1 7.0em;
+  flex: 0 1 7em;
   width: 100%;
   padding: 0.15em;
 }
