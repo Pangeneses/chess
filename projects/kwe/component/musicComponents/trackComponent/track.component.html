@@ -70,7 +70,7 @@
   </div>
 
   <div class="produce-video-container" (click)="onFileSelectTriggered()">
-    <video #videoPlayer class="produce-video" [src]="trackURL" controls>
+    <video #videoPlayer class="produce-video" [src]="trackURL" controls muted playsinline>
       Your browser does not support the video tag.
     </video>
     <input
@@ -78,8 +78,7 @@
       #fileInput
       (change)="onFileSelected($event)"
       accept=".mp4"
-      muted
-      playsinline
+      style="display: none"
     />
   </div>
 </div>
