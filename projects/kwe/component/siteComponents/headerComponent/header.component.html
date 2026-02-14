@@ -37,10 +37,17 @@
   </div>
 
   <div class="header-navigation-container">
-    <div class="header-navigation" (click)="onNavigate006()">
+    <div class="header-navigation" (click)="onNavigate007()">
       <img src="icons/shopping-cart.svg" alt="Cart" class="svg-red" />
       <p class="header-navigation-text">H.o.R.D.</p>
     </div>
+
+    @if (platform !== 'reds' && platform !== 'admin') {
+      <div class="header-navigation" (click)="onNavigate006()">
+        <img src="icons/stars.svg" alt="Artists" class="svg-red" />
+        <p class="header-navigation-text">Artists</p>
+      </div>
+    }
 
     @if (platform !== 'reds' && platform !== 'admin') {
       <div class="header-navigation" (click)="onNavigate005()">

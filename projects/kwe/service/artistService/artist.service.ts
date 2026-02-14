@@ -1,0 +1,185 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
+import { map, tap, catchError, switchMap } from 'rxjs/operators';
+
+import { environment } from '../../environments/environment';
+
+import { Filter } from '../../types/filterTypes/filter.types';
+import { Artist, ArtistExtended } from '../../types/artistType/artist.type';
+
+@Injectable({ providedIn: 'root' })
+export class ArtistService {
+  readonly endpoints = environment.endpoints;
+
+  private readonly STORAGE_KEY = 'artists_v1';
+
+  private artistsSubject = new BehaviorSubject<ArtistExtended[]>([]);
+  readonly artists$ = this.artistsSubject.asObservable();
+
+  private activeFilterKey = '';
+
+  constructor(private http: HttpClient) {
+    this.restore();
+  }
+
+  /* ---------- persistence ---------- */
+
+  private restore(): void {
+    try {
+      const raw = localStorage.getItem(this.STORAGE_KEY);
+      if (!raw) return;
+
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        this.artistsSubject.next(parsed.map(this.normalize));
+      }
+    } catch {
+      this.artistsSubject.next([]);
+    }
+  }
+
+  private persist(list: ArtistExtended[]): void {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
+  }
+
+  clearArtists(): void {
+    localStorage.removeItem(this.STORAGE_KEY);
+    this.artistsSubject.next([]);
+  }
+
+  getArtists(): ArtistExtended[] {
+    return this.artistsSubject.value;
+  }
+
+  /* ---------- normalization ---------- */
+
+  private normalize = (a: any): ArtistExtended => ({
+    ArtistID: a.ArtistID ?? '',
+    UserID: a.UserID ?? '',
+    Name: a.Name ?? '',
+    Avatar: a.Avatar ?? '',
+    About: a.About ?? '',
+    Location: a.Location ?? '',
+  });
+
+  /* ---------- filter reset ---------- */
+
+  resetForFilters(filterKey: string): void {
+    if (filterKey !== this.activeFilterKey) {
+      this.activeFilterKey = filterKey;
+      this.clearArtists();
+    }
+  }
+
+  /* ---------- merge + dedupe ---------- */
+
+  private merge(incoming: ArtistExtended[]): void {
+    const map = new Map<string, ArtistExtended>();
+
+    [...this.artistsSubject.value, ...incoming].forEach((a) => map.set(a.ArtistID, a));
+
+    const merged = [...map.values()].sort((a, b) => a.Name.localeCompare(b.Name));
+
+    this.persist(merged);
+    this.artistsSubject.next(merged);
+  }
+
+  /* ---------- chunk fetch ---------- */
+
+  fetchChunk(options: {
+    limit: number;
+    lastID?: string;
+    direction?: 'up' | 'down';
+    filter: Filter | undefined;
+  }): Observable<boolean> {
+    let params = new HttpParams().set('limit', options.limit.toString());
+
+    if (options.lastID) params = params.set('lastID', options.lastID);
+    if (options.direction) params = params.set('direction', options.direction);
+
+    // Optional: filter by user
+    if (options.filter?.FilterUserID) {
+      params = params.set('FilterUserID', options.filter.FilterUserID);
+    }
+
+    return this.http.get<any>(`${this.endpoints.cerberus.baseV1}/artists/chunk`, { params }).pipe(
+      map((res) => res.Artists),
+      map((arr) => arr.map(this.normalize)),
+      tap((list) => {
+        if (list.length) this.merge(list);
+      }),
+      map((list) => list.length > 0),
+      catchError(() => of(false)),
+    );
+  }
+
+  /* ---------- single ---------- */
+
+  getArtistByID(id: string): ArtistExtended | null {
+    const list = this.artistsSubject.value;
+    return list.find((a) => a.ArtistID === id) ?? null;
+  }
+  
+  /* ---------- create / update artist ---------- */
+
+  saveArtist(artist: Artist, avatarFile: File): boolean {
+    if (!this.isValid(artist)) return false;
+
+    if (!avatarFile) {
+      alert('Avatar is required.');
+      return false;
+    }
+
+    const payload: Artist = { ...artist };
+
+    const maxSize = 4 * 1024 * 1024;
+    if (avatarFile.size > maxSize) {
+      alert('Avatar file size is too large! Max size is 4MB.');
+      return false;
+    }
+
+    const formData = new FormData();
+    formData.append('file', avatarFile);
+
+    this.http
+      .post<any>(`${this.endpoints.cerberus.data}/avatar`, formData)
+      .pipe(
+        switchMap((res: any) => {
+          payload.Avatar = res.file.filename;
+
+          return this.http.post<any>(`${this.endpoints.cerberus.baseV1}/artists`, payload);
+        }),
+        catchError((err) => {
+          console.error('Avatar upload failed:', err);
+          alert('Failed to upload avatar. Please try again.');
+          return throwError(() => err);
+        }),
+      )
+      .subscribe({
+        next: () => {
+          console.log('Artist saved successfully');
+        },
+        error: (err) => {
+          console.error('Save artist failed:', err);
+
+          if (payload.Avatar) {
+            this.http.delete(`${this.endpoints.cerberus.data}/avatar/${payload.Avatar}`).subscribe({
+              next: () => console.log('Rolled back avatar:', payload.Avatar),
+              error: (delErr) => console.error('Failed to delete orphaned avatar:', delErr),
+            });
+          }
+
+          alert('Failed to save artist. Please try again.');
+        },
+      });
+
+    return true;
+  }
+
+  private isValid(artist: Artist | ArtistExtended): boolean {
+    if (!artist.UserID) return false;
+    if (!artist.Name || !artist.Location) return false;
+    return true;
+  }
+}

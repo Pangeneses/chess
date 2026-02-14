@@ -11,7 +11,7 @@ import {
 
 import { AvatarService } from '../avatarService/avatar.service';
 import { environment } from '../../environments/environment';
-import { User, UserExtended } from '@kwe/types/userTypes/user.types';
+import { User, UserExtended } from '../../types/userTypes/user.types';
 
 @Injectable({
   providedIn: 'root',

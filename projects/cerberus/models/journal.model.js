@@ -16,7 +16,7 @@ const JournalDescSchema = new Schema({
       validator: function (v) {
         return /^[a-zA-Z0-9.,-;?!' ]+$/.test(v);
       },
-      message: props => `Journal description include special characters.`
+      message: props => `Journal description includes special characters.`
     }
   },
   JournalBanner: {

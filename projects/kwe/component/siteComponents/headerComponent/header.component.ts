@@ -81,6 +81,10 @@ export class HeaderComponent implements OnInit {
   }
 
   onNavigate006(): void {
+    this.router.navigate(['/artists']);
+  }
+
+  onNavigate007(): void {
     if (this.platformService.platform === 'reds') {
       window.location.href = 'https://houseofreddragon.com';
     } else if (this.platformService.platform === 'admin') {
