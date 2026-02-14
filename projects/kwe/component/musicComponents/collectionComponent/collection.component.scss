@@ -85,6 +85,8 @@
   font-size: 1.5em;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
   border-bottom: 1px solid black;
 }
 
