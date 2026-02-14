@@ -48,7 +48,9 @@
     </div>
 
     <div class="produce-content">
-      <div class="produce-title" contenteditable="true" placeholder="ALBUM TITLE">{{ albumTitle }}</div>
+      <div class="produce-title" contenteditable="true" data-placeholder="ALBUM TITLE">
+        <div class="produce-title-text">{{ albumTitle }}</div>
+      </div>
 
       <div class="produce-credits">
         @for (credit of credits; track trackCreditsFN($index, credit)) {
