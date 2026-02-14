@@ -23,7 +23,7 @@ import { environment } from '../../../environments/environment';
 })
 export class ArtistComponent implements OnInit {
 
-  readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
+  readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
   CurrentArtist: any | null = null;
 
