@@ -5,8 +5,8 @@
 
   <div class="artists-list-card">
     @if (platform == 'admin' || platform == 'baphomet') {
-      <div class="artists-list-new" [routerLink]="['/compose']" routerLinkActive="active">
-        <img src="/icons/file-plus.svg" alt="New Artist" />
+      <div class="artists-list-new" [routerLink]="['/showcase']" routerLinkActive="active">
+        <img src="/icons/stars.svg" alt="New Artist" />
       </div>
     } @else {
       <div class="artists-list-new"></div>
