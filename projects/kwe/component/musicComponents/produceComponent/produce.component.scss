@@ -135,9 +135,7 @@
 .produce-title {
   flex: 0 0 2.2em;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  padding: 0.35em;
   background-color: whitesmoke;
 }
 
@@ -151,6 +149,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
+  border: none;
+  background-color: transparent;
 }
 
 .produce-credits {
