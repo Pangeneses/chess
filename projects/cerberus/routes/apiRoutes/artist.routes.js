@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 // const authorize = require('../middleware/authorize.middleware')
-const artistController = require('../../controllers/artists.controller');
+const artistController = require('../../controllers/artist.controller');
 
 // Post artist
 router.post('/', artistsController.updateArtist);

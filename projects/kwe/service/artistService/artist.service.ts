@@ -58,7 +58,7 @@ export class ArtistService {
     ArtistID: a.ArtistID ?? '',
     UserID: a.UserID ?? '',
     Name: a.Name ?? '',
-    Avatar: a.Avatar ?? '',
+    ABanner: a.ABanner ?? '',
     About: a.About ?? '',
     Location: a.Location ?? '',
   });
@@ -103,7 +103,7 @@ export class ArtistService {
       params = params.set('FilterUserID', options.filter.FilterUserID);
     }
 
-    return this.http.get<any>(`${this.endpoints.cerberus.baseV1}/artists/chunk`, { params }).pipe(
+    return this.http.get<any>(`${this.endpoints.cerberus.baseV1}/artist/chunk`, { params }).pipe(
       map((res) => res.Artists),
       map((arr) => arr.map(this.normalize)),
       tap((list) => {
@@ -120,39 +120,39 @@ export class ArtistService {
     const list = this.artistsSubject.value;
     return list.find((a) => a.ArtistID === id) ?? null;
   }
-  
+
   /* ---------- create / update artist ---------- */
 
-  saveArtist(artist: Artist, avatarFile: File): boolean {
+  saveArtist(artist: Artist, abannerFile: File): boolean {
     if (!this.isValid(artist)) return false;
 
-    if (!avatarFile) {
-      alert('Avatar is required.');
+    if (!abannerFile) {
+      alert('ABanner is required.');
       return false;
     }
 
     const payload: Artist = { ...artist };
 
     const maxSize = 4 * 1024 * 1024;
-    if (avatarFile.size > maxSize) {
-      alert('Avatar file size is too large! Max size is 4MB.');
+    if (abannerFile.size > maxSize) {
+      alert('ABanner file size is too large! Max size is 4MB.');
       return false;
     }
 
     const formData = new FormData();
-    formData.append('file', avatarFile);
+    formData.append('file', abannerFile);
 
     this.http
-      .post<any>(`${this.endpoints.cerberus.data}/avatar`, formData)
+      .post<any>(`${this.endpoints.cerberus.data}/abanner`, formData)
       .pipe(
         switchMap((res: any) => {
-          payload.Avatar = res.file.filename;
+          payload.ABanner = res.file.filename;
 
-          return this.http.post<any>(`${this.endpoints.cerberus.baseV1}/artists`, payload);
+          return this.http.post<any>(`${this.endpoints.cerberus.baseV1}/artist`, payload);
         }),
         catchError((err) => {
-          console.error('Avatar upload failed:', err);
-          alert('Failed to upload avatar. Please try again.');
+          console.error('ABanner upload failed:', err);
+          alert('Failed to upload abanner. Please try again.');
           return throwError(() => err);
         }),
       )
@@ -163,10 +163,10 @@ export class ArtistService {
         error: (err) => {
           console.error('Save artist failed:', err);
 
-          if (payload.Avatar) {
-            this.http.delete(`${this.endpoints.cerberus.data}/avatar/${payload.Avatar}`).subscribe({
-              next: () => console.log('Rolled back avatar:', payload.Avatar),
-              error: (delErr) => console.error('Failed to delete orphaned avatar:', delErr),
+          if (payload.ABanner) {
+            this.http.delete(`${this.endpoints.cerberus.data}/abanner/${payload.ABanner}`).subscribe({
+              next: () => console.log('Rolled back abanner:', payload.ABanner),
+              error: (delErr) => console.error('Failed to delete orphaned abanner:', delErr),
             });
           }
 

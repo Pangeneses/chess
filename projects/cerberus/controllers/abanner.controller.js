@@ -1,22 +1,22 @@
 const fs = require('fs/promises');
 const path = require('path');
 
-const AVATAR_URI = process.env.AVATAR_URI + 'avatar/';
+const ABANNER_URI = process.env.ABANNER_URI + 'abanner/';
 
-if (!AVATAR_URI) {
-  throw new Error('AVATAR_URI is not defined in environment variables');
+if (!ABANNER_URI) {
+  throw new Error('ABANNER_URI is not defined in environment variables');
 }
 
-const AVATAR_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i;
+const ABANNER_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i;
 
 /* =========================================================
    UPLOAD IMAGE
    ========================================================= */
-const uploadAvatar = async (req, res) => {
+const uploadABanner = async (req, res) => {
   if (!req.file) {
     return res.status(400).json({
       success: false,
-      message: 'Avatar not uploaded'
+      message: 'ABanner not uploaded'
     });
   }
 
@@ -29,37 +29,37 @@ const uploadAvatar = async (req, res) => {
 
   return res.status(201).json({
     success: true,
-    message: 'Avatar uploaded successfully',
+    message: 'ABanner uploaded successfully',
     file: fileInfo
   });
 };
 
 /* =========================================================
-   DELETE AVATAR
+   DELETE ABANNER
    ========================================================= */
-const deleteAvatar = async (req, res) => {
+const deleteABanner = async (req, res) => {
   const safeFilename = path.basename(req.params.filename || '');
 
-  if (!AVATAR_REGEX.test(safeFilename)) {
+  if (!ABANNER_REGEX.test(safeFilename)) {
     return res.status(400).json({
       success: false,
       message: 'Invalid filename'
     });
   }
 
-  const filePath = path.join(AVATAR_URI, safeFilename);
+  const filePath = path.join(ABANNER_URI, safeFilename);
 
   try {
     await fs.unlink(filePath);
     return res.json({
       success: true,
-      message: 'Avatar deleted successfully'
+      message: 'ABanner deleted successfully'
     });
   } catch (err) {
     if (err.code === 'ENOENT') {
       return res.status(404).json({
         success: false,
-        message: 'Avatar not found'
+        message: 'ABanner not found'
       });
     }
 
@@ -72,6 +72,6 @@ const deleteAvatar = async (req, res) => {
 };
 
 module.exports = {
-  uploadAvatar,
-  deleteAvatar
+  uploadABanner,
+  deleteABanner
 };

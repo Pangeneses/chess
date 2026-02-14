@@ -1,7 +1,7 @@
 export interface Artist {
   UserID: string;
   Name: string;
-  Avatar: string;
+  ABanner: string;
   About: string;
   Location: string;  
 }

@@ -27,6 +27,11 @@ import { CollectionComponent } from '@kwe/component/musicComponents/collectionCo
 import { ProduceComponent } from '@kwe/component/musicComponents/produceComponent/produce.component';
 import { AlbumComponent } from '@kwe/component/musicComponents/albumComponent/album.component';
 
+/************ ARTISTS **************/
+import { ArtistsComponent } from '@kwe/component/artistComponents/artistsComponent/artists.component';
+import { ShowcaseComponent } from '@kwe/component/artistComponents/showcaseComponent/showcase.component';
+import { ArtistComponent } from '@kwe/component/artistComponents/artistComponent/artist.component';
+
 /************ SHOP **************/
 import { VendorsComponent } from '@kwe/component/shopComponents/vendorsComponent/vendors.component';
 import { SellComponent } from '@kwe/component/shopComponents/sellComponent/sell.component';
@@ -37,21 +42,24 @@ import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
   { path: 'forum', component: ForumComponent },
-  { path: 'thread', component: ThreadComponent },
   { path: 'engage', component: EngageComponent },
+  { path: 'thread', component: ThreadComponent },
   { path: 'repository', component: RepositoryComponent },
-  { path: 'article', component: ArticleComponent },
   { path: 'compose', component: ComposeComponent },
+  { path: 'article', component: ArticleComponent },
   { path: 'movies', component: MoviesComponent },
-  { path: 'video', component: VideoComponent },
   { path: 'record', component: RecordComponent },
+  { path: 'video', component: VideoComponent },
   { path: 'broadcasts', component: BroadcastsComponent },
   { path: 'broadcast', component: BroadcastComponent },
   { path: 'stream', component: StreamComponent },
-  { path: 'vendors', component: VendorsComponent },
   { path: 'collection', component: CollectionComponent },
   { path: 'produce', component: ProduceComponent },
   { path: 'album', component: AlbumComponent },
+  { path: 'artists', component: ArtistsComponent },
+  { path: 'showcase', component: ShowcaseComponent },
+  { path: 'artist', component: ArtistComponent },
+  { path: 'vendors', component: VendorsComponent },
   { path: 'sell', component: SellComponent },
   { path: 'shop', component: ShopComponent },
   { path: '**', redirectTo: '' }

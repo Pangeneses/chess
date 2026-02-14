@@ -48,7 +48,6 @@ export class EngageComponent implements OnInit {
 
   ngOnInit(): void {
     this.userService.currentUser$.subscribe((user) => {
-
       this.CurrentUser = user;
 
       if (this.CurrentUser === null) {
@@ -143,9 +142,10 @@ export class EngageComponent implements OnInit {
       return;
     }
 
-    if (this.categoryFilter.category === CategoryEnum.Unspecified || 
-    this.categoryFilter.subcategory === UnspecifiedEnum.Unspecified)
-    {
+    if (
+      this.categoryFilter.category === CategoryEnum.Unspecified ||
+      this.categoryFilter.subcategory === UnspecifiedEnum.Unspecified
+    ) {
       alert('Cannot submit thread: required catagory selection.');
       return;
     }

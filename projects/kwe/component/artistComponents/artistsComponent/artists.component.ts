@@ -15,7 +15,7 @@ import { ArtistExtended } from '../../../types/artistType/artist.type';
 import { Filter } from '../../../types/filterTypes/filter.types';
 
 @Component({
-  selector: 'app-component-repository',
+  selector: 'app-component-artists',
   imports: [
     CommonModule,
     HeaderComponent,
@@ -24,11 +24,11 @@ import { Filter } from '../../../types/filterTypes/filter.types';
     RouterLink,
     RouterLinkActive,
   ],
-  templateUrl: './repository.component.html',
-  styleUrl: './repository.component.scss',
+  templateUrl: './artists.component.html',
+  styleUrl: './artists.component.scss',
 })
-export class RepositoryComponent implements OnInit {
-  readonly AVATAR_REPO = environment.endpoints.cerberus.public + '/avatar';
+export class ArtistsComponent implements OnInit {
+  readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
   artistChunk: ArtistExtended[] = [];
 

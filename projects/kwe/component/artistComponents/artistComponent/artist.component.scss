@@ -1,0 +1,174 @@
+.artist-container {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.artist-header {
+  position: absolute;
+  top: 0%;
+  height: 30%;
+  left: 0%;
+  width: 100%;
+}
+
+.artist-card {
+  position: absolute;
+  top: 30%;
+  height: 62%;
+  left: 10%;
+  width: 80%;
+  background-color: #544380;
+  border: 3px solid #544380;
+}
+
+.artist-close {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 2%;
+  padding: 0.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+}
+
+.artist-close img {
+  width: 95%;
+}
+
+.artist-journal-info {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 2%;
+  width: 25%;
+}
+
+.artist-detail-split {
+  position: relative;
+  inset: 0;
+  height: 50%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+}
+
+.artist-image {
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.artist-details {
+  position: absolute;
+  top: 0;
+  height: calc(100% - 7.2em);
+  width: 100%;
+  padding-left: 0.35em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-size: 1em;
+  line-height: 1.2em;
+  text-wrap: wrap;
+  overflow-y: scroll;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.artist-category {
+  position: absolute;
+  bottom: 4.8em;
+  height: 2.4em;
+  width: 100%;
+  font-size: 1em;
+  padding: 0.35em;
+  display: flex;
+  align-items: center;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.artist-subcategory {
+  position: absolute;
+  bottom: 2.4em;
+  height: 2.4em;
+  width: 100%;
+  font-size: 1em;
+  padding: 0.35em;
+  display: flex;
+  align-items: center;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.artist-hashtags {
+  position: absolute;
+  bottom: 0em;
+  height: 2.4em;
+  width: 100%;
+  font-size: 1em;
+  padding: 0.35em;
+  display: flex;
+  align-items: center;
+  background-color: whitesmoke;
+  border: 2px solid #544380;
+}
+
+.artist-content {
+  position: absolute;
+  top: 0;
+  left: 27%;
+  width: 73%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 0.2em;
+  border: 2px solid #544380;
+}
+
+.artist-title {
+  flex: 0 0 10%;
+  font-size: 1.4em;
+  padding: 0.2em;
+  background-color: whitesmoke;
+}
+
+.artist-text-container {
+  flex: 0 1 auto;
+  overflow-y: scroll;
+  padding: 0.35em;
+  background-color: whitesmoke;
+  scrollbar-color: #544380 whitesmoke;
+}
+
+::ng-deep .artist-text-container p {
+  display: block;
+  flex: 0 0 auto;
+  min-height: auto;
+  height: auto;
+  margin: 0.4em 0;
+  padding: 0.2em;
+  line-height: 1.4;
+}
+
+.artist-footer {
+  position: absolute;
+  bottom: 0%;
+  height: 5%;
+  left: 0%;
+  width: 100%;
+}

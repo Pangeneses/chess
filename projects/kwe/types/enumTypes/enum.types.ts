@@ -18,6 +18,7 @@ export enum CategoryEnum {
   Arts = 'Arts',
   Music = 'Music',
   Entertainment = 'Entertainment',
+  Artist = 'Artist',
   Shop = 'Shop',
   ReDS = 'Red Dragon Society',
   HoRD = 'House of Red Dragon',
@@ -147,6 +148,10 @@ export enum EntertainmentEnum {
   Gaming = 'Gaming',
   Sports = 'Sports',
   Cooking = 'Cooking',
+}
+
+export enum ArtistEnum {
+  Unspecified = 'Unspecified',
 }
 
 export enum ShopEnum {

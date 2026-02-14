@@ -1,64 +1,64 @@
-<div class="repository-container">
-  <app-component-header class="repository-header"></app-component-header>
+<div class="artists-container">
+  <app-component-header class="artists-header"></app-component-header>
 
-  <app-component-filter class="repository-filter" (filtersChanged)="onFiltersChanged($event)" />
+  <app-component-filter class="artists-filter" (filtersChanged)="onFiltersChanged($event)" />
 
-  <div class="repository-list-card">
+  <div class="artists-list-card">
     @if (platform == 'admin' || platform == 'baphomet') {
-      <div class="repository-list-new" [routerLink]="['/compose']" routerLinkActive="active">
-        <img src="/icons/file-plus.svg" alt="New Article" />
+      <div class="artists-list-new" [routerLink]="['/compose']" routerLinkActive="active">
+        <img src="/icons/file-plus.svg" alt="New Artist" />
       </div>
     } @else {
-      <div class="repository-list-new"></div>
+      <div class="artists-list-new"></div>
     }
 
-    <div class="repository-listed">
-      @for (article of articleChunk; track articleTrackFN($index, article)) {
-        <div class="repository-article-card" (click)="readArticle(article.ArticleID)">
-          <div class="article-content">
-            <div class="article-title" [innerHTML]="article.ArticleTitle"></div>
+    <div class="artists-listed">
+      @for (artist of artistChunk; track artistTrackFN($index, artist)) {
+        <div class="artists-artist-card" (click)="readArtist(artist.ArtistID)">
+          <div class="artist-content">
+            <div class="artist-title" [innerHTML]="artist.ArtistTitle"></div>
 
-            <div class="article-body" [innerHTML]="article.ArticleBody"></div>
+            <div class="artist-body" [innerHTML]="artist.ArtistBody"></div>
 
-            <div class="article-footer">
-              <div class="article-author">
-                {{ article.ArticleUsername }}
+            <div class="artist-footer">
+              <div class="artist-author">
+                {{ artist.ArtistUsername }}
               </div>
-              <div class="article-date">
-                {{ article.ArticleDate.slice(0, 10) }}
+              <div class="artist-date">
+                {{ artist.ArtistDate.slice(0, 10) }}
               </div>
-              <div class="article-category">
-                {{ article.ArticleCategory }}
+              <div class="artist-category">
+                {{ artist.ArtistCategory }}
               </div>
             </div>
 
-            <div class="article-hashtags">
-              {{ article.ArticleHashtags.join(' ') }}
+            <div class="artist-hashtags">
+              {{ artist.ArtistHashtags.join(' ') }}
             </div>
           </div>
 
-          <div class="article-image">
-            @if (article.ArticleJournalBanner) {
+          <div class="artist-image">
+            @if (artist.ABanner) {
               <img
-                src="{{ JBANNER_REPO }}/{{ article?.ArticleJournalBanner }}"
-                alt="Article Image"
+                src="{{ ABANNER_REPO }}/{{ artist?.ABanner }}"
+                alt="Artist Image"
               />
             }
-            @if (!article.ArticleJournalBanner) {
+            @if (!artist.ABanner) {
               <img
-                src="{{ JBANNER_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
-                alt="Article Image"
+                src="{{ ABANNER_REPO }}/25f13215-abe6-499b-8507-4b38b0b8ca11.webp'"
+                alt="Artist Image"
               />
             }
           </div>
         </div>
       } @empty {
-        <div class="article-card">
-          <div class="article-title">No article found.</div>
+        <div class="artist-card">
+          <div class="artist-title">No artist found.</div>
         </div>
       }
     </div>
   </div>
 
-  <app-component-footer class="repository-footer"></app-component-footer>
+  <app-component-footer class="artists-footer"></app-component-footer>
 </div>
