@@ -135,7 +135,6 @@
 .produce-title {
   flex: 0 0 2.2em;
   width: 100%;
-  max-width: 100%;
   font-size: 1.5em;
   padding-left: 0.5em;
   display: flex;
@@ -147,7 +146,6 @@
   background-color: whitesmoke;
 }
 
-
 .produce-title:empty::before {
   content: attr(data-placeholder);
   color: #888;
@@ -157,11 +155,6 @@
   top: 50%;
   transform: translateY(-50%);
   white-space: nowrap;
-}
-
-
-.produce-title::placeholder {
-  font-size: 1.2em;
 }
 
 .produce-credits {
