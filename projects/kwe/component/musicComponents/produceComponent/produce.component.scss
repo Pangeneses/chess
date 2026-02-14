@@ -135,30 +135,20 @@
 .produce-title {
   flex: 0 0 2.2em;
   width: 100%;
-  font-size: 1.5em;
-  padding-left: 0.5em;
   display: flex;
   align-items: center;
   background-color: whitesmoke;
-  overflow: hidden;
-  min-width: 0;
 }
 
 .produce-title-text {
-  display: block;
-  white-space: nowrap;
+  flex: 0 0 1.5em;
+  width: 100%;
+  font-size: 1.5em;
+  padding-left: 0.5em;
   overflow: hidden;
   text-overflow: ellipsis;
-  min-width: 0;
-  flex: 1;
-  position: relative;
-}
-
-.produce-title-text:empty::before {
-  content: attr(data-placeholder);
-  color: #888;
-  pointer-events: none;
   white-space: nowrap;
+  min-width: 0;
 }
 
 .produce-credits {
