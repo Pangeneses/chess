@@ -230,6 +230,8 @@ export class ProduceComponent implements OnInit {
   onBlur(event: Event) {
     const el = event.target as HTMLTextAreaElement;
 
+    console.log('in');
+
     el.scrollTop = 0;
     el.scrollLeft = 0;
 
