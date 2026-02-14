@@ -239,7 +239,8 @@ export class TrackComponent implements OnInit {
       this.isValidHeight == false ||
       this.isValidFPS == false ||
       this.isValidSamplerate == false ||
-      this.isValidBitDepth == false
+      this.isValidBitDepth == false ||
+      this.isValidAChannels == false
     ) {
       this.isFailed = true;
       this.trackURL = this.TRACK_REPO + '/ReDS.mp4';
