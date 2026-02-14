@@ -1,29 +1,28 @@
 <div class="showcase-container">
-
-  <div class="showcase-card">
-    <div class="showcase-confirm">
-      <div class="showcase-confirm-accept" (click)="submitArtist()">
-        <img src="/icons/save.svg" alt="Save" />
-      </div>
-
-      <div class="showcase-confirm-reject" [routerLink]="['/artists']" routerLinkActive="active">
-        <img src="/icons/x.svg" alt="X" />
-      </div>
-    </div>
-
-    <div class="showcase-content">
-      <textarea
-        class="showcase-artist"
-        placeholder="ARTIST"
-        [(ngModel)]="artistName"
-      ></textarea>
-
-      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
-      </app-component-document>
-
-      
-
-    </div>
+  <div class="showcase-abanner">
+    <img src="{{ abannerURL }}" alt="Banner" />
   </div>
 
+  <textarea class="showcase-artist" placeholder="ARTIST">{{ artistName }}</textarea>
+
+  @if (aboutActive) {
+    <app-component-document
+      class="showcase-about-editor"
+      [html]="richTextContent"
+      (htmlChange)="richTextContent = $event"
+    >
+    </app-component-document>
+  } @else {
+    <textarea class="showcase-about">{{ richTextContent }}</textarea>
+  }
+
+  <div class="showcase-confirm">
+    <div class="showcase-confirm-accept" (click)="submitArtist()">
+      <img src="/icons/save.svg" alt="Save" />
+    </div>
+
+    <div class="showcase-confirm-reject" [routerLink]="['/artists']" routerLinkActive="active">
+      <img src="/icons/x.svg" alt="X" />
+    </div>
+  </div>
 </div>

@@ -37,7 +37,7 @@ export class ShowcaseComponent implements OnInit {
 
   CurrentUser: UserExtended | null = null;
 
-  richTextContent: string = '';
+  richTextContent: string = 'Enter about information here.';
 
   abannerFile: File | null = null;
   abannerURL = environment.endpoints.cerberus.public + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
@@ -69,6 +69,16 @@ export class ShowcaseComponent implements OnInit {
   artistName: string = '';
 
   today = new Date();
+
+  aboutActive = false;
+
+  onAboutEnter() {
+    this.aboutActive = true;
+  }
+
+  onAboutExit() {
+    this.aboutActive = false;
+  }
 
   submitArtist(): void {
     if (!this.artistName || !this.richTextContent) {
