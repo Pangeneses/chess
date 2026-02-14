@@ -26,6 +26,33 @@
   justify-content: center;
 }
 
+.showcase-artist {
+  position: absolute;
+  top: 45%;
+  height: 3em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 100%;
+  
+  font-size: 3em;
+  line-height: 1.1em;
+
+  text-align: center;     
+  resize: none;
+  background: transparent;
+  outline: none;
+  border: none;
+  color: red;
+}
+
+
+.showcase-artist::placeholder {
+  font-size: inherit; 
+  line-height: inherit;
+  color: red;
+}
+
 .showcase-about {
   position: absolute;
   top: 65%;
@@ -54,28 +81,6 @@
   text-align: center;
   color: red;
   opacity: 0.5;
-}
-
-.showcase-about {
-  position: absolute;
-  top: 65%;
-  height: 8.0em;
-  left: 35%;
-  width: 30%;
-  resize: none;
-  background-color: transparent;
-  outline: none;
-  box-shadow: none;
-  border: none;
-  color: red;
-}
-
-.showcase-about-editor {
-  position: absolute;
-  top: 65%;
-  height: 8.0em;
-  left: 35%;
-  width: 30%;
 }
 
 .showcase-confirm {
