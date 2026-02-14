@@ -10,10 +10,11 @@
       class="showcase-about-editor"
       [html]="richTextContent"
       (htmlChange)="richTextContent = $event"
+      (blur)="onAboutExit()"
     >
     </app-component-document>
   } @else {
-    <textarea class="showcase-about">{{ richTextContent }}</textarea>
+    <textarea class="showcase-about" (enter)="onAboutEnter()">{{ richTextContent }}</textarea>
   }
 
   <div class="showcase-confirm">
