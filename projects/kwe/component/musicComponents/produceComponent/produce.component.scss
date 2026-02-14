@@ -152,6 +152,12 @@
   background-color: transparent;
 }
 
+
+
+.produce-title-text::placeholder {
+  font-size: 1.5em;
+}
+
 .produce-credits {
   flex: 0 0 calc(50% - 13% - 0.5em);
   width: 100%;
