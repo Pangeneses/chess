@@ -148,6 +148,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
+  margin: 0;
+  padding: 0;
   border: none;
   background-color: transparent;
 }
@@ -156,6 +158,8 @@
 
 .produce-title-text::placeholder {
   font-size: 1.5em;
+  margin: 0;
+  padding: 0;
 }
 
 .produce-credits {
