@@ -133,13 +133,13 @@
 }
 
 .produce-title {
-  flex: 0 0 8%;
+  flex: 0 0 4.0em;
   width: 100%;
-  font-size: 1.2em;
-  padding: 0.2em;
-  padding-left: 0.45em;
+  font-size: 1.5em;
+  padding-left: 0.5em;
   resize: none;
   display: flex;
+  flex-direction: row;
   align-items: center;
   background-color: whitesmoke;
 }
