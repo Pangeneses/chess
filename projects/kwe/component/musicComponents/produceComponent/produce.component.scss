@@ -137,11 +137,17 @@
   width: 100%;
   font-size: 1.5em;
   padding-left: 0.5em;
-  align-items: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;   
   background-color: whitesmoke;
+}
+
+.produce-title-text {
+  white-space: nowrap;       
+  overflow: hidden;          
+  text-overflow: ellipsis;   
+  flex: 1 1 auto;            
+  min-width: 0;      
 }
 
 .produce-title::placeholder {
