@@ -16,24 +16,14 @@
       @for (artist of artistChunk; track artistTrackFN($index, artist)) {
         <div class="artists-artist-card" (click)="readArtist(artist.ArtistID)">
           <div class="artist-content">
-            <div class="artist-title" [innerHTML]="artist.ArtistTitle"></div>
+            <div class="artist-title" [innerHTML]=""></div>
 
-            <div class="artist-body" [innerHTML]="artist.ArtistBody"></div>
+            <div class="artist-body" [innerHTML]=""></div>
 
             <div class="artist-footer">
               <div class="artist-author">
-                {{ artist.ArtistUsername }}
+                {{ artist.Name }}
               </div>
-              <div class="artist-date">
-                {{ artist.ArtistDate.slice(0, 10) }}
-              </div>
-              <div class="artist-category">
-                {{ artist.ArtistCategory }}
-              </div>
-            </div>
-
-            <div class="artist-hashtags">
-              {{ artist.ArtistHashtags.join(' ') }}
             </div>
           </div>
 
