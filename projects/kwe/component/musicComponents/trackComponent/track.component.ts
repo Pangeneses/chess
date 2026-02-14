@@ -100,8 +100,6 @@ export class TrackComponent implements OnInit {
     }
 
     this.track = { ...this.track, TrackNumber: this.trackID, TrackTitle: '' };
-
-    this.videoPlayer.nativeElement.muted = false;
   }
 
   today = new Date();
