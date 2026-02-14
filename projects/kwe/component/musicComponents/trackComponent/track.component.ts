@@ -213,6 +213,9 @@ export class TrackComponent implements OnInit {
       this.isValidBitDepth = false;
     }
 
+    console.log(audio.channels);
+    console.log(audio.channels == 0);
+
     if(audio.channels == 0){
       this.isValidAChannels = false;
     }
