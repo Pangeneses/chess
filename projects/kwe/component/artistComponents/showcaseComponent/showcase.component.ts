@@ -70,14 +70,13 @@ export class ShowcaseComponent implements OnInit {
 
   today = new Date();
 
-  aboutActive = false;
+  autoSize(event: Event): void {
+    const el = event.target as HTMLTextAreaElement;
+    const maxHeight = window.innerHeight * 0.25;
 
-  onAboutEnter() {
-    this.aboutActive = true;
-  }
-
-  onAboutExit() {
-    this.aboutActive = false;
+    el.style.height = 'auto';
+    const newHeight = Math.min(el.scrollHeight, maxHeight);
+    el.style.height = `${newHeight}px`;
   }
 
   submitArtist(): void {

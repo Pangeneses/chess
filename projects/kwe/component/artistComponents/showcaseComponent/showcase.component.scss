@@ -21,33 +21,39 @@
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.showcase-artist {
+.showcase-about {
   position: absolute;
-  top: 45%;
-  height: 3em;
+  top: 65%;
   left: 50%;
   transform: translateX(-50%);
-  width: 100%;
-  max-width: 100%;
-  
-  font-size: 3em;
-  line-height: 1.1em;
 
-  text-align: center;     
+  width: 35vw;          
+  max-height: 25vh;     
+  min-height: 2.5em;
+
+  font-size: 1.2em;
+  line-height: 1.4em;
+  text-align: center;
+
   resize: none;
+  overflow: hidden;
   background: transparent;
-  outline: none;
   border: none;
+  outline: none;
   color: red;
 }
 
-
-.showcase-artist::placeholder {
-  font-size: inherit; 
+.showcase-about::placeholder {
+  font-size: inherit;
   line-height: inherit;
+  text-align: center;
   color: red;
+  opacity: 0.5;
 }
 
 .showcase-about {

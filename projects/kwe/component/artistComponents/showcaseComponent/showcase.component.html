@@ -3,19 +3,13 @@
     <img src="{{ abannerURL }}" alt="Banner" />
   </div>
 
-  <textarea class="showcase-artist" placeholder="ARTIST">{{ artistName }}</textarea>
+  <textarea
+    class="showcase-about"
+    placeholder="Write something about the artist…"
+    (input)="autoSize($event)"
+  ></textarea>
 
-  @if (aboutActive) {
-    <app-component-document
-      class="showcase-about-editor"
-      [html]="richTextContent"
-      (htmlChange)="richTextContent = $event"
-      (blur)="onAboutExit()"
-    >
-    </app-component-document>
-  } @else {
-    <textarea class="showcase-about" (click)="onAboutEnter()">{{ richTextContent }}</textarea>
-  }
+  <textarea class="showcase-about">{{ richTextContent }}</textarea>
 
   <div class="showcase-confirm">
     <div class="showcase-confirm-accept" (click)="submitArtist()">
