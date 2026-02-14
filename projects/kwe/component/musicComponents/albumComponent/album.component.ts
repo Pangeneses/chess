@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { interval, Subscription } from 'rxjs';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FilterComponent } from '../../utilityComponents/filterComponent/filter.component';
@@ -22,8 +21,6 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
     HeaderComponent,
     FilterComponent,
     FooterComponent,
-    RouterLink,
-    RouterLinkActive,
   ],
   templateUrl: './album.component.html',
   styleUrl: './album.component.scss',

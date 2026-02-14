@@ -20,15 +20,6 @@ import {
   CategoryEnum,
   UnspecifiedEnum,
 } from '../../../types/enumTypes/enum.types';
-import {
-  VideoCodecEnum,
-  BitRate,
-  AudioCodecEnum,
-  SampleRate,
-  BitDepth,
-  ContainerEnum,
-} from '../../../types/mediaTypes/media.types';
-import { TrackExtended } from '../../../types/trackTypes/track.types';
 
 @Component({
   selector: 'app-component-produce',
