@@ -63,9 +63,7 @@
 }
 
 .artists-artist-card {
-  flex: 1 0 auto;
-  max-height: 11em;
-  overflow: hidden;
+  flex: 0 0 11.0em;
   display: flex;
   flex-direction: row;
 }
@@ -89,7 +87,7 @@
 }
 
 .artist-about {
-  flex: 0 1 5.6em;
+  flex: 1;
   font-size: 0.8em;
   line-height: 1.4em;
   overflow-y: hidden;
