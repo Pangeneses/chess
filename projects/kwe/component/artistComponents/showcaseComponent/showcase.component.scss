@@ -82,6 +82,33 @@
   color: red;
 }
 
+.showcase-location {
+  position: absolute;
+  top: 55%;
+  height: 3em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 100%;
+  
+  font-size: 3em;
+  line-height: 1.1em;
+
+  text-align: center;     
+  resize: none;
+  background: transparent;
+  outline: none;
+  border: none;
+  color: red;
+}
+
+
+.showcase-location::placeholder {
+  font-size: inherit; 
+  line-height: inherit;
+  color: red;
+}
+
 .showcase-confirm {
   position: relative;
   top: 90%;
