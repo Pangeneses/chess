@@ -59,7 +59,6 @@ export class ShowcaseComponent implements OnInit {
 
           if (artist.ABanner) {
             this.abannerURL = artist.ABanner;
-            this.loadBannerFileFromURL();
           }
         },
         error: (err) => {
