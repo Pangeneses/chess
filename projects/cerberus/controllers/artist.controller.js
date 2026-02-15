@@ -116,16 +116,16 @@ const getArtist = async (req, res) => {
 };
 
 const getArtistByUserID = async (req, res) => {
-  const { UserID } = req.params;
+  const { userId } = req.params;
 
-  if (!mongoose.Types.ObjectId.isValid(UserID)) {
-    return res.status(400).json({ error: 'Invalid User ID' });
+  if (!userId) {
+    return res.status(400).json({ error: 'Missing User ID' });
   }
 
   try {
     const ArtistModel = getArtistModel(req.dbName);
 
-    const artist = await ArtistModel.findById(UserID);
+    const artist = await ArtistModel.findOne({ UserID: userId });
 
     if (!artist) {
       return res.status(404).json({ error: 'Artist not found' });
@@ -133,7 +133,7 @@ const getArtistByUserID = async (req, res) => {
 
     return res.status(200).json({
       Artist: {
-        ...artist,
+        ...artist.toObject(),
         ArtistID: artist._id.toString(),
       },
     });
@@ -141,7 +141,8 @@ const getArtistByUserID = async (req, res) => {
     console.error('Fetch artist failed:', err);
     return res.status(500).json({ error: 'Failed to fetch artist' });
   }
-};    
+};
+
 
 /* =========================================================
    GET ARTIST CHUNK
