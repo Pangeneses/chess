@@ -8,7 +8,7 @@ const ArtistSchema = new Schema({
     ref: 'UserModel',
     required: true
   },
-  NamedNodeMap: {
+  Name: {
     type: String,
     required: [true, `Artist name required.`],
     trim: true,
