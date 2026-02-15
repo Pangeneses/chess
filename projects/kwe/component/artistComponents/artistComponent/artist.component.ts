@@ -59,6 +59,9 @@ export class ArtistComponent implements OnInit {
           this.artistAbout = artist.About;
           this.artistLocation = artist.Location;
 
+          console.log(this.artistName, this.artistAbout, this.artistLocation);
+
+
           if (artist.ABanner) {
             this.abannerURL = artist.ABanner;
           }
