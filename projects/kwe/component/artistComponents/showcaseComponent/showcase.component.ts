@@ -11,12 +11,14 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 
 @Component({
   selector: 'app-component-showcase',
-  imports: [NgModule, CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './showcase.component.html',
   styleUrl: './showcase.component.scss',
 })
 export class ShowcaseComponent implements OnInit {
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
+
+  NgModule = NgModule;
 
   CurrentUser: UserExtended | null = null;
 
