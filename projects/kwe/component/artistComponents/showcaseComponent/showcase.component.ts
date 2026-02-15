@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { NgModule, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
@@ -11,14 +12,12 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 
 @Component({
   selector: 'app-component-showcase',
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [FormsModule, CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './showcase.component.html',
   styleUrl: './showcase.component.scss',
 })
 export class ShowcaseComponent implements OnInit {
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
-
-  NgModule = NgModule;
 
   CurrentUser: UserExtended | null = null;
 
