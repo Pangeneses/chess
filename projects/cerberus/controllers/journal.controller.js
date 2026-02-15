@@ -9,7 +9,7 @@ const JOURNAL_IMAGE_REGEX =
 /* =========================================================
    CREATE / UPDATE JOURNAL
    ========================================================= */
-const newOrUpdateJournal = async (req, res) => {
+const newJournal = async (req, res) => {
   try {
     const { UserID, JournalDesc, JournalBanner } = req.body;
 
@@ -193,7 +193,7 @@ const deleteJournal = async (req, res) => {
 };
 
 module.exports = {
-  newOrUpdateJournal,
+  newJournal,
   getJournal,
   putJournal,
   patchJournal,

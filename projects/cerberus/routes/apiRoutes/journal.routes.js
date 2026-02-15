@@ -7,9 +7,6 @@ const journalController = require('../../controllers/journal.controller');
 // Create a new journal
 router.post('/', journalController.newJournal);
 
-// Get a paginated chunk of journal
-router.get('/chunk', journalController.getJournalChunk);
-
 // Get a single journal by ID
 router.get('/:id', journalController.getJournal);
 
