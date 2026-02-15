@@ -71,27 +71,29 @@
 .artist-content {
   flex: 1;
   height: 11.0em;
-  display: flex;
-  flex-direction: column;
-  padding: 0.2em;
   background-color: whitesmoke;
 }
 
 .artist-name {
-  flex: none;
+  position: relative;
+  top: 0;
   height: 3.0em;  
+  left: 0;
+  width: 100%;
   font-size: 2.7em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin: 0 0;
-  padding: 0;
   color: black;
   border-bottom: 1px solid black;
 }
 
 .artist-about {
-  flex: 0 0 7.0em;
+  position: relative;
+  top: 0;
+  height: 7.0em;  
+  left: 0;
+  width: 100%;
   font-size: 0.8em;
   line-height: 1.4em;
   overflow-y: hidden;
@@ -101,7 +103,11 @@
 }
 
 .artist-footer {
-  flex: 0 0 1.0em;
+  position: relative;
+  top: 0;
+  height: 1.0em;  
+  left: 0;
+  width: 100%;
   padding-top: 0.25em;
   display: flex;
   flex-direction: row;
