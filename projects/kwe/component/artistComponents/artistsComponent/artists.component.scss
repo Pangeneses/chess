@@ -77,16 +77,19 @@
   background-color: whitesmoke;
 }
 
-.artist-name { 
-  flex: 0 0 3em; 
+.artist-name {
+  flex: 0 0 auto;          
+  height: 3em;             
+  line-height: 3em;        
   font-size: 2.5em;
   min-width: 100%;
-  overflow: hidden; 
-  text-overflow: ellipsis; 
-  white-space: nowrap; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: black;
   border-bottom: 1px solid black;
 }
+
 
 .artist-about {
   flex: 0 0 calc(100% - 3.7em);
