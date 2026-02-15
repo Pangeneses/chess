@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const path = require('path');
+const fs = require('fs/promises');
 
 const getUserModel = require('../models/user.model');
 const getAlbumModel = require('../models/album.model');
@@ -7,38 +8,49 @@ const getTrackModel = require('../models/track.model');
 
 const sanitizers = require('../services/sanitizer.service');
 
+const TRACK_FILE_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp3|wav|flac|ogg|m4a)$/i;
+
+const PUBLIC_TRACK_DIR = path.join(__dirname, '../public/track');
+
 /* =========================================================
    CREATE NEW TRACK
    ========================================================= */
 const newTrack = async (req, res) => {
   try {
-    const { TrackUserID, TrackAlbumID, TrackTitle, TrackInfo, TrackFilename, TrackDate } = req.body;
+    const {
+      TrackUserID,
+      TrackAlbumID,
+      TrackTitle,
+      TrackInfo,
+      TrackFilename,
+      TrackDate,
+    } = req.body;
 
-    /* ------------------ Validate IDs ------------------ */
-    if (!mongoose.Types.ObjectId.isValid(TrackUserID)) {
+    /* ---------- validation ---------- */
+
+    if (!TrackUserID || !mongoose.Types.ObjectId.isValid(TrackUserID)) {
       return res.status(400).json({ error: 'Valid TrackUserID is required.' });
     }
 
-    if (!mongoose.Types.ObjectId.isValid(TrackAlbumID)) {
+    if (!TrackAlbumID || !mongoose.Types.ObjectId.isValid(TrackAlbumID)) {
       return res.status(400).json({ error: 'Valid TrackAlbumID is required.' });
     }
 
-    /* ------------------ Validate Title ------------------ */
     if (!TrackTitle || typeof TrackTitle !== 'string') {
-      return res.status(400).json({ error: 'Track title is required.' });
+      return res.status(400).json({ error: 'TrackTitle is required.' });
     }
 
-    /* ------------------ Validate TrackInfo (array of strings) ------------------ */
     if (!Array.isArray(TrackInfo) || TrackInfo.some((i) => typeof i !== 'string')) {
       return res.status(400).json({ error: 'TrackInfo must be an array of strings.' });
     }
 
-    /* ------------------ Validate URL ------------------ */
-    if (!TrackFilename || typeof TrackFilename !== 'string') {
-      return res.status(400).json({ error: 'Track URL is required.' });
+    if (!TrackFilename || !TRACK_FILE_REGEX.test(TrackFilename)) {
+      return res.status(400).json({ error: 'Invalid track filename format.' });
     }
 
-    /* ------------------ Validate Album Exists ------------------ */
+    /* ---------- ensure album exists ---------- */
+
     const AlbumModel = getAlbumModel(req.dbName);
     const album = await AlbumModel.findById(TrackAlbumID);
 
@@ -46,7 +58,8 @@ const newTrack = async (req, res) => {
       return res.status(404).json({ error: 'Album not found.' });
     }
 
-    /* ------------------ Create Track ------------------ */
+    /* ---------- create track ---------- */
+
     const TrackModel = getTrackModel(req.dbName);
 
     const track = await new TrackModel({
@@ -59,12 +72,13 @@ const newTrack = async (req, res) => {
       TrackVisibility: true,
     }).save();
 
-    /* ------------------ Append Track to Album ------------------ */
+    /* ---------- append to album ---------- */
+
     album.AlbumTracks.push(track._id);
     await album.save();
 
     return res.status(201).json({
-      message: 'Track appended',
+      message: 'Track created',
       Track: {
         ...track.toObject(),
         TrackID: track._id.toString(),
@@ -77,9 +91,45 @@ const newTrack = async (req, res) => {
 };
 
 /* =========================================================
-   GET TRACK BATCH
+   GET SINGLE TRACK
    ========================================================= */
-const getBatch = async (req, res) => {
+const getTrack = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Track ID' });
+  }
+
+  try {
+    const TrackModel = getTrackModel(req.dbName);
+    const track = await TrackModel.findById(id).lean();
+
+    if (!track) {
+      return res.status(404).json({ error: 'Track not found' });
+    }
+
+    const UserModel = getUserModel(req.dbName);
+    const user = await UserModel.findById(track.TrackUserID)
+      .select('Username')
+      .lean();
+
+    return res.status(200).json({
+      Track: {
+        ...track,
+        TrackID: track._id.toString(),
+        TrackUsername: user?.Username ?? null,
+      },
+    });
+  } catch (err) {
+    console.error('Fetch track failed:', err);
+    return res.status(500).json({ error: 'Failed to fetch track' });
+  }
+};
+
+/* =========================================================
+   GET TRACK BATCH (CHUNK)
+   ========================================================= */
+const getTrackChunk = async (req, res) => {
   try {
     let { TrackIDs } = req.query;
 
@@ -89,32 +139,29 @@ const getBatch = async (req, res) => {
 
     const ids = Array.isArray(TrackIDs) ? TrackIDs : [TrackIDs];
 
-    /* ------------------ Validate IDs ------------------ */
     const invalid = ids.find((id) => !mongoose.Types.ObjectId.isValid(id));
     if (invalid) {
       return res.status(400).json({ error: `Invalid TrackID: ${invalid}` });
     }
 
     const TrackModel = getTrackModel(req.dbName);
-
-    /* ------------------ Fetch Tracks ------------------ */
     const tracks = await TrackModel.find({ _id: { $in: ids } }).lean();
 
-    /* ------------------ Enrich Tracks ------------------ */
     const enriched = await Promise.all(
       tracks.map(async (t) => {
         const UserModel = getUserModel(req.dbName);
-        const user = await UserModel.findById(t.TrackUserID).select('Username').lean();
+        const user = await UserModel.findById(t.TrackUserID)
+          .select('Username')
+          .lean();
 
         return {
           ...t,
           TrackID: t._id.toString(),
-          TrackUsername: user?.Username || null,
+          TrackUsername: user?.Username ?? null,
         };
-      }),
+      })
     );
 
-    /* ------------------ Preserve Request Order ------------------ */
     const ordered = ids.map((id) => enriched.find((t) => t.TrackID === id)).filter(Boolean);
 
     return res.status(200).json({ Tracks: ordered });
@@ -124,7 +171,142 @@ const getBatch = async (req, res) => {
   }
 };
 
+/* =========================================================
+   UPDATE / PATCH TRACK
+   ========================================================= */
+const updateTrackInternal = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Track ID' });
+  }
+
+  try {
+    const updates = { ...req.body };
+
+    if (updates.TrackInfo) {
+      if (!Array.isArray(updates.TrackInfo) || updates.TrackInfo.some((i) => typeof i !== 'string')) {
+        return res.status(400).json({ error: 'TrackInfo must be an array of strings.' });
+      }
+    }
+
+    if (updates.TrackFilename) {
+      if (!TRACK_FILE_REGEX.test(updates.TrackFilename)) {
+        return res.status(400).json({ error: 'Invalid track filename format.' });
+      }
+    }
+
+    const TrackModel = getTrackModel(req.dbName);
+
+    const updated = await TrackModel.findByIdAndUpdate(id, updates, {
+      new: true,
+      runValidators: true,
+    }).lean();
+
+    if (!updated) {
+      return res.status(404).json({ error: 'Track not found' });
+    }
+
+    const UserModel = getUserModel(req.dbName);
+    const user = await UserModel.findById(updated.TrackUserID)
+      .select('Username')
+      .lean();
+
+    return res.status(200).json({
+      message: 'Track updated',
+      Track: {
+        ...updated,
+        TrackID: updated._id.toString(),
+        TrackUsername: user?.Username ?? null,
+      },
+    });
+  } catch (err) {
+    console.error('Update track failed:', err);
+    return res.status(500).json({ error: 'Failed to update track' });
+  }
+};
+
+const putTrack = updateTrackInternal;
+const patchTrack = updateTrackInternal;
+
+/* =========================================================
+   DELETE TRACK
+   ========================================================= */
+const deleteTrack = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Track ID' });
+  }
+
+  try {
+    const TrackModel = getTrackModel(req.dbName);
+
+    const deleted = await TrackModel.findByIdAndDelete(id);
+
+    if (!deleted) {
+      return res.status(404).json({ error: 'Track not found' });
+    }
+
+    return res.status(200).json({ message: 'Track deleted successfully' });
+  } catch (err) {
+    console.error('Delete track failed:', err);
+    return res.status(500).json({ error: 'Failed to delete track' });
+  }
+};
+
+/* =========================================================
+   UPLOAD TRACK FILE
+   ========================================================= */
+const uploadTrackFile = (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: 'No file uploaded' });
+  }
+
+  const publicURL = `https://pangeneses.com/public/track/${req.file.filename}`;
+
+  return res.status(201).json({
+    success: true,
+    filename: req.file.filename,
+    url: publicURL,
+    message: 'Track file uploaded successfully',
+  });
+};
+
+/* =========================================================
+   DELETE TRACK FILE
+   ========================================================= */
+const deleteTrackFile = async (req, res) => {
+  const filename = req.params.filename;
+
+  if (!TRACK_FILE_REGEX.test(filename)) {
+    return res.status(400).json({ error: 'Invalid filename format' });
+  }
+
+  const filePath = path.join(PUBLIC_TRACK_DIR, filename);
+
+  try {
+    await fs.unlink(filePath);
+    return res.status(200).json({
+      success: true,
+      message: 'Track file deleted successfully',
+    });
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      return res.status(404).json({ error: 'File not found' });
+    }
+    console.error('Delete failed:', err);
+    return res.status(500).json({ error: 'Failed to delete file' });
+  }
+};
+
 module.exports = {
   newTrack,
-  getBatch,
+  getTrack,
+  getTrackChunk,
+  putTrack,
+  patchTrack,
+  deleteTrack,
+  uploadTrackFile,
+  deleteTrackFile,
 };

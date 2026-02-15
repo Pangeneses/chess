@@ -4,10 +4,22 @@ const router = express.Router();
 // const authorize = require('../middleware/authorize.middleware')
 const trackController = require('../../controllers/track.controller');
 
-// Get thread track
-router.track('/', trackController.newPost);
+// Create a new track
+router.post('/', trackController.newTrack);
 
-// Get thread track
-router.get('/batch', trackController.getBatch);
+// Get a paginated chunk of track
+router.get('/chunk', trackController.getTrackChunk);
+
+// Get a single track by ID
+router.get('/:id', trackController.getTrack);
+
+// Update entire track by ID
+router.put('/:id', trackController.putTrack);
+
+// Patch (partial update) track by ID
+router.patch('/:id', trackController.patchTrack);
+
+// Delete track by ID
+router.delete('/:id', trackController.deleteTrack);
 
 module.exports = router;

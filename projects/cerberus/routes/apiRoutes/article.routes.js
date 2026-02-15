@@ -10,7 +10,7 @@ router.post('/', articleController.newArticle);
 // Get a paginated chunk of article
 router.get('/chunk', articleController.getArticleChunk);
 
-// Get a single article by ID — keep this *after* more specific routes!
+// Get a single article by ID
 router.get('/:id', articleController.getArticle);
 
 // Update entire article by ID

@@ -22,16 +22,18 @@ const newAlbum = async (req, res) => {
       AlbumHashtags,
     } = req.body;
 
-    /* ------------------ Validate User ID ------------------ */
-    if (!mongoose.Types.ObjectId.isValid(AlbumUserID)) {
+    /* ---------- validation ---------- */
+
+    if (!AlbumUserID || !mongoose.Types.ObjectId.isValid(AlbumUserID)) {
       return res.status(400).json({ error: 'Valid AlbumUserID is required.' });
     }
 
     const UserModel = getUserModel(req.dbName);
     const user = await UserModel.findById(AlbumUserID).select('Username').lean();
-    if (!user) return res.status(404).json({ error: 'User not found.' });
+    if (!user) {
+      return res.status(404).json({ error: 'User not found.' });
+    }
 
-    /* ------------------ Validate Required Fields ------------------ */
     if (!AlbumBandName || typeof AlbumBandName !== 'string') {
       return res.status(400).json({ error: 'Band name is required.' });
     }
@@ -50,20 +52,20 @@ const newAlbum = async (req, res) => {
       typeof AlbumCategory.subcategory !== 'string'
     ) {
       return res.status(400).json({
-        error: 'AlbumCategory must contain { category: string, subcategory: string }.',
+        error: 'AlbumCategory must contain { category: string, subcategory: string }.'
       });
     }
 
-    /* ------------------ Sanitize Category ------------------ */
     const cleanedCategory = AlbumCategory.category.replace(/[\s_]/g, '');
-    sanitizers.validateCategory(cleanedCategory);
-
     const cleanedSubcategory = AlbumCategory.subcategory.replace(/[\s_]/g, '');
+
+    sanitizers.validateCategory(cleanedCategory);
     sanitizers.validateCategory(cleanedSubcategory);
 
     sanitizers.validateHashtags(AlbumHashtags || []);
 
-    /* ------------------ Create Album ------------------ */
+    /* ---------- create album ---------- */
+
     const AlbumModel = getAlbumModel(req.dbName);
 
     const album = await new AlbumModel({
@@ -112,15 +114,12 @@ const getAlbum = async (req, res) => {
     const AlbumModel = getAlbumModel(req.dbName);
     const album = await AlbumModel.findById(id).lean();
 
-    if (!album) return res.status(404).json({ error: 'Album not found' });
-
-    if (!mongoose.Types.ObjectId.isValid(album.AlbumUserID)) {
-      return res.status(400).json({ error: 'Valid AlbumUserID is required.' });
+    if (!album) {
+      return res.status(404).json({ error: 'Album not found' });
     }
 
     const UserModel = getUserModel(req.dbName);
     const user = await UserModel.findById(album.AlbumUserID).select('Username').lean();
-    if (!user) return res.status(404).json({ error: 'User not found.' });
 
     return res.status(200).json({
       Album: {
@@ -130,7 +129,7 @@ const getAlbum = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumSubcategory),
         },
-        AlbumUsername: user.Username,
+        AlbumUsername: user?.Username,
       },
     });
   } catch (err) {
@@ -158,9 +157,10 @@ const getAlbumChunk = async (req, res) => {
 
     const filter = {};
 
-    /* ------------------ Filters ------------------ */
+    /* ---------- filters ---------- */
+
     if (mongoose.Types.ObjectId.isValid(FilterUserID)) {
-      filter.AlbumUserID = FilterUserID;
+      filter.AlbumUserID = new mongoose.Types.ObjectId(FilterUserID);
     }
 
     if (FilterCategory) {
@@ -186,7 +186,8 @@ const getAlbumChunk = async (req, res) => {
       };
     }
 
-    /* ------------------ Pagination ------------------ */
+    /* ---------- pagination ---------- */
+
     const chunkLimit = Math.min(parseInt(limit) || 10, 100);
     const sortOrder = direction === 'up' ? 1 : -1;
 
@@ -197,9 +198,13 @@ const getAlbumChunk = async (req, res) => {
     }
 
     const AlbumModel = getAlbumModel(req.dbName);
-    const albums = await AlbumModel.find(filter).sort({ _id: sortOrder }).limit(chunkLimit).lean();
+    const albums = await AlbumModel.find(filter)
+      .sort({ _id: sortOrder })
+      .limit(chunkLimit)
+      .lean();
 
-    /* ------------------ Format Output ------------------ */
+    /* ---------- hydrate with first track + user ---------- */
+
     const formatted = await Promise.all(
       albums.map(async (album) => {
         let user = null;
@@ -213,19 +218,18 @@ const getAlbumChunk = async (req, res) => {
             const UserModel = getUserModel(req.dbName);
             user = await UserModel.findById(track.TrackUserID).select('Username').lean();
           }
-          if (!user) return res.status(404).json({ error: 'User not found.' });
         }
 
         return {
           ...album,
           AlbumID: album._id.toString(),
           AlbumCategory: {
-            category: sanitizers.insertSpacesBetweenLowerUpper(talbum.AlbumCategory),
+            category: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory),
             subcategory: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumSubcategory),
           },
-          AlbumUsername: user.Username,
+          AlbumUsername: user?.Username ?? null,
         };
-      }),
+      })
     );
 
     return res.status(200).json({ Albums: formatted });
@@ -235,8 +239,104 @@ const getAlbumChunk = async (req, res) => {
   }
 };
 
+/* =========================================================
+   UPDATE / PATCH ALBUM
+   ========================================================= */
+const updateAlbumInternal = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Album ID' });
+  }
+
+  try {
+    const updates = { ...req.body };
+
+    /* ---------- validation ---------- */
+
+    if (updates.AlbumCategory) {
+      if (updates.AlbumCategory.category) {
+        updates.AlbumCategory.category = updates.AlbumCategory.category.replace(/[\s_]/g, '');
+        sanitizers.validateCategory(updates.AlbumCategory.category);
+      }
+      if (updates.AlbumCategory.subcategory) {
+        updates.AlbumCategory.subcategory = updates.AlbumCategory.subcategory.replace(/[\s_]/g, '');
+        sanitizers.validateCategory(updates.AlbumCategory.subcategory);
+      }
+    }
+
+    if (updates.AlbumHashtags) {
+      sanitizers.validateHashtags(updates.AlbumHashtags);
+    }
+
+    /* ---------- apply update ---------- */
+
+    const AlbumModel = getAlbumModel(req.dbName);
+
+    const updated = await AlbumModel.findByIdAndUpdate(id, updates, {
+      new: true,
+      runValidators: true,
+    }).lean();
+
+    if (!updated) {
+      return res.status(404).json({ error: 'Album not found' });
+    }
+
+    const UserModel = getUserModel(req.dbName);
+    const user = await UserModel.findById(updated.AlbumUserID).select('Username').lean();
+
+    return res.status(200).json({
+      message: 'Album updated',
+      Album: {
+        ...updated,
+        AlbumID: updated._id.toString(),
+        AlbumCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumSubcategory),
+        },
+        AlbumUsername: user?.Username,
+      },
+    });
+  } catch (err) {
+    console.error('Update album failed:', err);
+    return res.status(500).json({ error: 'Failed to update album' });
+  }
+};
+
+const putAlbum = updateAlbumInternal;
+const patchAlbum = updateAlbumInternal;
+
+/* =========================================================
+   DELETE ALBUM
+   ========================================================= */
+const deleteAlbum = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Album ID' });
+  }
+
+  try {
+    const AlbumModel = getAlbumModel(req.dbName);
+
+    const deleted = await AlbumModel.findByIdAndDelete(id);
+
+    if (!deleted) {
+      return res.status(404).json({ error: 'Album not found' });
+    }
+
+    return res.status(200).json({ message: 'Album deleted successfully' });
+  } catch (err) {
+    console.error('Delete album failed:', err);
+    return res.status(500).json({ error: 'Failed to delete album' });
+  }
+};
+
 module.exports = {
   newAlbum,
   getAlbum,
   getAlbumChunk,
+  putAlbum,
+  patchAlbum,
+  deleteAlbum,
 };

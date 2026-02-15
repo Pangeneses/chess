@@ -4,16 +4,22 @@ const router = express.Router();
 // const authorize = require('../middleware/authorize.middleware')
 const artistController = require('../../controllers/artist.controller');
 
-// Post artist
-router.post('/', artistController.updateArtist);
+// Create a new artist
+router.post('/', artistController.newArtist);
 
-// Get artist
-router.get('/', artistController.getArtist);
-
-// Get artists chunk
+// Get a paginated chunk of artist
 router.get('/chunk', artistController.getArtistChunk);
 
-// Delete artist
-//router.delete('/:id', artistController.);
+// Get a single artist by ID
+router.get('/:id', artistController.getArtist);
+
+// Update entire artist by ID
+router.put('/:id', artistController.putArtist);
+
+// Patch (partial update) artist by ID
+router.patch('/:id', artistController.patchArtist);
+
+// Delete artist by ID
+router.delete('/:id', artistController.deleteArtist);
 
 module.exports = router;

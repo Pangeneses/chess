@@ -1,13 +1,11 @@
 const mongoose = require('mongoose');
-const path = require('path');
+const he = require('he');
 
 const getUserModel = require('../models/user.model');
 const getPostModel = require('../models/post.model');
 const getThreadModel = require('../models/thread.model');
 
 const sanitizers = require('../services/sanitizer.service');
-
-const he = require('he');
 
 /* =========================================================
    CREATE NEW POST
@@ -16,11 +14,13 @@ const newPost = async (req, res) => {
   try {
     const { PostUserID, PostBody, PostDate, PostThreadID } = req.body;
 
-    if (!mongoose.Types.ObjectId.isValid(PostUserID)) {
+    /* ---------- validation ---------- */
+
+    if (!PostUserID || !mongoose.Types.ObjectId.isValid(PostUserID)) {
       return res.status(400).json({ error: 'Valid PostUserID is required.' });
     }
 
-    if (!mongoose.Types.ObjectId.isValid(PostThreadID)) {
+    if (!PostThreadID || !mongoose.Types.ObjectId.isValid(PostThreadID)) {
       return res.status(400).json({ error: 'Valid PostThreadID is required.' });
     }
 
@@ -33,12 +33,13 @@ const newPost = async (req, res) => {
 
     if (charCount < 100 || charCount > 3000) {
       return res.status(400).json({
-        error: 'ThreadPost must be 100–3000 characters.',
+        error: 'PostBody must be 100–3000 characters.',
       });
     }
 
-    const ThreadModel = getThreadModel(req.dbName);
+    /* ---------- ensure thread exists ---------- */
 
+    const ThreadModel = getThreadModel(req.dbName);
     const thread = await ThreadModel.findById(PostThreadID);
 
     if (!thread) {
@@ -46,7 +47,11 @@ const newPost = async (req, res) => {
     }
 
     const lastPostID =
-      thread.ThreadPost.length > 0 ? thread.ThreadPost[thread.ThreadPost.length - 1] : null;
+      thread.ThreadPosts?.length > 0
+        ? thread.ThreadPosts[thread.ThreadPosts.length - 1]
+        : null;
+
+    /* ---------- create post ---------- */
 
     const PostModel = getPostModel(req.dbName);
 
@@ -59,11 +64,11 @@ const newPost = async (req, res) => {
       PostVisibility: true,
     }).save();
 
-    thread.ThreadPost.push(post._id);
+    thread.ThreadPosts.push(post._id);
     await thread.save();
 
     return res.status(201).json({
-      message: 'Post appended',
+      message: 'Post created',
       Post: {
         ...post.toObject(),
         PostID: post._id.toString(),
@@ -76,9 +81,48 @@ const newPost = async (req, res) => {
 };
 
 /* =========================================================
-   GET POST BATCH
+   GET SINGLE POST
    ========================================================= */
-const getBatch = async (req, res) => {
+const getPost = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Post ID' });
+  }
+
+  try {
+    const PostModel = getPostModel(req.dbName);
+
+    const post = await PostModel.findById(id).lean();
+
+    if (!post) {
+      return res.status(404).json({ error: 'Post not found' });
+    }
+
+    const UserModel = getUserModel(req.dbName);
+    const user = await UserModel.findById(post.PostUserID)
+      .select('Username Avatar')
+      .lean();
+
+    return res.status(200).json({
+      Post: {
+        ...post,
+        PostID: post._id.toString(),
+        PostUserID: post.PostUserID?.toString(),
+        PostUsername: user?.Username ?? 'Unknown',
+        PostAvatar: user?.Avatar ?? null,
+      },
+    });
+  } catch (err) {
+    console.error('Fetch post failed:', err);
+    return res.status(500).json({ error: 'Failed to fetch post' });
+  }
+};
+
+/* =========================================================
+   GET POST CHUNK (batch by IDs)
+   ========================================================= */
+const getPostChunk = async (req, res) => {
   try {
     let { PostIDs } = req.query;
 
@@ -95,13 +139,15 @@ const getBatch = async (req, res) => {
 
     const PostModel = getPostModel(req.dbName);
 
-    const post = await PostModel.find({ _id: { $in: ids } }).lean();
+    const posts = await PostModel.find({ _id: { $in: ids } }).lean();
 
     const enriched = await Promise.all(
-      post.map(async (p) => {
+      posts.map(async (p) => {
         const UserModel = getUserModel(req.dbName);
 
-        const user = await UserModel.findById(p.PostUserID).select('Username Avatar').lean();
+        const user = await UserModel.findById(p.PostUserID)
+          .select('Username Avatar')
+          .lean();
 
         return {
           PostID: p._id.toString(),
@@ -113,7 +159,7 @@ const getBatch = async (req, res) => {
           PostUsername: user?.Username ?? 'Unknown',
           PostAvatar: user?.Avatar ?? null,
         };
-      }),
+      })
     );
 
     // preserve request order
@@ -126,7 +172,106 @@ const getBatch = async (req, res) => {
   }
 };
 
+/* =========================================================
+   UPDATE / PATCH POST
+   ========================================================= */
+const updatePostInternal = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Post ID' });
+  }
+
+  try {
+    const updates = { ...req.body };
+
+    /* ---------- validation ---------- */
+
+    if (updates.PostBody !== undefined) {
+      if (!updates.PostBody || typeof updates.PostBody !== 'string') {
+        return res.status(400).json({ error: 'PostBody must be a non-empty string.' });
+      }
+
+      const cleaned = sanitizers.sanitizeBodyFull(updates.PostBody);
+      const len = he.decode(cleaned.replace(/<[^>]*>/g, '')).trim().length;
+
+      if (len < 100 || len > 3000) {
+        return res.status(400).json({
+          error: 'PostBody must be 100–3000 characters.',
+        });
+      }
+
+      updates.PostBody = cleaned;
+    }
+
+    /* ---------- apply update ---------- */
+
+    const PostModel = getPostModel(req.dbName);
+
+    const updated = await PostModel.findByIdAndUpdate(id, updates, {
+      new: true,
+      runValidators: true,
+    }).lean();
+
+    if (!updated) {
+      return res.status(404).json({ error: 'Post not found' });
+    }
+
+    const UserModel = getUserModel(req.dbName);
+    const user = await UserModel.findById(updated.PostUserID)
+      .select('Username Avatar')
+      .lean();
+
+    return res.status(200).json({
+      message: 'Post updated',
+      Post: {
+        ...updated,
+        PostID: updated._id.toString(),
+        PostUserID: updated.PostUserID?.toString(),
+        PostUsername: user?.Username ?? 'Unknown',
+        PostAvatar: user?.Avatar ?? null,
+      },
+    });
+  } catch (err) {
+    console.error('Update post failed:', err);
+    return res.status(500).json({ error: 'Failed to update post' });
+  }
+};
+
+const putPost = updatePostInternal;
+const patchPost = updatePostInternal;
+
+/* =========================================================
+   DELETE POST
+   ========================================================= */
+const deletePost = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Post ID' });
+  }
+
+  try {
+    const PostModel = getPostModel(req.dbName);
+
+    const deleted = await PostModel.findByIdAndDelete(id);
+
+    if (!deleted) {
+      return res.status(404).json({ error: 'Post not found' });
+    }
+
+    return res.status(200).json({ message: 'Post deleted successfully' });
+  } catch (err) {
+    console.error('Delete post failed:', err);
+    return res.status(500).json({ error: 'Failed to delete post' });
+  }
+};
+
 module.exports = {
   newPost,
-  getBatch,
+  getPost,
+  getPostChunk,
+  putPost,
+  patchPost,
+  deletePost,
 };

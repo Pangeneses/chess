@@ -22,7 +22,7 @@ router.get('/chunk', streamController.getStreamChunk);
 // Get stream by Mediasoup ID (for live stream lookup)
 router.get('/mediasoup/:mediasoupStreamId', streamController.getStreamByMediasoupId);
 
-// Get a single stream by MongoDB ID — keep this *after* more specific routes!
+// Get a single stream by MongoDB ID
 router.get('/:id', streamController.getStream);
 
 // Update entire stream by ID

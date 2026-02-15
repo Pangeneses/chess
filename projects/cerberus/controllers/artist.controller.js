@@ -7,11 +7,13 @@ const AVATAR_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i;
 
 /* =========================================================
-   CREATE OR UPDATE ARTIST
+   CREATE ARTIST (UPSERT STYLE)
    ========================================================= */
-const updateArtist = async (req, res) => {
+const newArtist = async (req, res) => {
   try {
     const { UserID, Name, Avatar, About, Location } = req.body;
+
+    /* ---------- validation ---------- */
 
     if (!UserID || !mongoose.Types.ObjectId.isValid(UserID)) {
       return res.status(400).json({ error: 'Valid UserID is required.' });
@@ -37,18 +39,21 @@ const updateArtist = async (req, res) => {
       return res.status(400).json({ error: 'Artist location is required.' });
     }
 
-    const UserModel = getUserModel(req.dbName);
+    /* ---------- ensure user exists ---------- */
 
+    const UserModel = getUserModel(req.dbName);
     const user = await UserModel.findById(UserID).select('_id').lean();
 
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
     }
 
-    const userObjectId = new mongoose.Types.ObjectId(UserID);
-    const updates = { Name, Avatar, About, Location };
+    /* ---------- create or update (upsert) ---------- */
 
     const ArtistModel = getArtistModel(req.dbName);
+    const userObjectId = new mongoose.Types.ObjectId(UserID);
+
+    const updates = { Name, Avatar, About, Location };
 
     const artist = await ArtistModel.findOneAndUpdate(
       { UserID: userObjectId },
@@ -61,29 +66,29 @@ const updateArtist = async (req, res) => {
         upsert: true,
         runValidators: true,
         setDefaultsOnInsert: true,
-      },
+      }
     ).lean();
 
-    return res.status(200).json({
-      message: 'Artist saved',
+    return res.status(201).json({
+      message: 'Artist created',
       Artist: {
         ...artist,
         ArtistID: artist._id.toString(),
       },
     });
   } catch (err) {
-    console.error('Save artist description failed:', err);
+    console.error('Create artist failed:', err);
     return res.status(500).json({ error: 'Internal server error' });
   }
 };
 
 /* =========================================================
-   GET ARTIST
+   GET SINGLE ARTIST
    ========================================================= */
 const getArtist = async (req, res) => {
-  const userId = req.query.UserID;
+  const { UserID } = req.query;
 
-  if (!userId || !mongoose.Types.ObjectId.isValid(userId)) {
+  if (!UserID || !mongoose.Types.ObjectId.isValid(UserID)) {
     return res.status(400).json({ error: 'Valid UserID is required.' });
   }
 
@@ -91,7 +96,7 @@ const getArtist = async (req, res) => {
     const ArtistModel = getArtistModel(req.dbName);
 
     const artist = await ArtistModel.findOne({
-      UserID: new mongoose.Types.ObjectId(userId),
+      UserID: new mongoose.Types.ObjectId(UserID),
     }).lean();
 
     if (!artist) {
@@ -105,7 +110,7 @@ const getArtist = async (req, res) => {
       },
     });
   } catch (err) {
-    console.error('Fetch artist description failed:', err);
+    console.error('Fetch artist failed:', err);
     return res.status(500).json({ error: 'Failed to fetch artist' });
   }
 };
@@ -151,19 +156,124 @@ const getArtistChunk = async (req, res) => {
       .lean();
 
     return res.status(200).json({
-      Artists: artists,
+      Artists: artists.map(a => ({
+        ...a,
+        ArtistID: a._id.toString(),
+      })),
     });
-
   } catch (err) {
     console.error('Artist chunk fetch failed:', err);
     return res.status(500).json({ error: 'Failed to fetch artist chunk' });
   }
 };
 
+/* =========================================================
+   UPDATE / PATCH ARTIST
+   ========================================================= */
+const updateArtistInternal = async (req, res) => {
+  const { id } = req.params;
 
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Artist ID' });
+  }
+
+  try {
+    const updates = { ...req.body };
+
+    /* ---------- validation ---------- */
+
+    if (updates.UserID !== undefined) {
+      if (!mongoose.Types.ObjectId.isValid(updates.UserID)) {
+        return res.status(400).json({ error: 'Valid UserID is required.' });
+      }
+    }
+
+    if (updates.Name !== undefined) {
+      if (!updates.Name || typeof updates.Name !== 'string') {
+        return res.status(400).json({ error: 'Artist name is required.' });
+      }
+    }
+
+    if (updates.Avatar !== undefined) {
+      if (typeof updates.Avatar !== 'string' || !AVATAR_REGEX.test(updates.Avatar)) {
+        return res.status(400).json({
+          error: 'Avatar must be a UUID with .png, .webp or .jpg extension.',
+        });
+      }
+    }
+
+    if (updates.About !== undefined) {
+      if (!updates.About || typeof updates.About !== 'string') {
+        return res.status(400).json({ error: 'Artist about is required.' });
+      }
+    }
+
+    if (updates.Location !== undefined) {
+      if (!updates.Location || typeof updates.Location !== 'string') {
+        return res.status(400).json({ error: 'Artist location is required.' });
+      }
+    }
+
+    /* ---------- apply update ---------- */
+
+    const ArtistModel = getArtistModel(req.dbName);
+
+    const updated = await ArtistModel.findByIdAndUpdate(id, updates, {
+      new: true,
+      runValidators: true,
+    }).lean();
+
+    if (!updated) {
+      return res.status(404).json({ error: 'Artist not found' });
+    }
+
+    return res.status(200).json({
+      message: 'Artist updated',
+      Artist: {
+        ...updated,
+        ArtistID: updated._id.toString(),
+      },
+    });
+  } catch (err) {
+    console.error('Update artist failed:', err);
+    return res.status(500).json({ error: 'Failed to update artist' });
+  }
+};
+
+const putArtist = updateArtistInternal;
+const patchArtist = updateArtistInternal;
+
+/* =========================================================
+   DELETE ARTIST
+   ========================================================= */
+const deleteArtist = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Artist ID' });
+  }
+
+  try {
+    const ArtistModel = getArtistModel(req.dbName);
+
+    const deleted = await ArtistModel.findByIdAndDelete(id);
+
+    if (!deleted) {
+      return res.status(404).json({ error: 'Artist not found' });
+    }
+
+    return res.status(200).json({ message: 'Artist deleted successfully' });
+  } catch (err) {
+    console.error('Delete artist failed:', err);
+    return res.status(500).json({ error: 'Failed to delete artist' });
+  }
+};
 
 module.exports = {
-  updateArtist,
+  newArtist,
   getArtist,
-  getArtistChunk
+  getArtistChunk,
+  putArtist,
+  patchArtist,
+  deleteArtist,
 };

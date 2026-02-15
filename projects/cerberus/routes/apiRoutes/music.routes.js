@@ -10,7 +10,7 @@ router.post('/', threadController.newThread);
 // Get a paginated chunk of thread
 router.get('/chunk', threadController.getThreadChunk);
 
-// Get a single thread by ID — keep this *after* more specific routes!
+// Get a single thread by ID
 router.get('/:id', threadController.getThread);
 
 module.exports = router;

@@ -1,12 +1,11 @@
 const mongoose = require('mongoose');
+const he = require('he');
 
 const getUserModel = require('../models/user.model');
 const getPostModel = require('../models/post.model');
 const getThreadModel = require('../models/thread.model');
 
 const sanitizers = require('../services/sanitizer.service');
-
-const he = require('he');
 
 /* =========================================================
    CREATE NEW THREAD (with first post)
@@ -25,16 +24,18 @@ const newThread = async (req, res) => {
       ThreadVisibility,
     } = req.body;
 
-    if (!mongoose.Types.ObjectId.isValid(ThreadUserID)) {
-      return res.status(400).json({ error: 'Valid ThreadUserID is required.' });
-    }
+    /* ---------- validation ---------- */
 
-    if (typeof ThreadAccess !== 'number' || ThreadAccess < 0 || ThreadAccess > 60) {
-      return res.status(400).json({ error: 'ThreadAccess must be 0 - 60.' });
+    if (!ThreadUserID || !mongoose.Types.ObjectId.isValid(ThreadUserID)) {
+      return res.status(400).json({ error: 'Valid ThreadUserID is required.' });
     }
 
     if (!ThreadTitle || typeof ThreadTitle !== 'string') {
       return res.status(400).json({ error: 'ThreadTitle is required.' });
+    }
+
+    if (typeof ThreadAccess !== 'number' || ThreadAccess < 0 || ThreadAccess > 60) {
+      return res.status(400).json({ error: 'ThreadAccess must be 0 - 60.' });
     }
 
     const cleanedCategory = ThreadCategory.replace(/[\s_]/g, '');
@@ -58,6 +59,8 @@ const newThread = async (req, res) => {
       });
     }
 
+    /* ---------- create first post ---------- */
+
     const PostModel = getPostModel(req.dbName);
 
     const post = await new PostModel({
@@ -68,6 +71,8 @@ const newThread = async (req, res) => {
       PostToThread: null,
       PostVisibility: true,
     }).save();
+
+    /* ---------- create thread ---------- */
 
     const ThreadModel = getThreadModel(req.dbName);
 
@@ -157,8 +162,10 @@ const getThreadChunk = async (req, res) => {
 
     const filter = {};
 
+    /* ---------- optional filters ---------- */
+
     if (mongoose.Types.ObjectId.isValid(FilterUserID)) {
-      filter.ThreadUserID = FilterUserID;
+      filter.ThreadUserID = new mongoose.Types.ObjectId(FilterUserID);
     }
 
     if (FilterCategory) {
@@ -184,6 +191,8 @@ const getThreadChunk = async (req, res) => {
       };
     }
 
+    /* ---------- cursor logic ---------- */
+
     const chunkLimit = Math.min(parseInt(limit) || 10, 100);
     const sortOrder = direction === 'up' ? 1 : -1;
 
@@ -193,12 +202,19 @@ const getThreadChunk = async (req, res) => {
       };
     }
 
+    /* ---------- query ---------- */
+
     const ThreadModel = getThreadModel(req.dbName);
 
-    const thread = await ThreadModel.find(filter).sort({ _id: sortOrder }).limit(chunkLimit).lean();
+    const threads = await ThreadModel.find(filter)
+      .sort({ _id: sortOrder })
+      .limit(chunkLimit)
+      .lean();
+
+    /* ---------- hydrate with first post + user ---------- */
 
     const formatted = await Promise.all(
-      thread.map(async (t) => {
+      threads.map(async (t) => {
         const firstPostID = t.ThreadPosts?.[0];
 
         let post = null;
@@ -207,10 +223,12 @@ const getThreadChunk = async (req, res) => {
         if (firstPostID) {
           const PostModel = getPostModel(req.dbName);
           post = await PostModel.findById(firstPostID).lean();
+
           if (post?.PostUserID) {
             const UserModel = getUserModel(req.dbName);
-
-            user = await UserModel.findById(post.PostUserID).select('Username Avatar').lean();
+            user = await UserModel.findById(post.PostUserID)
+              .select('Username Avatar')
+              .lean();
           }
         }
 
@@ -226,7 +244,7 @@ const getThreadChunk = async (req, res) => {
           ThreadUsername: user?.Username ?? 'Unknown',
           ThreadAvatar: user?.Avatar ?? null,
         };
-      }),
+      })
     );
 
     return res.status(200).json({ Threads: formatted });
@@ -236,8 +254,111 @@ const getThreadChunk = async (req, res) => {
   }
 };
 
+/* =========================================================
+   UPDATE / PATCH THREAD
+   ========================================================= */
+const updateThreadInternal = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Thread ID' });
+  }
+
+  try {
+    const updates = { ...req.body };
+
+    /* ---------- validation ---------- */
+
+    if (updates.ThreadTitle !== undefined) {
+      if (!updates.ThreadTitle || typeof updates.ThreadTitle !== 'string') {
+        return res.status(400).json({ error: 'ThreadTitle is required.' });
+      }
+    }
+
+    if (updates.ThreadAccess !== undefined) {
+      if (typeof updates.ThreadAccess !== 'number' || updates.ThreadAccess < 0 || updates.ThreadAccess > 60) {
+        return res.status(400).json({ error: 'ThreadAccess must be 0 - 60.' });
+      }
+    }
+
+    if (updates.ThreadCategory) {
+      updates.ThreadCategory = updates.ThreadCategory.replace(/[\s_]/g, '');
+      sanitizers.validateCategory(updates.ThreadCategory);
+    }
+
+    if (updates.ThreadSubcategory) {
+      updates.ThreadSubcategory = updates.ThreadSubcategory.replace(/[\s_]/g, '');
+      sanitizers.validateCategory(updates.ThreadSubcategory);
+    }
+
+    if (updates.ThreadHashtags) {
+      sanitizers.validateHashtags(updates.ThreadHashtags);
+    }
+
+    /* ---------- apply update ---------- */
+
+    const ThreadModel = getThreadModel(req.dbName);
+
+    const updated = await ThreadModel.findByIdAndUpdate(id, updates, {
+      new: true,
+      runValidators: true,
+    }).lean();
+
+    if (!updated) {
+      return res.status(404).json({ error: 'Thread not found' });
+    }
+
+    return res.status(200).json({
+      message: 'Thread updated',
+      Thread: {
+        ...updated,
+        ThreadID: updated._id.toString(),
+        ThreadCategory: {
+          category: sanitizers.insertSpacesBetweenLowerUpper(updated.ThreadCategory),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.ThreadSubcategory),
+        },
+      },
+    });
+  } catch (err) {
+    console.error('Update thread failed:', err);
+    return res.status(500).json({ error: 'Failed to update thread' });
+  }
+};
+
+const putThread = updateThreadInternal;
+const patchThread = updateThreadInternal;
+
+/* =========================================================
+   DELETE THREAD
+   ========================================================= */
+const deleteThread = async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid Thread ID' });
+  }
+
+  try {
+    const ThreadModel = getThreadModel(req.dbName);
+
+    const deleted = await ThreadModel.findByIdAndDelete(id);
+
+    if (!deleted) {
+      return res.status(404).json({ error: 'Thread not found' });
+    }
+
+    return res.status(200).json({ message: 'Thread deleted successfully' });
+  } catch (err) {
+    console.error('Delete thread failed:', err);
+    return res.status(500).json({ error: 'Failed to delete thread' });
+  }
+};
+
 module.exports = {
   newThread,
   getThread,
   getThreadChunk,
+  putThread,
+  patchThread,
+  deleteThread,
 };

@@ -1,344 +1,277 @@
 const mongoose = require('mongoose');
-const path = require('path');
+const he = require('he');
 
 const getUserModel = require('../models/user.model');
-const getArticleModel = require('../models/article.model');
-const getJournalModel = require('../models/journal.model');
+const getPostModel = require('../models/post.model');
+const getThreadModel = require('../models/thread.model');
 
 const sanitizers = require('../services/sanitizer.service');
 
-const he = require('he');
-
 /* =========================================================
-   CREATE ARTICLE
+   CREATE NEW POST
    ========================================================= */
-const newArticle = async (req, res) => {
+const newPost = async (req, res) => {
   try {
-    const {
-      ArticleUserID,
-      ArticleTitle,
-      ArticleBody,
-      ArticleCategory,
-      ArticleSubcategory,
-      ArticleHashtags,
-      ArticleVisibility,
-    } = req.body;
+    const { PostUserID, PostBody, PostDate, PostThreadID } = req.body;
 
-    if (!ArticleUserID || !mongoose.Types.ObjectId.isValid(ArticleUserID)) {
-      return res.status(400).json({ error: 'Invalid User ID.' });
+    /* ---------- validation ---------- */
+
+    if (!PostUserID || !mongoose.Types.ObjectId.isValid(PostUserID)) {
+      return res.status(400).json({ error: 'Valid PostUserID is required.' });
     }
 
-    const UserModel = getUserModel(req.dbName);
-    const user = await UserModel.findById(ArticleUserID).select('Username').lean();
-
-    if (!user) {
-      return res.status(404).json({ error: 'User not found.' });
+    if (!PostThreadID || !mongoose.Types.ObjectId.isValid(PostThreadID)) {
+      return res.status(400).json({ error: 'Valid PostThreadID is required.' });
     }
 
-    sanitizers.validateHashtags(ArticleHashtags || []);
+    if (!PostBody || typeof PostBody !== 'string') {
+      return res.status(400).json({ error: 'PostBody must be a non-empty string.' });
+    }
 
-    const cleanedCategory = ArticleCategory.replace(/[\s_]/g, '');
-    sanitizers.validateCategory(cleanedCategory);
-
-    const cleanedSubcategory = ArticleSubcategory.replace(/[\s_]/g, '');
-    sanitizers.validateCategory(cleanedSubcategory);
-
-    const cleanedBody = sanitizers.sanitizeBodyFull(ArticleBody);
+    const cleanedBody = sanitizers.sanitizeBodyFull(PostBody);
     const charCount = he.decode(cleanedBody.replace(/<[^>]*>/g, '')).trim().length;
 
-    if (charCount < 500) {
-      return res.status(400).json({ error: 'Article must be at least 500 characters.' });
+    if (charCount < 100 || charCount > 3000) {
+      return res.status(400).json({
+        error: 'PostBody must be 100–3000 characters.',
+      });
     }
 
-    const ArticleModel = getArticleModel(req.dbName);
-    const article = await new ArticleModel({
-      ArticleUserID: new mongoose.Types.ObjectId(ArticleUserID),
-      ArticleTitle,
-      ArticleBody: cleanedBody,
-      ArticleCategory: cleanedCategory,
-      ArticleSubcategory: cleanedSubcategory,
-      ArticleHashtags,
-      ArticleVisibility,
+    /* ---------- ensure thread exists ---------- */
+
+    const ThreadModel = getThreadModel(req.dbName);
+    const thread = await ThreadModel.findById(PostThreadID);
+
+    if (!thread) {
+      return res.status(404).json({ error: 'Thread not found.' });
+    }
+
+    const lastPostID =
+      thread.ThreadPosts?.length > 0
+        ? thread.ThreadPosts[thread.ThreadPosts.length - 1]
+        : null;
+
+    /* ---------- create post ---------- */
+
+    const PostModel = getPostModel(req.dbName);
+
+    const post = await new PostModel({
+      PostUserID,
+      PostBody: cleanedBody,
+      PostDate: PostDate || Date.now(),
+      PostToPost: lastPostID,
+      PostToThread: PostThreadID,
+      PostVisibility: true,
     }).save();
 
+    thread.ThreadPosts.push(post._id);
+    await thread.save();
+
     return res.status(201).json({
-      message: 'Article created',
-      Article: {
-        ...article.toObject(),
-        ArticleID: article._id.toString(),
-        ArticleCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory),
-        },
-        ArticleUsername: user.Username,
+      message: 'Post created',
+      Post: {
+        ...post.toObject(),
+        PostID: post._id.toString(),
       },
     });
   } catch (err) {
-    console.error('Create article failed:', err);
+    console.error('Create post failed:', err);
     return res.status(500).json({ error: 'Internal server error' });
   }
 };
 
 /* =========================================================
-   GET SINGLE ARTICLE
+   GET SINGLE POST
    ========================================================= */
-const getArticle = async (req, res) => {
+const getPost = async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: 'Invalid Article ID' });
+    return res.status(400).json({ error: 'Invalid Post ID' });
   }
 
   try {
-    const ArticleModel = getArticleModel(req.dbName);
+    const PostModel = getPostModel(req.dbName);
 
-    const article = await ArticleModel.findById(req.params.id);
+    const post = await PostModel.findById(id).lean();
 
-    if (!article) {
-      return res.status(404).json({ error: 'Article not found' });
+    if (!post) {
+      return res.status(404).json({ error: 'Post not found' });
     }
 
     const UserModel = getUserModel(req.dbName);
-
-    const user = await UserModel.findById(article.ArticleUserID).select('Username').lean();
-
-    const JournalModel = getJournalModel(req.dbName);
-
-    const journal = await JournalModel.findOne({ UserID: article.ArticleUserID })
-      .select('JournalDesc JournalBanner')
+    const user = await UserModel.findById(post.PostUserID)
+      .select('Username Avatar')
       .lean();
 
-    console.log(journal?.JournalBanner);
-
     return res.status(200).json({
-      Article: {
-        ...article,
-        ArticleID: article._id.toString(),
-        ArticleCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory),
-        },
-        ArticleUsername: user?.Username,
-        ArticleJournalDesc: journal?.JournalDesc,
-        ArticleJournalBanner: journal?.JournalBanner,
+      Post: {
+        ...post,
+        PostID: post._id.toString(),
+        PostUserID: post.PostUserID?.toString(),
+        PostUsername: user?.Username ?? 'Unknown',
+        PostAvatar: user?.Avatar ?? null,
       },
     });
   } catch (err) {
-    console.error('Fetch article failed:', err);
-    return res.status(500).json({ error: 'Failed to fetch article' });
+    console.error('Fetch post failed:', err);
+    return res.status(500).json({ error: 'Failed to fetch post' });
   }
 };
 
 /* =========================================================
-   GET ARTICLE CHUNK
+   GET POST CHUNK (batch by IDs)
    ========================================================= */
-const getArticleChunk = async (req, res) => {
+const getPostChunk = async (req, res) => {
   try {
-    let {
-      limit,
-      lastID,
-      direction = 'down',
-      FilterUserID,
-      FilterCategory,
-      FilterSubcategory,
-      FilterHashtag,
-      FilterFrom,
-      FilterTo,
-    } = req.query;
+    let { PostIDs } = req.query;
 
-    const filter = {};
-
-    if (typeof FilterUserID === 'string' && mongoose.Types.ObjectId.isValid(FilterUserID)) {
-      filter.ArticleUserID = new mongoose.Types.ObjectId(FilterUserID);
+    if (!PostIDs) {
+      return res.status(400).json({ error: 'Missing PostIDs parameter(s).' });
     }
 
-    if (
-      typeof FilterCategory === 'string' &&
-      FilterCategory.trim()
-    ) {
-      filter.ArticleCategory = FilterCategory.replace(/[\s_]/g, '');
+    const ids = Array.isArray(PostIDs) ? PostIDs : [PostIDs];
+
+    const invalid = ids.find((id) => !mongoose.Types.ObjectId.isValid(id));
+    if (invalid) {
+      return res.status(400).json({ error: `Invalid PostID: ${invalid}` });
     }
 
-    if (
-      typeof FilterSubcategory === 'string' &&
-      FilterSubcategory.trim()
-    ) {
-      filter.ArticleSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
-    }
+    const PostModel = getPostModel(req.dbName);
 
-    if (typeof FilterHashtag === 'string') {
-      FilterHashtag = [FilterHashtag];
-    }
+    const posts = await PostModel.find({ _id: { $in: ids } }).lean();
 
-    if (Array.isArray(FilterHashtag) && FilterHashtag.length) {
-      filter.ArticleHashtags = { $in: FilterHashtag };
-    }
+    const enriched = await Promise.all(
+      posts.map(async (p) => {
+        const UserModel = getUserModel(req.dbName);
 
-    if (FilterFrom && FilterTo) {
-      filter.ArticleDate = {
-        $gte: new Date(FilterFrom),
-        $lte: new Date(FilterTo),
-      };
-    }
+        const user = await UserModel.findById(p.PostUserID)
+          .select('Username Avatar')
+          .lean();
 
-    const chunkLimit = Math.min(parseInt(limit) || 10, 100);
-    const sortOrder = direction === 'up' ? 1 : -1;
+        return {
+          PostID: p._id.toString(),
+          PostBody: p.PostBody,
+          PostDate: p.PostDate,
+          PostToThread: p.PostToThread,
+          PostToPost: p.PostToPost,
+          PostUserID: p.PostUserID?.toString(),
+          PostUsername: user?.Username ?? 'Unknown',
+          PostAvatar: user?.Avatar ?? null,
+        };
+      })
+    );
 
-    if (lastID && mongoose.Types.ObjectId.isValid(lastID)) {
-      filter._id = {
-        [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID),
-      };
-    }
+    // preserve request order
+    const ordered = ids.map((id) => enriched.find((p) => p.PostID === id)).filter(Boolean);
 
-    const ArticleModel = getArticleModel(req.dbName);
-    const articles = await ArticleModel.find(filter)
-      .sort({ _id: sortOrder })
-      .limit(chunkLimit)
-      .lean();
-
-    const userIds = [...new Set(articles.map((a) => a.ArticleUserID.toString()))];
-    const UserModel = getUserModel(req.dbName);
-    const users = await UserModel.find({ _id: { $in: userIds } })
-      .select('Username')
-      .lean();
-
-    const userMap = Object.fromEntries(users.map((u) => [u._id.toString(), u]));
-
-    const JournalModel = getJournalModel(req.dbName);
-    const journals = await JournalModel.find({ UserID: { $in: userIds } })
-      .select('UserID JournalDesc JournalBanner')
-      .lean();
-
-    const journalMap = Object.fromEntries(journals.map((j) => [j.UserID.toString(), j]));
-
-    return res.status(200).json({
-      Articles: articles.map((a) => ({
-        ...a,
-        ArticleID: a._id.toString(),
-        ArticleCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(a.ArticleSubcategory),
-        },
-        ArticleUsername: userMap[a.ArticleUserID.toString()]?.Username,
-        ArticleJournalDesc: journalMap[a.ArticleUserID.toString()]?.JournalDesc,
-        ArticleJournalBanner: journalMap[a.ArticleUserID.toString()]?.JournalBanner,
-      })),
-    });
+    return res.status(200).json({ Posts: ordered });
   } catch (err) {
-    console.error('Chunk fetch failed:', err);
-    return res.status(500).json({ error: 'Failed to fetch article chunk' });
+    console.error('Fetch post batch failed:', err);
+    return res.status(500).json({ error: 'Failed to fetch post batch' });
   }
 };
 
 /* =========================================================
-   UPDATE / PATCH
+   UPDATE / PATCH POST
    ========================================================= */
-const updateArticleInternal = async (req, res) => {
+const updatePostInternal = async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: 'Invalid article ID' });
+    return res.status(400).json({ error: 'Invalid Post ID' });
   }
 
   try {
     const updates = { ...req.body };
 
-    sanitizers.validateHashtags(updates.ArticleHashtags || []);
+    /* ---------- validation ---------- */
 
-    if (updates.ArticleCategory) {
-      sanitizers.validateCategory(updates.ArticleCategory);
-    }
-
-    if (updates.ArticleSubcategory) {
-      sanitizers.validateCategory(updates.ArticleSubcategory);
-    }
-
-    if (updates.ArticleJournalBanner) {
-      sanitizers.validateImageFilename(updates.ArticleJournalBanner);
-    }
-
-    if (updates.ArticleBody) {
-      const cleaned = sanitizers.sanitizeBodyFull(updates.ArticleBody);
-      const len = he.decode(cleaned.replace(/<[^>]*>/g, '')).trim().length;
-      if (len < 500) {
-        return res.status(400).json({ error: 'Article must be at least 500 characters.' });
+    if (updates.PostBody !== undefined) {
+      if (!updates.PostBody || typeof updates.PostBody !== 'string') {
+        return res.status(400).json({ error: 'PostBody must be a non-empty string.' });
       }
-      updates.ArticleBody = cleaned;
+
+      const cleaned = sanitizers.sanitizeBodyFull(updates.PostBody);
+      const len = he.decode(cleaned.replace(/<[^>]*>/g, '')).trim().length;
+
+      if (len < 100 || len > 3000) {
+        return res.status(400).json({
+          error: 'PostBody must be 100–3000 characters.',
+        });
+      }
+
+      updates.PostBody = cleaned;
     }
 
-    const ArticleModel = getArticleModel(req.dbName);
+    /* ---------- apply update ---------- */
 
-    const updated = await ArticleModel.findByIdAndUpdate(id, updates, {
+    const PostModel = getPostModel(req.dbName);
+
+    const updated = await PostModel.findByIdAndUpdate(id, updates, {
       new: true,
       runValidators: true,
-    });
+    }).lean();
 
     if (!updated) {
-      return res.status(404).json({ error: 'Article not found' });
+      return res.status(404).json({ error: 'Post not found' });
     }
 
     const UserModel = getUserModel(req.dbName);
-
-    const user = await UserModel.findById(updated.ArticleUserID).select('Username').lean();
-
-    const journal = await JournalModel.findOne({ UserID: updated.ArticleUserID })
-      .select('UserID JournalDesc JournalBanner')
+    const user = await UserModel.findById(updated.PostUserID)
+      .select('Username Avatar')
       .lean();
 
     return res.status(200).json({
-      message: 'Article updated',
-      Article: {
-        ...updated.toObject(),
-        ArticleID: updated._id.toString(),
-        ArticleCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleSubcategory),
-        },
-        ArticleUsername: user?.Username,
-        ArticleJournalDesc: journal?.JournalDesc,
-        ArticleJournalBanner: journal?.JournalBanner,
+      message: 'Post updated',
+      Post: {
+        ...updated,
+        PostID: updated._id.toString(),
+        PostUserID: updated.PostUserID?.toString(),
+        PostUsername: user?.Username ?? 'Unknown',
+        PostAvatar: user?.Avatar ?? null,
       },
     });
   } catch (err) {
-    console.error('Update failed:', err);
-    return res.status(500).json({ error: 'Failed to update article' });
+    console.error('Update post failed:', err);
+    return res.status(500).json({ error: 'Failed to update post' });
   }
 };
 
-const putArticle = updateArticleInternal;
-const patchArticle = updateArticleInternal;
+const putPost = updatePostInternal;
+const patchPost = updatePostInternal;
 
 /* =========================================================
-   DELETE
+   DELETE POST
    ========================================================= */
-const deleteArticle = async (req, res) => {
+const deletePost = async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: 'Invalid article ID' });
+    return res.status(400).json({ error: 'Invalid Post ID' });
   }
 
   try {
-    const ArticleModel = getArticleModel(req.dbName);
+    const PostModel = getPostModel(req.dbName);
 
-    const deleted = await ArticleModel.findByIdAndDelete(id);
+    const deleted = await PostModel.findByIdAndDelete(id);
 
     if (!deleted) {
-      return res.status(404).json({ error: 'Article not found' });
+      return res.status(404).json({ error: 'Post not found' });
     }
 
-    return res.status(200).json({ message: 'Article deleted successfully' });
+    return res.status(200).json({ message: 'Post deleted successfully' });
   } catch (err) {
-    console.error('Delete failed:', err);
-    return res.status(500).json({ error: 'Failed to delete article' });
+    console.error('Delete post failed:', err);
+    return res.status(500).json({ error: 'Failed to delete post' });
   }
 };
 
 module.exports = {
-  newArticle,
-  getArticle,
-  getArticleChunk,
-  putArticle,
-  patchArticle,
-  deleteArticle,
+  newPost,
+  getPost,
+  getPostChunk,
+  putPost,
+  patchPost,
+  deletePost,
 };
