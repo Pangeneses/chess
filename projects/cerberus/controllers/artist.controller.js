@@ -66,7 +66,7 @@ const newArtist = async (req, res) => {
         upsert: true,
         runValidators: true,
         setDefaultsOnInsert: true,
-      }
+      },
     ).lean();
 
     return res.status(201).json({
@@ -116,16 +116,15 @@ const getArtist = async (req, res) => {
 };
 
 const getArtistByUserID = async (req, res) => {
-  const { userId } = req.params;
+  const { uid } = req.params;
 
-  if (!userId) {
+  if (!uid) {
     return res.status(400).json({ error: 'Missing User ID' });
   }
 
   try {
     const ArtistModel = getArtistModel(req.dbName);
-
-    const artist = await ArtistModel.findOne({ UserID: userId });
+    const artist = await ArtistModel.findOne({ UserID: uid });
 
     if (!artist) {
       return res.status(404).json({ error: 'Artist not found' });
@@ -143,18 +142,12 @@ const getArtistByUserID = async (req, res) => {
   }
 };
 
-
 /* =========================================================
    GET ARTIST CHUNK
    ========================================================= */
 const getArtistChunk = async (req, res) => {
   try {
-    let {
-      limit,
-      lastID,
-      direction = 'down',
-      FilterUserID,
-    } = req.query;
+    let { limit, lastID, direction = 'down', FilterUserID } = req.query;
 
     const filter = {};
 
@@ -185,7 +178,7 @@ const getArtistChunk = async (req, res) => {
       .lean();
 
     return res.status(200).json({
-      Artists: artists.map(a => ({
+      Artists: artists.map((a) => ({
         ...a,
         ArtistID: a._id.toString(),
       })),
