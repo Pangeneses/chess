@@ -1,4 +1,4 @@
-.showcase-container {
+.artist-container {
   position: relative;
   top: 0%;
   height: 100%;
@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-.showcase-abanner {
+.artist-abanner {
   position: absolute;
   top: 7.5%;
   height: 40%;
@@ -26,7 +26,7 @@
   justify-content: center;
 }
 
-.showcase-artist {
+.artist-artist {
   position: absolute;
   top: 55%;
   height: 3em;
@@ -46,13 +46,13 @@
   color: red;
 }
 
-.showcase-artist::placeholder {
+.artist-artist::placeholder {
   font-size: inherit; 
   line-height: inherit;
   color: red;
 }
 
-.showcase-about {
+.artist-about {
   position: absolute;
   top: 65%;
   left: 50%;
@@ -74,14 +74,14 @@
   color: red;
 }
 
-.showcase-about::placeholder {
+.artist-about::placeholder {
   font-size: inherit;
   line-height: inherit;
   text-align: center;
   color: red;
 }
 
-.showcase-location {
+.artist-location {
   position: absolute;
   top: 80%;
   height: 1.5em;
@@ -102,13 +102,13 @@
 }
 
 
-.showcase-location::placeholder {
+.artist-location::placeholder {
   font-size: inherit; 
   line-height: inherit;
   color: red;
 }
 
-.showcase-confirm {
+.artist-confirm {
   position: relative;
   top: 90%;
   height: 3.0em;
@@ -119,11 +119,11 @@
   flex-direction: row;
 }
 
-.showcase-confirm img {
+.artist-confirm img {
   width: 95%;
 }
 
-.showcase-confirm-reject {
+.artist-confirm-reject {
   flex: 1;  
   font-size: 3.0em;
   filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg) brightness(95%) contrast(115%);

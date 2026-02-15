@@ -1,24 +1,24 @@
-<div class="showcase-container">
-  <div class="showcase-abanner" (click)="onFileSelectTriggered()">
+<div class="artist-container">
+  <div class="artist-abanner" (click)="onFileSelectTriggered()">
     <img src="{{ abannerURL }}" alt="Banner" />
   </div>
 
-  <textarea class="showcase-artist" >{{ artistName }}</textarea>
+  <textarea class="artist-artist" >{{ artistName }}</textarea>
 
   <textarea
-    class="showcase-about"
+    class="artist-about"
   >
     {{ artistAbout }}
   </textarea>
 
   <textarea
-    class="showcase-location"
+    class="artist-location"
   >
     {{ artistLocation }}
   </textarea>
 
-  <div class="showcase-confirm">
-    <div class="showcase-confirm-reject" [routerLink]="['/artists']" routerLinkActive="active">
+  <div class="artist-confirm">
+    <div class="artist-confirm-reject" [routerLink]="['/artists']" routerLinkActive="active">
       <img src="/icons/x.svg" alt="X" />
     </div>
   </div>

@@ -17,7 +17,7 @@ import { ArtistExtended } from '@kwe/types/artistType/artist.type';
   templateUrl: './showcase.component.html',
   styleUrl: './showcase.component.scss',
 })
-export class ShowcaseComponent implements OnInit {
+export class ArtistComponent implements OnInit {
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
   CurrentArtist: ArtistExtended | null = null;
