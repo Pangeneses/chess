@@ -29,17 +29,18 @@
 .showcase-artist {
   position: absolute;
   top: 55%;
-  height: 3rem;
+  height: 3.0rem;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
   max-width: 100%;
 
-  font-size: 3em;
-  line-height: 1.1em;
+  font-size: 3.0em;
+  line-height: 3.0em;
 
   text-align: center;
   resize: none;
+  overflow: hidden;
   background: transparent;
   outline: none;
   border: none;
@@ -94,6 +95,7 @@
   line-height: 1.1em;
 
   text-align: center;
+  overflow: hidden;
   resize: none;
   background: transparent;
   outline: none;
