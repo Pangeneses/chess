@@ -46,13 +46,15 @@ export class ShowcaseComponent implements OnInit {
         return;
       }
 
-    console.log(this.abannerURL);
+      console.log(this.abannerURL);
       this.loadBannerFileFromURL(this.abannerURL);
     });
   }
 
   private async loadBannerFileFromURL(url: string) {
-    const response = await fetch('https://pangeneses.com/public/abanner/25f13215-abe6-499b-8507-4b38b0b8ca11.webp');
+    const response = await fetch(
+      'https://pangeneses.com/public/abanner/25f13215-abe6-499b-8507-4b38b0b8ca11.webp',
+    );
     const blob = await response.blob();
     this.abannerFile = new File([blob], '25f13215-abe6-499b-8507-4b38b0b8ca11.webp', {
       type: blob.type,
@@ -88,12 +90,6 @@ export class ShowcaseComponent implements OnInit {
   }
 
   submitArtist(): void {
-    console.log(this.artistName);
-
-    console.log(this.artistAbout);
-
-    console.log(this.artistLocation);
-
     if (!this.artistName || !this.artistAbout) {
       alert('Title and content are required.');
       return;
@@ -101,6 +97,15 @@ export class ShowcaseComponent implements OnInit {
 
     if (!this.CurrentUser?.ID) {
       alert('Cannot submit artist: missing user ID.');
+      return;
+    }
+
+    const locationPattern = /^[a-zA-Z0-9-;, ]+$/;
+
+    if (!locationPattern.test(this.artistLocation)) {
+      alert(
+        'Location contains invalid characters. Allowed: letters, numbers, spaces, hyphens, semicolons, commas.',
+      );
       return;
     }
 

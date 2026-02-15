@@ -48,7 +48,7 @@ const ArtistSchema = new Schema({
     trim: true,
     validate: {
       validator: function (v) {
-        return /^[a-zA-Z0-9-; ]+$/.test(v);
+        return /^[a-zA-Z0-9-;, ]+$/.test(v);
       },
       message: props => `Artist location required.`
     },
