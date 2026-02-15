@@ -20,20 +20,19 @@
 
             <div class="artist-about" [innerHTML]="artist.About"></div>
 
-            <div class="artist-footer">
-            </div>
+            <div class="artist-footer"></div>
           </div>
 
           <div class="artist-image">
             @if (artist.ABanner) {
               <img
-                src="{{ ABANNER_REPO }}/{{ artist?.ABanner }}"
+                src="{{ AVATAR_REPO }}/{{ CurrentUser?.Avatar }}"
                 alt="Artist Image"
               />
             }
             @if (!artist.ABanner) {
               <img
-                src="{{ ABANNER_REPO }}/25f13215-abe6-499b-8507-4b38b0b8ca11.webp'"
+                src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
                 alt="Artist Image"
               />
             }

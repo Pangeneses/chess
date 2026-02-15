@@ -7,10 +7,12 @@ import { FilterComponent } from '../../utilityComponents/filterComponent/filter.
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
+import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 
 import { environment } from '../../../environments/environment';
 
+import { UserExtended } from '../../../types/userTypes/user.types';
 import { ArtistExtended } from '../../../types/artistType/artist.type';
 import { Filter } from '../../../types/filterTypes/filter.types';
 
@@ -28,7 +30,10 @@ import { Filter } from '../../../types/filterTypes/filter.types';
   styleUrl: './artists.component.scss',
 })
 export class ArtistsComponent implements OnInit {
+  readonly AVATAR_REPO = environment.endpoints.auth.public;
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
+
+  CurrentUser: UserExtended | null = null;
 
   artistChunk: ArtistExtended[] = [];
 
@@ -42,6 +47,7 @@ export class ArtistsComponent implements OnInit {
   constructor(
     private router: Router,
     private platformService: PlatformService,
+    private userService: UserService,
     private artistService: ArtistService,
   ) {
     this.artistService.artists$.subscribe((list) => {
@@ -50,8 +56,16 @@ export class ArtistsComponent implements OnInit {
     this.platform = this.platformService.platform;
   }
 
-  ngOnInit(): void {    
-    this.fetch(this.filtered, undefined, undefined);  
+  ngOnInit(): void {
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
+
+      if (this.CurrentUser === null) {
+        this.router.navigate(['/']);
+        return;
+      }
+      this.fetch(this.filtered, undefined, undefined);
+    });
   }
 
   get lastCursor(): string | undefined {

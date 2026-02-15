@@ -79,24 +79,7 @@
   background-color: whitesmoke;
 }
 
-.artist-image {
-  flex: 0 0 15.5em;
-  max-height: 11em;
-  min-width: 15.5em;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  background-color: black;
-}
-
-.artist-image img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.artist-title {
+.artist-name {
   flex: 1 0 1.4em;
   font-size: 1.2em;
   max-height: 3em;
@@ -129,26 +112,26 @@
   border-top: 1px solid black;
 }
 
+.artist-image {
+  flex: 0 0 15.5em;
+  max-height: 11em;
+  min-width: 15.5em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background-color: black;
+}
+
+.artist-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
 .artist-author {
   flex: 1;
   font-size: 0.6em;
-}
-
-.artist-date {
-  flex: 1;
-  font-size: 0.6em;
-}
-
-.artist-category {
-  flex: 1;
-  font-size: 0.6em;
-}
-
-.artist-hashtags {
-  flex: 0 0 0.7em;
-  padding-top: 0.5em;
-  font-size: 0.6em;
-  border-top: 1px solid black;
 }
 
 .artists-footer {
