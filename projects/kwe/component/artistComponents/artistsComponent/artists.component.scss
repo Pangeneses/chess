@@ -80,16 +80,9 @@
 }
 
 .artist-name {
-  flex: 1 1 3.0em;
+  flex: 0 0 3.0em;
   font-size: 2.8em;
-  max-height: 3.0em;
   min-width: 100%;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: inline-block;
   color: black;
   border-bottom: 1px solid black;
 }
