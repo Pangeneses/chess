@@ -78,10 +78,9 @@
 }
 
 .artist-name {
-  flex: 0 0 auto;          
-  height: 3em;         
-  line-height: 2.0em;     
-  font-size: 2.5em;
+  flex: 0 0 3.0em;        
+  font-size: 2.5em;   
+  line-height: 2.0em;   
   min-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -90,20 +89,18 @@
   border-bottom: 1px solid black;
 }
 
-
 .artist-about {
-  flex: 0 0 calc(100% - 3.7em);
+  flex: 0 0 7.0em;
   font-size: 0.8em;
   line-height: 1.4em;
   overflow-y: hidden;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
-  text-overflow: ellipsis;
 }
 
 .artist-footer {
-  flex: 0 0 0.7em;
+  flex: 0 0 1.0em;
   padding-top: 0.25em;
   display: flex;
   flex-direction: row;
@@ -113,11 +110,9 @@
 .artist-image {
   flex: 0 0 15.5em;
   max-height: 11em;
-  min-width: 15.5em;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100%;
   background-color: black;
 }
 
