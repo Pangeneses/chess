@@ -16,9 +16,9 @@
       @for (artist of artistChunk; track artistTrackFN($index, artist)) {
         <div class="artists-artist-card" (click)="readArtist(artist.ArtistID)">
           <div class="artist-content">
-            <div class="artist-name" [innerHTML]="artist.Name"></div>
+            <div class="artist-name">{{ artist.Name }}</div>
 
-            <div class="artist-about" [innerHTML]="artist.About"></div>
+            <div class="artist-about">{{ artist.About }}</div>
 
             <div class="artist-footer"></div>
           </div>
