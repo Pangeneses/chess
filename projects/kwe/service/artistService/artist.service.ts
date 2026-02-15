@@ -122,7 +122,9 @@ export class ArtistService {
   }
 
   getArtistByUserID(id: string) {
-    return this.http.get<ArtistExtended>(`${this.endpoints.cerberus.baseV1}/artist/user/${id}`);
+    return this.http
+      .get<{ Artist: ArtistExtended }>(`${this.endpoints.cerberus.baseV1}/artist/user/${id}`)
+      .pipe(map((res) => res.Artist));
   }
 
   /* ---------- create / update artist ---------- */
