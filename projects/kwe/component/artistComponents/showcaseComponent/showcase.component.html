@@ -3,15 +3,16 @@
     <img src="{{ abannerURL }}" alt="Banner" />
   </div>
 
-  <textarea class="showcase-artist" placeholder="ARTIST">{{ artistName }}</textarea>
+  <textarea class="showcase-artist" placeholder="ARTIST" [(ngModel)]="artistName"></textarea>
 
   <textarea
     class="showcase-about"
     placeholder="Write something about the artist…"
     (input)="autoSize($event)"
-  >{{ artistAbout }}</textarea>
+    [(ngModel)]="artistAbout"
+  ></textarea>
 
-  <textarea class="showcase-location" placeholder="LOCATION">{{ artistLocation }}</textarea>
+  <textarea class="showcase-location" placeholder="LOCATION" [(ngModel)]="artistLocation"></textarea>
 
   <div class="showcase-confirm">
     <div class="showcase-confirm-accept" (click)="submitArtist()">
