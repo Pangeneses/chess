@@ -5,15 +5,15 @@ const router = express.Router();
 const artistController = require('../../controllers/artist.controller');
 
 // Post artist
-router.post('/', artistsController.updateArtist);
+router.post('/', artistController.updateArtist);
 
 // Get artist
-router.get('/', artistsController.updateArtist);
+router.get('/', artistController.updateArtist);
 
 // Get artists chunk
-router.get('/chunk', artistsController.getArtistChunk);
+router.get('/chunk', artistController.getArtistChunk);
 
 // Delete artist
-router.delete('/:id', artistsController.getArtist);
+router.delete('/:id', artistController.getArtist);
 
 module.exports = router;
