@@ -1,21 +1,19 @@
 <div class="artist-container">
   <div class="artist-abanner">
-    <img src="{{ abannerURL }}" alt="Banner" />
+    <img [src]="abannerURL" alt="Banner" />
   </div>
 
-  <textarea class="artist-name" >{{ artistName }}</textarea>
+  <div class="artist-name display-field">
+    {{ artistName }}
+  </div>
 
-  <textarea
-    class="artist-about"
-  >
+  <div class="artist-about display-field">
     {{ artistAbout }}
-  </textarea>
+  </div>
 
-  <textarea
-    class="artist-location"
-  >
+  <div class="artist-location display-field">
     {{ artistLocation }}
-  </textarea>
+  </div>
 
   <div class="artist-confirm">
     <div class="artist-confirm-reject" [routerLink]="['/artists']" routerLinkActive="active">
