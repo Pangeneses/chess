@@ -41,21 +41,38 @@ export class ShowcaseComponent implements OnInit {
     this.userService.currentUser$.subscribe((user) => {
       this.CurrentUser = user;
 
-      if (this.CurrentUser === null) {
+      if (!this.CurrentUser) {
         this.router.navigate(['/']);
         return;
       }
 
-      //this.loadBannerFileFromURL(this.abannerURL);
+      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+        next: (artist) => {
+          if (!artist) {
+            console.log('No artist exists yet for this user.');
+            return;
+          }
+
+          this.artistName = artist.Name;
+          this.artistAbout = artist.About;
+          this.artistLocation = artist.Location;
+
+          if (artist.ABanner) {
+            this.abannerURL = artist.ABanner;
+            this.loadBannerFileFromURL();
+          }
+        },
+        error: (err) => {
+          console.error('Failed to load artist:', err);
+        },
+      });
     });
   }
 
-  private async loadBannerFileFromURL(url: string) {
-    const response = await fetch(
-      'https://pangeneses.com/public/abanner/25f13215-abe6-499b-8507-4b38b0b8ca11.webp',
-    );
+  private async loadBannerFileFromURL() {
+    const response = await fetch(this.ABANNER_REPO + '/' + this.abannerURL);
     const blob = await response.blob();
-    this.abannerFile = new File([blob], '25f13215-abe6-499b-8507-4b38b0b8ca11.webp', {
+    this.abannerFile = new File([blob], this.abannerURL, {
       type: blob.type,
     });
     console.log(this.abannerFile);
