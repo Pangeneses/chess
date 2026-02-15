@@ -46,6 +46,7 @@ export class ShowcaseComponent implements OnInit {
         return;
       }
 
+    console.log(this.abannerURL);
       this.loadBannerFileFromURL(this.abannerURL);
     });
   }
