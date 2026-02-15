@@ -30,7 +30,7 @@ const ArtistSchema = new Schema({
       message: props => `About artist includes special characters.`
     }
   },
-  Avatar: {
+  ABanner: {
     type: String,
     required: [true, `Artist avatar required.`],
     trim: true,
@@ -38,7 +38,7 @@ const ArtistSchema = new Schema({
       validator: function (v) {
         return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i.test(v);
       },
-      message: props => `Avatar must be a UUID with .png, .webp or .jpg extension.`
+      message: props => `ABanner must be a UUID with .png, .webp or .jpg extension.`
     },
     default: "25f13215-abe6-499b-8507-4b38b0b8ca11.webp"
   },

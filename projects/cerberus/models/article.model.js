@@ -36,9 +36,9 @@ const ArticleSchema = new Schema({
     trim: true,
     validate: {
       validator: function (v) {
-        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg)$/i.test(v);
+        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i.test(v);
       },
-      message: props => `ArticleJournalBanner must be a UUID with .webp or .jpg extension.`
+      message: props => `ArticleJournalBanner must be a UUID with .webp, .jpg, or .png extension.`
     },
     default: "d741b779-9c57-472a-a983-5c1dcaef7426.webp"
   },

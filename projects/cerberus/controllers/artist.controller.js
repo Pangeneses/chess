@@ -11,7 +11,7 @@ const AVATAR_REGEX =
    ========================================================= */
 const newArtist = async (req, res) => {
   try {
-    const { UserID, Name, Avatar, About, Location } = req.body;
+    const { UserID, Name, ABanner, About, Location } = req.body;
 
     /* ---------- validation ---------- */
 
@@ -23,10 +23,10 @@ const newArtist = async (req, res) => {
       return res.status(400).json({ error: 'Artist name is required.' });
     }
 
-    if (Avatar !== undefined) {
-      if (typeof Avatar !== 'string' || !AVATAR_REGEX.test(Avatar)) {
+    if (ABanner !== undefined) {
+      if (typeof ABanner !== 'string' || !AVATAR_REGEX.test(ABanner)) {
         return res.status(400).json({
-          error: 'Avatar must be a UUID with .png, .webp or .jpg extension.',
+          error: 'ABanner must be a UUID with .png, .webp or .jpg extension.',
         });
       }
     }
@@ -53,7 +53,7 @@ const newArtist = async (req, res) => {
     const ArtistModel = getArtistModel(req.dbName);
     const userObjectId = new mongoose.Types.ObjectId(UserID);
 
-    const updates = { Name, Avatar, About, Location };
+    const updates = { Name, ABanner, About, Location };
 
     const artist = await ArtistModel.findOneAndUpdate(
       { UserID: userObjectId },
@@ -194,10 +194,10 @@ const updateArtistInternal = async (req, res) => {
       }
     }
 
-    if (updates.Avatar !== undefined) {
-      if (typeof updates.Avatar !== 'string' || !AVATAR_REGEX.test(updates.Avatar)) {
+    if (updates.ABanner !== undefined) {
+      if (typeof updates.ABanner !== 'string' || !AVATAR_REGEX.test(updates.ABanner)) {
         return res.status(400).json({
-          error: 'Avatar must be a UUID with .png, .webp or .jpg extension.',
+          error: 'ABanner must be a UUID with .png, .webp or .jpg extension.',
         });
       }
     }
