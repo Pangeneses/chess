@@ -70,7 +70,7 @@ export class ShowcaseComponent implements OnInit {
   }
 
   private async loadBannerFileFromURL() {
-    const response = await fetch('./public/abanner/' + this.abannerURL);
+    const response = await fetch('/srv/cerberus/api/public/abanner/' + this.abannerURL);
     const blob = await response.blob();
     this.abannerFile = new File([blob], this.abannerURL, {
       type: blob.type,
