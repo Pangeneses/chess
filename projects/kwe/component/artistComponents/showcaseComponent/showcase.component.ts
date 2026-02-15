@@ -56,6 +56,7 @@ export class ShowcaseComponent implements OnInit {
     this.abannerFile = new File([blob], '25f13215-abe6-499b-8507-4b38b0b8ca11.webp', {
       type: blob.type,
     });
+    console.log(this.abannerFile);
   }
 
   autoSize(event: Event): void {
