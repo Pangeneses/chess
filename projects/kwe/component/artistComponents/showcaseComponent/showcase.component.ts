@@ -11,11 +11,7 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 
 @Component({
   selector: 'app-component-showcase',
-  imports: [
-    CommonModule,
-    RouterLink,
-    RouterLinkActive,
-  ],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './showcase.component.html',
   styleUrl: './showcase.component.scss',
 })
@@ -60,6 +56,12 @@ export class ShowcaseComponent implements OnInit {
   }
 
   submitArtist(): void {
+    console.log(this.artistName);
+
+    console.log(this.artistAbout);
+
+    console.log(this.artistLocation);
+
     if (!this.artistName || !this.artistAbout) {
       alert('Title and content are required.');
       return;
