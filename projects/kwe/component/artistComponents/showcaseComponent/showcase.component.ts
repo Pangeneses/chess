@@ -52,7 +52,7 @@ export class ShowcaseComponent implements OnInit {
   }
 
   private async loadBannerFileFromURL(url: string) {
-    const response = await fetch('./projects/cerberus/public/abanner/25f13215-abe6-499b-8507-4b38b0b8ca11.webp');
+    const response = await fetch('https://pangeneses.com//public/abanner/25f13215-abe6-499b-8507-4b38b0b8ca11.webp');
     const blob = await response.blob();
     this.abannerFile = new File([blob], '25f13215-abe6-499b-8507-4b38b0b8ca11.webp', {
       type: blob.type,
