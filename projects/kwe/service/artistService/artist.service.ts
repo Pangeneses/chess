@@ -121,6 +121,10 @@ export class ArtistService {
     return list.find((a) => a.ArtistID === id) ?? null;
   }
 
+  getArtistByUserID(id: string) {
+    return this.http.get<ArtistExtended>(`${this.endpoints.cerberus.baseV1}/artist/user/${id}`);
+  }
+
   /* ---------- create / update artist ---------- */
 
   saveArtist(artist: Artist, abannerFile: File): boolean {
@@ -164,10 +168,12 @@ export class ArtistService {
           console.error('Save artist failed:', err);
 
           if (payload.ABanner) {
-            this.http.delete(`${this.endpoints.cerberus.data}/abanner/${payload.ABanner}`).subscribe({
-              next: () => console.log('Rolled back abanner:', payload.ABanner),
-              error: (delErr) => console.error('Failed to delete orphaned abanner:', delErr),
-            });
+            this.http
+              .delete(`${this.endpoints.cerberus.data}/abanner/${payload.ABanner}`)
+              .subscribe({
+                next: () => console.log('Rolled back abanner:', payload.ABanner),
+                error: (delErr) => console.error('Failed to delete orphaned abanner:', delErr),
+              });
           }
 
           alert('Failed to save artist. Please try again.');

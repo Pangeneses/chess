@@ -1,45 +1,25 @@
-<div class="artist-container">
-  <app-component-header class="artist-header" />
-
-  <div class="artist-card">
-    <div class="artist-close" [routerLink]="['/artists']" routerLinkActive="active">
-      <img src="/icons/x.svg" alt="X" />
-    </div>
-
-    <div class="artist-journal-info">
-      <div class="artist-detail-split">
-        <img class="artist-image" src="{{ ABANNER_REPO }}/{{ CurrentArtist?.ABanner }}" />
-      </div>
-
-      <div class="artist-detail-split">
-        <div class="artist-details">
-          <p>Author: {{ CurrentArtist?.ArtistUsername }}</p>
-          <p>Date: {{ CurrentArtist?.ArtistDate | date:'yyyy-MM-dd' }}</p>
-          <p>Details: {{ CurrentArtist?.ArtistJournalDesc }}</p>
-        </div>
-
-        <div class="artist-category">
-          <p>Category: {{ CurrentArtist?.ArtistCategory.category }}</p>
-        </div>
-
-        <div class="artist-subcategory">
-          <p>Subcategory: {{ CurrentArtist?.ArtistCategory.subcategory }}</p>
-        </div>
-
-        <div class="artist-hashtags">
-          @if (CurrentArtist?.ArtistHashtags?.length > 0) {
-            <p>{{ CurrentArtist.ArtistHashtags.join(', ') }}</p>
-          }
-        </div>
-      </div>
-    </div>
-
-    <div class="artist-content">
-      <div class="artist-title" [innerHTML]="CurrentArtist?.ArtistTitle"></div>
-
-      <div class="artist-text-container" [innerHTML]="CurrentArtist?.ArtistBody"></div>
-    </div>
+<div class="showcase-container">
+  <div class="showcase-abanner" (click)="onFileSelectTriggered()">
+    <img src="{{ abannerURL }}" alt="Banner" />
   </div>
 
-  <app-component-footer class="artist-footer"></app-component-footer>
+  <textarea class="showcase-artist" >{{ artistName }}</textarea>
+
+  <textarea
+    class="showcase-about"
+  >
+    {{ artistAbout }}
+  </textarea>
+
+  <textarea
+    class="showcase-location"
+  >
+    {{ artistLocation }}
+  </textarea>
+
+  <div class="showcase-confirm">
+    <div class="showcase-confirm-reject" [routerLink]="['/artists']" routerLinkActive="active">
+      <img src="/icons/x.svg" alt="X" />
+    </div>
+  </div>
 </div>

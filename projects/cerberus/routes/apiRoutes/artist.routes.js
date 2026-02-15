@@ -13,6 +13,9 @@ router.get('/chunk', artistController.getArtistChunk);
 // Get a single artist by ID
 router.get('/:id', artistController.getArtist);
 
+// Get a single artist by User ID
+router.get('/user/:uid', artistController.getArtistByUserID);
+
 // Update entire artist by ID
 router.put('/:id', artistController.putArtist);
 

@@ -1,80 +1,73 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
-import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
-
+import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 
 import { environment } from '../../../environments/environment';
 
-@Component({
-  selector: 'app-component-artist',
-  imports: [
-    CommonModule,
-    HeaderComponent,
-    FooterComponent,
-    RouterLink,
-    RouterLinkActive
-  ],
-  templateUrl: './artist.component.html',
-  styleUrls: ['./artist.component.scss'],
-})
-export class ArtistComponent implements OnInit {
+import { UserExtended } from '../../../types/userTypes/user.types';
+import { ArtistExtended } from '@kwe/types/artistType/artist.type';
 
+@Component({
+  selector: 'app-component-showcase',
+  imports: [FormsModule, CommonModule, RouterLink, RouterLinkActive],
+  templateUrl: './showcase.component.html',
+  styleUrl: './showcase.component.scss',
+})
+export class ShowcaseComponent implements OnInit {
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
-  CurrentArtist: any | null = null;
+  CurrentArtist: ArtistExtended | null = null;
+  CurrentUser: UserExtended | null = null;
 
-  loading = true;
-  error: string | null = null;
+  abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
+
+  artistName: string = '';
+
+  artistAbout: string = '';
+
+  artistLocation: string = '';
 
   constructor(
-    private route: ActivatedRoute,
     private router: Router,
+    private userService: UserService,
     private artistService: ArtistService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
-    
-    const navigation = this.router.currentNavigation();
-    const stateArtist = navigation?.extras?.state?.['artist'] || history.state?.artist;
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
 
-    if (stateArtist) {
-      this.CurrentArtist = stateArtist;
-      this.loading = false;
-      return;
-    }
-
-    this.route.queryParams.subscribe((params) => {
-      const artistID = params['id'];
-
-      if (artistID) {
-        this.loadArtist(artistID);
-      } else {
-        this.error = 'No Artist ID provided.';
-        this.loading = false;
+      if (!this.CurrentUser) {
+        this.router.navigate(['/']);
+        return;
       }
+
+      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+        next: (artist) => {
+          if (!artist) {
+            console.log('No artist exists yet for this user.');
+            return;
+          }
+
+          this.CurrentArtist = artist;
+
+          this.artistName = artist.Name;
+          this.artistAbout = artist.About;
+          this.artistLocation = artist.Location;
+
+          if (artist.ABanner) {
+            this.abannerURL = artist.ABanner;
+          }
+        },
+        error: (err) => {
+          console.error('Failed to load artist:', err);
+        },
+      });
     });
   }
 
-  loadArtist(artistID: string) {
-    this.loading = true;
-
-    const artistData = this.artistService.getArtistByID(artistID);
-
-    if (!artistData) {
-      this.error = 'Artist not found.';
-      this.loading = false;
-      return;
-    }
-
-    this.CurrentArtist = artistData;
-    this.loading = false;
-  }
-
-  CleanNBSP(text: string): string {
-    return text?.replace(/\u00A0/g, ' ') ?? '';
-  }
 }
