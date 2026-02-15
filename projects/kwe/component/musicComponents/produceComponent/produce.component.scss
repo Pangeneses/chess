@@ -88,10 +88,10 @@
   top: 0;
   height: calc(100% - 7.4em);
   width: 100%;
-  padding-left: 0.35em;
+  padding-left: 0.35rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25em;
+  gap: 0.25rem;
   font-size: 1em;
   line-height: 1.2em;
   text-wrap: wrap;
@@ -102,19 +102,19 @@
 
 .produce-category {
   position: absolute;
-  bottom: 2.4em;
-  height: 5em;
+  bottom: 2.4rem;
+  height: 5rem;
   width: 100%;
   border: 2px solid #544380;
 }
 
 .produce-hashtags {
   position: absolute;
-  bottom: 0em;
-  height: 2.4em;
+  bottom: 0rem;
+  height: 2.4rem;
   width: 100%;
   font-size: 1em;
-  padding-left: 0.35em;
+  padding-left: 0.35rem;
   display: flex;
   align-content: center;
   border: 2px solid #544380;
@@ -129,19 +129,19 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  gap: 0.2em;
+  gap: 0.2rem;
 }
 
 .produce-title {
-  flex: 0 0 2.2em;
+  flex: 0 0 2.2rem;
   width: 100%;
-  padding: 0.35em;
+  padding: 0.35rem;
   background-color: whitesmoke;
 }
 
 .produce-title-text {
-  flex: 0 0 1.5em;
-  height: 1.5em;
+  flex: 0 0 1.5rem;
+  height: 1.5rem;
   width: 100%;
   font-size: 1.5em;
   line-height: 1.5em;
@@ -150,7 +150,7 @@
   overflow: hidden;
   white-space: nowrap;
   min-width: 0;
-  outline: none; 
+  outline: none;
   box-shadow: none;
   border: none;
   background-color: transparent;
@@ -166,32 +166,32 @@
   overflow-y: scroll;
   display: flex;
   flex-direction: column;
-  gap: 0.25em;
-  padding: 0.2em;
+  gap: 0.25rem;
+  padding: 0.2rem;
   background-color: whitesmoke;
 }
 
 .produce-credit {
-  flex: 0 0 1.5em;
+  flex: 0 0 1.5rem;
   width: 100%;
   display: flex;
   flex-direction: row;
-  padding: 0.15em;
+  padding: 0.15rem;
   border: 2px solid black;
 }
 
 .produce-credit-index-lbl,
 .produce-credit-title-lbl,
 .produce-credit-credit-lbl {
-  flex: 0 0 7em;
+  flex: 0 0 7rem;
   display: flex;
-  padding-left: 0.2em;
+  padding-left: 0.2rem;
   align-items: center;
   border: 1px solid black;
 }
 
 .produce-credit-index {
-  flex: 0 0 1.5em;
+  flex: 0 0 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -202,7 +202,7 @@
 .produce-credit-credit {
   flex: 1;
   display: flex;
-  padding-left: 0.2em;
+  padding-left: 0.2rem;
   align-items: center;
   border: 1px solid black;
 }
@@ -221,15 +221,15 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.25em;
+  gap: 0.25rem;
   overflow-y: scroll;
   background-color: whitesmoke;
 }
 
 .produce-track {
-  flex: 0 1 7em;
+  flex: 0 1 7rem;
   width: 100%;
-  padding: 0.15em;
+  padding: 0.15rem;
 }
 
 .produce-add-track {

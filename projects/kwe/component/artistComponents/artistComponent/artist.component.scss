@@ -29,16 +29,16 @@
 .artist-name {
   position: absolute;
   top: 55%;
-  height: 3em;
+  height: 3rem;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
   max-width: 100%;
-  
+
   font-size: 3em;
   line-height: 1.1em;
 
-  text-align: center;     
+  text-align: center;
   resize: none;
   background: transparent;
   outline: none;
@@ -52,9 +52,9 @@
   left: 50%;
   transform: translateX(-50%);
 
-  width: 35vw;          
-  max-height: 25vh;     
-  min-height: 2.5em;
+  width: 35vw;
+  max-height: 25vh;
+  min-height: 2.5rem;
 
   font-size: 1.2em;
   line-height: 1.4em;
@@ -71,16 +71,16 @@
 .artist-location {
   position: absolute;
   top: 80%;
-  height: 1.5em;
+  height: 1.5rem;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
   max-width: 100%;
-  
+
   font-size: 1.5em;
   line-height: 1.1em;
 
-  text-align: center;     
+  text-align: center;
   resize: none;
   background: transparent;
   outline: none;
@@ -91,7 +91,7 @@
 .artist-confirm {
   position: relative;
   top: 90%;
-  height: 3.0em;
+  height: 3rem;
   left: 50%;
   width: 20%;
   transform: translateX(-50%);
@@ -104,7 +104,8 @@
 }
 
 .artist-confirm-reject {
-  flex: 1;  
-  font-size: 3.0em;
-  filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg) brightness(95%) contrast(115%);
+  flex: 1;
+  font-size: 3em;
+  filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg)
+    brightness(95%) contrast(115%);
 }

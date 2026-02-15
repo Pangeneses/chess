@@ -34,10 +34,10 @@
   height: 61%;
   left: 25%;
   width: 50%;
-  padding: 0.2em;
+  padding: 0.2rem;
   display: flex;
   flex-direction: row;
-  gap: 0.15em;
+  gap: 0.15rem;
   background-color: #544380;
 }
 
@@ -58,7 +58,7 @@
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
-  gap: 0.2em;
+  gap: 0.2rem;
   scrollbar-color: #544380 whitesmoke;
 }
 
@@ -71,12 +71,14 @@
 
 .broadcasts-stream-card {
   flex: 1 0 auto;
-  max-height: 11em;
+  max-height: 11rem;
   overflow: hidden;
   display: flex;
   flex-direction: row;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 
   &:hover {
     transform: translateY(-2px);
@@ -93,24 +95,24 @@
   flex: 1 1 67.5%;
   display: flex;
   flex-direction: column;
-  padding: 0.2em;
-  gap: 0.2em;
+  padding: 0.2rem;
+  gap: 0.2rem;
   background-color: whitesmoke;
 }
 
 .stream-title-row {
-  flex: 1 0 1.4em;
+  flex: 1 0 1.4rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5em;
+  gap: 0.5rem;
   border-bottom: 1px solid black;
 }
 
 .stream-title {
   flex: 1 1 auto;
   font-size: 1.2em;
-  max-height: 3em;
+  max-height: 3rem;
   white-space: normal;
   word-break: break-word;
   overflow-wrap: break-word;
@@ -124,7 +126,7 @@
   padding: 2px 8px;
   background: #ff0000;
   color: white;
-  font-size: 0.7em;
+  font-size: 0em;
   font-weight: bold;
   border-radius: 3px;
   letter-spacing: 0.5px;
@@ -147,7 +149,7 @@
 }
 
 .stream-plot {
-  flex: 0 1 5.6em;
+  flex: 0 1 5.6rem;
   font-size: 0.8em;
   line-height: 1.4em;
   overflow-y: hidden;
@@ -158,8 +160,8 @@
 }
 
 .stream-footer {
-  flex: 0 0 0.7em;
-  padding-top: 0.25em;
+  flex: 0 0 0.7rem;
+  padding-top: 0.25rem;
   display: flex;
   flex-direction: row;
   border-top: 1px solid black;
@@ -182,8 +184,8 @@
 }
 
 .stream-hashtags {
-  flex: 0 0 0.7em;
-  padding-top: 0.5em;
+  flex: 0 0 0.7rem;
+  padding-top: 0.5rem;
   font-size: 0.6em;
   border-top: 1px solid black;
 }

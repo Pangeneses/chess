@@ -44,7 +44,7 @@
   width: 95%;
 }
 
-.shop-confirm-accept, 
+.shop-confirm-accept,
 .shop-confirm-reject {
   position: relative;
   top: 0;
@@ -83,7 +83,7 @@
   flex: 1;
   max-height: 100%;
   max-width: 100%;
-  padding: 0.1em;
+  padding: 0.1rem;
 }
 
 .shop-details {
@@ -109,9 +109,9 @@
 }
 
 .shop-details p {
-  flex: 0 0 1.5em;
+  flex: 0 0 1.5rem;
   font-size: 1em;
-  padding: 0.2em;
+  padding: 0.2rem;
   text-wrap: wrap;
 }
 
@@ -132,15 +132,15 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  gap: 0.2em;
+  gap: 0.2rem;
   border: 2px solid #544380;
 }
 
 .shop-title {
   flex: 0 0 8%;
   font-size: 1.2em;
-  padding: 0.2em;
-  padding-left: 0.45em;
+  padding: 0.2rem;
+  padding-left: 0.45rem;
   resize: none;
   background-color: whitesmoke;
 }

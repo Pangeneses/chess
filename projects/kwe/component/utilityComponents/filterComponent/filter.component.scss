@@ -24,32 +24,32 @@
   height: 94%;
   left: 2%;
   width: 20%;
-  padding: 0.2em;
+  padding: 0.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2em;
+  gap: 0.2rem;
   background-color: #544380;
 }
 
 .filter-category {
   position: relative;
   inset: 0;
-  height: 5.0em;
+  height: 5rem;
   width: 100%;
 }
 
 .filter-hashtags {
-  flex: 0 0 2.4em;
+  flex: 0 0 2.4rem;
   font-size: 1em;
-  padding: 0.25em;
+  padding: 0.25rem;
   background-color: whitesmoke;
   border-color: whitesmoke;
 }
 
 .filter-user-regex {
-  flex: 0 0 2.4em;
+  flex: 0 0 2.4rem;
   font-size: 1em;
-  padding: 0.25em;
+  padding: 0.25rem;
   background-color: whitesmoke;
   border-color: whitesmoke;
 }
@@ -63,9 +63,9 @@
   height: 94%;
   right: 2%;
   width: 20%;
-  padding: 0.2em;
+  padding: 0.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2em;
+  gap: 0.2rem;
   background-color: #544380;
 }

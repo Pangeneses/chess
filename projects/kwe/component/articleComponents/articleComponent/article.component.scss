@@ -35,7 +35,7 @@
   inset: 0;
   height: 100%;
   width: 2%;
-  padding: 0.2em;
+  padding: 0.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,10 +76,10 @@
   top: 0;
   height: calc(100% - 7.2em);
   width: 100%;
-  padding-left: 0.35em;
+  padding-left: 0.35rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25em;
+  gap: 0.25rem;
   font-size: 1em;
   line-height: 1.2em;
   text-wrap: wrap;
@@ -90,11 +90,11 @@
 
 .article-category {
   position: absolute;
-  bottom: 4.8em;
-  height: 2.4em;
+  bottom: 4.8rem;
+  height: 2.4rem;
   width: 100%;
   font-size: 1em;
-  padding: 0.35em;
+  padding: 0.35rem;
   display: flex;
   align-items: center;
   background-color: whitesmoke;
@@ -103,11 +103,11 @@
 
 .article-subcategory {
   position: absolute;
-  bottom: 2.4em;
-  height: 2.4em;
+  bottom: 2.4rem;
+  height: 2.4rem;
   width: 100%;
   font-size: 1em;
-  padding: 0.35em;
+  padding: 0.35rem;
   display: flex;
   align-items: center;
   background-color: whitesmoke;
@@ -116,11 +116,11 @@
 
 .article-hashtags {
   position: absolute;
-  bottom: 0em;
-  height: 2.4em;
+  bottom: 0rem;
+  height: 2.4rem;
   width: 100%;
   font-size: 1em;
-  padding: 0.35em;
+  padding: 0.35rem;
   display: flex;
   align-items: center;
   background-color: whitesmoke;
@@ -136,21 +136,21 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  gap: 0.2em;
+  gap: 0.2rem;
   border: 2px solid #544380;
 }
 
 .article-title {
   flex: 0 0 10%;
   font-size: 1.4em;
-  padding: 0.2em;
+  padding: 0.2rem;
   background-color: whitesmoke;
 }
 
 .article-text-container {
   flex: 0 1 auto;
   overflow-y: scroll;
-  padding: 0.35em;
+  padding: 0.35rem;
   background-color: whitesmoke;
   scrollbar-color: #544380 whitesmoke;
 }
@@ -161,7 +161,7 @@
   min-height: auto;
   height: auto;
   margin: 0.4em 0;
-  padding: 0.2em;
+  padding: 0.2rem;
   line-height: 1.4;
 }
 

@@ -4,7 +4,7 @@
   height: 100%;
   left: 0%;
   width: 100%;
-  gap: 0.2em;
+  gap: 0.2rem;
   display: flex;
   flex-direction: column;
 }
@@ -16,19 +16,19 @@
 }
 
 .document-toolbar {
-  flex: 0 0 2.8em;
+  flex: 0 0 2.8rem;
   flex-wrap: wrap;
-  padding: 0.2em;
+  padding: 0.2rem;
   display: flex;
   flex-direction: row;
-  gap: 0.2em;
+  gap: 0.2rem;
   background: whitesmoke;
   border: 1px solid black;
 }
 
 .document-toolbar button {
-  flex: 0 0 2.5em;
-  height: 2.5em;
+  flex: 0 0 2.5rem;
+  height: 2.5rem;
   padding: 4px 6px;
   font-size: 14px;
   cursor: pointer;
@@ -42,8 +42,8 @@
 }
 
 .document-toolbar button {
-  flex: 0 0 1.75em;
-  height: 2.5em;
+  flex: 0 0 1.75rem;
+  height: 2.5rem;
   padding: 4px 6px;
   font-size: 14px;
   cursor: pointer;
@@ -52,14 +52,14 @@
 .document-select-style,
 .document-font-select {
   flex: 1;
-  height: 2.5em;
+  height: 2.5rem;
   padding: 4px 6px;
   font-size: 14px;
   cursor: pointer;
 }
 
 .document-editor {
-  flex: 1 1 300em;
+  flex: 1 1 300rem;
   min-height: 0;
   padding: 12px;
   border: 1px solid black;

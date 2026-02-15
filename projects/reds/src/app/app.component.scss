@@ -45,7 +45,7 @@
   left: 50%;
   width: 90%;
   transform: translateX(-50%);
-  font-size: 2rem;
+  font-size: 2rrem;
   color: #9f2727;
   text-align: center;
   white-space: nowrap;
@@ -58,7 +58,7 @@
   left: 50%;
   width: 80%;
   transform: translateX(-50%);
-  font-size: 1.2rem;
+  font-size: 1.2rrem;
   color: #9f2727;
   text-align: center;
   white-space: nowrap;
@@ -68,8 +68,8 @@
   position: absolute;
   top: 86%;
   width: 15%;
-  padding: 1rem 2rem;
-  font-size: 1.2rem;
+  padding: 1rem 2rrem;
+  font-size: 1.2rrem;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -111,7 +111,7 @@
   left: 32.5%;
 }
 
-.app-router{
+.app-router {
   position: fixed;
   inset: 0;
   width: 100%;

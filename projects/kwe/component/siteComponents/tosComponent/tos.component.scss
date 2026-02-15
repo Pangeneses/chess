@@ -21,10 +21,10 @@
   height: 80%;
   left: 32%;
   width: 36%;
-  padding: 0.2em;
+  padding: 0.2rem;
   display: flex;
   flex-direction: row;
-  gap: 0.15em;
+  gap: 0.15rem;
   background-color: #544380;
 }
 
@@ -42,10 +42,10 @@
 
 .tos-content {
   flex: 1;
-  padding: 3em;
+  padding: 3rem;
   display: flex;
   flex-direction: column;
-  gap: .75em;
+  gap: 0.75rem;
   text-align: justify;
   overflow-y: scroll;
   scrollbar-color: #544380 whitesmoke;
@@ -53,6 +53,6 @@
 }
 
 .tos-text-default {
-  font-size: 1.0em;
+  font-size: 1em;
   line-height: 1.25em;
 }

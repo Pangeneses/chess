@@ -9,7 +9,7 @@ input[type='email'],
 input[type='date'],
 input[type='password'],
 textarea {
-  padding: 0.2em;
+  padding: 0.2rem;
   border: none;
   outline: none;
   height: 100%;
@@ -23,9 +23,9 @@ textarea {
   min-width: 0;
 }
 
-.profile-users-name>*,
-.profile-local>*,
-.profile-sms>* {
+.profile-users-name > *,
+.profile-local > *,
+.profile-sms > * {
   min-width: 0;
 }
 
@@ -44,7 +44,7 @@ textarea {
   max-height: 40%;
   display: flex;
   flex-direction: row;
-  gap: 0.2em;
+  gap: 0.2rem;
   align-items: flex-start;
 }
 
@@ -80,7 +80,7 @@ textarea {
   width: 100%;
   display: flex;
   flex-direction: row;
-  gap: 0.2em;
+  gap: 0.2rem;
 }
 
 .profile-users-first-name {
@@ -115,7 +115,7 @@ textarea {
   width: 100%;
   display: flex;
   flex-direction: row;
-  gap: 0.2em;
+  gap: 0.2rem;
 }
 
 .profile-city {
@@ -155,7 +155,7 @@ textarea {
   width: 100%;
   display: flex;
   flex-direction: row;
-  gap: 0.2em;
+  gap: 0.2rem;
 }
 
 .profile-phone {

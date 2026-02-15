@@ -28,8 +28,8 @@
   width: 80%;
   display: flex;
   flex-direction: row;
-  padding: 0.2em;
-  gap: 0.15em;
+  padding: 0.2rem;
+  gap: 0.15rem;
   background-color: #544380;
 }
 
@@ -38,7 +38,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.15em;
+  gap: 0.15rem;
 }
 
 .thread-nav img {
@@ -59,13 +59,13 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.2em;
+  gap: 0.2rem;
 }
 
 .thread-title {
-  flex: 0 0 2em;
+  flex: 0 0 2rem;
   width: 100%;
-  padding: 0.25em;
+  padding: 0.25rem;
   display: flex;
   align-items: center;
   background-color: whitesmoke;
@@ -74,16 +74,16 @@
 .thread-thread {
   flex: 1 1 auto;
   width: 100%;
-  gap: 0.2em;
+  gap: 0.2rem;
   overflow-y: scroll;
   display: flex;
   flex-direction: column;
-  gap: 0.15em;
+  gap: 0.15rem;
 }
 
 .thread-reply-card {
   flex: 1;
-  max-height: 8.5em;
+  max-height: 8.5rem;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -99,7 +99,7 @@
 
 .thread-reply {
   flex: 1;
-  max-height: 8.5em;
+  max-height: 8.5rem;
   width: 100%;
   background-color: whitesmoke;
   border-bottom: 3px solid black;
@@ -109,7 +109,7 @@
   flex: 0 0 20%;
   display: flex;
   flex-direction: row;
-  padding: 0.25em;
+  padding: 0.25rem;
 }
 
 .thread-username {
@@ -123,7 +123,7 @@
 }
 
 .thread-avatar {
-  flex: 0 0 15em;
+  flex: 0 0 15rem;
   display: flex;
   justify-content: center;
   align-items: center;

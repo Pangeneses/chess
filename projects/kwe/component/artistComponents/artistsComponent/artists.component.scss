@@ -34,10 +34,10 @@
   height: 61%;
   left: 25%;
   width: 50%;
-  padding: 0.2em;
+  padding: 0.2rem;
   display: flex;
   flex-direction: row;
-  gap: 0.15em;
+  gap: 0.15rem;
   background-color: #544380;
 }
 
@@ -58,12 +58,12 @@
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
-  gap: 0.2em;
+  gap: 0.2rem;
   scrollbar-color: #544380 whitesmoke;
 }
 
 .artists-artist-card {
-  flex: 0 0 11.0rem;
+  flex: 0 0 11rrem;
   display: flex;
   flex-direction: row;
 }
@@ -77,8 +77,8 @@
 }
 
 .artist-name {
-  flex: 0 0 3.0rem;  
-  font-size: 2.0rem;
+  flex: 0 0 3rrem;
+  font-size: 2rrem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -87,10 +87,10 @@
 }
 
 .artist-about {
-  flex: 0 0 7.0rem;
-  font-size: 0.8rem;
-  line-height: 1.4rem;
-  padding: 0.5em;
+  flex: 0 0 7rrem;
+  font-size: 0.8rrem;
+  line-height: 1.4rrem;
+  padding: 0.5rem;
   overflow-y: hidden;
   white-space: normal;
   overflow-wrap: normal;
@@ -98,16 +98,16 @@
 }
 
 .artist-footer {
-  flex: 0 0 1.0rem;
-  padding-top: 0.25rem;
+  flex: 0 0 1rrem;
+  padding-top: 0.25rrem;
   display: flex;
   flex-direction: row;
   border-top: 1px solid black;
 }
 
 .artist-image {
-  flex: 0 0 15.5em;
-  max-height: 11em;
+  flex: 0 0 15.5rem;
+  max-height: 11rem;
   display: flex;
   justify-content: center;
   align-items: center;

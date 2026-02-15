@@ -14,7 +14,7 @@
 
 input[type='text'],
 textarea {
-  padding: 0.2em;
+  padding: 0.2rem;
   border: none;
   outline: none;
   height: 100%;
@@ -30,10 +30,10 @@ textarea {
   position: absolute;
   height: 100%;
   width: 50%;
-  padding: 0.2em;
+  padding: 0.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2em;
+  gap: 0.2rem;
   background-color: whitesmoke;
   border: 0.15em solid #544380;
 }
@@ -73,7 +73,8 @@ textarea {
   background-color: whitesmoke;
 }
 
-.contact-issue-card-button {}
+.contact-issue-card-button {
+}
 
 .contact-issue-ico {
   font-size: 1em;
