@@ -76,7 +76,6 @@
 
 .artist-name {
   height: 3.0em;  
-  width: 100%;
   font-size: 2.7em;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -87,7 +86,6 @@
 
 .artist-about {
   height: 7.0em;  
-  width: 100%;
   font-size: 0.8em;
   line-height: 1.4em;
   overflow-y: hidden;
@@ -98,10 +96,7 @@
 
 .artist-footer {
   height: 1.0em;
-  width: 100%;
   padding-top: 0.25em;
-  display: flex;
-  flex-direction: row;
   border-top: 1px solid black;
 }
 
