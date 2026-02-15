@@ -46,8 +46,7 @@ export class ShowcaseComponent implements OnInit {
         return;
       }
 
-      console.log(this.abannerURL);
-      this.loadBannerFileFromURL(this.abannerURL);
+      //this.loadBannerFileFromURL(this.abannerURL);
     });
   }
 
@@ -100,8 +99,14 @@ export class ShowcaseComponent implements OnInit {
       return;
     }
 
-    const locationPattern = /^[a-zA-Z0-9-;, ]+$/;
+    const defaultBanner = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
+    if (this.abannerURL === defaultBanner) {
+      alert('Please upload a banner image before submitting your artist profile.');
+      return;
+    }
 
+    // Location validation
+    const locationPattern = /^[a-zA-Z0-9-;, ]+$/;
     if (!locationPattern.test(this.artistLocation)) {
       alert(
         'Location contains invalid characters. Allowed: letters, numbers, spaces, hyphens, semicolons, commas.',

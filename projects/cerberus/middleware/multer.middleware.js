@@ -6,7 +6,7 @@ const fs = require('fs');
 const PUBLIC_BASE = path.join(__dirname, '../public');
 
 const ensureDirectories = () => {
-  const dirs = ['jbanner', 'video', 'stream', 'other'];
+  const dirs = ['abanner', 'jbanner', 'video', 'stream', 'other'];
   dirs.forEach((dir) => {
     const dirPath = path.join(PUBLIC_BASE, dir);
     if (!fs.existsSync(dirPath)) {
@@ -19,6 +19,7 @@ ensureDirectories();
 
 const getDestination = (mediaType) => {
   const destinations = {
+    abanner: path.join(PUBLIC_BASE, 'abanner'),
     jbanner: path.join(PUBLIC_BASE, 'jbanner'),
     video: path.join(PUBLIC_BASE, 'video'),
     stream: path.join(PUBLIC_BASE, 'stream'),
@@ -33,26 +34,31 @@ const storage = multer.diskStorage({
     console.log('req.path:', req.path);
     console.log('req.originalUrl:', req.originalUrl);
     console.log('req.baseUrl:', req.baseUrl);
-    
+
     let mediaType = 'other';
-    
-    if (req.originalUrl.includes('/public/video')) {
+
+    if (req.originalUrl.includes('/public/abanner')) {
+      mediaType = 'abanner';
+    } else if (req.originalUrl.includes('/public/video')) {
       mediaType = 'video';
     } else if (req.originalUrl.includes('/public/jbanner')) {
       mediaType = 'jbanner';
     } else if (req.originalUrl.includes('/public/stream')) {
       mediaType = 'stream';
+
     } else if (req.body.mediaType) {
       mediaType = req.body.mediaType;
     }
-    
+
     const destination = getDestination(mediaType);
+
     console.log('mediaType:', mediaType);
     console.log('destination:', destination);
     console.log('================================');
-    
+
     cb(null, destination);
   },
+
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     const filename = `${uuidv4()}${ext}`;
@@ -60,6 +66,7 @@ const storage = multer.diskStorage({
     cb(null, filename);
   }
 });
+
 
 const ALLOWED_IMAGE = new Set(['.jpg', '.jpeg', '.webp', '.png']);
 const ALLOWED_VIDEO = new Set(['.mp4', '.webm', '.mov']);
