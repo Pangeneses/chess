@@ -130,6 +130,8 @@ const getArtistByUserID = async (req, res) => {
       return res.status(404).json({ error: 'Artist not found' });
     }
 
+    console.log(artist);
+
     return res.status(200).json({
       Artist: {
         ...artist.toObject(),
