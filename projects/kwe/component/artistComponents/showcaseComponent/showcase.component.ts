@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { NgModule, Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { UserService } from '../../../service/userService/user.service';
@@ -11,7 +11,7 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 
 @Component({
   selector: 'app-component-showcase',
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [NgModule, CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './showcase.component.html',
   styleUrl: './showcase.component.scss',
 })
