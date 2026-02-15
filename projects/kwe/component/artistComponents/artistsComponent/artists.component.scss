@@ -75,10 +75,7 @@
 }
 
 .artist-name {
-  position: relative;
-  top: 0;
   height: 3.0em;  
-  left: 0;
   width: 100%;
   font-size: 2.7em;
   overflow: hidden;
@@ -89,10 +86,7 @@
 }
 
 .artist-about {
-  position: relative;
-  top: 0;
   height: 7.0em;  
-  left: 0;
   width: 100%;
   font-size: 0.8em;
   line-height: 1.4em;
@@ -103,10 +97,7 @@
 }
 
 .artist-footer {
-  position: relative;
-  top: 0;
-  height: 1.0em;  
-  left: 0;
+  height: 1.0em;
   width: 100%;
   padding-top: 0.25em;
   display: flex;
