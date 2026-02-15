@@ -160,6 +160,8 @@ const getArtistChunk = async (req, res) => {
   }
 };
 
+
+
 module.exports = {
   updateArtist,
   getArtist,

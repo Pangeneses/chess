@@ -8,12 +8,12 @@ const artistController = require('../../controllers/artist.controller');
 router.post('/', artistController.updateArtist);
 
 // Get artist
-router.get('/', artistController.updateArtist);
+router.get('/', artistController.getArtist);
 
 // Get artists chunk
 router.get('/chunk', artistController.getArtistChunk);
 
 // Delete artist
-router.delete('/:id', artistController.getArtist);
+//router.delete('/:id', artistController.);
 
 module.exports = router;

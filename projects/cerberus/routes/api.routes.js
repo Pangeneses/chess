@@ -13,7 +13,7 @@ const journalRoutes = require('./apiRoutes/journal.routes');
 const videoRoutes = require('./apiRoutes/video.routes');
 const streamRoutes = require('./apiRoutes/stream.routes');
 const albumRoutes = require('./apiRoutes/album.routes');
-const trackRoutes = require('./apiRoutes/album.routes');
+const trackRoutes = require('./apiRoutes/track.routes');
 
 router.use('/artist', artistRoutes);
 router.use('/thread', threadRoutes);
