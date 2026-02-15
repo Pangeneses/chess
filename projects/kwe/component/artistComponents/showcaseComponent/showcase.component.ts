@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -21,6 +21,7 @@ export class ShowcaseComponent implements OnInit {
 
   CurrentUser: UserExtended | null = null;
 
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   abannerFile: File | null = null;
   abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
 
@@ -44,6 +45,16 @@ export class ShowcaseComponent implements OnInit {
         this.router.navigate(['/']);
         return;
       }
+
+      this.loadBannerFileFromURL(this.abannerURL);
+    });
+  }
+
+  private async loadBannerFileFromURL(url: string) {
+    const response = await fetch(url);
+    const blob = await response.blob();
+    this.abannerFile = new File([blob], '25f13215-abe6-499b-8507-4b38b0b8ca11.webp', {
+      type: blob.type,
     });
   }
 
@@ -54,6 +65,24 @@ export class ShowcaseComponent implements OnInit {
     el.style.height = 'auto';
     const newHeight = Math.min(el.scrollHeight, maxHeight);
     el.style.height = `${newHeight}px`;
+  }
+
+  onFileSelectTriggered(): void {
+    this.fileInput.nativeElement.click();
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files && input.files.length > 0) {
+      this.abannerFile = input.files[0];
+
+      const reader = new FileReader();
+
+      reader.onload = () => (this.abannerURL = reader.result as string);
+
+      reader.readAsDataURL(this.abannerFile);
+    }
   }
 
   submitArtist(): void {

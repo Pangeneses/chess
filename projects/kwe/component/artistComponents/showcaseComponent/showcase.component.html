@@ -2,6 +2,13 @@
   <div class="showcase-abanner">
     <img src="{{ abannerURL }}" alt="Banner" />
   </div>
+  <input
+    type="file"
+    #fileInput
+    (change)="onFileSelected($event)"
+    accept=".jpg,.webp,.png"
+    style="display: none"
+  />
 
   <textarea class="showcase-artist" placeholder="ARTIST" [(ngModel)]="artistName"></textarea>
 
@@ -12,7 +19,11 @@
     [(ngModel)]="artistAbout"
   ></textarea>
 
-  <textarea class="showcase-location" placeholder="LOCATION" [(ngModel)]="artistLocation"></textarea>
+  <textarea
+    class="showcase-location"
+    placeholder="LOCATION"
+    [(ngModel)]="artistLocation"
+  ></textarea>
 
   <div class="showcase-confirm">
     <div class="showcase-confirm-accept" (click)="submitArtist()">
