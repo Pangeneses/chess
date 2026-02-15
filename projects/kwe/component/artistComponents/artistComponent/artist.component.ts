@@ -12,10 +12,10 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 import { ArtistExtended } from '@kwe/types/artistType/artist.type';
 
 @Component({
-  selector: 'app-component-showcase',
+  selector: 'app-component-artist',
   imports: [FormsModule, CommonModule, RouterLink, RouterLinkActive],
-  templateUrl: './showcase.component.html',
-  styleUrl: './showcase.component.scss',
+  templateUrl: './artist.component.html',
+  styleUrl: './artist.component.scss',
 })
 export class ArtistComponent implements OnInit {
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
