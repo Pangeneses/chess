@@ -26,7 +26,7 @@
   justify-content: center;
 }
 
-.artist-artist {
+.artist-name {
   position: absolute;
   top: 55%;
   height: 3em;
@@ -43,12 +43,6 @@
   background: transparent;
   outline: none;
   border: none;
-  color: red;
-}
-
-.artist-artist::placeholder {
-  font-size: inherit; 
-  line-height: inherit;
   color: red;
 }
 
@@ -74,13 +68,6 @@
   color: red;
 }
 
-.artist-about::placeholder {
-  font-size: inherit;
-  line-height: inherit;
-  text-align: center;
-  color: red;
-}
-
 .artist-location {
   position: absolute;
   top: 80%;
@@ -98,13 +85,6 @@
   background: transparent;
   outline: none;
   border: none;
-  color: red;
-}
-
-
-.artist-location::placeholder {
-  font-size: inherit; 
-  line-height: inherit;
   color: red;
 }
 
