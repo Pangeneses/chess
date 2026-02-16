@@ -28,42 +28,33 @@
   width: 80%;
   display: flex;
   flex-direction: row;
+  padding: 0.15rem;
   background-color: #544380;
-  border: 3px solid #544380;
 }
 
 .produce-confirm {
-  position: relative;
-  top: 0;
-  height: 100%;
-  left: 0;
-  width: 2%;
+  flex: 0 0 2%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
 }
 
 .produce-confirm img {
-  width: 95%;
+  width: 90%;
 }
 
 .produce-confirm-accept,
 .produce-confirm-reject {
-  position: relative;
-  top: 0;
-  height: 50%;
-  left: 0;
-  width: 100%;
+  float: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
-  border: 2px solid #544380;
 }
 
 .produce-creator-tab {
-  position: absolute;
-  top: 0;
+  flex: 0 0 25%;
   height: 100%;
-  left: 2%;
-  width: 25%;
 }
 
 .produce-detail-split {
@@ -121,21 +112,18 @@
 }
 
 .produce-content {
-  position: absolute;
-  top: 0;
-  left: 27%;
-  width: 73%;
+  flex: 1;
   height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  gap: 0.2rem;
+  gap: 0.15rem;
 }
 
 .produce-title {
   flex: 0 0 2.2rem;
   width: 100%;
-  padding: 0.35rem;
+  padding: 0.15rem;
   background-color: whitesmoke;
 }
 
@@ -166,7 +154,7 @@
   overflow-y: scroll;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.15rem;
   padding: 0.2rem;
   background-color: whitesmoke;
 }
