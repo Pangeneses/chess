@@ -13,7 +13,7 @@
 }
 
 .produce-header {
-  position: absolute;
+  position: relative;
   top: 0%;
   height: 30%;
   left: 0%;
@@ -21,7 +21,7 @@
 }
 
 .produce-card {
-  position: absolute;
+  position: relative;
   top: 30%;
   height: 62%;
   left: 10%;
@@ -46,7 +46,7 @@
 
 .produce-confirm-accept,
 .produce-confirm-reject {
-  float: 1;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -238,7 +238,7 @@
 }
 
 .produce-footer {
-  position: absolute;
+  position: relative;
   bottom: 0%;
   height: 5%;
   left: 0%;
