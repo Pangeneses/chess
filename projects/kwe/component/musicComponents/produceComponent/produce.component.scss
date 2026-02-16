@@ -13,7 +13,7 @@
 }
 
 .produce-header {
-  position: relative;
+  position: absolute;
   top: 0%;
   height: 30%;
   left: 0%;
@@ -21,7 +21,7 @@
 }
 
 .produce-card {
-  position: relative;
+  position: absolute;
   top: 30%;
   height: 62%;
   left: 10%;
@@ -71,7 +71,7 @@
   background-color: black;
 }
 
-.produce-cover-img {
+.produce-cover img {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
@@ -238,7 +238,7 @@
 }
 
 .produce-footer {
-  position: relative;
+  position: absolute;
   bottom: 0%;
   height: 5%;
   left: 0%;
