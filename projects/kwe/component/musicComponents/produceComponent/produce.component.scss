@@ -90,7 +90,7 @@
 }
 
 .produce-details-info {
-  flex: 1;
+  flex: 0 0 calc(100% - 7.5rem);
   width: 100%;
   padding-left: 0.35rem;
   display: flex;
@@ -109,7 +109,7 @@
 }
 
 .produce-hashtags {
-  flex: 0 0 2.4rem;
+  flex: 0 0 2.5rem;
   width: 100%;
   font-size: 1.0em;
   padding-left: 0.35rem;
