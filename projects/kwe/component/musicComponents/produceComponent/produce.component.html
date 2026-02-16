@@ -1,7 +1,9 @@
 <div class="produce-container">
+
   <app-component-header class="produce-header"></app-component-header>
 
   <div class="produce-card">
+  
     <div class="produce-confirm">
       <div class="produce-confirm-accept" (click)="submitAlbum()">
         <img src="/icons/save.svg" alt="Save" />
@@ -13,6 +15,7 @@
     </div>
 
     <div class="produce-creator-tab">
+  
       <div class="produce-cover">
         <img src="{{ coverURL }}" (click)="onFileSelectTriggered()" />
       </div>
@@ -24,7 +27,6 @@
         style="display: none"
       />
 
-      <div class="produce-details">
         <div class="produce-details-info">
           <p>Band: {{ CurrentUser?.Username }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
@@ -44,7 +46,6 @@
           (input)="onHashtagInput($event)"
           (keydown)="onHashtagKeyDown($event)"
         />
-      </div>
     </div>
 
     <div class="produce-content">
