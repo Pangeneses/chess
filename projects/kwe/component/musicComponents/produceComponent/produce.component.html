@@ -13,8 +13,8 @@
     </div>
 
     <div class="produce-creator-tab">
-      <div class="produce-detail-split">
-        <img class="produce-cover" src="{{ coverURL }}" (click)="onFileSelectTriggered()" />
+      <div class="produce-cover">
+        <img src="{{ coverURL }}" (click)="onFileSelectTriggered()" />
       </div>
       <input
         type="file"
@@ -24,21 +24,21 @@
         style="display: none"
       />
 
-      <div class="produce-detail-split">
-        <div class="produce-creator-details">
+      <div class="produce-details">
+        <div class="produce-details-info">
           <p>Band: {{ CurrentUser?.Username }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
           <p>About: {{ CurrentUser?.UserBio }}</p>
         </div>
 
         <app-component-category
-          class="produce-category"
+          class="produce-details-category"
           (categoryChanged)="onCategoryChanged($any($event))"
         ></app-component-category>
 
         <input
           type="text"
-          class="produce-hashtags"
+          class="produce-details-hashtags"
           [(ngModel)]="hashtagInput"
           placeholder="up to 5 #hashtags"
           (input)="onHashtagInput($event)"

@@ -61,7 +61,22 @@
   gap: 0.15rem;
 }
 
-.produce-detail-split {
+.produce-cover {
+  flex: 0 0 50%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+}
+
+.produce-cover img {
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.produce-details {
   flex: 0 0 50%;
   width: 100%;
   display: flex;
@@ -72,13 +87,7 @@
   background-color: black;
 }
 
-.produce-album {
-  object-fit: contain;
-  max-height: 100%;
-  max-width: 100%;
-}
-
-.produce-creator-details {
+.produce-details-info {
   flex: 1;
   width: 100%;
   padding-left: 0.35rem;
