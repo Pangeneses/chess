@@ -254,7 +254,6 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   gap: 0.15rem;
 }
 
@@ -263,6 +262,7 @@
   width: 100%;
   display: flex;
   align-items: center;
+  overflow: hidden;
   padding-left: 0.5rem;
   background-color: whitesmoke;
 }
