@@ -132,6 +132,10 @@ export class ProduceComponent implements OnInit {
   --------------------------------------------- */
   credits: CreatorCredit[] = [{ _id: 0, title: '', credit: '' }];
 
+  trackCreditsFN(_: number, credit: CreatorCredit): number {
+    return credit._id;
+  }
+
   onNewCredit(): void {
     const nextId = this.credits.length;
     this.credits.push({ _id: nextId, title: '', credit: '' });
