@@ -130,7 +130,8 @@ export class ArtistService {
   /* ---------- create / update artist ---------- */
 
   saveArtist(artist: Artist, abannerFile: File): boolean {
-    if (!this.isValid(artist)) return false;
+    if (!artist.UserID) return false;
+    if (!artist.Name || !artist.Location) return false;
 
     if (!abannerFile) {
       alert('ABanner is required.');
@@ -185,9 +186,53 @@ export class ArtistService {
     return true;
   }
 
-  private isValid(artist: Artist | ArtistExtended): boolean {
-    if (!artist.UserID) return false;
-    if (!artist.Name || !artist.Location) return false;
-    return true;
+  updateArtist(artist: ArtistExtended, abannerFile: File | null): Observable<any> {
+    if (!artist.UserID) {
+      return throwError(() => new Error('Missing UserID'));
+    }
+
+    const payload: ArtistExtended = { ...artist };
+
+    if (!abannerFile) {
+      return this.http.put<any>(
+        `${this.endpoints.cerberus.baseV1}/artist/${artist.ArtistID}`,
+        payload,
+      );
+    }
+
+    const maxSize = 4 * 1024 * 1024;
+    if (abannerFile.size > maxSize) {
+      return throwError(() => new Error('ABanner file too large'));
+    }
+
+    const formData = new FormData();
+    formData.append('file', abannerFile);
+
+    return this.http.post<any>(`${this.endpoints.cerberus.data}/abanner`, formData).pipe(
+      switchMap((res) => {
+        payload.ABanner = res.file.filename;
+
+        return this.http.post<any>(`${this.endpoints.cerberus.baseV1}/artist`, payload).pipe(
+          tap(() => {
+            if (artist.ABanner) {
+              this.http
+                .delete(`${this.endpoints.cerberus.data}/abanner/${artist.ABanner}`)
+                .subscribe();
+            }
+          }),
+        );
+      }),
+      catchError((err) => {
+        console.error('Update failed:', err);
+
+        if (payload.ABanner) {
+          this.http
+            .delete(`${this.endpoints.cerberus.data}/abanner/${payload.ABanner}`)
+            .subscribe();
+        }
+
+        return throwError(() => err);
+      }),
+    );
   }
 }

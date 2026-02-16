@@ -9,6 +9,7 @@ import { ArtistService } from '../../../service/artistService/artist.service';
 import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
+import { ArtistExtended } from '@kwe/types/artistType/artist.type';
 
 @Component({
   selector: 'app-component-showcase',
@@ -19,17 +20,18 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 export class ShowcaseComponent implements OnInit {
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
+  CurrentArtist: ArtistExtended | null = null;
   CurrentUser: UserExtended | null = null;
+
+  isNew = true;
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   abannerFile: File | null = null;
   abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
 
-  artistName: string = '';
-
-  artistAbout: string = '';
-
-  artistLocation: string = '';
+  artistName = '';
+  artistAbout = '';
+  artistLocation = '';
 
   constructor(
     private router: Router,
@@ -53,6 +55,9 @@ export class ShowcaseComponent implements OnInit {
             return;
           }
 
+          this.CurrentArtist = artist;
+          this.isNew = false;
+
           this.artistName = artist.Name;
           this.artistAbout = artist.About;
           this.artistLocation = artist.Location;
@@ -61,9 +66,7 @@ export class ShowcaseComponent implements OnInit {
             this.abannerURL = artist.ABanner;
           }
         },
-        error: (err) => {
-          console.error('Failed to load artist:', err);
-        },
+        error: (err) => console.error('Failed to load artist:', err),
       });
     });
   }
@@ -97,9 +100,7 @@ export class ShowcaseComponent implements OnInit {
       this.abannerFile = input.files[0];
 
       const reader = new FileReader();
-
       reader.onload = () => (this.abannerURL = reader.result as string);
-
       reader.readAsDataURL(this.abannerFile);
     }
   }
@@ -121,7 +122,6 @@ export class ShowcaseComponent implements OnInit {
       return;
     }
 
-    // Location validation
     const locationPattern = /^[a-zA-Z0-9-;, ]+$/;
     if (!locationPattern.test(this.artistLocation)) {
       alert(
@@ -130,21 +130,23 @@ export class ShowcaseComponent implements OnInit {
       return;
     }
 
-    const artistData: any = {
+    const artistData: ArtistExtended = {
       UserID: this.CurrentUser.ID,
       Name: this.artistName,
       ABanner: this.abannerURL,
       About: this.artistAbout,
       Location: this.artistLocation,
+      ArtistID: this.CurrentArtist!.ArtistID,
     };
 
-    const pass = this.artistService.saveArtist(artistData, this.abannerFile!);
-
-    if (pass) {
-      alert('Artist uploaded!');
-      this.router.navigate(['/artists']);
-    } else {
-      alert('Upload failed: Unknown error');
-    }
+    this.artistService.updateArtist(artistData, this.abannerFile).subscribe({
+      next: () => {
+        alert('Artist uploaded!');
+        this.router.navigate(['/artists']);
+      },
+      error: () => {
+        alert('Upload failed: Unknown error');
+      },
+    });
   }
 }
