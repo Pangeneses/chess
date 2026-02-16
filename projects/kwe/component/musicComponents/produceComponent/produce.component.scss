@@ -136,7 +136,7 @@
 
 .produce-title-text {
   font-size: 2.0rem;
-  line-height: 2.0rem;
+  line-height: 2.5rem;
   width: 100%;
   resize: none;
   text-overflow: ellipsis;
@@ -149,7 +149,8 @@
 }
 
 .produce-title-text::placeholder {
-  font-size: 2.0rem;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .produce-credits {
