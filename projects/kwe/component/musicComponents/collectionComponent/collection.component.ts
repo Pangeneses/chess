@@ -33,9 +33,9 @@ import { ArtistService } from '@kwe/service/artistService/artist.service';
 })
 export class CollectionComponent implements OnInit {
   readonly ALBUM_COVER_REPO = environment.endpoints.auth.public + '/cover';
-  
-    CurrentArtist: ArtistExtended | null = null;
-    CurrentUser: UserExtended | null = null;
+
+  CurrentArtist!: ArtistExtended;
+  CurrentUser!: UserExtended;
 
   albumChunk: AlbumExtended[] = [];
 
@@ -55,11 +55,11 @@ export class CollectionComponent implements OnInit {
     private albumService: AlbumService,
   ) {
     this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
-
-      if (!this.CurrentUser) {
+      if (!user) {
         this.router.navigate(['/']);
         return;
+      } else {
+        this.CurrentUser = user;
       }
 
       this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
