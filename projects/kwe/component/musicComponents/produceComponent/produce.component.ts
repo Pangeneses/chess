@@ -9,6 +9,7 @@ import { TrackComponent } from '../../../component/musicComponents/trackComponen
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { UserService } from '../../../service/userService/user.service';
+import { ArtistService } from '../../../service/artistService/artist.service';
 import { AlbumService } from '../../../service/albumService/album.service';
 
 import { environment } from '../../../environments/environment';
@@ -20,6 +21,7 @@ import {
   CategoryEnum,
   UnspecifiedEnum,
 } from '../../../types/enumTypes/enum.types';
+import { ArtistExtended } from '../../../types/artistType/artist.type';
 
 @Component({
   selector: 'app-component-produce',
@@ -39,6 +41,7 @@ import {
 export class ProduceComponent implements OnInit {
   readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
+  CurrentArtist: ArtistExtended | null = null;
   CurrentUser: UserExtended | null = null;
   userRole: RoleEnum = RoleEnum.Unauthorized;
 
@@ -56,6 +59,7 @@ export class ProduceComponent implements OnInit {
   constructor(
     private router: Router,
     private userService: UserService,
+    private artistService: ArtistService,
     private albumService: AlbumService,
   ) {}
 
@@ -68,7 +72,17 @@ export class ProduceComponent implements OnInit {
         return;
       }
 
-      this.userRole = this.CurrentUser.Role || RoleEnum.Unauthorized;
+      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+        next: (artist) => {
+          if (!artist) {
+            console.log('No artist exists yet for this user.');
+            return;
+          }
+
+          this.CurrentArtist = artist;
+        },
+        error: (err) => console.error('Failed to load artist:', err),
+      });
     });
   }
 
