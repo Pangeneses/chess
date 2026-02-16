@@ -7,6 +7,7 @@ import {
   ViewChildren,
   QueryList,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
@@ -39,6 +40,7 @@ import {
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     HeaderComponent,
     FooterComponent,
     CategoryComponent,
