@@ -7,12 +7,16 @@ import { FilterComponent } from '../../utilityComponents/filterComponent/filter.
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
+import { UserService } from '../../../service/userService/user.service';
 import { AlbumService } from '../../../service/albumService/album.service';
 
 import { environment } from '../../../environments/environment';
 
 import { Filter } from '../../../types/filterTypes/filter.types';
+import { UserExtended } from '../../../types/userTypes/user.types';
+import { ArtistExtended } from '../../../types/artistType/artist.type';
 import { AlbumExtended } from '../../../types/albumTypes/album.types';
+import { ArtistService } from '@kwe/service/artistService/artist.service';
 
 @Component({
   selector: 'app-component-collection',
@@ -29,6 +33,9 @@ import { AlbumExtended } from '../../../types/albumTypes/album.types';
 })
 export class CollectionComponent implements OnInit {
   readonly ALBUM_COVER_REPO = environment.endpoints.auth.public + '/cover';
+  
+    CurrentArtist: ArtistExtended | null = null;
+    CurrentUser: UserExtended | null = null;
 
   albumChunk: AlbumExtended[] = [];
 
@@ -43,13 +50,30 @@ export class CollectionComponent implements OnInit {
   constructor(
     private router: Router,
     private platformService: PlatformService,
+    private userService: UserService,
+    private artistService: ArtistService,
     private albumService: AlbumService,
   ) {
-    this.albumService.albums$.subscribe((list) => {
-      this.albumChunk = list;
-    });
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
 
-    this.platform = this.platformService.platform;
+      if (!this.CurrentUser) {
+        this.router.navigate(['/']);
+        return;
+      }
+
+      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+        next: (artist) => {
+          if (!artist) {
+            console.log('No artist exists yet for this user.');
+            return;
+          }
+
+          this.CurrentArtist = artist;
+        },
+        error: (err) => console.error('Failed to load artist:', err),
+      });
+    });
   }
 
   ngOnInit(): void {
