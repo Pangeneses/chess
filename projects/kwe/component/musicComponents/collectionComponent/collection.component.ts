@@ -54,6 +54,7 @@ export class CollectionComponent implements OnInit {
     private artistService: ArtistService,
     private albumService: AlbumService,
   ) {
+    this.platform = this.platformService.platform;
     this.userService.currentUser$.subscribe((user) => {
       if (!user) {
         this.router.navigate(['/']);
