@@ -136,10 +136,12 @@
 }
 
 .produce-title-text {
-  height: 2rem;
+  height: 2.8rem;
   line-height: 2rem;
   font-size: 2rem;
   width: 100%;
+  display: flex;
+  align-items: center; 
   resize: none;
   overflow: hidden;
   white-space: nowrap;
