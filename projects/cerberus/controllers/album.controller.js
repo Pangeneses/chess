@@ -1,102 +1,159 @@
 const mongoose = require('mongoose');
+const path = require('path');
+
+const fs = require('fs/promises');
 
 const getUserModel = require('../models/user.model');
 const getAlbumModel = require('../models/album.model');
-const getTrackModel = require('../models/track.model');
+const getTrackModel = require('../models/track.model').getTrackModel;
 
 const sanitizers = require('../services/sanitizer.service');
 
-/* =========================================================
-   CREATE NEW ALBUM
+/* ========================================================= 
+   CREATE NEW ALBUM (WITH ROLLBACK) 
    ========================================================= */
 const newAlbum = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
+  let uploadedTrackFiles = [];
+  let uploadedCoverFile = null;
   try {
     const {
       AlbumUserID,
-      AlbumBandName,
       AlbumTitle,
       AlbumCredits,
       AlbumCover,
-      AlbumDate,
+      AlbumTracks,
       AlbumCategory,
       AlbumHashtags,
     } = req.body;
 
-    /* ---------- validation ---------- */
-
-    if (!AlbumUserID || !mongoose.Types.ObjectId.isValid(AlbumUserID)) {
+    /* ---------- validation ---------- */ if (
+      !AlbumUserID ||
+      !mongoose.Types.ObjectId.isValid(AlbumUserID)
+    ) {
       return res.status(400).json({ error: 'Valid AlbumUserID is required.' });
     }
-
     const UserModel = getUserModel(req.dbName);
     const user = await UserModel.findById(AlbumUserID).select('Username').lean();
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
     }
-
-    if (!AlbumBandName || typeof AlbumBandName !== 'string') {
-      return res.status(400).json({ error: 'Band name is required.' });
-    }
-
     if (!AlbumTitle || typeof AlbumTitle !== 'string') {
       return res.status(400).json({ error: 'AlbumTitle is required.' });
     }
-
-    if (!Array.isArray(AlbumCredits) || AlbumCredits.some((i) => typeof i !== 'string')) {
-      return res.status(400).json({ error: 'AlbumCredits must be an array of strings.' });
+    if (!Array.isArray(AlbumCredits)) {
+      return res.status(400).json({ error: 'AlbumCredits must be an array.' });
     }
-
-    if (
-      !AlbumCategory ||
-      typeof AlbumCategory.category !== 'string' ||
-      typeof AlbumCategory.subcategory !== 'string'
-    ) {
-      return res.status(400).json({
-        error: 'AlbumCategory must contain { category: string, subcategory: string }.'
-      });
+    if (!Array.isArray(AlbumTracks) || AlbumTracks.length === 0) {
+      return res.status(400).json({ error: 'Album must contain at least one track.' });
     }
-
-    const cleanedCategory = AlbumCategory.category.replace(/[\s_]/g, '');
-    const cleanedSubcategory = AlbumCategory.subcategory.replace(/[\s_]/g, '');
-
-    sanitizers.validateCategory(cleanedCategory);
-    sanitizers.validateCategory(cleanedSubcategory);
-
+    if (!AlbumCategory || typeof AlbumCategory.category !== 'string') {
+      return res.status(400).json({ error: 'AlbumCategory.category is required.' });
+    }
+    if (!AlbumCategory.subcategory || typeof AlbumCategory.subcategory !== 'string') {
+      return res.status(400).json({ error: 'AlbumCategory.subcategory is required.' });
+    }
     sanitizers.validateHashtags(AlbumHashtags || []);
 
-    /* ---------- create album ---------- */
+    /* ========================================================= 
+         ROLLBACK‑AWARE TRACK FILE UPLOADS 
+         ========================================================= */ const TrackModel =
+      getTrackModel(req.dbName);
+    const embeddedTracks = [];
+    for (const track of AlbumTracks) {
+      if (!track.TrackFilename) {
+        throw new Error(`Track ${track.TrackNumber} missing TrackFilename`);
+      }
+      uploadedTrackFiles.push(track.TrackFilename);
+      const trackDoc = await TrackModel.create(
+        [
+          {
+            TrackUserID: AlbumUserID,
+            TrackAlbumID: null,
+            TrackNumber: track.TrackNumber,
+            TrackTitle: track.TrackTitle,
+            TrackFilename: track.TrackFilename,
+            TrackContainer: track.TrackContainer,
+            TrackDate: track.TrackDate,
+          },
+        ],
+        { session },
+      );
+      embeddedTracks.push(trackDoc[0].toObject());
+    }
+
+    /* ========================================================= 
+         COVER FILE (ALREADY UPLOADED BY CLIENT) 
+         ========================================================= */
+    if (!AlbumCover) {
+      throw new Error('AlbumCover filename missing');
+    }
+
+    uploadedCoverFile = AlbumCover;
+
+    /* ========================================================= 
+         CREATE ALBUM DOCUMENT 
+         ========================================================= */
 
     const AlbumModel = getAlbumModel(req.dbName);
+    const album = await AlbumModel.create(
+      [
+        {
+          AlbumUserID,
+          AlbumCover,
+          AlbumTitle,
+          AlbumCredits,
+          AlbumTracks: embeddedTracks,
+          AlbumCategory: {
+            category: AlbumCategory.category.replace(/[\s_]/g, ''),
+            subcategory: AlbumCategory.subcategory.replace(/[\s_]/g, ''),
+          },
+          AlbumHashtags,
+          AlbumVisibility: true,
+        },
+      ],
+      { session },
+    );
 
-    const album = await new AlbumModel({
-      AlbumUserID,
-      AlbumBandName,
-      AlbumTitle,
-      AlbumCredits,
-      AlbumCover,
-      AlbumTracks: [],
-      AlbumDate: AlbumDate || Date.now(),
-      AlbumCategory: cleanedCategory,
-      AlbumSubcategory: cleanedSubcategory,
-      AlbumHashtags,
-      AlbumVisibility: true,
-    }).save();
-
+    /* ========================================================= 
+         UPDATE TRACKS WITH ALBUM ID 
+         ========================================================= */
+    const albumID = album[0]._id;
+    await TrackModel.updateMany(
+      { _id: { $in: embeddedTracks.map((t) => t._id) } },
+      { $set: { TrackAlbumID: albumID } },
+      { session },
+    );
+    await session.commitTransaction();
+    session.endSession();
     return res.status(201).json({
       message: 'Album created',
       Album: {
-        ...album.toObject(),
-        AlbumID: album._id.toString(),
-        AlbumCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumSubcategory),
-        },
+        ...album[0].toObject(),
+        AlbumID: albumID.toString(),
         AlbumUsername: user.Username,
       },
     });
   } catch (err) {
     console.error('Create album failed:', err);
-    return res.status(500).json({ error: 'Internal server error' });
+    await session.abortTransaction();
+    session.endSession();
+
+    /* ========================================================= 
+         ROLLBACK FILES (TRACKS + COVER) 
+         ========================================================= */
+    try {
+      for (const filename of uploadedTrackFiles) {
+        await deleteTrackFile(filename);
+      }
+      if (uploadedCoverFile) {
+        await deleteCoverFile(uploadedCoverFile);
+      }
+    } catch (rollbackErr) {
+      console.error('Rollback failed:', rollbackErr);
+    }
+    return res.status(500).json({ error: 'Album creation failed. Rolled back media files.' });
   }
 };
 
@@ -118,18 +175,14 @@ const getAlbum = async (req, res) => {
       return res.status(404).json({ error: 'Album not found' });
     }
 
-    const UserModel = getUserModel(req.dbName);
-    const user = await UserModel.findById(album.AlbumUserID).select('Username').lean();
-
     return res.status(200).json({
       Album: {
         ...album,
         AlbumID: album._id.toString(),
         AlbumCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory.category),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory.subcategory),
         },
-        AlbumUsername: user?.Username,
       },
     });
   } catch (err) {
@@ -198,38 +251,21 @@ const getAlbumChunk = async (req, res) => {
     }
 
     const AlbumModel = getAlbumModel(req.dbName);
-    const albums = await AlbumModel.find(filter)
-      .sort({ _id: sortOrder })
-      .limit(chunkLimit)
-      .lean();
+    const albums = await AlbumModel.find(filter).sort({ _id: sortOrder }).limit(chunkLimit).lean();
 
     /* ---------- hydrate with first track + user ---------- */
 
     const formatted = await Promise.all(
       albums.map(async (album) => {
-        let user = null;
-
-        const firstTrackID = album.AlbumTracks?.[0];
-        if (firstTrackID) {
-          const TrackModel = getTrackModel(req.dbName);
-          const track = await TrackModel.findById(firstTrackID).lean();
-
-          if (track?.TrackUserID) {
-            const UserModel = getUserModel(req.dbName);
-            user = await UserModel.findById(track.TrackUserID).select('Username').lean();
-          }
-        }
-
         return {
           ...album,
           AlbumID: album._id.toString(),
           AlbumCategory: {
-            category: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory),
-            subcategory: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumSubcategory),
+            category: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory.category),
+            subcategory: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory.subcategory),
           },
-          AlbumUsername: user?.Username ?? null,
         };
-      })
+      }),
     );
 
     return res.status(200).json({ Albums: formatted });
@@ -282,19 +318,15 @@ const updateAlbumInternal = async (req, res) => {
       return res.status(404).json({ error: 'Album not found' });
     }
 
-    const UserModel = getUserModel(req.dbName);
-    const user = await UserModel.findById(updated.AlbumUserID).select('Username').lean();
-
     return res.status(200).json({
       message: 'Album updated',
       Album: {
         ...updated,
         AlbumID: updated._id.toString(),
         AlbumCategory: {
-          category: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumCategory),
-          subcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumSubcategory),
+          category: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumCategory.category),
+          subcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumCategory.subcategory),
         },
-        AlbumUsername: user?.Username,
       },
     });
   } catch (err) {
@@ -332,6 +364,83 @@ const deleteAlbum = async (req, res) => {
   }
 };
 
+/* ======================================================= */
+const TRACK_DIR = '/srv/cerberus/public/track';
+const COVER_DIR = '/srv/cerberus/public/cover';
+
+const TRACK_FILE_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp3|wav|flac|ogg|m4a)$/i;
+
+/* =========================================================
+   UPLOAD TRACK FILE
+   ========================================================= */
+const uploadTrack = (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: 'No file uploaded' });
+  }
+
+  const publicURL = `https://pangeneses.com/public/track/${req.file.filename}`;
+
+  return res.status(201).json({
+    success: true,
+    filename: req.file.filename,
+    url: publicURL,
+    message: 'Track file uploaded successfully',
+  });
+};
+
+/* =========================================================
+   DELETE TRACK FILE
+   ========================================================= */
+async function deleteTrack(filename) {
+  const filePath = path.join(TRACK_DIR, filename);
+  try {
+    await fs.unlink(filePath);
+  } catch (err) {
+    if (err.code !== 'ENOENT') console.error('Track rollback delete failed:', err);
+  }
+}
+
+const COVER_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i;
+
+/* =========================================================
+   UPLOAD IMAGE
+   ========================================================= */
+const uploadCover = async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({
+      success: false,
+      message: 'Cover not uploaded',
+    });
+  }
+
+  const fileInfo = {
+    originalName: req.file.originalname,
+    mimeType: req.file.mimetype,
+    filename: req.file.filename,
+    size: req.file.size,
+  };
+
+  return res.status(201).json({
+    success: true,
+    message: 'Cover uploaded successfully',
+    file: fileInfo,
+  });
+};
+
+/* =========================================================
+   DELETE ABANNER
+   ========================================================= */
+async function deleteCover(filename) {
+  const filePath = path.join(COVER_DIR, filename);
+  try {
+    await fs.unlink(filePath);
+  } catch (err) {
+    if (err.code !== 'ENOENT') console.error('Cover rollback delete failed:', err);
+  }
+}
+
 module.exports = {
   newAlbum,
   getAlbum,
@@ -339,4 +448,8 @@ module.exports = {
   putAlbum,
   patchAlbum,
   deleteAlbum,
+  uploadTrack,
+  deleteTrack,
+  uploadCover,
+  deleteCover,
 };

@@ -1,102 +1,94 @@
 const mongoose = require('mongoose');
-
 const Schema = mongoose.Schema;
 
+const { TrackSchema } = require('./track.model');
+
+/* ---------------------------------------------
+   Creator Credit Schema
+--------------------------------------------- */
+const CreatorCreditSchema = new Schema({
+  _id: { type: Number, required: true },
+  title: { type: String, required: true, trim: true },
+  credit: { type: String, required: true, trim: true },
+});
+
+/* ---------------------------------------------
+   Album Schema
+--------------------------------------------- */
 const AlbumSchema = new Schema({
   AlbumUserID: {
     type: Schema.Types.ObjectId,
     ref: 'UserModel',
     required: true,
   },
-  AlbumBandName: {
-    type: String,
-    required: true,
-    unique: false,
-    minlength: 3,
-    maxlength: 50,
-    validate: {
-      validator: function (v) {
-        return /^[a-zA-Z0-9 ]+$/.test(v);
-      },
-      message: (props) => `Band name shouldn't include special characters.`,
-    },
-  },
+
   AlbumCover: {
     type: String,
-    required: false,
+    required: true,
     trim: true,
     validate: {
-      validator: function (v) {
-        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i.test(v);
-      },
-      message: props => `ArticleJournalBanner must be a UUID with .webp, .jpg, or .png extension.`
+      validator: v =>
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i.test(v),
+      message: () =>
+        `AlbumCover must be a UUID with .webp, .jpg, or .png extension.`,
     },
-    default: "d741b779-9c57-472a-a983-5c1dcaef7426.webp"
   },
+
   AlbumTitle: {
     type: String,
-    required: [true, `Album requires title.`],
+    required: true,
     trim: true,
     validate: {
-      validator: function (v) {
-        return /^[a-zA-Z0-9-;?!' ]+$/.test(v);
-      },
-      message: (props) => `Album title shouldn't include special characters.`,
+      validator: v => /^[a-zA-Z0-9-;?!' ]+$/.test(v),
+      message: () => `Album title contains invalid characters.`,
     },
   },
+
   AlbumCredits: {
+    type: [CreatorCreditSchema],
+    required: true,
+  },
+
+  /* ---------------------------------------------
+     EMBEDDED TRACKS (matches Track[])
+  --------------------------------------------- */
+  AlbumTracks: {
+    type: [TrackSchema],
+    required: true,
+    validate: {
+      validator: arr => Array.isArray(arr) && arr.length >= 1,
+      message: () => `Album must contain at least one track.`,
+    },
+  },
+
+  /* ---------------------------------------------
+     CategoryFilter { category, subcategory }
+  --------------------------------------------- */
+  AlbumCategory: {
+    category: { type: String, required: true },
+    subcategory: { type: String, required: true },
+  },
+
+  AlbumHashtags: {
     type: [String],
     required: true,
     validate: {
-      validator: (arr) =>
+      validator: arr =>
         Array.isArray(arr) &&
-        arr.every(
-          (tag) => typeof tag === 'string' && /^#[a-zA-Z0-9:,. ]{1,29}$/.test(tag),
-        ),
-      message: 'Each hashtag must be an alphanumeric string.',
+        arr.length <= 10 &&
+        arr.every(tag => /^#[A-Za-z0-9]{1,29}$/.test(tag)),
+      message: () => `Invalid hashtag format.`,
     },
   },
-  AlbumTracks: {
-    type: [Schema.Types.ObjectId],
-    ref: 'TrackModel',
-    required: true,
-    validate: {
-      validator: function (arr) {
-        return Array.isArray(arr) && arr.length >= 1;
-      },
-      message: 'Album must be initialized with exactly one track.',
-    },
-  },
+
   AlbumDate: {
     type: Date,
     default: Date.now,
     immutable: true,
   },
-  AlbumCategory: {
-    type: String,
-    required: true,
-  },
-  AlbumSubcategory: {
-    type: String,
-    required: true,
-  },
-  AlbumHashtags: {
-    type: [String],
-    required: true,
-    validate: {
-      validator: (arr) =>
-        Array.isArray(arr) &&
-        arr.length <= 10 &&
-        arr.every(
-          (tag) => typeof tag === 'string' && tag.length <= 30 && /^#[a-zA-Z0-9]{1,29}$/.test(tag),
-        ),
-      message: 'Each hashtag must be an alphanumeric string under 30 chars.',
-    },
-  },
+
   AlbumVisibility: {
     type: Boolean,
-    required: false,
-    unique: false,
     default: true,
   },
 });
