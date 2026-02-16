@@ -80,9 +80,7 @@
 }
 
 .produce-creator-details {
-  position: absolute;
-  top: 0;
-  height: calc(100% - 7.4em);
+  flex: 0 0 calc(100% - 7.4rem);
   width: 100%;
   padding-left: 0.35rem;
   display: flex;
@@ -96,18 +94,14 @@
 }
 
 .produce-category {
-  position: absolute;
-  bottom: 2.4rem;
-  height: 5rem;
+  flex: 0 0 5.0rem;
   width: 100%;
 }
 
 .produce-hashtags {
-  position: absolute;
-  bottom: 0rem;
-  height: 2.4rem;
+  flex: 0 0 2.4rem;
   width: 100%;
-  font-size: 1em;
+  font-size: 1.0em;
   padding-left: 0.35rem;
   display: flex;
   align-content: center;
