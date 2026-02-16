@@ -64,9 +64,9 @@
             <div class="produce-credit-index-lbl">Index</div>
             <div class="produce-credit-index">{{ credit._id }}</div>
             <div class="produce-credit-title-lbl">Title</div>
-            <div class="produce-credit-title">{{ credit.title }}</div>
+            <div class="produce-credit-title" contenteditable="true" [(ngModel)]="credit.title"></div>
             <div class="produce-credit-credit-lbl">Credit</div>
-            <div class="produce-credit-credit">{{ credit.credit }}</div>
+            <div class="produce-credit-credit" contenteditable="true" [(ngModel)]="credit.credit"></div>
           </div>
         }
       </div>
