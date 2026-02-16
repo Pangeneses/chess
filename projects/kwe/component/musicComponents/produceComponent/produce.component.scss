@@ -56,14 +56,11 @@
 .produce-creator-tab {
   flex: 0 0 25%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
 }
 
 .produce-cover {
   position: relative;
-  height: 50%;
+  height: calc(50% - 0.015rem);
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -79,7 +76,9 @@
 }
 
 .produce-details {
-  flex: 0 0 50%;
+  position: relative;
+  top: 50.075%;
+  height: calc(50% - 0.015rem);
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -90,7 +89,7 @@
 }
 
 .produce-details-info {
-  flex: 0 0 calc(100% - 7.5rem);
+  flex: 0 0 calc(50%% - 7.5rem);
   width: 100%;
   padding-left: 0.35rem;
   display: flex;
