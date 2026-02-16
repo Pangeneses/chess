@@ -1,61 +1,81 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  ViewChild,
+  ViewChildren,
+  QueryList,
+} from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { firstValueFrom } from 'rxjs';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { CategoryComponent } from '../../utilityComponents/categoryComponent/category.component';
-import { TrackComponent } from '../../../component/musicComponents/trackComponent/track.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
+import { CategoryComponent } from '../../utilityComponents/categoryComponent/category.component';
+import { TrackComponent } from '../trackComponent/track.component';
+
+import { environment } from '../../../environments/environment';
 
 import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 import { AlbumService } from '../../../service/albumService/album.service';
 
-import { environment } from '../../../environments/environment';
-
 import { UserExtended } from '../../../types/userTypes/user.types';
+import { ArtistExtended } from '../../../types/artistType/artist.type';
 import {
-  RoleEnum,
-  CategoryFilter,
   CategoryEnum,
+  CategoryFilter,
   UnspecifiedEnum,
 } from '../../../types/enumTypes/enum.types';
-import { ArtistExtended } from '../../../types/artistType/artist.type';
+import {
+  Album,
+  Track,
+  CreatorCredit,
+} from '../../../types/albumTypes/album.types';
 
 @Component({
-  selector: 'app-component-produce',
+  selector: 'app-component-produce-album',
+  standalone: true,
   imports: [
     CommonModule,
-    CategoryComponent,
-    TrackComponent,
     HeaderComponent,
     FooterComponent,
+    CategoryComponent,
+    TrackComponent,
     RouterLink,
     RouterLinkActive,
-    FormsModule,
   ],
   templateUrl: './produce.component.html',
   styleUrl: './produce.component.scss',
 })
-export class ProduceComponent implements OnInit {
+export class ProduceAlbumComponent implements OnInit {
   readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
-  CurrentArtist: ArtistExtended | null = null;
   CurrentUser: UserExtended | null = null;
-  userRole: RoleEnum = RoleEnum.Unauthorized;
+  CurrentArtist: ArtistExtended | null = null;
 
   albumTitle = '';
-
   categoryFilter: CategoryFilter = {
-    category: CategoryEnum.Unspecified,
+    category: CategoryEnum.Music,
     subcategory: UnspecifiedEnum.Unspecified,
   };
-
   hashtagInput = '';
-
   today = new Date();
 
+  /* ---------------------------------------------
+     Cover
+  --------------------------------------------- */
+  coverFile: File | null = null;
+  coverURL = this.COVER_REPO + '/camera.webp';
+  coverFilename = '';
+
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  @ViewChildren(TrackComponent) trackComponents!: QueryList<TrackComponent>;
+
+  /* ---------------------------------------------
+     Constructor / Init
+  --------------------------------------------- */
   constructor(
     private router: Router,
     private userService: UserService,
@@ -86,6 +106,52 @@ export class ProduceComponent implements OnInit {
     });
   }
 
+  /* ---------------------------------------------
+     Cover selection
+  --------------------------------------------- */
+  onFileSelectTriggered(): void {
+    this.fileInput.nativeElement.click();
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files && input.files.length > 0) {
+      this.coverFile = input.files[0];
+
+      const reader = new FileReader();
+      reader.onload = () => (this.coverURL = reader.result as string);
+      reader.readAsDataURL(this.coverFile);
+    }
+  }
+
+  /* ---------------------------------------------
+     Credits
+  --------------------------------------------- */
+  credits: CreatorCredit[] = [{ _id: 0, title: '', credit: '' }];
+
+  onNewCredit(): void {
+    const nextId = this.credits.length;
+    this.credits.push({ _id: nextId, title: '', credit: '' });
+  }
+
+  /* ---------------------------------------------
+     Tracks
+  --------------------------------------------- */
+  trackIDs: number[] = [0];
+
+  trackTrackFN(_: number, trackID: number): number {
+    return trackID;
+  }
+
+  onNewTrack(): void {
+    const nextId = this.trackIDs.length;
+    this.trackIDs.push(nextId);
+  }
+
+  /* ---------------------------------------------
+     Hashtags / Category
+  --------------------------------------------- */
   onCategoryChanged(filter: CategoryFilter): void {
     this.categoryFilter = filter;
   }
@@ -124,63 +190,27 @@ export class ProduceComponent implements OnInit {
   }
 
   /* ---------------------------------------------
-     Cover
+     Upload cover
   --------------------------------------------- */
-  coverFile: File | null = null;
-  coverURL = this.COVER_REPO + '/camera.webp';
-
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
-
-  onFileSelectTriggered(): void {
-    this.fileInput.nativeElement.click();
-  }
-
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-
-    if (input.files && input.files.length > 0) {
-      this.coverFile = input.files[0];
-
-      const reader = new FileReader();
-      reader.onload = () => (this.coverURL = reader.result as string);
-      reader.readAsDataURL(this.coverFile);
+  private async uploadCover(): Promise<string> {
+    if (!this.coverFile) {
+      throw new Error('No cover file selected');
     }
-  }
 
-  /*----------------------------------------------
-     Credits
-  --------------------------------------------- */
-  credits: { _id: number; title: string; credit: string }[] = [{ _id: 0, title: '', credit: '' }];
+    const form = new FormData();
+    form.append('file', this.coverFile);
 
-  trackCreditsFN(_: number, credits: { _id: number; title: string; credit: string }): number {
-    return credits._id;
-  }
-
-  onNewCredit(): void {
-    const nextId = this.credits.length;
-    this.credits.push({ _id: nextId, title: '', credit: '' });
-  }
-
-  /*----------------------------------------------
-     Tracks
-  --------------------------------------------- */
-  trackIDs: number[] = [0];
-
-  trackTrackFN(_: number, trackID: number): number {
-    return trackID;
-  }
-
-  onNewTrack(): void {
-    const nextId = this.trackIDs.length;
-    this.trackIDs.push(nextId);
+    const res = await firstValueFrom(this.albumService.uploadAlbumCover(form));
+    this.coverFilename = res.filename;
+    return res.filename;
   }
 
   /* ---------------------------------------------
      Submit Album
   --------------------------------------------- */
-  submitAlbum(): void {
+  async submitAlbum(): Promise<void> {
     if (!this.albumTitle) {
-      alert('Title and content are required.');
+      alert('Title is required.');
       return;
     }
 
@@ -190,60 +220,56 @@ export class ProduceComponent implements OnInit {
     }
 
     if (!this.coverFile) {
-      alert('Please select an album file to upload.');
+      alert('Please select an album cover file to upload.');
       return;
     }
 
-    const fileFormData = new FormData();
-    fileFormData.append('file', this.coverFile);
+    try {
+      const uploadedTracks: Track[] = [];
+      const trackComps = this.trackComponents?.toArray() ?? [];
 
-    this.albumService.uploadAlbumFile(fileFormData).subscribe({
-      next: (uploadResponse) => {
-        console.log('File uploaded:', uploadResponse);
+      for (const comp of trackComps) {
+        const track = await comp.uploadTrack(); 
+        if (track) {
+          uploadedTracks.push(track);
+        }
+      }
 
-        const albumData = {
-          AlbumUserID: this.CurrentUser!.ID,
-          AlbumBandName: this.CurrentUser!.Username,
-          AlbumTitle: this.albumTitle,
-          AlbumCredits: [{ title: '', credit: '' }],
-          AlbumCover: uploadResponse.filename,
-          AlbumTracks: [],
-          AlbumDate: this.today.toISOString(),
-          AlbumCategory: {
-            category: this.categoryFilter.category,
-            subcategory: this.categoryFilter.subcategory,
-          },
-          AlbumHashtags: this.parseHashtags(this.hashtagInput),
-          AlbumVisibility: true,
-        };
+      await this.uploadCover();
 
-        this.albumService.newAlbum(albumData).subscribe({
-          next: () => {
-            alert('Album uploaded!');
-            this.router.navigate(['/repository']);
-          },
-          error: (err) => {
-            console.error('Metadata creation error', err);
-            alert('Failed to save album metadata');
-          },
-        });
-      },
-      error: (err) => {
-        console.error('File upload error', err);
-        alert('Failed to upload album file');
-      },
-    });
+      const albumData: Album = {
+        AlbumUserID: this.CurrentUser.ID,
+        AlbumCover: this.coverFilename,
+        AlbumTitle: this.albumTitle,
+        AlbumCredits: this.credits,
+        AlbumTracks: uploadedTracks,
+        AlbumCategory: this.categoryFilter,
+        AlbumHashtags: this.parseHashtags(this.hashtagInput),
+        AlbumDate: this.today.toISOString(),
+        AlbumVisibility: true,
+      };
+
+      await firstValueFrom(this.albumService.newAlbum(albumData));
+
+      alert('Album uploaded!');
+      this.router.navigate(['/repository']);
+    } catch (err) {
+      console.error('Album submission failed:', err);
+      alert('Album upload failed. Server will handle any necessary media rollback.');
+    }
   }
 
-  preventEnter(event: KeyboardEvent) {
+  /* ---------------------------------------------
+     Title helpers
+  --------------------------------------------- */
+  preventEnter(event: KeyboardEvent): void {
     if (event.key === 'Enter') {
       event.preventDefault();
     }
   }
 
-  onBlur(event: Event) {
+  onTitleBlur(event: Event): void {
     const el = event.target as HTMLTextAreaElement;
-
     el.scrollTop = 0;
     el.scrollLeft = 0;
   }

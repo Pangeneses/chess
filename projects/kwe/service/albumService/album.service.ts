@@ -6,12 +6,23 @@ import { map, tap, catchError } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 import { Filter } from '../../types/filterTypes/filter.types';
+import {
+  VideoCodecEnum,
+  BitRate,
+  AudioCodecEnum,
+  SampleRate,
+  BitDepth,
+  ContainerEnum
+} from '../../types/mediaTypes/media.types';
 import { CategoryEnum, UnspecifiedEnum } from '../../types/enumTypes/enum.types';
-import { Album, AlbumExtended, AlbumsResponse } from '../../types/albumTypes/album.types';
+import { Album, AlbumExtended, AlbumsResponse, Track, TrackExtended } from '../../types/albumTypes/album.types';
 
 @Injectable({ providedIn: 'root' })
 export class AlbumService {
-  private readonly endpoints = environment.endpoints;
+  readonly ALBUM_API = environment.endpoints.cerberus.baseV1 + '/album';
+  readonly TRACK_API = environment.endpoints.cerberus.baseV1 + '/track';
+  readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
+
   private readonly STORAGE_KEY = 'album_v1';
 
   private albumsSubject = new BehaviorSubject<AlbumExtended[]>([]);
@@ -33,7 +44,7 @@ export class AlbumService {
 
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        this.albumsSubject.next(parsed.map(this.normalize));
+        this.albumsSubject.next(parsed.map((a) => this.normalizeAlbum(a)));
       }
     } catch {
       this.albumsSubject.next([]);
@@ -56,23 +67,55 @@ export class AlbumService {
   /* -------------------------------------------------------
      Normalization
   ------------------------------------------------------- */
-  private normalize = (d: any): AlbumExtended => ({
-    AlbumID: d.AlbumID ?? '',
-    AlbumUserID: d.AlbumUserID ?? '',
-    AlbumUsername: d.AlbumUsername ?? '',
-    AlbumBandName: d.AlbumBandName ?? '',
-    AlbumCover: d.AlbumCover ?? '',
-    AlbumTitle: d.AlbumTitle ?? '',
-    AlbumCredits: Array.isArray(d.AlbumCredits) ? d.AlbumCredits : [],
-    AlbumTracks: Array.isArray(d.AlbumTracks) ? d.AlbumTracks : [],
-    AlbumDate: d.AlbumDate ?? new Date().toISOString(),
-    AlbumCategory: d.AlbumCategory ?? {
+private normalizeAlbum(data: any): AlbumExtended {
+  return {
+    AlbumID: data.AlbumID ?? '',
+    AlbumUserID: data.AlbumUserID ?? '',
+    AlbumCover: data.AlbumCover ?? '',
+    AlbumTitle: data.AlbumTitle ?? '',
+    AlbumCredits: Array.isArray(data.AlbumCredits) ? data.AlbumCredits : [],
+    AlbumTracks: Array.isArray(data.AlbumTracks)
+      ? data.AlbumTracks.map((t: any) => this.normalizeTrack(t))
+      : [],
+    AlbumCategory: data.AlbumCategory ?? {
       category: CategoryEnum.Unspecified,
       subcategory: UnspecifiedEnum.Unspecified,
     },
-    AlbumHashtags: Array.isArray(d.AlbumHashtags) ? d.AlbumHashtags : [],
-    AlbumVisibility: d.AlbumVisibility ?? true,
-  });
+    AlbumHashtags: Array.isArray(data.AlbumHashtags) ? data.AlbumHashtags : [],
+    AlbumDate: data.AlbumDate ?? new Date().toISOString(),
+    AlbumVisibility: data.AlbumVisibility ?? true,
+  };
+}
+
+private normalizeTrack(data: any): TrackExtended {
+  return {
+    TrackID: data.TrackID ?? '',
+    TrackNumber: data.TrackNumber ?? 0,
+    TrackUserID: data.TrackUserID ?? '',
+    TrackAlbumID: data.TrackAlbumID ?? '',
+    TrackTitle: data.TrackTitle ?? '',
+    TrackFilename: data.TrackFilename ?? '',
+    TrackContainer: data.TrackContainer ?? {
+      video: {
+        vcodec: VideoCodecEnum.Unspecified,
+        bitrate: BitRate.Unspecified,
+        width: 0,
+        height: 0,
+        fps: 0,
+      },
+      audio: {
+        acodec: AudioCodecEnum.Unspecified,
+        samplerate: SampleRate.Unspecified,
+        bitDepth: BitDepth.Unspecified,
+        channels: 0,
+      },
+      duration: '',
+      container: ContainerEnum.Unspecified,
+    },
+    TrackDate: data.TrackDate ?? '',
+  };
+}
+
 
   /* -------------------------------------------------------
      Filter Reset
@@ -90,10 +133,13 @@ export class AlbumService {
   private merge(incoming: AlbumExtended[]): void {
     const map = new Map<string, AlbumExtended>();
 
-    [...this.albumsSubject.value, ...incoming].forEach((t) => map.set(t.AlbumID, t));
+    [...this.albumsSubject.value, ...incoming].forEach((a) =>
+      map.set(a.AlbumID, a),
+    );
 
     const merged = [...map.values()].sort(
-      (a, b) => new Date(b.AlbumDate).getTime() - new Date(a.AlbumDate).getTime(),
+      (a, b) =>
+        new Date(b.AlbumDate).getTime() - new Date(a.AlbumDate).getTime(),
     );
 
     this.persist(merged);
@@ -157,14 +203,14 @@ export class AlbumService {
     }
 
     return this.http
-      .get<AlbumsResponse>(`${this.endpoints.cerberus.baseV1}/album/chunk`, { params })
+      .get<AlbumsResponse>(`${this.ALBUM_API}/chunk`, { params })
       .pipe(
         map((res) => res.Albums),
-        map((arr) => arr.map(this.normalize)),
+        map((arr) => arr.map((a) => this.normalizeAlbum(a))),
         tap((list) => {
           if (list.length) this.merge(list);
         }),
-        map((list) => list.length > 0), // <-- boolean returned to component
+        map((list) => list.length > 0),
         catchError(() => of(false)),
       );
   }
@@ -172,18 +218,26 @@ export class AlbumService {
   /* -------------------------------------------------------
      Single Album
   ------------------------------------------------------- */
-  getAlbumByID(id: string): Observable<any> {
-    return this.http.get(`${this.endpoints.cerberus.baseV1}/album/${id}`);
-  }
-
   newAlbum(album: Album): Observable<any> {
-    return this.http.post(`${this.endpoints.cerberus.baseV1}/album`, album);
+    return this.http.post(`${this.ALBUM_API}`, album);
   }
 
-  uploadAlbumFile(formData: FormData): Observable<{ filename: string }> {
+  uploadAlbumCover(formData: FormData): Observable<{ filename: string }> {
     return this.http.post<{ filename: string }>(
-      `${this.endpoints.cerberus.baseV1}/album/upload`,
+      `${this.ALBUM_API}/upload`,
       formData,
     );
+  }
+
+  getAlbumByID(id: string): Observable<AlbumExtended> {
+    return this.http.get<AlbumExtended>(`${this.ALBUM_API}/${id}`);
+  }
+
+  getTrackByID(id: string): Observable<TrackExtended> {
+    return this.http.get<TrackExtended>(`${this.TRACK_API}/${id}`);
+  }
+
+  uploadVideoFile(formData: FormData): Observable<any> {
+    return this.http.post(`${this.TRACK_API}/upload`, formData);
   }
 }

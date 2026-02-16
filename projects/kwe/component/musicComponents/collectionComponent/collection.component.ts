@@ -38,7 +38,6 @@ export class CollectionComponent implements OnInit {
   readonly limit = 10;
 
   platform = '';
-
   filtered: Filter | undefined = undefined;
 
   constructor(
@@ -49,17 +48,24 @@ export class CollectionComponent implements OnInit {
     this.albumService.albums$.subscribe((list) => {
       this.albumChunk = list;
     });
+
     this.platform = this.platformService.platform;
   }
 
   ngOnInit(): void {
-    this.fetch(this.filtered, undefined, undefined);
+    this.fetch(this.filtered);
   }
 
+  /* ---------------------------------------------
+     TrackBy
+  --------------------------------------------- */
   albumTrackFN(_: number, album: AlbumExtended): string {
     return album.AlbumID;
   }
 
+  /* ---------------------------------------------
+     Helpers
+  --------------------------------------------- */
   CleanNBSP(text: string): string {
     return text?.replace(/\u00A0/g, ' ') ?? '';
   }
@@ -73,13 +79,12 @@ export class CollectionComponent implements OnInit {
   }
 
   /* ---------------------------------------------
-     Fetch chunk 
+     Filters
   --------------------------------------------- */
   onFiltersChanged(filters: Filter): void {
     this.albumService.clearAlbums();
     this.filtered = filters;
 
-    // Reset state
     this.albumChunk = [];
     this.hasMoreDown = true;
     this.hasMoreUp = true;
@@ -87,6 +92,9 @@ export class CollectionComponent implements OnInit {
     this.fetch(filters, undefined, 'down');
   }
 
+  /* ---------------------------------------------
+     Pagination
+  --------------------------------------------- */
   loadOlder(): void {
     if (!this.hasMoreUp || this.isLoading) return;
     this.fetch(this.filtered, this.firstCursor, 'up');
@@ -96,6 +104,7 @@ export class CollectionComponent implements OnInit {
     if (!this.hasMoreDown || this.isLoading) return;
     this.fetch(this.filtered, this.lastCursor, 'down');
   }
+
   private fetch(
     filter: Filter | undefined,
     lastID?: string,

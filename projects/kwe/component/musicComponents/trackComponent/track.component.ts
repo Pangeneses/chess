@@ -1,16 +1,22 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, Input, ElementRef, ChangeDetectorRef } from '@angular/core';
-import { Router } from '@angular/router';
+import {
+  Component,
+  OnInit,
+  ViewChild,
+  Input,
+  Output,
+  ElementRef,
+  ChangeDetectorRef,
+  EventEmitter,
+} from '@angular/core';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
 import { MediaService } from '../../../service/mediaService/media.service';
-import { TrackService } from '../../../service/trackService/track.service';
+import { AlbumService } from '../../../service/albumService/album.service';
 
 import { environment } from '../../../environments/environment';
 
-import { UserExtended } from '../../../types/userTypes/user.types';
 import { RoleEnum } from '../../../types/enumTypes/enum.types';
-
 import {
   VideoCodecEnum,
   BitRate,
@@ -21,25 +27,24 @@ import {
   MediaMetadata,
 } from '../../../types/mediaTypes/media.types';
 
-import { Track } from '../../../types/trackTypes/track.types';
+import { Track } from '../../../types/albumTypes/album.types';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-component-track',
-  imports: [
-    CommonModule,
-  ],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './track.component.html',
   styleUrl: './track.component.scss',
 })
 export class TrackComponent implements OnInit {
   readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
 
-  CurrentUser: UserExtended | null = null;
   userRole: RoleEnum = RoleEnum.Unauthorized;
-
-  platform: string = '';
+  platform = '';
 
   @Input('trackID') trackID!: number;
+  @Output() trackChanged = new EventEmitter<Track & { _file?: File }>();
 
   trackFile: File | null = null;
   trackURL: string = this.TRACK_REPO + '/ReDS.mp4';
@@ -62,7 +67,7 @@ export class TrackComponent implements OnInit {
     container: ContainerEnum.Unspecified,
   };
 
-  track: Track = {
+  track: Track & { _file?: File } = {
     TrackNumber: 0,
     TrackUserID: '',
     TrackAlbumID: '',
@@ -76,25 +81,24 @@ export class TrackComponent implements OnInit {
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   constructor(
-    private router: Router,
     private platformService: PlatformService,
     private mediaService: MediaService,
-    private trackService: TrackService,
+    private albumService: AlbumService,
     private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
   }
 
   async ngOnInit(): Promise<void> {
-    if (this.trackID) {
-      this.track.TrackNumber = this.trackID;
-    }
-
-    this.track = { ...this.track, TrackNumber: this.trackID, TrackTitle: '' };
+    this.track.TrackNumber = this.trackID ?? 0;
+    this.emitTrack();
   }
 
   today = new Date();
 
+  /* ---------------------------------------------
+     Video UI
+  --------------------------------------------- */
   toggleFullscreen(event: Event): void {
     event.stopPropagation();
 
@@ -118,6 +122,7 @@ export class TrackComponent implements OnInit {
 
     if (input.files && input.files.length > 0) {
       this.trackFile = input.files[0];
+      this.track._file = this.trackFile;
 
       const reader = new FileReader();
       reader.onload = () => {
@@ -128,16 +133,20 @@ export class TrackComponent implements OnInit {
       reader.readAsDataURL(this.trackFile);
 
       this.trackMetadata = await this.mediaService.probeMediaMetadata(this.trackFile);
-      console.log('Metadata:', this.trackMetadata);
 
       if (this.isValidTrackMetadata(this.trackMetadata)) {
         this.track.TrackContainer = this.trackMetadata;
+        this.track.TrackDate = this.today.toISOString();
       }
 
+      this.emitTrack();
       this.cdr.detectChanges();
     }
   }
 
+  /* ---------------------------------------------
+     Metadata validation
+  --------------------------------------------- */
   isValidContainer = true;
   isValidVCodec = true;
   isValidBitrate = true;
@@ -145,24 +154,30 @@ export class TrackComponent implements OnInit {
   isValidHeight = true;
   isValidFPS = true;
   isValidSamplerate = true;
-  isValidBitDepth= true;
+  isValidBitDepth = true;
   isValidAChannels = true;
+  isFailed = false;
 
   isValidTrackMetadata(meta: MediaMetadata): boolean {
     const { video, audio, container } = meta;
 
+    this.isValidContainer = true;
+    this.isValidVCodec = true;
+    this.isValidBitrate = true;
+    this.isValidWidth = true;
+    this.isValidHeight = true;
+    this.isValidFPS = true;
+    this.isValidSamplerate = true;
+    this.isValidBitDepth = true;
+    this.isValidAChannels = true;
+    this.isFailed = false;
+
     const validContainers = [ContainerEnum.MP4, ContainerEnum.MKV];
-    if (!validContainers.includes(container)) {
-      this.isValidContainer = false;
-    }
+    if (!validContainers.includes(container)) this.isValidContainer = false;
 
-    // --- Video codec: must be H.264 or H.265 (your "mp4 or mkv" implies these) ---
     const validVCodecs = [VideoCodecEnum.H264, VideoCodecEnum.H265];
-    if (!validVCodecs.includes(video.vcodec)) {
-      this.isValidVCodec = false;
-    }
+    if (!validVCodecs.includes(video.vcodec)) this.isValidVCodec = false;
 
-    // --- Bitrate: must be <= 20 Mbps ---
     const maxBitrates = [
       BitRate.V500K,
       BitRate.V1M,
@@ -174,50 +189,31 @@ export class TrackComponent implements OnInit {
       BitRate.V16M,
       BitRate.V20M,
     ];
-    if (!maxBitrates.includes(video.bitrate)) {
-      this.isValidBitrate = false;
-    }
+    if (!maxBitrates.includes(video.bitrate)) this.isValidBitrate = false;
 
-    // --- Resolution: height <= 1440p ---
-    if (video.width > 2560) {
-      this.isValidWidth = false;
-    }
-    if (video.height > 1440) {
-      this.isValidHeight = false;
-    }
+    if (video.width > 2560) this.isValidWidth = false;
+    if (video.height > 1440) this.isValidHeight = false;
 
-    // --- FPS: must be exactly 30 ---
-    if (video.fps !== 30) {
-      this.isValidFPS = false;
-    }
+    if (video.fps !== 30) this.isValidFPS = false;
 
-    // --- Audio codec: ANY is allowed ---
-    // (no check needed)
-
-    // --- Sample rate: <= 96 kHz ---
-    if (audio.samplerate !== SampleRate.Unspecified && audio.samplerate > SampleRate.SR96000)  {
+    if (audio.samplerate !== SampleRate.Unspecified && audio.samplerate > SampleRate.SR96000)
       this.isValidSamplerate = false;
-    }
 
-    // --- Bit depth: <= 24-bit ---
-    if (audio.bitDepth !== BitDepth.Unspecified && audio.bitDepth > BitDepth.BD24)  {
+    if (audio.bitDepth !== BitDepth.Unspecified && audio.bitDepth > BitDepth.BD24)
       this.isValidBitDepth = false;
-    }
 
-    if(audio.channels == 0){
-      this.isValidAChannels = false;
-    }
+    if (audio.channels === 0) this.isValidAChannels = false;
 
     if (
-      this.isValidContainer == false ||
-      this.isValidVCodec == false ||
-      this.isValidBitrate == false ||
-      this.isValidWidth == false ||
-      this.isValidHeight == false ||
-      this.isValidFPS == false ||
-      this.isValidSamplerate == false ||
-      this.isValidBitDepth == false ||
-      this.isValidAChannels == false
+      !this.isValidContainer ||
+      !this.isValidVCodec ||
+      !this.isValidBitrate ||
+      !this.isValidWidth ||
+      !this.isValidHeight ||
+      !this.isValidFPS ||
+      !this.isValidSamplerate ||
+      !this.isValidBitDepth ||
+      !this.isValidAChannels
     ) {
       this.isFailed = true;
       this.trackURL = this.TRACK_REPO + '/ReDS.mp4';
@@ -227,58 +223,38 @@ export class TrackComponent implements OnInit {
     return true;
   }
 
-  isFailed = false;
-
-  toggleOffFailWarning() {
+  toggleOffFailWarning(): void {
     this.isFailed = false;
   }
 
-  submitVideo(): void {
-    if (!this.track.TrackTitle) {
-      alert('Title and info are required.');
-      return;
-    }
-
-    if (!this.CurrentUser) {
-      alert('Cannot submit video: missing user.');
-      return;
-    }
-
+  /* ---------------------------------------------
+     UPLOAD TRACK (SCRUBBED + CORRECT)
+  --------------------------------------------- */
+  public async uploadTrack(): Promise<Track> {
     if (!this.trackFile) {
-      alert('Please select a video file to upload.');
-      return;
+      throw new Error(`Track ${this.track.TrackNumber} has no file selected`);
     }
 
-    const fileFormData = new FormData();
-    fileFormData.append('file', this.trackFile);
+    const form = new FormData();
+    form.append('file', this.trackFile);
 
-    this.trackService.uploadVideoFile(fileFormData).subscribe({
-      next: (uploadResponse) => {
-        const trackData: Track = {
-          TrackNumber: 0,
-          TrackUserID: this.CurrentUser!.ID,
-          TrackAlbumID: '',
-          TrackTitle: this.track.TrackTitle,
-          TrackContainer: this.trackMetadata,
-          TrackFilename: uploadResponse,
-          TrackDate: this.today.toISOString(),
-        };
+    const res = await firstValueFrom(this.albumService.uploadVideoFile(form));
 
-        this.trackService.newTrack(trackData).subscribe({
-          next: () => {
-            alert('Video uploaded!');
-            this.router.navigate(['/repository']);
-          },
-          error: (err) => {
-            console.error('Metadata creation error', err);
-            alert('Failed to save video metadata');
-          },
-        });
-      },
-      error: (err) => {
-        console.error('File upload error', err);
-        alert('Failed to upload video file');
-      },
-    });
+    this.track.TrackFilename = res.filename;
+
+    return this.track;
+  }
+
+  /* ---------------------------------------------
+     Title + emit
+  --------------------------------------------- */
+  onTitleInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.track.TrackTitle = input.value;
+    this.emitTrack();
+  }
+
+  private emitTrack(): void {
+    this.trackChanged.emit(this.track);
   }
 }
