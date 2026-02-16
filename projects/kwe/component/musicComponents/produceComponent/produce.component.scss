@@ -59,7 +59,8 @@
 }
 
 .produce-cover {
-  position: relative;
+  position: absolute;
+  top: 0;
   height: calc(50% - 0.015rem);
   width: 100%;
   display: flex;
@@ -76,7 +77,8 @@
 }
 
 .produce-details {
-  position: relative;
+  position: absolute;
+  top: 50.075%;
   height: calc(50% - 0.015rem);
   width: 100%;
   display: flex;
