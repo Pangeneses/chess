@@ -212,7 +212,7 @@
 }
 
 .produce-tracks {
-  flex: 0 0 calc(50% - 5% - 0.5em);
+  flex: 0 0 calc(50% - 2.5rem);
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -228,7 +228,7 @@
 }
 
 .produce-add-track {
-  flex: 0 0 5%;
+  flex: 0 0 2.5rem;
   width: 100%;
   display: flex;
   align-items: center;
