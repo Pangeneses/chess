@@ -124,10 +124,14 @@
   flex: 0 0 3.0rem;
   width: 100%;
   padding: 0.15rem;
+  display: flex;
+  align-items: center;
+  padding-left: 0.5rem;
   background-color: whitesmoke;
 }
 
 .produce-title-text {
+  font-size: 2.0rem;
   width: 100%;
   resize: none;
   text-overflow: ellipsis;
