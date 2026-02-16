@@ -90,12 +90,13 @@
 .produce-details-info {
   flex: 1;
   width: 100%;
+  padding-top: 0.2rem;
   padding-left: 0.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  font-size: 1.0em;
-  line-height: 1.0em;
+  gap: 0.25rem;
+  font-size: 1.2em;
+  line-height: 1.25em;
   text-wrap: wrap;
   overflow-y: scroll;
   background-color: whitesmoke;
