@@ -127,26 +127,28 @@
 }
 
 .produce-title {
-  flex: 0 0 3.0rem;
+  flex: 0 0 3rem;
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: center; 
+  padding-left: 0.5rem;
   background-color: whitesmoke;
 }
 
 .produce-title-text {
-  font-size: 2.0rem;
-  line-height: 2.5rem;
+  height: 2rem;
+  line-height: 2rem;
+  font-size: 2rem;
   width: 100%;
   resize: none;
-  text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
+  text-overflow: ellipsis;
   outline: none;
-  box-shadow: none;
   border: none;
-  background-color: transparent;
+  background: transparent;
 }
+
 
 .produce-title-text::placeholder {
   font-size: inherit;
