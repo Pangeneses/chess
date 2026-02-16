@@ -49,7 +49,7 @@ import {
   templateUrl: './produce.component.html',
   styleUrl: './produce.component.scss',
 })
-export class ProduceAlbumComponent implements OnInit {
+export class ProduceComponent implements OnInit {
   readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
   CurrentUser: UserExtended | null = null;
