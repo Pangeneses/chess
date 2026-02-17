@@ -12,12 +12,23 @@ const sanitizers = require('../services/sanitizer.service');
 /* ========================================================= 
    CREATE NEW ALBUM (WITH ROLLBACK) 
    ========================================================= */
+/* =========================================================
+   CREATE NEW ALBUM (WITH ROLLBACK + DEEP LOGGING)
+   ========================================================= */
 const newAlbum = async (req, res) => {
+  console.log('\n================ NEW ALBUM REQUEST ================');
+  console.log('Timestamp:', new Date().toISOString());
+  console.log('Incoming body keys:', Object.keys(req.body));
+
   const session = await mongoose.startSession();
   session.startTransaction();
+
   let uploadedTrackFiles = [];
   let uploadedCoverFile = null;
+
   try {
+    console.log('[1] Extracting request body…');
+
     const {
       AlbumUserID,
       AlbumTitle,
@@ -28,44 +39,71 @@ const newAlbum = async (req, res) => {
       AlbumHashtags,
     } = req.body;
 
-    /* ---------- validation ---------- */ if (
-      !AlbumUserID ||
-      !mongoose.Types.ObjectId.isValid(AlbumUserID)
-    ) {
+    console.log('AlbumUserID:', AlbumUserID);
+    console.log('AlbumTitle:', AlbumTitle);
+    console.log('AlbumCredits length:', AlbumCredits?.length);
+    console.log('AlbumTracks length:', AlbumTracks?.length);
+    console.log('AlbumCover:', AlbumCover);
+    console.log('AlbumCategory:', AlbumCategory);
+    console.log('AlbumHashtags:', AlbumHashtags);
+
+    /* ---------- validation ---------- */
+    console.log('[2] Validating input…');
+
+    if (!AlbumUserID || !mongoose.Types.ObjectId.isValid(AlbumUserID)) {
+      console.log('❌ Invalid AlbumUserID');
       return res.status(400).json({ error: 'Valid AlbumUserID is required.' });
     }
+
     const UserModel = getUserModel(req.dbName);
+    console.log('[2a] Fetching user…');
     const user = await UserModel.findById(AlbumUserID).select('Username').lean();
+    console.log('User lookup result:', user);
+
     if (!user) {
+      console.log('❌ User not found');
       return res.status(404).json({ error: 'User not found.' });
     }
-    if (!AlbumTitle || typeof AlbumTitle !== 'string') {
+
+    if (!AlbumTitle) {
+      console.log('❌ Missing AlbumTitle');
       return res.status(400).json({ error: 'AlbumTitle is required.' });
     }
+
     if (!Array.isArray(AlbumCredits)) {
+      console.log('❌ AlbumCredits not array');
       return res.status(400).json({ error: 'AlbumCredits must be an array.' });
     }
+
     if (!Array.isArray(AlbumTracks) || AlbumTracks.length === 0) {
+      console.log('❌ AlbumTracks empty');
       return res.status(400).json({ error: 'Album must contain at least one track.' });
     }
-    if (!AlbumCategory || typeof AlbumCategory.category !== 'string') {
-      return res.status(400).json({ error: 'AlbumCategory.category is required.' });
-    }
-    if (!AlbumCategory.subcategory || typeof AlbumCategory.subcategory !== 'string') {
-      return res.status(400).json({ error: 'AlbumCategory.subcategory is required.' });
-    }
+
+    console.log('[3] Validating hashtags…');
     sanitizers.validateHashtags(AlbumHashtags || []);
 
-    /* ========================================================= 
-         ROLLBACK‑AWARE TRACK FILE UPLOADS 
-         ========================================================= */ const TrackModel =
-      getTrackModel(req.dbName);
+    /* =========================================================
+       TRACK CREATION
+       ========================================================= */
+    console.log('[4] Creating tracks…');
+    const TrackModel = getTrackModel(req.dbName);
     const embeddedTracks = [];
+
     for (const track of AlbumTracks) {
+      console.log(`-- Track #${track.TrackNumber} START --`);
+      console.log('TrackFilename:', track.TrackFilename);
+
       if (!track.TrackFilename) {
+        console.log('❌ Missing TrackFilename');
         throw new Error(`Track ${track.TrackNumber} missing TrackFilename`);
       }
+
       uploadedTrackFiles.push(track.TrackFilename);
+
+      console.log('Creating track document in DB…');
+      const start = Date.now();
+
       const trackDoc = await TrackModel.create(
         [
           {
@@ -78,25 +116,34 @@ const newAlbum = async (req, res) => {
             TrackDate: track.TrackDate,
           },
         ],
-        { session },
+        { session }
       );
+
+      console.log(`Track DB create took ${Date.now() - start}ms`);
       embeddedTracks.push(trackDoc[0].toObject());
+
+      console.log(`-- Track #${track.TrackNumber} END --`);
     }
 
-    /* ========================================================= 
-         COVER FILE (ALREADY UPLOADED BY CLIENT) 
-         ========================================================= */
+    /* =========================================================
+       COVER FILE
+       ========================================================= */
+    console.log('[5] Validating cover…');
+
     if (!AlbumCover) {
+      console.log('❌ Missing AlbumCover');
       throw new Error('AlbumCover filename missing');
     }
 
     uploadedCoverFile = AlbumCover;
 
-    /* ========================================================= 
-         CREATE ALBUM DOCUMENT 
-         ========================================================= */
-
+    /* =========================================================
+       CREATE ALBUM DOCUMENT
+       ========================================================= */
+    console.log('[6] Creating album document…');
     const AlbumModel = getAlbumModel(req.dbName);
+
+    const albumStart = Date.now();
     const album = await AlbumModel.create(
       [
         {
@@ -113,20 +160,32 @@ const newAlbum = async (req, res) => {
           AlbumVisibility: true,
         },
       ],
-      { session },
+      { session }
     );
+    console.log(`Album DB create took ${Date.now() - albumStart}ms`);
 
-    /* ========================================================= 
-         UPDATE TRACKS WITH ALBUM ID 
-         ========================================================= */
+    /* =========================================================
+       UPDATE TRACKS WITH ALBUM ID
+       ========================================================= */
+    console.log('[7] Updating tracks with AlbumID…');
     const albumID = album[0]._id;
+
+    const updateStart = Date.now();
     await TrackModel.updateMany(
       { _id: { $in: embeddedTracks.map((t) => t._id) } },
       { $set: { TrackAlbumID: albumID } },
-      { session },
+      { session }
     );
+    console.log(`Track updateMany took ${Date.now() - updateStart}ms`);
+
+    /* =========================================================
+       COMMIT
+       ========================================================= */
+    console.log('[8] Committing transaction…');
     await session.commitTransaction();
     session.endSession();
+
+    console.log('🎉 Album created successfully!');
     return res.status(201).json({
       message: 'Album created',
       Album: {
@@ -135,24 +194,29 @@ const newAlbum = async (req, res) => {
         AlbumUsername: user.Username,
       },
     });
+
   } catch (err) {
-    console.error('Create album failed:', err);
+    console.error('\n❌ Create album failed:', err);
+
+    console.log('[ROLLBACK] Aborting transaction…');
     await session.abortTransaction();
     session.endSession();
 
-    /* ========================================================= 
-         ROLLBACK FILES (TRACKS + COVER) 
-         ========================================================= */
+    console.log('[ROLLBACK] Deleting uploaded files…');
     try {
       for (const filename of uploadedTrackFiles) {
+        console.log('Deleting track file:', filename);
         await deleteTrackFile(filename);
       }
       if (uploadedCoverFile) {
+        console.log('Deleting cover file:', uploadedCoverFile);
         await deleteCoverFile(uploadedCoverFile);
       }
     } catch (rollbackErr) {
-      console.error('Rollback failed:', rollbackErr);
+      console.error('❌ Rollback file deletion failed:', rollbackErr);
     }
+
+    console.log('[ROLLBACK] Completed.');
     return res.status(500).json({ error: 'Album creation failed. Rolled back media files.' });
   }
 };

@@ -232,22 +232,49 @@ export class TrackComponent implements OnInit {
      UPLOAD TRACK (SCRUBBED + CORRECT)
   --------------------------------------------- */
   public async uploadTrack(): Promise<Track> {
-    console.log('Uploading track:', this.track.TrackNumber);
+    console.log(`\n========== uploadTrack() START (Track #${this.track.TrackNumber}) ==========`);
 
-    if (!this.trackFile) {
-      console.error('No file for track', this.track.TrackNumber);
-      throw new Error('Missing file');
+    try {
+      if (!this.trackFile) {
+        console.error(`❌ Track #${this.track.TrackNumber} has NO file`);
+        throw new Error(`Track ${this.track.TrackNumber} missing file`);
+      }
+
+      console.log(`Track #${this.track.TrackNumber} file:`, {
+        name: this.trackFile.name,
+        size: this.trackFile.size,
+        type: this.trackFile.type,
+      });
+
+      const form = new FormData();
+      form.append('file', this.trackFile);
+
+      console.log(`Sending upload request for Track #${this.track.TrackNumber}…`);
+
+      const start = performance.now();
+      const res = await firstValueFrom(this.albumService.uploadVideoFile(form));
+      const duration = performance.now() - start;
+
+      console.log(
+        `✔ uploadVideoFile() RESPONSE for Track #${this.track.TrackNumber} in ${duration.toFixed(0)}ms`,
+        res,
+      );
+
+      if (!res || !res.filename) {
+        console.error(`❌ Invalid response for Track #${this.track.TrackNumber}`, res);
+        throw new Error(`Invalid upload response for Track ${this.track.TrackNumber}`);
+      }
+
+      this.track.TrackFilename = res.filename;
+
+      console.log(`✔ Track #${this.track.TrackNumber} assigned filename: ${res.filename}`);
+
+      console.log(`========== uploadTrack() END (Track #${this.track.TrackNumber}) ==========\n`);
+      return this.track;
+    } catch (err) {
+      console.error(`❌ uploadTrack() ERROR (Track #${this.track.TrackNumber})`, err);
+      throw err; // important: propagate to Promise.race
     }
-
-    const form = new FormData();
-    form.append('file', this.trackFile);
-
-    const res = await firstValueFrom(this.albumService.uploadVideoFile(form));
-
-    console.log('Track uploaded:', res.filename);
-
-    this.track.TrackFilename = res.filename;
-    return this.track;
   }
 
   /* ---------------------------------------------
