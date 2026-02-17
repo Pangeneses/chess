@@ -116,7 +116,7 @@ const newAlbum = async (req, res) => {
             TrackDate: track.TrackDate,
           },
         ],
-        { session }
+        { session },
       );
 
       console.log(`Track DB create took ${Date.now() - start}ms`);
@@ -160,7 +160,7 @@ const newAlbum = async (req, res) => {
           AlbumVisibility: true,
         },
       ],
-      { session }
+      { session },
     );
     console.log(`Album DB create took ${Date.now() - albumStart}ms`);
 
@@ -174,7 +174,7 @@ const newAlbum = async (req, res) => {
     await TrackModel.updateMany(
       { _id: { $in: embeddedTracks.map((t) => t._id) } },
       { $set: { TrackAlbumID: albumID } },
-      { session }
+      { session },
     );
     console.log(`Track updateMany took ${Date.now() - updateStart}ms`);
 
@@ -194,7 +194,6 @@ const newAlbum = async (req, res) => {
         AlbumUsername: user.Username,
       },
     });
-
   } catch (err) {
     console.error('\n❌ Create album failed:', err);
 
@@ -438,13 +437,30 @@ const TRACK_FILE_REGEX =
 /* =========================================================
    UPLOAD TRACK FILE
    ========================================================= */
+/* =========================================================
+   UPLOAD TRACK FILE (WITH LOGGING)
+   ========================================================= */
 const uploadTrack = (req, res) => {
+  console.log('\n========== TRACK UPLOAD REQUEST ==========');
+  console.log('Timestamp:', new Date().toISOString());
+
+  console.log('req.file:', req.file);
+  console.log('req.body:', req.body);
+
   if (!req.file) {
+    console.log('❌ No file received by multer');
     return res.status(400).json({ error: 'No file uploaded' });
   }
 
+  console.log('✔ File received:', {
+    filename: req.file.filename,
+    mimetype: req.file.mimetype,
+    size: req.file.size,
+  });
+
   const publicURL = `https://pangeneses.com/public/track/${req.file.filename}`;
 
+  console.log('✔ Upload success, returning response');
   return res.status(201).json({
     success: true,
     filename: req.file.filename,
