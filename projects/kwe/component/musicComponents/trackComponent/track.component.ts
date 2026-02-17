@@ -9,6 +9,7 @@ import {
   ChangeDetectorRef,
   EventEmitter,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
 import { MediaService } from '../../../service/mediaService/media.service';
@@ -33,7 +34,7 @@ import { firstValueFrom } from 'rxjs';
 @Component({
   selector: 'app-component-track',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './track.component.html',
   styleUrl: './track.component.scss',
 })
