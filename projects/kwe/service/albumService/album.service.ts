@@ -162,9 +162,40 @@ export class AlbumService {
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
+    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
 
-    if (options.filter?.FilterUserID) {
-      params = params.set('FilterUserID', options.filter.FilterUserID);
+    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
+      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
+    }
+
+    if (
+      options.filter?.FilterCategory &&
+      options.filter?.FilterCategory.subcategory !== UnspecifiedEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterSubcategory',
+        options.filter.FilterCategory.subcategory.replace(/[\s_]/g, ''),
+      );
+    }
+
+    options.filter?.FilterHashtag?.forEach(
+      (tag) => tag.trim() && (params = params.append('FilterHashtags', tag.trim())),
+    );
+
+    if (options.filter?.FilterFrom) {
+      params = params.set('FilterFrom', options.filter.FilterFrom);
+    } else {
+      const startOfDay = new Date();
+      startOfDay.setHours(0, 0, 0, 0);
+      params = params.set('FilterFrom', startOfDay.toISOString());
+    }
+
+    if (options.filter?.FilterTo) {
+      params = params.set('FilterTo', options.filter.FilterTo);
+    } else {
+      const endOfDay = new Date();
+      endOfDay.setHours(23, 59, 59, 999);
+      params = params.set('FilterTo', endOfDay.toISOString());
     }
 
     return this.http.get<{ Albums: AlbumExtended[] }>(`${this.ALBUM_API}/chunk`, { params }).pipe(
