@@ -7,6 +7,8 @@ const getUserModel = require('../models/user.model');
 const getAlbumModel = require('../models/album.model');
 const getTrackModel = require('../models/track.model').getTrackModel;
 
+const getConnection = require('../db').getConnection;
+
 const sanitizers = require('../services/sanitizer.service');
 
 /* ========================================================= 
