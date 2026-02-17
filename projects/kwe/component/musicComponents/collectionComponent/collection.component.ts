@@ -75,6 +75,9 @@ export class CollectionComponent implements OnInit {
         error: (err) => console.error('Failed to load artist:', err),
       });
     });
+    this.albumService.albums$.subscribe((list) => {
+      this.albumChunk = list;
+    });
   }
 
   ngOnInit(): void {
@@ -85,7 +88,6 @@ export class CollectionComponent implements OnInit {
      TrackBy
   --------------------------------------------- */
   albumTrackFN(_: number, album: AlbumExtended): string {
-    console.log(album);
     return album.AlbumID;
   }
 
@@ -147,6 +149,8 @@ export class CollectionComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
+
+    console.log(album);
           if (direction === 'up') {
             this.hasMoreUp = hasMore;
           } else {
