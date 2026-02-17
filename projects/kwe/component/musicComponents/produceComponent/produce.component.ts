@@ -223,7 +223,7 @@ export class ProduceComponent implements OnInit {
         const track = await Promise.race<Track>([
           comp.uploadTrack(),
           new Promise<Track>((_, reject) =>
-            setTimeout(() => reject('Track upload timeout'), 15000),
+            setTimeout(() => reject('Track upload timeout'), 300000),
           ),
         ]);
 
