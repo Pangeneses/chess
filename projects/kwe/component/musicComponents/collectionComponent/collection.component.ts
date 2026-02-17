@@ -55,6 +55,9 @@ export class CollectionComponent implements OnInit {
     private albumService: AlbumService,
   ) {
     this.platform = this.platformService.platform;
+    this.albumService.albums$.subscribe((list) => {
+      this.albumChunk = list;
+    });
     this.userService.currentUser$.subscribe((user) => {
       if (!user) {
         this.router.navigate(['/']);
@@ -74,9 +77,6 @@ export class CollectionComponent implements OnInit {
         },
         error: (err) => console.error('Failed to load artist:', err),
       });
-    });
-    this.albumService.albums$.subscribe((list) => {
-      this.albumChunk = list;
     });
   }
 
