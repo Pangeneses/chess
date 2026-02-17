@@ -31,6 +31,7 @@ app.use(cors({
     'http://localhost:6004',
     'http://localhost:6005',
     'https://pangeneses.com',
+    'https://upload.pangeneses.com',
     'https://hv4d.pangeneses.com',
     'https://www.pangeneses.com',
     'https://admin.reddragonsociety.com',
