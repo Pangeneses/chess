@@ -217,6 +217,11 @@ const getAlbum = async (req, res) => {
    ========================================================= */
 const getAlbumChunk = async (req, res) => {
   try {
+    console.log('\n================ GET ALBUM CHUNK ================');
+    console.log('Timestamp:', new Date().toISOString());
+    console.log('DB Origin:', req.dbName);
+    console.log('Raw Query Params:', req.query);
+
     let {
       limit,
       lastID,
@@ -231,37 +236,45 @@ const getAlbumChunk = async (req, res) => {
 
     const filter = {};
 
-    /* ---------- filters ---------- */
-
+    /* ---------- USER FILTER ---------- */
     if (mongoose.Types.ObjectId.isValid(FilterUserID)) {
       filter.AlbumUserID = new mongoose.Types.ObjectId(FilterUserID);
+      console.log('→ Filter: AlbumUserID =', filter.AlbumUserID.toString());
     }
 
+    /* ---------- CATEGORY FILTERS ---------- */
     if (FilterCategory) {
-      filter['AlbumCategory.category'] = FilterCategory.replace(/[\s_]/g, '');
+      const cat = FilterCategory.replace(/[\s_]/g, '');
+      filter['AlbumCategory.category'] = cat;
+      console.log('→ Filter: AlbumCategory.category =', cat);
     }
 
     if (FilterSubcategory) {
-      filter['AlbumCategory.subcategory'] = FilterSubcategory.replace(/[\s_]/g, '');
+      const sub = FilterSubcategory.replace(/[\s_]/g, '');
+      filter['AlbumCategory.subcategory'] = sub;
+      console.log('→ Filter: AlbumCategory.subcategory =', sub);
     }
 
+    /* ---------- HASHTAG FILTER ---------- */
     if (typeof FilterHashtag === 'string') {
       FilterHashtag = [FilterHashtag];
     }
 
     if (Array.isArray(FilterHashtag) && FilterHashtag.length) {
       filter.AlbumHashtags = { $in: FilterHashtag };
+      console.log('→ Filter: AlbumHashtags IN', FilterHashtag);
     }
 
+    /* ---------- DATE FILTER (ISO STRING) ---------- */
     if (FilterFrom && FilterTo) {
       filter.AlbumDate = {
         $gte: FilterFrom,
         $lte: FilterTo,
       };
+      console.log('→ Filter: AlbumDate BETWEEN', FilterFrom, 'AND', FilterTo);
     }
 
-    /* ---------- pagination ---------- */
-
+    /* ---------- PAGINATION ---------- */
     const chunkLimit = Math.min(parseInt(limit) || 10, 100);
     const sortOrder = direction === 'up' ? 1 : -1;
 
@@ -269,13 +282,22 @@ const getAlbumChunk = async (req, res) => {
       filter._id = {
         [direction === 'up' ? '$gt' : '$lt']: new mongoose.Types.ObjectId(lastID),
       };
+      console.log(`→ Pagination: _id ${direction === 'up' ? '>' : '<'} ${lastID}`);
     }
 
+    console.log('Final Mongo Filter:', JSON.stringify(filter, null, 2));
+    console.log('Sort Order:', sortOrder);
+    console.log('Limit:', chunkLimit);
+
+    /* ---------- QUERY ---------- */
     const AlbumModel = getAlbumModel(req.dbName);
+    console.log('Using AlbumModel from DB:', req.dbName);
+
     const albums = await AlbumModel.find(filter).sort({ _id: sortOrder }).limit(chunkLimit).lean();
 
-    /* ---------- hydrate with first track + user ---------- */
+    console.log(`→ Query returned ${albums.length} album(s)`);
 
+    /* ---------- HYDRATION ---------- */
     const formatted = await Promise.all(
       albums.map(async (album) => {
         return {
@@ -289,9 +311,10 @@ const getAlbumChunk = async (req, res) => {
       }),
     );
 
+    console.log('→ Sending response with', formatted.length, 'album(s)');
     return res.status(200).json({ Albums: formatted });
   } catch (err) {
-    console.error('Album chunk failed:', err);
+    console.error('❌ Album chunk failed:', err);
     return res.status(500).json({ error: 'Failed to fetch album chunk' });
   }
 };
