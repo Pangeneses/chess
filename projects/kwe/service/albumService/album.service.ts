@@ -225,6 +225,7 @@ private normalizeTrack(data: any): TrackExtended {
   }
 
   uploadAlbumCover(formData: FormData): Observable<{ filename: string }> {
+    console.log(formData);
     return this.http.post<{ filename: string }>(
       `${this.ALBUM_API}`,
       formData,
