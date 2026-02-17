@@ -20,7 +20,8 @@ const newAlbum = async (req, res) => {
   console.log('Timestamp:', new Date().toISOString());
   console.log('Incoming body keys:', Object.keys(req.body));
 
-  const session = await mongoose.startSession();
+  const hord = getConnection('hord');
+  const session = await hord.startSession();
   session.startTransaction();
 
   let uploadedTrackFiles = [];
