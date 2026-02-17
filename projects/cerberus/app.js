@@ -46,9 +46,8 @@ app.use(cors({
   credentials: true, 
 }));
 
-// ✅ Apply CORS to all routes 
+
 app.use(cors(corsOptions)); 
-// ✅ Let cors handle ALL preflight OPTIONS 
 app.options('*', cors(corsOptions));
 
 const publicDir = path.join(__dirname, './public');
