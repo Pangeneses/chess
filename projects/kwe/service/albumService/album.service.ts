@@ -206,15 +206,32 @@ export class AlbumService {
     }
 
     return this.http
-      .get<AlbumsResponse>(`${environment.endpoints.cerberus.baseV1}/album/chunk`, { params })
+      .get<AlbumsResponse>(`${environment.endpoints.cerberus.baseV1}/album/chunk`, {
+        params,
+        observe: 'response',
+      })
       .pipe(
-        map((res) => res.Albums),
+        tap((res) => {
+          console.log('🔵 FULL HTTP RESPONSE:', res);
+          console.log('🔵 STATUS:', res.status);
+          console.log('🔵 HEADERS:', res.headers);
+          console.log('🔵 RAW BODY:', res.body);
+        }),
+        map((res) => res.body), // extract the body
+        map((body) => {
+          console.log('🟢 BODY BEFORE MAPPING:', body);
+          return body?.Albums ?? [];
+        }),
         map((arr) => arr.map(this.normalizeAlbum)),
         tap((list) => {
+          console.log('🟣 NORMALIZED LIST:', list);
           if (list.length) this.merge(list);
         }),
         map((list) => list.length > 0),
-        catchError(() => of(false)),
+        catchError((err) => {
+          console.log('🔴 HTTP ERROR:', err);
+          return of(false);
+        }),
       );
   }
 
