@@ -502,6 +502,8 @@ const uploadCover = async (req, res) => {
     size: req.file.size,
   };
 
+  console.log(fileInfo);
+
   return res.status(201).json({
     success: true,
     message: 'Cover uploaded successfully',
