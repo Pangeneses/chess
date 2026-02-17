@@ -56,6 +56,7 @@ export class CollectionComponent implements OnInit {
   ) {
     this.platform = this.platformService.platform;
     this.albumService.albums$.subscribe((list) => {
+      console.log(list);
       this.albumChunk = list;
     });
     this.userService.currentUser$.subscribe((user) => {
