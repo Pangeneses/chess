@@ -169,7 +169,7 @@ export class AlbumService {
     }
 
     return this.http.get<any>(`${this.ALBUM_API}/chunk`, { params }).pipe(
-      map((res) => res.Artists),
+      map((res) => res.Album),
       map((arr) => arr.map(this.normalizeTrack)),
       tap((list) => {
         if (list.length) this.merge(list);
