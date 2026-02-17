@@ -10,7 +10,7 @@ const albumController = require('../../controllers/album.controller');
 router.post(
   '/',
   upload.single('file'),
-  abannerController.uploadABanner
+  albumController.uploadCover
 );
 
 router.delete(
@@ -19,7 +19,7 @@ router.delete(
     req.params.filename = path.basename(req.params.filename);
     next();
   },
-  abannerController.deleteABanner
+  albumController.deleteCover
 );
 
 module.exports = router;
