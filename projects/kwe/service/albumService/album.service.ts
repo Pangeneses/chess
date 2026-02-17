@@ -169,7 +169,7 @@ fetchChunk(options: {
 
   return this.http.get<{ Albums: AlbumExtended[] }>(`${this.ALBUM_API}/chunk`, { params }).pipe(
     map((res) => res.Albums),                   
-    map((arr) => arr.map(this.normalizeTrack)), 
+    map((arr) => arr.map(this.normalizeAlbum)), 
     tap((list) => {
       if (list.length) this.merge(list);
     }),
