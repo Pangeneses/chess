@@ -20,7 +20,7 @@ import { Album, AlbumExtended, AlbumsResponse, Track, TrackExtended } from '../.
 @Injectable({ providedIn: 'root' })
 export class AlbumService {
   readonly ALBUM_API = environment.endpoints.cerberus.baseV1 + '/album';
-  readonly TRACK_API = environment.endpoints.cerberus.baseV1 + '/track';
+  readonly TRACK_API = environment.endpoints.cerberus.data + '/track';
   readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
 
   private readonly STORAGE_KEY = 'album_v1';
@@ -238,6 +238,6 @@ private normalizeTrack(data: any): TrackExtended {
   }
 
   uploadVideoFile(formData: FormData): Observable<any> {
-    return this.http.post(`${this.TRACK_API}/upload`, formData);
+    return this.http.post(`${this.TRACK_API}`, formData);
   }
 }
