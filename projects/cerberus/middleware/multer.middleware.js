@@ -7,7 +7,7 @@ const PUBLIC_BASE = path.join(__dirname, '../public');
 
 /* Ensure directories exist */
 const ensureDirectories = () => {
-  const dirs = ['abanner', 'jbanner', 'video', 'stream', 'other'];
+  const dirs = ['abanner', 'jbanner', 'video', 'stream', 'track', 'cover', 'other'];
   dirs.forEach((dir) => {
     const dirPath = path.join(PUBLIC_BASE, dir);
     if (!fs.existsSync(dirPath)) {
@@ -24,6 +24,8 @@ const getDestination = (mediaType) => {
     jbanner: path.join(PUBLIC_BASE, 'jbanner'),
     video: path.join(PUBLIC_BASE, 'video'),
     stream: path.join(PUBLIC_BASE, 'stream'),
+    track: path.join(PUBLIC_BASE, 'track'),
+    cover: path.join(PUBLIC_BASE, 'cover'),
     other: path.join(PUBLIC_BASE, 'other'),
   };
   return destinations[mediaType] || destinations.other;
@@ -38,6 +40,8 @@ const storage = multer.diskStorage({
     else if (req.originalUrl.includes('/public/video')) mediaType = 'video';
     else if (req.originalUrl.includes('/public/jbanner')) mediaType = 'jbanner';
     else if (req.originalUrl.includes('/public/stream')) mediaType = 'stream';
+    else if (req.originalUrl.includes('/public/track')) mediaType = 'track';
+    else if (req.originalUrl.includes('/public/cover')) mediaType = 'cover';
     else if (req.body.mediaType) mediaType = req.body.mediaType;
 
     cb(null, getDestination(mediaType));
@@ -89,7 +93,7 @@ const upload = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 5 * 1024 * 1024 * 1024, // 5GB
+    fileSize: 10 * 1024 * 1024 * 1024, // 5GB
   },
 });
 
