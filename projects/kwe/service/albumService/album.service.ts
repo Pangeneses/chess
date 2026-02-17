@@ -152,32 +152,32 @@ export class AlbumService {
   /* -------------------------------------------------------
      Chunk Fetch
   ------------------------------------------------------- */
-    fetchChunk(options: {
-    limit: number;
-    lastID?: string;
-    direction?: 'up' | 'down';
-    filter: Filter | undefined;
-  }): Observable<boolean> {
-    let params = new HttpParams().set('limit', options.limit.toString());
+fetchChunk(options: {
+  limit: number;
+  lastID?: string;
+  direction?: 'up' | 'down';
+  filter: Filter | undefined;
+}): Observable<boolean> {
+  let params = new HttpParams().set('limit', options.limit.toString());
 
-    if (options.lastID) params = params.set('lastID', options.lastID);
-    if (options.direction) params = params.set('direction', options.direction);
+  if (options.lastID) params = params.set('lastID', options.lastID);
+  if (options.direction) params = params.set('direction', options.direction);
 
-    /* ---------- FilterUserID ---------- */
-    if (options.filter?.FilterUserID) {
-      params = params.set('FilterUserID', options.filter.FilterUserID);
-    }
-
-    return this.http.get<any>(`${this.ALBUM_API}/chunk`, { params }).pipe(
-      map((res) => res.Album),
-      map((arr) => arr.map(this.normalizeTrack)),
-      tap((list) => {
-        if (list.length) this.merge(list);
-      }),
-      map((list) => list.length > 0),
-      catchError(() => of(false)),
-    );
+  if (options.filter?.FilterUserID) {
+    params = params.set('FilterUserID', options.filter.FilterUserID);
   }
+
+  return this.http.get<{ Albums: AlbumExtended[] }>(`${this.ALBUM_API}/chunk`, { params }).pipe(
+    map((res) => res.Albums),                   
+    map((arr) => arr.map(this.normalizeTrack)), 
+    tap((list) => {
+      if (list.length) this.merge(list);
+    }),
+    map((list) => list.length > 0),
+    catchError(() => of(false)),
+  );
+}
+
   
   /* -------------------------------------------------------
      Single Album
