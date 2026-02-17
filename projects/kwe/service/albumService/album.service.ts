@@ -199,9 +199,9 @@ export class AlbumService {
     }
 
     return this.http
-      .get<{ albums: any }>(`${this.ALBUM_API}/chunk`, { params })
+      .get<AlbumsResponse>(`${environment.endpoints.cerberus.baseV1}/chunk`, { params })
       .pipe(
-        map((res) => res.albums),
+        map((res) => res.Albums),
         map((arr) => arr.map(this.normalizeAlbum)),
         tap((list) => {
           if (list.length) this.merge(list);
