@@ -23,8 +23,7 @@ initializeSFUSignaling(server);
 app.use(express.json({ limit: '100000mb' }));
 app.use(express.urlencoded({ limit: '100000mb', extended: true }));
 
-app.use(cors({
-  origin: [
+const corsOptions = { origin: [
     'http://localhost:6001',
     'http://localhost:6002',
     'http://localhost:6003',
@@ -44,8 +43,7 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: [ 'Content-Type', 'Authorization', 'X-Requested-With', 'x-db-origin' ],
   credentials: true, 
-}));
-
+};
 
 app.use(cors(corsOptions)); 
 app.options('*', cors(corsOptions));
