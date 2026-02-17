@@ -217,6 +217,7 @@ const getAlbum = async (req, res) => {
    ========================================================= */
 const getAlbumChunk = async (req, res) => {
   try {
+    res.setHeader('Content-Encoding', 'identity');
     console.log('\n================ GET ALBUM CHUNK ================');
     console.log('Timestamp:', new Date().toISOString());
     console.log('DB Origin:', req.dbName);
