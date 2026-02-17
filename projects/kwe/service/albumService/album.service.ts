@@ -220,6 +220,7 @@ private normalizeTrack(data: any): TrackExtended {
      Single Album
   ------------------------------------------------------- */
   newAlbum(album: Album): Observable<any> {
+    console.log(album);
     return this.http.post(`${this.ALBUM_API}`, album);
   }
 
