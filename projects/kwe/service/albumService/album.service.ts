@@ -222,7 +222,7 @@ export class AlbumService {
           console.log('🟢 BODY BEFORE MAPPING:', body);
           return body?.Albums ?? [];
         }),
-        map((arr) => arr.map(this.)),
+        map((arr) => arr.map(this.normalizeAlbum)),
         tap((list) => {
           console.log('🟣 NORMALIZED LIST:', list);
           if (list.length) this.merge(list);
