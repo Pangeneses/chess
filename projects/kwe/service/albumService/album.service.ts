@@ -139,7 +139,7 @@ export class AlbumService {
   private merge(incoming: AlbumExtended[]): void {
     const map = new Map<string, AlbumExtended>();
 
-    [...this.albumsSubject.value, ...incoming].forEach((a) => map.set(a.AlbumID, a));
+    [...this.albumsSubject.value, ...incoming].forEach((t) => map.set(t.AlbumID, t));
 
     const merged = [...map.values()].sort(
       (a, b) => new Date(b.AlbumDate).getTime() - new Date(a.AlbumDate).getTime(),
@@ -162,10 +162,17 @@ export class AlbumService {
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
-    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
+    if (options.filter?.FilterUserID)
+      params = params.set('FilterUserID', options.filter.FilterUserID);
 
-    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
-      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
+    if (
+      options.filter?.FilterCategory &&
+      options.filter?.FilterCategory.category !== CategoryEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterCategory',
+        options.filter.FilterCategory.category.replace(/[\s_]/g, ''),
+      );
     }
 
     if (
