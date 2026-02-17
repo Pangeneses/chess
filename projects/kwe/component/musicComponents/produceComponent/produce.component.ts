@@ -232,6 +232,7 @@ export class ProduceComponent implements OnInit {
         }
       }
 
+
       await this.uploadCover();
 
       const albumData: Album = {
@@ -245,6 +246,9 @@ export class ProduceComponent implements OnInit {
         AlbumDate: this.today.toISOString(),
         AlbumVisibility: true,
       };
+
+      console.log(uploadedTracks);
+      console.log(albumData);
 
       await firstValueFrom(this.albumService.newAlbum(albumData));
 
