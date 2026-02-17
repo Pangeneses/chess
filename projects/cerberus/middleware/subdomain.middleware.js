@@ -1,4 +1,8 @@
 const subdomainMiddleware = (req, res, next) => {
+  if (req.method === 'OPTIONS') {
+    return next();
+  }
+
   const dbOrigin = req.headers['x-db-origin'];
 
   if (dbOrigin === 'reds') {
@@ -11,5 +15,3 @@ const subdomainMiddleware = (req, res, next) => {
 
   next();
 };
-
-module.exports = subdomainMiddleware;
