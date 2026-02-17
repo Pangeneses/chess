@@ -152,7 +152,7 @@ export class AlbumService {
   /* -------------------------------------------------------
      Chunk Fetch
   ------------------------------------------------------- */
-  fetchChunk(options: {
+    fetchChunk(options: {
     limit: number;
     lastID?: string;
     direction?: 'up' | 'down';
@@ -168,46 +168,9 @@ export class AlbumService {
       params = params.set('FilterUserID', options.filter.FilterUserID);
     }
 
-    /* ---------- Category ---------- */
-    if (
-      options.filter?.FilterCategory &&
-      options.filter.FilterCategory.category !== CategoryEnum.Unspecified
-    ) {
-      params = params.set(
-        'FilterCategory',
-        options.filter.FilterCategory.category.replace(/[\s_]/g, ''),
-      );
-    }
-
-    /* ---------- Subcategory ---------- */
-    if (
-      options.filter?.FilterCategory &&
-      options.filter.FilterCategory.subcategory !== UnspecifiedEnum.Unspecified
-    ) {
-      params = params.set(
-        'FilterSubcategory',
-        options.filter.FilterCategory.subcategory.replace(/[\s_]/g, ''),
-      );
-    }
-
-    /* ---------- Hashtags ---------- */
-    options.filter?.FilterHashtag?.forEach((tag) => {
-      const trimmed = tag.trim();
-      if (trimmed) params = params.append('FilterHashtag', trimmed);
-    });
-
-    /* ---------- Date Range ---------- */
-    if (options.filter?.FilterFrom) {
-      params = params.set('FilterFrom', options.filter.FilterFrom);
-    }
-
-    if (options.filter?.FilterTo) {
-      params = params.set('FilterTo', options.filter.FilterTo);
-    }
-
-    return this.http.get<AlbumsResponse>(`${this.ALBUM_API}/chunk`, { params }).pipe(
-      map((res) => res.Albums),
-      map((arr) => arr.map((a) => this.normalizeAlbum(a))),
+    return this.http.get<any>(`${this.ALBUM_API}/chunk`, { params }).pipe(
+      map((res) => res.Artists),
+      map((arr) => arr.map(this.normalizeTrack)),
       tap((list) => {
         if (list.length) this.merge(list);
       }),
@@ -215,7 +178,7 @@ export class AlbumService {
       catchError(() => of(false)),
     );
   }
-
+  
   /* -------------------------------------------------------
      Single Album
   ------------------------------------------------------- */
