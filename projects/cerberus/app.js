@@ -20,8 +20,8 @@ const server = http.createServer(app);
 
 initializeSFUSignaling(server);
 
-app.use(express.json({ limit: '5000mb' }));
-app.use(express.urlencoded({ limit: '5000mb', extended: true }));
+app.use(express.json({ limit: '100000mb' }));
+app.use(express.urlencoded({ limit: '100000mb', extended: true }));
 
 app.use(cors({
   origin: [
