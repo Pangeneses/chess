@@ -255,8 +255,8 @@ const getAlbumChunk = async (req, res) => {
 
     if (FilterFrom && FilterTo) {
       filter.AlbumDate = {
-        $gte: new Date(FilterFrom),
-        $lte: new Date(FilterTo),
+        $gte: FilterFrom,
+        $lte: FilterTo,
       };
     }
 
