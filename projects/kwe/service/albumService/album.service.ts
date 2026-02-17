@@ -12,10 +12,16 @@ import {
   AudioCodecEnum,
   SampleRate,
   BitDepth,
-  ContainerEnum
+  ContainerEnum,
 } from '../../types/mediaTypes/media.types';
 import { CategoryEnum, UnspecifiedEnum } from '../../types/enumTypes/enum.types';
-import { Album, AlbumExtended, AlbumsResponse, Track, TrackExtended } from '../../types/albumTypes/album.types';
+import {
+  Album,
+  AlbumExtended,
+  AlbumsResponse,
+  Track,
+  TrackExtended,
+} from '../../types/albumTypes/album.types';
 
 @Injectable({ providedIn: 'root' })
 export class AlbumService {
@@ -68,55 +74,54 @@ export class AlbumService {
   /* -------------------------------------------------------
      Normalization
   ------------------------------------------------------- */
-private normalizeAlbum(data: any): AlbumExtended {
-  return {
-    AlbumID: data.AlbumID ?? '',
-    AlbumUserID: data.AlbumUserID ?? '',
-    AlbumCover: data.AlbumCover ?? '',
-    AlbumTitle: data.AlbumTitle ?? '',
-    AlbumCredits: Array.isArray(data.AlbumCredits) ? data.AlbumCredits : [],
-    AlbumTracks: Array.isArray(data.AlbumTracks)
-      ? data.AlbumTracks.map((t: any) => this.normalizeTrack(t))
-      : [],
-    AlbumCategory: data.AlbumCategory ?? {
-      category: CategoryEnum.Unspecified,
-      subcategory: UnspecifiedEnum.Unspecified,
-    },
-    AlbumHashtags: Array.isArray(data.AlbumHashtags) ? data.AlbumHashtags : [],
-    AlbumDate: data.AlbumDate ?? new Date().toISOString(),
-    AlbumVisibility: data.AlbumVisibility ?? true,
-  };
-}
-
-private normalizeTrack(data: any): TrackExtended {
-  return {
-    TrackID: data.TrackID ?? '',
-    TrackNumber: data.TrackNumber ?? 0,
-    TrackUserID: data.TrackUserID ?? '',
-    TrackAlbumID: data.TrackAlbumID ?? '',
-    TrackTitle: data.TrackTitle ?? '',
-    TrackFilename: data.TrackFilename ?? '',
-    TrackContainer: data.TrackContainer ?? {
-      video: {
-        vcodec: VideoCodecEnum.Unspecified,
-        bitrate: BitRate.Unspecified,
-        width: 0,
-        height: 0,
-        fps: 0,
+  private normalizeAlbum(data: any): AlbumExtended {
+    return {
+      AlbumID: data.AlbumID ?? '',
+      AlbumUserID: data.AlbumUserID ?? '',
+      AlbumCover: data.AlbumCover ?? '',
+      AlbumTitle: data.AlbumTitle ?? '',
+      AlbumCredits: Array.isArray(data.AlbumCredits) ? data.AlbumCredits : [],
+      AlbumTracks: Array.isArray(data.AlbumTracks)
+        ? data.AlbumTracks.map((t: any) => this.normalizeTrack(t))
+        : [],
+      AlbumCategory: data.AlbumCategory ?? {
+        category: CategoryEnum.Unspecified,
+        subcategory: UnspecifiedEnum.Unspecified,
       },
-      audio: {
-        acodec: AudioCodecEnum.Unspecified,
-        samplerate: SampleRate.Unspecified,
-        bitDepth: BitDepth.Unspecified,
-        channels: 0,
-      },
-      duration: '',
-      container: ContainerEnum.Unspecified,
-    },
-    TrackDate: data.TrackDate ?? '',
-  };
-}
+      AlbumHashtags: Array.isArray(data.AlbumHashtags) ? data.AlbumHashtags : [],
+      AlbumDate: data.AlbumDate ?? new Date().toISOString(),
+      AlbumVisibility: data.AlbumVisibility ?? true,
+    };
+  }
 
+  private normalizeTrack(data: any): TrackExtended {
+    return {
+      TrackID: data.TrackID ?? '',
+      TrackNumber: data.TrackNumber ?? 0,
+      TrackUserID: data.TrackUserID ?? '',
+      TrackAlbumID: data.TrackAlbumID ?? '',
+      TrackTitle: data.TrackTitle ?? '',
+      TrackFilename: data.TrackFilename ?? '',
+      TrackContainer: data.TrackContainer ?? {
+        video: {
+          vcodec: VideoCodecEnum.Unspecified,
+          bitrate: BitRate.Unspecified,
+          width: 0,
+          height: 0,
+          fps: 0,
+        },
+        audio: {
+          acodec: AudioCodecEnum.Unspecified,
+          samplerate: SampleRate.Unspecified,
+          bitDepth: BitDepth.Unspecified,
+          channels: 0,
+        },
+        duration: '',
+        container: ContainerEnum.Unspecified,
+      },
+      TrackDate: data.TrackDate ?? '',
+    };
+  }
 
   /* -------------------------------------------------------
      Filter Reset
@@ -134,13 +139,10 @@ private normalizeTrack(data: any): TrackExtended {
   private merge(incoming: AlbumExtended[]): void {
     const map = new Map<string, AlbumExtended>();
 
-    [...this.albumsSubject.value, ...incoming].forEach((a) =>
-      map.set(a.AlbumID, a),
-    );
+    [...this.albumsSubject.value, ...incoming].forEach((a) => map.set(a.AlbumID, a));
 
     const merged = [...map.values()].sort(
-      (a, b) =>
-        new Date(b.AlbumDate).getTime() - new Date(a.AlbumDate).getTime(),
+      (a, b) => new Date(b.AlbumDate).getTime() - new Date(a.AlbumDate).getTime(),
     );
 
     this.persist(merged);
@@ -203,17 +205,15 @@ private normalizeTrack(data: any): TrackExtended {
       params = params.set('FilterTo', options.filter.FilterTo);
     }
 
-    return this.http
-      .get<AlbumsResponse>(`${this.ALBUM_API}/chunk`, { params })
-      .pipe(
-        map((res) => res.Albums),
-        map((arr) => arr.map((a) => this.normalizeAlbum(a))),
-        tap((list) => {
-          if (list.length) this.merge(list);
-        }),
-        map((list) => list.length > 0),
-        catchError(() => of(false)),
-      );
+    return this.http.get<AlbumsResponse>(`${this.ALBUM_API}/chunk`, { params }).pipe(
+      map((res) => res.Albums),
+      map((arr) => arr.map((a) => this.normalizeAlbum(a))),
+      tap((list) => {
+        if (list.length) this.merge(list);
+      }),
+      map((list) => list.length > 0),
+      catchError(() => of(false)),
+    );
   }
 
   /* -------------------------------------------------------
@@ -225,10 +225,10 @@ private normalizeTrack(data: any): TrackExtended {
   }
 
   uploadAlbumCover(formData: FormData): Observable<{ filename: string }> {
-    console.log(formData);
-    return this.http.post<{ filename: string }>(
-      `${this.COVER_API}`,
-      formData,
+    return this.http.post<any>(`${this.COVER_API}`, formData).pipe(
+      map((res) => ({
+        filename: res.file?.filename,
+      })),
     );
   }
 
