@@ -71,58 +71,57 @@ export class AlbumService {
     return this.albumsSubject.value;
   }
 
-/* -------------------------------------------------------
+  /* -------------------------------------------------------
    Normalization
 ------------------------------------------------------- */
-private normalizeAlbum = (data: any): AlbumExtended => {
-  return {
-    AlbumID: data.AlbumID ?? '',
-    AlbumUserID: data.AlbumUserID ?? '',
-    AlbumCover: data.AlbumCover ?? '',
-    AlbumTitle: data.AlbumTitle ?? '',
-    AlbumCredits: Array.isArray(data.AlbumCredits) ? data.AlbumCredits : [],
-    AlbumTracks: Array.isArray(data.AlbumTracks)
-      ? data.AlbumTracks.map((t: any) => this.normalizeTrack(t))
-      : [],
-    AlbumCategory: data.AlbumCategory ?? {
-      category: CategoryEnum.Unspecified,
-      subcategory: UnspecifiedEnum.Unspecified,
-    },
-    AlbumHashtags: Array.isArray(data.AlbumHashtags) ? data.AlbumHashtags : [],
-    AlbumDate: data.AlbumDate ?? new Date().toISOString(),
-    AlbumVisibility: data.AlbumVisibility ?? true,
-  };
-};
-
-private normalizeTrack = (data: any): TrackExtended => {
-  return {
-    TrackID: data.TrackID ?? '',
-    TrackNumber: data.TrackNumber ?? 0,
-    TrackUserID: data.TrackUserID ?? '',
-    TrackAlbumID: data.TrackAlbumID ?? '',
-    TrackTitle: data.TrackTitle ?? '',
-    TrackFilename: data.TrackFilename ?? '',
-    TrackContainer: data.TrackContainer ?? {
-      video: {
-        vcodec: VideoCodecEnum.Unspecified,
-        bitrate: BitRate.Unspecified,
-        width: 0,
-        height: 0,
-        fps: 0,
+  private normalizeAlbum = (data: any): AlbumExtended => {
+    return {
+      AlbumID: data.AlbumID ?? '',
+      AlbumUserID: data.AlbumUserID ?? '',
+      AlbumCover: data.AlbumCover ?? '',
+      AlbumTitle: data.AlbumTitle ?? '',
+      AlbumCredits: Array.isArray(data.AlbumCredits) ? data.AlbumCredits : [],
+      AlbumTracks: Array.isArray(data.AlbumTracks)
+        ? data.AlbumTracks.map((t: any) => this.normalizeTrack(t))
+        : [],
+      AlbumCategory: data.AlbumCategory ?? {
+        category: CategoryEnum.Unspecified,
+        subcategory: UnspecifiedEnum.Unspecified,
       },
-      audio: {
-        acodec: AudioCodecEnum.Unspecified,
-        samplerate: SampleRate.Unspecified,
-        bitDepth: BitDepth.Unspecified,
-        channels: 0,
-      },
-      duration: '',
-      container: ContainerEnum.Unspecified,
-    },
-    TrackDate: data.TrackDate ?? '',
+      AlbumHashtags: Array.isArray(data.AlbumHashtags) ? data.AlbumHashtags : [],
+      AlbumDate: data.AlbumDate ?? new Date().toISOString(),
+      AlbumVisibility: data.AlbumVisibility ?? true,
+    };
   };
-};
 
+  private normalizeTrack = (data: any): TrackExtended => {
+    return {
+      TrackID: data.TrackID ?? '',
+      TrackNumber: data.TrackNumber ?? 0,
+      TrackUserID: data.TrackUserID ?? '',
+      TrackAlbumID: data.TrackAlbumID ?? '',
+      TrackTitle: data.TrackTitle ?? '',
+      TrackFilename: data.TrackFilename ?? '',
+      TrackContainer: data.TrackContainer ?? {
+        video: {
+          vcodec: VideoCodecEnum.Unspecified,
+          bitrate: BitRate.Unspecified,
+          width: 0,
+          height: 0,
+          fps: 0,
+        },
+        audio: {
+          acodec: AudioCodecEnum.Unspecified,
+          samplerate: SampleRate.Unspecified,
+          bitDepth: BitDepth.Unspecified,
+          channels: 0,
+        },
+        duration: '',
+        container: ContainerEnum.Unspecified,
+      },
+      TrackDate: data.TrackDate ?? '',
+    };
+  };
 
   /* -------------------------------------------------------
      Filter Reset
@@ -207,32 +206,15 @@ private normalizeTrack = (data: any): TrackExtended => {
     }
 
     return this.http
-      .get<AlbumsResponse>(`${environment.endpoints.cerberus.baseV1}/album/chunk`, {
-        params,
-        observe: 'response',
-      })
+      .get<AlbumsResponse>(`${environment.endpoints.cerberus.baseV1}/album/chunk`, { params })
       .pipe(
-        tap((res) => {
-          console.log('🔵 FULL HTTP RESPONSE:', res);
-          console.log('🔵 STATUS:', res.status);
-          console.log('🔵 HEADERS:', res.headers);
-          console.log('🔵 RAW BODY:', res.body);
-        }),
-        map((res) => res.body), // extract the body
-        map((body) => {
-          console.log('🟢 BODY BEFORE MAPPING:', body);
-          return body?.Albums ?? [];
-        }),
+        map((res) => res.Albums),
         map((arr) => arr.map(this.normalizeAlbum)),
         tap((list) => {
-          console.log('🟣 NORMALIZED LIST:', list);
           if (list.length) this.merge(list);
         }),
         map((list) => list.length > 0),
-        catchError((err) => {
-          console.log('🔴 HTTP ERROR:', err);
-          return of(false);
-        }),
+        catchError(() => of(false)),
       );
   }
 
