@@ -199,7 +199,7 @@ export class AlbumService {
     }
 
     return this.http
-      .get<AlbumsResponse>(`${environment.endpoints.cerberus.baseV1}/chunk`, { params })
+      .get<AlbumsResponse>(`${environment.endpoints.cerberus.baseV1}/album/chunk`, { params })
       .pipe(
         map((res) => res.Albums),
         map((arr) => arr.map(this.normalizeAlbum)),
