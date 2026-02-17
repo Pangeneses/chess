@@ -47,7 +47,7 @@ app.register(fastifyCors, {
     }
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['*'],
+  allowedHeaders: [ 'Content-Type', 'Authorization', 'X-Requested-With', 'x-db-origin' ],
   credentials: true,
 });
 
