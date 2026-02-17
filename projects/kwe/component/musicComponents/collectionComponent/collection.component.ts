@@ -149,8 +149,6 @@ export class CollectionComponent implements OnInit {
       })
       .subscribe({
         next: (hasMore) => {
-
-    console.log(album);
           if (direction === 'up') {
             this.hasMoreUp = hasMore;
           } else {
