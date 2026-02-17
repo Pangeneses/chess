@@ -204,7 +204,6 @@ export class AlbumService {
         map((res) => res.Albums),
         map((arr) => arr.map(this.normalizeAlbum)),
         tap((list) => {
-          console.log(list);
           if (list.length) this.merge(list);
         }),
         map((list) => list.length > 0),

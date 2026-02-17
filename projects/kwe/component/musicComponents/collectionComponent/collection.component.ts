@@ -85,6 +85,7 @@ export class CollectionComponent implements OnInit {
      TrackBy
   --------------------------------------------- */
   albumTrackFN(_: number, album: AlbumExtended): string {
+    console.log(album);
     return album.AlbumID;
   }
 
