@@ -54,8 +54,8 @@
           placeholder="ALBUM TITLE"
           (keydown)="preventEnter($event)"
           (blur)="onTitleBlur($event)"
-          >{{ albumTitle }}</textarea
-        >
+          [(ngModel)]="albumTitle">
+        </textarea>
       </div>
 
       <div class="produce-credits">
