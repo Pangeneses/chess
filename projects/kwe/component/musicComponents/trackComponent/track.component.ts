@@ -231,8 +231,11 @@ export class TrackComponent implements OnInit {
      UPLOAD TRACK (SCRUBBED + CORRECT)
   --------------------------------------------- */
   public async uploadTrack(): Promise<Track> {
+    console.log('Uploading track:', this.track.TrackNumber);
+
     if (!this.trackFile) {
-      throw new Error(`Track ${this.track.TrackNumber} has no file selected`);
+      console.error('No file for track', this.track.TrackNumber);
+      throw new Error('Missing file');
     }
 
     const form = new FormData();
@@ -240,8 +243,9 @@ export class TrackComponent implements OnInit {
 
     const res = await firstValueFrom(this.albumService.uploadVideoFile(form));
 
-    this.track.TrackFilename = res.filename;
+    console.log('Track uploaded:', res.filename);
 
+    this.track.TrackFilename = res.filename;
     return this.track;
   }
 

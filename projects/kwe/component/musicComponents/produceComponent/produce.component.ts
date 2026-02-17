@@ -1,12 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  Component,
-  ElementRef,
-  OnInit,
-  ViewChild,
-  ViewChildren,
-  QueryList,
-} from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ViewChildren, QueryList } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -24,16 +17,8 @@ import { AlbumService } from '../../../service/albumService/album.service';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
 import { ArtistExtended } from '../../../types/artistType/artist.type';
-import {
-  CategoryEnum,
-  CategoryFilter,
-  UnspecifiedEnum,
-} from '../../../types/enumTypes/enum.types';
-import {
-  Album,
-  Track,
-  CreatorCredit,
-} from '../../../types/albumTypes/album.types';
+import { CategoryEnum, CategoryFilter, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
+import { Album, Track, CreatorCredit } from '../../../types/albumTypes/album.types';
 
 @Component({
   selector: 'app-component-produce-album',
@@ -235,7 +220,13 @@ export class ProduceComponent implements OnInit {
       const trackComps = this.trackComponents?.toArray() ?? [];
 
       for (const comp of trackComps) {
-        const track = await comp.uploadTrack(); 
+        const track = await Promise.race<Track>([
+          comp.uploadTrack(),
+          new Promise<Track>((_, reject) =>
+            setTimeout(() => reject('Track upload timeout'), 15000),
+          ),
+        ]);
+
         if (track) {
           uploadedTracks.push(track);
         }
