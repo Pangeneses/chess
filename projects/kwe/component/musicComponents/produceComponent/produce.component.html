@@ -49,13 +49,13 @@
 
     <div class="produce-content">
       <div class="produce-title">
-        <textarea
+        <input
           class="produce-title-text"
           placeholder="ALBUM TITLE"
           (keydown)="preventEnter($event)"
           (blur)="onTitleBlur($event)"
           [(ngModel)]="albumTitle">
-        </textarea>
+      </input>
       </div>
 
       <div class="produce-credits">
@@ -64,9 +64,9 @@
             <div class="produce-credit-index-lbl">Index</div>
             <div class="produce-credit-index">{{ credit._id }}</div>
             <div class="produce-credit-title-lbl">Title</div>
-            <div class="produce-credit-title" contenteditable="true" [(ngModel)]="credit.title"></div>
+            <input class="produce-credit-title" [(ngModel)]="credit.title">
             <div class="produce-credit-credit-lbl">Credit</div>
-            <div class="produce-credit-credit" contenteditable="true" [(ngModel)]="credit.credit"></div>
+            <input class="produce-credit-credit" [(ngModel)]="credit.credit">
           </div>
         }
       </div>

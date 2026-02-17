@@ -8,7 +8,7 @@
 
     <div class="track-tag">
       <div class="track-title-lbl">Title</div>
-      <div class="track-title" contenteditable="true">{{ track.TrackTitle }}</div>
+      <input class="track-title" [(ngModel)]="track.TrackTitle">
     </div>
 
     <div class="track-tag">
