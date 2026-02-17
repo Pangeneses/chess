@@ -198,15 +198,17 @@ export class AlbumService {
       params = params.set('FilterTo', endOfDay.toISOString());
     }
 
-    return this.http.get<{ Albums: AlbumExtended[] }>(`${this.ALBUM_API}/chunk`, { params }).pipe(
-      map((res) => res.Albums),
-      map((arr) => arr.map((a) => this.normalizeAlbum(a))),
-      tap((list) => {
-        if (list.length) this.merge(list);
-      }),
-      map((list) => list.length > 0),
-      catchError(() => of(false)),
-    );
+    return this.http
+      .get<AlbumsResponse>(`${this.ALBUM_API}/chunk`, { params })
+      .pipe(
+        map((res) => res.Albums),
+        map((arr) => arr.map(this.normalizeAlbum)),
+        tap((list) => {
+          if (list.length) this.merge(list);
+        }),
+        map((list) => list.length > 0),
+        catchError(() => of(false)),
+      );
   }
 
   /* -------------------------------------------------------
