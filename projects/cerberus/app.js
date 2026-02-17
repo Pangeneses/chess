@@ -1,8 +1,8 @@
 require('dotenv').config();
 
 const express = require('express');
-const cors = require('cors');
-const { initConnections } = require('./db');
+const cors = require("cors");
+const { initConnections } = require('./db'); 
 const http = require('http');
 
 const { initializeMediasoup } = require('./services/mediasoup.service');
@@ -15,6 +15,7 @@ const apiRoutes = require('./routes/api.routes');
 const publicRoutes = require('./routes/public.routes');
 
 const app = express();
+
 const server = http.createServer(app);
 
 initializeSFUSignaling(server);
@@ -22,8 +23,7 @@ initializeSFUSignaling(server);
 app.use(express.json({ limit: '100000mb' }));
 app.use(express.urlencoded({ limit: '100000mb', extended: true }));
 
-// 🔧 Define CORS options once
-const corsOptions = {
+app.use(cors({
   origin: [
     'http://localhost:6001',
     'http://localhost:6002',
@@ -42,16 +42,9 @@ const corsOptions = {
     'https://www.houseofreddragon.com',
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'x-db-origin'],
-  credentials: true,
-  optionsSuccessStatus: 204,
-};
-
-// ✅ Apply CORS to all routes
-app.use(cors(corsOptions));
-
-// ✅ Let cors handle ALL preflight OPTIONS
-app.options('*', cors(corsOptions));
+  allowedHeaders: [ 'Content-Type', 'Authorization', 'X-Requested-With', 'x-db-origin' ],
+  credentials: true, 
+}));
 
 const publicDir = path.join(__dirname, './public');
 if (!fs.existsSync(publicDir)) {
