@@ -14,14 +14,7 @@ const sanitizers = require('../services/sanitizer.service');
 /* ========================================================= 
    CREATE NEW ALBUM (WITH ROLLBACK) 
    ========================================================= */
-/* =========================================================
-   CREATE NEW ALBUM (WITH ROLLBACK + DEEP LOGGING)
-   ========================================================= */
 const newAlbum = async (req, res) => {
-  console.log('\n================ NEW ALBUM REQUEST ================');
-  console.log('Timestamp:', new Date().toISOString());
-  console.log('Incoming body keys:', Object.keys(req.body));
-
   const hord = getConnection('hord');
   const session = await hord.startSession();
   session.startTransaction();
@@ -30,8 +23,6 @@ const newAlbum = async (req, res) => {
   let uploadedCoverFile = null;
 
   try {
-    console.log('[1] Extracting request body…');
-
     const {
       AlbumUserID,
       AlbumTitle,
@@ -42,69 +33,45 @@ const newAlbum = async (req, res) => {
       AlbumHashtags,
     } = req.body;
 
-    console.log('AlbumUserID:', AlbumUserID);
-    console.log('AlbumTitle:', AlbumTitle);
-    console.log('AlbumCredits length:', AlbumCredits?.length);
-    console.log('AlbumTracks length:', AlbumTracks?.length);
-    console.log('AlbumCover:', AlbumCover);
-    console.log('AlbumCategory:', AlbumCategory);
-    console.log('AlbumHashtags:', AlbumHashtags);
-
-    /* ---------- validation ---------- */
-    console.log('[2] Validating input…');
-
     if (!AlbumUserID || !mongoose.Types.ObjectId.isValid(AlbumUserID)) {
-      console.log('❌ Invalid AlbumUserID');
       return res.status(400).json({ error: 'Valid AlbumUserID is required.' });
     }
 
     const UserModel = getUserModel(req.dbName);
-    console.log('[2a] Fetching user…');
+
     const user = await UserModel.findById(AlbumUserID).select('Username').lean();
-    console.log('User lookup result:', user);
 
     if (!user) {
-      console.log('❌ User not found');
       return res.status(404).json({ error: 'User not found.' });
     }
 
     if (!AlbumTitle) {
-      console.log('❌ Missing AlbumTitle');
       return res.status(400).json({ error: 'AlbumTitle is required.' });
     }
 
     if (!Array.isArray(AlbumCredits)) {
-      console.log('❌ AlbumCredits not array');
       return res.status(400).json({ error: 'AlbumCredits must be an array.' });
     }
 
     if (!Array.isArray(AlbumTracks) || AlbumTracks.length === 0) {
-      console.log('❌ AlbumTracks empty');
       return res.status(400).json({ error: 'Album must contain at least one track.' });
     }
 
-    console.log('[3] Validating hashtags…');
     sanitizers.validateHashtags(AlbumHashtags || []);
 
     /* =========================================================
        TRACK CREATION
        ========================================================= */
-    console.log('[4] Creating tracks…');
     const TrackModel = getTrackModel(req.dbName);
     const embeddedTracks = [];
 
     for (const track of AlbumTracks) {
-      console.log(`-- Track #${track.TrackNumber} START --`);
-      console.log('TrackFilename:', track.TrackFilename);
-
       if (!track.TrackFilename) {
-        console.log('❌ Missing TrackFilename');
         throw new Error(`Track ${track.TrackNumber} missing TrackFilename`);
       }
 
       uploadedTrackFiles.push(track.TrackFilename);
 
-      console.log('Creating track document in DB…');
       const start = Date.now();
 
       const trackDoc = await TrackModel.create(
@@ -122,19 +89,13 @@ const newAlbum = async (req, res) => {
         { session },
       );
 
-      console.log(`Track DB create took ${Date.now() - start}ms`);
       embeddedTracks.push(trackDoc[0].toObject());
-
-      console.log(`-- Track #${track.TrackNumber} END --`);
     }
 
     /* =========================================================
        COVER FILE
        ========================================================= */
-    console.log('[5] Validating cover…');
-
     if (!AlbumCover) {
-      console.log('❌ Missing AlbumCover');
       throw new Error('AlbumCover filename missing');
     }
 
@@ -143,7 +104,6 @@ const newAlbum = async (req, res) => {
     /* =========================================================
        CREATE ALBUM DOCUMENT
        ========================================================= */
-    console.log('[6] Creating album document…');
     const AlbumModel = getAlbumModel(req.dbName);
 
     const albumStart = Date.now();
@@ -165,12 +125,10 @@ const newAlbum = async (req, res) => {
       ],
       { session },
     );
-    console.log(`Album DB create took ${Date.now() - albumStart}ms`);
 
     /* =========================================================
        UPDATE TRACKS WITH ALBUM ID
        ========================================================= */
-    console.log('[7] Updating tracks with AlbumID…');
     const albumID = album[0]._id;
 
     const updateStart = Date.now();
@@ -179,16 +137,13 @@ const newAlbum = async (req, res) => {
       { $set: { TrackAlbumID: albumID } },
       { session },
     );
-    console.log(`Track updateMany took ${Date.now() - updateStart}ms`);
 
     /* =========================================================
        COMMIT
        ========================================================= */
-    console.log('[8] Committing transaction…');
     await session.commitTransaction();
     session.endSession();
 
-    console.log('🎉 Album created successfully!');
     return res.status(201).json({
       message: 'Album created',
       Album: {
@@ -283,11 +238,11 @@ const getAlbumChunk = async (req, res) => {
     }
 
     if (FilterCategory) {
-      filter.AlbumCategory = FilterCategory.replace(/[\s_]/g, '');
+      filter['AlbumCategory.category'] = FilterCategory.replace(/[\s_]/g, '');
     }
 
     if (FilterSubcategory) {
-      filter.AlbumSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
+      filter['AlbumCategory.subcategory'] = FilterSubcategory.replace(/[\s_]/g, '');
     }
 
     if (typeof FilterHashtag === 'string') {
