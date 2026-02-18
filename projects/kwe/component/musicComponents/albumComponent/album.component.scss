@@ -75,55 +75,64 @@
   overflow-y: scroll;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.25rem;
   padding: 0.5rem;
   background-color: whitesmoke;
 }
 
 .album-title {
-  flex: 0 0 1.0rem;
+  flex: 1;
   width: 100%;
-  font-size: 1.0rem;
+  font-size: 1.2rem;
 }
 
 .album-author {
-  flex: 0 0 1.0rem;
+  flex: 1;
   width: 100%;
-  font-size: 1.0rem;
+  font-size: 1.2rem;
 }
 
 .album-date {
-  flex: 0 0 1.0rem;
+  flex: 1;
   width: 100%;
-  font-size: 1.0rem;
+  font-size: 1.2rem;
 }
 
 .album-about {
   flex: 1;
   width: 100%;
-  font-size: 1.0rem;
+  font-size: 1.2rem;
 }
 
 .album-category {
-  flex: 0 0 1.0rem;
+  flex: 0 0 2.0rem;
   width: 100%;
-  font-size: 1.0rem;
+  font-size: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding-left: 0.5rem;
   background-color: whitesmoke;
 }
 
 .album-subcategory {
-  flex: 0 0 1.0rem;
+  flex: 0 0 2.0rem;
   width: 100%;
-  font-size: 1.0rem;
+  font-size: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding-left: 0.5rem;
   background-color: whitesmoke;
 }
 
 .album-hashtags {
-  flex: 0 0 1.0rem;
+  flex: 0 0 2.0rem;
   width: 100%;
-  font-size: 1.0rem;
+  font-size: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding-left: 0.5rem;
   background-color: whitesmoke;
 }

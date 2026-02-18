@@ -14,29 +14,29 @@
 
       <div class="album-info">
         <div class="album-title">
-          {{ CurrentAlbum.AlbumTitle }}
+          Title: {{ CurrentAlbum.AlbumTitle }}
         </div>
         <div class="album-author">
-          {{ CurrentArtist.Name }}
+          Artist: {{ CurrentArtist.Name }}
         </div>
         <div class="album-date">
-          {{ CurrentAlbum.AlbumDate | date: 'yyyy-MM-dd' }}
+          Date: {{ CurrentAlbum.AlbumDate | date: 'yyyy-MM-dd' }}
         </div>
         <div class="album-about">
-          {{ CurrentArtist.About }}
+          About: {{ CurrentArtist.About }}
         </div>
       </div>
 
       <div class="album-category">
-        {{ CurrentAlbum.AlbumCategory.category }}
+        Category: {{ CurrentAlbum.AlbumCategory.category }}
       </div>
       <div class="album-subcategory">
-        {{ CurrentAlbum.AlbumCategory.subcategory }}
+        Subcategory: {{ CurrentAlbum.AlbumCategory.subcategory }}
       </div>
       <div class="album-hashtags">
-        {{ CurrentAlbum.AlbumHashtags.join(' ') }}
+        Hashtags: {{ CurrentAlbum.AlbumHashtags.join(' ') }}
       </div>
-      
+
     </div>
 
     <div class="album-media">
