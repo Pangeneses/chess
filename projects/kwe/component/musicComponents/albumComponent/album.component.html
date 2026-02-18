@@ -44,7 +44,7 @@
       <div class="album-track-list">
         @for (track of CurrentAlbum.AlbumTracks; track trackFN($index, track)) {
           <div class="album-track">
-            <div class="track-title">{{ track.TrackTitle }}</div>
+            <div class="track-title">Track #{{ track.TrackNumber }}: {{ track.TrackTitle }}</div>
             <div class="track-play">
               <img src="/icons/play.svg" alt="Play" />
             </div>
