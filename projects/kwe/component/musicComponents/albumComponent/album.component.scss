@@ -47,7 +47,7 @@
 }
 
 .album-creator {
-  flex: 0 0 12.0rem;
+  flex: 0 0 24.0rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -55,7 +55,7 @@
 }
 
 .album-image {
-  flex: 0 0 6.75rem;
+  flex: 0 0 13.5rem;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -65,7 +65,7 @@
 
 .album-image img {
   max-width: 100%;
-  max-height: 6.75rem;
+  max-height: 13.5rem;
   object-fit: contain;
 }
 
@@ -79,45 +79,45 @@
 }
 
 .album-title {
-  flex: 0 0 1.5rem;
+  flex: 0 0 1.0rem;
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 1.0rem;
 }
 
 .album-author {
-  flex: 0 0 1.5rem;
+  flex: 0 0 1.0rem;
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 1.0rem;
 }
 
 .album-date {
-  flex: 0 0 1.5rem;
+  flex: 0 0 1.0rem;
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 1.0rem;
 }
 
 .album-about {
   flex: 1;
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 1.0rem;
 }
 
 .album-category {
-  flex: 0 0 1.5rem;
+  flex: 0 0 1.0rem;
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 1.0rem;
 }
 
 .album-subcategory {
-  flex: 0 0 1.5rem;
+  flex: 0 0 1.0rem;
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 1.0rem;
 }
 
 .album-hashtags {
-  flex: 0 0 1.5rem;
+  flex: 0 0 1.0rem;
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 1.0rem;
 }
 
 .album-media {
