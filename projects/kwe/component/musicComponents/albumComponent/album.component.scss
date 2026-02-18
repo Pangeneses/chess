@@ -33,6 +33,84 @@
   background-color: #544380;
 }
 
+.album-close {
+  flex: 0 0 2.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.album-close img {
+  width: 90%;
+}
+
+.album-info {
+  flex: 0 0 25%;
+  background-color: whitesmoke;
+}
+
+.album-playlist {
+
+}
+
+.album-image {
+
+}
+
+.album-image img {
+  
+}
+
+.album-title {
+
+}
+
+.album-track-list {
+
+}
+
+.album-track {
+
+}
+            
+.track-title {
+
+}
+
+.track-play {
+
+}
+
+.track-play img {
+
+}
+
+.album-footer {
+
+}
+
+.album-author {
+
+}
+
+.album-date {
+
+}
+
+.album-category {
+
+}
+
+.album-hashtags {
+
+}
+
+.album-player {
+  flex: 1;
+  background-color: black;
+}
+
 .album-footer {
   position: absolute;
   bottom: 0%;

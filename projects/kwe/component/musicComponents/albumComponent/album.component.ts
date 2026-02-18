@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
@@ -16,6 +16,8 @@ import { environment } from '../../../environments/environment';
     CommonModule,
     HeaderComponent,
     FooterComponent,
+    RouterLink,
+    RouterLinkActive
   ],
   templateUrl: './album.component.html',
   styleUrl: './album.component.scss',

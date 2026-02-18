@@ -2,8 +2,55 @@
   <app-component-header class="album-header"></app-component-header>
 
   <div class="album-card">
-    
+    <div class="album-close" [routerLink]="['/produce']" routerLinkActive="active">
+      <img src="/icons/x.svg" alt="Close" />
+    </div>
 
+    <div class="album-info"></div>
+
+    <div class="album-playlist">
+      <div class="album-image">
+        @if (album.AlbumCover) {
+          <img src="{{ ALBUM_COVER_REPO }}/{{ album?.AlbumCover }}" alt="Album Image" />
+        }
+        @if (!album.AlbumCover) {
+          <img
+            src="{{ ALBUM_COVER_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
+            alt="Album Image"
+          />
+        }
+      </div>
+      <div class="album-title" [innerHTML]="album.AlbumTitle"></div>
+
+      <div class="album-track-list">
+        @for (track of album.AlbumTracks; track trackFN($index, track)) {
+          <div class="album-track">
+            <div class="track-title">{{ track.TrackTitle }}</div>
+            <div class="track-play" (click)="listenToAlbum(album.AlbumID)">
+              <img src="/icons/play.svg" alt="Play" />
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="album-footer">
+        <div class="album-author">
+          {{ CurrentArtist.Name }}
+        </div>
+        <div class="album-date">
+          {{ album.AlbumDate | date: 'yyyy-MM-dd' }}
+        </div>
+        <div class="album-category">
+          {{ album.AlbumCategory.category }} : {{ album.AlbumCategory.subcategory }}
+        </div>
+      </div>
+
+      <div class="album-hashtags">
+        {{ album.AlbumHashtags.join(' ') }}
+      </div>
+    </div>
+
+    <div class="album-player"></div>
   </div>
 
   <app-component-footer class="album-footer"></app-component-footer>
