@@ -82,6 +82,10 @@ export class AlbumComponent implements OnInit {
 
       if (albumID) {
         this.loadAlbum(albumID);
+        const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === 0);
+        if (track) {
+          this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
+        }
       } else {
         this.error = 'No Album ID provided.';
         this.loading = false;
