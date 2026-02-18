@@ -113,7 +113,7 @@ export class AlbumComponent implements OnInit {
   onPlay(TrackID: string): void {
     const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackID === TrackID);
     if (track) {
-      this.mediaSource = track.TrackFilename;
+      this.mediaSource = this.ALBUM_REPO + '/' + track.TrackFilename;
     }
   }
 }
