@@ -34,7 +34,7 @@
 }
 
 .album-close {
-  flex: 0 0 2.5rem;
+  flex: 0 0 2.0rem;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -45,29 +45,93 @@
   width: 90%;
 }
 
-.album-info {
-  flex: 0 0 25%;
+.album-creator {
+  flex: 0 0 6.0rem;
   background-color: whitesmoke;
-}
-
-.album-playlist {
-
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .album-image {
-
+  flex: 0 0 3.375rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
 }
 
 .album-image img {
-  
+  max-width: 100%;
+  max-height: 3.375rem;
+  object-fit: contain;
+}
+
+.album-info {
+  flex: 1;
+  width: 100%;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
 }
 
 .album-title {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  font-size: 1.5rem;
+}
 
+.album-author {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  font-size: 1.5rem;
+}
+
+.album-date {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  font-size: 1.5rem;
+}
+
+.album-about {
+  flex: 1;
+  width: 100%;
+  font-size: 1.5rem;
+}
+
+.album-category {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  font-size: 1.5rem;
+}
+
+.album-subcategory {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  font-size: 1.5rem;
+}
+
+.album-hashtags {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  font-size: 1.5rem;
+}
+
+.album-media {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.album-player {
+  flex: 0 0 50%;
+  background-color: black;
 }
 
 .album-track-list {
-
+  flex: 0 0 50%;
+  background-color: whitesmoke;
 }
 
 .album-track {
@@ -84,31 +148,6 @@
 
 .track-play img {
 
-}
-
-.album-footer {
-
-}
-
-.album-author {
-
-}
-
-.album-date {
-
-}
-
-.album-category {
-
-}
-
-.album-hashtags {
-
-}
-
-.album-player {
-  flex: 1;
-  background-color: black;
 }
 
 .album-footer {
