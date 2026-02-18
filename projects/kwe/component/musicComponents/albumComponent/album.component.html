@@ -7,6 +7,7 @@
     </div>
 
     <div class="album-creator">
+
       <div class="album-image">
         <img src="{{ COVER_REPO }}/{{ CurrentAlbum.AlbumCover }}" alt="Album Image" />
       </div>
@@ -25,6 +26,7 @@
           {{ CurrentArtist.About }}
         </div>
       </div>
+
       <div class="album-category">
         {{ CurrentAlbum.AlbumCategory.category }}
       </div>
@@ -34,6 +36,7 @@
       <div class="album-hashtags">
         {{ CurrentAlbum.AlbumHashtags.join(' ') }}
       </div>
+      
     </div>
 
     <div class="album-media">
