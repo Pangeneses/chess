@@ -15,7 +15,7 @@ import { environment } from '../../../environments/environment';
 import { Filter } from '../../../types/filterTypes/filter.types';
 import { UserExtended } from '../../../types/userTypes/user.types';
 import { ArtistExtended } from '../../../types/artistType/artist.type';
-import { AlbumExtended } from '../../../types/albumTypes/album.types';
+import { AlbumExtended, TrackExtended } from '../../../types/albumTypes/album.types';
 import { ArtistService } from '@kwe/service/artistService/artist.service';
 
 @Component({
@@ -88,8 +88,12 @@ export class CollectionComponent implements OnInit {
   /* ---------------------------------------------
      TrackBy
   --------------------------------------------- */
-  albumTrackFN(_: number, album: AlbumExtended): string {
+  albumFN(_: number, album: AlbumExtended): string {
     return album.AlbumID;
+  }
+
+  trackFN(_: number, track: TrackExtended): string {
+    return track.TrackID;
   }
 
   /* ---------------------------------------------

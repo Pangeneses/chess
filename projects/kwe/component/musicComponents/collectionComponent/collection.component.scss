@@ -96,7 +96,7 @@
 }
 
 .album-title {
-  flex: 1 0 1.4rem;
+  flex: 0 0 1.4rem;
   font-size: 1.2em;
   max-height: 3rem;
   min-width: 100%;
@@ -109,19 +109,42 @@
   border-bottom: 1px solid black;
 }
 
-.album-info {
-  flex: 0 1 5.6rem;
-  font-size: 0.8em;
-  line-height: 1.4em;
-  overflow-y: hidden;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
-  text-overflow: ellipsis;
+.album-track-list {
+  flex: 1;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.album-track {
+  flex: 0 0 2.0rem;
+  width: 100%;
+  border: 1px solid black;
+  display: flex;
+  flex-direction: row;
+}
+
+.track-title {
+  flex: 1;
+  height: 100%;
+  font-size: 1.25rem;
+}
+                
+.track-play {
+  flex: 0 0 2.0rem;
+  height: 100%;
+}
+                
+.track-play img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  
 }
 
 .album-footer {
-  flex: 0 0 0.7rem;
+  flex: 0 0 0.8rem;
   padding-top: 0.25rem;
   display: flex;
   flex-direction: row;
@@ -144,7 +167,7 @@
 }
 
 .album-hashtags {
-  flex: 0 0 0.7rem;
+  flex: 0 0 0.8rem;
   padding-top: 0.5rem;
   font-size: 0.6em;
   border-top: 1px solid black;

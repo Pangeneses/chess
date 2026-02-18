@@ -32,17 +32,9 @@ export interface Album {
   AlbumVisibility: boolean;
 }
 
-export interface AlbumExtended {
+export interface AlbumExtended extends Album {
   AlbumID: string;
-  AlbumUserID: string;
-  AlbumCover: string;
-  AlbumTitle: string;
-  AlbumCredits: CreatorCredit[];
   AlbumTracks: TrackExtended[];
-  AlbumCategory: CategoryFilter;
-  AlbumHashtags: string[];
-  AlbumDate: string;
-  AlbumVisibility: boolean;
 }
 
 export interface AlbumsResponse {

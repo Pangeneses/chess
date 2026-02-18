@@ -18,14 +18,23 @@
           <div class="album-content">
             <div class="album-title" [innerHTML]="album.AlbumTitle"></div>
 
-            <div class="album-info"></div>
+            <div class="album-track-list">
+            @for (track of album.AlbumTracks; trackFN($index, track)) {
+              <div class="album-track">
+                <div class="track-title">{{ track.TrackTitle }}</div>
+                <div class="track-play">
+                  <img src="/icons/play.svg" alt="Play" />
+                </div>
+              </div>
+            }
+            </div>
 
             <div class="album-footer">
               <div class="album-author">
                 {{ CurrentArtist.Name }}
               </div>
               <div class="album-date">
-                {{ album.AlbumDate | date:'yyyy-MM-dd' }}
+                {{ album.AlbumDate | date: 'yyyy-MM-dd' }}
               </div>
               <div class="album-category">
                 {{ album.AlbumCategory.category }}
