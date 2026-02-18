@@ -19,7 +19,7 @@
             <div class="album-title" [innerHTML]="album.AlbumTitle"></div>
 
             <div class="album-track-list">
-            @for (track of album.AlbumTracks; trackFN($index, track)) {
+            @for (track of album.AlbumTracks; track trackFN($index, track)) {
               <div class="album-track">
                 <div class="track-title">{{ track.TrackTitle }}</div>
                 <div class="track-play">
