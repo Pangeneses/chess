@@ -31,8 +31,6 @@ export class AlbumComponent implements OnInit {
 
   CurrentAlbum!: AlbumExtended;
 
-  albumChunk: AlbumExtended[] = [];
-
   platform: string = '';
 
   loading = true;
@@ -108,5 +106,14 @@ export class AlbumComponent implements OnInit {
 
   trackFN(_: number, track: TrackExtended): string {
     return track.TrackID;
+  }
+
+  mediaSource = '';
+
+  onPlay(TrackID: string): void {
+    const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackID === TrackID);
+    if (track) {
+      this.mediaSource = track.TrackFilename;
+    }
   }
 }
