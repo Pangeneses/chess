@@ -14,7 +14,7 @@ import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
 import { ArtistExtended } from '../../../types/artistType/artist.type';
-import { AlbumExtended } from '../../../types/albumTypes/album.types';
+import { AlbumExtended, TrackExtended } from '../../../types/albumTypes/album.types';
 
 @Component({
   selector: 'app-component-album',
@@ -104,5 +104,9 @@ export class AlbumComponent implements OnInit {
         this.loading = false;
       },
     });
+  }
+
+  trackFN(_: number, track: TrackExtended): string {
+    return track.TrackID;
   }
 }
