@@ -1,41 +1,107 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
+import { UserService } from '../../../service/userService/user.service';
+import { ArtistService } from '../../../service/artistService/artist.service';
 import { AlbumService } from '../../../service/albumService/album.service';
 
 import { environment } from '../../../environments/environment';
 
+import { UserExtended } from '../../../types/userTypes/user.types';
+import { ArtistExtended } from '../../../types/artistType/artist.type';
+import { AlbumExtended } from '../../../types/albumTypes/album.types';
+
 @Component({
   selector: 'app-component-album',
-  imports: [
-    CommonModule,
-    HeaderComponent,
-    FooterComponent,
-    RouterLink,
-    RouterLinkActive
-  ],
+  imports: [CommonModule, HeaderComponent, FooterComponent, RouterLink, RouterLinkActive],
   templateUrl: './album.component.html',
   styleUrl: './album.component.scss',
 })
 export class AlbumComponent implements OnInit {
   readonly ALBUM_REPO = environment.endpoints.cerberus.public + '/album';
 
+  CurrentArtist!: ArtistExtended;
+  CurrentUser!: UserExtended;
+
+  CurrentAlbum!: AlbumExtended;
+
+  albumChunk: AlbumExtended[] = [];
+
   platform: string = '';
 
+  loading = true;
+  error: string | null = null;
+
   constructor(
+    private route: ActivatedRoute,
     private router: Router,
     private platformService: PlatformService,
+    private userService: UserService,
+    private artistService: ArtistService,
     private albumService: AlbumService,
   ) {
     this.platform = this.platformService.platform;
+    this.userService.currentUser$.subscribe((user) => {
+      if (!user) {
+        this.router.navigate(['/']);
+        return;
+      } else {
+        this.CurrentUser = user;
+      }
+
+      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+        next: (artist) => {
+          if (!artist) {
+            console.log('No artist exists yet for this user.');
+            return;
+          }
+
+          this.CurrentArtist = artist;
+        },
+        error: (err) => console.error('Failed to load artist:', err),
+      });
+    });
   }
 
   ngOnInit(): void {
+    const navigation = this.router.currentNavigation();
+    const stateAlbum = navigation?.extras?.state?.['album'] || history.state?.album;
+
+    if (stateAlbum) {
+      this.CurrentAlbum = stateAlbum;
+      this.loading = false;
+      return;
+    }
+
+    this.route.queryParams.subscribe((params) => {
+      const albumID = params['id'];
+
+      if (albumID) {
+        this.loadAlbum(albumID);
+      } else {
+        this.error = 'No Album ID provided.';
+        this.loading = false;
+      }
+    });
   }
 
+  loadAlbum(albumID: string) {
+    this.loading = true;
+
+    this.albumService.getAlbumByID(albumID).subscribe({
+      next: (album) => {
+        this.CurrentAlbum = album;
+        this.loading = false;
+      },
+      error: () => {
+        this.error = 'Album not found.';
+        this.loading = false;
+      },
+    });
+  }
 }
