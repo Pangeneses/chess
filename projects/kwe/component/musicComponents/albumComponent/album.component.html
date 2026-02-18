@@ -32,16 +32,16 @@
 
     <div class="album-media">
       <div class="album-player">
-        <video #videoPlayer class="track-video" [src]="amediaSource" controls playsinline>
+        <video #videoPlayer class="track-video" [src]="mediaSource" controls playsinline>
           Your browser does not support the video tag.
         </video>
       </div>
       <div class="album-track-list">
         @for (track of CurrentAlbum.AlbumTracks; track trackFN($index, track)) {
           <div class="album-track">
-            <div class="track-title">Track #{{ track.TrackNumber }}: {{ track.TrackID }}</div>
+            <div class="track-title">Track #{{ track.TrackNumber }}: {{ track.TrackTitle }}</div>
             <div class="track-play">
-              <img src="/icons/play.svg" alt="Play" (click)="onPlay(track.TrackNumber)" />
+              <img src="/icons/play.svg" alt="Play" (click)="onPlay(track.TrackID)" />
             </div>
           </div>
         }
