@@ -19,14 +19,14 @@
             <div class="album-title" [innerHTML]="album.AlbumTitle"></div>
 
             <div class="album-track-list">
-            @for (track of album.AlbumTracks; track trackFN($index, track)) {
-              <div class="album-track">
-                <div class="track-title">{{ track.TrackTitle }}</div>
-                <div class="track-play">
-                  <img src="/icons/play.svg" alt="Play" />
+              @for (track of album.AlbumTracks; track trackFN($index, track)) {
+                <div class="album-track">
+                  <div class="track-title">{{ track.TrackTitle }}</div>
+                  <div class="track-play" (click)="listenToAlbum(album.AlbumID)">
+                    <img src="/icons/play.svg" alt="Play" />
+                  </div>
                 </div>
-              </div>
-            }
+              }
             </div>
 
             <div class="album-footer">
@@ -37,7 +37,7 @@
                 {{ album.AlbumDate | date: 'yyyy-MM-dd' }}
               </div>
               <div class="album-category">
-                {{ album.AlbumCategory.category }}
+                {{ album.AlbumCategory.category }} : {{ album.AlbumCategory.subcategory }}
               </div>
             </div>
 

@@ -96,8 +96,8 @@
 }
 
 .album-title {
-  flex: 0 0 1.4rem;
-  font-size: 1.2em;
+  flex: 0 0 3.0rem;
+  font-size: 1.5em;
   max-height: 3rem;
   min-width: 100%;
   white-space: normal;
@@ -105,7 +105,10 @@
   overflow-wrap: break-word;
   overflow: hidden;
   text-overflow: ellipsis;
-  display: inline-block;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0.5rem;
   border-bottom: 1px solid black;
 }
 
@@ -129,6 +132,9 @@
   flex: 1;
   height: 100%;
   font-size: 1.25rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 }
                 
 .track-play {
