@@ -23,7 +23,7 @@ import { AlbumExtended, TrackExtended } from '../../../types/albumTypes/album.ty
   styleUrl: './album.component.scss',
 })
 export class AlbumComponent implements OnInit {
-  readonly ALBUM_REPO = environment.endpoints.cerberus.public + '/album';
+  readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
   readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
   CurrentArtist!: ArtistExtended;
