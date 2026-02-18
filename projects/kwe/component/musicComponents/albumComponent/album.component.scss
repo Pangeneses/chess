@@ -152,6 +152,7 @@
 
 .album-track-list {
   flex: 1;
+  overflow-y: scroll;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
