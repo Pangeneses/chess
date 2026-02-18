@@ -74,6 +74,10 @@ export class AlbumComponent implements OnInit {
     if (stateAlbum) {
       this.CurrentAlbum = stateAlbum;
       this.loading = false;
+      const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === 0);
+      if (track) {
+        this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
+      }
       return;
     }
 
