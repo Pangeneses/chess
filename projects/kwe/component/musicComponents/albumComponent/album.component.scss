@@ -158,7 +158,7 @@
 }
 
 .album-player {
-  flex: 1;
+  flex: 0 0 calc(100% - 10.0rem);
   background-color: black;
   display: flex;
   flex-direction: column;
