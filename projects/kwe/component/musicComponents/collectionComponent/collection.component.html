@@ -13,7 +13,7 @@
     }
 
     <div class="collection-listed">
-      @for (album of albumChunk; track albumTrackFN($index, album)) {
+      @for (album of albumChunk; track albumFN($index, album)) {
         <div class="collection-album-card" (click)="listenToAlbum(album.AlbumID)">
           <div class="album-content">
             <div class="album-title" [innerHTML]="album.AlbumTitle"></div>
