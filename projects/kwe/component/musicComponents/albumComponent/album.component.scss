@@ -25,7 +25,7 @@
   top: 30%;
   height: 61%;
   left: 2%;
-  width: 25%;
+  width: 26.0rem;
   padding: 0.2rem;
   display: flex;
   flex-direction: row;
@@ -155,7 +155,7 @@
   top: 30%;
   height: 61%;
   left: 30%;
-  width: 40%;
+  width: calc(100% - 60.0rem)
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -175,7 +175,7 @@
   top: 30%;
   height: 61%;
   right: 2%;
-  width: 25%;
+  width: 26.0rem;
   overflow-y: scroll;
   display: flex;
   flex-direction: column;
