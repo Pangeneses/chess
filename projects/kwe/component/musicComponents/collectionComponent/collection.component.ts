@@ -32,7 +32,7 @@ import { ArtistService } from '@kwe/service/artistService/artist.service';
   styleUrl: './collection.component.scss',
 })
 export class CollectionComponent implements OnInit {
-  readonly ALBUM_COVER_REPO = environment.endpoints.auth.public + '/cover';
+  readonly ALBUM_COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
   CurrentArtist!: ArtistExtended;
   CurrentUser!: UserExtended;
