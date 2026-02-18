@@ -24,6 +24,7 @@ import { AlbumExtended } from '../../../types/albumTypes/album.types';
 })
 export class AlbumComponent implements OnInit {
   readonly ALBUM_REPO = environment.endpoints.cerberus.public + '/album';
+  readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
   CurrentArtist!: ArtistExtended;
   CurrentUser!: UserExtended;
