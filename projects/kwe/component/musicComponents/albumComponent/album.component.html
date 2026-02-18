@@ -10,23 +10,15 @@
 
     <div class="album-playlist">
       <div class="album-image">
-        @if (album.AlbumCover) {
-          <img src="{{ ALBUM_COVER_REPO }}/{{ album?.AlbumCover }}" alt="Album Image" />
-        }
-        @if (!album.AlbumCover) {
-          <img
-            src="{{ ALBUM_COVER_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
-            alt="Album Image"
-          />
-        }
+          <img src="{{ ALBUM_COVER_REPO }}/{{ CurrentAlbum?.AlbumCover }}" alt="Album Image" />
       </div>
-      <div class="album-title" [innerHTML]="album.AlbumTitle"></div>
+      <div class="album-title" [innerHTML]="CurrentAlbum.AlbumTitle"></div>
 
       <div class="album-track-list">
-        @for (track of album.AlbumTracks; track trackFN($index, track)) {
+        @for (track of CurrentAlbum.AlbumTracks; track trackFN($index, track)) {
           <div class="album-track">
             <div class="track-title">{{ track.TrackTitle }}</div>
-            <div class="track-play" (click)="listenToAlbum(album.AlbumID)">
+            <div class="track-play" (click)="">
               <img src="/icons/play.svg" alt="Play" />
             </div>
           </div>
@@ -38,15 +30,15 @@
           {{ CurrentArtist.Name }}
         </div>
         <div class="album-date">
-          {{ album.AlbumDate | date: 'yyyy-MM-dd' }}
+          {{ CurrentAlbum.AlbumDate | date: 'yyyy-MM-dd' }}
         </div>
         <div class="album-category">
-          {{ album.AlbumCategory.category }} : {{ album.AlbumCategory.subcategory }}
+          {{ CurrentAlbum.AlbumCategory.category }} : {{ CurrentAlbum.AlbumCategory.subcategory }}
         </div>
       </div>
 
       <div class="album-hashtags">
-        {{ album.AlbumHashtags.join(' ') }}
+        {{ CurrentAlbum.AlbumHashtags.join(' ') }}
       </div>
     </div>
 
