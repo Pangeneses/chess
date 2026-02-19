@@ -33,19 +33,6 @@ textarea {
   background-color: whitesmoke;
 }
 
-.profile-cover,
-.profile-users-name,
-.profile-local,
-.profile-sms {
-  min-width: 0;
-}
-
-.profile-users-name > *,
-.profile-local > *,
-.profile-sms > * {
-  min-width: 0;
-}
-
 .profile-cover {
   flex: 1 1 0;
   max-height: 40%;
