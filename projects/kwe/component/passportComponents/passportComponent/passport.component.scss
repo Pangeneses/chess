@@ -87,19 +87,18 @@
 }
 
 .passport-close {
-  position: absolute;
-  bottom: 0;
+  flex: 0 0 3.0rem;
   width: 100%;
-  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.2rem;
+  margin: auto;
   background-color: whitesmoke;
   border: 0.15em solid #544380;
-  border-radius: 0 1em 1em 0;
+  border-radius: 0 1.0rem 1.0rem 0;
 }
 
 .passport-close img {
-  display: flex;
-  align-items: center;
-  justify-self: center;
   width: 90%;
 }
