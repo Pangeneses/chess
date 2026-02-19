@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   Component,
   OnInit,
-  OnDestroy,
   ViewChild,
   Input,
   Output,
@@ -39,7 +38,7 @@ import { firstValueFrom } from 'rxjs';
   templateUrl: './track.component.html',
   styleUrl: './track.component.scss',
 })
-export class TrackComponent implements OnInit, OnDestroy {
+export class TrackComponent implements OnInit {
   readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
 
   userRole: RoleEnum = RoleEnum.Unauthorized;
@@ -241,10 +240,6 @@ export class TrackComponent implements OnInit, OnDestroy {
     return true;
   }
 
-  toggleOffFailWarning(): void {
-    this.isFailed = false;
-  }
-
   /* ---------------------------------------------
      UPLOAD TRACK (SCRUBBED + CORRECT)
   --------------------------------------------- */
@@ -309,9 +304,5 @@ export class TrackComponent implements OnInit, OnDestroy {
 
   onVideoClick(event: MouseEvent) {
     event.preventDefault();
-  }
-
-  ngOnDestroy() {
-    console.log(`TrackComponent #${this.trackID} destroyed`);
   }
 }
