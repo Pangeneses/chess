@@ -87,9 +87,10 @@
 }
 
 .passport-close {
-  flex: 0 0 3.0rem;
-  width: 100%;
+  position: relative;
   bottom: 0;
+  height: 3.0rem;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
