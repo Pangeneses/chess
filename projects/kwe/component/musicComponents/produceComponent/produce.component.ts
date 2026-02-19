@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, OnInit, ViewChild, ViewChildren, QueryList } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ViewChildren, QueryList, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -68,6 +68,7 @@ export class ProduceComponent implements OnInit {
     private userService: UserService,
     private artistService: ArtistService,
     private albumService: AlbumService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -218,6 +219,8 @@ export class ProduceComponent implements OnInit {
     try {
       const uploadedTracks: Track[] = [];
       const trackComps = this.trackComponents?.toArray() ?? [];
+
+      this.cdr.detectChanges();
 
       console.log(trackComps[0].isFailed);
 
