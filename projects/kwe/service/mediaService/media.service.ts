@@ -70,6 +70,8 @@ export class MediaService {
       const video: any = tracks.find((t) => t['@type'] === 'Video') || {};
       const audio: any = tracks.find((t) => t['@type'] === 'Audio') || {};
 
+      console.log(general, video, audio);
+
       console.log(
         this.mapVideoCodec(video?.Format),
         this.mapBitrate(video?.BitRate ? video.BitRate.toString() : undefined),
