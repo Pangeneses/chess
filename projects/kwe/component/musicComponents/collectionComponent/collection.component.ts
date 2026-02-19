@@ -16,7 +16,7 @@ import { Filter } from '../../../types/filterTypes/filter.types';
 import { UserExtended } from '../../../types/userTypes/user.types';
 import { ArtistExtended } from '../../../types/artistType/artist.type';
 import { AlbumExtended, TrackExtended } from '../../../types/albumTypes/album.types';
-import { ArtistService } from '@kwe/service/artistService/artist.service';
+import { ArtistService } from '../../../service/artistService/artist.service';
 
 @Component({
   selector: 'app-component-collection',
@@ -68,7 +68,7 @@ export class CollectionComponent implements OnInit {
       }
 
       this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
-        next: (artist) => {
+        next: (artist: ArtistExtended) => {
           if (!artist) {
             console.log('No artist exists yet for this user.');
             return;
