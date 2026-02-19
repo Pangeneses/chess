@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment';
 })
 export class JournalBannerService {
 
-  readonly endpoints = environment.endpoints;
+  readonly BANNER_REPO = environment.endpoints.cerberus.data + '/banner';
 
   constructor(
     private http: HttpClient) {
@@ -21,13 +21,13 @@ export class JournalBannerService {
 
     formData.append('file', imageFile);
 
-    return this.http.post(`${this.endpoints.cerberus.data}/banner`, formData);
+    return this.http.post(`${this.BANNER_REPO}`, formData);
 
   }
 
   deleteImageFileFromServer(filename: string) {
 
-    return this.http.delete(`${this.endpoints.cerberus.data}${filename}`);
+    return this.http.delete(`${this.BANNER_REPO}${filename}`);
 
   }
 

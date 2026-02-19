@@ -98,12 +98,11 @@
   left: 32.5%;
 }
 
-.app-account-msg {
-  position: absolute;
-  top: 55%;
-  line-height: 1.5em;
-  left: 50%;
-  transform: translateX(-50%);
+.app-passport {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  width: 100%;
 }
 
 .app-passport {

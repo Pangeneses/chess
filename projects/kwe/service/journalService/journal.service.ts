@@ -10,7 +10,7 @@ import { Journal } from '../../types/journalTypes/journal.types'
 @Injectable({ providedIn: 'root' })
 export class JournalService {
 
-  private readonly BASE = `${environment.endpoints.cerberus.baseV1}/journal`;
+  readonly JOURNAL_API = `${environment.endpoints.cerberus.baseV1}/journal`;
 
   constructor(
     private http: HttpClient) { 
@@ -19,7 +19,7 @@ export class JournalService {
 
   getJournalByUserID(userID: string): Observable<Journal | null> {
     return this.http
-      .get<{ Journal: Journal | null }>(`${this.BASE}`, {
+      .get<{ Journal: Journal | null }>(`${this.JOURNAL_API}`, {
         params: { UserID: userID }
       })
       .pipe(map(res => res.Journal ?? null));
@@ -32,7 +32,7 @@ export class JournalService {
   ): Observable<boolean> {
 
     return this.http
-      .post<any>(`${this.BASE}`, {
+      .post<any>(`${this.JOURNAL_API}`, {
         UserID: userID,
         JournalDesc: journalDesc,
         JournalBanner: journalBanner

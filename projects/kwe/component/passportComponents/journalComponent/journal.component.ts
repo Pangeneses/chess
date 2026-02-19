@@ -17,9 +17,9 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 })
 export class JournalComponent implements OnInit {
 
-  CurrentUser: UserExtended | null = null;
-
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
+
+  CurrentUser: UserExtended | null = null;
 
   constructor(
     private userService: UserService,
