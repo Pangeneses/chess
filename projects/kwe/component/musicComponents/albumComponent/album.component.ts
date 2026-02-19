@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -35,6 +35,8 @@ export class AlbumComponent implements OnInit {
 
   loading = true;
   error: string | null = null;
+
+  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
 
   constructor(
     private route: ActivatedRoute,
@@ -139,7 +141,12 @@ export class AlbumComponent implements OnInit {
         return;
       }
       this.mediaSource = this.TRACK_REPO + '/' + track!.TrackFilename;
+
       this.cdr.detectChanges();
+
+      const el = this.videoPlayer.nativeElement; 
+      el.currentTime = 0; 
+      el.play();
     }
   }
 }

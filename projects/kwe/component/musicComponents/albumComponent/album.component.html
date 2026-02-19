@@ -48,8 +48,8 @@
     @for (track of CurrentAlbum.AlbumTracks; track trackFN($index, track)) {
       <div class="album-track">
         <div class="track-title">Track #{{ track.TrackNumber }}: {{ track.TrackTitle }}</div>
-        <div class="track-play">
-          <img src="/icons/play.svg" alt="Play" (click)="onPlay(track.TrackID)" />
+        <div class="track-play" (click)="onPlay(track.TrackID)">
+          <img src="/icons/play.svg" alt="Play"/>
         </div>
       </div>
     }
