@@ -25,17 +25,16 @@
   top: 20%;
   height: 60%;
   left: 35%;
-  width: 30%;
-  display: flex;
-  flex-direction: row;
-  gap: 0.15rem;
+  width: 40.0rem;
   padding: 0.2rem;
   z-index: 999;
 }
 
 .passport-nav {
-  flex: 0 0 2.0rem;
+  position: relative;
+  top: 0;
   height: 20%;
+  width: 2.0rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -56,15 +55,19 @@
 }
 
 .passport-content {
-  flex: 1;
+  position: relative;
+  top: 0;
   height: 100%;
+  width: 36.0rem;
   padding: 0.2rem;
   background-color: #544380;
 }
 
 .passport-tabs {
-  flex: 0 0 2.0rem;
+  position: relative;
+  top: 0;
   height: 100%;
+  width: 2.0rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
