@@ -4,7 +4,7 @@
   }
 
   <div class="passport-card">
-    
+
     <div class="passport-nav">
       @if (isTabUpdate) {
         <div class="passport-nav-tab" (click)="onUpdate()">
@@ -19,7 +19,7 @@
       }
     </div>
 
-    <div class="passport">
+    <div class="passport-content">
       @if (passportForm == PassportForm.Login) {
         <app-component-login #formLogin (notify)="onLogin()"></app-component-login>
       }
