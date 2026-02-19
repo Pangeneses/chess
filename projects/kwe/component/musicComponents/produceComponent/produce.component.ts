@@ -220,7 +220,7 @@ export class ProduceComponent implements OnInit {
       const uploadedTracks: Track[] = [];
       const trackComps = this.trackComponents?.toArray() ?? [];
 
-      this.cdr.detectChanges();
+      this.trackComponents.notifyOnChanges();
 
       console.log(trackComps[0].isFailed);
 
