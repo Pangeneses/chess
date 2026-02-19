@@ -1,5 +1,4 @@
 <div class="track-container">
-
   <div class="track-container-info">
     <div class="track-tag">
       <div class="track-index-lbl">Index</div>
@@ -8,7 +7,7 @@
 
     <div class="track-tag">
       <div class="track-title-lbl">Title</div>
-      <input class="track-title" [(ngModel)]="track.TrackTitle"/>
+      <input class="track-title" [(ngModel)]="track.TrackTitle" />
     </div>
 
     <div class="track-tag">
@@ -71,7 +70,14 @@
   </div>
 
   <div class="track-video-container" (click)="onFileSelectTriggered()">
-    <video #videoPlayer class="track-video" [src]="trackURL" controls playsinline>
+    <video
+      #videoPlayer
+      class="track-video"
+      [src]="trackURL"
+      (click)="onVideoClick($event)"
+      controls
+      playsinline
+    >
       Your browser does not support the video tag.
     </video>
     <input
