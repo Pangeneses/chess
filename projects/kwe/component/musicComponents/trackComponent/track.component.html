@@ -15,7 +15,7 @@
       <div class="track-media-container">
         {{ track.TrackContainer.container }}
         @if (!isValidContainer) {
-          <div style="background-color: red; opacity: 0.3;"></div>
+          <div style="background-color: red; opacity: 0.3; width: 100%; height: 1rem;"></div>
         }
       </div>
     </div>
@@ -32,7 +32,7 @@
       <div class="track-resolution">
         {{ track.TrackContainer.video.width }} × {{ track.TrackContainer.video.height }}
         @if (!isValidHeight || !isValidWidth) {
-          <div style="background-color: red; opacity: 0.3;"></div>
+          <div style="background-color: red; opacity: 0.3; width: 100%; height: 1rem;"></div>
         }
       </div>
     </div>
@@ -42,7 +42,7 @@
       <div class="track-fps">
         {{ track.TrackContainer.video.fps }}
         @if (!isValidFPS) {
-          <div style="background-color: red; opacity: 0.3;"></div>
+          <div style="background-color: red; opacity: 0.3; width: 100%; height: 1rem;"></div>
         }
       </div>
     </div>
@@ -54,7 +54,7 @@
       <div class="track-vcodec">
         {{ track.TrackContainer.video.vcodec }}
         @if (!isValidVCodec) {
-          <div style="background-color: red; opacity: 0.3;"></div>
+          <div style="background-color: red; opacity: 0.3; width: 100%; height: 1rem;"></div>
         }
       </div>
     </div>
@@ -64,7 +64,7 @@
       <div class="track-bitrate">
         {{ track.TrackContainer.video.bitrate }}
         @if (!isValidBitrate) {
-          <div style="background-color: red; opacity: 0.3;"></div>
+          <div style="background-color: red; opacity: 0.3; width: 100%; height: 1rem;"></div>
         }
       </div>
     </div>
@@ -81,7 +81,7 @@
       <div class="track-samplerate">
         {{ track.TrackContainer.audio.samplerate }}
         @if (!isValidSamplerate) {
-          <div style="background-color: red; opacity: 0.3;"></div>
+          <div style="background-color: red; opacity: 0.3; width: 100%; height: 1rem;"></div>
         }
       </div>
     </div>
@@ -91,7 +91,7 @@
       <div class="track-bitdepth">
         {{ track.TrackContainer.audio.bitDepth }}
         @if (!isValidBitDepth) {
-          <div style="background-color: red; opacity: 0.3;"></div>
+          <div style="background-color: red; opacity: 0.3; width: 100%; height: 1rem;"></div>
         }
       </div>
     </div>
@@ -101,7 +101,7 @@
       <div class="track-channels">
         {{ track.TrackContainer.audio.channels }}
         @if (!isValidAChannels) {
-          <div style="background-color: red; opacity: 0.3;"></div>
+          <div style="background-color: red; opacity: 0.3; width: 100%; height: 1rem;"></div>
         }
       </div>
     </div>
