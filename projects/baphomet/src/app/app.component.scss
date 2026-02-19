@@ -1,8 +1,5 @@
 .app-container {
   position: static;
-  inset: 0;
-  height: 100vh;
-  width: 100vw;
   background-color: black;
 }
 
@@ -90,7 +87,7 @@
 }
 
 .app-passport {
-  position: static;
+  position: fixed;
   inset: 0;
   height: 100%;
   width: 100%;
