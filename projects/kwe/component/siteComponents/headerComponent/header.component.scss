@@ -48,11 +48,10 @@
 }
 
 .header-user-options {
-  position: static;
+  position: relative;
   inset: 0;
   height: 100%;
   left: 100%;
-  z-index: 999;
 }
 
 .header-user-ico {
