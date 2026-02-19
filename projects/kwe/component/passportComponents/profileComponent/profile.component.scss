@@ -3,7 +3,6 @@
   inset: 0;
   height: 100%;
   width: 100%;
-  background-color: whitesmoke;
 }
 
 *,
@@ -20,7 +19,6 @@
   display: flex;
   flex-direction: column;
   gap: 1%;
-  background-color: whitesmoke;
 }
 
 input[type='text'],
@@ -32,6 +30,7 @@ textarea {
   border: none;
   outline: none;
   height: 100%;
+  background-color: whitesmoke;
 }
 
 .profile-cover,
