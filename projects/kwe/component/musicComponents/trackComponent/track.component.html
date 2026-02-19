@@ -103,10 +103,10 @@
     />
   </div>
 
-  @if (isFailed) {
+  @if (isWarning) {
     <div class="track-blur"></div>
     <div class="track-requirements-card">
-      <div class="track-close-req">
+      <div class="track-close-req" (click)="onCloseWarning()">
         <img src="/icons/x.svg" alt="Close" />
       </div>
       <div class="track-requirements">

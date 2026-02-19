@@ -234,6 +234,8 @@ export class TrackComponent implements OnInit {
         this.isValidAChannels,
       );
 
+      this.isWarning = true;
+
       return false;
     }
 
@@ -304,5 +306,11 @@ export class TrackComponent implements OnInit {
 
   onVideoClick(event: MouseEvent) {
     event.preventDefault();
+  }
+
+  isWarning = false;
+
+  onCloseWarning() {
+    this.isWarning = false;
   }
 }
