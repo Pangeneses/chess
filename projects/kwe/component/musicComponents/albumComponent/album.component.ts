@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -43,6 +43,7 @@ export class AlbumComponent implements OnInit {
     private userService: UserService,
     private artistService: ArtistService,
     private albumService: AlbumService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
     this.userService.currentUser$.subscribe((user) => {
@@ -118,10 +119,27 @@ export class AlbumComponent implements OnInit {
 
   mediaSource = '';
 
+  playing = 0;
+
   onPlay(TrackID: string): void {
     const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackID === TrackID);
     if (track) {
       this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
+      this.playing = track.TrackNumber;
+      this.cdr.detectChanges();
+    }
+  }
+
+  onVideoEnded() {
+    if(this.playing + 1 < this.CurrentAlbum.AlbumTracks.length) {
+      this.playing = this.playing + 1;
+      const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === this.playing);
+      if(!track) {
+        alert('Playback failure!');
+        return;
+      }
+      this.mediaSource = this.TRACK_REPO + '/' + track!.TrackFilename;
+      this.cdr.detectChanges();
     }
   }
 }

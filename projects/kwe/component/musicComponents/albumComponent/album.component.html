@@ -32,7 +32,14 @@
   </div>
 
   <div class="album-player">
-    <video #videoPlayer class="track-video" [src]="mediaSource" controls playsinline>
+    <video
+      #videoPlayer
+      class="track-video"
+      [src]="mediaSource"
+      controls
+      playsinline
+      (ended)="onVideoEnded()"
+    >
       Your browser does not support the video tag.
     </video>
   </div>
