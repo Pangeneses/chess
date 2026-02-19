@@ -197,7 +197,7 @@ export class TrackComponent implements OnInit {
     if (video.width > 2560) this.isValidWidth = false;
     if (video.height > 1440) this.isValidHeight = false;
 
-    if (video.fps !== 30) this.isValidFPS = false;
+    if (!(video.fps <= 30)) this.isValidFPS = false;
 
     if (audio.samplerate !== SampleRate.Unspecified && audio.samplerate > SampleRate.SR96000)
       this.isValidSamplerate = false;
