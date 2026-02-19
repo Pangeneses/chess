@@ -12,60 +12,98 @@
 
     <div class="track-tag">
       <div class="track-media-container-lbl">Container</div>
-      <div class="track-media-container">{{ track.TrackContainer.container }}</div>
+      <div class="track-media-container">
+        {{ track.TrackContainer.container }}
+        @if (!isValidContainer) {
+          <div style="background-color: red; opacity: 0.3;"></div>
+        }
+      </div>
     </div>
 
     <div class="track-tag">
       <div class="track-duration-lbl">Duration</div>
-      <div class="track-duration">{{ track.TrackContainer.duration }}</div>
+      <div class="track-duration">
+        {{ track.TrackContainer.duration }}
+      </div>
     </div>
 
     <div class="track-tag">
       <div class="track-resolution-lbl">Resolution</div>
       <div class="track-resolution">
         {{ track.TrackContainer.video.width }} × {{ track.TrackContainer.video.height }}
+        @if (!isValidHeight || !isValidWidth) {
+          <div style="background-color: red; opacity: 0.3;"></div>
+        }
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-fps-lbl">FPS</div>
-      <div class="track-fps">{{ track.TrackContainer.video.fps }}</div>
+      <div class="track-fps">
+        {{ track.TrackContainer.video.fps }}
+        @if (!isValidFPS) {
+          <div style="background-color: red; opacity: 0.3;"></div>
+        }
+      </div>
     </div>
   </div>
 
   <div class="track-codec-info">
     <div class="track-tag">
       <div class="track-vcodec-lbl">Video Codec</div>
-      <div class="track-vcodec">{{ track.TrackContainer.video.vcodec }}</div>
+      <div class="track-vcodec">
+        {{ track.TrackContainer.video.vcodec }}
+        @if (!isValidVCodec) {
+          <div style="background-color: red; opacity: 0.3;"></div>
+        }
+      </div>
     </div>
 
     <div class="track-tag">
       <div class="track-bitrate-lbl">Bitrate</div>
       <div class="track-bitrate">
         {{ track.TrackContainer.video.bitrate }}
+        @if (!isValidBitrate) {
+          <div style="background-color: red; opacity: 0.3;"></div>
+        }
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-acodec-lbl">Audio Codec</div>
-      <div class="track-acodec">{{ track.TrackContainer.audio.acodec }}</div>
+      <div class="track-acodec">
+        {{ track.TrackContainer.audio.acodec }}
+      </div>
     </div>
 
     <div class="track-tag">
       <div class="track-samplerate-lbl">Sample Rate</div>
       <div class="track-samplerate">
         {{ track.TrackContainer.audio.samplerate }}
+        @if (!isValidSamplerate) {
+          <div style="background-color: red; opacity: 0.3;"></div>
+        }
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-bitdepth-lbl">Bit Depth</div>
-      <div class="track-bitdepth">{{ track.TrackContainer.audio.bitDepth }}</div>
+      <div class="track-bitdepth">
+        {{ track.TrackContainer.audio.bitDepth }}
+        @if (!isValidBitDepth) {
+          <div style="background-color: red; opacity: 0.3;"></div>
+        }
+      </div>
     </div>
 
     <div class="track-tag">
       <div class="track-channels-lbl">Channels</div>
-      <div class="track-channels">{{ track.TrackContainer.audio.channels }}</div>
+      <div class="track-channels">
+        {{ track.TrackContainer.audio.channels }}
+        @if (!isValidAChannels) {
+          <div style="background-color: red; opacity: 0.3;"></div>
+        }
+      </div>
     </div>
   </div>
 

@@ -217,7 +217,6 @@ export class TrackComponent implements OnInit {
       !this.isValidAChannels
     ) {
       this.isFailed = true;
-      this.trackURL = this.TRACK_REPO + '/ReDS.mp4';
       return false;
     }
 
