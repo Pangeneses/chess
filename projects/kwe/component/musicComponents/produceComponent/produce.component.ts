@@ -219,12 +219,16 @@ export class ProduceComponent implements OnInit {
       const uploadedTracks: Track[] = [];
       const trackComps = this.trackComponents?.toArray() ?? [];
 
+      console.log(trackComps[0].isFailed);
+
       for (const comp of trackComps) {
         if (comp.isFailed) {
           alert('Make sure all tracks are clear (no red flags).');
           return;
         }
       }
+
+      console.log('here');
 
       for (const comp of trackComps) {
         const track = await Promise.race<Track>([
