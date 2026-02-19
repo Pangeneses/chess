@@ -1,23 +1,4 @@
 <div class="header-container">
-  @if (isPassport) {
-    <app-component-passport
-      class="header-user-options"
-      (notify)="onClosePassport()"
-      [isTabClose]="true"
-      [isBlurred]="true"
-      [isTabLogin]="false"
-      [isTabForgot]="false"
-      [isTabProfile]="true"
-      [isTabJournal]="true"
-      [isTabWallet]="true"
-      [isTabSettings]="true"
-      [isTabUsers]="false"
-      [isTabContact]="true"
-      [isTabLogout]="true"
-    >
-    </app-component-passport>
-  }
-
   <div class="header-banner">
     <img class="header-banner-img" src="{{ IMAGE_REPO }}/Banner.webp" />
     <img class="header-landing-img" src="{{ IMAGE_REPO }}/Landing.webp" />
@@ -76,4 +57,23 @@
       <p class="header-navigation-text">Forum</p>
     </div>
   </div>
+  
+  @if (isPassport) {
+    <app-component-passport
+      class="header-user-options"
+      (notify)="onClosePassport()"
+      [isTabClose]="true"
+      [isBlurred]="true"
+      [isTabLogin]="false"
+      [isTabForgot]="false"
+      [isTabProfile]="true"
+      [isTabJournal]="true"
+      [isTabWallet]="true"
+      [isTabSettings]="true"
+      [isTabUsers]="false"
+      [isTabContact]="true"
+      [isTabLogout]="true"
+    >
+    </app-component-passport>
+  }
 </div>
