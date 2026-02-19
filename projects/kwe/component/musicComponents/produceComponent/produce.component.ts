@@ -220,6 +220,13 @@ export class ProduceComponent implements OnInit {
       const trackComps = this.trackComponents?.toArray() ?? [];
 
       for (const comp of trackComps) {
+        if (comp.isFailed) {
+          alert('Make sure all tracks are clear (no red flags).');
+          return;
+        }
+      }
+
+      for (const comp of trackComps) {
         const track = await Promise.race<Track>([
           comp.uploadTrack(),
           new Promise<Track>((_, reject) =>
@@ -231,7 +238,6 @@ export class ProduceComponent implements OnInit {
           uploadedTracks.push(track);
         }
       }
-
 
       await this.uploadCover();
 
