@@ -1,5 +1,5 @@
-<form [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="profile-content">
+<div class="profile-content">
+  <form class="profile-form" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
     <div class="profile-cover">
       <div class="profile-picture-card" (click)="onFileSelectTriggered()">
         <img [src]="avatarURL" />
@@ -146,5 +146,5 @@
       autocomplete="off"
       [placeholder]="reenterPlaceholder"
     />
-  </div>
-</form>
+  </form>
+</div>
