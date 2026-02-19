@@ -31,7 +31,7 @@
 }
 
 .passport-nav {
-  position: relative;
+  position: absolute;
   top: 0;
   height: 20%;
   width: 2.0rem;
@@ -55,16 +55,18 @@
 }
 
 .passport-content {
-  position: relative;
+  position: absolute;
   top: 0;
   height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
   width: 36.0rem;
   padding: 0.2rem;
   background-color: #544380;
 }
 
 .passport-tabs {
-  position: relative;
+  position: absolute;
   top: 0;
   height: 100%;
   width: 2.0rem;
