@@ -219,6 +219,19 @@ export class TrackComponent implements OnInit {
       !this.isValidAChannels
     ) {
       this.isFailed = true;
+
+      console.log(
+        this.isValidContainer,
+        this.isValidVCodec,
+        this.isValidBitrate,
+        this.isValidWidth,
+        this.isValidHeight,
+        this.isValidFPS,
+        this.isValidSamplerate,
+        this.isValidBitDepth,
+        this.isValidAChannels,
+      );
+
       return false;
     }
 
@@ -292,6 +305,6 @@ export class TrackComponent implements OnInit {
   }
 
   onVideoClick(event: MouseEvent) {
-    event.preventDefault(); 
+    event.preventDefault();
   }
 }
