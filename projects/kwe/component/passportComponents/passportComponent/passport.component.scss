@@ -20,6 +20,16 @@
   box-sizing: border-box;
 }
 
+.passport-card {
+  position: relative;
+  top: 20%;
+  height: 60%;
+  left: 0;
+  width: 100%;
+  padding: 0.2rem;
+  z-index: 999;
+}
+
 .passport-nav {
   position: absolute;
   top: 0;
