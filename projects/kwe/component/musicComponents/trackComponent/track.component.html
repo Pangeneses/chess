@@ -12,7 +12,7 @@
 
     <div class="track-tag">
       <div class="track-media-container-lbl">Container</div>
-      <div class="track-media-container" [class.invalid]="!isValidBitrate">
+      <div class="track-media-container" [class.invalid]="isValidBitrate">
         {{ track.TrackContainer.container }}
       </div>
     </div>
@@ -26,7 +26,7 @@
 
     <div class="track-tag">
       <div class="track-resolution-lbl">Resolution</div>
-      <div class="track-resolution" [class.invalid]="!isValidBitrate">
+      <div class="track-resolution" [class.invalid]="isValidBitrate">
         {{ track.TrackContainer.video.width }} × {{ track.TrackContainer.video.height }}
       </div>
     </div>
