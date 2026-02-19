@@ -135,7 +135,9 @@ export class TrackComponent implements OnInit {
 
       this.trackMetadata = await this.mediaService.probeMediaMetadata(this.trackFile);
 
-      if (this.isValidTrackMetadata(this.trackMetadata)) {
+      this.isValidTrackMetadata(this.trackMetadata);
+
+      if (this.trackMetadata) {
         this.track.TrackContainer = this.trackMetadata;
         this.track.TrackDate = this.today.toISOString();
       }
