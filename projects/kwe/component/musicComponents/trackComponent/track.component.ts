@@ -163,6 +163,8 @@ export class TrackComponent implements OnInit, OnDestroy {
   isFailed = false;
 
   isValidTrackMetadata(meta: MediaMetadata): boolean {
+    console.log('validating');
+
     const { video, audio, container } = meta;
 
     this.isValidContainer = true;
