@@ -1,5 +1,5 @@
 .header-container {
-  position: absolute;
+  position: static;
   top: 0%;
   height: 100%;
   left: 0%;
@@ -48,12 +48,10 @@
 }
 
 .header-user-options {
-  position: fixed;
-  top: 15%;
-  height: 70%;
-  width: 35%;
-  left: 32.5%;
-  z-index: 9999;
+  position: static;
+  inset: 0;
+  height: 100%;
+  left: 100%;
 }
 
 .header-user-ico {
