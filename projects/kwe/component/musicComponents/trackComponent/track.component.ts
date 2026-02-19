@@ -173,7 +173,6 @@ export class TrackComponent implements OnInit {
     this.isValidSamplerate = true;
     this.isValidBitDepth = true;
     this.isValidAChannels = true;
-    this.isFailed = false;
 
     const validContainers = [ContainerEnum.MP4, ContainerEnum.MKV];
     if (!validContainers.includes(container)) this.isValidContainer = false;
@@ -209,7 +208,7 @@ export class TrackComponent implements OnInit {
 
     if (audio.channels === 0) this.isValidAChannels = false;
 
-    if (
+    this.isFailed =
       !this.isValidContainer ||
       !this.isValidVCodec ||
       !this.isValidBitrate ||
@@ -218,10 +217,9 @@ export class TrackComponent implements OnInit {
       !this.isValidFPS ||
       !this.isValidSamplerate ||
       !this.isValidBitDepth ||
-      !this.isValidAChannels
-    ) {
-      this.isFailed = true;
+      !this.isValidAChannels;
 
+    if (this.isFailed) {
       console.log(
         this.isValidContainer,
         this.isValidVCodec,
