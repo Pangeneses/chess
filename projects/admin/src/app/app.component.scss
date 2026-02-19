@@ -25,11 +25,11 @@
 
 .app-landing {
   position: absolute;
-  inset: 0;
-  height: 100vh;
-  max-height: 100vh;
+  top: 50%;
+  height: 90%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
+  background-color: black;
 }
 
 .app-verify {
