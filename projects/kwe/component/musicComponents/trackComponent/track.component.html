@@ -74,7 +74,7 @@
       #videoPlayer
       class="track-video"
       [src]="trackURL"
-      (click)="$event.stopPropagation()"
+      (click)="onVideoClick($event)"
       controls
       playsinline
     >

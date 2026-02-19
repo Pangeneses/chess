@@ -289,4 +289,8 @@ export class TrackComponent implements OnInit {
   private emitTrack(): void {
     this.trackChanged.emit(this.track);
   }
+
+  onVideoClick(event: MouseEvent) {
+    event.preventDefault(); 
+  }
 }
