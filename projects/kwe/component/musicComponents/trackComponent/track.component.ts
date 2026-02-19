@@ -178,6 +178,8 @@ export class TrackComponent implements OnInit {
     const validContainers = [ContainerEnum.MP4, ContainerEnum.MKV];
     if (!validContainers.includes(container)) this.isValidContainer = false;
 
+    this.isValidContainer = false;
+
     const validVCodecs = [VideoCodecEnum.H264, VideoCodecEnum.H265];
     if (!validVCodecs.includes(video.vcodec)) this.isValidVCodec = false;
 
