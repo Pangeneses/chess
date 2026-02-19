@@ -34,6 +34,8 @@
   position: absolute;
   top: 0;
   height: 20%;
+  left: 50%;
+  transform: translateX(calc(-50% - 19.0rem));
   width: 2.0rem;
   display: flex;
   flex-direction: column;
