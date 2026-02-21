@@ -142,11 +142,15 @@ export class EngageComponent implements OnInit {
       return;
     }
 
-    if (
-      this.categoryFilter.category === CategoryEnum.Unspecified ||
-      this.categoryFilter.subcategory === UnspecifiedEnum.Unspecified
-    ) {
+    if (this.categoryFilter.category === CategoryEnum.Unspecified) {
       alert('Cannot submit thread: required catagory selection.');
+      return;
+    }
+
+    if (this.categoryFilter.subcategory === 'Unspecified' &&
+       !(this.categoryFilter.category === CategoryEnum.ReDS ||
+        this.categoryFilter.category === CategoryEnum.HoRD)) {
+      alert('Cannot submit thread: required subcatagory selection.');
       return;
     }
 
