@@ -77,15 +77,12 @@
 }
 
 .engage-details {
-  position: absolute;
-  top: 0;
-  height: calc(100% - 9.8em);
+  flex: 0 0 calc(100% - 10.0rem);
   width: 100%;
-  padding-left: 0.35rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  font-size: 1em;
+  gap: 0.15rem;
+  font-size: 1.0em;
   line-height: 1.2em;
   text-wrap: wrap;
   overflow-y: scroll;
@@ -94,11 +91,9 @@
 }
 
 .engage-access {
-  position: absolute;
-  bottom: 7.4rem;
-  height: 2.4rem;
+  flex: 0 0 2.5rem;
   width: 100%;
-  font-size: 1em;
+  font-size: 1.0em;
   padding-left: 0.35rem;
   display: flex;
   align-content: center;
@@ -106,15 +101,13 @@
 }
 
 .engage-category {
-  position: absolute;
-  bottom: 2.4rem;
-  height: 5rem;
+  flex: 0 0 5.0rem;
   width: 100%;
   border: 2px solid #544380;
 }
 
 .engage-hashtags {
-  position: absolute;
+  flex: 0 0 2.5rem;
   bottom: 0rem;
   height: 2.4rem;
   width: 100%;
