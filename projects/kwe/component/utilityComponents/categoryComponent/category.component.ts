@@ -64,7 +64,7 @@ export class CategoryComponent {
     [CategoryEnum.HoRD]: HoRD,
   };
 
-  selectedSubcategory: SubcategoryEnum = NewsEnum.Unspecified;
+  selectedSubcategory: SubcategoryEnum = UnspecifiedEnum.Unspecified;
 
   get currentSubcategoryOptions(): { label: string; value: SubcategoryEnum }[] {
     const enumType = this.subcategoryMapping[this.selectedCategory];
@@ -96,6 +96,8 @@ export class CategoryComponent {
     if (enumType) {
       this.selectedSubcategory = enumType.Unspecified as SubcategoryEnum;
     }
+
+    console.log(enumType);
 
     this.emitChange();
   }

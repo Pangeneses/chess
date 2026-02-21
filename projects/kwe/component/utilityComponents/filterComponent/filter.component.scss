@@ -1,8 +1,7 @@
 .filter-container {
   position: relative;
-  top: 0%;
+  inset: 0;
   height: 100%;
-  left: 0%;
   width: 100%;
 }
 
@@ -56,16 +55,4 @@
 
 .filter-user-selection {
   flex: 1 1 auto;
-}
-
-.filter-datepicker-card {
-  position: absolute;
-  height: 94%;
-  right: 2%;
-  width: 20%;
-  padding: 0.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  background-color: #544380;
 }
