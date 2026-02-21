@@ -13,12 +13,12 @@
     </div>
 
     <div class="engage-thread-info">
-      <div class="engage-detail-split">
-        <img class="engage-image" src="{{ pictureURL }}" alt="Thread Image" />
+      <div class="engage-avatar">
+        <img class="engage-avatar-image" src="{{ pictureURL }}" alt="Thread Image" />
       </div>
 
-      <div class="engage-detail-split">
-        <div class="engage-details">
+      <div class="engage-details">
+        <div class="engage-details-user">
           <p>Author: {{ CurrentUser?.Username }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>
           <p>Bio: {{ CurrentUser?.UserBio }}</p>
