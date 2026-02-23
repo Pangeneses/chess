@@ -146,5 +146,9 @@
 
 .calendar-mode-btn {
   flex: 1;
-  
+  font-size: 1.2em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
 }
