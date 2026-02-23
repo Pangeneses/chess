@@ -59,7 +59,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.10rem;
+  gap: 0.15rem;
 }
 
 .engage-avatar {
@@ -86,12 +86,11 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  align-items: center;
-  justify-content: center;
 }
 
 .engage-details-user {
-  flex: 0 0 calc(100% - 10.60rem);
+  flex: 1;
+  min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
