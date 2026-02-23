@@ -51,13 +51,15 @@
         </select>
       </div>
 
-      <!-- ===================== GRID ===================== -->
-
-      <div class="calendar-grid">
+      <div class="calendar-days">
         @for (day of weekDays; track day) {
           <div class="calendar-day">{{ day }}</div>
         }
+      </div>
 
+      <!-- ===================== GRID ===================== -->
+
+      <div class="calendar-grid">
         @for (date of calendarDays; track date.getTime()) {
           <div class="calendar-cell" (click)="onCalendarCellClick(date)">
             @if (date.getMonth() !== selectedMonth) {
@@ -80,9 +82,7 @@
           </div>
         }
       </div>
-    } @else {
-
-    }
+    } @else {}
 
     <div class="calendar-mode">
       <div class="calendar-mode-btn" (click)="onSimple()">SIMPLE</div>

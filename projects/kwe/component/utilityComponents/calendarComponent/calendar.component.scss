@@ -75,6 +75,21 @@
   border-bottom: 0.1rem solid #bf6159e2;
 }
 
+.calendar-days {
+  flex: 0 0 1.25rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-day {
+  flex: 0 0 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .calendar-grid {
   flex: 1;
   min-height: 0;
@@ -82,14 +97,6 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   background-color: whitesmoke;
-}
-
-.calendar-day {
-  flex: 0 0 1.4rem;
-  display: flex;
-  text-align: center;
-  align-items: center;
-  justify-content: center;
 }
 
 .calendar-cell {
