@@ -15,12 +15,11 @@
 .calendar-card {
   position: absolute;
   height: 100%;
-  right: 0%;
   width: 100%;
-  padding: 0.2rem;
+  padding: 0.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.15rem;
   background-color: #544380;
 }
 
@@ -52,7 +51,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 0.9em;
+  font-size: 1.0em;
   border: 1px solid black;
 }
 
@@ -63,18 +62,18 @@
   display: flex;
   align-items: center;
   text-align: center;
-  font-size: 1em;
+  font-size: 1.0em;
   border: 1px solid black;
 }
 
 .calendar-from.selected-edge,
 .calendar-to.selected-edge {
-  border-bottom: 0.2em solid #ba1f11e2;
+  border-bottom: 0.2rem solid #ba1f11e2;
 }
 
 .calendar-from.unselected-edge,
 .calendar-to.unselected-edge {
-  border-bottom: 0.1em solid #bf6159e2;
+  border-bottom: 0.1rem solid #bf6159e2;
 }
 
 .calendar-grid {
@@ -102,18 +101,16 @@
 
 .calendar-cell > p {
   position: absolute;
-  top: 0;
+  inset: 0;
   height: 100%;
-  left: 0;
   width: 100%;
-  padding: 0.2rem;
+  padding: 0.35rem;
 }
 
 .calendar-off-month {
   position: absolute;
-  top: 0;
+  inset: 0;
   height: 100%;
-  left: 0;
   width: 100%;
   background-color: #544380;
   opacity: 20%;
