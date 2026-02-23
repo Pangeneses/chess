@@ -76,9 +76,9 @@
 }
 
 .calendar-grid {
-  flex: 0 1 auto;
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  max-width: 100%;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   background-color: whitesmoke;
@@ -93,7 +93,7 @@
 }
 
 .calendar-cell {
-  flex: 0 1 0.6rem;
+  flex: 1;
   position: relative;
   border: 1px solid #544380;
 }
