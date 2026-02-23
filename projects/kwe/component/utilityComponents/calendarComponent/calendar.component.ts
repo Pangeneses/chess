@@ -115,9 +115,16 @@ export class CalendarComponent implements OnInit {
     const nextMonth = this.selectedMonth === 11 ? 0 : this.selectedMonth + 1;
     const nextYear = this.selectedMonth === 11 ? this.selectedYear + 1 : this.selectedYear;
 
-    while (this.calendarDays.length < 42) {
-      const d = this.calendarDays.length - (startDay + daysInMonth) + 1;
-      this.calendarDays.push(new Date(nextYear, nextMonth, d));
+    if (startDay === 0) {
+      while (this.calendarDays.length < 42) {
+        const d = this.calendarDays.length - (startDay + 7 + daysInMonth) + 1;
+        this.calendarDays.push(new Date(nextYear, nextMonth, d));
+      }
+    } else {
+      while (this.calendarDays.length < 42) {
+        const d = this.calendarDays.length - (startDay + daysInMonth) + 1;
+        this.calendarDays.push(new Date(nextYear, nextMonth, d));
+      }
     }
   }
 
