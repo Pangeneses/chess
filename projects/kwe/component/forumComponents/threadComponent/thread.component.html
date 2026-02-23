@@ -5,11 +5,11 @@
     @if (!isNewReply) {
       <div class="thread-nav">
         <div class="thread-new" (click)="takeNewReply()">
-          <img src="icons/message-circle.svg" alt="Save" />
+          <img class="thread-nav-img" src="icons/message-circle.svg" alt="Save" />
         </div>
 
         <div class="thread-close" [routerLink]="['/forum']" routerLinkActive="active">
-          <img src="/icons/x.svg" alt="X" />
+          <img class="thread-nav-img" src="/icons/x.svg" alt="X" />
         </div>
       </div>
     }

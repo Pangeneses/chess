@@ -1,8 +1,7 @@
 .thread-container {
   position: relative;
-  top: 0%;
+  inset: 0;
   height: 100%;
-  left: 0%;
   width: 100%;
 }
 
@@ -14,9 +13,8 @@
 
 .thread-header {
   position: absolute;
-  top: 0%;
+  inset: 0;
   height: 30%;
-  left: 0%;
   width: 100%;
 }
 
@@ -28,21 +26,17 @@
   width: 80%;
   display: flex;
   flex-direction: row;
-  padding: 0.2rem;
+  padding: 0.15rem;
   gap: 0.15rem;
   background-color: #544380;
 }
 
 .thread-nav {
-  flex: 0 0 2%;
+  flex: 0 0 2.0rem;
   height: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-}
-
-.thread-nav img {
-  width: 95%;
 }
 
 .thread-new,
@@ -52,6 +46,11 @@
   justify-content: center;
   align-items: center;
   background-color: whitesmoke;
+}
+
+.thread-nav-img {
+  flex: 1;
+  max-width: 75%;
 }
 
 .thread-posts {
