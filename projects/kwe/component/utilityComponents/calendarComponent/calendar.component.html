@@ -1,96 +1,92 @@
 <div class="calendar-container">
   <div class="calendar-card">
-
     <div class="calendar-header">
       <p>CALENDAR</p>
     </div>
 
-    <!-- ===================== EDGE SELECT ===================== -->
+    @if (!isSimple) {
+      <!-- ===================== EDGE SELECT ===================== -->
 
-    <div class="calendar-from-to">
-
-      <div class="calendar-from"
-           [class.selected-edge]="selectedEdge === 'left'"
-           (click)="selectedEdge = 'left'">
-
-        <div>{{ anchorLeft | date:'MMMM d; yyyy' }}</div>
-        <div>{{ anchorLeft | date:'EEEE' }}</div>
-
-      </div>
-
-      <div class="calendar-to"
-           [class.selected-edge]="selectedEdge === 'right'"
-           (click)="selectedEdge = 'right'">
-
-        <div>{{ anchorRight | date:'MMMM d; yyyy' }}</div>
-        <div>{{ anchorRight | date:'EEEE' }}</div>
-
-      </div>
-
-    </div>
-
-    <!-- ===================== MONTH / YEAR ===================== -->
-
-    <div class="calendar-year-month">
-
-      <select class="calendar-month" [(ngModel)]="selectedMonth"
-              (ngModelChange)="generateCalendar()">
-
-        @for (month of monthOptions; track month.value) {
-          <option [ngValue]="month.value">{{ month.label }}</option>
-        }
-
-      </select>
-
-      <select class="calendar-year" [(ngModel)]="selectedYear"
-              (ngModelChange)="generateCalendar()">
-
-        @for (year of yearOptions; track year) {
-          <option [ngValue]="year">{{ year }}</option>
-        }
-
-      </select>
-
-    </div>
-
-    <!-- ===================== GRID ===================== -->
-
-    <div class="calendar-grid">
-
-      @for (day of weekDays; track day) {
-        <div class="calendar-day">{{ day }}</div>
-      }
-
-      @for (date of calendarDays; track date.getTime()) {
-
-        <div class="calendar-cell"
-             (click)="onCalendarCellClick(date)">
-
-          @if (date.getMonth() !== selectedMonth) {
-            <div class="calendar-off-month"></div>
-          }
-
-          @if (
-            stripTime(date) === stripTime(renderStart) ||
-            stripTime(date) === stripTime(renderEnd)
-          ) {
-            <div class="calendar-range-ends"></div>
-          }
-
-          @if (
-            stripTime(date) > stripTime(renderStart) &&
-            stripTime(date) < stripTime(renderEnd)
-          ) {
-            <div class="calendar-range"></div>
-          }
-
-          <p>{{ date.getDate() }}</p>
-
+      <div class="calendar-from-to">
+        <div
+          class="calendar-from"
+          [class.selected-edge]="selectedEdge === 'left'"
+          (click)="selectedEdge = 'left'"
+        >
+          <div>{{ anchorLeft | date: 'MMMM d; yyyy' }}</div>
+          <div>{{ anchorLeft | date: 'EEEE' }}</div>
         </div>
 
-      }
+        <div
+          class="calendar-to"
+          [class.selected-edge]="selectedEdge === 'right'"
+          (click)="selectedEdge = 'right'"
+        >
+          <div>{{ anchorRight | date: 'MMMM d; yyyy' }}</div>
+          <div>{{ anchorRight | date: 'EEEE' }}</div>
+        </div>
+      </div>
 
+      <!-- ===================== MONTH / YEAR ===================== -->
+
+      <div class="calendar-year-month">
+        <select
+          class="calendar-month"
+          [(ngModel)]="selectedMonth"
+          (ngModelChange)="generateCalendar()"
+        >
+          @for (month of monthOptions; track month.value) {
+            <option [ngValue]="month.value">{{ month.label }}</option>
+          }
+        </select>
+
+        <select
+          class="calendar-year"
+          [(ngModel)]="selectedYear"
+          (ngModelChange)="generateCalendar()"
+        >
+          @for (year of yearOptions; track year) {
+            <option [ngValue]="year">{{ year }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- ===================== GRID ===================== -->
+
+      <div class="calendar-grid">
+        @for (day of weekDays; track day) {
+          <div class="calendar-day">{{ day }}</div>
+        }
+
+        @for (date of calendarDays; track date.getTime()) {
+          <div class="calendar-cell" (click)="onCalendarCellClick(date)">
+            @if (date.getMonth() !== selectedMonth) {
+              <div class="calendar-off-month"></div>
+            }
+
+            @if (
+              stripTime(date) === stripTime(renderStart) || stripTime(date) === stripTime(renderEnd)
+            ) {
+              <div class="calendar-range-ends"></div>
+            }
+
+            @if (
+              stripTime(date) > stripTime(renderStart) && stripTime(date) < stripTime(renderEnd)
+            ) {
+              <div class="calendar-range"></div>
+            }
+
+            <p>{{ date.getDate() }}</p>
+          </div>
+        }
+      </div>
+    } @else {
+      
+    }
+
+    <div>
+      <div class="calendar-mode" (click)="onSimple()">SIMPLE</div>
+      <div class="calendar-mode" (click)="onAdvanced()">ADVANCED</div>
     </div>
-
   </div>
 </div>

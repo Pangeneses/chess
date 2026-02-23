@@ -7,10 +7,9 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, DatePipe, FormsModule],
   templateUrl: './calendar.component.html',
-  styleUrls: ['./calendar.component.scss']
+  styleUrls: ['./calendar.component.scss'],
 })
 export class CalendarComponent implements OnInit {
-
   /* ===================== OUTPUT ===================== */
 
   @Output() blurDateRange = new EventEmitter<{
@@ -132,7 +131,7 @@ export class CalendarComponent implements OnInit {
 
   /* ===================== EMIT (ONLY PLACE WITH SEMANTICS) ===================== */
 
-  emitNormalizedRange(): void {    
+  emitNormalizedRange(): void {
     const a = this.stripTime(this.anchorLeft);
     const b = this.stripTime(this.anchorRight);
 
@@ -147,8 +146,17 @@ export class CalendarComponent implements OnInit {
 
     this.blurDateRange.emit({
       FromDate: from,
-      ToDate: to
-    });
+      ToDate: to,
+    });    
   }
 
+  isSimple = true;
+
+  onSimple() {
+    this.isSimple = true;
+  }
+
+  onAdvanced() {
+    this.isSimple = false;
+  }
 }
