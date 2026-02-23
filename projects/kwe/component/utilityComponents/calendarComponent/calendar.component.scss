@@ -34,9 +34,15 @@
   justify-content: center;
 }
 
-.calendar-from-to,
+.calendar-from-to {
+  flex: 0 0 3.5rem;
+  display: flex;
+  flex-direction: row;
+  background-color: whitesmoke;
+}
+
 .calendar-year-month {
-  flex: 0 0 3.0rem;
+  flex: 0 0 2.5rem;
   display: flex;
   flex-direction: row;
   background-color: whitesmoke;
@@ -76,7 +82,7 @@
 }
 
 .calendar-days {
-  flex: 0 0 3.0rem;
+  flex: 0 0 2.5rem;
   display: flex;
   flex-direction: row;
   align-items: center;
