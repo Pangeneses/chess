@@ -76,11 +76,12 @@
 }
 
 .calendar-days {
-  flex: 0 0 1.25rem;
+  flex: 0 0 2.5rem;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  background-color: whitesmoke;
 }
 
 .calendar-day {
