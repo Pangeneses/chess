@@ -23,7 +23,7 @@
   height: 94%;
   left: 2%;
   width: 20%;
-  padding: 0.2rem;
+  padding: 0.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -33,7 +33,7 @@
 .filter-category {
   position: relative;
   inset: 0;
-  height: 5rem;
+  height: 5.0rem;
   width: 100%;
 }
 
@@ -42,17 +42,9 @@
   font-size: 1.0em;
   padding: 0.35rem;
   background-color: whitesmoke;
-  border-color: whitesmoke;
-}
-
-.filter-user-regex {
-  flex: 0 0 2.5rem;
-  font-size: 1.0em;
-  padding: 0.35rem;
-  background-color: whitesmoke;
-  border-color: whitesmoke;
+  border: 1px solid whitesmoke;
 }
 
 .filter-user-selection {
-  flex: 1 1 auto;
+  flex: 1;
 }
