@@ -98,10 +98,10 @@ export class CalendarComponent implements OnInit {
     const prevYear = this.selectedMonth === 0 ? this.selectedYear - 1 : this.selectedYear;
     const daysInPrevMonth = new Date(prevYear, prevMonth + 1, 0).getDate();
 
-    console.log(startDay);
-
-    if(startDay) {
-
+    if (startDay === 0) {
+      for (let i = 6; i >= 0; i--) {
+        this.calendarDays.push(new Date(prevYear, prevMonth, daysInPrevMonth - i));
+      }
     }
 
     for (let i = startDay - 1; i >= 0; i--) {
@@ -153,7 +153,7 @@ export class CalendarComponent implements OnInit {
     this.blurDateRange.emit({
       FromDate: from,
       ToDate: to,
-    });    
+    });
   }
 
   isSimple = true;
