@@ -139,6 +139,9 @@
 .calendar-mode {
   flex: 0 0 2.5rem;
   background-color: whitesmoke;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
 }
 
 .calendar-mode-btn {
