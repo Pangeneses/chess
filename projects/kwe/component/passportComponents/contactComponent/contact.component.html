@@ -14,7 +14,7 @@
 
     <div class="contact-issue">
       <div class="contact-tabs">
-        <div class="contact-tab" (click)="onAppendImageOne()">
+        <div class="contact-tab" (click)="onTabOne()">
           <div class="contact-load-image">
             <img class="contact-tab-img" src="/icons/image.svg" alt="Image" />
           </div>
@@ -23,7 +23,7 @@
           </div>
         </div>
 
-        <div class="contact-tab" (click)="onAppendImageTwo()">
+        <div class="contact-tab" (click)="onTabTwo()">
           <div class="contact-load-image">
             <img class="contact-tab-img" src="/icons/image.svg" alt="Image" />
           </div>
@@ -32,7 +32,7 @@
           </div>
         </div>
 
-        <div class="contact-tab" (click)="onAppendImageThree()">
+        <div class="contact-tab" (click)="onTabThree()">
           <div class="contact-load-image">
             <img class="contact-tab-img" src="/icons/image.svg" alt="Image" />
           </div>
@@ -41,7 +41,7 @@
           </div>
         </div>
 
-        <div class="contact-tab" (click)="onAppendImageFour()">
+        <div class="contact-tab" (click)="onTabFour()">
           <div class="contact-load-image">
             <img class="contact-tab-img" src="/icons/image.svg" alt="Image" />
           </div>
@@ -51,7 +51,20 @@
         </div>
       </div>
 
-      <div class="contact-issue-img"></div>
+      <div class="contact-issue-screen" (click)="onFileSelectTriggered()">
+        @if (activeTab === 0) {
+          <img class="contact-issue-screen" [src]="img001"/>
+        }
+        @elseif (activeTab === 1) {
+          <img class="contact-issue-screen" [src]="img002"/>
+        }
+        @elseif (activeTab === 2) {
+          <img class="contact-issue-screen" [src]="img003"/>
+        }
+        @elseif (activeTab === 3) {
+          <img class="contact-issue-screen" [src]="img004"/>
+        }
+      </div>
       <input
         type="file"
         #fileInput
