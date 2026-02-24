@@ -38,12 +38,15 @@ router.post(
 
       // Configure your mail transport
       const transporter = nodemailer.createTransport({
-        host: 'smtp.yourserver.com',
+        host: 'smtp-mail.outlook.com',
         port: 587,
-        secure: false,
+        secure: false, // true for 465, false for other ports
         auth: {
           user: process.env.SMTP_USER,
           pass: process.env.SMTP_PASS,
+        },
+        tls: {
+          ciphers: 'SSLv3',
         },
       });
 
@@ -61,7 +64,7 @@ router.post(
       console.error(err);
       res.status(500).json({ success: false, error: 'Email failed' });
     }
-  }
+  },
 );
 
 module.exports = router;
