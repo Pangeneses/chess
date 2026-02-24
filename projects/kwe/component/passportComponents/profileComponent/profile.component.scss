@@ -19,7 +19,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  overflow-y: scroll;
+  overflow: scroll;
 }
 
 input[type='text'],
@@ -35,8 +35,7 @@ textarea {
 }
 
 .profile-cover {
-  flex: 1;
-  max-height: 40%;
+  flex: 0 0 20.0rem;
   display: flex;
   flex-direction: row;
   gap: 0.15rem;
