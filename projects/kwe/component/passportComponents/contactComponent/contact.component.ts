@@ -74,6 +74,8 @@ export class ContactComponent {
         reader.onload = () => (this.img004Url = reader.result as string);
         reader.readAsDataURL(this.img004File);
       }
+
+      this.fileInput.nativeElement.value = '';
     }
   }
 }
