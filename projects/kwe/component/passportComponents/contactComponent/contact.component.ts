@@ -51,7 +51,8 @@ export class ContactComponent {
     this.fileInput.nativeElement.click();
   }
 
-  clear() {
+  clear(index: number) {
+    if (index !== this.activeTab) return;
     if (this.activeTab === 0) {
       this.img001File = null;
       this.img001Url = this.AVATAR_REPO + '/camera.webp';

@@ -15,7 +15,7 @@
     <div class="contact-issue">
       <div class="contact-tabs">
         <div class="contact-tab">
-          <div class="contact-load-image" (click)="onTabOne()">
+          <div class="contact-load-image" (click)="onTabOne(0)">
             @if (activeTab !== 0) {
             <div class="contact-tab-shade"></div>
             }
@@ -30,7 +30,7 @@
         </div>
 
         <div class="contact-tab">
-          <div class="contact-load-image" (click)="onTabTwo()">
+          <div class="contact-load-image" (click)="onTabTwo(1)">
             @if (activeTab !== 1) {
             <div class="contact-tab-shade"></div>
             }
@@ -45,7 +45,7 @@
         </div>
 
         <div class="contact-tab">
-          <div class="contact-load-image" (click)="onTabThree()">
+          <div class="contact-load-image" (click)="onTabThree(2)">
             @if (activeTab !== 2) {
             <div class="contact-tab-shade"></div>
             }
@@ -60,7 +60,7 @@
         </div>
 
         <div class="contact-tab">
-          <div class="contact-load-image" (click)="onTabFour()">
+          <div class="contact-load-image" (click)="onTabFour(3)">
             @if (activeTab !== 3) {
             <div class="contact-tab-shade"></div>
             }
