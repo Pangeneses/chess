@@ -48,14 +48,14 @@
 
 .contact-tabs {
   flex: 0 0 2.0rem;
-  width: calc(18.0rem - 2.225rem);
+  width: calc(18.0rem - 2.0rem);
   display: flex;
   flex-direction: row;
-  gap: 0.4rem;
+  gap: 0.2rem;
 }
 
 .contact-tab {
-  flex: 0 0 3.7rem;
+  flex: 0 0 4.0rem;
   display: flex;
   flex-direction: row;
   gap: 0.1rem;
