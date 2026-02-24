@@ -92,6 +92,7 @@
 
 .contact-issue-screen {
   flex: 0 0 10rem;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -102,7 +103,6 @@
 .contact-issue-img {
   flex: 1;
   object-fit: contain;
-  min-height: 0;
   max-width: 100%;
   max-height: 100%;
 }
