@@ -98,6 +98,16 @@
   flex: 0.4;
 }
 
+.profile-users-first-name,
+.profile-users-last-name,
+.profile-city,
+.profile-region,
+.profile-post,
+.profile-phone,
+.profile-birth-date {
+  min-width: 0;
+}
+
 .profile-username,
 .profile-address-one,
 .profile-address-two,
