@@ -1,5 +1,9 @@
 const subdomainMiddleware = (req, res, next) => {
   const dbOrigin = req.headers['x-db-origin'];
+  
+  if (req.method === 'OPTIONS') {
+    return next();
+  }
 
   if (dbOrigin === 'reds') {
     req.dbName = 'reds';
