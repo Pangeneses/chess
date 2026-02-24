@@ -59,17 +59,25 @@
   display: flex;
   flex-direction: row;
   gap: 0.2rem;
-  border: 1px solid black;
-  border-radius: 0px 8px 0px 0px;
 }
 
-.contact-load-image,
 .contact-delete-image {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
+  border: 1px solid black;
+}
+
+.contact-delete-image {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+  border: 1px solid black;
+  border-radius: 0px 8px 0px 0px;
 }
 
 .contact-tab-img {
