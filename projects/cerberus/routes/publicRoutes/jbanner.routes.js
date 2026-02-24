@@ -4,7 +4,7 @@ const express = require('express');
 const router = express.Router();
 const path = require('path');
 
-const upload = require('../../middleware/multer.middleware');
+const { upload } = require('../../middleware/multer.middleware');
 const jbannerController = require('../../controllers/jbanner.controllers');
 
 /* Upload banner */
