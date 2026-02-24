@@ -15,13 +15,13 @@
     <div class="contact-issue">
       <div class="contact-tabs">
         <div class="contact-tab">
-          <div class="contact-load-image" (click)="onTabOne(0)">
+          <div class="contact-load-image" (click)="onTabOne()">
             @if (activeTab !== 0) {
             <div class="contact-tab-shade"></div>
             }
             <img class="contact-tab-img" src="/icons/image.svg" alt="Image" />
           </div>
-          <div class="contact-delete-image" (click)="clear()">
+          <div class="contact-delete-image" (click)="clear(0)">
             @if (activeTab !== 0) {
             <div class="contact-tab-shade"></div>
             }
@@ -30,13 +30,13 @@
         </div>
 
         <div class="contact-tab">
-          <div class="contact-load-image" (click)="onTabTwo(1)">
+          <div class="contact-load-image" (click)="onTabTwo()">
             @if (activeTab !== 1) {
             <div class="contact-tab-shade"></div>
             }
             <img class="contact-tab-img" src="/icons/image.svg" alt="Image" />
           </div>
-          <div class="contact-delete-image" (click)="clear()">
+          <div class="contact-delete-image" (click)="clear(1)">
             @if (activeTab !== 1) {
             <div class="contact-tab-shade"></div>
             }
@@ -45,13 +45,13 @@
         </div>
 
         <div class="contact-tab">
-          <div class="contact-load-image" (click)="onTabThree(2)">
+          <div class="contact-load-image" (click)="onTabThree()">
             @if (activeTab !== 2) {
             <div class="contact-tab-shade"></div>
             }
             <img class="contact-tab-img" src="/icons/image.svg" alt="Image" />
           </div>
-          <div class="contact-delete-image" (click)="clear()">
+          <div class="contact-delete-image" (click)="clear(2)">
             @if (activeTab !== 2) {
             <div class="contact-tab-shade"></div>
             }
@@ -60,13 +60,13 @@
         </div>
 
         <div class="contact-tab">
-          <div class="contact-load-image" (click)="onTabFour(3)">
+          <div class="contact-load-image" (click)="onTabFour()">
             @if (activeTab !== 3) {
             <div class="contact-tab-shade"></div>
             }
             <img class="contact-tab-img" src="/icons/image.svg" alt="Image" />
           </div>
-          <div class="contact-delete-image" (click)="clear()">
+          <div class="contact-delete-image" (click)="clear(3)">
             @if (activeTab !== 3) {
             <div class="contact-tab-shade"></div>
             }
