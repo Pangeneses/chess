@@ -63,16 +63,14 @@
 .profile-password,
 .profile-re-enter-password {
   flex: 0 0 1.4rem;
-  min-width: 0;
-  max-width: 100%;
+  width: 36rem;
 }
 
 .profile-users-name,
 .profile-local,
 .profile-sms {
   flex: 0 0 1.4rem;
-  min-width: 0;
-  max-width: 100%;
+  width: 36rem;
   display: flex;
   flex-direction: row;
   gap: 0.15rem;
