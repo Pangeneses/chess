@@ -103,9 +103,15 @@
 .contact-message-title {
   flex: 0 0 3.0rem;
   width: 100%;
+  font-size: 2.0rem;
   resize: none;
   border: none;
   outline: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: left;
+  padding: 0.35rem;
   background-color: whitesmoke;
 }
 
