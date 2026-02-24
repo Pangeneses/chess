@@ -51,6 +51,7 @@ textarea {
 
 .profile-avatar-img {
   flex: 1;
+  object-fit: contain;
   max-width: 100%;
   max-height: 100%;
 }
