@@ -63,14 +63,14 @@
 .profile-password,
 .profile-re-enter-password {
   flex: 0 0 1.4rem;
-  width: 100%;
+  max-width: 100%;
 }
 
 .profile-users-name,
 .profile-local,
 .profile-sms {
   flex: 0 0 1.4rem;
-  width: 100%;
+  max-width: 100%;
   display: flex;
   flex-direction: row;
   gap: 0.15rem;
@@ -78,24 +78,24 @@
 
 .profile-users-first-name,
 .profile-users-last-name {
-  flex: 0 0 50%;
+  flex: 0 0 calc(50% - 0.075rem);
 }
 
 .profile-city,
 .profile-region {
-  flex: 0 0 40%;
+  flex: 0 0 calc(40% - 0.10rem);
 }
 
 .profile-post {
-  flex: 0 0 20%;
+  flex: 0 0 calc(20% - 0.10rem);
 }
 
 .profile-phone {
-  flex: 0 0 60%;
+  flex: 0 0 calc(60% - 0.075rem);
 }
 
 .profile-birth-date {
-  flex: 0 0 40%;
+  flex: 0 0 calc(40% - 0.075rem);
 }
 
 
