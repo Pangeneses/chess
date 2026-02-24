@@ -52,6 +52,14 @@
   height: 7%;
   left: 10%;
   width: 80%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.3rem;
+}
+
+.login-invalid-img {
+  flex: 1;
+  max-width: 100%;
 }
 
 .login-invalid p {
