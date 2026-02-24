@@ -4,7 +4,7 @@ import nodemailer from 'nodemailer';
 const router = express.Router();
 
 router.post(
-  '/admin/send',
+  '/send',
   upload.fields([
     { name: 'img001', maxCount: 1 },
     { name: 'img002', maxCount: 1 },
