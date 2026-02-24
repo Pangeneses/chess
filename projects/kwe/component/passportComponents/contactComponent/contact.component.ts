@@ -57,6 +57,13 @@ export class ContactComponent {
     if (input.files && input.files.length > 0) {
       const reader = new FileReader();
 
+      const file = input.files[0];
+
+      if (!file.type.match(/image\/(jpeg|png|webp)/)) {
+        alert('Invalid file type');
+        return;
+      }
+
       if (this.activeTab === 0) {
         this.img001File = input.files[0];
         reader.onload = () => (this.img001Url = reader.result as string);

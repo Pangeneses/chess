@@ -188,6 +188,13 @@ export class ProfileComponent implements OnInit, AfterViewInit {
     const input = event.target as HTMLInputElement;
 
     if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+
+      if (!file.type.match(/image\/(jpeg|png|webp)/)) {
+        alert('Invalid file type');
+        return;
+      }
+      
       this.avatarFile = input.files[0];
 
       const reader = new FileReader();
