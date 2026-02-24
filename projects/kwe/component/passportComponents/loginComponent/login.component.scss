@@ -53,6 +53,7 @@
   width: 100%;
   display: flex;
   flex-direction: row;
+  align-items: center;
   justify-content: center;
   gap: 0.3rem;
 }
@@ -63,7 +64,7 @@
 }
 
 .login-invalid p {
-  flex: 1;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
