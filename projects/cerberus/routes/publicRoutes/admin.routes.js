@@ -48,7 +48,7 @@ router.post(
       // Send the email
       await transporter.sendMail({
         from: '"Contact Form" <no-reply@pangeneses.com>',
-        to: 'admin@pangeneses.com',
+        to: 'entangledlogic@outlook.com',
         subject: `Contact Form: ${title}`,
         text: message,
         attachments,
