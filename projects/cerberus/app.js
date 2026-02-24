@@ -48,8 +48,6 @@ app.use(cors({
   optionsSuccessStatus: 204 
 }));
 
-app.options('/*', cors());
-
 const publicDir = path.join(__dirname, './public');
 if (!fs.existsSync(publicDir)) {
   fs.mkdirSync(publicDir, { recursive: true });
