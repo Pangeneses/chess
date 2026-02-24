@@ -51,6 +51,22 @@ export class ContactComponent {
     this.fileInput.nativeElement.click();
   }
 
+  clear() {
+    if (this.activeTab === 0) {
+      this.img001File = null;
+      this.img001Url = this.AVATAR_REPO + '/camera.webp';
+    } else if (this.activeTab === 1) {
+      this.img002File = null;
+      this.img002Url = this.AVATAR_REPO + '/camera.webp';
+    } else if (this.activeTab === 2) {
+      this.img003File = null;
+      this.img003Url = this.AVATAR_REPO + '/camera.webp';
+    } else if (this.activeTab === 3) {
+      this.img004File = null;
+      this.img004Url = this.AVATAR_REPO + '/camera.webp';
+    }
+  }
+
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
 
