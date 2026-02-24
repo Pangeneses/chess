@@ -51,7 +51,7 @@ const storage = multer.diskStorage({
     const ext = path.extname(file.originalname).toLowerCase();
     const filename = `${uuidv4()}${ext}`;
     cb(null, filename);
-  }
+  },
 });
 
 /* Allowed types */
@@ -60,7 +60,12 @@ const ALLOWED_VIDEO = new Set(['.mp4', '.webm', '.mov', '.mkv']);
 const ALLOWED_AUDIO = new Set(['.mp3', '.wav', '.ogg']);
 
 const ALLOWED_MIME_IMAGE = new Set(['image/jpeg', 'image/png', 'image/webp']);
-const ALLOWED_MIME_VIDEO = new Set(['video/mp4', 'video/webm', 'video/quicktime', 'video/x-matroska']);
+const ALLOWED_MIME_VIDEO = new Set([
+  'video/mp4',
+  'video/webm',
+  'video/quicktime',
+  'video/x-matroska',
+]);
 const ALLOWED_MIME_AUDIO = new Set(['audio/mpeg', 'audio/wav', 'audio/ogg']);
 
 /* File filter with meaningful failure logs */
@@ -97,4 +102,14 @@ const upload = multer({
   },
 });
 
-module.exports = upload;
+const uploadMemory = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB per file
+  },
+});
+
+module.exports = {
+  upload,
+  uploadMemory
+};

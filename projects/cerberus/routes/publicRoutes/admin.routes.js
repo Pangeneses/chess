@@ -1,11 +1,13 @@
-import express from 'express';
-import nodemailer from 'nodemailer';
+const express = require('express');
+const nodemailer = require('nodemailer');
 
 const router = express.Router();
 
+const { uploadMemory } = require('../../middleware/multer.middleware');
+
 router.post(
   '/send',
-  upload.fields([
+  uploadMemory.fields([
     { name: 'img001', maxCount: 1 },
     { name: 'img002', maxCount: 1 },
     { name: 'img003', maxCount: 1 },
@@ -62,4 +64,4 @@ router.post(
   }
 );
 
-export default router;
+module.exports = router;
