@@ -64,8 +64,6 @@
 .profile-re-enter-password {
   flex: 0 0 1.4rem;
   width: 100%;
-  resize: none;
-  background-color: whitesmoke;
 }
 
 .profile-users-name,
@@ -81,26 +79,43 @@
 .profile-users-first-name,
 .profile-users-last-name {
   flex: 0 0 50%;
-  background-color: whitesmoke;
 }
 
 .profile-city,
 .profile-region {
   flex: 0 0 40%;
-  background-color: whitesmoke;
 }
 
 .profile-post {
   flex: 0 0 20%;
-  background-color: whitesmoke;
 }
 
 .profile-phone {
   flex: 0 0 60%;
-  background-color: whitesmoke;
 }
 
 .profile-birth-date {
   flex: 0 0 40%;
+}
+
+
+.profile-username,
+.profile-address-one,
+.profile-address-two,
+.profile-country,
+.profile-email,
+.profile-password,
+.profile-re-enter-password,
+.profile-users-first-name,
+.profile-users-last-name,
+.profile-city,
+.profile-region,
+.profile-post,
+.profile-phone,
+.profile-birth-date {
+  resize: none;
+  border: none;
+  outline: none;
+  padding: 0.35rem;
   background-color: whitesmoke;
 }
