@@ -44,21 +44,11 @@
   text-align: justify;
 }
 
-.contact-issue-screen {
+.contact-issue {
   flex: 0 0 calc(18.0rem - 0.225rem);
   height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: black;
-}
-
-.contact-issue-img {
-  flex: 1;
-  object-fit: contain;
-  max-width: 100%;
-  max-height: 100%;
 }
 
 .contact-tabs {
@@ -98,6 +88,21 @@
 .contact-tab-img {
   flex: 1;
   max-width: 75%;
+}
+
+.contact-issue-screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+}
+
+.contact-issue-img {
+  flex: 1;
+  object-fit: contain;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .contact-issue-img {
