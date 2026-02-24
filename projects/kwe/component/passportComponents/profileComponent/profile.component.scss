@@ -78,24 +78,24 @@
 
 .profile-users-first-name,
 .profile-users-last-name {
-  flex: 0 0 calc(18.0rem - 0.25rem);
+  flex: 1;
 }
 
 .profile-city,
 .profile-region {
-  flex: 0 0 calc(14.0rem - 0.20rem);
+  flex: 0.4;
 }
 
 .profile-post {
-  flex: 0 0 calc(8.0rem - 0.20rem);
+  flex: 0.2;
 }
 
 .profile-phone {
-  flex: 0 0 calc(24.0rem - 0.225rem);
+  flex: 0.6;
 }
 
 .profile-birth-date {
-  flex: 0 0 calc(12.0rem - 0.225rem);
+  flex: 0.4;
 }
 
 .profile-username,
