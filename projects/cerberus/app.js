@@ -42,9 +42,13 @@ app.use(cors({
     'https://www.houseofreddragon.com',
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: [ 'Content-Type', 'Authorization', 'X-Requested-With', 'x-db-origin' ],
-  credentials: true, 
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'x-db-origin'],
+  credentials: true,
+  preflightContinue: false, 
+  optionsSuccessStatus: 204 
 }));
+
+app.options('*', cors());
 
 const publicDir = path.join(__dirname, './public');
 if (!fs.existsSync(publicDir)) {
