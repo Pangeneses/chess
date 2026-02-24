@@ -1,0 +1,65 @@
+import express from 'express';
+import nodemailer from 'nodemailer';
+
+const router = express.Router();
+
+router.post(
+  '/admin/send',
+  upload.fields([
+    { name: 'img001', maxCount: 1 },
+    { name: 'img002', maxCount: 1 },
+    { name: 'img003', maxCount: 1 },
+    { name: 'img004', maxCount: 1 },
+  ]),
+  async (req, res) => {
+    try {
+      const { title, message } = req.body;
+
+      // Build attachments array
+      const attachments = [];
+
+      const addAttachment = (fieldName) => {
+        const file = req.files?.[fieldName]?.[0];
+        if (file) {
+          attachments.push({
+            filename: file.originalname,
+            content: file.buffer,
+            contentType: file.mimetype,
+          });
+        }
+      };
+
+      addAttachment('img001');
+      addAttachment('img002');
+      addAttachment('img003');
+      addAttachment('img004');
+
+      // Configure your mail transport
+      const transporter = nodemailer.createTransport({
+        host: 'smtp.yourserver.com',
+        port: 587,
+        secure: false,
+        auth: {
+          user: process.env.SMTP_USER,
+          pass: process.env.SMTP_PASS,
+        },
+      });
+
+      // Send the email
+      await transporter.sendMail({
+        from: '"Contact Form" <no-reply@pangeneses.com>',
+        to: 'admin@pangeneses.com',
+        subject: `Contact Form: ${title}`,
+        text: message,
+        attachments,
+      });
+
+      res.json({ success: true });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ success: false, error: 'Email failed' });
+    }
+  }
+);
+
+export default router;
