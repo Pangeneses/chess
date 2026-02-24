@@ -24,9 +24,8 @@
   position: relative;
   top: 20%;
   height: 34.0rem;
-  left: 0;
   width: 100%;
-  padding: 0.2rem;
+  padding: 0.15rem;
   z-index: 999;
 }
 
@@ -50,10 +49,6 @@
   background-color: whitesmoke;
   border: 0.15em solid #544380;
   border-radius: 1em 0 0 1rem;
-}
-
-.passport-nav-tab img {
-  width: 90%;
 }
 
 .passport-content {
@@ -91,10 +86,6 @@
   border-radius: 0 1.0rem 1.0rem 0;
 }
 
-.passport-tab img {
-  width: 90%;
-}
-
 .passport-close {
   position: absolute;
   bottom: 0.15rem;
@@ -109,6 +100,7 @@
   border-radius: 0 1.0rem 1.0rem 0;
 }
 
-.passport-close img {
-  width: 90%;
+.passport-tab-img {
+  flex: 1;
+  max-width: 75%;
 }
