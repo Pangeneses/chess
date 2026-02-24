@@ -69,8 +69,10 @@
 .contact-tab-shade {
   flex: none;
   position: absolute;
+  inset: 0;
   height: 100%;
   width: 100%;
+  pointer-events: none;
   background-color: black;
   opacity: 0.5;
 }
@@ -80,6 +82,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   background-color: whitesmoke;
   border: 1px solid black;
 }
@@ -89,6 +92,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   background-color: whitesmoke;
   border: 1px solid black;
   border-radius: 0px 8px 0px 0px;
