@@ -47,8 +47,8 @@
 }
 
 .contact-tabs {
-  flex: 0 0 3.0rem;
-  width: 100%;
+  flex: 0 0 2.0rem;
+  width: calc(18.0rem - 0.225rem);
   display: flex;
   flex-direction: row;
   gap: 0.4rem;
