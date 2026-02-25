@@ -2,6 +2,7 @@ const multer = require('multer');
 const { v4: uuidv4 } = require('uuid');
 const path = require('path');
 const fs = require('fs');
+const { v4: uuidv4 } = require('uuid');
 
 const PUBLIC_BASE = path.join(__dirname, '../public');
 
@@ -47,10 +48,10 @@ const storage = multer.diskStorage({
     cb(null, getDestination(mediaType));
   },
 
-  filename: (_req, file, cb) => {
+  filename: (req, file, cb) => {
+    const id = uuidv4();
     const ext = path.extname(file.originalname).toLowerCase();
-    const filename = `${uuidv4()}${ext}`;
-    cb(null, filename);
+    cb(null, `${id}${ext}`);
   },
 });
 
@@ -111,5 +112,5 @@ const uploadMemory = multer({
 
 module.exports = {
   upload,
-  uploadMemory
+  uploadMemory,
 };
