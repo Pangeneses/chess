@@ -4,7 +4,7 @@ const getUserModel = require('../models/user.model');
 const getArtistModel = require('../models/artist.model');
 
 const AVATAR_REGEX =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i;
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i;
 
 /* =========================================================
    CREATE ARTIST (UPSERT STYLE)

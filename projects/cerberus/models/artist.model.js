@@ -36,7 +36,7 @@ const ArtistSchema = new Schema({
     trim: true,
     validate: {
       validator: function (v) {
-        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i.test(v);
+        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i.test(v);
       },
       message: props => `ABanner must be a UUID with .png, .webp or .jpg extension.`
     },

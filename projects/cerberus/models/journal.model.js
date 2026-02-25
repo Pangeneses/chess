@@ -25,7 +25,7 @@ const JournalDescSchema = new Schema({
     trim: true,
     validate: {
       validator: function (v) {
-        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i.test(v);
+        return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i.test(v);
       },
       message: props => `Journal banner must be a UUID with .png, .webp or .jpg extension.`
     },

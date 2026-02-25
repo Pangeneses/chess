@@ -28,7 +28,7 @@ const AlbumSchema = new Schema({
     trim: true,
     validate: {
       validator: v =>
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png)$/i.test(v),
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i.test(v),
       message: () =>
         `AlbumCover must be a UUID with .webp, .jpg, or .png extension.`,
     },
