@@ -51,7 +51,7 @@ export class ShowcaseComponent implements OnInit {
       this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
         next: (artist) => {
           if (!artist) {
-            console.log('No artist exists yet for this user.');
+            this.initializeArtist();
             return;
           }
 
@@ -103,6 +103,32 @@ export class ShowcaseComponent implements OnInit {
       reader.onload = () => (this.abannerURL = reader.result as string);
       reader.readAsDataURL(this.abannerFile);
     }
+  }
+
+  initializeArtist() {
+    if (!this.CurrentUser?.ID) {
+      alert('Cannot submit artist: missing user ID.');
+      return;
+    }
+
+    const artistData: ArtistExtended = {
+      UserID: this.CurrentUser.ID,
+      Name: this.artistName,
+      ABanner: this.abannerURL,
+      About: this.artistAbout,
+      Location: this.artistLocation,
+      ArtistID: this.CurrentArtist!.ArtistID,
+    };
+
+    this.artistService.updateArtist(artistData, this.abannerFile).subscribe({
+      next: () => {
+        alert('Artist uploaded!');
+        this.router.navigate(['/artists']);
+      },
+      error: () => {
+        alert('Upload failed: Unknown error');
+      },
+    });
   }
 
   submitArtist(): void {

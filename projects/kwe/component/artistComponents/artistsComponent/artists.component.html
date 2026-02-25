@@ -5,18 +5,16 @@
 
   <div class="artists-list-card">
     @if (platform == 'admin' || platform == 'baphomet') {
-      <div class="artists-list-new" [routerLink]="['/showcase']" routerLinkActive="active">
+      <div class="artists-artist" [routerLink]="['/showcase']" routerLinkActive="active">
         <img src="/icons/stars.svg" alt="New Artist" />
       </div>
     } @else {
-      <div class="artists-list-new"></div>
+      <div class="artists-artist"></div>
     }
 
     <div class="artists-listed">
       @for (artist of artistChunk; track artistTrackFN($index, artist)) {
-
         <div class="artists-artist-card" (click)="readArtist(artist.ArtistID)">
-
           <div class="artist-content">
             <div class="artist-name">{{ artist.Name }}</div>
 
@@ -27,10 +25,7 @@
 
           <div class="artist-image">
             @if (artist.ABanner) {
-              <img
-                src="{{ AVATAR_REPO }}/{{ CurrentUser?.Avatar }}"
-                alt="Artist Image"
-              />
+              <img src="{{ AVATAR_REPO }}/{{ CurrentUser?.Avatar }}" alt="Artist Image" />
             }
             @if (!artist.ABanner) {
               <img
