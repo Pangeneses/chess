@@ -32,9 +32,31 @@ export class ContactComponent {
     if (this.img004File) form.append('img004', this.img004File);
 
     this.http.post(`${this.ADMIN_API}/send`, form).subscribe({
-      next: () => alert('Message sent'),
+      next: () => {
+        this.resetMessage();
+        alert('Message sent');
+      },
       error: () => alert('Failed to send'),
     });
+  }
+
+  resetMessage() {
+    this.title = '';
+    this.message = '';
+
+    this.activeTab = 0;
+
+    this.img001File = null;
+    this.img001Url = this.AVATAR_REPO + '/camera.webp';
+
+    this.img002File = null;
+    this.img002Url = this.AVATAR_REPO + '/camera.webp';
+
+    this.img003File = null;
+    this.img003Url = this.AVATAR_REPO + '/camera.webp';
+
+    this.img004File = null;
+    this.img004Url = this.AVATAR_REPO + '/camera.webp';
   }
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;

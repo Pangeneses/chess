@@ -43,7 +43,7 @@ export class UserService {
       UserBio: [
         '',
         {
-          validators: [Validators.pattern(/^$|^[a-zA-Z0-9 .,!?'"()&%:;_\-\n\r]+$/)],
+          validators: [Validators.pattern(/^$|^[a-zA-Z0-9 .,!?'"()&%:;|_\-\n\r]+$/)],
           updateOn: 'blur',
         },
       ],

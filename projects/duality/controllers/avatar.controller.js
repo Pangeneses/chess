@@ -9,7 +9,6 @@ if (!AVATAR_URI) {
 
 /* =========================================================
    UPLOAD IMAGE
-   (Route already saved file; this just responds)
    ========================================================= */
 exports.uploadAvatar = async (req, reply) => {
   if (!req.file) {

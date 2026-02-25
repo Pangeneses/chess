@@ -8,7 +8,7 @@ const UserSchema = new mongoose.Schema({
 
   UserBio: {
     type: String,
-    match: /^[a-zA-Z0-9 .,!?'"()&%:;_\-\n\r]+$/,
+    match: /^$|^[a-zA-Z0-9 .,!?'"()&%:;|_\-\n\r]+$/,
   },
 
   Username: {

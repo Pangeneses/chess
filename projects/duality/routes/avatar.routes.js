@@ -35,7 +35,7 @@ async function avatarRoutes(fastify, opts) {
     return { message: 'Avatar API ready' };
   });
 
-  fastify.post('/upload', {
+  fastify.post('/', {
     preHandler: upload.single('avatar')
   }, avatarController.uploadAvatar);
   
