@@ -27,7 +27,7 @@ export class JournalBannerService {
 
   deleteImageFileFromServer(filename: string) {
 
-    return this.http.delete(`${this.BANNER_REPO}${filename}`);
+    return this.http.delete(`${this.BANNER_REPO}/${filename}`);
 
   }
 
