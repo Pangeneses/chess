@@ -31,7 +31,7 @@ export class AvatarService {
 
     console.log(filename);
 
-    return this.http.delete(`${this.endpoints.auth.data}${filename}`);
+    return this.http.delete(`${this.endpoints.auth.data}/${filename}`);
 
   }
 
