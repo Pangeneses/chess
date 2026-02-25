@@ -1,66 +1,47 @@
-const avatarController = require('../controllers/avatar.controller');
-const multer = require('fastify-multer');
+const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+const { pipeline } = require('stream');
+const { promisify } = require('util');
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, process.env.AVATAR_URI || path.join(__dirname, '../avatar'));
-  },
-  filename: (req, file, cb) => {
-    const id = uuidv4();
-    console.log(id);
-    const ext = path.extname(file.originalname).toLowerCase();
-    console.log(ext);
-    cb(null, `${id}${ext}`);
-    console.log('001');
-  },
-});
-
-const upload = multer({
-  storage: storage,
-  limits: {
-    fileSize: 5 * 1024 * 1024, // 5MB limit
-  },
-  fileFilter: (req, file, cb) => {
-    const allowedTypes = /jpeg|jpg|png|gif|webp/;
-    const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
-    const mimetype = allowedTypes.test(file.mimetype);
-
-    if (mimetype && extname) {
-      return cb(null, true);
-    }
-    cb(new Error('Only image files are allowed'));
-  },
-});
+const pump = promisify(pipeline);
 
 async function avatarRoutes(fastify, opts) {
-  // 🔍 1. Log the incoming request headers
-  fastify.addHook('onRequest', (req, reply, done) => {
-    console.log('>>> onRequest CONTENT-TYPE:', req.headers['content-type']);
-    done();
-  });
 
-  // 🔍 2. Log when preHandler starts (before Multer runs)
-  fastify.addHook('preHandler', (req, reply, done) => {
-    console.log('>>> preHandler reached for', req.method, req.url);
-    done();
-  });
-
-  fastify.register(require('fastify-multer').contentParser);
+  fastify.register(require('@fastify/multipart'));
 
   fastify.get('/', async () => {
     return { message: 'Avatar API ready' };
   });
 
-  fastify.post(
-    '/',
-    {
-      preHandler: upload.single('avatar'),
-    },
-    avatarController.uploadAvatar,
-  );
+  fastify.post('/', async function (req, reply) {
+    const data = await req.file(); // uploaded file stream
 
-  fastify.delete('/:filename', avatarController.deleteAvatar);
+    if (!data) {
+      return reply.code(400).send({ error: 'No file uploaded' });
+    }
+
+    const id = crypto.randomUUID();
+    const ext = path.extname(data.filename).toLowerCase();
+    const filename = `${id}${ext}`;
+
+    const filepath = path.join(process.env.AVATAR_URI, filename);
+
+    await pump(data.file, fs.createWriteStream(filepath));
+
+    return reply.send({ filename });
+  });
+
+  fastify.delete('/:filename', async (req, reply) => {
+    const filePath = path.join(process.env.AVATAR_URI, req.params.filename);
+
+    try {
+      await fs.promises.unlink(filePath);
+      return reply.send({ success: true });
+    } catch (err) {
+      return reply.code(404).send({ error: 'File not found' });
+    }
+  });
 }
 
 module.exports = avatarRoutes;
