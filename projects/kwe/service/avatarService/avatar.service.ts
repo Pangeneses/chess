@@ -21,6 +21,8 @@ export class AvatarService {
 
     formData.append('avatar', imageFile);
 
+    console.log(formData);
+
     return this.http.post(`${this.endpoints.auth.data}`, formData);
 
   }
