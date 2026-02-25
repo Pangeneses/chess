@@ -2,7 +2,6 @@ require('dotenv').config();
 
 const Fastify = require('fastify');
 const fastifyCors = require('@fastify/cors');
-const multipart = require('@fastify/multipart');
 const fastifyStatic = require('@fastify/static');
 
 const path = require('path');
