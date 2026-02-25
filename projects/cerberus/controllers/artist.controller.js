@@ -85,39 +85,6 @@ const newArtist = async (req, res) => {
 /* =========================================================
    GET SINGLE ARTIST
    ========================================================= */
-const getArtist = async (req, res) => {
-  const { UserID } = req.query;
-
-  if (!UserID || !mongoose.Types.ObjectId.isValid(UserID)) {
-    return res.status(400).json({ error: 'Valid UserID is required.' });
-  }
-
-  try {
-    const ArtistModel = getArtistModel(req.dbName);
-
-    const artist = await ArtistModel.findOne({
-      UserID: new mongoose.Types.ObjectId(UserID),
-    }).lean();
-
-    if (!artist) {
-      return res.status(200).json({
-        Artist: null,
-        message: 'Artist does not exist yet.',
-      });
-    }
-
-    return res.status(200).json({
-      Artist: {
-        ...artist,
-        ArtistID: artist._id.toString(),
-      },
-    });
-  } catch (err) {
-    console.error('Fetch artist failed:', err);
-    return res.status(500).json({ error: 'Failed to fetch artist' });
-  }
-};
-
 const getArtistByUserID = async (req, res) => {
   const { uid } = req.params;
 
@@ -130,7 +97,10 @@ const getArtistByUserID = async (req, res) => {
     const artist = await ArtistModel.findOne({ UserID: uid });
 
     if (!artist) {
-      return res.status(404).json({ error: 'Artist not found' });
+      return res.status(200).json({
+        Artist: null,
+        message: 'Artist does not exist yet.',
+      });
     }
 
     console.log(artist);

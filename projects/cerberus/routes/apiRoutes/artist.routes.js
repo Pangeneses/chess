@@ -10,9 +10,6 @@ router.post('/', artistController.newArtist);
 // Get a paginated chunk of artist
 router.get('/chunk', artistController.getArtistChunk);
 
-// Get a single artist by ID
-router.get('/:id', artistController.getArtist);
-
 // Get a single artist by User ID
 router.get('/user/:uid', artistController.getArtistByUserID);
 
