@@ -19,7 +19,7 @@ export class AvatarService {
 
     const formData = new FormData();
 
-    formData.append('file', imageFile);
+    formData.append('avatar', imageFile);
 
     return this.http.post(`${this.endpoints.auth.data}`, formData);
 
