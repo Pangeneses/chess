@@ -23,7 +23,7 @@ initializeSFUSignaling(server);
 app.use(express.json({ limit: '100000mb' }));
 app.use(express.urlencoded({ limit: '100000mb', extended: true }));
 
-app.use(cors({
+app.use('/api/v1', cors({
   origin: [
     'http://localhost:6001',
     'http://localhost:6002',
