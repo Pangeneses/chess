@@ -166,7 +166,6 @@ export class UserService {
           payload.Avatar = uploadedFilename;
 
           return this.http.post<any>(`${this.endpoints.auth.baseV1}/users`, payload).pipe(
-            // If user creation fails, delete the uploaded avatar
             catchError((err) => {
               this.avatarService.deleteImageFileFromServer(uploadedFilename).subscribe();
               throw err;
