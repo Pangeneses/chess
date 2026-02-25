@@ -36,24 +36,18 @@ router.post(
       addAttachment('img003');
       addAttachment('img004');
 
-      // Configure your mail transport
       const transporter = nodemailer.createTransport({
-        host: 'smtp-mail.outlook.com',
-        port: 587,
-        secure: false, // true for 465, false for other ports
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
+        host: 'localhost',
+        port: 25,
+        secure: false,
         tls: {
-          ciphers: 'SSLv3',
+          rejectUnauthorized: false,
         },
       });
 
-      // Send the email
       await transporter.sendMail({
         from: '"Contact Form" <no-reply@pangeneses.com>',
-        to: 'entangledlogic@outlook.com',
+        to: 'admin@pangeneses.com',
         subject: `Contact Form: ${title}`,
         text: message,
         attachments,
