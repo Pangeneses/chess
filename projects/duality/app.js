@@ -15,12 +15,6 @@ const app = Fastify({
   bodyLimit: 1_000_000
 });
 
-app.register(multipart, { 
-  limits: { 
-    fileSize: 10 * 1024 * 1024 
-  } 
-});
-
 app.register(fastifyCors, {
   origin: (origin, cb) => {
     const allowedOrigins = [
