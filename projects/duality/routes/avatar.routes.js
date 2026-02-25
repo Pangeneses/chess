@@ -2,15 +2,15 @@ const avatarController = require('../controllers/avatar.controller');
 const multer = require('fastify-multer');
 const path = require('path');
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, process.env.AVATAR_URI || path.join(__dirname, '../avatar'));
-  },
-  filename: (req, file, cb) => {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-    cb(null, 'avatar-' + uniqueSuffix + path.extname(file.originalname));
-  }
-});
+const storage = multer.diskStorage({ 
+  destination: (req, file, cb) => { 
+    cb(null, process.env.AVATAR_URI || path.join(__dirname, '../avatar')); }, 
+    filename: (req, file, cb) => { 
+      const id = uuidv4(); 
+      const ext = path.extname(file.originalname).toLowerCase(); 
+      cb(null, `${id}${ext}`); 
+    } 
+  });
 
 const upload = multer({
   storage: storage,

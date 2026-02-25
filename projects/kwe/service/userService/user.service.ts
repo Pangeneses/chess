@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, switchMap } from 'rxjs';
+import { BehaviorSubject, Observable, switchMap, catchError } from 'rxjs';
 import {
   FormBuilder,
   FormGroup,
@@ -164,7 +164,14 @@ export class UserService {
         switchMap((res: any) => {
           const uploadedFilename = res.file.filename;
           payload.Avatar = uploadedFilename;
-          return this.http.post<any>(`${this.endpoints.auth.baseV1}/users`, payload);
+
+          return this.http.post<any>(`${this.endpoints.auth.baseV1}/users`, payload).pipe(
+            // If user creation fails, delete the uploaded avatar
+            catchError((err) => {
+              this.avatarService.deleteImageFileFromServer(uploadedFilename).subscribe();
+              throw err;
+            }),
+          );
         }),
       );
     }
