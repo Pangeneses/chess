@@ -162,7 +162,7 @@ export class UserService {
 
       return this.avatarService.sendImageFileToServer(avatarFile).pipe(
         switchMap((res: any) => {
-          const uploadedFilename = res.file.filename;
+          const uploadedFilename = res.filename;
           payload.Avatar = uploadedFilename;
 
           console.log(payload);
@@ -206,7 +206,7 @@ export class UserService {
 
       return this.avatarService.sendImageFileToServer(avatarFile).pipe(
         switchMap((res: any) => {
-          const uploadedFilename = res.file.filename;
+          const uploadedFilename = res.filename;
           const { ID, Role, CreatedDate, UpdatedDate, token, ...payload } = {
             ...user,
             Avatar: uploadedFilename,
