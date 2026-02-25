@@ -29,6 +29,8 @@ export class AvatarService {
 
   deleteImageFileFromServer(filename: string) {
 
+    console.log(filename);
+
     return this.http.delete(`${this.endpoints.auth.data}${filename}`);
 
   }

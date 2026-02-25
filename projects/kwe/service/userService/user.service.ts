@@ -162,6 +162,7 @@ export class UserService {
 
       return this.avatarService.sendImageFileToServer(avatarFile).pipe(
         switchMap((res: any) => {
+          console.log(res.file.filename);
           const uploadedFilename = res.file.filename;
           payload.Avatar = uploadedFilename;
 

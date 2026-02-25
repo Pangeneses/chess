@@ -1,45 +1,60 @@
-const multer = require('multer');
-const { v4: uuidv4 } = require('uuid');
-const path = require('path');
 const fs = require('fs');
-const { v4: uuidv4 } = require('uuid');
+const path = require('path');
+const crypto = require('crypto');
+const multer = require('multer');
 
 const PUBLIC_BASE = path.join(__dirname, '../public');
 
 /* Ensure directories exist */
-const ensureDirectories = () => {
-  const dirs = ['abanner', 'jbanner', 'video', 'stream', 'track', 'cover', 'other'];
-  dirs.forEach((dir) => {
-    const dirPath = path.join(PUBLIC_BASE, dir);
-    if (!fs.existsSync(dirPath)) {
-      fs.mkdirSync(dirPath, { recursive: true });
-    }
-  });
-};
-ensureDirectories();
+const DIRS = ['abanner', 'jbanner', 'video', 'stream', 'track', 'cover', 'other'];
+DIRS.forEach(dir => {
+  const dirPath = path.join(PUBLIC_BASE, dir);
+  if (!fs.existsSync(dirPath)) fs.mkdirSync(dirPath, { recursive: true });
+});
 
 /* Resolve destination folder */
 const getDestination = (mediaType) => {
-  const destinations = {
-    abanner: path.join(PUBLIC_BASE, 'abanner'),
-    jbanner: path.join(PUBLIC_BASE, 'jbanner'),
-    video: path.join(PUBLIC_BASE, 'video'),
-    stream: path.join(PUBLIC_BASE, 'stream'),
-    track: path.join(PUBLIC_BASE, 'track'),
-    cover: path.join(PUBLIC_BASE, 'cover'),
-    other: path.join(PUBLIC_BASE, 'other'),
+  const map = {
+    abanner: 'abanner',
+    jbanner: 'jbanner',
+    video: 'video',
+    stream: 'stream',
+    track: 'track',
+    cover: 'cover',
+    other: 'other',
   };
-  return destinations[mediaType] || destinations.other;
+  return path.join(PUBLIC_BASE, map[mediaType] || 'other');
 };
 
-/* Storage */
+/* Allowed types */
+const ALLOWED_EXT = {
+  image: new Set(['.jpg', '.jpeg', '.webp', '.png']),
+  video: new Set(['.mp4', '.webm', '.mov', '.mkv']),
+  audio: new Set(['.mp3', '.wav', '.ogg']),
+};
+
+const ALLOWED_MIME = {
+  image: new Set(['image/jpeg', 'image/png', 'image/webp']),
+  video: new Set(['video/mp4', 'video/webm', 'video/quicktime', 'video/x-matroska']),
+  audio: new Set(['audio/mpeg', 'audio/wav', 'audio/ogg']),
+};
+
+/* Validate file type */
+function validateFile(ext, mime) {
+  if (ALLOWED_EXT.image.has(ext) && ALLOWED_MIME.image.has(mime)) return true;
+  if (ALLOWED_EXT.video.has(ext) && ALLOWED_MIME.video.has(mime)) return true;
+  if (ALLOWED_EXT.audio.has(ext) && ALLOWED_MIME.audio.has(mime)) return true;
+  return false;
+}
+
+/* Multer storage */
 const storage = multer.diskStorage({
-  destination: (req, _file, cb) => {
+  destination: (req, file, cb) => {
     let mediaType = 'other';
 
     if (req.originalUrl.includes('/public/abanner')) mediaType = 'abanner';
-    else if (req.originalUrl.includes('/public/video')) mediaType = 'video';
     else if (req.originalUrl.includes('/public/jbanner')) mediaType = 'jbanner';
+    else if (req.originalUrl.includes('/public/video')) mediaType = 'video';
     else if (req.originalUrl.includes('/public/stream')) mediaType = 'stream';
     else if (req.originalUrl.includes('/public/track')) mediaType = 'track';
     else if (req.originalUrl.includes('/public/cover')) mediaType = 'cover';
@@ -49,40 +64,21 @@ const storage = multer.diskStorage({
   },
 
   filename: (req, file, cb) => {
-    const id = uuidv4();
+    const id = crypto.randomUUID();
     const ext = path.extname(file.originalname).toLowerCase();
     cb(null, `${id}${ext}`);
   },
 });
 
-/* Allowed types */
-const ALLOWED_IMAGE = new Set(['.jpg', '.jpeg', '.webp', '.png']);
-const ALLOWED_VIDEO = new Set(['.mp4', '.webm', '.mov', '.mkv']);
-const ALLOWED_AUDIO = new Set(['.mp3', '.wav', '.ogg']);
-
-const ALLOWED_MIME_IMAGE = new Set(['image/jpeg', 'image/png', 'image/webp']);
-const ALLOWED_MIME_VIDEO = new Set([
-  'video/mp4',
-  'video/webm',
-  'video/quicktime',
-  'video/x-matroska',
-]);
-const ALLOWED_MIME_AUDIO = new Set(['audio/mpeg', 'audio/wav', 'audio/ogg']);
-
-/* File filter with meaningful failure logs */
+/* File filter */
 const fileFilter = (req, file, cb) => {
   const ext = path.extname(file.originalname).toLowerCase();
   const mime = file.mimetype;
 
-  const isImage = ALLOWED_IMAGE.has(ext) && ALLOWED_MIME_IMAGE.has(mime);
-  const isVideo = ALLOWED_VIDEO.has(ext) && ALLOWED_MIME_VIDEO.has(mime);
-  const isAudio = ALLOWED_AUDIO.has(ext) && ALLOWED_MIME_AUDIO.has(mime);
-
-  if (isImage || isVideo || isAudio) {
+  if (validateFile(ext, mime)) {
     return cb(null, true);
   }
 
-  // 🔥 High‑signal failure log
   console.error('\n=== MULTER FILE REJECTED ===');
   console.error('Original name:', file.originalname);
   console.error('Extension:', ext);
@@ -94,19 +90,19 @@ const fileFilter = (req, file, cb) => {
   cb(new Error(`Invalid file type: ${ext} / ${mime}`));
 };
 
-/* Multer instance */
+/* Multer instances */
 const upload = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 10 * 1024 * 1024 * 1024, // 5GB
+    fileSize: 10 * 1024 * 1024 * 1024, // 10GB
   },
 });
 
 const uploadMemory = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 10 * 1024 * 1024, // 10MB per file
+    fileSize: 10 * 1024 * 1024, // 10MB
   },
 });
 
