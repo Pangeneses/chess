@@ -90,13 +90,13 @@ const userSchema = {
     Password: {
       type: 'string',
       minLength: 8,
-      maxLength: 30,
+      maxLength: 200,
     },
 
     ReEnter: {
       type: 'string',
       minLength: 8,
-      maxLength: 30,
+      maxLength: 200,
     },
 
     Role: {
