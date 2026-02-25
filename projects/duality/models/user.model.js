@@ -111,7 +111,7 @@ const UserSchema = new mongoose.Schema({
       'Admin',
       'Baphomet',
     ],
-    default: 'Unauthorized',
+    default: 'New User',
   },
 
   CreatedDate: {

@@ -7,7 +7,8 @@ const userSchema = {
   properties: {
     Avatar: {
       type: 'string',
-      pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(webp|jpg|jpeg|png)$',
+      pattern:
+        '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(webp|jpg|jpeg|png)$',
     },
 
     UserBio: {
@@ -100,9 +101,19 @@ const userSchema = {
     },
 
     Role: {
-      type: 'string',
-      enum: ['Admin', 'User'],
-      default: 'User',
+      type: String,
+      enum: [
+        'Unauthorized',
+        'Banned User',
+        'Suspended User',
+        'New User',
+        'Active User',
+        'Inactive User',
+        'Creator',
+        'Admin',
+        'Baphomet',
+      ],
+      default: 'New User',
     },
   },
 };
