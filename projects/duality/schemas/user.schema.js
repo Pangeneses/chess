@@ -101,7 +101,7 @@ const userSchema = {
     },
 
     Role: {
-      type: String,
+      type: 'string',
       enum: [
         'Unauthorized',
         'Banned User',
