@@ -7,8 +7,11 @@ const storage = multer.diskStorage({
     cb(null, process.env.AVATAR_URI || path.join(__dirname, '../avatar')); }, 
     filename: (req, file, cb) => { 
       const id = uuidv4(); 
+      console.log(id);
       const ext = path.extname(file.originalname).toLowerCase(); 
+      console.log(ext);
       cb(null, `${id}${ext}`); 
+      console.log('001');
     } 
   });
 
@@ -29,8 +32,7 @@ const upload = multer({
   }
 });
 
-async function avatarRoutes(fastify, opts) {
-  
+async function avatarRoutes(fastify, opts) {  
   fastify.get('/', async () => {
     return { message: 'Avatar API ready' };
   });
@@ -40,7 +42,6 @@ async function avatarRoutes(fastify, opts) {
   }, avatarController.uploadAvatar);
   
   fastify.delete('/:filename', avatarController.deleteAvatar);
-
 }
 
 module.exports = avatarRoutes;
