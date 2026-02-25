@@ -54,6 +54,13 @@ export class LoginComponent {
       },
       error: (err: AuthError) => {
         this.isLoading = false;
+
+        if (err.code === 'UNAUTHORIZED') {
+          alert('You do not have access to this platform.');
+          window.location.href = 'https://houseofreddragon.com';
+          return;
+        }
+
         this.errorMessage = this.getErrorMessage(err.code);
       },
     });

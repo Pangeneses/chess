@@ -98,7 +98,7 @@ export class LoginUserService {
       INVALID_USER_DATA: 'Invalid user data',
       SERVER_ERROR: 'Server error occurred',
       NETWORK_ERROR: 'Network error occurred',
-      UNAUTHORIZED: 'Unauthorized access',
+      UNAUTHORIZED: 'You do not have access to this platform',
       FORBIDDEN: 'Access forbidden',
     };
     return messages[code] || 'An error occurred';
