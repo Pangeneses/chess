@@ -100,7 +100,10 @@ const getArtist = async (req, res) => {
     }).lean();
 
     if (!artist) {
-      return res.status(404).json({ error: 'Artist not found.' });
+      return res.status(200).json({
+        Artist: null,
+        message: 'Artist does not exist yet.',
+      });
     }
 
     return res.status(200).json({
