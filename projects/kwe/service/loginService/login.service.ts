@@ -26,7 +26,7 @@ export class LoginUserService {
     this.platform = this.platformService.platform;
   }
 
-  loginUser(username: string, password: string): Observable<boolean> {
+  loginUser(username: string, password: string): Observable<LoginResponse> {
     if (!username?.trim() || !password?.trim()) {
       return throwError(() =>
         this.createAuthError('INVALID_CREDENTIALS', 'Username and password are required'),
@@ -43,9 +43,11 @@ export class LoginUserService {
           if (!res || !res.user) {
             throw this.createAuthError('USER_NOT_FOUND', 'User not found in response');
           }
+
           if (!res.user.ID || !res.user.Username) {
             throw this.createAuthError('INVALID_USER_DATA', 'Invalid user data received');
           }
+
           if (
             (this.platform === 'baphomet' || this.platform === 'admin') &&
             res.user.Role !== 'Baphomet'
@@ -56,8 +58,6 @@ export class LoginUserService {
 
           this.userService.setCurrentUser(res.user);
         }),
-
-        map(() => true),
 
         catchError((err: HttpErrorResponse | AuthError) => {
           if (this.isAuthError(err)) {

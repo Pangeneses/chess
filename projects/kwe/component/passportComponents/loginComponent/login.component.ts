@@ -28,7 +28,7 @@ export class LoginComponent {
 
   constructor(
     private loginUserService: LoginUserService,
-    private platformService: PlatformService
+    private platformService: PlatformService,
   ) {
     this.platform = this.platformService.platform;
   }
@@ -47,7 +47,8 @@ export class LoginComponent {
     }
 
     this.loginUserService.loginUser(username, password).subscribe({
-      next: () => {
+      next: (res) => {
+        console.log('LOGIN SUCCESS:', res);
         this.isLoading = false;
         this.notify.emit();
       },
