@@ -46,6 +46,8 @@ async function avatarRoutes(fastify, opts) {
     done();
   });
 
+  fastify.register(require('fastify-multer').contentParser);
+
   fastify.get('/', async () => {
     return { message: 'Avatar API ready' };
   });
