@@ -5,8 +5,8 @@
 
   <div class="repository-list-card">
     @if (platform == 'admin' || platform == 'baphomet') {
-      <div class="repository-list-new" [routerLink]="['/compose']" routerLinkActive="active">
-        <img class="repository-list-new-img" src="/icons/file-plus.svg" alt="New Article" />
+      <div class="repository-new" [routerLink]="['/compose']" routerLinkActive="active">
+        <img class="repository-new-img" src="/icons/file-plus.svg" alt="New Article" />
       </div>
     } @else {
       <div class="repository-list-new"></div>
