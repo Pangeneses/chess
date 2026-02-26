@@ -132,7 +132,7 @@ export class ShowcaseComponent implements OnInit {
     const artistData: Artist = {
       UserID: this.CurrentUser.ID,
       Name: this.artistName,
-      ABanner: this.abannerURL,
+      ABanner: '',
       About: this.artistAbout,
       Location: this.artistLocation,
     };

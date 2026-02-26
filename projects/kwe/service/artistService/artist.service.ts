@@ -152,6 +152,7 @@ export class ArtistService {
     return this.http.post<any>(this.ABANNER_API, formData).pipe(
       switchMap((uploadRes) => {
         payload.ABanner = uploadRes.file.filename;
+        console.log(payload);
         return this.http.post<ArtistExtended>(this.ARTIST_API, payload);
       }),
 
