@@ -12,6 +12,14 @@
   box-sizing: border-box;
 }
 
+::placeholder {
+  transition: color 0.2s ease;
+}
+
+*:focus::placeholder {
+  color: transparent;
+}
+
 .showcase-abanner {
   position: absolute;
   top: 7.5%;
