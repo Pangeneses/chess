@@ -106,6 +106,8 @@
   line-height: 1.2em;
   text-wrap: wrap;
   overflow-y: scroll;
+  border: none;
+  outline: none;
   background-color: whitesmoke;
 }
 
@@ -117,10 +119,12 @@
   padding-left: 0.5rem;
   display: flex;
   align-content: center;
+  border: none;
+  outline: none;
 }
 
 .compose-category {
-  flex: 0 0 5.0rem;
+  flex: 0 0 5.15rem;
   min-width: 100%;
 }
 
