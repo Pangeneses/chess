@@ -115,7 +115,6 @@
 .article-body {
   flex: 1;
   min-height: 0;
-  height: 100%;
   font-size: 0.8em;
   line-height: 1.4em;
   overflow-y: hidden;
@@ -127,7 +126,7 @@
 
 .article-footer,
 .article-hashtags {
-  flex: 0 0 1,0rem;
+  flex: 0 0 1.0rem;
   padding: 0.5rem;
   display: flex;
   flex-direction: row;
