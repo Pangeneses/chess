@@ -142,9 +142,11 @@
   min-height: 2.5rem;
   max-height: 5.0rem;
   font-size: 1.4rem;
+  line-height: 1.5rem;
   padding: 0.5rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.25rem;
   resize: none;
   background-color: whitesmoke;
@@ -152,6 +154,10 @@
 
 .compose-title::placeholder {
   font-size: 1.4rem;
+  line-height: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .compose-document {
