@@ -67,6 +67,23 @@ body {
   font-family: Roboto, 'Helvetica Neue', sans-serif;
 }
 
+/* Smooth fade for all placeholders */
+::placeholder {
+  transition: color 0.2s ease;
+}
+
+/* Chrome, Edge, Safari */
 *:focus::placeholder {
   color: transparent;
 }
+
+/* Firefox */
+*:focus::-moz-placeholder {
+  color: transparent;
+}
+
+/* Internet Explorer / old Edge (if you care) */
+*:focus:-ms-input-placeholder {
+  color: transparent;
+}
+
