@@ -81,6 +81,10 @@ export class ComposeComponent implements OnInit {
     });
   }
 
+  onClosePassport() {
+    this.isPassport = false;
+  }
+
   categoryFilter: CategoryFilter = {
     category: CategoryEnum.Unspecified,
     subcategory: UnspecifiedEnum.Unspecified,
