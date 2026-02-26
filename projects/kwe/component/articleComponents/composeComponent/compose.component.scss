@@ -165,6 +165,14 @@
   min-height: 0;
 }
 
+.compose-user-journal {
+  position: static;
+  inset: 0;
+  height: 100%;
+  left: 100%;
+  z-index: 999;
+}
+
 .compose-footer {
   position: absolute;
   bottom: 0%;
