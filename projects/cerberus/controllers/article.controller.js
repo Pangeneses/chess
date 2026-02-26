@@ -39,7 +39,7 @@ const newArticle = async (req, res) => {
     const cleanedCategory = ArticleCategory.category.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
 
-    const cleanedSubcategory = ArticleSubcategory.subcategory.replace(/[\s_]/g, '');
+    const cleanedSubcategory = ArticleCategory.subcategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedSubcategory);
 
     const cleanedBody = sanitizers.sanitizeBodyFull(ArticleBody);
