@@ -24,9 +24,9 @@
   height: 62%;
   left: 10%;
   width: 80%;
-  padding: 0.15rem;
   display: flex;
   flex-direction: row;
+  padding: 0.15rem;
   background-color: #544380;
 }
 
@@ -37,6 +37,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.15rem;
 }
 
 .compose-confirm-img {
@@ -58,8 +59,10 @@
   flex: 0 0 20.0rem;
   height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.15rem;
 }
 
 .compose-banner {
