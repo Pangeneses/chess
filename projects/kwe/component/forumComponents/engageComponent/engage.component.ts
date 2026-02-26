@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { CategoryComponent } from '../../../component/utilityComponents/categoryComponent/category.component';
+import { TitleComponent } from '../../../component/utilityComponents/titleComponent/title.component'
 import { DocumentComponent } from '../../../component/utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -23,6 +24,7 @@ import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/en
     CommonModule,
     FormsModule,
     CategoryComponent,
+    TitleComponent,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
