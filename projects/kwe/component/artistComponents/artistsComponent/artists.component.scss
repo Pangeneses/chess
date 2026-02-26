@@ -1,8 +1,7 @@
 .artists-container {
   position: relative;
-  top: 0%;
+  inset: 0;
   height: 100%;
-  left: 0%;
   width: 100%;
 }
 
@@ -14,9 +13,8 @@
 
 .artists-header {
   position: absolute;
-  top: 0%;
+  inset: 0;
   height: 30%;
-  left: 0%;
   width: 100%;
 }
 
@@ -34,15 +32,15 @@
   height: 61%;
   left: 25%;
   width: 50%;
-  padding: 0.2rem;
   display: flex;
   flex-direction: row;
   gap: 0.15rem;
+  padding: 0.15rem;
   background-color: #544380;
 }
 
 .artists-artist {
-  flex: 0 0 3.5%;
+  flex: 0 0 2.0rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,7 +48,8 @@
 }
 
 .artists-artist img {
-  width: 95%;
+  flex: 1;
+  max-width: 85%;
 }
 
 .artists-listed {
@@ -58,12 +57,12 @@
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
-  gap: 0.2rem;
+  gap: 0.15rem;
   scrollbar-color: #544380 whitesmoke;
 }
 
 .artists-artist-card {
-  flex: 0 0 11rem;
+  flex: 0 0 11.0rem;
   display: flex;
   flex-direction: row;
 }
@@ -77,10 +76,13 @@
 }
 
 .artist-name {
-  flex: 0 0 3rem;
+  flex: 0 0 3.0rem;
   font-size: 2em;
-  padding-top: 0.3rem;
   padding-left: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -100,16 +102,16 @@
 }
 
 .artist-footer {
-  flex: 0 0 1rem;
-  padding-top: 0.25rem;
+  flex: 0 0 1.0rem;
   display: flex;
   flex-direction: row;
+  padding-left: 0.5rem;
   border-top: 1px solid black;
 }
 
 .artist-image {
   flex: 0 0 15.5rem;
-  max-height: 11rem;
+  max-height: 11.0rem;
   display: flex;
   justify-content: center;
   align-items: center;
