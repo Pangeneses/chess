@@ -50,10 +50,6 @@
   color: red;
 }
 
-.showcase-artist:focus::placeholder { 
-  color: transparent; 
-}
-
 .showcase-about {
   position: absolute;
   top: 65%;
@@ -132,3 +128,8 @@
   filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg)
     brightness(95%) contrast(115%);
 }
+
+*:focus::placeholder {
+  color: transparent;
+}
+
