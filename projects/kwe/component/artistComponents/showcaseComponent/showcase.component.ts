@@ -27,7 +27,7 @@ export class ShowcaseComponent implements OnInit {
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   abannerFile: File | null = null;
-  abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
+  abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.png';
 
   artistName = '';
   artistAbout = '';
@@ -51,7 +51,7 @@ export class ShowcaseComponent implements OnInit {
       this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
         next: (artist) => {
           if (!artist) {
-            this.initializeArtist();
+            this.isNew = true;
             return;
           }
 
@@ -103,32 +103,6 @@ export class ShowcaseComponent implements OnInit {
       reader.onload = () => (this.abannerURL = reader.result as string);
       reader.readAsDataURL(this.abannerFile);
     }
-  }
-
-  initializeArtist() {
-    if (!this.CurrentUser?.ID) {
-      alert('Cannot submit artist: missing user ID.');
-      return;
-    }
-
-    const artistData: ArtistExtended = {
-      UserID: this.CurrentUser.ID,
-      Name: this.artistName,
-      ABanner: this.abannerURL,
-      About: this.artistAbout,
-      Location: this.artistLocation,
-      ArtistID: this.CurrentArtist!.ArtistID,
-    };
-
-    this.artistService.updateArtist(artistData, this.abannerFile).subscribe({
-      next: () => {
-        alert('Artist uploaded!');
-        this.router.navigate(['/artists']);
-      },
-      error: () => {
-        alert('Upload failed: Unknown error');
-      },
-    });
   }
 
   submitArtist(): void {

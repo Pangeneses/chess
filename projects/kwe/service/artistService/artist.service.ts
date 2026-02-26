@@ -10,7 +10,8 @@ import { Artist, ArtistExtended } from '../../types/artistType/artist.type';
 
 @Injectable({ providedIn: 'root' })
 export class ArtistService {
-  readonly endpoints = environment.endpoints;
+  readonly ARTIST_API = environment.endpoints.cerberus.baseV1 + '/artist';
+  readonly ABANNER_API = environment.endpoints.cerberus.data + '/abanner';
 
   private readonly STORAGE_KEY = 'artists_v1';
 
@@ -20,12 +21,6 @@ export class ArtistService {
   private activeFilterKey = '';
 
   constructor(private http: HttpClient) {
-    this.restore();
-  }
-
-  /* ---------- persistence ---------- */
-
-  private restore(): void {
     try {
       const raw = localStorage.getItem(this.STORAGE_KEY);
       if (!raw) return;
@@ -38,6 +33,8 @@ export class ArtistService {
       this.artistsSubject.next([]);
     }
   }
+
+  /* ---------- persistence ---------- */
 
   private persist(list: ArtistExtended[]): void {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
@@ -103,7 +100,7 @@ export class ArtistService {
       params = params.set('FilterUserID', options.filter.FilterUserID);
     }
 
-    return this.http.get<any>(`${this.endpoints.cerberus.baseV1}/artist/chunk`, { params }).pipe(
+    return this.http.get<any>(`${this.ARTIST_API}/chunk`, { params }).pipe(
       map((res) => res.Artists),
       map((arr) => arr.map(this.normalize)),
       tap((list) => {
@@ -123,7 +120,7 @@ export class ArtistService {
 
   getArtistByUserID(id: string) {
     return this.http
-      .get<{ Artist: ArtistExtended }>(`${this.endpoints.cerberus.baseV1}/artist/user/${id}`)
+      .get<{ Artist: ArtistExtended }>(`${this.ARTIST_API}/user/${id}`)
       .pipe(map((res) => res.Artist));
   }
 
@@ -150,12 +147,12 @@ export class ArtistService {
     formData.append('file', abannerFile);
 
     this.http
-      .post<any>(`${this.endpoints.cerberus.data}/abanner`, formData)
+      .post<any>(`${this.ABANNER_API}`, formData)
       .pipe(
         switchMap((res: any) => {
           payload.ABanner = res.file.filename;
 
-          return this.http.post<any>(`${this.endpoints.cerberus.baseV1}/artist`, payload);
+          return this.http.post<any>(`${this.ARTIST_API}`, payload);
         }),
         catchError((err) => {
           console.error('ABanner upload failed:', err);
@@ -172,7 +169,7 @@ export class ArtistService {
 
           if (payload.ABanner) {
             this.http
-              .delete(`${this.endpoints.cerberus.data}/abanner/${payload.ABanner}`)
+              .delete(`${this.ABANNER_API}/${payload.ABanner}`)
               .subscribe({
                 next: () => console.log('Rolled back abanner:', payload.ABanner),
                 error: (delErr) => console.error('Failed to delete orphaned abanner:', delErr),
@@ -195,7 +192,7 @@ export class ArtistService {
 
     if (!abannerFile) {
       return this.http.put<any>(
-        `${this.endpoints.cerberus.baseV1}/artist/${artist.ArtistID}`,
+        `${this.ARTIST_API}/${artist.ArtistID}`,
         payload,
       );
     }
@@ -208,15 +205,15 @@ export class ArtistService {
     const formData = new FormData();
     formData.append('file', abannerFile);
 
-    return this.http.post<any>(`${this.endpoints.cerberus.data}/abanner`, formData).pipe(
+    return this.http.post<any>(`${this.ABANNER_API}`, formData).pipe(
       switchMap((res) => {
         payload.ABanner = res.file.filename;
 
-        return this.http.post<any>(`${this.endpoints.cerberus.baseV1}/artist`, payload).pipe(
+        return this.http.post<any>(`${this.ARTIST_API}`, payload).pipe(
           tap(() => {
             if (artist.ABanner) {
               this.http
-                .delete(`${this.endpoints.cerberus.data}/abanner/${artist.ABanner}`)
+                .delete(`${this.ABANNER_API}/${artist.ABanner}`)
                 .subscribe();
             }
           }),
@@ -227,7 +224,7 @@ export class ArtistService {
 
         if (payload.ABanner) {
           this.http
-            .delete(`${this.endpoints.cerberus.data}/abanner/${payload.ABanner}`)
+            .delete(`${this.ABANNER_API}/${payload.ABanner}`)
             .subscribe();
         }
 
