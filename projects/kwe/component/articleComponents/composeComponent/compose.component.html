@@ -72,5 +72,17 @@
     </app-component-passport>
   }
 
+  @if (showExitModal) {
+    <div class="exit-modal-overlay">
+      <div class="exit-modal">
+        <p class="exit-modal-message">Exit without creating a journal?</p>
+        <div class="exit-modal-buttons">
+          <button class="exit-modal-yes" (click)="onExitYes()">Yes</button>
+          <button class="exit-modal-no" (click)="onExitNo()">No</button>
+        </div>
+      </div>
+    </div>
+  }
+
   <app-component-footer class="compose-footer"></app-component-footer>
 </div>

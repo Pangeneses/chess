@@ -69,8 +69,7 @@ export class ComposeComponent implements OnInit {
             this.userJournal = journal;
             this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
             return;
-          }
-          else {
+          } else {
             this.isPassport = true;
             return;
           }
@@ -82,8 +81,34 @@ export class ComposeComponent implements OnInit {
     });
   }
 
+  showExitModal = false;
+
   onClosePassport() {
-    this.isPassport = false;
+    this.journalService.getJournalByUserID(this.CurrentUser!.ID).subscribe({
+      next: (journal: Journal | null) => {
+        if (journal) {
+          this.userJournal = journal;
+          this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
+          return;
+        } else {
+          this.showExitModal = true;
+          return;
+        }
+      },
+      error: (err) => {
+        console.error('Failed to fetch journal:', err);
+      },
+    });
+  }
+
+  onExitYes() {
+    this.showExitModal = false;
+    this.router.navigate(['/repository']);
+  }
+
+  onExitNo() {
+    this.showExitModal = false;
+    this.isPassport = true;
   }
 
   categoryFilter: CategoryFilter = {
