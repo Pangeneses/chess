@@ -109,7 +109,8 @@
   line-height: 1em;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: start;
+  justify-content: center;
 }
 
 .engage-detail-p {
@@ -120,7 +121,8 @@
   line-height: 1em;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: start;
+  justify-content: center;
   text-wrap: wrap;
 }
 
