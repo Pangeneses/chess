@@ -138,6 +138,8 @@ export class EngageComponent implements OnInit {
   onBlur() {
     if (this.threadTitle === '') {
       this.showPlaceholder = true;
+    } else {
+      this.showPlaceholder = false;
     }
   }
 
