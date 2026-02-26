@@ -83,6 +83,7 @@ export class ComposeComponent implements OnInit {
   }
 
   onClosePassport() {
+    console.log('close');
     this.isPassport = false;
   }
 
