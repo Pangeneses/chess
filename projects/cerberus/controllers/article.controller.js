@@ -19,7 +19,6 @@ const newArticle = async (req, res) => {
       ArticleTitle,
       ArticleBody,
       ArticleCategory,
-      ArticleSubcategory,
       ArticleHashtags,
       ArticleVisibility,
     } = req.body;
@@ -37,10 +36,10 @@ const newArticle = async (req, res) => {
 
     sanitizers.validateHashtags(ArticleHashtags || []);
 
-    const cleanedCategory = ArticleCategory.replace(/[\s_]/g, '');
+    const cleanedCategory = ArticleCategory.category.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
 
-    const cleanedSubcategory = ArticleSubcategory.replace(/[\s_]/g, '');
+    const cleanedSubcategory = ArticleSubcategory.subcategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedSubcategory);
 
     const cleanedBody = sanitizers.sanitizeBodyFull(ArticleBody);
@@ -246,11 +245,8 @@ const updateArticleInternal = async (req, res) => {
     sanitizers.validateHashtags(updates.ArticleHashtags || []);
 
     if (updates.ArticleCategory) {
-      sanitizers.validateCategory(updates.ArticleCategory);
-    }
-
-    if (updates.ArticleSubcategory) {
-      sanitizers.validateCategory(updates.ArticleSubcategory);
+      sanitizers.validateCategory(updates.ArticleCategory.category);
+      sanitizers.validateCategory(updates.ArticleSubcategory.subcategory);
     }
 
     if (updates.ArticleJournalBanner) {
