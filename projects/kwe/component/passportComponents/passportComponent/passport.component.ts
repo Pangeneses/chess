@@ -39,6 +39,10 @@ export enum PassportForm {
   ],
   templateUrl: './passport.component.html',
   styleUrl: './passport.component.scss',
+  host: {
+    '[style.--passport-width]': 'width + "rem"',
+    '[style.--passport-height]': 'height + "rem"'
+  },
 })
 export class PassportComponent implements AfterContentInit {
   PassportForm = PassportForm;
@@ -46,6 +50,9 @@ export class PassportComponent implements AfterContentInit {
   constructor() {}
 
   @Input() passportForm = PassportForm.Login;
+
+  @Input() width: number = 36.0;
+  @Input() height: number = 34.0;
 
   @ViewChild('formLogin') formLogin!: LoginComponent;
   @ViewChild('formForgot') formForgot!: ForgotComponent;
