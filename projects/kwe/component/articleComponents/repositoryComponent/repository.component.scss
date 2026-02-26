@@ -47,13 +47,14 @@
   background-color: whitesmoke;
 }
 
-.repository-list-img {
+.repository-new-img {
   flex: 1;
   min-width: 75%;
 }
 
 .repository-listed {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
