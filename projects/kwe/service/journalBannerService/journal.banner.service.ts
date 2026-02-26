@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment';
 })
 export class JournalBannerService {
 
-  readonly BANNER_REPO = environment.endpoints.cerberus.data + '/banner';
+  readonly BANNER_REPO = environment.endpoints.cerberus.data + '/jbanner';
 
   constructor(
     private http: HttpClient) {
