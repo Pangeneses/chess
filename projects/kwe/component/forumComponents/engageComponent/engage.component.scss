@@ -155,14 +155,24 @@
   flex: 0 0 2.5rem;
   font-size: 1.5rem;
   padding: 0.5rem;
-  margin: 0;
+  line-height: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   resize: none;
   background-color: whitesmoke;
 }
 
-.engage-title::placeholder {
+.engage-placeholder {
+  flex: 1;
   font-size: 1.5rem;
-  margin: 0;
+  padding: 0.5rem;
+  line-height: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .engage-text-container {

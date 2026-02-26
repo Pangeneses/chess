@@ -163,6 +163,8 @@ export class ComposeComponent implements OnInit {
       .slice(0, 5);
   }
 
+  articleTitle: string = '';
+
   showPlaceholder = true;
 
   onFocus() {
@@ -172,8 +174,6 @@ export class ComposeComponent implements OnInit {
   onBlur() {
     this.showPlaceholder = !this.articleTitle;
   }
-
-  articleTitle: string = '';
 
   today = new Date();
 

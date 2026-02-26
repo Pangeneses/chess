@@ -129,6 +129,16 @@ export class EngageComponent implements OnInit {
 
   threadTitle: string = '';
 
+  showPlaceholder = true;
+
+  onFocus() {
+    this.showPlaceholder = false;
+  }
+  
+  onBlur() {
+    this.showPlaceholder = !this.threadTitle;
+  }
+
   today = new Date();
 
   submitThread(): void {
