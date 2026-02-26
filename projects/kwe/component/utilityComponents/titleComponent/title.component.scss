@@ -1,0 +1,47 @@
+.title-container {
+  position: relative;
+  width: 100%;
+  background-color: whitesmoke;
+  
+  &.two-lines {
+    .title-input {
+      min-height: 3rem;
+      max-height: 5rem;
+    }
+  }
+}
+
+.title-input {
+  position: relative;
+  width: 100%;
+  min-height: 2.5rem;
+  max-height: 2.5rem;
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  line-height: 1.5rem;
+  display: flex;
+  align-items: center;
+  outline: none;
+  overflow-y: auto;
+  word-wrap: break-word;
+  
+  &:empty:before {
+    content: '\200b'; // Zero-width space to maintain height
+  }
+}
+
+.title-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  line-height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: #999;
+  pointer-events: none;
+}

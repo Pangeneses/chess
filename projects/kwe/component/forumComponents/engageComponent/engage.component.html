@@ -53,17 +53,12 @@
     </div>
 
     <div class="engage-content">
-      <div
+      <app-component-title
         class="engage-title"
-        contenteditable="true"
-        (focus)="onFocus()"
-        (blur)="onBlur($event)"
-        (input)="onInput($event)"
-      >
-        @if (showPlaceholder) {
-          <div class="engage-placeholder">THREAD TITLE</div>
-        }
-      </div>
+        placeholder="THREAD TITLE"
+        [maxLines]="2"
+        [(ngModel)]="threadTitle"
+      />
 
       <app-component-document
         class="engage-text-container"

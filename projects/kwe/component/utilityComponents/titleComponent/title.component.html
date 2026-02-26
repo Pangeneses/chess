@@ -1,0 +1,14 @@
+<div class="title-container" [class.two-lines]="maxLines === 2">
+  <div
+    class="title-input"
+    contenteditable="true"
+    [attr.contenteditable]="!disabled"
+    (focus)="onFocus()"
+    (blur)="onBlur($event)"
+    (input)="onInput($event)"
+  >
+    @if (showPlaceholder) {
+      <div class="title-placeholder">{{ placeholder }}</div>
+    }
+  </div>
+</div>
