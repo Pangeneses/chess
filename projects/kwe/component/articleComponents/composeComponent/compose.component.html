@@ -19,9 +19,9 @@
 
       <div class="compose-detail">
         <div class="compose-details">
-          <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
-          <p>Date: {{ today | date: 'longDate' }}</p>
-          <p>Details: {{ userJournal?.JournalDesc }}</p>
+          <div class="compose-detail-l">Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</div>
+          <div class="compose-detail-l">Date: {{ today | date: 'longDate' }}</div>
+          <div class="compose-detail-p">Details: {{ userJournal?.JournalDesc }}</div>
         </div>
 
         <!-- Category Dropdown -->
