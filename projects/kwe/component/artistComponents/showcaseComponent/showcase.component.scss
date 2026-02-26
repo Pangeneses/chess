@@ -50,6 +50,10 @@
   color: red;
 }
 
+.showcase-artist:focus::placeholder { 
+  color: transparent; 
+}
+
 .showcase-about {
   position: absolute;
   top: 65%;
