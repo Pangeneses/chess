@@ -1,24 +1,5 @@
 <div class="compose-container">
   <app-component-header class="compose-header"></app-component-header>
-  
-  @if (isPassport) {
-    <app-component-passport
-      class="header-user-options"
-      (notify)="onClosePassport()"
-      [isTabClose]="false"
-      [isBlurred]="true"
-      [isTabLogin]="false"
-      [isTabForgot]="false"
-      [isTabProfile]="false"
-      [isTabJournal]="true"
-      [isTabWallet]="false"
-      [isTabSettings]="false"
-      [isTabUsers]="false"
-      [isTabContact]="false"
-      [isTabLogout]="false"
-    >
-    </app-component-passport>
-  }
 
   <div class="compose-card">
     <div class="compose-confirm">
@@ -71,6 +52,25 @@
       </app-component-document>
     </div>
   </div>
+  
+  @if (isPassport) {
+    <app-component-passport
+      class="header-user-options"
+      (notify)="onClosePassport()"
+      [isTabClose]="false"
+      [isBlurred]="true"
+      [isTabLogin]="false"
+      [isTabForgot]="false"
+      [isTabProfile]="false"
+      [isTabJournal]="true"
+      [isTabWallet]="false"
+      [isTabSettings]="false"
+      [isTabUsers]="false"
+      [isTabContact]="false"
+      [isTabLogout]="false"
+    >
+    </app-component-passport>
+  }
 
   <app-component-footer class="compose-footer"></app-component-footer>
 </div>
