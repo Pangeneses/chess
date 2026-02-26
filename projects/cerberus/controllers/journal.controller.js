@@ -79,9 +79,9 @@ const newJournal = async (req, res) => {
    GET JOURNAL
    ========================================================= */
 const getJournal = async (req, res) => {
-  const { UserID } = req.query;
+  const { id } = req.params;  
 
-  if (!UserID || !mongoose.Types.ObjectId.isValid(UserID)) {
+  if (!id || !mongoose.Types.ObjectId.isValid(id)) {
     return res.status(400).json({ error: 'Valid UserID is required.' });
   }
 
@@ -89,7 +89,7 @@ const getJournal = async (req, res) => {
     const JournalModel = getJournalModel(req.dbName);
 
     const journal = await JournalModel.findOne({
-      UserID: new mongoose.Types.ObjectId(UserID),
+      UserID: new mongoose.Types.ObjectId(id),
     }).lean();
 
     if (!journal) {
