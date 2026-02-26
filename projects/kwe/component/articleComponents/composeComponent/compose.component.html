@@ -47,9 +47,9 @@
       <div
         class="compose-title"
         contenteditable="true"
-        [(ngModel)]="articleTitle"
         (focus)="onFocus()"
-        (blur)="onBlur()"
+        (blur)="onBlur($event)"
+        (input)="onInput($event)"
       >
         @if (showPlaceholder) {
           <div class="compose-placeholder">ARTICLE TITLE</div>

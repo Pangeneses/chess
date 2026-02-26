@@ -170,11 +170,17 @@ export class ComposeComponent implements OnInit {
   onFocus() {
     this.showPlaceholder = false;
   }
-  
-  onBlur() {
-    if (this.articleTitle === '') {
-      this.showPlaceholder = true;
-    }
+
+  onBlur(event: FocusEvent) {
+    const content = (event.target as HTMLElement).textContent?.trim() || '';
+    this.articleTitle = content;
+    this.showPlaceholder = content === '';
+  }
+
+  onInput(event: Event) {
+    const content = (event.target as HTMLElement).textContent?.trim() || '';
+    this.articleTitle = content;
+    this.showPlaceholder = content === '';
   }
 
   today = new Date();
