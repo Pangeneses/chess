@@ -42,7 +42,7 @@ export class ComposeComponent implements OnInit {
 
   userJournal: Journal | null = null;
 
-  bannerURL = this.JBANNER_REPO + '/d741b779-9c57-472a-a983-5c1dcaef7426.webp';
+  bannerURL = this.JBANNER_REPO + '/camera.webp';
 
   constructor(
     private router: Router,
