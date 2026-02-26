@@ -114,7 +114,11 @@
   min-height: 0;
   font-size: 0.8em;
   line-height: 1.0em;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.3rem;
+  overflow: hidden;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
