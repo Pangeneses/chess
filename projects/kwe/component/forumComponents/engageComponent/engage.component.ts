@@ -135,12 +135,16 @@ export class EngageComponent implements OnInit {
     this.showPlaceholder = false;
   }
 
-  onBlur() {
-    if (this.threadTitle === '') {
-      this.showPlaceholder = true;
-    } else {
-      this.showPlaceholder = false;
-    }
+  onBlur(event: FocusEvent) {
+    const content = (event.target as HTMLElement).textContent?.trim() || '';
+    this.threadTitle = content;
+    this.showPlaceholder = content === '';
+  }
+
+  onInput(event: Event) {
+    const content = (event.target as HTMLElement).textContent?.trim() || '';
+    this.threadTitle = content;
+    this.showPlaceholder = content === '';
   }
 
   today = new Date();

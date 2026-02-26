@@ -152,6 +152,7 @@
 }
 
 .engage-title {
+  position: relative;
   flex: 0 0 2.5rem;
   font-size: 1.5rem;
   padding: 0.5rem;
@@ -160,16 +161,23 @@
   align-items: center;
   resize: none;
   background-color: whitesmoke;
+  border: none;
+  outline: none; 
 }
 
 .engage-placeholder {
-  flex: 1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   font-size: 1.5rem;
   padding: 0.5rem;
   line-height: 1.5rem;
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
+  color: #999; 
+  pointer-events: none;
 }
 
 .engage-text-container {

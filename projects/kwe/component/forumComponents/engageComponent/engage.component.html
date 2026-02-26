@@ -56,9 +56,9 @@
       <div
         class="engage-title"
         contenteditable="true"
-        [(ngModel)]="threadTitle"
         (focus)="onFocus()"
-        (blur)="onBlur()"
+        (blur)="onBlur($event)"
+        (input)="onInput($event)"
       >
         @if (showPlaceholder) {
           <div class="engage-placeholder">THREAD TITLE</div>
