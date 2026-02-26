@@ -268,7 +268,6 @@ const deleteArtist = async (req, res) => {
 
 module.exports = {
   newArtist,
-  getArtist,
   getArtistByUserID,
   getArtistChunk,
   putArtist,
