@@ -19,7 +19,9 @@
 
       <div class="compose-detail">
         <div class="compose-details">
-          <div class="compose-detail-l">Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</div>
+          <div class="compose-detail-l">
+            Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}
+          </div>
           <div class="compose-detail-l">Date: {{ today | date: 'longDate' }}</div>
           <div class="compose-detail-p">Details: {{ userJournal?.JournalDesc }}</div>
         </div>
@@ -42,17 +44,27 @@
     </div>
 
     <div class="compose-content">
-      <textarea
+      <div
         class="compose-title"
-        placeholder="ARTICLE TITLE"
+        contenteditable="true"
         [(ngModel)]="articleTitle"
-      ></textarea>
+        (focus)="onFocus()"
+        (blur)="onBlur()"
+      >
+        @if (showPlaceholder) {
+          <div class="compose-placeholder">ARTICLE TITLE</div>
+        }
+      </div>
 
-      <app-component-document class="compose-document" [html]="richTextContent" (htmlChange)="richTextContent = $event">
+      <app-component-document
+        class="compose-document"
+        [html]="richTextContent"
+        (htmlChange)="richTextContent = $event"
+      >
       </app-component-document>
     </div>
   </div>
-  
+
   @if (isPassport) {
     <app-component-passport
       class="compose-user-journal"
