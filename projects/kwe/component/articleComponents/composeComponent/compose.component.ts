@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { CategoryComponent } from '../../../component/utilityComponents/categoryComponent/category.component';
+import { PassportComponent } from '../../../component/passportComponents/passportComponent/passport.component';
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -23,6 +24,7 @@ import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/en
   imports: [
     CommonModule,
     CategoryComponent,
+    PassportComponent,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
@@ -40,6 +42,7 @@ export class ComposeComponent implements OnInit {
 
   richTextContent: string = '';
 
+  isPassport = false;
   userJournal: Journal | null = null;
 
   bannerURL = this.JBANNER_REPO + '/camera.webp';
@@ -66,6 +69,9 @@ export class ComposeComponent implements OnInit {
             this.userJournal = journal;
 
             this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
+          }
+          else {
+            this.isPassport = true;
           }
         },
         error: (err) => {
