@@ -127,6 +127,8 @@ export class ArtistService {
   /* ---------- create / update artist ---------- */
 
   saveArtist(artist: Artist, abannerFile: File): Observable<ArtistExtended | null> {
+    console.log('IN');
+
     if (!artist.UserID) {
       return throwError(() => new Error('Missing UserID'));
     }
