@@ -12,10 +12,6 @@
   box-sizing: border-box;
 }
 
-::placeholder {
-  transition: color 0.2s ease;
-}
-
 *:focus::placeholder {
   color: transparent;
 }
