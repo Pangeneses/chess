@@ -28,7 +28,7 @@
                 {{ article.ArticleDate.slice(0, 10) }}
               </div>
               <div class="article-category">
-                {{ article.ArticleCategory }}
+                {{ thread.ThreadCategory.category }}@if(thread.ThreadCategory.category !== 'Red Dragon Society' && thread.ThreadCategory.category !== 'House of Red Dragon'){: {{ thread.ThreadCategory.subcategory }}}
               </div>
             </div>
 
