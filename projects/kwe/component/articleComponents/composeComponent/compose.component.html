@@ -56,7 +56,7 @@
   @if (isPassport) {
     <app-component-passport
       class="compose-user-journal"
-      (notify)="onClosePassport()"
+      (close)="onClosePassport()"
       [isTabClose]="false"
       [isBlurred]="true"
       [isTabLogin]="false"
