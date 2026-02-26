@@ -89,6 +89,7 @@ export class ComposeComponent implements OnInit {
         if (journal) {
           this.userJournal = journal;
           this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
+          this.isPassport = false;
           return;
         } else {
           this.showExitModal = true;
