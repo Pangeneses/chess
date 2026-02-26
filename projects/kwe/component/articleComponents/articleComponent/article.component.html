@@ -3,15 +3,15 @@
 
   <div class="article-card">
     <div class="article-close" [routerLink]="['/repository']" routerLinkActive="active">
-      <img src="/icons/x.svg" alt="X" />
+      <img class="article-close-img" src="/icons/x.svg" alt="X" />
     </div>
 
     <div class="article-journal-info">
-      <div class="article-detail-split">
-        <img class="article-image" src="{{ JBANNER_REPO }}/{{ CurrentArticle?.ArticleJournalBanner }}" />
+      <div class="article-banner">
+        <img class="article-banner-img" src="{{ JBANNER_REPO }}/{{ CurrentArticle?.ArticleJournalBanner }}" />
       </div>
 
-      <div class="article-detail-split">
+      <div class="article-detail">
         <div class="article-details">
           <p>Author: {{ CurrentArticle?.ArticleUsername }}</p>
           <p>Date: {{ CurrentArticle?.ArticleDate | date:'yyyy-MM-dd' }}</p>

@@ -51,23 +51,23 @@
 .calendar-from,
 .calendar-to {
   flex: 1 1 50%;
-  padding: 0.2rem;
+  padding: 0.15rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 1.0em;
+  font-size: 1em;
   border: 1px solid black;
 }
 
 .calendar-month,
 .calendar-year {
   flex: 1 1 50%;
-  padding: 0.2rem;
+  padding: 0.15rem;
   display: flex;
   align-items: center;
   text-align: center;
-  font-size: 1.0em;
+  font-size: 1em;
   border: 1px solid black;
 }
 

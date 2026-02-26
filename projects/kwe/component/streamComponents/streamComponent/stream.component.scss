@@ -1,8 +1,7 @@
 .stream-container {
   position: relative;
-  top: 0%;
+  inset: 0;
   height: 100%;
-  left: 0%;
   width: 100%;
 }
 
@@ -14,9 +13,8 @@
 
 .stream-header {
   position: absolute;
-  top: 0%;
+  inset: 0;
   height: 30%;
-  left: 0%;
   width: 100%;
 }
 
@@ -35,7 +33,7 @@
   inset: 0;
   height: 100%;
   width: 2%;
-  padding: 0.2rem;
+  padding: 0.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -211,14 +209,14 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  gap: 0.2rem;
+  gap: 0.15rem;
   border: 2px solid #544380;
 }
 
 .stream-title {
   flex: 0 0 10%;
   font-size: 1.4em;
-  padding: 0.2rem;
+  padding: 0.15rem;
   background-color: whitesmoke;
 }
 
@@ -236,7 +234,7 @@
   min-height: auto;
   height: auto;
   margin: 0.4em 0;
-  padding: 0.2rem;
+  padding: 0.15rem;
   line-height: 1.4;
 }
 

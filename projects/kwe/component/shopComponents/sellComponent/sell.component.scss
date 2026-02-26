@@ -1,8 +1,7 @@
 .sell-container {
   position: relative;
-  top: 0%;
+  inset: 0;
   height: 100%;
-  left: 0%;
   width: 100%;
 }
 
@@ -14,9 +13,8 @@
 
 .sell-header {
   position: absolute;
-  top: 0%;
+  inset: 0;
   height: 30%;
-  left: 0%;
   width: 100%;
 }
 
@@ -28,7 +26,7 @@
   width: 80%;
   display: flex;
   flex-direction: row;
-  padding: 0.2rem;
+  padding: 0.15rem;
   gap: 0.15rem;
   background-color: #544380;
 }
@@ -97,7 +95,7 @@
 .sell-title {
   flex: 0 0 10%;
   font-size: 1.4em;
-  padding: 0.2rem;
+  padding: 0.15rem;
   background-color: whitesmoke;
 }
 
@@ -115,7 +113,7 @@
   min-height: auto;
   height: auto;
   margin: 0.4em 0;
-  padding: 0.2rem;
+  padding: 0.15rem;
   line-height: 1.4;
 }
 

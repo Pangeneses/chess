@@ -6,7 +6,7 @@
   <div class="repository-list-card">
     @if (platform == 'admin' || platform == 'baphomet') {
       <div class="repository-list-new" [routerLink]="['/compose']" routerLinkActive="active">
-        <img src="/icons/file-plus.svg" alt="New Article" />
+        <img class="repository-list-new-img" src="/icons/file-plus.svg" alt="New Article" />
       </div>
     } @else {
       <div class="repository-list-new"></div>
@@ -39,13 +39,13 @@
 
           <div class="article-image">
             @if (article.ArticleJournalBanner) {
-              <img
+              <img class="article-image-img"
                 src="{{ JBANNER_REPO }}/{{ article?.ArticleJournalBanner }}"
                 alt="Article Image"
               />
             }
             @if (!article.ArticleJournalBanner) {
-              <img
+              <img class="article-image-img"
                 src="{{ JBANNER_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
                 alt="Article Image"
               />

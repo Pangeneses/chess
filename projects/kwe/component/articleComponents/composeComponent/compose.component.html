@@ -4,20 +4,20 @@
   <div class="compose-card">
     <div class="compose-confirm">
       <div class="compose-confirm-accept" (click)="submitArticle()">
-        <img src="/icons/save.svg" alt="Save" />
+        <img class="compose-confirm-img" src="/icons/save.svg" alt="Save" />
       </div>
 
       <div class="compose-confirm-reject" [routerLink]="['/repository']" routerLinkActive="active">
-        <img src="/icons/x.svg" alt="X" />
+        <img class="compose-confirm-img" src="/icons/x.svg" alt="X" />
       </div>
     </div>
 
     <div class="compose-journal-info">
-      <div class="compose-detail-split">
-        <img class="compose-banner" src="{{ bannerURL }}" alt="Article Image" />
+      <div class="compose-banner">
+        <img class="compose-banner-img" src="{{ bannerURL }}" alt="Article Image" />
       </div>
 
-      <div class="compose-detail-split">
+      <div class="compose-detail">
         <div class="compose-details">
           <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
           <p>Date: {{ today | date: 'longDate' }}</p>

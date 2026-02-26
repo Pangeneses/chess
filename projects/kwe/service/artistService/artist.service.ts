@@ -127,8 +127,6 @@ export class ArtistService {
   /* ---------- create / update artist ---------- */
 
   saveArtist(artist: Artist, abannerFile: File): Observable<ArtistExtended | null> {
-    console.log('IN');
-
     if (!artist.UserID) {
       return throwError(() => new Error('Missing UserID'));
     }
@@ -141,7 +139,7 @@ export class ArtistService {
       return throwError(() => new Error('ABanner is required'));
     }
 
-    const maxSize = 4 * 1024 * 1024;
+    const maxSize = 1 * 1024 * 1024;
     if (abannerFile.size > maxSize) {
       return throwError(() => new Error('ABanner file size exceeds 4MB'));
     }

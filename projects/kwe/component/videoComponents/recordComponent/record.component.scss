@@ -1,8 +1,7 @@
 .record-container {
   position: relative;
-  top: 0%;
+  inset: 0;
   height: 100%;
-  left: 0%;
   width: 100%;
 }
 
@@ -14,9 +13,8 @@
 
 .record-header {
   position: absolute;
-  top: 0%;
+  inset: 0;
   height: 30%;
-  left: 0%;
   width: 100%;
 }
 
@@ -134,14 +132,14 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  gap: 0.2rem;
+  gap: 0.15rem;
   border: 2px solid #544380;
 }
 
 .record-title {
   flex: 0 0 8%;
   font-size: 1.2em;
-  padding: 0.2rem;
+  padding: 0.15rem;
   padding-left: 0.45rem;
   resize: none;
   background-color: whitesmoke;

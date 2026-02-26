@@ -1,8 +1,7 @@
 .album-container {
   position: relative;
-  top: 0%;
+  inset: 0;
   height: 100%;
-  left: 0%;
   width: 100%;
 }
 
@@ -14,9 +13,8 @@
 
 .album-header {
   position: absolute;
-  top: 0%;
+  inset: 0;
   height: 30%;
-  left: 0%;
   width: 100%;
 }
 
@@ -25,8 +23,8 @@
   top: 30%;
   height: 61%;
   left: 2%;
-  width: 26.0rem;
-  padding: 0.2rem;
+  width: 26rem;
+  padding: 0.15rem;
   display: flex;
   flex-direction: row;
   gap: 0.15rem;
@@ -34,7 +32,7 @@
 }
 
 .album-close {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -47,7 +45,7 @@
 }
 
 .album-creator {
-  flex: 0 0 24.0rem;
+  flex: 0 0 24rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -106,7 +104,7 @@
 }
 
 .album-category {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   width: 100%;
   font-size: 1.2rem;
   display: flex;
@@ -117,7 +115,7 @@
 }
 
 .album-subcategory {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   width: 100%;
   font-size: 1.2rem;
   display: flex;
@@ -128,7 +126,7 @@
 }
 
 .album-hashtags {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   width: 100%;
   font-size: 1.2rem;
   display: flex;
@@ -139,7 +137,7 @@
 }
 
 .album-credits {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   width: 100%;
   font-size: 1.2rem;
   display: flex;
@@ -154,8 +152,8 @@
   position: absolute;
   top: 30%;
   height: 61%;
-  left: 30.0rem;
-  width: calc(100% - 60.0rem);
+  left: 30rem;
+  width: calc(100% - 60rem);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -175,7 +173,7 @@
   top: 30%;
   height: 61%;
   right: 2%;
-  width: 26.0rem;
+  width: 26rem;
   overflow-y: scroll;
   display: flex;
   flex-direction: column;
@@ -185,14 +183,14 @@
 }
 
 .album-track {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   width: 100%;
   display: flex;
   flex-direction: row;
   gap: 0.15rem;
   border: 1px solid black;
 }
-            
+
 .track-title {
   flex: 1;
   display: flex;
@@ -203,7 +201,7 @@
 }
 
 .track-play {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   display: flex;
   flex-direction: row;
   align-items: center;

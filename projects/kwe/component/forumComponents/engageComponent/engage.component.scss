@@ -32,11 +32,11 @@
 }
 
 .engage-confirm {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;;
+  gap: 0.15rem;
 }
 
 .engage-confirm-accept,
@@ -55,7 +55,7 @@
 }
 
 .engage-thread-info {
-  flex: 0 0 20.0rem;
+  flex: 0 0 20rem;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -96,8 +96,8 @@
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.35rem;
-  font-size: 1.0em;
-  line-height: 1.0em;
+  font-size: 1em;
+  line-height: 1em;
   text-wrap: wrap;
   overflow-y: scroll;
   background-color: whitesmoke;
@@ -106,7 +106,7 @@
 .engage-access {
   flex: 0 0 2.5rem;
   width: 100%;
-  font-size: 1.0em;
+  font-size: 1em;
   padding-left: 0.35rem;
   display: flex;
   align-content: center;
@@ -121,7 +121,7 @@
 .engage-hashtags {
   flex: 0 0 2.5rem;
   width: 100%;
-  font-size: 1.0em;
+  font-size: 1em;
   padding-left: 0.35rem;
   display: flex;
   align-content: center;
@@ -134,13 +134,13 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  gap: 0.2rem;
+  gap: 0.15rem;
 }
 
 .engage-title {
   flex: 0 0 10%;
   font-size: 1.4em;
-  padding: 0.2rem;
+  padding: 0.15rem;
   padding-left: 0.45rem;
   resize: none;
   background-color: whitesmoke;
@@ -166,7 +166,7 @@
   min-height: auto;
   height: auto;
   margin: 0.4em 0;
-  padding: 0.2rem;
+  padding: 0.15rem;
   line-height: 1.4;
 }
 

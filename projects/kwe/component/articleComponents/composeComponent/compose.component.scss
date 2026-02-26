@@ -1,8 +1,7 @@
 .compose-container {
   position: relative;
-  top: 0%;
+  inset: 0;
   height: 100%;
-  left: 0%;
   width: 100%;
 }
 
@@ -14,9 +13,8 @@
 
 .compose-header {
   position: absolute;
-  top: 0%;
+  inset: 0;
   height: 30%;
-  left: 0%;
   width: 100%;
 }
 
@@ -26,138 +24,109 @@
   height: 62%;
   left: 10%;
   width: 80%;
+  padding: 0.15rem;
   display: flex;
   flex-direction: row;
   background-color: #544380;
-  border: 3px solid #544380;
 }
 
 .compose-confirm {
-  position: relative;
-  top: 0;
+  flex: 0 0 2.0rem;
   height: 100%;
-  left: 0;
-  width: 2%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.compose-confirm img {
-  width: 95%;
+.compose-confirm-img {
+  flex: 1;
+  max-width: 75%;
 }
 
 .compose-confirm-accept,
 .compose-confirm-reject {
-  position: relative;
-  top: 0;
-  height: 50%;
-  left: 0;
+  flex: 1;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
-  border: 2px solid #544380;
 }
 
 .compose-journal-info {
-  position: absolute;
-  top: 0;
+  flex: 0 0 20.0rem;
   height: 100%;
-  left: 2%;
-  width: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.compose-detail-split {
-  position: relative;
-  inset: 0;
-  height: 50%;
-  width: 100%;
+.compose-banner {
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: black;
 }
 
-.compose-banner {
+.compose-banner-img {
+  flex: 1;
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
 }
 
 .compose-details {
-  position: absolute;
-  top: 0;
-  height: calc(100% - 7.4em);
-  width: 100%;
-  padding-left: 0.35rem;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  padding: 0.5rem;
   gap: 0.25rem;
   font-size: 1.0em;
   line-height: 1.2em;
   text-wrap: wrap;
   overflow-y: scroll;
   background-color: whitesmoke;
-  border: 2px solid #544380;
 }
 
-.compose-access {
-  position: absolute;
-  bottom: 7.4rem;
-  height: 2.4rem;
+.compose-access,
+.compose-hashtags {
+  flex: 0 0 2.5rem;
   width: 100%;
   font-size: 1.0em;
-  padding-left: 0.35rem;
+  padding-left: 0.5rem;
   display: flex;
   align-content: center;
-  border: 2px solid #544380;
 }
 
 .compose-category {
-  position: absolute;
-  bottom: 2.4rem;
-  height: 5rem;
+  flex: 0 0 5.0rem;
   width: 100%;
-  border: 2px solid #544380;
-}
-
-.compose-hashtags {
-  position: absolute;
-  bottom: 0rem;
-  height: 2.4rem;
-  width: 100%;
-  font-size: 1.0em;
-  padding-left: 0.35rem;
-  display: flex;
-  align-content: center;
-  border: 2px solid #544380;
 }
 
 .compose-content {
-  position: absolute;
-  top: 0;
-  left: 27%;
-  width: 73%;
+  flex: 1;
+  min-width: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  gap: 0.2rem;
-  border: 2px solid #544380;
+  gap: 0.15rem;
 }
 
 .compose-title {
-  flex: 0 0 8%;
-  font-size: 1.2em;
-  padding: 0.2rem;
-  padding-left: 0.45rem;
+  flex: 0 0 5.0rem;
+  font-size: 1.5em;
+  line-height: 2.0rem;
+  padding: 0.5rem;
   resize: none;
   background-color: whitesmoke;
 }
 
 .compose-title::placeholder {
-  font-size: 1.2em;
-  display: flex;
-  align-items: center;
+  font-size: 1.5em;
 }
 
 .compose-footer {

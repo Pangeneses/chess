@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { throwError } from 'rxjs';
 
 import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
@@ -96,13 +97,27 @@ export class ShowcaseComponent implements OnInit {
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
 
-    if (input.files && input.files.length > 0) {
-      this.abannerFile = input.files[0];
-
-      const reader = new FileReader();
-      reader.onload = () => (this.abannerURL = reader.result as string);
-      reader.readAsDataURL(this.abannerFile);
+    if (!input.files || input.files.length === 0) {
+      return;
     }
+
+    const file = input.files[0];
+
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/webp'];
+
+    if (!allowedTypes.includes(file.type)) {
+      alert('Only JPG or WEBP images are allowed.');
+      input.value = ''; 
+      this.abannerFile = null; 
+      this.abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.png';
+      return;
+    }
+
+    this.abannerFile = file;
+
+    const reader = new FileReader();
+    reader.onload = () => (this.abannerURL = reader.result as string);
+    reader.readAsDataURL(file);
   }
 
   submitArtist(): void {
@@ -143,8 +158,13 @@ export class ShowcaseComponent implements OnInit {
         this.CurrentArtist = res;
         this.router.navigate(['/artists']);
       },
-      error: () => {
-        alert('Upload failed: Unknown error');
+
+      error: (err) => {
+        console.error('Artist save failed:', err);
+
+        const message = err?.error?.error || err?.error?.message || err?.message || 'Unknown error';
+
+        alert('Upload failed: ' + message);
       },
     });
   }

@@ -23,7 +23,7 @@
 .passport-card {
   position: relative;
   top: 20%;
-  height: 34.0rem;
+  height: 34rem;
   width: 100%;
   padding: 0.15rem;
   z-index: 999;
@@ -34,8 +34,8 @@
   top: 0;
   height: 20%;
   left: 50%;
-  transform: translateX(calc(-50% - 19.0rem));
-  width: 2.0rem;
+  transform: translateX(calc(-50% - 19rem));
+  width: 2rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -57,7 +57,7 @@
   height: 100%;
   left: 50%;
   transform: translateX(-50%);
-  width: 36.0rem;
+  width: 36rem;
   padding: 0.15rem;
   background-color: #544380;
 }
@@ -67,37 +67,37 @@
   top: 0;
   height: 100%;
   left: 50%;
-  transform: translateX(calc(-50% + 19.0rem));
-  width: 2.0rem;
+  transform: translateX(calc(-50% + 19rem));
+  width: 2rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
 }
 
 .passport-tab {
-  flex: 0 0 3.0rem;
+  flex: 0 0 3rem;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.2rem;
+  padding: 0.15rem;
   background-color: whitesmoke;
   border: 0.15em solid #544380;
-  border-radius: 0 1.0rem 1.0rem 0;
+  border-radius: 0 1rem 1rem 0;
 }
 
 .passport-close {
   position: absolute;
   bottom: 0.15rem;
-  height: 3.0rem;
-  width: 2.0rem;
+  height: 3rem;
+  width: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.2rem;
+  padding: 0.15rem;
   background-color: whitesmoke;
   border: 0.15em solid #544380;
-  border-radius: 0 1.0rem 1.0rem 0;
+  border-radius: 0 1rem 1rem 0;
 }
 
 .passport-tab-img {
