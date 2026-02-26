@@ -98,17 +98,14 @@
 }
 
 .article-title {
-  flex: 1 0 1.5rem;
-  min-height: 1.5rem;
-  max-height: 3.0rem;
+  flex: 0 0 1.5rem;
+  min-height: 0;
   font-size: 1.2em;
   min-width: 100%;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: auto;
   border-bottom: 1px solid black;
 }
 
@@ -116,12 +113,11 @@
   flex: 1;
   min-height: 0;
   font-size: 0.8em;
-  line-height: 1.4em;
-  overflow-y: hidden;
+  line-height: 1.0em;
+  overflow: auto;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
-  text-overflow: ellipsis;
 }
 
 .article-footer {
