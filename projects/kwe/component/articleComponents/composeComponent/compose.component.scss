@@ -103,6 +103,7 @@
   display: flex;
   flex-direction: column;
   padding: 0.5rem;
+  overflow-y: auto;
   background-color: whitesmoke;
 }
 
@@ -114,11 +115,11 @@
 
 .compose-detail-p {
   flex: 1;
+  min-width: 0;
   font-size: 1.0em;
   line-height: 1.2em;
   gap: 0.15rem;
   text-wrap: wrap;
-  overflow-y: scroll;
   border: none;
   outline: none;
 }
