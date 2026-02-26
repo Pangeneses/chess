@@ -42,8 +42,9 @@ const newArticle = async (req, res) => {
     const cleanedSubcategory = ArticleCategory.subcategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedSubcategory);
 
-    const cleanedBody = sanitizers.sanitizeBodyFull(ArticleBody);
-    const charCount = he.decode(cleanedBody.replace(/<[^>]*>/g, '')).trim().length;
+    const sanitizedBody = sanitizers.sanitizeBodyFull(ArticleBody);
+    const cleanedBody = sanitizedBody.html;
+    const charCount = he.decode(sanitizedBody.text).trim().length;
 
     if (charCount < 500) {
       return res.status(400).json({ error: 'Article must be at least 500 characters.' });
@@ -151,17 +152,11 @@ const getArticleChunk = async (req, res) => {
       filter.ArticleUserID = new mongoose.Types.ObjectId(FilterUserID);
     }
 
-    if (
-      typeof FilterCategory === 'string' &&
-      FilterCategory.trim()
-    ) {
+    if (typeof FilterCategory === 'string' && FilterCategory.trim()) {
       filter.ArticleCategory = FilterCategory.replace(/[\s_]/g, '');
     }
 
-    if (
-      typeof FilterSubcategory === 'string' &&
-      FilterSubcategory.trim()
-    ) {
+    if (typeof FilterSubcategory === 'string' && FilterSubcategory.trim()) {
       filter.ArticleSubcategory = FilterSubcategory.replace(/[\s_]/g, '');
     }
 
