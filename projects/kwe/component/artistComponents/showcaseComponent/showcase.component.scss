@@ -129,6 +129,10 @@
     brightness(95%) contrast(115%);
 }
 
+::placeholder { 
+  transition: color 0.2s ease; 
+}
+
 *:focus::placeholder {
   color: transparent;
 }
