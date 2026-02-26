@@ -154,16 +154,15 @@
 .engage-title {
   flex: 0 0 2.5rem;
   font-size: 1.5rem;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
   padding: 0.5rem;
+  margin: 0;
   resize: none;
   background-color: whitesmoke;
 }
 
 .engage-title::placeholder {
   font-size: 1.5rem;
+  margin: 0;
 }
 
 .engage-text-container {
