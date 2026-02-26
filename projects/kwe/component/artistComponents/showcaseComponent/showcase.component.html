@@ -1,10 +1,6 @@
 <div class="showcase-container">
   <div class="showcase-abanner" (click)="onFileSelectTriggered()">
-    @if (abannerFile) {
-      <img src="{{ abannerURL }}" alt="Banner" />
-    } @else {
-      <img src="{{ ABANNER_REPO }}/{{ abannerURL }}" alt="Banner" />
-    }
+    <img src="{{ abannerURL }}" alt="Banner" />
   </div>
   <input
     type="file"
