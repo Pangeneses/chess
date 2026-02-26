@@ -93,7 +93,10 @@ const getJournal = async (req, res) => {
     }).lean();
 
     if (!journal) {
-      return res.status(404).json({ error: 'Journal not found.' });
+      return res.status(200).json({
+        Journal: null,
+        message: 'Journal does not exist yet.',
+      });
     }
 
     return res.status(200).json({

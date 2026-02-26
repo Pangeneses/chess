@@ -67,11 +67,12 @@ export class ComposeComponent implements OnInit {
         next: (journal: Journal | null) => {
           if (journal) {
             this.userJournal = journal;
-
             this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
+            return;
           }
           else {
             this.isPassport = true;
+            return;
           }
         },
         error: (err) => {
