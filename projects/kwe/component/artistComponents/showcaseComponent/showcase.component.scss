@@ -12,10 +12,6 @@
   box-sizing: border-box;
 }
 
-*:focus::placeholder {
-  color: transparent;
-}
-
 .showcase-abanner {
   position: absolute;
   top: 7.5%;
@@ -131,5 +127,9 @@
   font-size: 3em;
   filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg)
     brightness(95%) contrast(115%);
+}
+
+*:focus::placeholder {
+  color: transparent;
 }
 
