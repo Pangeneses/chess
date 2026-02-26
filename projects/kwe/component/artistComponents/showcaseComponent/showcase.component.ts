@@ -9,7 +9,7 @@ import { ArtistService } from '../../../service/artistService/artist.service';
 import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
-import { ArtistExtended } from '@kwe/types/artistType/artist.type';
+import { Artist, ArtistExtended } from '@kwe/types/artistType/artist.type';
 
 @Component({
   selector: 'app-component-showcase',
@@ -116,8 +116,7 @@ export class ShowcaseComponent implements OnInit {
       return;
     }
 
-    const defaultBanner = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
-    if (this.abannerURL === defaultBanner) {
+    if (!this.abannerFile) {
       alert('Please upload a banner image before submitting your artist profile.');
       return;
     }
@@ -130,18 +129,18 @@ export class ShowcaseComponent implements OnInit {
       return;
     }
 
-    const artistData: ArtistExtended = {
+    const artistData: Artist = {
       UserID: this.CurrentUser.ID,
       Name: this.artistName,
       ABanner: this.abannerURL,
       About: this.artistAbout,
       Location: this.artistLocation,
-      ArtistID: this.CurrentArtist!.ArtistID,
     };
 
-    this.artistService.updateArtist(artistData, this.abannerFile).subscribe({
-      next: () => {
+    this.artistService.saveArtist(artistData, this.abannerFile).subscribe({
+      next: (res) => {
         alert('Artist uploaded!');
+        this.CurrentArtist = res;
         this.router.navigate(['/artists']);
       },
       error: () => {

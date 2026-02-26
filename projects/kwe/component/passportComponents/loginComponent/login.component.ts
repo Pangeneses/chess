@@ -48,7 +48,6 @@ export class LoginComponent {
 
     this.loginUserService.loginUser(username, password).subscribe({
       next: (res) => {
-        console.log('LOGIN SUCCESS:', res);
         this.isLoading = false;
         this.notify.emit();
       },

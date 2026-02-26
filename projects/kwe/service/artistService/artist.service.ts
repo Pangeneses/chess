@@ -126,106 +126,44 @@ export class ArtistService {
 
   /* ---------- create / update artist ---------- */
 
-  saveArtist(artist: Artist, abannerFile: File): boolean {
-    if (!artist.UserID) return false;
-    if (!artist.Name || !artist.Location) return false;
-
-    if (!abannerFile) {
-      alert('ABanner is required.');
-      return false;
-    }
-
-    const payload: Artist = { ...artist };
-
-    const maxSize = 4 * 1024 * 1024;
-    if (abannerFile.size > maxSize) {
-      alert('ABanner file size is too large! Max size is 4MB.');
-      return false;
-    }
-
-    const formData = new FormData();
-    formData.append('file', abannerFile);
-
-    this.http
-      .post<any>(`${this.ABANNER_API}`, formData)
-      .pipe(
-        switchMap((res: any) => {
-          payload.ABanner = res.file.filename;
-
-          return this.http.post<any>(`${this.ARTIST_API}`, payload);
-        }),
-        catchError((err) => {
-          console.error('ABanner upload failed:', err);
-          alert('Failed to upload abanner. Please try again.');
-          return throwError(() => err);
-        }),
-      )
-      .subscribe({
-        next: () => {
-          console.log('Artist saved successfully');
-        },
-        error: (err) => {
-          console.error('Save artist failed:', err);
-
-          if (payload.ABanner) {
-            this.http
-              .delete(`${this.ABANNER_API}/${payload.ABanner}`)
-              .subscribe({
-                next: () => console.log('Rolled back abanner:', payload.ABanner),
-                error: (delErr) => console.error('Failed to delete orphaned abanner:', delErr),
-              });
-          }
-
-          alert('Failed to save artist. Please try again.');
-        },
-      });
-
-    return true;
-  }
-
-  updateArtist(artist: ArtistExtended, abannerFile: File | null): Observable<any> {
+  saveArtist(artist: Artist, abannerFile: File): Observable<ArtistExtended | null> {
     if (!artist.UserID) {
       return throwError(() => new Error('Missing UserID'));
     }
 
-    const payload: ArtistExtended = { ...artist };
+    if (!artist.Name || !artist.Location) {
+      return throwError(() => new Error('Missing required artist fields'));
+    }
 
     if (!abannerFile) {
-      return this.http.put<any>(
-        `${this.ARTIST_API}/${artist.ArtistID}`,
-        payload,
-      );
+      return throwError(() => new Error('ABanner is required'));
     }
 
     const maxSize = 4 * 1024 * 1024;
     if (abannerFile.size > maxSize) {
-      return throwError(() => new Error('ABanner file too large'));
+      return throwError(() => new Error('ABanner file size exceeds 4MB'));
     }
+
+    const payload: Artist = { ...artist };
 
     const formData = new FormData();
     formData.append('file', abannerFile);
 
-    return this.http.post<any>(`${this.ABANNER_API}`, formData).pipe(
-      switchMap((res) => {
-        payload.ABanner = res.file.filename;
-
-        return this.http.post<any>(`${this.ARTIST_API}`, payload).pipe(
-          tap(() => {
-            if (artist.ABanner) {
-              this.http
-                .delete(`${this.ABANNER_API}/${artist.ABanner}`)
-                .subscribe();
-            }
-          }),
-        );
+    return this.http.post<any>(this.ABANNER_API, formData).pipe(
+      switchMap((uploadRes) => {
+        payload.ABanner = uploadRes.file.filename;
+        return this.http.post<ArtistExtended>(this.ARTIST_API, payload);
       }),
-      catchError((err) => {
-        console.error('Update failed:', err);
 
+      catchError((err) => {
+        console.error('Artist save failed:', err);
+
+        // Rollback if banner was uploaded
         if (payload.ABanner) {
-          this.http
-            .delete(`${this.ABANNER_API}/${payload.ABanner}`)
-            .subscribe();
+          this.http.delete(`${this.ABANNER_API}/${payload.ABanner}`).subscribe({
+            next: () => console.log('Rolled back ABanner:', payload.ABanner),
+            error: (delErr) => console.error('Failed to delete orphaned ABanner:', delErr),
+          });
         }
 
         return throwError(() => err);

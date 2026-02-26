@@ -1,8 +1,7 @@
 .showcase-container {
   position: relative;
-  top: 0%;
+  inset: 0;
   height: 100%;
-  left: 0%;
   width: 100%;
 }
 
@@ -118,7 +117,7 @@
 }
 
 .showcase-confirm img {
-  width: 95%;
+  flex: 1;
 }
 
 .showcase-confirm-accept,
