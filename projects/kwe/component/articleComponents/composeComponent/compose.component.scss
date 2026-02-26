@@ -33,7 +33,7 @@
 }
 
 .compose-confirm {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -58,7 +58,7 @@
 }
 
 .compose-journal-info {
-  flex: 0 0 20.0rem;
+  flex: 0 0 20rem;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -109,14 +109,14 @@
 
 .compose-detail-l {
   flex: 0 0 1.5rem;
-  font-size: 1.0em;
+  font-size: 1em;
   line-height: 1.2em;
 }
 
 .compose-detail-p {
   flex: 1;
   min-width: 0;
-  font-size: 1.0em;
+  font-size: 1em;
   line-height: 1.2em;
   gap: 0.15rem;
   text-wrap: wrap;
@@ -128,7 +128,7 @@
 .compose-hashtags {
   flex: 0 0 2.5rem;
   min-width: 100%;
-  font-size: 1.0em;
+  font-size: 1em;
   padding-left: 0.5rem;
   display: flex;
   align-content: center;
@@ -199,11 +199,11 @@
 .exit-modal {
   position: fixed;
   top: 50%;
-  height: 15.0rem;
+  height: 15rem;
   left: 50%;
-  width: 30.0rem;
+  width: 30rem;
   transform: translate(-50%, -50%);
-  padding: 2.0rem;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -218,7 +218,7 @@
 
 .exit-modal-buttons {
   display: flex;
-  gap: 1.0rem;
+  gap: 1rem;
   justify-content: center;
 }
 
@@ -226,7 +226,7 @@
 .exit-modal-no {
   flex: 1;
   padding: 0.75rem 1.5rem;
-  font-size: 1.0rem;
+  font-size: 1rem;
   border: none;
   border-radius: 0.25rem;
 }
