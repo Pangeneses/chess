@@ -134,9 +134,11 @@ export class EngageComponent implements OnInit {
   onFocus() {
     this.showPlaceholder = false;
   }
-  
+
   onBlur() {
-    this.showPlaceholder = !this.threadTitle;
+    if (this.threadTitle === '') {
+      this.showPlaceholder = true;
+    }
   }
 
   today = new Date();
@@ -157,9 +159,13 @@ export class EngageComponent implements OnInit {
       return;
     }
 
-    if (this.categoryFilter.subcategory === 'Unspecified' &&
-       !(this.categoryFilter.category === CategoryEnum.ReDS ||
-        this.categoryFilter.category === CategoryEnum.HoRD)) {
+    if (
+      this.categoryFilter.subcategory === 'Unspecified' &&
+      !(
+        this.categoryFilter.category === CategoryEnum.ReDS ||
+        this.categoryFilter.category === CategoryEnum.HoRD
+      )
+    ) {
       alert('Cannot submit thread: required subcatagory selection.');
       return;
     }

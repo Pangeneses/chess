@@ -172,7 +172,9 @@ export class ComposeComponent implements OnInit {
   }
   
   onBlur() {
-    this.showPlaceholder = !this.articleTitle;
+    if (this.articleTitle === '') {
+      this.showPlaceholder = true;
+    }
   }
 
   today = new Date();
