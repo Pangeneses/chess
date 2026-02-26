@@ -151,16 +151,7 @@
 }
 
 .compose-title::placeholder {
-  flex: 1;
-  min-height: 2.5rem;
-  max-height: 5.0rem;
   font-size: 1.4rem;
-  padding: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  resize: none;
-  background-color: whitesmoke;
 }
 
 .compose-document {

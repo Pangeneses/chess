@@ -42,11 +42,11 @@
     </div>
 
     <div class="compose-content">
-      <textarea
+      <input
         class="compose-title"
         placeholder="ARTICLE TITLE"
         [(ngModel)]="articleTitle"
-      ></textarea>
+      ></input>
 
       <app-component-document class="compose-document" [html]="richTextContent" (htmlChange)="richTextContent = $event">
       </app-component-document>
