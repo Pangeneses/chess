@@ -121,7 +121,7 @@
   line-height: 1em;
   display: flex;
   flex-direction: column;
-  padding-top: 0.1rem;
+  padding-top: 0.15rem;
   text-wrap: wrap;
 }
 
@@ -153,14 +153,17 @@
 
 .engage-title {
   flex: 0 0 2.5rem;
-  font-size: 1.5em;
+  font-size: 1.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   padding: 0.5rem;
   resize: none;
   background-color: whitesmoke;
 }
 
 .engage-title::placeholder {
-  font-size: 1.5em;
+  font-size: 1.5rem;
 }
 
 .engage-text-container {
