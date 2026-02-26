@@ -124,10 +124,9 @@
   text-overflow: ellipsis;
 }
 
-.article-footer,
-.article-hashtags {
+.article-footer {
   flex: 0 0 1.0rem;
-  padding: 0.5rem;
+  padding: 0.5rem 0.2rem 0.2rem 0.2rem;
   display: flex;
   flex-direction: row;
   border-top: 1px solid black;
@@ -138,6 +137,15 @@
 .article-category {
   flex: 1;
   font-size: 0.6em;
+}
+
+.article-hashtags {
+  flex: 0 0 1.0rem;
+  padding: 0.5rem 0.2rem 0.2rem 0.2rem;
+  display: flex;
+  flex-direction: row;
+  font-size: 0.6em;
+  border-top: 1px solid black;
 }
 
 .repository-footer {
