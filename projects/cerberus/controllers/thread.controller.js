@@ -38,10 +38,10 @@ const newThread = async (req, res) => {
       return res.status(400).json({ error: 'ThreadAccess must be 0 - 60.' });
     }
 
-    const cleanedCategory = ThreadCategory.replace(/[\s_]/g, '');
+    const cleanedCategory = ThreadCategory.category.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedCategory);
 
-    const cleanedSubcategory = ThreadSubcategory.replace(/[\s_]/g, '');
+    const cleanedSubcategory = ThreadCategory.subcategory.replace(/[\s_]/g, '');
     sanitizers.validateCategory(cleanedSubcategory);
 
     sanitizers.validateHashtags(ThreadHashtags || []);
@@ -284,9 +284,7 @@ const updateThreadInternal = async (req, res) => {
     if (updates.ThreadCategory) {
       updates.ThreadCategory = updates.ThreadCategory.replace(/[\s_]/g, '');
       sanitizers.validateCategory(updates.ThreadCategory);
-    }
 
-    if (updates.ThreadSubcategory) {
       updates.ThreadSubcategory = updates.ThreadSubcategory.replace(/[\s_]/g, '');
       sanitizers.validateCategory(updates.ThreadSubcategory);
     }
