@@ -11,7 +11,7 @@ import { Thread, ThreadExtended, ThreadsResponse } from '../../types/threadTypes
 
 @Injectable({ providedIn: 'root' })
 export class ThreadService {
-  private readonly endpoints = environment.endpoints;
+  readonly THREAD_API = environment.endpoints.cerberus.baseV1 + '/thread';
 
   private readonly STORAGE_KEY = 'thread_v1';
 
@@ -109,10 +109,17 @@ export class ThreadService {
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
-    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
+    if (options.filter?.FilterUserID)
+      params = params.set('FilterUserID', options.filter.FilterUserID);
 
-    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
-      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
+    if (
+      options.filter?.FilterCategory &&
+      options.filter?.FilterCategory.category !== CategoryEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterCategory',
+        options.filter.FilterCategory.category.replace(/[\s_]/g, ''),
+      );
     }
 
     if (
@@ -146,7 +153,7 @@ export class ThreadService {
     }
 
     return this.http
-      .get<ThreadsResponse>(`${this.endpoints.cerberus.baseV1}/thread/chunk`, { params })
+      .get<ThreadsResponse>(`${this.THREAD_API}/chunk`, { params })
       .pipe(
         map((res) => res.Threads),
         map((arr) => arr.map(this.normalize)),
@@ -160,11 +167,13 @@ export class ThreadService {
 
   /* ---------- single ---------- */
 
-  getThreadByID(id: string): Observable<any> {
-    return this.http.get(`${this.endpoints.cerberus.baseV1}/thread/${id}`);
+  getThreadByID(id: string): Observable<ThreadExtended> {
+    return this.http.get<{ Thread: ThreadExtended }>(`${this.THREAD_API}/${id}`).pipe(
+      map((res) => res.Thread), // Extract the Thread object
+    );
   }
 
   newThread(thread: Thread): Observable<any> {
-    return this.http.post(`${this.endpoints.cerberus.baseV1}/thread`, thread);
+    return this.http.post(`${this.THREAD_API}`, thread);
   }
 }
