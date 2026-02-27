@@ -153,8 +153,10 @@
 
 .engage-title {
   flex: 1;
+  max-width: 100%;
   width: 100%;
-  min-height: 0;
+  min-height: 2.5rem;
+  max-height: 5.0rem;
 }
 
 .engage-text-container {
