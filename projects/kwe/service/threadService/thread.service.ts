@@ -21,12 +21,6 @@ export class ThreadService {
   private activeFilterKey = '';
 
   constructor(private http: HttpClient) {
-    this.restore();
-  }
-
-  /* ---------- persistence ---------- */
-
-  private restore(): void {
     try {
       const raw = localStorage.getItem(this.STORAGE_KEY);
       if (!raw) return;
@@ -39,6 +33,8 @@ export class ThreadService {
       this.threadsSubject.next([]);
     }
   }
+
+  /* ---------- persistence ---------- */
 
   private persist(list: ThreadExtended[]): void {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
@@ -152,25 +148,23 @@ export class ThreadService {
       params = params.set('FilterTo', endOfDay.toISOString());
     }
 
-    return this.http
-      .get<ThreadsResponse>(`${this.THREAD_API}/chunk`, { params })
-      .pipe(
-        map((res) => res.Threads),
-        map((arr) => arr.map(this.normalize)),
-        tap((list) => {
-          if (list.length) this.merge(list);
-        }),
-        map((list) => list.length > 0),
-        catchError(() => of(false)),
-      );
+    return this.http.get<ThreadsResponse>(`${this.THREAD_API}/chunk`, { params }).pipe(
+      map((res) => res.Threads),
+      map((arr) => arr.map(this.normalize)),
+      tap((list) => {
+        if (list.length) this.merge(list);
+      }),
+      map((list) => list.length > 0),
+      catchError(() => of(false)),
+    );
   }
 
   /* ---------- single ---------- */
 
   getThreadByID(id: string): Observable<ThreadExtended> {
-    return this.http.get<{ Thread: ThreadExtended }>(`${this.THREAD_API}/${id}`).pipe(
-      map((res) => res.Thread), // Extract the Thread object
-    );
+    return this.http
+      .get<{ Thread: ThreadExtended }>(`${this.THREAD_API}/${id}`)
+      .pipe(map((res) => res.Thread));
   }
 
   newThread(thread: Thread): Observable<any> {

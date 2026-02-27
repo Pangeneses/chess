@@ -110,13 +110,24 @@ export class ThreadComponent implements OnInit {
   onNewReply(): void {
     this.isNewReply = false;
 
+    console.log('Current thread:', this.thread); // DEBUG
+    console.log('Thread ID:', this.thread.ThreadID); // DEBUG
+
+    if (!this.thread.ThreadID) {
+      console.error('No thread ID available');
+      return;
+    }
+
     this.threadService.getThreadByID(this.thread.ThreadID).subscribe({
       next: (updatedThread) => {
-        console.log('Updated thread:', updatedThread); // DEBUG
-        console.log('ThreadPosts:', updatedThread.ThreadPosts); // DEBUG
-
+        console.log('Updated thread response:', updatedThread);
         this.thread = updatedThread;
-        this.fetchPosts();
+
+        if (this.thread.ThreadPosts && this.thread.ThreadPosts.length > 0) {
+          this.fetchPosts();
+        }
+
+        this.cdr.markForCheck();
       },
       error: (err) => {
         console.error('Failed to fetch thread by ID:', err);
