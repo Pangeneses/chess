@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { UserService } from '../../../service/userService/user.service';
@@ -17,11 +17,12 @@ import { UserExtended } from '../../../types/userTypes/user.types';
   styleUrl: './reply.component.scss',
 })
 export class ReplyComponent implements OnInit {
+  @Output() contentChange = new EventEmitter<string>(); // Emit content changes
+
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  @Input() richTextContent: string = '';
-
   CurrentUser: UserExtended | null = null;
+  richTextContent: string = ''; // Internal state
 
   constructor(
     private userService: UserService,

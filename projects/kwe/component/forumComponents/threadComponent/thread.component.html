@@ -54,10 +54,7 @@
         }
 
         @if (isNewReply) {
-          <app-component-reply
-            class="thread-reply"
-            [(richTextContent)]="replyContent"
-          />
+          <app-component-reply class="thread-reply" (contentChange)="replyContent = $event" />
         }
       </div>
     </div>

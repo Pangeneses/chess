@@ -6,5 +6,6 @@
   <app-component-document 
     class="reply-document"
     [(html)]="richTextContent"
+    (htmlChange)="contentChange.emit($event)"
   ></app-component-document>
 </div>
