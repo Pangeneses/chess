@@ -107,33 +107,38 @@ export class ThreadComponent implements OnInit {
     this.isNewReply = true;
   }
 
-  onNewReply(): void {
-    this.isNewReply = false;
+onNewReply(): void {
+  this.isNewReply = false;
 
-    console.log('Current thread:', this.thread); // DEBUG
-    console.log('Thread ID:', this.thread.ThreadID); // DEBUG
+  console.log('Current thread:', this.thread);
+  console.log('Thread ID:', this.thread.ThreadID);
 
-    if (!this.thread.ThreadID) {
-      console.error('No thread ID available');
-      return;
-    }
-
-    this.threadService.getThreadByID(this.thread.ThreadID).subscribe({
-      next: (updatedThread) => {
-        console.log('Updated thread response:', updatedThread);
-        this.thread = updatedThread;
-
-        if (this.thread.ThreadPosts && this.thread.ThreadPosts.length > 0) {
-          this.fetchPosts();
-        }
-
-        this.cdr.markForCheck();
-      },
-      error: (err) => {
-        console.error('Failed to fetch thread by ID:', err);
-      },
-    });
+  if (!this.thread.ThreadID) {
+    console.error('No thread ID available');
+    return;
   }
+
+  this.threadService.getThreadByID(this.thread.ThreadID).subscribe({
+    next: (updatedThread) => {
+      console.log('Updated thread response:', updatedThread);
+      console.log('Updated ThreadPosts:', updatedThread.ThreadPosts); // ADD THIS
+      
+      this.thread = updatedThread;
+
+      if (this.thread.ThreadPosts && this.thread.ThreadPosts.length > 0) {
+        console.log('Fetching posts with IDs:', this.thread.ThreadPosts); // ADD THIS
+        this.fetchPosts();
+      } else {
+        console.log('No posts to fetch'); // ADD THIS
+      }
+      
+      this.cdr.markForCheck();
+    },
+    error: (err) => {
+      console.error('Failed to fetch thread by ID:', err);
+    },
+  });
+}
 
   onDiscardReply() {
     this.isNewReply = false;
