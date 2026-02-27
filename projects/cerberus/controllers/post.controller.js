@@ -126,13 +126,23 @@ const getPostChunk = async (req, res) => {
   try {
     let { PostIDs } = req.query;
 
+    console.log('Raw PostIDs:', PostIDs); // DEBUG
+    console.log('Type:', typeof PostIDs); // DEBUG
+
     if (!PostIDs) {
       return res.status(400).json({ error: 'Missing PostIDs parameter(s).' });
     }
 
     const ids = Array.isArray(PostIDs) ? PostIDs : [PostIDs];
+    
+    console.log('Processed ids:', ids); // DEBUG
 
-    const invalid = ids.find((id) => !mongoose.Types.ObjectId.isValid(id));
+    const invalid = ids.find((id) => {
+      const isValid = mongoose.Types.ObjectId.isValid(id);
+      console.log(`Checking ${id}: ${isValid}`); // DEBUG
+      return !isValid;
+    });
+    
     if (invalid) {
       return res.status(400).json({ error: `Invalid PostID: ${invalid}` });
     }
