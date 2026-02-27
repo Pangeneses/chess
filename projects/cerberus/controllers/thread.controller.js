@@ -50,8 +50,9 @@ const newThread = async (req, res) => {
       return res.status(400).json({ error: 'ThreadBody is required.' });
     }
 
-    const cleanedBody = sanitizers.sanitizeBodyFull(ThreadBody);
-    const charCount = he.decode(cleanedBody.replace(/<[^>]*>/g, '')).trim().length;
+    const sanitizedBody = sanitizers.sanitizeBodyFull(ThreadBody);
+    const cleanedBody = sanitizedBody.html;
+    const charCount = he.decode(sanitizedBody.text).trim().length;
 
     if (charCount < 100 || charCount > 3000) {
       return res.status(400).json({
