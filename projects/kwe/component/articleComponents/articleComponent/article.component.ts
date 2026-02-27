@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { TitleComponent } from '../../../component/utilityComponents/titleComponent/title.component';
@@ -13,6 +14,7 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-component-article',
   imports: [
+    FormsModule,
     CommonModule,
     HeaderComponent,
     TitleComponent,
