@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/r
 import { CommonModule } from '@angular/common';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { TitleComponent } from '../../../component/utilityComponents/titleComponent/title.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { ArticleService } from '../../../service/articleService/article.service';
@@ -14,6 +15,7 @@ import { environment } from '../../../environments/environment';
   imports: [
     CommonModule,
     HeaderComponent,
+    TitleComponent,
     FooterComponent,
     RouterLink,
     RouterLinkActive
