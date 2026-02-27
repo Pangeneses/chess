@@ -20,6 +20,7 @@ export class TitleComponent implements ControlValueAccessor, AfterViewInit {
   @Input() placeholder: string = 'TITLE';
   @Input() minHeight: number = 2.5;
   @Input() maxHeight: number = 5.0;
+  @Input() readonly: boolean = false;
   
   @ViewChild('titleInput') titleInputRef!: ElementRef<HTMLDivElement>;
   

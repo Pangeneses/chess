@@ -112,16 +112,9 @@
   gap: 0.15rem;
 }
 
-.article-title {
-  flex: 0 0 5rem;
-  font-size: 1.5em;
-  padding: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  background-color: whitesmoke;
+.engage-title {
+  flex: 0 0 auto;
+  width: 100%;
 }
 
 .article-text-container {

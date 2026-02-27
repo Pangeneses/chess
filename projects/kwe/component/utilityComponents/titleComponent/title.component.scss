@@ -22,6 +22,11 @@
   word-wrap: break-word;
   white-space: pre-wrap;
   
+  &.readonly {
+    cursor: default;
+    user-select: text; 
+  }
+  
   &:empty:before {
     content: '\200b';
   }

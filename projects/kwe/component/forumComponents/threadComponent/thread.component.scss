@@ -54,20 +54,17 @@
 }
 
 .thread-posts {
-  flex: 0 0 98%;
+  flex: 1;
+  min-width: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
 }
 
-.thread-title {
-  flex: 0 0 2rem;
+.engage-title {
+  flex: 0 0 auto;
   width: 100%;
-  padding: 0.25rem;
-  display: flex;
-  align-items: center;
-  background-color: whitesmoke;
 }
 
 .thread-thread {

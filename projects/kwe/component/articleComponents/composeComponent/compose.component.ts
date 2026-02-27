@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { CategoryComponent } from '../../../component/utilityComponents/categoryComponent/category.component';
+import { TitleComponent } from '../../../component/utilityComponents/titleComponent/title.component';
 import { PassportComponent } from '../../../component/passportComponents/passportComponent/passport.component';
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
@@ -24,6 +25,7 @@ import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/en
   imports: [
     CommonModule,
     CategoryComponent,
+    TitleComponent,
     PassportComponent,
     DocumentComponent,
     HeaderComponent,
@@ -164,24 +166,6 @@ export class ComposeComponent implements OnInit {
   }
 
   articleTitle: string = '';
-
-  showPlaceholder = true;
-
-  onFocus() {
-    this.showPlaceholder = false;
-  }
-
-  onBlur(event: FocusEvent) {
-    const content = (event.target as HTMLElement).textContent?.trim() || '';
-    this.articleTitle = content;
-    this.showPlaceholder = content === '';
-  }
-
-  onInput(event: Event) {
-    const content = (event.target as HTMLElement).textContent?.trim() || '';
-    this.articleTitle = content;
-    this.showPlaceholder = content === '';
-  }
 
   today = new Date();
 

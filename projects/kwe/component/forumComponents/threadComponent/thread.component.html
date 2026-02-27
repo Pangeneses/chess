@@ -27,7 +27,13 @@
     }
 
     <div class="thread-posts">
-      <div class="thread-title">{{ thread.ThreadTitle }}</div>
+      <app-component-title
+        class="thread-title"
+        [minHeight]="2.5"
+        [maxHeight]="5.0"
+        [readonly]="true"
+        [(ngModel)]="thread.ThreadTitle"
+      />
 
       <div class="thread-thread">
         @for (post of posts; track postTrackFN($index, post)) {

@@ -44,17 +44,14 @@
     </div>
 
     <div class="compose-content">
-      <div
+      <app-component-title
         class="compose-title"
-        contenteditable="true"
-        (focus)="onFocus()"
-        (blur)="onBlur($event)"
-        (input)="onInput($event)"
-      >
-        @if (showPlaceholder) {
-          <div class="compose-placeholder">ARTICLE TITLE</div>
-        }
-      </div>
+        placeholder="ARTICLE TITLE"
+        [minHeight]="2.5"
+        [maxHeight]="5.0"
+        [readonly]="false"
+        [(ngModel)]="articleTitle"
+      />
 
       <app-component-document
         class="compose-document"

@@ -3,6 +3,7 @@ import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { TitleComponent } from '../../../component/utilityComponents/titleComponent/title.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { ReplyComponent } from '../replyComponent/reply.component';
@@ -21,6 +22,7 @@ import { PostExtended } from '../../../types/postTypes/post.types';
   imports: [
     CommonModule,
     HeaderComponent,
+    TitleComponent,
     ReplyComponent,
     FooterComponent,
     RouterLink,

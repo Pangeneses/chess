@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { CategoryComponent } from '../../../component/utilityComponents/categoryComponent/category.component';
-import { TitleComponent } from '../../../component/utilityComponents/titleComponent/title.component'
+import { TitleComponent } from '../../../component/utilityComponents/titleComponent/title.component';
 import { DocumentComponent } from '../../../component/utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -130,24 +130,6 @@ export class EngageComponent implements OnInit {
   }
 
   threadTitle: string = '';
-
-  showPlaceholder = true;
-
-  onFocus() {
-    this.showPlaceholder = false;
-  }
-
-  onBlur(event: FocusEvent) {
-    const content = (event.target as HTMLElement).textContent?.trim() || '';
-    this.threadTitle = content;
-    this.showPlaceholder = content === '';
-  }
-
-  onInput(event: Event) {
-    const content = (event.target as HTMLElement).textContent?.trim() || '';
-    this.threadTitle = content;
-    this.showPlaceholder = content === '';
-  }
 
   today = new Date();
 
