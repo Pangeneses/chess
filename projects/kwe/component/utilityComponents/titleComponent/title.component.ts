@@ -1,9 +1,10 @@
-import { Component, Input, Output, EventEmitter, forwardRef } from '@angular/core';
+import { Component, Input, forwardRef, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-component-title',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './title.component.html',
   styleUrl: './title.component.scss',
@@ -15,16 +16,24 @@ import { CommonModule } from '@angular/common';
     }
   ]
 })
-export class TitleComponent implements ControlValueAccessor {
+export class TitleComponent implements ControlValueAccessor, AfterViewInit {
   @Input() placeholder: string = 'TITLE';
-  @Input() maxLines: number = 1;
+  @Input() minHeight: number = 2.5;
+  @Input() maxHeight: number = 5.0;
+  
+  @ViewChild('titleInput') titleInputRef!: ElementRef<HTMLDivElement>;
   
   value: string = '';
   showPlaceholder = true;
   disabled = false;
+  currentHeight: number = 2.5;
 
   private onChange: (value: string) => void = () => {};
   private onTouched: () => void = () => {};
+
+  ngAfterViewInit() {
+    this.adjustHeight();
+  }
 
   onFocus(): void {
     this.showPlaceholder = false;
@@ -43,11 +52,31 @@ export class TitleComponent implements ControlValueAccessor {
     this.value = content;
     this.showPlaceholder = content === '';
     this.onChange(content);
+    this.adjustHeight();
+  }
+
+  private adjustHeight(): void {
+    if (!this.titleInputRef) return;
+    
+    const element = this.titleInputRef.nativeElement;
+    
+    element.style.height = `${this.minHeight}rem`;
+    
+    const scrollHeight = element.scrollHeight;
+    const minPx = this.minHeight * 16;
+    const maxPx = this.maxHeight * 16;
+    
+    const newHeightPx = Math.min(Math.max(scrollHeight, minPx), maxPx);
+    const newHeightRem = newHeightPx / 16;
+    
+    this.currentHeight = newHeightRem;
+    element.style.height = `${newHeightRem}rem`;
   }
 
   writeValue(value: string): void {
     this.value = value || '';
     this.showPlaceholder = !this.value;
+    setTimeout(() => this.adjustHeight(), 0);
   }
 
   registerOnChange(fn: (value: string) => void): void {

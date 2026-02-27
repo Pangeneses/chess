@@ -152,16 +152,14 @@
 }
 
 .engage-title {
-  flex: 1;
-  max-width: 100%;
+  flex: 0 0 auto;
   width: 100%;
-  min-height: 2.5rem;
-  max-height: 5.0rem;
 }
 
 .engage-text-container {
   flex: 1;
-  overflow: hidden;
+  min-height: 0;
+  overflow-y: auto;
   padding: 0.35rem;
   background-color: whitesmoke;
   scrollbar-color: #544380 whitesmoke;

@@ -1,5 +1,6 @@
-<div class="title-container" [class.two-lines]="maxLines === 2">
+<div class="title-wrapper">
   <div
+    #titleInput
     class="title-input"
     contenteditable="true"
     [attr.contenteditable]="!disabled"
