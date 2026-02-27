@@ -12,6 +12,7 @@ import { ArticleService } from '../../../service/articleService/article.service'
 import { environment } from '../../../environments/environment';
 
 import { ArticleExtended } from '../../../types/articleTypes/article.types';
+import { CategoryEnum, UnspecifiedEnum } from '@kwe/types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-article',
@@ -22,16 +23,30 @@ import { ArticleExtended } from '../../../types/articleTypes/article.types';
     TitleComponent,
     FooterComponent,
     RouterLink,
-    RouterLinkActive
+    RouterLinkActive,
   ],
   templateUrl: './article.component.html',
   styleUrls: ['./article.component.scss'],
 })
 export class ArticleComponent implements OnInit {
-
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
-  CurrentArticle: ArticleExtended | null = null;
+  CurrentArticle: ArticleExtended = {
+    ArticleID: '',
+    ArticleUserID: '',
+    ArticleUsername: '',
+    ArticleTitle: '',
+    ArticleBody: '',
+    ArticleCategory: {
+      category: CategoryEnum.Unspecified,
+      subcategory: UnspecifiedEnum.Unspecified,
+    },
+    ArticleHashtags: [],
+    ArticleDate: '',
+    ArticleJournalDesc: '',
+    ArticleJournalBanner: '',
+    ArticleVisibility: false,
+  };
 
   loading = true;
   error: string | null = null;
@@ -40,13 +55,11 @@ export class ArticleComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private articleService: ArticleService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
-    
     const navigation = this.router.currentNavigation();
     const stateArticle = navigation?.extras?.state?.['article'] || history.state?.article;
-
 
     console.log(stateArticle);
 
