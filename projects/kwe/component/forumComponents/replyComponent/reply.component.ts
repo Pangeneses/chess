@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { UserService } from '../../../service/userService/user.service';
@@ -19,9 +19,9 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 export class ReplyComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  CurrentUser: UserExtended | null = null;
+  @Input() richTextContent: string = '';
 
-  richTextContent: string = '';
+  CurrentUser: UserExtended | null = null;
 
   constructor(
     private userService: UserService,

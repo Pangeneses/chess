@@ -9,11 +9,13 @@ import { FooterComponent } from '../../siteComponents/footerComponent/footer.com
 
 import { ReplyComponent } from '../replyComponent/reply.component';
 
+import { UserService } from '../../../service/userService/user.service';
 import { ThreadService } from '../../../service/threadService/thread.service';
 import { PostService } from '../../../service/postService/post.service';
 
 import { environment } from '../../../environments/environment';
 
+import { UserExtended } from '../../../types/userTypes/user.types';
 import { CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
 import { ThreadExtended } from '../../../types/threadTypes/thread.types';
 import { PostExtended } from '../../../types/postTypes/post.types';
@@ -55,17 +57,12 @@ export class ThreadComponent implements OnInit {
     ThreadVisibility: true,
   };
 
+  CurrentUser: UserExtended | null = null;
+
   posts: PostExtended[] = [];
 
-  postTrackFN(index: number, post: PostExtended): string {
-    return post.PostID;
-  }
-
-  CleanNBSP(text: string): string {
-    return text?.replace(/\u00A0/g, ' ') ?? '';
-  }
-
   constructor(
+    private userService: UserService,
     private threadService: ThreadService,
     private postService: PostService,
     private router: Router,
@@ -83,8 +80,25 @@ export class ThreadComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (!this.thread) return;
-    this.fetchPosts();
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
+
+      if (this.CurrentUser === null) {
+        this.router.navigate(['/']);
+        return;
+      }
+
+      if (!this.thread) return;
+      this.fetchPosts();
+    });
+  }
+
+  postTrackFN(index: number, post: PostExtended): string {
+    return post.PostID;
+  }
+
+  CleanNBSP(text: string): string {
+    return text?.replace(/\u00A0/g, ' ') ?? '';
   }
 
   fetchPosts() {
@@ -102,45 +116,66 @@ export class ThreadComponent implements OnInit {
   }
 
   isNewReply = false;
+  replyContent: string = '';
 
   takeNewReply(): void {
     this.isNewReply = true;
+    this.replyContent = '';
   }
 
-onNewReply(): void {
-  this.isNewReply = false;
+  onSubmitReply(): void {
+    if (!this.CurrentUser?.ID) {
+      alert('Cannot submit reply: missing user ID.');
+      return;
+    }
 
-  console.log('Current thread:', this.thread);
-  console.log('Thread ID:', this.thread.ThreadID);
+    if (!this.thread.ThreadID) {
+      alert('Cannot submit reply: missing thread ID.');
+      return;
+    }
 
-  if (!this.thread.ThreadID) {
-    console.error('No thread ID available');
-    return;
+    if (!this.replyContent || this.replyContent.trim().length === 0) {
+      alert('Reply content is required.');
+      return;
+    }
+
+    const replyData = {
+      PostUserID: this.CurrentUser.ID,
+      PostThreadID: this.thread.ThreadID,
+      PostBody: this.replyContent,
+      PostDate: new Date().toISOString(),
+    };
+
+    this.postService.newReply(replyData).subscribe({
+      next: () => {
+        this.isNewReply = false;
+        this.replyContent = '';
+
+        // Refetch thread and posts
+        this.threadService.getThreadByID(this.thread.ThreadID).subscribe({
+          next: (updatedThread) => {
+            this.thread = updatedThread;
+
+            if (this.thread.ThreadPosts && this.thread.ThreadPosts.length > 0) {
+              this.fetchPosts();
+            }
+
+            this.cdr.markForCheck();
+          },
+          error: (err) => {
+            console.error('Failed to fetch thread by ID:', err);
+          },
+        });
+      },
+      error: (err) => {
+        console.error('Reply submission error:', err);
+        alert('Failed to submit reply. Please try again.');
+      },
+    });
   }
 
-  this.threadService.getThreadByID(this.thread.ThreadID).subscribe({
-    next: (updatedThread) => {
-      console.log('Updated thread response:', updatedThread);
-      console.log('Updated ThreadPosts:', updatedThread.ThreadPosts); // ADD THIS
-      
-      this.thread = updatedThread;
-
-      if (this.thread.ThreadPosts && this.thread.ThreadPosts.length > 0) {
-        console.log('Fetching posts with IDs:', this.thread.ThreadPosts); // ADD THIS
-        this.fetchPosts();
-      } else {
-        console.log('No posts to fetch'); // ADD THIS
-      }
-      
-      this.cdr.markForCheck();
-    },
-    error: (err) => {
-      console.error('Failed to fetch thread by ID:', err);
-    },
-  });
-}
-
-  onDiscardReply() {
+  onDiscardReply(): void {
     this.isNewReply = false;
+    this.replyContent = '';
   }
 }
