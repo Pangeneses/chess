@@ -47,7 +47,10 @@ export class ThreadComponent implements OnInit {
     ThreadPosts: [],
     ThreadDate: '',
     ThreadAccess: 0,
-    ThreadCategory: { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified },
+    ThreadCategory: {
+      category: CategoryEnum.Unspecified,
+      subcategory: UnspecifiedEnum.Unspecified,
+    },
     ThreadHashtags: [],
     ThreadVisibility: true,
   };
@@ -109,8 +112,10 @@ export class ThreadComponent implements OnInit {
 
     this.threadService.getThreadByID(this.thread.ThreadID).subscribe({
       next: (updatedThread) => {
-        this.thread = updatedThread;
+        console.log('Updated thread:', updatedThread); // DEBUG
+        console.log('ThreadPosts:', updatedThread.ThreadPosts); // DEBUG
 
+        this.thread = updatedThread;
         this.fetchPosts();
       },
       error: (err) => {
