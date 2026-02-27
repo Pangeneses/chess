@@ -35,7 +35,7 @@
         [(ngModel)]="thread.ThreadTitle"
       />
 
-      <div class="thread-thread">
+      <div class="thread">
         @for (post of posts; track postTrackFN($index, post)) {
           <div class="thread-reply-card">
             <div class="thread-post">
@@ -48,7 +48,7 @@
             </div>
 
             <div class="thread-avatar">
-              <img src="{{ AVATAR_REPO }}/{{ post.PostAvatar }}" alt="Avatar" />
+              <img class="thread-avatar-img" src="{{ AVATAR_REPO }}/{{ post.PostAvatar }}" alt="Avatar" />
             </div>
           </div>
         }

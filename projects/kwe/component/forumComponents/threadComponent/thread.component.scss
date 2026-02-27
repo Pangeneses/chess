@@ -67,7 +67,7 @@
   width: 100%;
 }
 
-.thread-thread {
+.thread {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -77,7 +77,7 @@
 }
 
 .thread-reply-card {
-  flex: 0 0 8.5rem;
+  flex: 0 0 9.0rem;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -85,13 +85,14 @@
 
 .thread-post {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   background-color: whitesmoke;
 }
 
 .thread-reply {
-  flex: 0 0 6.8rem;
+  flex: 0 0 7.0rem;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -100,7 +101,7 @@
 }
 
 .thread-details {
-  flex: 0 0 1.7rem;
+  flex: 0 0 2.0rem;
   display: flex;
   flex-direction: row;
   padding: 0.25rem;
@@ -117,14 +118,14 @@
 }
 
 .thread-avatar {
-  flex: 0 0 15rem;
+  flex: 0 0 16rem;
   display: flex;
   justify-content: center;
   align-items: center;
   background-color: black;
 }
 
-.thread-avatar img {
+.thread-avatar-img {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
