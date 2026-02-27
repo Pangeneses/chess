@@ -106,7 +106,7 @@ export class PostService {
     });
 
     return this.http
-      .get<PostsResponse>(`${this.endpoints.cerberus.baseV1}/post/batch`, { params })
+      .get<PostsResponse>(`${this.endpoints.cerberus.baseV1}/post/chunk`, { params })
       .pipe(
         map((res: PostsResponse) => {
           const posts = res?.Posts;
