@@ -28,8 +28,9 @@ const newPost = async (req, res) => {
       return res.status(400).json({ error: 'PostBody must be a non-empty string.' });
     }
 
-    const cleanedBody = sanitizers.sanitizeBodyFull(PostBody);
-    const charCount = he.decode(cleanedBody.replace(/<[^>]*>/g, '')).trim().length;
+    const sanitizedBody = sanitizers.sanitizeBodyFull(PostBody); 
+    const cleanedBody = sanitizedBody.html; 
+    const charCount = he.decode(sanitizedBody.text).trim().length;
 
     if (charCount < 100 || charCount > 3000) {
       return res.status(400).json({
@@ -47,9 +48,7 @@ const newPost = async (req, res) => {
     }
 
     const lastPostID =
-      thread.ThreadPosts?.length > 0
-        ? thread.ThreadPosts[thread.ThreadPosts.length - 1]
-        : null;
+      thread.ThreadPosts?.length > 0 ? thread.ThreadPosts[thread.ThreadPosts.length - 1] : null;
 
     /* ---------- create post ---------- */
 
@@ -57,7 +56,7 @@ const newPost = async (req, res) => {
 
     const post = await new PostModel({
       PostUserID,
-      PostBody: cleanedBody,
+      PostBody: cleanedBody, 
       PostDate: PostDate || Date.now(),
       PostToPost: lastPostID,
       PostToThread: PostThreadID,
@@ -100,9 +99,7 @@ const getPost = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-    const user = await UserModel.findById(post.PostUserID)
-      .select('Username Avatar')
-      .lean();
+    const user = await UserModel.findById(post.PostUserID).select('Username Avatar').lean();
 
     return res.status(200).json({
       Post: {
@@ -134,7 +131,7 @@ const getPostChunk = async (req, res) => {
     }
 
     const ids = Array.isArray(PostIDs) ? PostIDs : [PostIDs];
-    
+
     console.log('Processed ids:', ids); // DEBUG
 
     const invalid = ids.find((id) => {
@@ -142,7 +139,7 @@ const getPostChunk = async (req, res) => {
       console.log(`Checking ${id}: ${isValid}`); // DEBUG
       return !isValid;
     });
-    
+
     if (invalid) {
       return res.status(400).json({ error: `Invalid PostID: ${invalid}` });
     }
@@ -155,9 +152,7 @@ const getPostChunk = async (req, res) => {
       posts.map(async (p) => {
         const UserModel = getUserModel(req.dbName);
 
-        const user = await UserModel.findById(p.PostUserID)
-          .select('Username Avatar')
-          .lean();
+        const user = await UserModel.findById(p.PostUserID).select('Username Avatar').lean();
 
         return {
           PostID: p._id.toString(),
@@ -169,7 +164,7 @@ const getPostChunk = async (req, res) => {
           PostUsername: user?.Username ?? 'Unknown',
           PostAvatar: user?.Avatar ?? null,
         };
-      })
+      }),
     );
 
     // preserve request order
@@ -202,8 +197,9 @@ const updatePostInternal = async (req, res) => {
         return res.status(400).json({ error: 'PostBody must be a non-empty string.' });
       }
 
-      const cleaned = sanitizers.sanitizeBodyFull(updates.PostBody);
-      const len = he.decode(cleaned.replace(/<[^>]*>/g, '')).trim().length;
+      const sanitizedBody = sanitizers.sanitizeBodyFull(updates.PostBody); 
+      const cleanedBody = sanitizedBody.html;
+      const len = he.decode(sanitizedBody.text).trim().length;
 
       if (len < 100 || len > 3000) {
         return res.status(400).json({
@@ -211,7 +207,7 @@ const updatePostInternal = async (req, res) => {
         });
       }
 
-      updates.PostBody = cleaned;
+      updates.PostBody = cleanedBody;
     }
 
     /* ---------- apply update ---------- */
@@ -228,9 +224,7 @@ const updatePostInternal = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-    const user = await UserModel.findById(updated.PostUserID)
-      .select('Username Avatar')
-      .lean();
+    const user = await UserModel.findById(updated.PostUserID).select('Username Avatar').lean();
 
     return res.status(200).json({
       message: 'Post updated',
