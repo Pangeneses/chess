@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
 const Schema = mongoose.Schema;
 
@@ -7,7 +7,7 @@ const PostSchema = new Schema({
     type: Schema.Types.ObjectId,
     ref: 'UserModel',
     required: true,
-    unique: false
+    unique: false,
   },
   PostBody: {
     type: String,
@@ -15,31 +15,31 @@ const PostSchema = new Schema({
     trim: false,
     minlength: 0,
     maxlength: 3000,
-    unique: false
+    unique: false,
   },
   PostDate: {
     type: Date,
     default: Date.now,
     immutable: true,
-    unique: false
+    unique: false,
   },
   PostToThread: {
     type: Schema.Types.ObjectId,
     required: false,
-    default: null
+    default: null,
   },
   PostToPost: {
     type: Schema.Types.ObjectId,
-    required: function () {
-      return this.PostToThread !== null;
-    }
+    ref: 'PostModel',
+    required: false,
+    default: null
   },
   PostVisibility: {
     type: Boolean,
     required: false,
     unique: false,
-    default: true
-  }
+    default: true,
+  },
 });
 
 const getPostModel = (dbName) => {
