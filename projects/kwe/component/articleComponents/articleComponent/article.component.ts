@@ -11,6 +11,8 @@ import { ArticleService } from '../../../service/articleService/article.service'
 
 import { environment } from '../../../environments/environment';
 
+import { ArticleExtended } from '../../../types/articleTypes/article.types';
+
 @Component({
   selector: 'app-component-article',
   imports: [
@@ -29,7 +31,7 @@ export class ArticleComponent implements OnInit {
 
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
-  CurrentArticle: any | null = null;
+  CurrentArticle: ArticleExtended | null = null;
 
   loading = true;
   error: string | null = null;
@@ -44,6 +46,9 @@ export class ArticleComponent implements OnInit {
     
     const navigation = this.router.currentNavigation();
     const stateArticle = navigation?.extras?.state?.['article'] || history.state?.article;
+
+
+    console.log(stateArticle);
 
     if (stateArticle) {
       this.CurrentArticle = stateArticle;
