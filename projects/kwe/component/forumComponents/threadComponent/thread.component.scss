@@ -70,10 +70,9 @@
 .thread-thread {
   flex: 1 1 auto;
   width: 100%;
-  gap: 0.15rem;
-  overflow-y: scroll;
   display: flex;
   flex-direction: column;
+  overflow-y: scroll;
   gap: 0.15rem;
 }
 
@@ -83,7 +82,6 @@
   width: 100%;
   display: flex;
   flex-direction: row;
-  background-color: whitesmoke;
 }
 
 .thread-post {
@@ -94,10 +92,11 @@
 }
 
 .thread-reply {
-  flex: 1;
-  max-height: 8.5rem;
+  flex: 0 0 8.5rem;
   width: 100%;
-  background-color: whitesmoke;
+  display: flex;
+  flex-direction: row;
+  padding: 0.5rem;
   border-bottom: 3px solid black;
 }
 

@@ -1,6 +1,6 @@
 .reply-container {
-  flex: 1;
-  max-height: 8.5rem;
+  position: relative;
+  height: 8.5rem;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -20,8 +20,8 @@
 .reply-avatar {
   flex: 0 0 15rem;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   background-color: black;
 }
 
