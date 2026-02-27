@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { TitleComponent } from '../../../component/utilityComponents/titleComponent/title.component';
@@ -20,6 +21,7 @@ import { PostExtended } from '../../../types/postTypes/post.types';
 @Component({
   selector: 'app-component-thread',
   imports: [
+    FormsModule,
     CommonModule,
     HeaderComponent,
     TitleComponent,
