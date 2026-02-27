@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-component-title',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './title.component.html',
   styleUrl: './title.component.scss',
@@ -18,7 +17,7 @@ import { CommonModule } from '@angular/common';
 })
 export class TitleComponent implements ControlValueAccessor {
   @Input() placeholder: string = 'TITLE';
-  @Input() maxLines: number = 1; // 1 or 2
+  @Input() maxLines: number = 1;
   
   value: string = '';
   showPlaceholder = true;
@@ -46,7 +45,6 @@ export class TitleComponent implements ControlValueAccessor {
     this.onChange(content);
   }
 
-  // ControlValueAccessor implementation
   writeValue(value: string): void {
     this.value = value || '';
     this.showPlaceholder = !this.value;

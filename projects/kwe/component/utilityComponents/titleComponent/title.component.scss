@@ -34,7 +34,7 @@
   border: none;
   
   &:empty:before {
-    content: '\200b'; // Zero-width space to maintain height
+    content: '\200b';
   }
 }
 
