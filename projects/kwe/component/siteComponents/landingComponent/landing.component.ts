@@ -26,7 +26,7 @@ export class LandingComponent {
       environment.endpoints[
         this.platformService.platform as keyof typeof environment.endpoints
       ].public;
-    this.landingUrl = `${this.IMAGE_REPO}/landing.webp`;
+    this.landingUrl = `${this.IMAGE_REPO}/Landing.webp`;
   }
 
   onEnter(): void {
