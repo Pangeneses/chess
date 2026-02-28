@@ -1,0 +1,17 @@
+<div class="account-container">
+  <app-component-passport
+    class="account-passport"
+    (loggedIn)="onLogin()"
+    [passportForm]="PassportForm.Login"
+    [isTabLogin]="true"
+    [isTabForgot]="true"
+    [isTabProfile]="true"
+    [isTabJournal]="false"
+    [isTabWallet]="false"
+    [isTabSettings]="false"
+    [isTabUsers]="true"
+    [isTabContact]="true"
+    [isTabLogout]="true"
+  >
+  </app-component-passport>
+</div>

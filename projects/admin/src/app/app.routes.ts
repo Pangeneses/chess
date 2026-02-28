@@ -1,6 +1,9 @@
 import { Routes } from '@angular/router';
 
 /*********** SITE **************/
+import { LandingComponent } from '@kwe/component/siteComponents/landingComponent/landing.component';
+import { AgeGateComponent } from '@kwe/component/siteComponents/ageGateComponent/age.gate.component';
+import { AccountComponent } from '@kwe/component/siteComponents/accountComponent/account.component';
 
 /************ FORUM **************/
 import { ForumComponent } from '@kwe/component/forumComponents/forumComponent/forum.component';
@@ -41,6 +44,9 @@ import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
+  { path: 'landing', component: LandingComponent },  
+  { path: 'gate', component: AgeGateComponent },
+  { path: 'account', component: AccountComponent },
   { path: 'forum', component: ForumComponent },
   { path: 'engage', component: EngageComponent },
   { path: 'thread', component: ThreadComponent },

@@ -1,6 +1,9 @@
 import { Routes } from '@angular/router';
 
 /*********** SITE **************/
+import { LandingComponent } from '@kwe/component/siteComponents/landingComponent/landing.component';
+import { AgeGateComponent } from '@kwe/component/siteComponents/ageGateComponent/age.gate.component';
+import { AccountComponent } from '@kwe/component/siteComponents/accountComponent/account.component';
 
 /************ FORUM **************/
 import { ForumComponent } from '@kwe/component/forumComponents/forumComponent/forum.component';
@@ -39,10 +42,12 @@ import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.
 
 /************ ROUTES **************/
 
-import { SharedLinkComponent } from '@kwe/component/utilityComponents/sharedLinkComponent/shared.link.component';
-
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
+  { path: 'landing', component: LandingComponent },  
+  { path: 'gate', component: AgeGateComponent },
+  { path: 'gate/:shareToken', component: AgeGateComponent },
+  { path: 'account', component: AccountComponent },
   { path: 'forum', component: ForumComponent },
   { path: 'engage', component: EngageComponent },
   { path: 'thread', component: ThreadComponent },
@@ -64,6 +69,5 @@ export const routes: Routes = [
   { path: 'vendors', component: VendorsComponent },
   { path: 'sell', component: SellComponent },
   { path: 'shop', component: ShopComponent },
-  { path: 'linked/:shareToken', component: SharedLinkComponent },
   { path: '**', redirectTo: '' }
 ];

@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
+import { Reset } from '../../../service/appStateResetService/app.state.reset.service';
+
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -10,7 +12,7 @@ import { environment } from '../../../environments/environment';
   templateUrl: './shared.link.component.html',
   styleUrl: './shared.link.component.scss',
 })
-export class SharedLinkComponent implements OnInit {
+export class AgeGateComponent implements OnInit {
   readonly IMAGE_REPO = environment.endpoints.baphomet.public;
 
   showAgeVerification = false;
@@ -18,19 +20,21 @@ export class SharedLinkComponent implements OnInit {
   private pendingId: string = '';
 
   constructor(
+    private reset: Reset,
     private route: ActivatedRoute,
     private router: Router,
   ) {}
 
   ngOnInit(): void {
+    this.reset.reset();
+
     this.route.paramMap.subscribe((params) => {
       const shareToken = params.get('shareToken');
 
       alert('shared token');
 
       if (shareToken) {
-
-      alert('shared token');
+        alert('shared token');
         try {
           const decoded = this.decodeShareToken(shareToken);
 
@@ -41,7 +45,6 @@ export class SharedLinkComponent implements OnInit {
           sessionStorage.setItem('pendingShareRoute', decoded.route);
           sessionStorage.setItem('pendingShareId', decoded.id);
           sessionStorage.setItem('isSharedLink', 'true');
-
         } catch (error) {
           console.error('Invalid share token', error);
           this.router.navigate(['/']);
