@@ -136,23 +136,19 @@
 .video-title-header {
   flex: 0 0 auto;
   width: 100%;
-  min-height: 2.5rem;
-  max-height: 5rem;
   display: flex;
   flex-direction: row;
+  align-items: stretch;
   gap: 0.15rem;
 }
 
 .video-title {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 2.5rem;
-  max-height: 5rem;
 }
 
 .video-link {
   flex: 0 0 2.5rem;
-  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
