@@ -52,12 +52,15 @@ export class VideoComponent implements OnInit {
     }
 
     this.route.queryParams.subscribe((params) => {
+
+      console.log(params);
       const videoID = params['id'];
 
+      console.log(videoID);
       if (videoID) {
         this.loadVideo(videoID);
       } else {
-        this.error = 'No Article ID provided.';
+        this.error = 'No Video ID provided.';
         this.loading = false;
       }
     });
