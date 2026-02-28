@@ -43,7 +43,7 @@ import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.
 /************ ROUTES **************/
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: '/' },
+  { path: '', pathMatch: 'full', redirectTo: '/landing' },
   { path: 'landing', component: LandingComponent },  
   { path: 'gate', component: AgeGateComponent },
   { path: 'gate/:shareToken', component: AgeGateComponent },
@@ -69,5 +69,5 @@ export const routes: Routes = [
   { path: 'vendors', component: VendorsComponent },
   { path: 'sell', component: SellComponent },
   { path: 'shop', component: ShopComponent },
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: '/landing' } 
 ];
