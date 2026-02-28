@@ -34,9 +34,9 @@
 
       <div class="record-details">
         <div class="record-detail">
-          <div class="record-detail-p">Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</div>
-          <div class="record-detail-p">Date: {{ today | date: 'longDate' }}</div>
-          <div class="record-detail-l">About: {{ CurrentUser?.UserBio }}</div>
+          <div class="record-detail-l">Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</div>
+          <div class="record-detail-l">Date: {{ today | date: 'longDate' }}</div>
+          <div class="record-detail-p">About: {{ CurrentUser?.UserBio }}</div>
         </div>
 
         <app-component-category
