@@ -38,8 +38,9 @@
   width: 2%;
 }
 
-.record-confirm img {
-  width: 95%;
+.record-confirm-img {
+  flex: 1;
+  max-width: 75%;
 }
 
 .record-confirm-accept,
@@ -64,7 +65,7 @@
   width: 25%;
 }
 
-.record-detail-split {
+.record-video {
   position: relative;
   inset: 0;
   height: 50%;
@@ -75,7 +76,7 @@
   background-color: black;
 }
 
-.record-video {
+.record-preview {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
@@ -88,21 +89,43 @@
   opacity: 0.5;
 }
 
-.record-creator-details {
-  position: absolute;
-  top: 0;
-  height: calc(100% - 7.4em);
-  width: 100%;
-  padding-left: 0.35rem;
+.record-details {
+  flex: 1;
+  min-height: 0;
+  min-width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 0.25rem;
+}
+
+.record-detail {
+  flex: 1;
+  min-height: 0;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  overflow-y: auto;
+  background-color: whitesmoke;
+}
+
+.record-detail-l {
+  flex: 0 0 1.5rem;
   font-size: 1em;
   line-height: 1.2em;
+}
+
+.record-detail-p {
+  flex: 1;
+  min-width: 0;
+  font-size: 1em;
+  line-height: 1.2em;
+  gap: 0.15rem;
   text-wrap: wrap;
-  overflow-y: scroll;
-  background-color: whitesmoke;
-  border: 2px solid #544380;
+  border: none;
+  outline: none;
 }
 
 .record-category {

@@ -4,19 +4,19 @@
   <div class="record-card">
     <div class="record-confirm">
       <div class="record-confirm-accept" (click)="submitVideo()">
-        <img src="/icons/save.svg" alt="Save" />
+        <img class="record-confirm-img" src="/icons/save.svg" alt="Save" />
       </div>
 
       <div class="record-confirm-reject" [routerLink]="['/movies']" routerLinkActive="active">
-        <img src="/icons/x.svg" alt="X" />
+        <img class="record-confirm-img" src="/icons/x.svg" alt="X" />
       </div>
     </div>
 
     <div class="record-creator-tab">
-      <div class="record-detail-split">
+      <div class="record-video">
         <video
           #videoPlayer
-          class="record-video"
+          class="record-preview"
           [src]="videoURL"
           controls
           (click)="onFileSelectTriggered()"
@@ -32,11 +32,11 @@
         style="display: none"
       />
 
-      <div class="record-detail-split">
-        <div class="record-creator-details">
-          <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
-          <p>Date: {{ today | date: 'longDate' }}</p>
-          <p>About: {{ CurrentUser?.UserBio }}</p>
+      <div class="record-details">
+        <div class="record-creator-detail">
+          <div class="record-creator-detail-p">Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</div>
+          <div class="record-creator-detail-p">Date: {{ today | date: 'longDate' }}</div>
+          <div class="record-creator-detail-l">About: {{ CurrentUser?.UserBio }}</div>
         </div>
 
         <app-component-category
