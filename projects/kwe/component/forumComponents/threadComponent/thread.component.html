@@ -27,13 +27,13 @@
     }
 
     <div class="thread-posts">
-      @if (thread?.ThreadTitle) {
+      @if (CurrentThread?.ThreadTitle) {
       <app-component-title
         class="thread-title"
         [minHeight]="2.5"
         [maxHeight]="5.0"
         [readonly]="true"
-        [(ngModel)]="thread!.ThreadTitle"
+        [(ngModel)]="CurrentThread!.ThreadTitle"
       />
       }
 
