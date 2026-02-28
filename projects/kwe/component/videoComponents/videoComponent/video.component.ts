@@ -46,17 +46,14 @@ export class VideoComponent implements OnInit {
 
     if (stateVideo) {
       this.CurrentVideo = stateVideo;
-      console.log(this.CurrentVideo);
       this.loading = false;
       return;
     }
 
     this.route.queryParams.subscribe((params) => {
 
-      console.log(params);
       const videoID = params['id'];
 
-      console.log(videoID);
       if (videoID) {
         this.loadVideo(videoID);
       } else {
@@ -70,6 +67,8 @@ export class VideoComponent implements OnInit {
     this.loading = true;
 
     const videoData = this.videoService.getVideoByID(videoID);
+
+    console.log(videoData);
 
     if (!videoData) {
       this.error = 'Video not found.';

@@ -41,17 +41,12 @@ export class AgeGateComponent implements OnInit {
     this.route.paramMap.subscribe((params) => {
       const shareToken = params.get('shareToken');
 
-      console.log(shareToken);
-
       if (shareToken) {
         try {
           const decoded = this.decodeShareToken(shareToken);
 
           this.pendingRoute = decoded.route;
           this.pendingId = decoded.id;
-
-      console.log(this.pendingRoute);
-      console.log(this.pendingId);
 
           this.isSharedLink = true;
         } catch (error) {
@@ -66,7 +61,6 @@ export class AgeGateComponent implements OnInit {
     if (isAdult) {
       sessionStorage.setItem('ageVerified', 'true');
       if (this.isSharedLink) {
-        alert('token');
         this.navigateToTarget(this.pendingRoute, this.pendingId);
       } else {
         this.router.navigate(['/account']);
