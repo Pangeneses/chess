@@ -30,7 +30,7 @@ export class LandingComponent {
   }
 
   onEnter(): void {
-    this.router.navigate(['/forum']);
+    this.router.navigate(['/gate']);
     this.cdr.detectChanges();
   }
 
