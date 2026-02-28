@@ -33,6 +33,7 @@ export class AgeGateComponent implements OnInit {
         this.platformService.platform as keyof typeof environment.endpoints
       ].public;
     this.landingUrl = `${this.IMAGE_REPO}/Landing.webp`;
+    alert('constructor');
   }
 
   ngOnInit(): void {
