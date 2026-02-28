@@ -14,27 +14,27 @@
 
     <div class="article-journal">
       <div class="article-banner">
-        <img class="article-banner-img" src="{{ JBANNER_REPO }}/{{ CurrentArticle.ArticleJournalBanner }}" />
+        <img class="article-banner-img" src="{{ JBANNER_REPO }}/{{ CurrentArticle?.ArticleJournalBanner }}" />
       </div>
 
       <div class="article-details">
         <div class="article-detail">
-          <div class="article-detail-l">Author: {{ CurrentArticle.ArticleUsername }}</div>
-          <div class="article-detail-l">Date: {{ CurrentArticle.ArticleDate | date:'yyyy-MM-dd' }}</div>
-          <div class="article-detail-p">Details: {{ CurrentArticle.ArticleJournalDesc }}</div>
+          <div class="article-detail-l">Author: {{ CurrentArticle?.ArticleUsername }}</div>
+          <div class="article-detail-l">Date: {{ CurrentArticle?.ArticleDate | date:'yyyy-MM-dd' }}</div>
+          <div class="article-detail-p">Details: {{ CurrentArticle?.ArticleJournalDesc }}</div>
         </div>
 
         <div class="article-category">
-          <p>{{ CurrentArticle.ArticleCategory.category }}</p>
+          <p>{{ CurrentArticle?.ArticleCategory.category }}</p>
         </div>
 
         <div class="article-subcategory">
-          <p>{{ CurrentArticle.ArticleCategory.subcategory }}</p>
+          <p>{{ CurrentArticle?.ArticleCategory.subcategory }}</p>
         </div>
 
         <div class="article-hashtags">
-          @if (CurrentArticle.ArticleHashtags.length > 0) {
-            <p>{{ CurrentArticle.ArticleHashtags.join(', ') }}</p>
+          @if (CurrentArticle?.ArticleHashtags.length > 0) {
+            <p>{{ CurrentArticle?.ArticleHashtags.join(', ') }}</p>
           }
         </div>
       </div>
@@ -46,10 +46,10 @@
         [minHeight]="2.5"
         [maxHeight]="5.0"
         [readonly]="true"
-        [(ngModel)]="CurrentArticle.ArticleTitle"
+        [(ngModel)]="CurrentArticle?.ArticleTitle"
       />
 
-      <div class="article-body" [innerHTML]="CurrentArticle.ArticleBody"></div>
+      <div class="article-body" [innerHTML]="CurrentArticle?.ArticleBody"></div>
     </div>
   </div>
 
