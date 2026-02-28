@@ -3,18 +3,18 @@
 
   <app-component-filter class="repository-filter" (filtersChanged)="onFiltersChanged($event)" />
 
-  <div class="repository-list-card">
+  <div class="repository-card">
     @if (platform == 'admin' || platform == 'baphomet') {
       <div class="repository-new" [routerLink]="['/compose']" routerLinkActive="active">
         <img class="repository-new-img" src="/icons/file-plus.svg" alt="New Article" />
       </div>
     } @else {
-      <div class="repository-list-new"></div>
+      <div class="repository-new"></div>
     }
 
     <div class="repository-listed">
       @for (article of articleChunk; track articleTrackFN($index, article)) {
-        <div class="repository-article-card" (click)="readArticle(article.ArticleID)">
+        <div class="repository-article" (click)="readArticle(article.ArticleID)">
           <div class="article-content">
             <div class="article-title" [innerHTML]="article.ArticleTitle"></div>
 

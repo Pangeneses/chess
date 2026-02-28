@@ -11,7 +11,7 @@
 
     <div class="forum-listed">
       @for (thread of threadChunk; track threadTrackFN($index, thread)) {
-        <div class="forum-thread-card" (click)="readThread(thread.ThreadID)">
+        <div class="forum-thread" (click)="readThread(thread.ThreadID)">
           <div class="thread-content">
             <div class="thread-title" [innerHTML]="CleanNBSP(thread.ThreadTitle)"></div>
 
