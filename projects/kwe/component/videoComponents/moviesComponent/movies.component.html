@@ -5,11 +5,11 @@
 
   <div class="movies-list-card">
     @if (platform == 'admin' || platform == 'baphomet') {
-      <div class="movies-list-new" [routerLink]="['/record']" routerLinkActive="active">
-        <img src="/icons/file-video-camera.svg" alt="New Video" />
+      <div class="movies-new" [routerLink]="['/record']" routerLinkActive="active">
+        <img class="movies-new-img" src="/icons/file-video-camera.svg" alt="New Video" />
       </div>
     } @else {
-      <div class="movies-list-new"></div>
+      <div class="movies-new"></div>
     }
 
     <div class="movies-listed">
@@ -37,12 +37,13 @@
             </div>
           </div>
 
-          <div class="video-image">
+          <div class="video-avatar">
             @if (video.VideoAvatar) {
-              <img src="{{ AVATAR_REPO }}/{{ video?.VideoAvatar }}" alt="Video Image" />
+              <img class="video-avatar-img" src="{{ AVATAR_REPO }}/{{ video?.VideoAvatar }}" alt="Video Image" />
             }
             @if (!video.VideoAvatar) {
               <img
+                class="video-avatar-img"
                 src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
                 alt="Video Image"
               />
