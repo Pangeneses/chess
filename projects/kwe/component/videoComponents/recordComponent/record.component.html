@@ -12,7 +12,7 @@
       </div>
     </div>
 
-    <div class="record-creator-tab">
+    <div class="record-creator">
       <div class="record-video">
         <video
           #videoPlayer
@@ -56,10 +56,20 @@
     </div>
 
     <div class="record-content">
-      <textarea class="record-title" placeholder="VIDEO TITLE" [(ngModel)]="videoTitle"></textarea>
+      <app-component-title
+        class="record-title"
+        placeholder="VIDEO TITLE"
+        [minHeight]="2.5"
+        [maxHeight]="5.0"
+        [readonly]="false"
+        [(ngModel)]="videoTitle"
+      />
 
-      <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
-      </app-component-document>
+      <app-component-document
+        class="record-document"
+        [html]="richTextContent"
+        (htmlChange)="richTextContent = $event"
+      ></app-component-document>
     </div>
   </div>
 

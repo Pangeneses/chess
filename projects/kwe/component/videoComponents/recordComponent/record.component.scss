@@ -57,7 +57,7 @@
   border: 2px solid #544380;
 }
 
-.record-creator-tab {
+.record-creator {
   position: absolute;
   top: 0;
   height: 100%;
@@ -162,18 +162,13 @@
 }
 
 .record-title {
-  flex: 0 0 8%;
-  font-size: 1.2em;
-  padding: 0.15rem;
-  padding-left: 0.45rem;
-  resize: none;
-  background-color: whitesmoke;
+  flex: 0 0 auto;
+  width: 100%;
 }
 
-.record-title::placeholder {
-  font-size: 1.2em;
-  display: flex;
-  align-items: center;
+.record-document {
+  flex: 1;
+  min-height: 0;
 }
 
 .record-footer {
