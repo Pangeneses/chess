@@ -31,18 +31,26 @@
   background-color: #544380;
 }
 
-.video-close {
+.video-nav {
   flex: 0 0 2rem;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  gap: 0.15rem;
+}
+
+.record-nav-img {
+  flex: 1;
+  max-width: 75%;
+}
+
+.record-nav-link,
+.record-nav-close {
+  flex: 1;
+  display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
-}
-
-.video-close-img {
-  flex: 1;
-  max-width: 75%;
 }
 
 .video {
@@ -133,24 +141,16 @@
   gap: 0.15rem;
 }
 
-.video-title-header {
+.video-title {
   flex: 0 0 auto;
   width: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  gap: 0.15rem;
-}
-
-.video-title {
-  flex: 1 1 auto;
-  min-width: 0;
 }
 
 .video-link {
-  flex: 0 0 2.5rem;
+  flex: 0 0 2.5rem; 
+  height: 100%;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;

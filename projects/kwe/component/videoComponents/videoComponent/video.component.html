@@ -2,8 +2,14 @@
   <app-component-header class="video-header" />
 
   <div class="video-card">
-    <div class="video-close" [routerLink]="['/movies']" routerLinkActive="active">
-      <img class="video-close-img" src="/icons/x.svg" alt="X" />
+    <div class="video-nav">
+      <div class="video-link" (click)="newLink()">
+        <img class="video-nav-img" src="/icons/link.svg" alt="Link" />
+      </div>
+
+      <div class="video-close" [routerLink]="['/movies']" routerLinkActive="active">
+        <img class="video-nav-img" src="/icons/x.svg" alt="X" />
+      </div>
     </div>
 
     <div class="video">
@@ -42,19 +48,13 @@
     </div>
 
     <div class="video-content">
-      <div class="video-title-header">
-        <app-component-title
-          class="video-title"
-          [minHeight]="2.5"
-          [maxHeight]="5.0"
-          [readonly]="true"
-          [(ngModel)]="CurrentVideo.VideoTitle"
-        />
-
-        <div class="video-link" (click)="newLink()">
-          <img class="video-link-img" src="/icons/link.svg" alt="Link" />
-        </div>
-      </div>
+      <app-component-title
+        class="video-title"
+        [minHeight]="2.5"
+        [maxHeight]="5.0"
+        [readonly]="true"
+        [(ngModel)]="CurrentVideo.VideoTitle"
+      />
 
       <div class="video-body" [innerHTML]="CurrentVideo?.VideoPlot"></div>
     </div>
