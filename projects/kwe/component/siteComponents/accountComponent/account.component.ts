@@ -1,5 +1,5 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router } from '@angular/router';
 
 import {
   PassportComponent,
@@ -7,10 +7,10 @@ import {
 } from '../../../component/passportComponents/passportComponent/passport.component';
 
 @Component({
-  selector: 'app-root',
-  imports: [PassportComponent, RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
+  selector: 'app-component-account',
+  imports: [PassportComponent],
+  templateUrl: './account.component.html',
+  styleUrls: ['./account.component.scss'],
 })
 export class AccountComponent {
 

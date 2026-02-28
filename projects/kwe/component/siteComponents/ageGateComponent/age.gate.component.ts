@@ -7,10 +7,10 @@ import { Reset } from '../../../service/appStateResetService/app.state.reset.ser
 import { environment } from '../../../environments/environment';
 
 @Component({
-  selector: 'app-component-shared-link',
+  selector: 'app-component-age-gate',
   imports: [CommonModule],
-  templateUrl: './shared.link.component.html',
-  styleUrl: './shared.link.component.scss',
+  templateUrl: './age.gate.component.html',
+  styleUrl: './age.gate.component.scss',
 })
 export class AgeGateComponent implements OnInit {
   readonly IMAGE_REPO = environment.endpoints.baphomet.public;
