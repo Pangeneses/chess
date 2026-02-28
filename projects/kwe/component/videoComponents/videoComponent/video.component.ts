@@ -66,6 +66,9 @@ export class VideoComponent implements OnInit {
   loadVideo(videoID: string) {
     this.loading = true;
 
+
+    console.log(videoID);
+
     const videoData = this.videoService.getVideoByID(videoID);
 
     console.log(videoData);
