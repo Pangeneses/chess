@@ -18,19 +18,19 @@
         </video>
       </div>
 
-      <div class="video-detail-split">
-        <div class="video-details">
-          <p>Author: {{ CurrentVideo?.VideoUsername }}</p>
-          <p>Date: {{ CurrentVideo?.VideoDate | date:'yyyy-MM-dd' }}</p>
-          <p>Details: {{ CurrentVideo?.VideoUserBio }}</p>
+      <div class="record-details">
+        <div class="record-detail">
+          <div class="record-detail-l">Author: {{ CurrentVideo?.VideoUsername }}</div>
+          <div class="record-detail-l">Date: {{ CurrentVideo?.VideoDate | date:'yyyy-MM-dd' }}</div>
+          <div class="record-detail-p">Details: {{ CurrentVideo?.VideoUserBio }}</div>
         </div>
 
         <div class="video-category">
-          <p>Category: {{ CurrentVideo?.VideoCategory.category }}</p>
+          <p>{{ CurrentVideo?.VideoCategory.category }}</p>
         </div>
 
         <div class="video-subcategory">
-          <p>Subcategory: {{ CurrentVideo?.VideoCategory.subcategory }}</p>
+          <p>{{ CurrentVideo?.VideoCategory.subcategory }}</p>
         </div>
 
         <div class="video-hashtags">
@@ -42,7 +42,13 @@
     </div>
 
     <div class="video-content">
-      <div class="video-title" [innerHTML]="CurrentVideo?.VideoTitle"></div>
+      <app-component-title
+        class="video-title"
+        [minHeight]="2.5"
+        [maxHeight]="5.0"
+        [readonly]="true"
+        [(ngModel)]="CurrentVideo.VideoTitle"
+      />
 
       <div class="video-text-container" [innerHTML]="CurrentVideo?.VideoPlot"></div>
     </div>
