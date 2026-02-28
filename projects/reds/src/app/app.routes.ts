@@ -39,33 +39,31 @@ import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.
 
 /************ ROUTES **************/
 
+import { SharedLinkComponent } from '@kwe/component/utilityComponents/sharedLinkComponent/shared.link.component';
+
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
   { path: 'forum', component: ForumComponent },
   { path: 'engage', component: EngageComponent },
   { path: 'thread', component: ThreadComponent },
-  { path: 'thread/:shareToken', component: ThreadComponent },
   { path: 'repository', component: RepositoryComponent },
   { path: 'compose', component: ComposeComponent },
   { path: 'article', component: ArticleComponent },
-  { path: 'article/:shareToken', component: ArticleComponent },
   { path: 'movies', component: MoviesComponent },
   { path: 'record', component: RecordComponent },
   { path: 'video', component: VideoComponent },
-  { path: 'video/:shareToken', component: VideoComponent },
   { path: 'broadcasts', component: BroadcastsComponent },
   { path: 'broadcast', component: BroadcastComponent },
   { path: 'stream', component: StreamComponent },
   { path: 'collection', component: CollectionComponent },
   { path: 'produce', component: ProduceComponent },
   { path: 'album', component: AlbumComponent },
-  { path: 'album/:shareToken', component: AlbumComponent },
   { path: 'artists', component: ArtistsComponent },
   { path: 'showcase', component: ShowcaseComponent },
   { path: 'artist', component: ArtistComponent },
-  { path: 'artist/:shareToken', component: ArtistComponent },
   { path: 'vendors', component: VendorsComponent },
   { path: 'sell', component: SellComponent },
   { path: 'shop', component: ShopComponent },
+  { path: 'linked/:shareToken', component: SharedLinkComponent },
   { path: '**', redirectTo: '' }
 ];

@@ -39,7 +39,7 @@ import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.
 
 /************ ROUTES **************/
 
-import { RouteGuardService } from '@kwe/service/routeGuardService/route.guard.service';
+import { SharedLinkComponent } from '@kwe/component/utilityComponents/sharedLinkComponent/shared.link.component';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
@@ -64,6 +64,6 @@ export const routes: Routes = [
   { path: 'vendors', component: VendorsComponent },
   { path: 'sell', component: SellComponent },
   { path: 'shop', component: ShopComponent },
-  { path: 'linked/:shareToken', component: RouteGuardService },
+  { path: 'linked/:shareToken', component: SharedLinkComponent },
   { path: '**', redirectTo: '' }
 ];
