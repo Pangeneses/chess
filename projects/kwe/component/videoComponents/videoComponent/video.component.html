@@ -3,7 +3,7 @@
 
   <div class="video-card">
     <div class="video-close" [routerLink]="['/movies']" routerLinkActive="active">
-      <img src="/icons/x.svg" alt="X" />
+      <img class="video-card-img" src="/icons/x.svg" alt="X" />
     </div>
 
     <div class="video">
@@ -18,11 +18,11 @@
         </video>
       </div>
 
-      <div class="record-details">
-        <div class="record-detail">
-          <div class="record-detail-l">Author: {{ CurrentVideo?.VideoUsername }}</div>
-          <div class="record-detail-l">Date: {{ CurrentVideo?.VideoDate | date:'yyyy-MM-dd' }}</div>
-          <div class="record-detail-p">Details: {{ CurrentVideo?.VideoUserBio }}</div>
+      <div class="video-details">
+        <div class="video-detail">
+          <div class="video-detail-l">Author: {{ CurrentVideo?.VideoUsername }}</div>
+          <div class="video-detail-l">Date: {{ CurrentVideo?.VideoDate | date:'yyyy-MM-dd' }}</div>
+          <div class="video-detail-p">Details: {{ CurrentVideo?.VideoUserBio }}</div>
         </div>
 
         <div class="video-category">
