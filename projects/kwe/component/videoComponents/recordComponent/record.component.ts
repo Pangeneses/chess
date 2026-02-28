@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { CategoryComponent } from '../../utilityComponents/categoryComponent/category.component';
+import { TitleComponent } from '../../../component/utilityComponents/titleComponent/title.component';
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
@@ -26,6 +27,7 @@ import {
   imports: [
     CommonModule,
     CategoryComponent,
+    TitleComponent,
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
