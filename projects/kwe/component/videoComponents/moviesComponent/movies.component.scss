@@ -77,17 +77,18 @@
   background-color: whitesmoke;
 }
 
-.video-image {
-  flex: 1 1 32.5%;
-  max-height: 100%;
-  min-width: 32.5%;
+.video-avatar {
+  position: relative;
+  flex: 0 0 15.5rem;
+  height: 100%;
+  min-width: 15.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
   background-color: black;
 }
 
-.video-image img {
+.article-avatar-img {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
