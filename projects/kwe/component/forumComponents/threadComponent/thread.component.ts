@@ -16,7 +16,6 @@ import { PostService } from '../../../service/postService/post.service';
 import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
-import { CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
 import { ThreadExtended } from '../../../types/threadTypes/thread.types';
 import { PostExtended } from '../../../types/postTypes/post.types';
 
@@ -39,7 +38,7 @@ import { PostExtended } from '../../../types/postTypes/post.types';
 export class ThreadComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  thread: ThreadExtended | null = null;
+  CurrentThread: ThreadExtended | null = null;
   CurrentUser: UserExtended | null = null;
   posts: PostExtended[] = [];
   loading = true;
@@ -59,7 +58,7 @@ export class ThreadComponent implements OnInit {
     const stateThread = navigation?.extras?.state?.['thread'] || history.state?.thread;
 
     if (stateThread) {
-      this.thread = stateThread;
+      this.CurrentThread = stateThread;
       this.loading = false;
       this.setupUserSubscription();
       return;
@@ -81,20 +80,19 @@ export class ThreadComponent implements OnInit {
     this.loading = true;
 
     this.threadService.getThreadByID(threadID).subscribe({
-      next: (response) => {
-        const threadData = response.Thread || response;
-
+      next: (threadData) => {
         if (!threadData) {
           this.error = 'Thread not found.';
           this.loading = false;
           return;
         }
 
-        this.thread = threadData;
+        this.CurrentThread = threadData;
         this.loading = false;
-        console.log(this.thread);
-        this.setupUserSubscription();
-        this.cdr.markForCheck();
+
+        console.log(this.CurrentThread);
+
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Error loading thread:', err);
@@ -115,17 +113,17 @@ export class ThreadComponent implements OnInit {
         return;
       }
 
-      if (this.thread && this.thread.ThreadPosts?.length > 0) {
+      if (this.CurrentThread && this.CurrentThread.ThreadPosts?.length > 0) {
         this.fetchPosts();
       }
     });
   }
 
   async newLink() {
-    if (!this.thread) return;
+    if (!this.CurrentThread) return;
 
     const baseUrl = window.location.origin;
-    const payload = `thread|${this.thread.ThreadID}`;
+    const payload = `thread|${this.CurrentThread.ThreadID}`;
     const shareToken = btoa(payload);
     const shareUrl = `${baseUrl}/gate/${shareToken}`;
 
@@ -146,9 +144,9 @@ export class ThreadComponent implements OnInit {
   }
 
   fetchPosts() {
-    if (!this.thread?.ThreadPosts) return;
+    if (!this.CurrentThread?.ThreadPosts) return;
 
-    const postIDs = this.thread.ThreadPosts;
+    const postIDs = this.CurrentThread.ThreadPosts;
 
     this.postService.fetchPosts(postIDs).subscribe({
       next: (posts) => {
@@ -175,7 +173,7 @@ export class ThreadComponent implements OnInit {
       return;
     }
 
-    if (!this.thread?.ThreadID) {
+    if (!this.CurrentThread?.ThreadID) {
       alert('Cannot submit reply: missing thread ID.');
       return;
     }
@@ -187,7 +185,7 @@ export class ThreadComponent implements OnInit {
 
     const replyData = {
       PostUserID: this.CurrentUser.ID,
-      PostThreadID: this.thread.ThreadID,
+      PostThreadID: this.CurrentThread.ThreadID,
       PostBody: this.replyContent,
       PostDate: new Date().toISOString(),
     };
@@ -198,14 +196,14 @@ export class ThreadComponent implements OnInit {
         this.replyContent = '';
 
         // Refetch thread and posts
-        if (!this.thread?.ThreadID) return;
+        if (!this.CurrentThread?.ThreadID) return;
 
-        this.threadService.getThreadByID(this.thread.ThreadID).subscribe({
+        this.threadService.getThreadByID(this.CurrentThread.ThreadID).subscribe({
           next: (response) => {
             const updatedThread = response.Thread || response;
-            this.thread = updatedThread;
+            this.CurrentThread = updatedThread;
 
-            if (this.thread!.ThreadPosts && this.thread!.ThreadPosts.length > 0) {
+            if (this.CurrentThread!.ThreadPosts && this.CurrentThread!.ThreadPosts.length > 0) {
               this.fetchPosts();
             }
 

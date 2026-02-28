@@ -103,9 +103,7 @@ export class AlbumComponent implements OnInit {
     this.loading = true;
 
     this.albumService.getAlbumByID(albumID).subscribe({
-      next: (response) => {
-        const albumData = response.Album || response;
-
+      next: (albumData) => {
         if (!albumData) {
           this.error = 'Album not found.';
           this.loading = false;
@@ -114,8 +112,9 @@ export class AlbumComponent implements OnInit {
 
         this.CurrentAlbum = albumData;
         this.loading = false;
+
         console.log(this.CurrentAlbum);
-        this.initializeFirstTrack();
+
         this.cdr.detectChanges();
       },
       error: (err) => {

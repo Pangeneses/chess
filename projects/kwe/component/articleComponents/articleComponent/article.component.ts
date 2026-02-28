@@ -69,9 +69,7 @@ export class ArticleComponent implements OnInit {
     this.loading = true;
 
     this.articleService.getArticleByID(articleID).subscribe({
-      next: (response) => {
-        const articleData = response.Article || response;
-
+      next: (articleData) => {
         if (!articleData) {
           this.error = 'Article not found.';
           this.loading = false;
@@ -80,7 +78,9 @@ export class ArticleComponent implements OnInit {
 
         this.CurrentArticle = articleData;
         this.loading = false;
+
         console.log(this.CurrentArticle);
+
         this.cdr.detectChanges();
       },
       error: (err) => {

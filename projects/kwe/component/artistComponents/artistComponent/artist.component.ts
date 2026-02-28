@@ -106,7 +106,7 @@ export class ArtistComponent implements OnInit {
       if (this.CurrentUser?.ID) {
         this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
           next: (response) => {
-            const artistData = response.Artist || response;
+            const artistData = response;
 
             if (!artistData) {
               console.log('No artist exists yet for this user.');
