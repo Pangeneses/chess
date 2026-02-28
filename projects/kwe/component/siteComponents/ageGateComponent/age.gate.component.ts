@@ -56,10 +56,7 @@ export class AgeGateComponent implements OnInit {
           console.error('Invalid share token', error);
           //this.router.navigate(['/']);
         }
-      } else {
-        alert('Dead Link.');
-        //this.router.navigate(['/']);
-      }
+      } 
     });
   }
 
