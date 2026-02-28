@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { TitleComponent } from '../../utilityComponents/titleComponent/title.component';
@@ -14,6 +15,7 @@ import { environment } from '../../../environments/environment';
   selector: 'app-component-video',
   imports: [
     CommonModule,
+    FormsModule,
     HeaderComponent,
     TitleComponent,
     FooterComponent,
