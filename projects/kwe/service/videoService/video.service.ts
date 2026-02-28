@@ -10,7 +10,8 @@ import { Video, VideoExtended, VideosResponse } from '../../types/videoTypes/vid
 
 @Injectable({ providedIn: 'root' })
 export class VideoService {
-  private readonly endpoints = environment.endpoints;
+  readonly VIDEO_API = environment.endpoints.cerberus.baseV1 + '/video';
+  readonly VIDEO_DATA = environment.endpoints.cerberus.data + '/video';
 
   private readonly STORAGE_KEY = 'video_v1';
 
@@ -152,7 +153,7 @@ export class VideoService {
     }
 
     return this.http
-      .get<VideosResponse>(`${this.endpoints.cerberus.baseV1}/video/chunk`, { params })
+      .get<VideosResponse>(`${this.VIDEO_API}/chunk`, { params })
       .pipe(
         map((res) => res.Videos),
         map((arr) => arr.map(this.normalize)),
@@ -167,7 +168,7 @@ export class VideoService {
   /* ---------- single ---------- */
 
   uploadVideoFile(formData: FormData): Observable<any> {
-    return this.http.post(`${this.endpoints.cerberus.data}/video`, formData);
+    return this.http.post(`${this.VIDEO_DATA}`, formData);
   }
 
   getVideo(id: string): VideoExtended | null {
@@ -179,28 +180,28 @@ export class VideoService {
   }
 
   getVideoByID(id: string): Observable<any> {
-    return this.http.get(`${this.endpoints.cerberus.baseV1}/video/${id}`).pipe(
+    return this.http.get(`${this.VIDEO_API}/${id}`).pipe(
       map((response: any) => response.Video), 
     );
   }
 
   newVideo(video: Video): Observable<any> {
-    return this.http.post(`${this.endpoints.cerberus.baseV1}/video`, video);
+    return this.http.post(`${this.VIDEO_API}`, video);
   }
 
   updateVideo(id: string, updates: Partial<Video>): Observable<Video> {
     return this.http
-      .put<any>(`${this.endpoints.cerberus.baseV1}/video/${id}`, updates)
+      .put<any>(`${this.VIDEO_API}/${id}`, updates)
       .pipe(map((res) => res.Video ?? res));
   }
 
   patchVideo(id: string, updates: Partial<Video>): Observable<Video> {
     return this.http
-      .patch<any>(`${this.endpoints.cerberus.baseV1}/video/${id}`, updates)
+      .patch<any>(`${this.VIDEO_API}/${id}`, updates)
       .pipe(map((res) => res.Video ?? res));
   }
 
   deleteVideo(id: string): Observable<any> {
-    return this.http.delete(`${this.endpoints.cerberus.baseV1}/video/${id}`);
+    return this.http.delete(`${this.VIDEO_API}/${id}`);
   }
 }

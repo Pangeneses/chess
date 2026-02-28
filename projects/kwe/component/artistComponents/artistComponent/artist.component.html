@@ -16,8 +16,11 @@
   </div>
 
   <div class="artist-confirm">
-    <div class="artist-confirm-reject" [routerLink]="['/artists']" routerLinkActive="active">
-      <img src="/icons/x.svg" alt="X" />
+    <div class="artist-nav-close" [routerLink]="['/artists']" routerLinkActive="active">
+      <img class="artist-nav-img" src="/icons/x.svg" alt="Close" />
+    </div>
+    <div class="artist-nav-link" (click)="newLink()">
+      <img class="artist-nav-img" src="/icons/link.svg" alt="Link" />
     </div>
   </div>
 </div>

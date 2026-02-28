@@ -161,10 +161,16 @@ export class ThreadService {
 
   /* ---------- single ---------- */
 
-  getThreadByID(id: string): Observable<ThreadExtended> {
+  getThread(id: string): Observable<ThreadExtended> {
     return this.http
       .get<{ Thread: ThreadExtended }>(`${this.THREAD_API}/${id}`)
       .pipe(map((res) => res.Thread));
+  }
+
+  getThreadByID(id: string): Observable<any> {
+    return this.http.get(`${this.THREAD_API}/${id}`).pipe(
+      map((response: any) => response.Thread), 
+    );
   }
 
   newThread(thread: Thread): Observable<any> {

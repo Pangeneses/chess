@@ -113,9 +113,15 @@ export class ArtistService {
 
   /* ---------- single ---------- */
 
-  getArtistByID(id: string): ArtistExtended | null {
+  getArtist(id: string): ArtistExtended | null {
     const list = this.artistsSubject.value;
     return list.find((a) => a.ArtistID === id) ?? null;
+  }
+
+  getArtistByID(id: string): Observable<any> {
+    return this.http.get(`${this.ARTIST_API}/${id}`).pipe(
+      map((response: any) => response.Artist), 
+    );
   }
 
   getArtistByUserID(id: string) {

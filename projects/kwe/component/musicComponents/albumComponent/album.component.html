@@ -2,8 +2,14 @@
   <app-component-header class="album-header"></app-component-header>
 
   <div class="album-info-card">
-    <div class="album-close" [routerLink]="['/collection']" routerLinkActive="active">
-      <img src="/icons/x.svg" alt="Close" />
+    <div class="album-nav">
+      <div class="album-nav-link" (click)="newLink()">
+        <img class="album-nav-img" src="/icons/link.svg" alt="Link" />
+      </div>
+
+      <div class="album-nav-close" [routerLink]="['/movies']" routerLinkActive="active">
+        <img class="album-nav-img" src="/icons/x.svg" alt="X" />
+      </div>
     </div>
 
     <div class="album-creator">

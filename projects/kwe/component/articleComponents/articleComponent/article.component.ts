@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -31,22 +31,7 @@ import { CategoryEnum, UnspecifiedEnum } from '@kwe/types/enumTypes/enum.types';
 export class ArticleComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
-  CurrentArticle: ArticleExtended = {
-    ArticleID: '',
-    ArticleUserID: '',
-    ArticleUsername: '',
-    ArticleTitle: '',
-    ArticleBody: '',
-    ArticleCategory: {
-      category: CategoryEnum.Unspecified,
-      subcategory: UnspecifiedEnum.Unspecified,
-    },
-    ArticleHashtags: [],
-    ArticleDate: '',
-    ArticleJournalDesc: '',
-    ArticleJournalBanner: '',
-    ArticleVisibility: false,
-  };
+  CurrentArticle: ArticleExtended | null = null;
 
   loading = true;
   error: string | null = null;
@@ -55,13 +40,12 @@ export class ArticleComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private articleService: ArticleService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
     const navigation = this.router.currentNavigation();
     const stateArticle = navigation?.extras?.state?.['article'] || history.state?.article;
-
-    console.log(stateArticle);
 
     if (stateArticle) {
       this.CurrentArticle = stateArticle;
@@ -84,16 +68,43 @@ export class ArticleComponent implements OnInit {
   loadArticle(articleID: string) {
     this.loading = true;
 
-    const articleData = this.articleService.getArticleByID(articleID);
+    this.articleService.getArticleByID(articleID).subscribe({
+      next: (response) => {
+        const articleData = response.Article || response;
 
-    if (!articleData) {
-      this.error = 'Article not found.';
-      this.loading = false;
-      return;
+        if (!articleData) {
+          this.error = 'Article not found.';
+          this.loading = false;
+          return;
+        }
+
+        this.CurrentArticle = articleData;
+        this.loading = false;
+        console.log(this.CurrentArticle);
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading article:', err);
+        this.error = 'Failed to load article.';
+        this.loading = false;
+      },
+    });
+  }
+
+  async newLink() {
+    if (!this.CurrentArticle) return;
+
+    const baseUrl = window.location.origin;
+    const payload = `article|${this.CurrentArticle.ArticleID}`;
+    const shareToken = btoa(payload);
+    const shareUrl = `${baseUrl}/gate/${shareToken}`;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      alert('Share link copied to clipboard!');
+    } catch (err) {
+      console.error('Failed to copy link:', err);
     }
-
-    this.CurrentArticle = articleData;
-    this.loading = false;
   }
 
   CleanNBSP(text: string): string {

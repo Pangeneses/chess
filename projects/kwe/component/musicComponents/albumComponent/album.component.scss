@@ -32,17 +32,26 @@
   background-color: #544380;
 }
 
-.album-close {
+.album-nav {
   flex: 0 0 2rem;
   height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  background-color: whitesmoke;
+  gap: 0.15rem;
 }
 
-.album-close img {
-  width: 90%;
+.album-nav-img {
+  flex: 1;
+  max-width: 75%;
+}
+
+.album-nav-link,
+.album-nav-close {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
 }
 
 .album-creator {

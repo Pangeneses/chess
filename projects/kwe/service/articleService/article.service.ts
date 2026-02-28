@@ -11,7 +11,7 @@ import { Article, ArticleExtended, ArticlesResponse } from '../../types/articleT
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
-  readonly endpoints = environment.endpoints;
+  readonly ARTICLE_API = environment.endpoints.cerberus.baseV1 + '/article';
 
   private readonly STORAGE_KEY = 'articles_v1';
 
@@ -64,7 +64,10 @@ export class ArticleService {
     ArticleTitle: a.ArticleTitle ?? '',
     ArticleBody: a.ArticleBody ?? '',
     ArticleDate: a.ArticleDate ?? new Date().toISOString(),
-    ArticleCategory: a.ArticleCategory ?? { category: CategoryEnum.Unspecified, subcategory: UnspecifiedEnum.Unspecified },
+    ArticleCategory: a.ArticleCategory ?? {
+      category: CategoryEnum.Unspecified,
+      subcategory: UnspecifiedEnum.Unspecified,
+    },
     ArticleHashtags: Array.isArray(a.ArticleHashtags) ? a.ArticleHashtags : [],
     ArticleVisibility: true,
   });
@@ -105,10 +108,17 @@ export class ArticleService {
 
     if (options.lastID) params = params.set('lastID', options.lastID);
     if (options.direction) params = params.set('direction', options.direction);
-    if (options.filter?.FilterUserID) params = params.set('FilterUserID', options.filter.FilterUserID);
+    if (options.filter?.FilterUserID)
+      params = params.set('FilterUserID', options.filter.FilterUserID);
 
-    if (options.filter?.FilterCategory && options.filter?.FilterCategory.category !== CategoryEnum.Unspecified) {
-      params = params.set('FilterCategory', options.filter.FilterCategory.category.replace(/[\s_]/g, ''));
+    if (
+      options.filter?.FilterCategory &&
+      options.filter?.FilterCategory.category !== CategoryEnum.Unspecified
+    ) {
+      params = params.set(
+        'FilterCategory',
+        options.filter.FilterCategory.category.replace(/[\s_]/g, ''),
+      );
     }
 
     if (
@@ -140,9 +150,9 @@ export class ArticleService {
       endOfDay.setHours(23, 59, 59, 999);
       params = params.set('FilterTo', endOfDay.toISOString());
     }
-    
+
     return this.http
-      .get<ArticlesResponse>(`${this.endpoints.cerberus.baseV1}/article/chunk`, { params })
+      .get<ArticlesResponse>(`${this.ARTICLE_API}/chunk`, { params })
       .pipe(
         map((res) => res.Articles),
         map((arr) => arr.map(this.normalize)),
@@ -156,7 +166,7 @@ export class ArticleService {
 
   /* ---------- single ---------- */
 
-  getArticleByID(id: string): ArticleExtended | null {
+  getArticle(id: string): ArticleExtended | null {
     const currentArticles = this.articlesSubject.value;
 
     const article = currentArticles.find((article) => article.ArticleID === id);
@@ -164,7 +174,13 @@ export class ArticleService {
     return article ?? null;
   }
 
+  getArticleByID(id: string): Observable<any> {
+    return this.http.get(`${this.ARTICLE_API}/${id}`).pipe(
+      map((response: any) => response.Article), 
+    );
+  }
+
   postArticle(articleData: Article): Observable<any> {
-    return this.http.post(`${environment.endpoints.cerberus.baseV1}/article`, articleData);
+    return this.http.post(`${this.ARTICLE_API}`, articleData);
   }
 }

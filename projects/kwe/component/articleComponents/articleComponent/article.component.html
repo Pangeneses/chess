@@ -2,8 +2,14 @@
   <app-component-header class="article-header" />
 
   <div class="article-card">
-    <div class="article-close" [routerLink]="['/repository']" routerLinkActive="active">
-      <img class="article-close-img" src="/icons/x.svg" alt="X" />
+    <div class="article-nav">
+      <div class="article-nav-link" (click)="newLink()">
+        <img class="article-nav-img" src="/icons/link.svg" alt="Link" />
+      </div>
+
+      <div class="article-nav-close" [routerLink]="['/movies']" routerLinkActive="active">
+        <img class="article-nav-img" src="/icons/x.svg" alt="X" />
+      </div>
     </div>
 
     <div class="article-journal">

@@ -97,13 +97,16 @@
   transform: translateX(-50%);
   display: flex;
   flex-direction: row;
+  align-items: center;
+  justify-content: center;
 }
 
-.artist-confirm img {
+.artist-nav-img {
   width: 95%;
 }
 
-.artist-confirm-reject {
+.artist-confirm-reject,
+.artist-nav-link {
   flex: 1;
   font-size: 3em;
   filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(7461%) hue-rotate(357deg)

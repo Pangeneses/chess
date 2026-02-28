@@ -26,10 +26,9 @@ export class AlbumComponent implements OnInit {
   readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
   readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
-  CurrentArtist!: ArtistExtended;
-  CurrentUser!: UserExtended;
-
-  CurrentAlbum!: AlbumExtended;
+  CurrentArtist: ArtistExtended | null = null;
+  CurrentUser: UserExtended | null = null;
+  CurrentAlbum: AlbumExtended | null = null;
 
   platform: string = '';
 
@@ -48,51 +47,51 @@ export class AlbumComponent implements OnInit {
     private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
-    this.userService.currentUser$.subscribe((user) => {
-      if (!user) {
-        this.router.navigate(['/']);
-        return;
-      } else {
-        this.CurrentUser = user;
-      }
-
-      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
-        next: (artist) => {
-          if (!artist) {
-            console.log('No artist exists yet for this user.');
-            return;
-          }
-
-          this.CurrentArtist = artist;
-        },
-        error: (err) => console.error('Failed to load artist:', err),
-      });
-    });
   }
 
   ngOnInit(): void {
+    // Setup user subscription
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
+
+      const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
+
+      if (!this.CurrentUser && !isSharedLink) {
+        this.router.navigate(['/landing']);
+        return;
+      }
+
+      if (this.CurrentUser?.ID) {
+        this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+          next: (artist) => {
+            if (!artist) {
+              console.log('No artist exists yet for this user.');
+              return;
+            }
+            this.CurrentArtist = artist;
+          },
+          error: (err) => console.error('Failed to load artist:', err),
+        });
+      }
+    });
+
+    // Check for album from navigation state first
     const navigation = this.router.currentNavigation();
     const stateAlbum = navigation?.extras?.state?.['album'] || history.state?.album;
 
     if (stateAlbum) {
       this.CurrentAlbum = stateAlbum;
       this.loading = false;
-      const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === 0);
-      if (track) {
-        this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
-      }
+      this.initializeFirstTrack();
       return;
     }
 
+    // Check for album ID in query params (shared link flow)
     this.route.queryParams.subscribe((params) => {
       const albumID = params['id'];
 
       if (albumID) {
         this.loadAlbum(albumID);
-        const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === 0);
-        if (track) {
-          this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
-        }
       } else {
         this.error = 'No Album ID provided.';
         this.loading = false;
@@ -104,15 +103,52 @@ export class AlbumComponent implements OnInit {
     this.loading = true;
 
     this.albumService.getAlbumByID(albumID).subscribe({
-      next: (album) => {
-        this.CurrentAlbum = album;
+      next: (response) => {
+        const albumData = response.Album || response;
+
+        if (!albumData) {
+          this.error = 'Album not found.';
+          this.loading = false;
+          return;
+        }
+
+        this.CurrentAlbum = albumData;
         this.loading = false;
+        console.log(this.CurrentAlbum);
+        this.initializeFirstTrack();
+        this.cdr.detectChanges();
       },
-      error: () => {
-        this.error = 'Album not found.';
+      error: (err) => {
+        console.error('Error loading album:', err);
+        this.error = 'Failed to load album.';
         this.loading = false;
       },
     });
+  }
+
+  initializeFirstTrack() {
+    if (!this.CurrentAlbum?.AlbumTracks) return;
+
+    const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === 0);
+    if (track) {
+      this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
+    }
+  }
+
+  async newLink() {
+    if (!this.CurrentAlbum) return;
+
+    const baseUrl = window.location.origin;
+    const payload = `album|${this.CurrentAlbum.AlbumID}`;
+    const shareToken = btoa(payload);
+    const shareUrl = `${baseUrl}/gate/${shareToken}`;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      alert('Share link copied to clipboard!');
+    } catch (err) {
+      console.error('Failed to copy link:', err);
+    }
   }
 
   trackFN(_: number, track: TrackExtended): string {
@@ -120,10 +156,11 @@ export class AlbumComponent implements OnInit {
   }
 
   mediaSource = '';
-
   playing = 0;
 
   onPlay(TrackNumber: number): void {
+    if (!this.CurrentAlbum?.AlbumTracks) return;
+
     const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === TrackNumber);
     if (track) {
       this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
@@ -131,26 +168,28 @@ export class AlbumComponent implements OnInit {
 
       this.cdr.detectChanges();
 
-      const el = this.videoPlayer.nativeElement; 
-      el.currentTime = 0; 
+      const el = this.videoPlayer.nativeElement;
+      el.currentTime = 0;
       el.play();
     }
   }
 
   onVideoEnded() {
-    if(this.playing + 1 < this.CurrentAlbum.AlbumTracks.length) {
+    if (!this.CurrentAlbum?.AlbumTracks) return;
+
+    if (this.playing + 1 < this.CurrentAlbum.AlbumTracks.length) {
       this.playing = this.playing + 1;
       const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === this.playing);
-      if(!track) {
+      if (!track) {
         alert('Playback failure!');
         return;
       }
-      this.mediaSource = this.TRACK_REPO + '/' + track!.TrackFilename;
+      this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
 
       this.cdr.detectChanges();
 
-      const el = this.videoPlayer.nativeElement; 
-      el.currentTime = 0; 
+      const el = this.videoPlayer.nativeElement;
+      el.currentTime = 0;
       el.play();
     }
   }

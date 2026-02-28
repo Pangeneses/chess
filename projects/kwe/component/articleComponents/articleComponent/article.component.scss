@@ -32,18 +32,26 @@
   background-color: #544380;
 }
 
-.article-close {
+.article-nav {
   flex: 0 0 2rem;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.article-nav-img {
+  flex: 1;
+  max-width: 75%;
+}
+
+.article-nav-link,
+.article-nav-close {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
-}
-
-.article-close-img {
-  flex: 1;
-  max-width: 75%;
 }
 
 .article-journal {

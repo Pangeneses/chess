@@ -234,8 +234,10 @@ export class AlbumService {
     );
   }
 
-  getAlbumByID(id: string): Observable<AlbumExtended> {
-    return this.http.get<AlbumExtended>(`${this.ALBUM_API}/${id}`);
+  getAlbumByID(id: string): Observable<any> {
+    return this.http.get(`${this.ALBUM_API}/${id}`).pipe(
+      map((response: any) => response.Album), 
+    );
   }
 
   getTrackByID(id: string): Observable<TrackExtended> {
