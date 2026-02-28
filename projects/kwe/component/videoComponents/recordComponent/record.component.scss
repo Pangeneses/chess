@@ -27,15 +27,14 @@
   display: flex;
   flex-direction: row;
   background-color: #544380;
-  border: 3px solid #544380;
 }
 
 .record-confirm {
-  position: relative;
-  top: 0;
+  flex: 0 0 2rem;
   height: 100%;
-  left: 0;
-  width: 2%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .record-confirm-img {
@@ -45,32 +44,27 @@
 
 .record-confirm-accept,
 .record-confirm-reject {
-  position: relative;
-  top: 0;
-  height: 50%;
-  left: 0;
-  width: 100%;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
-  border: 2px solid #544380;
 }
 
 .record-creator {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  left: 2%;
-  width: 25%;
+  flex: 0 0 24rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .record-video {
   position: relative;
-  inset: 0;
-  height: 50%;
-  width: 100%;
+  flex: 1;
+  min-height: 0;
+  min-width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   background-color: black;
@@ -82,11 +76,6 @@
   max-width: 100%;
   height: 100%;
   width: 100%;
-}
-
-.record-video-placeholder {
-  width: 100%;
-  opacity: 0.5;
 }
 
 .record-details {
@@ -128,37 +117,29 @@
   outline: none;
 }
 
-.record-category {
-  position: absolute;
-  bottom: 2.4rem;
-  height: 5rem;
-  width: 100%;
-  border: 2px solid #544380;
-}
-
 .record-hashtags {
-  position: absolute;
-  bottom: 0rem;
-  height: 2.4rem;
-  width: 100%;
+  flex: 0 0 2.5rem;
+  min-width: 100%;
   font-size: 1em;
-  padding-left: 0.35rem;
+  padding-left: 0.5rem;
   display: flex;
   align-content: center;
-  border: 2px solid #544380;
+  border: none;
+  outline: none;
+}
+
+.record-category {
+  flex: 0 0 5.15rem;
+  min-width: 100%;
 }
 
 .record-content {
-  position: absolute;
-  top: 0;
-  left: 27%;
-  width: 73%;
+  flex: 1;
+  min-width: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   gap: 0.15rem;
-  border: 2px solid #544380;
 }
 
 .record-title {
@@ -173,8 +154,7 @@
 
 .record-footer {
   position: absolute;
-  bottom: 0%;
+  inset: 0;
   height: 5%;
-  left: 0%;
   width: 100%;
 }
