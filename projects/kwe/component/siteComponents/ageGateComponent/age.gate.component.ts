@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { Reset } from '../../../service/appStateResetService/app.state.reset.service';
+import { PlatformService } from '../../../service/platformService/platform.service';
 
 import { environment } from '../../../environments/environment';
 
@@ -16,14 +17,24 @@ export class AgeGateComponent implements OnInit {
 
   IMAGE_REPO = '';
 
-  private pendingRoute: string = '';
-  private pendingId: string = '';
+  landingUrl = '';
+
+  private pendingRoute = '';
+  private pendingId = '';
+  private isSharedLink = false;
 
   constructor(
+    private platformService: PlatformService,
     private reset: Reset,
     private route: ActivatedRoute,
     private router: Router,
-  ) {}
+  ) {
+    this.IMAGE_REPO =
+      environment.endpoints[
+        this.platformService.platform as keyof typeof environment.endpoints
+      ].public;
+    this.landingUrl = `${this.IMAGE_REPO}/Landing.webp`;
+  }
 
   ngOnInit(): void {
     this.reset.reset();
@@ -40,9 +51,7 @@ export class AgeGateComponent implements OnInit {
           this.pendingRoute = decoded.route;
           this.pendingId = decoded.id;
 
-          sessionStorage.setItem('pendingShareRoute', decoded.route);
-          sessionStorage.setItem('pendingShareId', decoded.id);
-          sessionStorage.setItem('isSharedLink', 'true');
+          this.isSharedLink = true;
         } catch (error) {
           console.error('Invalid share token', error);
           //this.router.navigate(['/']);
