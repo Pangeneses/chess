@@ -7,7 +7,8 @@
   position: fixed;
   object-fit: contain;
   left: 50%;
-  transform: translateX(-50%);
-  max-height: 100%;
-  max-width: 100%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 90%;
+  width: 90%;
 }
