@@ -170,12 +170,16 @@ export class VideoService {
     return this.http.post(`${this.endpoints.cerberus.data}/video`, formData);
   }
 
-  getVideoByID(id: string): VideoExtended | null {
+  getVideo(id: string): VideoExtended | null {
     const currentVideos = this.videosSubject.value;
 
     const video = currentVideos.find((video) => video.VideoID === id);
 
     return video ?? null;
+  }
+
+  getVideoByID(id: string): Observable<any> {
+    return this.http.get(`${this.endpoints.cerberus.baseV1}/video/${id}`);
   }
 
   newVideo(video: Video): Observable<any> {

@@ -51,7 +51,6 @@ export class VideoComponent implements OnInit {
     }
 
     this.route.queryParams.subscribe((params) => {
-
       const videoID = params['id'];
 
       if (videoID) {
@@ -66,23 +65,25 @@ export class VideoComponent implements OnInit {
   loadVideo(videoID: string) {
     this.loading = true;
 
+    this.videoService.getVideoByID(videoID).subscribe({
+      next: (videoData) => {
+        if (!videoData) {
+          this.error = 'Video not found.';
+          this.loading = false;
+          return;
+        }
 
-    console.log(videoID);
-
-    const videoData = this.videoService.getVideoByID(videoID);
-
-    console.log(videoData);
-
-    if (!videoData) {
-      this.error = 'Video not found.';
-      this.loading = false;
-      return;
-    }
-
-    this.CurrentVideo = videoData;
-    this.loading = false;
+        this.CurrentVideo = videoData;
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error('Error loading video:', err);
+        this.error = 'Failed to load video.';
+        this.loading = false;
+      },
+    });
   }
-  
+
   async newLink() {
     const baseUrl = window.location.origin;
 
