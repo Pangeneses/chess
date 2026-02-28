@@ -41,7 +41,7 @@
         @for (post of posts; track postTrackFN($index, post)) {
           <div class="thread-reply-card">
             <div class="thread-post">
-              <div class="thread-reply" [innerHTML]="CleanNBSP(post?.PostBody)"></div>
+              <div class="thread-reply" [innerHTML]="CleanNBSP(post!.PostBody)"></div>
 
               <div class="thread-details">
                 <div class="thread-username">{{ post?.PostUsername }}</div>
