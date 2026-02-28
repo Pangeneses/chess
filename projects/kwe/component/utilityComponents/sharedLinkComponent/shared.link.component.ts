@@ -7,8 +7,8 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-component-shared-link',
   imports: [CommonModule],
-  templateUrl: './shared-link.component.html',
-  styleUrl: './shared-link.component.scss',
+  templateUrl: './shared.link.component.html',
+  styleUrl: './shared.link.component.scss',
 })
 export class SharedLinkComponent implements OnInit {
   readonly IMAGE_REPO = environment.endpoints.baphomet.public;
