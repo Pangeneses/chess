@@ -43,6 +43,7 @@ import { SharedLinkComponent } from '@kwe/component/utilityComponents/sharedLink
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
+  { path: 'linked/:shareToken', component: SharedLinkComponent },
   { path: 'forum', component: ForumComponent },
   { path: 'engage', component: EngageComponent },
   { path: 'thread', component: ThreadComponent },
@@ -64,6 +65,5 @@ export const routes: Routes = [
   { path: 'vendors', component: VendorsComponent },
   { path: 'sell', component: SellComponent },
   { path: 'shop', component: ShopComponent },
-  { path: 'linked/:shareToken', component: SharedLinkComponent },
   { path: '**', redirectTo: '' }
 ];
