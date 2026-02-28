@@ -1,12 +1,13 @@
-.app-container {
+.landing-container {
   position: static;
   background-color: black;
 }
 
-.app-splash {
-  position: relative;
-  inset: 0;
-  height: 100vh;
-  width: 100vw;
-  background-color: black;
+.landing {
+  position: fixed;
+  object-fit: contain;
+  left: 50%;
+  transform: translateX(-50%);
+  max-height: 100%;
+  max-width: 100%;
 }
