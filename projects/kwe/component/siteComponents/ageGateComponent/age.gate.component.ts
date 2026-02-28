@@ -35,27 +35,26 @@ export class AgeGateComponent implements OnInit {
     this.landingUrl = `${this.IMAGE_REPO}/Landing.webp`;
   }
 
-  ngOnInit(): void {
-    this.reset.reset();
+ngOnInit(): void {
+  this.route.paramMap.subscribe((params) => {
+    const shareToken = params.get('shareToken');
 
-    this.route.paramMap.subscribe((params) => {
-      const shareToken = params.get('shareToken');
-
-      if (shareToken) {
-        try {
-          const decoded = this.decodeShareToken(shareToken);
-
-          this.pendingRoute = decoded.route;
-          this.pendingId = decoded.id;
-
-          this.isSharedLink = true;
-        } catch (error) {
-          console.error('Invalid share token', error);
-          this.router.navigate(['/']);
-        }
+    if (shareToken) {
+      try {
+        const decoded = this.decodeShareToken(shareToken);
+        this.pendingRoute = decoded.route;
+        this.pendingId = decoded.id;
+        this.isSharedLink = true;
+        
+      } catch (error) {
+        console.error('Invalid share token', error);
+        this.router.navigate(['/landing']);
       }
-    });
-  }
+    } else {
+      this.reset.reset();
+    }
+  });
+}
 
   onAgeVerified(isAdult: boolean): void {
     if (isAdult) {
