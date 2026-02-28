@@ -179,7 +179,9 @@ export class VideoService {
   }
 
   getVideoByID(id: string): Observable<any> {
-    return this.http.get(`${this.endpoints.cerberus.baseV1}/video/${id}`);
+    return this.http.get(`${this.endpoints.cerberus.baseV1}/video/${id}`).pipe(
+      map((response: any) => response.Video), 
+    );
   }
 
   newVideo(video: Video): Observable<any> {
