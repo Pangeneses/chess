@@ -1,0 +1,98 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
+import { environment } from '../../../environments/environment';
+
+@Component({
+  selector: 'app-component-shared-link',
+  imports: [CommonModule],
+  templateUrl: './shared-link.component.html',
+  styleUrl: './shared-link.component.scss',
+})
+export class SharedLinkComponent implements OnInit {
+  readonly IMAGE_REPO = environment.endpoints.baphomet.public;
+
+  showAgeVerification = false;
+  private pendingRoute: string = '';
+  private pendingId: string = '';
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+  ) {}
+
+  ngOnInit(): void {
+    this.route.paramMap.subscribe((params) => {
+      const shareToken = params.get('shareToken');
+
+      if (shareToken) {
+        try {
+          const decoded = this.decodeShareToken(shareToken);
+
+          this.pendingRoute = decoded.route;
+          this.pendingId = decoded.id;
+          this.showAgeVerification = true;
+
+          sessionStorage.setItem('pendingShareRoute', decoded.route);
+          sessionStorage.setItem('pendingShareId', decoded.id);
+          sessionStorage.setItem('isSharedLink', 'true');
+
+        } catch (error) {
+          console.error('Invalid share token', error);
+          this.router.navigate(['/']);
+        }
+      } else {
+        this.router.navigate(['/']);
+      }
+    });
+  }
+
+  onAgeVerified(isAdult: boolean): void {
+    if (isAdult) {
+      sessionStorage.setItem('ageVerified', 'true');
+      this.showAgeVerification = false;
+
+      this.navigateToTarget(this.pendingRoute, this.pendingId);
+    } else {
+      window.location.href = 'https://www.google.com';
+    }
+  }
+
+  private decodeShareToken(token: string): { route: string; id: string } {
+    const decoded = atob(token);
+    const [route, id] = decoded.split('|');
+    return { route, id };
+  }
+
+  private navigateToTarget(route: string, id: string): void {
+    if (route === 'thread') {
+      this.router.navigate(['/thread'], {
+        queryParams: { id },
+        state: { sharedLink: true },
+      });
+    } else if (route === 'article') {
+      this.router.navigate(['/article'], {
+        queryParams: { id },
+        state: { sharedLink: true },
+      });
+    } else if (route === 'video') {
+      this.router.navigate(['/video'], {
+        queryParams: { id },
+        state: { sharedLink: true },
+      });
+    } else if (route === 'album') {
+      this.router.navigate(['/album'], {
+        queryParams: { id },
+        state: { sharedLink: true },
+      });
+    } else if (route === 'artist') {
+      this.router.navigate(['/artist'], {
+        queryParams: { id },
+        state: { sharedLink: true },
+      });
+    } else {
+      this.router.navigate(['/']);
+    }
+  }
+}

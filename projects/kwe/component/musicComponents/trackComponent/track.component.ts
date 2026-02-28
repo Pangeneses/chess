@@ -33,7 +33,6 @@ import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-component-track',
-  standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './track.component.html',
   styleUrl: './track.component.scss',

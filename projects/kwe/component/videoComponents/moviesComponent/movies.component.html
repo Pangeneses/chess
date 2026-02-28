@@ -14,7 +14,7 @@
 
     <div class="movies-listed">
       @for (video of videoChunk; track videoTrackFN($index, video)) {
-        <div class="movies-video-card" (click)="watchVideo(video.VideoID)">
+        <div class="movies-video" (click)="watchVideo(video.VideoID)">
           <div class="video-content">
             <div class="video-title" [innerHTML]="video.VideoTitle"></div>
 
@@ -51,7 +51,7 @@
           </div>
         </div>
       } @empty {
-        <div class="video-card">
+        <div class="movies-video">
           <div class="video-title">No video found.</div>
         </div>
       }

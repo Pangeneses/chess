@@ -1,5 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, OnInit, ViewChild, ViewChildren, QueryList, ChangeDetectorRef } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  ViewChild,
+  ViewChildren,
+  QueryList,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -21,8 +29,7 @@ import { CategoryEnum, CategoryFilter, UnspecifiedEnum } from '../../../types/en
 import { Album, Track, CreatorCredit } from '../../../types/albumTypes/album.types';
 
 @Component({
-  selector: 'app-component-produce-album',
-  standalone: true,
+  selector: 'app-component-produce',
   imports: [
     CommonModule,
     FormsModule,

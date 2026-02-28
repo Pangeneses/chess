@@ -21,7 +21,7 @@
       <div class="video-details">
         <div class="video-detail">
           <div class="video-detail-l">Author: {{ CurrentVideo?.VideoUsername }}</div>
-          <div class="video-detail-l">Date: {{ CurrentVideo?.VideoDate | date:'yyyy-MM-dd' }}</div>
+          <div class="video-detail-l">Date: {{ CurrentVideo?.VideoDate | date: 'yyyy-MM-dd' }}</div>
           <div class="video-detail-p">Details: {{ CurrentVideo?.VideoUserBio }}</div>
         </div>
 
@@ -42,13 +42,19 @@
     </div>
 
     <div class="video-content">
-      <app-component-title
-        class="video-title"
-        [minHeight]="2.5"
-        [maxHeight]="5.0"
-        [readonly]="true"
-        [(ngModel)]="CurrentVideo.VideoTitle"
-      />
+      <div class="video-header">
+        <app-component-title
+          class="video-title"
+          [minHeight]="2.5"
+          [maxHeight]="5.0"
+          [readonly]="true"
+          [(ngModel)]="CurrentVideo.VideoTitle"
+        />
+
+        <div class="video-link" (click)="newLink()">
+          <img class="video-link-img" src="/icons/link.svg" alt="Link" />
+        </div>
+      </div>
 
       <div class="video-body" [innerHTML]="CurrentVideo?.VideoPlot"></div>
     </div>

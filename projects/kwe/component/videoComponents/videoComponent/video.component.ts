@@ -77,6 +77,22 @@ export class VideoComponent implements OnInit {
     this.CurrentVideo = videoData;
     this.loading = false;
   }
+  
+  async newLink() {
+    const baseUrl = window.location.origin;
+
+    const payload = `${'video'}|${this.CurrentVideo.VideoID}`;
+    const shareToken = btoa(payload);
+
+    const shareUrl = `${baseUrl}/linked/${shareToken}`;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      alert('Share link copied to clipboard!');
+    } catch (err) {
+      console.error('Failed to copy link:', err);
+    }
+  }
 
   CleanNBSP(text: string): string {
     return text?.replace(/\u00A0/g, ' ') ?? '';

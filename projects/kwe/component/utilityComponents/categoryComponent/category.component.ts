@@ -21,7 +21,6 @@ import {
 
 @Component({
   selector: 'app-component-category',
-  standalone: true,
   imports: [FormsModule],
   templateUrl: './category.component.html',
   styleUrls: ['./category.component.scss'],

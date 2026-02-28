@@ -5,7 +5,6 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-component-title',
-  standalone: true,
   imports: [
     FormsModule,
     CommonModule

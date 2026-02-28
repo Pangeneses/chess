@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-component-calendar',
-  standalone: true,
   imports: [CommonModule, DatePipe, FormsModule],
   templateUrl: './calendar.component.html',
   styleUrls: ['./calendar.component.scss'],

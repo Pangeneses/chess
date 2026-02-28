@@ -39,6 +39,8 @@ import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.
 
 /************ ROUTES **************/
 
+import { RouteGuardService } from '@kwe/service/routeGuardService/route.guard.service';
+
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/' },
   { path: 'forum', component: ForumComponent },
@@ -62,5 +64,6 @@ export const routes: Routes = [
   { path: 'vendors', component: VendorsComponent },
   { path: 'sell', component: SellComponent },
   { path: 'shop', component: ShopComponent },
+  { path: 'linked/:shareToken', component: RouteGuardService },
   { path: '**', redirectTo: '' }
 ];
