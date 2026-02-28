@@ -41,13 +41,15 @@
     </div>
 
     <div class="article-content">
+      @if(CurrentArticle?.ArticleTitle) {
       <app-component-title
         class="article-title"
         [minHeight]="2.5"
         [maxHeight]="5.0"
         [readonly]="true"
-        [(ngModel)]="CurrentArticle?.ArticleTitle"
+        [(ngModel)]="CurrentArticle!.ArticleTitle"
       />
+      }
 
       <div class="article-body" [innerHTML]="CurrentArticle?.ArticleBody"></div>
     </div>
