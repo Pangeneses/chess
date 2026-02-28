@@ -26,7 +26,11 @@ export class SharedLinkComponent implements OnInit {
     this.route.paramMap.subscribe((params) => {
       const shareToken = params.get('shareToken');
 
+      alert('shared token');
+
       if (shareToken) {
+
+      alert('shared token');
         try {
           const decoded = this.decodeShareToken(shareToken);
 
@@ -43,6 +47,7 @@ export class SharedLinkComponent implements OnInit {
           this.router.navigate(['/']);
         }
       } else {
+        alert('Dead Link.');
         this.router.navigate(['/']);
       }
     });
