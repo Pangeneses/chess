@@ -8,13 +8,11 @@ import { Router, RouterOutlet } from '@angular/router';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-
   title = 'Baphomet';
 
-  constructor(
-    private router: Router,
-  ) {
-    this.router.navigate(['/landing'], { replaceUrl: true });
+  constructor(private router: Router) {
+    if (this.router.url === '/' || this.router.url === '') {
+      this.router.navigate(['/landing'], { replaceUrl: true });
+    }
   }
-
 }
