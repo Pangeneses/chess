@@ -43,12 +43,16 @@ export class HeaderComponent implements OnInit {
     this.userService.currentUser$.subscribe((user) => {
       this.CurrentUser = user;
 
-      if (this.CurrentUser === null) {
-        this.router.navigate(['/']);
+      const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
+
+      if (this.CurrentUser === null && !isSharedLink) {
+        this.router.navigate(['/landing']);
         return;
       }
 
-      this.usersName = this.CurrentUser.Username;
+      if (this.CurrentUser) {
+        this.usersName = this.CurrentUser.Username;
+      }
     });
   }
 
