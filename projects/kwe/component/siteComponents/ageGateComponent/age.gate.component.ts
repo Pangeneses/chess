@@ -14,7 +14,6 @@ import { environment } from '../../../environments/environment';
   styleUrl: './age.gate.component.scss',
 })
 export class AgeGateComponent implements OnInit {
-
   IMAGE_REPO = '';
 
   landingUrl = '';
@@ -54,17 +53,17 @@ export class AgeGateComponent implements OnInit {
           console.error('Invalid share token', error);
           this.router.navigate(['/']);
         }
-      } 
+      }
     });
   }
 
   onAgeVerified(isAdult: boolean): void {
     if (isAdult) {
       sessionStorage.setItem('ageVerified', 'true');
-      if(this.isSharedLink){
-      this.navigateToTarget(this.pendingRoute, this.pendingId);
+      if (this.isSharedLink) {
+        this.navigateToTarget(this.pendingRoute, this.pendingId);
       } else {
-        this.router.navigate(['/login']);
+        this.router.navigate(['/account']);
       }
     } else {
       window.location.href = 'https://www.google.com';
