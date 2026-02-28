@@ -84,7 +84,7 @@ export class VideoComponent implements OnInit {
     const payload = `${'video'}|${this.CurrentVideo.VideoID}`;
     const shareToken = btoa(payload);
 
-    const shareUrl = `${baseUrl}/linked/${shareToken}`;
+    const shareUrl = `${baseUrl}/gate/${shareToken}`;
 
     try {
       await navigator.clipboard.writeText(shareUrl);
