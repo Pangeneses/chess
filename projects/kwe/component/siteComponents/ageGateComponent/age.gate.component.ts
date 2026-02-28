@@ -52,7 +52,7 @@ export class AgeGateComponent implements OnInit {
           this.isSharedLink = true;
         } catch (error) {
           console.error('Invalid share token', error);
-          //this.router.navigate(['/']);
+          this.router.navigate(['/']);
         }
       } 
     });
@@ -61,7 +61,11 @@ export class AgeGateComponent implements OnInit {
   onAgeVerified(isAdult: boolean): void {
     if (isAdult) {
       sessionStorage.setItem('ageVerified', 'true');
-      //this.navigateToTarget(this.pendingRoute, this.pendingId);
+      if(this.isSharedLink){
+      this.navigateToTarget(this.pendingRoute, this.pendingId);
+      } else {
+        this.router.navigate(['/login']);
+      }
     } else {
       window.location.href = 'https://www.google.com';
     }
