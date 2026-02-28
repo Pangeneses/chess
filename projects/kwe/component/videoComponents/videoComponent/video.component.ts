@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -38,6 +38,7 @@ export class VideoComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private videoService: VideoService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -75,6 +76,8 @@ export class VideoComponent implements OnInit {
 
         this.CurrentVideo = videoData;
         this.loading = false;
+
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Error loading video:', err);
