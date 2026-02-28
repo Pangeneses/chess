@@ -33,7 +33,7 @@
         </div>
 
         <div class="article-hashtags">
-          @if (CurrentArticle?.ArticleHashtags?.length > 0) {
+          @if (CurrentArticle?.ArticleHashtags!.length > 0) {
             <p>{{ CurrentArticle?.ArticleHashtags?.join(', ') }}</p>
           }
         </div>
