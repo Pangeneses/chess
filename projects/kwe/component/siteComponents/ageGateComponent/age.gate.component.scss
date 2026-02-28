@@ -1,5 +1,5 @@
 .age-gate-container {
-  position: relative;
+  position: static;
   inset: 0;
   height: 100%;
   width: 100%;
@@ -11,7 +11,7 @@
   box-sizing: border-box;
 }
 
-.app-age-gate {
+.age-gate-landing {
   position: relative;
   inset: 0;
   height: 100vh;
@@ -19,7 +19,7 @@
   background-color: black;
 }
 
-.app-landing {
+.age-gate-landing {
   position: absolute;
   top: 50%;
   height: 90%;
@@ -28,7 +28,7 @@
   background-color: black;
 }
 
-.app-verify {
+.age-gate-verify {
   position: absolute;
   top: 5%;
   height: 60%;
@@ -37,7 +37,7 @@
   transform: translateX(-50%);
 }
 
-.app-age-gate-title {
+.age-gate-age-gate-title {
   position: absolute;
   top: 70%;
   height: 5%;
@@ -50,7 +50,7 @@
   white-space: nowrap;
 }
 
-.app-age-gate-text {
+.age-gate-age-gate-text {
   position: absolute;
   top: 78%;
   height: 5%;
@@ -63,7 +63,7 @@
   white-space: nowrap;
 }
 
-.app-age-gate-button {
+.age-gate-age-gate-button {
   position: absolute;
   top: 86%;
   width: 15%;
@@ -74,13 +74,13 @@
   cursor: pointer;
 }
 
-.app-age-gate-button-enter {
+.age-gate-age-gate-button-enter {
   right: 51%;
   background: #9f2727;
   color: white;
 }
 
-.app-age-gate-button-exit {
+.age-gate-age-gate-button-exit {
   left: 51%;
   background: #444;
   color: white;

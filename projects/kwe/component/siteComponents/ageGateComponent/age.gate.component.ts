@@ -42,8 +42,6 @@ export class AgeGateComponent implements OnInit {
     this.route.paramMap.subscribe((params) => {
       const shareToken = params.get('shareToken');
 
-      console.log(shareToken);
-
       if (shareToken) {
         try {
           const decoded = this.decodeShareToken(shareToken);
