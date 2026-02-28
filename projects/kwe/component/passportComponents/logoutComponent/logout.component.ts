@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { Reset } from 'src/app/reset';
+import { Reset } from '../../../service/appStateResetService/app.state.reset.service';
 
 @Component({
   selector: 'app-component-logout',
