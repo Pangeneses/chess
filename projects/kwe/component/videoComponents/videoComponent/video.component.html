@@ -6,8 +6,8 @@
       <img src="/icons/x.svg" alt="X" />
     </div>
 
-    <div class="video-journal-info">
-      <div class="video-detail-split">
+    <div class="video">
+      <div class="video-player">
         <video
           #videoPlayer
           class="video-preview"
@@ -50,7 +50,7 @@
         [(ngModel)]="CurrentVideo.VideoTitle"
       />
 
-      <div class="video-text-container" [innerHTML]="CurrentVideo?.VideoPlot"></div>
+      <div class="video-body" [innerHTML]="CurrentVideo?.VideoPlot"></div>
     </div>
   </div>
 

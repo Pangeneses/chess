@@ -12,7 +12,7 @@
       </div>
     </div>
 
-    <div class="compose-journal-info">
+    <div class="compose-journal">
       <div class="compose-banner">
         <img class="compose-banner-img" src="{{ bannerURL }}" alt="Article Image" />
       </div>
@@ -33,8 +33,8 @@
         ></app-component-category>
 
         <input
-          type="text"
           class="compose-hashtags"
+          type="text"
           [(ngModel)]="hashtagInput"
           placeholder="up to 5 #hashtags"
           (input)="onHashtagInput($event)"

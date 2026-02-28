@@ -12,8 +12,8 @@
       </div>
     </div>
 
-    <div class="record-creator">
-      <div class="record-video">
+    <div class="record-video">
+      <div class="record-player">
         <video
           #videoPlayer
           class="record-preview"
@@ -45,8 +45,8 @@
         ></app-component-category>
 
         <input
-          type="text"
           class="record-hashtags"
+          type="text"
           [(ngModel)]="hashtagInput"
           placeholder="up to 5 #hashtags"
           (input)="onHashtagInput($event)"
@@ -66,7 +66,7 @@
       />
 
       <app-component-document
-        class="record-document"
+        class="record-body"
         [html]="richTextContent"
         (htmlChange)="richTextContent = $event"
       ></app-component-document>

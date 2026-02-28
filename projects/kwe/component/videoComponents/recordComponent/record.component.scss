@@ -53,14 +53,14 @@
   background-color: whitesmoke;
 }
 
-.record-creator {
+.record-video {
   flex: 0 0 24rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
 }
 
-.record-video {
+.record-player {
   position: relative;
   flex: 1;
   min-height: 0;
@@ -151,7 +151,7 @@
   width: 100%;
 }
 
-.record-document {
+.record-body {
   flex: 1;
   min-height: 0;
 }

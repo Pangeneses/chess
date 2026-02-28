@@ -54,7 +54,7 @@
   max-width: 75%;
 }
 
-.engage-thread-info {
+.engage-thread {
   flex: 0 0 20rem;
   height: 100%;
   display: flex;
@@ -73,7 +73,7 @@
   background-color: black;
 }
 
-.engage-avatar-image {
+.engage-avatar-img {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
@@ -156,23 +156,13 @@
   width: 100%;
 }
 
-.engage-text-container {
+.engage-body {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  padding: 0.35rem;
+  overflow-y: scroll;
+  padding: 0.5rem;
   background-color: whitesmoke;
   scrollbar-color: #544380 whitesmoke;
-}
-
-::ng-deep .engage-text-container p {
-  display: block;
-  flex: 0 0 auto;
-  min-height: auto;
-  height: auto;
-  margin: 0.4em 0;
-  padding: 0.15rem;
-  line-height: 1.4;
 }
 
 .engage-footer {

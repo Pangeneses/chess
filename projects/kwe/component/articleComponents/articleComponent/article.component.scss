@@ -45,7 +45,7 @@
   max-width: 75%;
 }
 
-.article-journal-info {
+.article-journal {
   flex: 0 0 20rem;
   height: 100%;
   display: flex;
@@ -113,12 +113,12 @@
   gap: 0.15rem;
 }
 
-.engage-title {
+.article-title {
   flex: 0 0 auto;
   width: 100%;
 }
 
-.article-text-container {
+.article-body {
   flex: 1;
   min-height: 0;
   overflow-y: scroll;
