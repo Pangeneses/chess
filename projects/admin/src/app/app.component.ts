@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -8,13 +8,7 @@ import { Router, RouterOutlet } from '@angular/router';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-
   title = 'Admin';
 
-  constructor(private router: Router) {
-    if (this.router.url === '/' || this.router.url === '') {
-      this.router.navigate(['/landing'], { replaceUrl: true });
-    }
-  }
-
+  constructor() {}
 }
