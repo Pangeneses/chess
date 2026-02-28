@@ -62,69 +62,47 @@
 }
 
 .forum-thread-card {
-  flex: 1 0 auto;
-  max-height: 11rem;
-  overflow: hidden;
+  flex: 0 0 9rem;
+  min-height: 0;
+  width: 100%;
   display: flex;
   flex-direction: row;
 }
 
 .thread-content {
-  flex: 1 1 67.5%;
+  flex: 1;
+  min-width: 0;
+  height: 9.0rem;
   display: flex;
   flex-direction: column;
-  padding: 0.15rem;
-  gap: 0.15rem;
   background-color: whitesmoke;
 }
 
-.thread-avatar {
-  flex: 1 1 32.5%;
-  max-height: 100%;
-  min-width: 32.5%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: black;
-}
-
-.thread-image img {
-  object-fit: contain;
-  max-height: 100%;
-  max-width: 100%;
-  height: 100%;
-  width: 100%;
-}
-
 .thread-title {
-  flex: 0 0 1.6rem;
-  font-size: 1.2em;
+  flex: 0 0 2.5rem;
+  font-size: 1.5em;
   max-height: 3.4rem;
-  overflow-wrap: normal;
-  word-break: normal;
-  overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
+  display: flex;
+  flex-direction: row;
+  padding: 0.5rem;
   border-bottom: 1px solid black;
 }
 
 .thread-body {
-  flex: 0 1 6rem;
+  flex: 0 0 4.5rem;
+  min-height: 0;
   width: 100%;
-  max-width: 100%;
-  min-height: 4.6rem;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
-  text-overflow: ellipsis;
 }
 
 .thread-footer {
-  flex: 0 0 0.7rem;
-  padding-top: 0.25rem;
+  flex: 0 0 1rem;
   display: flex;
   flex-direction: row;
+  padding-top: 0.2rem 0.5rem 0.2rem 0.5rem;
   border-top: 1px solid black;
 }
 
@@ -144,10 +122,32 @@
 }
 
 .thread-hashtags {
-  flex: 0 0 0.7rem;
-  padding-top: 0.5rem;
+  flex: 0 0 1.0rem;
   font-size: 0.6em;
+  display: flex;
+  flex-direction: row;
+  padding-top: 0.2rem 0.5rem 0.2rem 0.5rem;
   border-top: 1px solid black;
+}
+
+.thread-avatar {
+  position: relative;
+  flex: 0 0 16rem;
+  max-height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+}
+
+.thread-avatar-img {
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+  height: 100%;
+  width: 100%;
 }
 
 .forum-footer {
