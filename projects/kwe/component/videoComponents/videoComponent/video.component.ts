@@ -77,6 +77,8 @@ export class VideoComponent implements OnInit {
         this.CurrentVideo = videoData;
         this.loading = false;
 
+        console.log(this.CurrentVideo);
+
         this.cdr.detectChanges();
       },
       error: (err) => {
