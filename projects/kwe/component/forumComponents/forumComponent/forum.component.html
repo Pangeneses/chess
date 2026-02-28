@@ -9,7 +9,7 @@
       <img class="forum-new-img" src="icons/message-circle.svg" alt="New Thread" />
     </div>
 
-    <div class="forum-listed-container">
+    <div class="forum-listed">
       @for (thread of threadChunk; track threadTrackFN($index, thread)) {
         <div class="forum-thread-card" (click)="readThread(thread.ThreadID)">
           <div class="thread-content">
