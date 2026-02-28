@@ -65,11 +65,8 @@ export class VideoComponent implements OnInit {
   loadVideo(videoID: string) {
     this.loading = true;
 
-    console.log(videoID);
-
     this.videoService.getVideoByID(videoID).subscribe({
       next: (videoData) => {
-    console.log(videoData);
         if (!videoData) {
           this.error = 'Video not found.';
           this.loading = false;

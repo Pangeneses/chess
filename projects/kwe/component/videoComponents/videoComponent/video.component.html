@@ -48,13 +48,15 @@
     </div>
 
     <div class="video-content">
-      <app-component-title
-        class="video-title"
-        [minHeight]="2.5"
-        [maxHeight]="5.0"
-        [readonly]="true"
-        [(ngModel)]="CurrentVideo.VideoTitle"
-      />
+      @if (CurrentVideo?.VideoTitle) {
+        <app-component-title
+          class="video-title"
+          [minHeight]="2.5"
+          [maxHeight]="5.0"
+          [readonly]="true"
+          [(ngModel)]="CurrentVideo.VideoTitle"
+        />
+      }
 
       <div class="video-body" [innerHTML]="CurrentVideo?.VideoPlot"></div>
     </div>
