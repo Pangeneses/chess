@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { TitleComponent } from '../../utilityComponents/titleComponent/title.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { VideoService } from '../../../service/videoService/video.service';
@@ -11,7 +12,14 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-component-video',
-  imports: [CommonModule, HeaderComponent, FooterComponent, RouterLink, RouterLinkActive],
+  imports: [
+    CommonModule,
+    HeaderComponent,
+    TitleComponent,
+    FooterComponent,
+    RouterLink,
+    RouterLinkActive,
+  ],
   templateUrl: './video.component.html',
   styleUrls: ['./video.component.scss'],
 })
