@@ -3,11 +3,11 @@
 
   <div class="video-card">
     <div class="video-nav">
-      <div class="video-link" (click)="newLink()">
+      <div class="video-nav-link" (click)="newLink()">
         <img class="video-nav-img" src="/icons/link.svg" alt="Link" />
       </div>
 
-      <div class="video-close" [routerLink]="['/movies']" routerLinkActive="active">
+      <div class="video-nav-close" [routerLink]="['/movies']" routerLinkActive="active">
         <img class="video-nav-img" src="/icons/x.svg" alt="X" />
       </div>
     </div>
