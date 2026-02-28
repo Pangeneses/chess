@@ -25,13 +25,13 @@
       </div>
 
       <div class="album-category">
-        {{ CurrentAlbum?.AlbumCategory.category }}
+        {{ CurrentAlbum?.AlbumCategory?.category }}
       </div>
       <div class="album-subcategory">
-        {{ CurrentAlbum?.AlbumCategory.subcategory }}
+        {{ CurrentAlbum?.AlbumCategory?.subcategory }}
       </div>
       <div class="album-hashtags">
-        {{ CurrentAlbum?.AlbumHashtags.join(' ') }}
+        {{ CurrentAlbum?.AlbumHashtags?.join(' ') }}
       </div>
       <button class="album-credits">CREDITS</button>
     </div>
