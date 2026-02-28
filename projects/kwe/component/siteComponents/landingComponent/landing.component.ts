@@ -13,7 +13,7 @@ import { environment } from '../../../environments/environment';
 })
 export class LandingComponent {
 
-  IMAGE_REPO = environment.endpoints.baphomet.public;
+  IMAGE_REPO = '';
 
   landingUrl = '';
 

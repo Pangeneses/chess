@@ -13,9 +13,9 @@ import { environment } from '../../../environments/environment';
   styleUrl: './age.gate.component.scss',
 })
 export class AgeGateComponent implements OnInit {
-  readonly IMAGE_REPO = environment.endpoints.baphomet.public;
 
-  showAgeVerification = false;
+  IMAGE_REPO = '';
+
   private pendingRoute: string = '';
   private pendingId: string = '';
 
@@ -31,27 +31,25 @@ export class AgeGateComponent implements OnInit {
     this.route.paramMap.subscribe((params) => {
       const shareToken = params.get('shareToken');
 
-      alert('shared token');
+      console.log(shareToken);
 
       if (shareToken) {
-        alert('shared token');
         try {
           const decoded = this.decodeShareToken(shareToken);
 
           this.pendingRoute = decoded.route;
           this.pendingId = decoded.id;
-          this.showAgeVerification = true;
 
           sessionStorage.setItem('pendingShareRoute', decoded.route);
           sessionStorage.setItem('pendingShareId', decoded.id);
           sessionStorage.setItem('isSharedLink', 'true');
         } catch (error) {
           console.error('Invalid share token', error);
-          this.router.navigate(['/']);
+          //this.router.navigate(['/']);
         }
       } else {
         alert('Dead Link.');
-        this.router.navigate(['/']);
+        //this.router.navigate(['/']);
       }
     });
   }
@@ -59,9 +57,7 @@ export class AgeGateComponent implements OnInit {
   onAgeVerified(isAdult: boolean): void {
     if (isAdult) {
       sessionStorage.setItem('ageVerified', 'true');
-      this.showAgeVerification = false;
-
-      this.navigateToTarget(this.pendingRoute, this.pendingId);
+      //this.navigateToTarget(this.pendingRoute, this.pendingId);
     } else {
       window.location.href = 'https://www.google.com';
     }
