@@ -18,7 +18,7 @@ export class ReplyComponent {
 
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  @Input CurrentUser: UserExtended | null = null;
+  @Input() CurrentUser: UserExtended | null = null;
   richTextContent: string = '';
 
   constructor() {}
