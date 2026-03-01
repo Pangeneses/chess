@@ -6,17 +6,17 @@
     @if (!isNewReply) {
       <div class="thread-nav">
         <div class="thread-nav-tabs">
+          <div class="thread-nav-tab" (click)="newLink()">
+            <img class="thread-nav-img" src="/icons/link.svg" alt="Link" />
+          </div>
+
           <div class="thread-nav-tab" (click)="takeNewReply()">
             <img class="thread-nav-img" src="icons/message-circle.svg" alt="Reply" />
           </div>
-
-          <div class="thread-nav-tab" [routerLink]="['/forum']" routerLinkActive="active">
-            <img class="thread-nav-img" src="/icons/x.svg" alt="X" />
-          </div>
         </div>
 
-        <div class="thread-nav-tab" (click)="newLink()">
-          <img class="thread-nav-img" src="/icons/link.svg" alt="Link" />
+        <div class="thread-nav-tab" [routerLink]="['/forum']" routerLinkActive="active">
+          <img class="thread-nav-img" src="/icons/x.svg" alt="X" />
         </div>
       </div>
     }
