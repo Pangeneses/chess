@@ -43,19 +43,22 @@ export class ArtistComponent {
     const navigation = this.router.currentNavigation();
     const stateArtist = navigation?.extras?.state?.['artist'] || history.state?.artist;
 
+    console.log(stateArtist);
+
     if (stateArtist) {
       this.CurrentArtist = stateArtist;
       this.loading = false;
       return;
     }
-    
+
     this.route.queryParams.subscribe((params) => {
       const artistID = params['id'];
 
       if (artistID) {
         this.loadArtist(artistID);
       } else {
-        
+        this.error = 'No Artist ID provided.';
+        this.loading = false;
       }
     });
     this.cdr.detectChanges();

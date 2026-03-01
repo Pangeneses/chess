@@ -10,7 +10,7 @@ import { ArtistService } from '../../../service/artistService/artist.service';
 import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
-import { Artist, ArtistExtended } from '@kwe/types/artistType/artist.type';
+import { Artist, ArtistExtended } from '../../../types/artistType/artist.type';
 
 @Component({
   selector: 'app-component-showcase',
