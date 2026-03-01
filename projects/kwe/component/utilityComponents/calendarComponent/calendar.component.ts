@@ -186,6 +186,17 @@ export class CalendarComponent implements OnInit {
     this.emitNormalizedRange();
   }
 
+  selectPreviousWeek(): void {
+    const today = new Date();
+    const begin = new Date();
+    const end = new Date();
+    begin.setDate(today.getDate() - 14);
+    end.setDate(today.getDate() - 7);
+    this.anchorLeft = begin;
+    this.anchorRight = end;
+    this.emitNormalizedRange();
+  }
+
   selectPastMonth(): void {
     const today = new Date();
     const monthAgo = new Date();
@@ -222,7 +233,7 @@ export class CalendarComponent implements OnInit {
     this.emitNormalizedRange();
   }
 
-  selectedPreset: string = 'today';
+  selectedPreset: string = 'allTime';
 
   onPresetChange(): void {
     switch (this.selectedPreset) {
@@ -234,6 +245,9 @@ export class CalendarComponent implements OnInit {
         break;
       case 'pastWeek':
         this.selectPastWeek();
+        break;
+      case 'previousWeek':
+        this.selectPreviousWeek();
         break;
       case 'pastMonth':
         this.selectPastMonth();

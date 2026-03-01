@@ -122,6 +122,17 @@
             <input
               type="radio"
               name="dateRange"
+              value="previousWeek"
+              [(ngModel)]="selectedPreset"
+              (change)="onPresetChange()"
+            />
+            <span>Previous 7 Days</span>
+          </label>
+
+          <label class="calendar-preset-option">
+            <input
+              type="radio"
+              name="dateRange"
               value="pastMonth"
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
@@ -137,7 +148,7 @@
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
             />
-            <span>Last Month</span>
+            <span>Previous 30 Days</span>
           </label>
 
           <label class="calendar-preset-option">
