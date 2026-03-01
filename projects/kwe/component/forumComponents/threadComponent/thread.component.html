@@ -56,7 +56,7 @@
               <div class="thread-reply" [innerHTML]="CleanNBSP(post!.PostBody)"></div>
 
               <div class="thread-details">
-                <div class="thread-username">{{ post?.PostUsername }}</div>
+                <div class="thread-post-username">{{ post?.PostUsername }}</div>
                 <div class="thread-post-date">{{ post?.PostDate | date: 'medium' }}</div>
               </div>
             </div>
@@ -72,7 +72,7 @@
         }
 
         @if (isNewReply) {
-          <app-component-reply class="thread-reply" (contentChange)="replyContent = $event" />
+          <app-component-reply class="thread-reply-card" (contentChange)="replyContent = $event" />
         }
       </div>
     </div>
