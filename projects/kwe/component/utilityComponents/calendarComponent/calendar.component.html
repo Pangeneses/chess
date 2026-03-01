@@ -87,99 +87,107 @@
         <div class="calendar-simple-presets">
           <label class="calendar-preset-option">
             <input
+              class="calendar-radio-btn"
               type="radio"
               name="dateRange"
               value="today"
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
             />
-            <span>Today</span>
+            <div class="calendar-radio-txt">Today</div>
           </label>
 
           <label class="calendar-preset-option">
             <input
+              class="calendar-radio-btn"
               type="radio"
               name="dateRange"
               value="yesterday"
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
             />
-            <span>Yesterday</span>
+            <div class="calendar-radio-txt">Yesterday</div>
           </label>
 
           <label class="calendar-preset-option">
             <input
+              class="calendar-radio-btn"
               type="radio"
               name="dateRange"
               value="pastWeek"
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
             />
-            <span>Last 7 Days</span>
+            <div class="calendar-radio-txt">Last 7 Days</div>
           </label>
 
           <label class="calendar-preset-option">
             <input
+              class="calendar-radio-btn"
               type="radio"
               name="dateRange"
               value="previousWeek"
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
             />
-            <span>Previous 7 Days</span>
+            <div class="calendar-radio-txt">Previous 7 Days</div>
           </label>
 
           <label class="calendar-preset-option">
             <input
+              class="calendar-radio-btn"
               type="radio"
               name="dateRange"
               value="pastMonth"
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
             />
-            <span>Last 30 Days</span>
+            <div class="calendar-radio-txt">Last 30 Days</div>
           </label>
 
           <label class="calendar-preset-option">
             <input
+              class="calendar-radio-btn"
               type="radio"
               name="dateRange"
               value="previousMonth"
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
             />
-            <span>Previous 30 Days</span>
+            <div class="calendar-radio-txt">Previous 30 Days</div>
           </label>
 
           <label class="calendar-preset-option">
             <input
+              class="calendar-radio-btn"
               type="radio"
               name="dateRange"
               value="thisYear"
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
             />
-            <span>This Year</span>
+            <div class="calendar-radio-txt">This Year</div>
           </label>
 
           <label class="calendar-preset-option">
             <input
+              class="calendar-radio-btn"
               type="radio"
               name="dateRange"
               value="allTime"
               [(ngModel)]="selectedPreset"
               (change)="onPresetChange()"
             />
-            <span>All Time</span>
+            <div class="calendar-radio-txt">All Time</div>
           </label>
         </div>
 
         <div class="calendar-simple-display">
           <div class="calendar-simple-label">Selected Range:</div>
           <div class="calendar-simple-dates">
-            <span>{{ renderStart | date: 'MMM d, yyyy' }}</span>
-            <span class="calendar-simple-arrow">→</span>
-            <span>{{ renderEnd | date: 'MMM d, yyyy' }}</span>
+            <div class="calendar-radio-txt">{{ renderStart | date: 'MMM d, yyyy' }}</div>
+            <span class="calendar-simple-arrow">→</div>
+            <div class="calendar-radio-txt">{{ renderEnd | date: 'MMM d, yyyy' }}</div>
           </div>
         </div>
       </div>

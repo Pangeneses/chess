@@ -167,6 +167,18 @@
 
 .calendar-preset-option {
   flex: 0 0 2.5rem;
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+.calendar-radio-btn {
+  flex: 0 0 2.5rem;
+}
+
+.calendar-radio-txt {
+  flex: 1;
+  min-width: 0;
 }
 
 .calendar-simple-display {
