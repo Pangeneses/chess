@@ -58,6 +58,10 @@
         <div class="thread-new-reply" (click)="takeNewReply()">
           <img class="thread-new-reply-img" src="icons/message-circle.svg" alt="Reply" />
         </div>
+      } @else {
+        <div class="thread-new-reply" (click)="onDiscardReply()">
+          <img class="thread-new-reply-img" src="/icons/trash.svg" alt="Trash" />
+        </div>
       }
     </div>
   </div>
