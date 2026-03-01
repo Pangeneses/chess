@@ -3,41 +3,15 @@
   </app-component-header>
 
   <div class="thread-card">
-    @if (!isNewReply) {
-      <div class="thread-nav">
-        <div class="thread-nav-tabs">
-          <div class="thread-nav-tab" (click)="newLink()">
-            <img class="thread-nav-img" src="/icons/link.svg" alt="Link" />
-          </div>
-
-          <div class="thread-nav-tab" (click)="takeNewReply()">
-            <img class="thread-nav-img" src="icons/message-circle.svg" alt="Reply" />
-          </div>
-        </div>
-
-        <div class="thread-nav-tab" [routerLink]="['/forum']" routerLinkActive="active">
-          <img class="thread-nav-img" src="/icons/x.svg" alt="X" />
-        </div>
+    <div class="thread-nav">
+      <div class="thread-nav-tab" (click)="newLink()">
+        <img class="thread-nav-img" src="/icons/link.svg" alt="Link" />
       </div>
-    }
 
-    @if (isNewReply) {
-      <div class="thread-nav">
-        <div class="thread-nav-tabs">
-          <div class="thread-nav-tab" (click)="newLink()">
-            <img class="thread-nav-img" src="/icons/link.svg" alt="Link" />
-          </div>
-
-          <div class="thread-nav-tab" (click)="onSubmitReply()">
-            <img class="thread-nav-img" src="/icons/save.svg" alt="Save" />
-          </div>
-        </div>
-
-        <div class="thread-nav-tab" (click)="onDiscardReply()">
-          <img class="thread-nav-img" src="/icons/trash.svg" alt="Trash" />
-        </div>
+      <div class="thread-nav-tab" [routerLink]="['/forum']" routerLinkActive="active">
+        <img class="thread-nav-img" src="/icons/x.svg" alt="X" />
       </div>
-    }
+    </div>
 
     <div class="thread-posts">
       @if (CurrentThread?.ThreadTitle) {
@@ -78,6 +52,10 @@
             (contentChange)="replyContent = $event"
             [CurrentUser]="CurrentUser"
           />
+        } @else {          
+          <div class="thread-new-reply" (click)="takeNewReply()">
+            <img class="thread-new-reply-img" src="icons/message-circle.svg" alt="Reply" />
+          </div>
         }
       </div>
     </div>
