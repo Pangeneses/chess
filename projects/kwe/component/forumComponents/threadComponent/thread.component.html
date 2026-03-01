@@ -52,12 +52,13 @@
             (contentChange)="replyContent = $event"
             [CurrentUser]="CurrentUser"
           />
-        } @else {          
-          <div class="thread-new-reply" (click)="takeNewReply()">
-            <img class="thread-new-reply-img" src="icons/message-circle.svg" alt="Reply" />
-          </div>
         }
       </div>
+      @if (!isNewReply) {
+        <div class="thread-new-reply" (click)="takeNewReply()">
+          <img class="thread-new-reply-img" src="icons/message-circle.svg" alt="Reply" />
+        </div>
+      }
     </div>
   </div>
 
