@@ -8,6 +8,7 @@ import { JournalBannerService } from '../../../service/journalBannerService/jour
 import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
+import { Journal } from '../../../types/journalTypes/journal.types';
 
 @Component({
   selector: 'app-component-journal',
@@ -19,6 +20,7 @@ export class JournalComponent implements OnInit {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentUser: UserExtended | null = null;
+  CurrentJournal: Journal | null = null;
 
   constructor(
     private userService: UserService,
@@ -35,6 +37,12 @@ export class JournalComponent implements OnInit {
         this.router.navigate(['/']);
         return;
       }
+
+      this.journalService.getJournalByUserID(this.CurrentUser.ID).subscribe((journal) => {
+        if (journal) {
+          this.CurrentJournal = journal;
+        } 
+      });
     });
   }
 
