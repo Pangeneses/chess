@@ -124,11 +124,10 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   private buildSendForm(): FormGroup {
     const sendForm = this.userService.formBuilder();
 
+    sendForm.patchValue(this.form.value);
+
     if (this.currentUser) {
-      sendForm.patchValue(this.currentUser);
-    } else {
-      console.warn('⚠️ No current user — building form from current form values');
-      sendForm.patchValue(this.form.value);
+      sendForm.patchValue({ ID: this.currentUser.ID });
     }
 
     const phoneData = this.phone.getValue();
