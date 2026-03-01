@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -18,7 +18,7 @@ import { ArtistExtended } from '../../../types/artistType/artist.type';
   templateUrl: './artist.component.html',
   styleUrl: './artist.component.scss',
 })
-export class ArtistComponent {
+export class ArtistComponent implements OnInit {
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
   CurrentUser: UserExtended | null = null;
@@ -34,7 +34,7 @@ export class ArtistComponent {
     private cdr: ChangeDetectorRef,
   ) {}
 
-  onUserChanged(user: UserExtended): void {
+  ngOnInit(): void {
     const navigation = this.router.currentNavigation();
     const stateArtist = navigation?.extras?.state?.['artist'] || history.state?.artist;
 
@@ -43,8 +43,6 @@ export class ArtistComponent {
       this.loading = false;
       return;
     }
-
-    console.log("Hello");
 
     this.route.queryParams.subscribe((params) => {
       const artistID = params['id'];
