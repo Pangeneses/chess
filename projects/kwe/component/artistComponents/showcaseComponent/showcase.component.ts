@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+
+import { HeaderComponent } from '../../../component/siteComponents/headerComponent/header.component';
 
 import { ArtistService } from '../../../service/artistService/artist.service';
 
@@ -12,15 +14,15 @@ import { Artist, ArtistExtended } from '@kwe/types/artistType/artist.type';
 
 @Component({
   selector: 'app-component-showcase',
-  imports: [FormsModule, CommonModule, RouterLink, RouterLinkActive],
+  imports: [FormsModule, CommonModule, HeaderComponent, RouterLink, RouterLinkActive],
   templateUrl: './showcase.component.html',
   styleUrl: './showcase.component.scss',
 })
-export class ShowcaseComponent implements OnInit {
+export class ShowcaseComponent {
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
-  CurrentArtist: ArtistExtended | null = null;
   CurrentUser: UserExtended | null = null;
+  CurrentArtist: ArtistExtended | null = null;
 
   isNew = true;
 
