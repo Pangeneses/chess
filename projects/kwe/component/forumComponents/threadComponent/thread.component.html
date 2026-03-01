@@ -4,37 +4,49 @@
   <div class="thread-card">
     @if (!isNewReply) {
       <div class="thread-nav">
-        <div class="thread-new" (click)="takeNewReply()">
-          <img class="thread-nav-img" src="icons/message-circle.svg" alt="Reply" />
+        <div class="thread-nav-tabs">
+          <div class="thread-nav-tab" (click)="takeNewReply()">
+            <img class="thread-nav-img" src="icons/message-circle.svg" alt="Reply" />
+          </div>
+
+          <div class="thread-nav-tab" [routerLink]="['/forum']" routerLinkActive="active">
+            <img class="thread-nav-img" src="/icons/x.svg" alt="X" />
+          </div>
         </div>
 
-        <div class="thread-close" [routerLink]="['/forum']" routerLinkActive="active">
-          <img class="thread-nav-img" src="/icons/x.svg" alt="X" />
+        <div class="thread-nav-tab" (click)="newLink()">
+          <img class="thread-nav-img" src="/icons/link.svg" alt="Link" />
         </div>
       </div>
     }
 
     @if (isNewReply) {
       <div class="thread-nav">
-        <div class="thread-new" (click)="onSubmitReply()">
-          <img class="thread-nav-img" src="/icons/save.svg" alt="Save" />
+        <div class="thread-nav-tabs">
+          <div class="thread-nav-tab" (click)="onSubmitReply()">
+            <img class="thread-nav-img" src="/icons/save.svg" alt="Save" />
+          </div>
+
+          <div class="thread-nav-tab" (click)="onDiscardReply()">
+            <img class="thread-nav-img" src="/icons/trash.svg" alt="Trash" />
+          </div>
         </div>
 
-        <div class="thread-close" (click)="onDiscardReply()">
-          <img class="thread-nav-img" src="/icons/trash.svg" alt="Trash" />
+        <div class="thread-nav-tab" (click)="newLink()">
+          <img class="thread-nav-img" src="/icons/link.svg" alt="Link" />
         </div>
       </div>
     }
 
     <div class="thread-posts">
       @if (CurrentThread?.ThreadTitle) {
-      <app-component-title
-        class="thread-title"
-        [minHeight]="2.5"
-        [maxHeight]="5.0"
-        [readonly]="true"
-        [(ngModel)]="CurrentThread!.ThreadTitle"
-      />
+        <app-component-title
+          class="thread-title"
+          [minHeight]="2.5"
+          [maxHeight]="5.0"
+          [readonly]="true"
+          [(ngModel)]="CurrentThread!.ThreadTitle"
+        />
       }
 
       <div class="thread">
@@ -50,7 +62,11 @@
             </div>
 
             <div class="thread-avatar">
-              <img class="thread-avatar-img" src="{{ AVATAR_REPO }}/{{ post?.PostAvatar }}" alt="Avatar" />
+              <img
+                class="thread-avatar-img"
+                src="{{ AVATAR_REPO }}/{{ post?.PostAvatar }}"
+                alt="Avatar"
+              />
             </div>
           </div>
         }
