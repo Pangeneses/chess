@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -46,6 +46,7 @@ export class EngageComponent implements AfterViewInit {
     private avatarService: AvatarService,
     private router: Router,
     private threadService: ThreadService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngAfterViewInit(): void {
@@ -54,6 +55,7 @@ export class EngageComponent implements AfterViewInit {
     } else {
       this.pictureURL = `${this.AVATAR_REPO}/d741b779-9c57-472a-a983-5c1dcaef7426.webp`;
     }
+    this.cdr.detectChanges();
   }
 
   pictureFile: File | null = null;
