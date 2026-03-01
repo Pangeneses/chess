@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { PassportComponent } from '../../passportComponents/passportComponent/passport.component';
@@ -21,9 +21,11 @@ export class HeaderComponent implements OnInit {
 
   platform = '';
 
-  @Input() CurrentUser: UserExtended | null = null;
+  @Output() userChanged = new EventEmitter<UserExtended | null>();
 
   usersName = '';
+
+  @Input() CurrentUser: UserExtended | null = null;
 
   @Input() Banner: string = '';
 
@@ -53,6 +55,8 @@ export class HeaderComponent implements OnInit {
       if (this.CurrentUser) {
         this.usersName = this.CurrentUser.Username;
       }
+      
+      this.userChanged.emit(this.CurrentUser);
     });
   }
 

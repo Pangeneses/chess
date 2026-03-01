@@ -1,5 +1,6 @@
 <div class="engage-container">
-  <app-component-header class="engage-header" [CurrentUser]="CurrentUser"/>
+  <app-component-header class="engage-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
 
   <div class="engage-card">
     <div class="engage-confirm">

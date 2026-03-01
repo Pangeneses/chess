@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, AfterViewInit, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -34,7 +34,7 @@ import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/en
   templateUrl: './engage.component.html',
   styleUrl: './engage.component.scss',
 })
-export class EngageComponent implements AfterViewInit {
+export class EngageComponent {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
   CurrentUser: UserExtended | null = null;
@@ -49,7 +49,9 @@ export class EngageComponent implements AfterViewInit {
     private cdr: ChangeDetectorRef,
   ) {}
 
-  ngAfterViewInit(): void {
+  onUserChanged(user: UserExtended | null): void {
+    this.CurrentUser = user;
+
     if (this.CurrentUser?.Avatar) {
       this.pictureURL = `${this.AVATAR_REPO}/${this.CurrentUser.Avatar}`;
     } else {
