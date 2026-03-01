@@ -92,7 +92,7 @@ const getArticle = async (req, res) => {
   try {
     const ArticleModel = getArticleModel(req.dbName);
 
-    const article = await ArticleModel.findById(req.params.id);
+    const article = await ArticleModel.findById(id);
 
     if (!article) {
       return res.status(404).json({ error: 'Article not found' });
@@ -112,7 +112,7 @@ const getArticle = async (req, res) => {
 
     return res.status(200).json({
       Article: {
-        ...article,
+        ...article.toObject(),
         ArticleID: article._id.toString(),
         ArticleCategory: {
           category: sanitizers.insertSpacesBetweenLowerUpper(article.ArticleCategory),
