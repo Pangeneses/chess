@@ -1,5 +1,6 @@
 <div class="thread-container">
-  <app-component-header class="thread-header"></app-component-header>
+  <app-component-header class="thread-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
 
   <div class="thread-card">
     @if (!isNewReply) {

@@ -79,7 +79,6 @@ export class ThreadComponent implements OnInit {
 
   onUserChanged(user: UserExtended): void {
     this.CurrentUser = user;
-    this.cdr.detectChanges();
   }
 
   loadThread(threadID: string) {
