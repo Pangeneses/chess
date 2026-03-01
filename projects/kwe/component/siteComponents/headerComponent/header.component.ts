@@ -50,12 +50,14 @@ export class HeaderComponent implements OnInit {
       if (this.CurrentUser === null && !isSharedLink) {
         this.router.navigate(['/landing']);
         return;
+      } else if (this.CurrentUser === null && isSharedLink) {
+        
+        return;
       }
 
       if (this.CurrentUser) {
         this.usersName = this.CurrentUser.Username;
         this.userChanged.emit(this.CurrentUser);
-      } else {
       }
     });
   }

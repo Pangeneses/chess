@@ -225,6 +225,7 @@ export class UserService {
   }
 
   isValid(user: User): boolean {
+    console.log(user);
     if (
       !user.Username ||
       !this.validatePattern(user.Username, /^[a-zA-Z0-9]+$/) ||
