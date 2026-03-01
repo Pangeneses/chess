@@ -55,7 +55,7 @@ export class HeaderComponent implements OnInit {
         this.router.navigate(['/']);
         return;
       } else if (this.CurrentUser === null && isSharedLink) {
-        this.loginUserService.loginUser('guestuser', 'GuestUser!555').subscribe({
+        this.loginUserService.loginUser('guestuser', 'GuestPassword!555').subscribe({
           next: (res) => {
             this.isLoading = false;
           },
