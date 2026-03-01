@@ -26,9 +26,9 @@ import { BroadcastComponent } from '@kwe/component/streamComponents/broadcastCom
 import { StreamComponent } from '@kwe/component/streamComponents/streamComponent/stream.component';
 
 /************ MUSIC **************/
-import { CollectionComponent } from '@kwe/component/musicComponents/collectionComponent/collection.component';
-import { ProduceComponent } from '@kwe/component/musicComponents/produceComponent/produce.component';
-import { AlbumComponent } from '@kwe/component/musicComponents/albumComponent/album.component';
+import { CollectionComponent } from '@kwe/component/albumComponents/collectionComponent/collection.component';
+import { ProduceComponent } from '@kwe/component/albumComponents/produceComponent/produce.component';
+import { AlbumComponent } from '@kwe/component/albumComponents/albumComponent/album.component';
 
 /************ ARTISTS **************/
 import { ArtistsComponent } from '@kwe/component/artistComponents/artistsComponent/artists.component';
@@ -44,7 +44,7 @@ import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: '/landing' },
-  { path: 'landing', component: LandingComponent },  
+  { path: 'landing', component: LandingComponent },
   { path: 'gate', component: AgeGateComponent },
   { path: 'account', component: AccountComponent },
   { path: 'forum', component: ForumComponent },
@@ -68,5 +68,5 @@ export const routes: Routes = [
   { path: 'vendors', component: VendorsComponent },
   { path: 'sell', component: SellComponent },
   { path: 'shop', component: ShopComponent },
-  { path: '**', redirectTo: '/landing' } 
+  { path: '**', redirectTo: '/landing' },
 ];

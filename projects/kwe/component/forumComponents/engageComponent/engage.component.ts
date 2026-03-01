@@ -49,20 +49,11 @@ export class EngageComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
-
-      if (this.CurrentUser === null) {
-        this.router.navigate(['/']);
-        return;
-      }
-
-      if (this.CurrentUser.Avatar) {
-        this.pictureURL = `${this.AVATAR_REPO}/${this.CurrentUser.Avatar}`;
-      } else {
-        this.pictureURL = `${this.AVATAR_REPO}/d741b779-9c57-472a-a983-5c1dcaef7426.webp`;
-      }
-    });
+    if (this.CurrentUser?.Avatar) {
+      this.pictureURL = `${this.AVATAR_REPO}/${this.CurrentUser.Avatar}`;
+    } else {
+      this.pictureURL = `${this.AVATAR_REPO}/d741b779-9c57-472a-a983-5c1dcaef7426.webp`;
+    }
   }
 
   pictureFile: File | null = null;

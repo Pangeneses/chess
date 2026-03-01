@@ -21,7 +21,7 @@ export class HeaderComponent implements OnInit {
 
   platform = '';
 
-  CurrentUser: UserExtended | null = null;
+  @Input() CurrentUser: UserExtended | null = null;
 
   usersName = '';
 

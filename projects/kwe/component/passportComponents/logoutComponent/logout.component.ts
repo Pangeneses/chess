@@ -19,7 +19,7 @@ export class LogoutComponent {
   onLogout() {
     this.reset.reset();
     
-    this.router.navigate(['/']);
+    this.router.navigate(['/landing']);
 
     window.location.reload();
   }
