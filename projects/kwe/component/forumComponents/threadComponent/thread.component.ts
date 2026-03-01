@@ -38,8 +38,8 @@ import { PostExtended } from '../../../types/postTypes/post.types';
 export class ThreadComponent implements OnInit {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
+  ThreadUser: UserExtended | null = null;
   CurrentThread: ThreadExtended | null = null;
-  CurrentUser: UserExtended | null = null;
   posts: PostExtended[] = [];
   loading = true;
   error: string | null = null;
@@ -60,7 +60,7 @@ export class ThreadComponent implements OnInit {
     if (stateThread) {
       this.CurrentThread = stateThread;
       this.loading = false;
-      this.setupUserSubscription();
+      this.getThreadUser();
       return;
     }
 
@@ -90,8 +90,6 @@ export class ThreadComponent implements OnInit {
         this.CurrentThread = threadData;
         this.loading = false;
 
-        console.log(this.CurrentThread);
-
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -102,21 +100,19 @@ export class ThreadComponent implements OnInit {
     });
   }
 
-  setupUserSubscription(): void {
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
+  getThreadUser(): void {
+    if (this.CurrentThread?.ThreadUserID) {
+      this.userService.getUserByID(this.CurrentThread.ThreadUserID).subscribe((user) => {
+        this.ThreadUser = user;
 
-      const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
-
-      if (this.CurrentUser === null && !isSharedLink) {
-        this.router.navigate(['/landing']);
-        return;
-      }
-
-      if (this.CurrentThread && this.CurrentThread.ThreadPosts?.length > 0) {
-        this.fetchPosts();
-      }
-    });
+        if (this.CurrentThread && this.CurrentThread.ThreadPosts?.length > 0) {
+          this.fetchPosts();
+        }
+      });
+    } else {
+      alert("Thread corrupt.");
+      this.router.navigate(['/forum']);
+    }
   }
 
   async newLink() {
@@ -168,7 +164,7 @@ export class ThreadComponent implements OnInit {
   }
 
   onSubmitReply(): void {
-    if (!this.CurrentUser?.ID) {
+    if (!this.ThreadUser?.ID) {
       alert('Cannot submit reply: missing user ID.');
       return;
     }
@@ -184,7 +180,7 @@ export class ThreadComponent implements OnInit {
     }
 
     const replyData = {
-      PostUserID: this.CurrentUser.ID,
+      PostUserID: this.ThreadUser.ID,
       PostThreadID: this.CurrentThread.ThreadID,
       PostBody: this.replyContent,
       PostDate: new Date().toISOString(),

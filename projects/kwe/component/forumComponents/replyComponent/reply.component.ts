@@ -14,7 +14,7 @@ import { UserExtended } from '../../../types/userTypes/user.types';
   styleUrl: './reply.component.scss',
 })
 export class ReplyComponent {
-  @Output() contentChange = new EventEmitter<string>(); // Emit content changes
+  @Output() contentChange = new EventEmitter<string>();
 
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 

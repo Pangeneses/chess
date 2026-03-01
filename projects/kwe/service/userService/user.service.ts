@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, switchMap, catchError } from 'rxjs';
+import { BehaviorSubject, Observable, map, switchMap, catchError } from 'rxjs';
 import {
   FormBuilder,
   FormGroup,
@@ -17,7 +17,7 @@ import { User, UserExtended } from '../../types/userTypes/user.types';
   providedIn: 'root',
 })
 export class UserService {
-  readonly endpoints = environment.endpoints;
+  readonly USER_API = environment.endpoints.auth.baseV1 + '/users';
 
   private currentUserSubject = new BehaviorSubject<UserExtended | null>(null);
   public currentUser$: Observable<UserExtended | null> = this.currentUserSubject.asObservable();
@@ -166,7 +166,7 @@ export class UserService {
           payload.Avatar = uploadedFilename;
 
           console.log(payload);
-          return this.http.post<any>(`${this.endpoints.auth.baseV1}/users`, payload).pipe(
+          return this.http.post<any>(`${this.USER_API}`, payload).pipe(
             catchError((err) => {
               this.avatarService.deleteImageFileFromServer(uploadedFilename).subscribe();
               throw err;
@@ -176,7 +176,7 @@ export class UserService {
       );
     }
 
-    return this.http.post<any>(`${this.endpoints.auth.baseV1}/users`, payload);
+    return this.http.post<any>(`${this.USER_API}`, payload);
   }
 
   updateUser(user: UserExtended, avatarFile: File | null): Observable<any> | null {
@@ -193,7 +193,7 @@ export class UserService {
         delete payload.ReEnter;
       }
 
-      return this.http.put<any>(`${this.endpoints.auth.baseV1}/users/${ID}`, payload);
+      return this.http.put<any>(`${this.USER_API}/${ID}`, payload);
     };
 
     if (avatarFile) {
@@ -220,8 +220,8 @@ export class UserService {
     }
   }
 
-  getPublicUserByID(userID: string): Observable<any> {
-    return this.http.get<any>(`${this.endpoints.auth.baseV1}/users/public/${userID}`);
+  getUserByID(id: string): Observable<any> {
+    return this.http.get(`${this.USER_API}/${id}`).pipe(map((response: any) => response.User));
   }
 
   isValid(user: User): boolean {
