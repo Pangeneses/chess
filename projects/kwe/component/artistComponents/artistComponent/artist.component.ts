@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectorRef } from '@angular/core';
-import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../../component/siteComponents/headerComponent/header.component';
@@ -24,31 +24,38 @@ export class ArtistComponent {
   CurrentUser: UserExtended | null = null;
   CurrentArtist: ArtistExtended | null = null;
 
-  abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
-
-  artistName: string = '';
-  artistAbout: string = '';
-  artistLocation: string = '';
+  abannerURL = '';
+  artistName = '';
+  artistAbout = '';
+  artistLocation = '';
 
   loading = true;
   error: string | null = null;
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private artistService: ArtistService,
     private cdr: ChangeDetectorRef,
   ) {}
 
   onUserChanged(user: UserExtended): void {
-    this.CurrentUser = user;
+    const navigation = this.router.currentNavigation();
+    const stateArtist = navigation?.extras?.state?.['artist'] || history.state?.artist;
 
+    if (stateArtist) {
+      this.CurrentArtist = stateArtist;
+      this.loading = false;
+      return;
+    }
+    
     this.route.queryParams.subscribe((params) => {
       const artistID = params['id'];
 
       if (artistID) {
         this.loadArtist(artistID);
       } else {
-        this.loadArtistByUser();
+        
       }
     });
     this.cdr.detectChanges();
@@ -79,30 +86,6 @@ export class ArtistComponent {
         this.loading = false;
       },
     });
-  }
-
-  loadArtistByUser() {
-    if (this.CurrentUser) {
-      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
-        next: (response) => {
-          const artistData = response;
-
-          if (!artistData) {
-            console.log('No artist exists yet for this user.');
-            this.loading = false;
-            return;
-          }
-
-          this.CurrentArtist = artistData;
-          this.setArtistData(artistData);
-          this.loading = false;
-        },
-        error: (err) => {
-          console.error('Failed to load artist:', err);
-          this.loading = false;
-        },
-      });
-    }
   }
 
   setArtistData(artist: ArtistExtended) {
