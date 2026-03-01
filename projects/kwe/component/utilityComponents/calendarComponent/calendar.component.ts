@@ -162,6 +162,105 @@ export class CalendarComponent implements OnInit {
     });
   }
 
+  selectToday(): void {
+    const today = new Date();
+    this.anchorLeft = new Date(today);
+    this.anchorRight = new Date(today);
+    this.emitNormalizedRange();
+  }
+
+  selectYesterday(): void {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    this.anchorLeft = new Date(yesterday);
+    this.anchorRight = new Date(yesterday);
+    this.emitNormalizedRange();
+  }
+
+  selectLastWeek(): void {
+    const today = new Date();
+    const weekAgo = new Date();
+    weekAgo.setDate(today.getDate() - 7);
+    this.anchorLeft = weekAgo;
+    this.anchorRight = today;
+    this.emitNormalizedRange();
+  }
+
+  selectLastMonth(): void {
+    const today = new Date();
+    const monthAgo = new Date();
+    monthAgo.setDate(today.getDate() - 30);
+    this.anchorLeft = monthAgo;
+    this.anchorRight = today;
+    this.emitNormalizedRange();
+  }
+
+  selectThisMonth(): void {
+    const today = new Date();
+    const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+    this.anchorLeft = firstDay;
+    this.anchorRight = today;
+    this.emitNormalizedRange();
+  }
+
+  selectLastCalendarMonth(): void {
+    const today = new Date();
+    const lastMonth = today.getMonth() === 0 ? 11 : today.getMonth() - 1;
+    const lastMonthYear = today.getMonth() === 0 ? today.getFullYear() - 1 : today.getFullYear();
+
+    const firstDay = new Date(lastMonthYear, lastMonth, 1);
+    const lastDay = new Date(lastMonthYear, lastMonth + 1, 0);
+
+    this.anchorLeft = firstDay;
+    this.anchorRight = lastDay;
+    this.emitNormalizedRange();
+  }
+
+  selectThisYear(): void {
+    const today = new Date();
+    const firstDay = new Date(today.getFullYear(), 0, 1);
+    this.anchorLeft = firstDay;
+    this.anchorRight = today;
+    this.emitNormalizedRange();
+  }
+
+  selectAllTime(): void {
+    this.anchorLeft = new Date(1800, 0, 1);
+    this.anchorRight = new Date();
+    this.emitNormalizedRange();
+  }
+
+  selectedPreset: string = 'today';
+
+  onPresetChange(): void {
+    switch (this.selectedPreset) {
+      case 'today':
+        this.selectToday();
+        break;
+      case 'yesterday':
+        this.selectYesterday();
+        break;
+      case 'lastWeek':
+        this.selectLastWeek();
+        break;
+      case 'lastMonth':
+        this.selectLastMonth();
+        break;
+      case 'thisMonth':
+        this.selectThisMonth();
+        break;
+      case 'lastCalendarMonth':
+        this.selectLastCalendarMonth();
+        break;
+      case 'thisYear':
+        this.selectThisYear();
+        break;
+      case 'allTime':
+        this.selectAllTime();
+        break;
+    }
+  }
+
   isSimple = true;
 
   onSimple() {

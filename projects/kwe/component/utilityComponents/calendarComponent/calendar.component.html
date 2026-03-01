@@ -82,7 +82,108 @@
           </div>
         }
       </div>
-    } @else {}
+    } @else {
+      <div class="calendar-simple">
+        <div class="calendar-simple-presets">
+          <label class="calendar-preset-option">
+            <input
+              type="radio"
+              name="dateRange"
+              value="today"
+              [(ngModel)]="selectedPreset"
+              (change)="onPresetChange()"
+            />
+            <span>Today</span>
+          </label>
+
+          <label class="calendar-preset-option">
+            <input
+              type="radio"
+              name="dateRange"
+              value="yesterday"
+              [(ngModel)]="selectedPreset"
+              (change)="onPresetChange()"
+            />
+            <span>Yesterday</span>
+          </label>
+
+          <label class="calendar-preset-option">
+            <input
+              type="radio"
+              name="dateRange"
+              value="lastWeek"
+              [(ngModel)]="selectedPreset"
+              (change)="onPresetChange()"
+            />
+            <span>Last 7 Days</span>
+          </label>
+
+          <label class="calendar-preset-option">
+            <input
+              type="radio"
+              name="dateRange"
+              value="lastMonth"
+              [(ngModel)]="selectedPreset"
+              (change)="onPresetChange()"
+            />
+            <span>Last 30 Days</span>
+          </label>
+
+          <label class="calendar-preset-option">
+            <input
+              type="radio"
+              name="dateRange"
+              value="thisMonth"
+              [(ngModel)]="selectedPreset"
+              (change)="onPresetChange()"
+            />
+            <span>This Month</span>
+          </label>
+
+          <label class="calendar-preset-option">
+            <input
+              type="radio"
+              name="dateRange"
+              value="lastCalendarMonth"
+              [(ngModel)]="selectedPreset"
+              (change)="onPresetChange()"
+            />
+            <span>Last Month</span>
+          </label>
+
+          <label class="calendar-preset-option">
+            <input
+              type="radio"
+              name="dateRange"
+              value="thisYear"
+              [(ngModel)]="selectedPreset"
+              (change)="onPresetChange()"
+            />
+            <span>This Year</span>
+          </label>
+
+          <label class="calendar-preset-option">
+            <input
+              type="radio"
+              name="dateRange"
+              value="allTime"
+              [(ngModel)]="selectedPreset"
+              (change)="onPresetChange()"
+            />
+            <span>All Time</span>
+          </label>
+        </div>
+
+        <div class="calendar-simple-display">
+          <div class="calendar-simple-label">Selected Range:</div>
+          <div class="calendar-simple-dates">
+            <span>{{ renderStart | date: 'MMM d, yyyy' }}</span>
+            <span class="calendar-simple-arrow">→</span>
+            <span>{{ renderEnd | date: 'MMM d, yyyy' }}</span>
+          </div>
+        </div>
+      </div>
+    }
 
     <div class="calendar-mode">
       <div class="calendar-mode-btn" (click)="onSimple()">SIMPLE</div>
