@@ -44,6 +44,8 @@ export class ArtistComponent {
       return;
     }
 
+    console.log("Hello");
+
     this.route.queryParams.subscribe((params) => {
       const artistID = params['id'];
 
