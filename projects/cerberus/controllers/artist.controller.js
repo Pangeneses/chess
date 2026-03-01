@@ -86,9 +86,9 @@ const newArtist = async (req, res) => {
    GET SINGLE ARTIST
    ========================================================= */
 const getArtistByID = async (req, res) => {
-  const { uid } = req.params;
+  const { id } = req.params;
 
-  if (!uid) {
+  if (!id) {
     return res.status(400).json({ error: 'Missing Artist ID' });
   }
 
