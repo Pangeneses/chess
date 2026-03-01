@@ -55,6 +55,10 @@ export class ArtistsComponent {
     this.fetch(this.filtered, undefined, undefined);
   }
 
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
+  }
+
   get lastCursor(): string | undefined {
     return this.artistChunk.length ? (this.artistChunk.at(-1) as any)?._id : undefined;
   }

@@ -1,5 +1,6 @@
 <div class="artists-container">
-  <app-component-header class="artists-header"></app-component-header>
+  <app-component-header class="artists-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
 
   <app-component-filter class="artists-filter" (filtersChanged)="onFiltersChanged($event)" />
 
@@ -25,13 +26,7 @@
 
           <div class="artist-image">
             @if (artist.ABanner) {
-              <img src="{{ AVATAR_REPO }}/{{ CurrentUser?.Avatar }}" alt="Artist Image" />
-            }
-            @if (!artist.ABanner) {
-              <img
-                src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp'"
-                alt="Artist Image"
-              />
+              <img src="{{ ABANNER_REPO }}/{{ CurrentArtist?.ABanner }}" alt="Artist Image" />
             }
           </div>
         </div>
