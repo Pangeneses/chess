@@ -22,6 +22,15 @@ export class JournalComponent implements OnInit {
   CurrentUser: UserExtended | null = null;
   CurrentJournal: Journal | null = null;
 
+  bannerFile: File | null = null;
+  bannerURL = this.JBANNER_REPO + '/camera.webp';
+
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  journaldescPlaceholder = 'Journal description.';
+
+  @ViewChild('journaldesc') journalDesc!: ElementRef<HTMLTextAreaElement>;
+
   constructor(
     private userService: UserService,
     private journalService: JournalService,
@@ -41,6 +50,8 @@ export class JournalComponent implements OnInit {
       this.journalService.getJournalByUserID(this.CurrentUser.ID).subscribe((journal) => {
         if (journal) {
           this.CurrentJournal = journal;
+          this.bannerURL = this.JBANNER_REPO + this.CurrentJournal.JournalBanner;
+          this.journalDesc.nativeElement.value = this.CurrentJournal.JournalDesc;
         } 
       });
     });
@@ -99,11 +110,6 @@ export class JournalComponent implements OnInit {
     });
   }
 
-  bannerFile: File | null = null;
-  bannerURL = this.JBANNER_REPO + '/camera.webp';
-
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
-
   onFileSelectTriggered(): void {
     this.fileInput.nativeElement.click();
   }
@@ -121,8 +127,4 @@ export class JournalComponent implements OnInit {
       reader.readAsDataURL(this.bannerFile);
     }
   }
-
-  journaldescPlaceholder = 'Journal description.';
-
-  @ViewChild('journaldesc') journalDesc!: ElementRef<HTMLTextAreaElement>;
 }
