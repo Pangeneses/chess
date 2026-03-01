@@ -214,6 +214,9 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   ): void {
     const control = this.form.get(field);
 
+    
+    console.log(control?.value);
+
     if (!control) return;
 
     control.markAsTouched();

@@ -175,10 +175,10 @@ export class PassportComponent implements AfterContentInit {
     }
   }
 
-  @Output() close = new EventEmitter<void>();
+  @Output() clear = new EventEmitter<void>();
 
   onClear() {
-    this.close.emit();
+    this.clear.emit();
   }
 
   onTab(tab: PassportForm) {
