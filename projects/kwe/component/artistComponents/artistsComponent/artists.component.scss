@@ -27,7 +27,7 @@
   width: 100%;
 }
 
-.artists-list-card {
+.artists-list {
   position: absolute;
   top: 30%;
   height: 61%;
@@ -48,13 +48,14 @@
   background-color: whitesmoke;
 }
 
-.artists-artist img {
+.artists-artist-img {
   flex: 1;
   max-width: 85%;
 }
 
 .artists-listed {
-  flex: 1 1 auto;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
@@ -62,24 +63,35 @@
   scrollbar-color: #544380 whitesmoke;
 }
 
-.artists-artist-card {
+.artist-card {
   flex: 0 0 11.0rem;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
 }
 
-.artist-content {
-  flex: 1;
-  height: 100%;
+.artist-banner {
+  position: relative;
+  flex: 0 0 9rem;
+  min-height: 0;
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  background-color: whitesmoke;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+}
+
+.artist-banner-img {
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+  height: 100%;
+  width: 100%;
 }
 
 .artist-name {
-  flex: 0 0 3.0rem;
-  font-size: 2em;
-  padding-left: 0.5rem;
+  flex: 0 0 2.0rem;
+  font-size: 1.5em;
+  padding: 0.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -88,43 +100,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: black;
-  border-bottom: 1px solid black;
-}
-
-.artist-about {
-  flex: 0 0 7rem;
-  font-size: 0.8em;
-  line-height: 1.4em;
-  padding: 0.5rem;
-  overflow-y: hidden;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-
-.artist-footer {
-  flex: 0 0 1.0rem;
-  display: flex;
-  flex-direction: row;
-  padding-left: 0.5rem;
   border-top: 1px solid black;
-}
-
-.artist-image {
-  flex: 0 0 15.5rem;
-  max-height: 11.0rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: black;
-}
-
-.artist-image img {
-  object-fit: contain;
-  max-height: 100%;
-  max-width: 100%;
-  height: 100%;
-  width: 100%;
 }
 
 .artists-footer {

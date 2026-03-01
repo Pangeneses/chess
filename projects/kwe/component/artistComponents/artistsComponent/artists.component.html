@@ -3,10 +3,10 @@
 
   <app-component-filter class="artists-filter" (filtersChanged)="onFiltersChanged($event)" />
 
-  <div class="artists-list-card">
+  <div class="artists-list">
     @if (platform == 'admin' || platform == 'baphomet') {
       <div class="artists-artist" [routerLink]="['/showcase']" routerLinkActive="active">
-        <img src="/icons/stars.svg" alt="New Artist" />
+        <img class="artists-artist-img" src="/icons/stars.svg" alt="New Artist" />
       </div>
     } @else {
       <div class="artists-artist"></div>
@@ -14,24 +14,17 @@
 
     <div class="artists-listed">
       @for (artist of artistChunk; track artistTrackFN($index, artist)) {
-        <div class="artists-artist-card" (click)="readArtist(artist.ArtistID)">
-          <div class="artist-content">
-            <div class="artist-name">{{ artist.Name }}</div>
-
-            <div class="artist-about">{{ artist.About }}</div>
-
-            <div class="artist-footer"></div>
-          </div>
-
-          <div class="artist-image">
+        <div class="artist-card" (click)="readArtist(artist.ArtistID)">
+          <div class="artist-banner">
             @if (artist.ABanner) {
-              <img src="{{ ABANNER_REPO }}/{{ artist.ABanner }}" alt="Artist Image" />
+              <img class="artist-banner-img" src="{{ ABANNER_REPO }}/{{ artist.ABanner }}" alt="Artist Image" />
             }
           </div>
+          <div class="artist-name">{{ artist.Name }}</div>
         </div>
       } @empty {
         <div class="artist-card">
-          <div class="artist-title">No artist found.</div>
+          <div class="artist-name">No artist found.</div>
         </div>
       }
     </div>
