@@ -56,6 +56,7 @@ export class CalendarComponent implements OnInit {
     this.generateYearOptions();
     this.generateCalendar();
     this.emitNormalizedRange();
+    this.onPresetChange();
   }
 
   /* ===================== HELPERS ===================== */
