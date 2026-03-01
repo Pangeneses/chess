@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, AfterViewInit, Input, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 
 import { DocumentComponent } from '../../../component/utilityComponents/documentComponent/document.component';
 
@@ -13,7 +13,7 @@ import { UserExtended } from '../../../types/userTypes/user.types';
   templateUrl: './reply.component.html',
   styleUrl: './reply.component.scss',
 })
-export class ReplyComponent {
+export class ReplyComponent implements AfterViewInit {
   @Output() contentChange = new EventEmitter<string>();
 
   readonly AVATAR_REPO = environment.endpoints.auth.public;
@@ -21,6 +21,12 @@ export class ReplyComponent {
   @Input() CurrentUser: UserExtended | null = null;
   richTextContent: string = '';
 
-  constructor() {}
+  constructor(
+    public cdr: ChangeDetectorRef
+  ) {}
+
+  ngAfterViewInit(): void {
+    this.cdr.detectChanges();
+  }
 
 }
