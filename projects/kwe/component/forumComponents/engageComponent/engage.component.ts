@@ -9,7 +9,6 @@ import { TitleComponent } from '../../../component/utilityComponents/titleCompon
 import { DocumentComponent } from '../../../component/utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { UserService } from '../../../service/userService/user.service';
 import { AvatarService } from '../../../service/avatarService/avatar.service';
 import { ThreadService } from '../../../service/threadService/thread.service';
 
@@ -42,15 +41,16 @@ export class EngageComponent {
   richTextContent: string = '';
 
   constructor(
-    private userService: UserService,
-    private avatarService: AvatarService,
     private router: Router,
+    private avatarService: AvatarService,
     private threadService: ThreadService,
     private cdr: ChangeDetectorRef,
   ) {}
 
   onUserChanged(user: UserExtended): void {
     this.CurrentUser = user;
+
+    console.log(this.CurrentUser);
 
     if (this.CurrentUser.Avatar) {
       this.pictureURL = `${this.AVATAR_REPO}/${this.CurrentUser.Avatar}`;
