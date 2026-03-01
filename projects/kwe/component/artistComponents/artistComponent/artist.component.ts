@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectorRef } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../../component/siteComponents/headerComponent/header.component';
@@ -35,21 +35,12 @@ export class ArtistComponent {
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router,
     private artistService: ArtistService,
     private cdr: ChangeDetectorRef,
   ) {}
 
   onUserChanged(user: UserExtended): void {
     this.CurrentUser = user;
-    const navigation = this.router.currentNavigation();
-    const stateArtist = navigation?.extras?.state?.['artist'] || history.state?.artist;
-    if (stateArtist) {
-      this.CurrentArtist = stateArtist;
-      this.setArtistData(stateArtist);
-      this.loading = false;
-      return;
-    }
 
     this.route.queryParams.subscribe((params) => {
       const artistID = params['id'];
