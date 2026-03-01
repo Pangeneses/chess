@@ -85,6 +85,38 @@ const newArtist = async (req, res) => {
 /* =========================================================
    GET SINGLE ARTIST
    ========================================================= */
+const getArtistByID = async (req, res) => {
+  const { uid } = req.params;
+
+  if (!uid) {
+    return res.status(400).json({ error: 'Missing Artist ID' });
+  }
+
+  try {
+    const ArtistModel = getArtistModel(req.dbName);
+    const artist = await ArtistModel.findById(id);
+
+    if (!artist) {
+      return res.status(200).json({
+        Artist: null,
+        message: 'Artist does not exist yet.',
+      });
+    }
+
+    console.log(artist);
+
+    return res.status(200).json({
+      Artist: {
+        ...artist.toObject(),
+        ArtistID: artist._id.toString(),
+      },
+    });
+  } catch (err) {
+    console.error('Fetch artist failed:', err);
+    return res.status(500).json({ error: 'Failed to fetch artist' });
+  }
+};
+
 const getArtistByUserID = async (req, res) => {
   const { uid } = req.params;
 
@@ -268,6 +300,7 @@ const deleteArtist = async (req, res) => {
 
 module.exports = {
   newArtist,
+  getArtistByID,
   getArtistByUserID,
   getArtistChunk,
   putArtist,
