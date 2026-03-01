@@ -24,11 +24,6 @@ export class ArtistComponent {
   CurrentUser: UserExtended | null = null;
   CurrentArtist: ArtistExtended | null = null;
 
-  abannerURL = '';
-  artistName = '';
-  artistAbout = '';
-  artistLocation = '';
-
   loading = true;
   error: string | null = null;
 
@@ -42,8 +37,6 @@ export class ArtistComponent {
   onUserChanged(user: UserExtended): void {
     const navigation = this.router.currentNavigation();
     const stateArtist = navigation?.extras?.state?.['artist'] || history.state?.artist;
-
-    console.log(stateArtist);
 
     if (stateArtist) {
       this.CurrentArtist = stateArtist;
@@ -78,9 +71,7 @@ export class ArtistComponent {
         }
 
         this.CurrentArtist = artistData;
-        this.setArtistData(artistData);
         this.loading = false;
-        console.log(this.CurrentArtist);
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -89,16 +80,6 @@ export class ArtistComponent {
         this.loading = false;
       },
     });
-  }
-
-  setArtistData(artist: ArtistExtended) {
-    this.artistName = artist.Name;
-    this.artistAbout = artist.About;
-    this.artistLocation = artist.Location;
-
-    if (artist.ABanner) {
-      this.abannerURL = this.ABANNER_REPO + '/' + artist.ABanner;
-    }
   }
 
   async newLink() {

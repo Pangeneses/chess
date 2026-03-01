@@ -3,19 +3,19 @@
   </app-component-header>
 
   <div class="artist-abanner">
-    <img [src]="abannerURL" alt="Banner" />
+    <img src="{{ABANNER_REPO}}/{{CurrentArtist?.ABanner}}" alt="Banner" />
   </div>
 
   <div class="artist-name display-field">
-    {{ artistName }}
+    {{ CurrentArtist?.Name }}
   </div>
 
   <div class="artist-about display-field">
-    {{ artistAbout }}
+    {{ CurrentArtist?.About }}
   </div>
 
   <div class="artist-location display-field">
-    {{ artistLocation }}
+    {{ CurrentArtist?.Location }}
   </div>
 
   <div class="artist-nav">
