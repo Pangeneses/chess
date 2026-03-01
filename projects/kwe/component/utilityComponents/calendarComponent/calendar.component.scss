@@ -161,13 +161,12 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 1.0rem;
+  padding: 1rem;
   background-color: whitesmoke;
 }
 
 .calendar-preset-option {
   flex: 0 0 2.5rem;
-
 }
 
 .calendar-simple-display {
@@ -175,22 +174,18 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-
 }
 
 .calendar-simple-label {
   flex: 0 0 2.5rem;
-
 }
 
 .calendar-simple-dates {
   flex: 0 0 2.5rem;
-
 }
 
 .calendar-simple-arrow {
   flex: 0 0 2.5rem;
-
 }
 
 .calendar-mode {
