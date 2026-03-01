@@ -50,7 +50,7 @@ export class JournalComponent implements OnInit {
       this.journalService.getJournalByUserID(this.CurrentUser.ID).subscribe((journal) => {
         if (journal) {
           this.CurrentJournal = journal;
-          this.bannerURL = this.JBANNER_REPO + this.CurrentJournal.JournalBanner;
+          this.bannerURL = this.JBANNER_REPO + '/' + this.CurrentJournal.JournalBanner;
           this.journalDesc.nativeElement.value = this.CurrentJournal.JournalDesc;
         } 
       });
