@@ -15,12 +15,12 @@
     <div class="artists-listed">
       @for (artist of artistChunk; track artistTrackFN($index, artist)) {
         <div class="artist-card" (click)="readArtist(artist.ArtistID)">
+          <div class="artist-name">{{ artist.Name }}</div>
           <div class="artist-banner">
             @if (artist.ABanner) {
               <img class="artist-banner-img" src="{{ ABANNER_REPO }}/{{ artist.ABanner }}" alt="Artist Image" />
             }
           </div>
-          <div class="artist-name">{{ artist.Name }}</div>
         </div>
       } @empty {
         <div class="artist-card">
