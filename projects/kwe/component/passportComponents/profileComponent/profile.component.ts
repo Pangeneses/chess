@@ -145,37 +145,37 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   }
 
   onUpdate() {
-    const sendForm = this.buildSendForm();
-    const avatarBak = sendForm.get('Avatar')?.value;
+    console.log('=== UPDATE START ===');
 
-    console.log(sendForm.value);
+    const sendForm = this.buildSendForm();
+
+    console.log('1. Form value:', this.form.value);
+    console.log('2. SendForm value:', sendForm.value);
+    console.log('3. Current user:', this.currentUser);
+    console.log('4. Avatar file:', this.avatarFile);
 
     const request$ = this.currentUser
       ? this.userService.updateUser(sendForm.value, this.avatarFile)
       : this.userService.createUser(sendForm.value, this.avatarFile);
 
-    if (!request$) return;
+    console.log('5. Request$ is null?', request$ === null);
+
+    if (!request$) {
+      console.log('❌ Request is null - validation failed');
+      return;
+    }
 
     request$.subscribe({
       next: (res) => {
-        console.log(`✅ ${this.currentUser ? 'Update' : 'Create'} user success`, res);
-
-        if (this.currentUser && this.avatarFile) {
-          this.avatarService.deleteImageFileFromServer(avatarBak).subscribe({
-            next: (res) => console.log('✅ Old avatar deleted', res),
-            error: (err) => console.error('❌ Delete old avatar error', err),
-          });
-        }
-
-        this.currentUser = res.user;
-        this.userService.setCurrentUser(res.user);
-
-        this.notify.emit();
+        console.log('✅ Update success', res);
+        // ... rest of your code
       },
       error: (err) => {
-        console.error(`❌ ${this.currentUser ? 'PUT' : 'POST'} error`, err);
+        console.error('❌ Update error', err);
       },
     });
+
+    console.log('=== UPDATE END ===');
   }
 
   onDelete() {
@@ -196,7 +196,7 @@ export class ProfileComponent implements OnInit, AfterViewInit {
         alert('Invalid file type');
         return;
       }
-      
+
       this.avatarFile = input.files[0];
 
       const reader = new FileReader();
@@ -213,9 +213,6 @@ export class ProfileComponent implements OnInit, AfterViewInit {
     messages: Record<string, string>,
   ): void {
     const control = this.form.get(field);
-
-    
-    console.log(control?.value);
 
     if (!control) return;
 
