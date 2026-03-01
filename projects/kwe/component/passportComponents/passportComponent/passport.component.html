@@ -17,9 +17,11 @@
         </div>
       }
 
-      <div class="passport-nav-tab" (click)="onExit()">
-        <img class="passport-tab-img" src="/icons/door-open.svg" alt="Exit" />
-      </div>
+      @if (isTabExit) {
+        <div class="passport-nav-tab" (click)="onExit()">
+          <img class="passport-tab-img" src="/icons/door-open.svg" alt="Exit" />
+        </div>
+      }
     </div>
 
     <div class="passport-content">

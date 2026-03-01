@@ -130,6 +130,7 @@ export class PassportComponent implements AfterContentInit {
   isTabUpdate: boolean = false;
   isTabDiscard: boolean = false;
 
+  @Input() isTabExit: boolean = true;
   @Input() isTabClose: boolean = false;
   @Input() isBlurred: boolean = false;
 
