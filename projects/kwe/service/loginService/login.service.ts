@@ -48,6 +48,8 @@ export class LoginUserService {
             throw this.createAuthError('INVALID_USER_DATA', 'Invalid user data received');
           }
 
+          console.log(this.platform, this.platform, res.user.Role);
+
           if (
             (this.platform === 'baphomet' || this.platform === 'admin') &&
             res.user.Role !== 'Baphomet'

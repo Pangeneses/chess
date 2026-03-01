@@ -12,14 +12,15 @@ import { Reset } from '../../../service/appStateResetService/app.state.reset.ser
 export class LogoutComponent {
   constructor(
     private reset: Reset,
-    private router: Router) {}
+    private router: Router,
+  ) {}
 
   onReturn() {}
 
   onLogout() {
     this.reset.reset();
-    
-    this.router.navigate(['/landing']);
+
+    this.router.navigate(['/']);
 
     window.location.reload();
   }
