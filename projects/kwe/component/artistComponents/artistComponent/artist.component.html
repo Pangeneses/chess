@@ -1,6 +1,6 @@
 <div class="artist-container">
   <div class="artist-abanner">
-    <img src="{{ ABANNER_REPO }}/{{ abannerURL }}" alt="Banner" />
+    <img [src]="abannerURL" alt="Banner" />
   </div>
 
   <div class="artist-name display-field">
@@ -15,7 +15,7 @@
     {{ artistLocation }}
   </div>
 
-  <div class="artist-confirm">
+  <div class="artist-nav">
     <div class="artist-nav-close" [routerLink]="['/artists']" routerLinkActive="active">
       <img class="artist-nav-img" src="/icons/x.svg" alt="Close" />
     </div>
