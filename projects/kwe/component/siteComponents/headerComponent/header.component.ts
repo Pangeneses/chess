@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { PassportComponent } from '../../passportComponents/passportComponent/passport.component';
 
 import { UserService } from '../../../service/userService/user.service';
+import { LoginUserService } from '../../../service/loginService/login.service';
 import { PlatformService } from '../../../service/platformService/platform.service';
 
 import { environment } from '../../../environments/environment';
@@ -21,6 +22,8 @@ export class HeaderComponent implements OnInit {
 
   platform = '';
 
+  isLoading = false;
+
   @Output() userChanged = new EventEmitter<UserExtended>();
 
   usersName = '';
@@ -32,6 +35,7 @@ export class HeaderComponent implements OnInit {
   constructor(
     private router: Router,
     private userService: UserService,
+    private loginUserService: LoginUserService,
     private platformService: PlatformService,
   ) {
     this.platform = this.platformService.platform;
@@ -51,6 +55,11 @@ export class HeaderComponent implements OnInit {
         this.router.navigate(['/']);
         return;
       } else if (this.CurrentUser === null && isSharedLink) {
+        this.loginUserService.loginUser('guestuser', 'GuestUser!555').subscribe({
+          next: (res) => {
+            this.isLoading = false;
+          },
+        });
         return;
       }
 
