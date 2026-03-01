@@ -177,7 +177,7 @@ export class CalendarComponent implements OnInit {
     this.emitNormalizedRange();
   }
 
-  selectLastWeek(): void {
+  selectPastWeek(): void {
     const today = new Date();
     const weekAgo = new Date();
     weekAgo.setDate(today.getDate() - 7);
@@ -186,7 +186,7 @@ export class CalendarComponent implements OnInit {
     this.emitNormalizedRange();
   }
 
-  selectLastMonth(): void {
+  selectPastMonth(): void {
     const today = new Date();
     const monthAgo = new Date();
     monthAgo.setDate(today.getDate() - 30);
@@ -195,15 +195,7 @@ export class CalendarComponent implements OnInit {
     this.emitNormalizedRange();
   }
 
-  selectThisMonth(): void {
-    const today = new Date();
-    const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
-    this.anchorLeft = firstDay;
-    this.anchorRight = today;
-    this.emitNormalizedRange();
-  }
-
-  selectLastCalendarMonth(): void {
+  selectPreviousMonth(): void {
     const today = new Date();
     const lastMonth = today.getMonth() === 0 ? 11 : today.getMonth() - 1;
     const lastMonthYear = today.getMonth() === 0 ? today.getFullYear() - 1 : today.getFullYear();
@@ -216,7 +208,7 @@ export class CalendarComponent implements OnInit {
     this.emitNormalizedRange();
   }
 
-  selectThisYear(): void {
+  selectPastYear(): void {
     const today = new Date();
     const firstDay = new Date(today.getFullYear(), 0, 1);
     this.anchorLeft = firstDay;
@@ -240,20 +232,17 @@ export class CalendarComponent implements OnInit {
       case 'yesterday':
         this.selectYesterday();
         break;
-      case 'lastWeek':
-        this.selectLastWeek();
+      case 'pastWeek':
+        this.selectPastWeek();
         break;
-      case 'lastMonth':
-        this.selectLastMonth();
+      case 'pastMonth':
+        this.selectPastMonth();
         break;
-      case 'thisMonth':
-        this.selectThisMonth();
+      case 'previousMonth':
+        this.selectPreviousMonth();
         break;
-      case 'lastCalendarMonth':
-        this.selectLastCalendarMonth();
-        break;
-      case 'thisYear':
-        this.selectThisYear();
+      case 'pastYear':
+        this.selectPastYear();
         break;
       case 'allTime':
         this.selectAllTime();
