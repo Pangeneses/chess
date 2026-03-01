@@ -51,7 +51,7 @@ export class HeaderComponent implements OnInit {
 
       const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
 
-      if (this.CurrentUser === null && !isSharedLink) {
+      if ((this.CurrentUser === null || this.CurrentUser.Username === 'guestuser') && !isSharedLink) {
         this.router.navigate(['/']);
         return;
       } else if (this.CurrentUser === null && isSharedLink) {
