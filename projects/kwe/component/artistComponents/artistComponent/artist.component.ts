@@ -3,8 +3,6 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import { HeaderComponent } from '../../../component/siteComponents/headerComponent/header.component';
-
 import { ArtistService } from '../../../service/artistService/artist.service';
 
 import { environment } from '../../../environments/environment';
@@ -14,7 +12,7 @@ import { ArtistExtended } from '../../../types/artistType/artist.type';
 
 @Component({
   selector: 'app-component-artist',
-  imports: [FormsModule, CommonModule, HeaderComponent, RouterLink, RouterLinkActive],
+  imports: [FormsModule, CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './artist.component.html',
   styleUrl: './artist.component.scss',
 })

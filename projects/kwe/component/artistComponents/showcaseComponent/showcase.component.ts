@@ -3,8 +3,6 @@ import { Component, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/co
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import { HeaderComponent } from '../../../component/siteComponents/headerComponent/header.component';
-
 import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 
@@ -15,7 +13,7 @@ import { Artist, ArtistExtended } from '../../../types/artistType/artist.type';
 
 @Component({
   selector: 'app-component-showcase',
-  imports: [FormsModule, CommonModule, HeaderComponent, RouterLink, RouterLinkActive],
+  imports: [FormsModule, CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './showcase.component.html',
   styleUrl: './showcase.component.scss',
 })
