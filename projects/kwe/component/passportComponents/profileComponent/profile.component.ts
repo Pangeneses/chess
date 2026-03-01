@@ -144,20 +144,11 @@ export class ProfileComponent implements OnInit, AfterViewInit {
   }
 
   onUpdate() {
-    console.log('=== UPDATE START ===');
-
     const sendForm = this.buildSendForm();
-
-    console.log('1. Form value:', this.form.value);
-    console.log('2. SendForm value:', sendForm.value);
-    console.log('3. Current user:', this.currentUser);
-    console.log('4. Avatar file:', this.avatarFile);
 
     const request$ = this.currentUser
       ? this.userService.updateUser(sendForm.value, this.avatarFile)
       : this.userService.createUser(sendForm.value, this.avatarFile);
-
-    console.log('5. Request$ is null?', request$ === null);
 
     if (!request$) {
       console.log('❌ Request is null - validation failed');
@@ -167,14 +158,11 @@ export class ProfileComponent implements OnInit, AfterViewInit {
     request$.subscribe({
       next: (res) => {
         console.log('✅ Update success', res);
-        // ... rest of your code
       },
       error: (err) => {
         console.error('❌ Update error', err);
       },
     });
-
-    console.log('=== UPDATE END ===');
   }
 
   onDelete() {

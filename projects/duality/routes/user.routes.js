@@ -24,7 +24,6 @@ async function userRoutes(fastify) {
     handler: userController.createUser,
   });
 
-  // ADD THIS PUT ROUTE:
   fastify.put('/:id', {
     schema: {
       params: {
@@ -36,13 +35,11 @@ async function userRoutes(fastify) {
       body: {
         type: 'object',
         properties: userSchema.properties,
-        // Don't require all fields for updates
       },
     },
     handler: userController.updateUser,
   });
 
-  // ADD GET ROUTES TOO (if you need them):
   fastify.get('/:id', {
     handler: userController.getUserByID,
   });

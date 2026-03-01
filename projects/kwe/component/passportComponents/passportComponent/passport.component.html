@@ -16,6 +16,10 @@
           <img class="passport-tab-img" src="/icons/x.svg" alt="X" />
         </div>
       }
+
+      <div class="passport-nav-tab" (click)="onExit()">
+        <img class="passport-tab-img" src="/icons/door-open.svg" alt="Exit" />
+      </div>
     </div>
 
     <div class="passport-content">
@@ -92,12 +96,6 @@
       @if (isTabLogout) {
         <div class="passport-tab" (click)="onTab(PassportForm.Logout)">
           <img class="passport-tab-img" src="/icons/log-out.svg" alt="Logout" />
-        </div>
-      }
-
-      @if (isTabClose) {
-        <div class="passport-close" (click)="onExit()">
-          <img class="passport-tab-img" src="/icons/door-open.svg" alt="Exit" />
         </div>
       }
     </div>
