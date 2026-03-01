@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -10,7 +10,6 @@ import { PassportComponent } from '../../../component/passportComponents/passpor
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { UserService } from '../../../service/userService/user.service';
 import { ArticleService } from '../../../service/articleService/article.service';
 import { JournalService } from '../../../service/journalService/journal.service';
 
@@ -37,7 +36,7 @@ import { CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/en
   templateUrl: './compose.component.html',
   styleUrl: './compose.component.scss',
 })
-export class ComposeComponent implements OnInit {
+export class ComposeComponent {
   readonly JBANNER_REPO = environment.endpoints.cerberus.public + '/jbanner';
 
   CurrentUser: UserExtended | null = null;
@@ -51,36 +50,29 @@ export class ComposeComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private userService: UserService,
     private articleService: ArticleService,
     private journalService: JournalService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
-  ngOnInit(): void {
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
-
-      if (this.CurrentUser === null) {
-        this.router.navigate(['/']);
-        return;
-      }
-
-      this.journalService.getJournalByUserID(this.CurrentUser.ID).subscribe({
-        next: (journal: Journal | null) => {
-          if (journal) {
-            this.userJournal = journal;
-            this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
-            return;
-          } else {
-            this.isPassport = true;
-            return;
-          }
-        },
-        error: (err) => {
-          console.error('Failed to fetch journal:', err);
-        },
-      });
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
+    this.journalService.getJournalByUserID(this.CurrentUser.ID).subscribe({
+      next: (journal: Journal | null) => {
+        if (journal) {
+          this.userJournal = journal;
+          this.bannerURL = this.JBANNER_REPO + '/' + journal.JournalBanner;
+          return;
+        } else {
+          this.isPassport = true;
+          return;
+        }
+      },
+      error: (err) => {
+        console.error('Failed to fetch journal:', err);
+      },
     });
+    this.cdr.detectChanges();
   }
 
   showExitModal = false;

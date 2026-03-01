@@ -12,6 +12,13 @@
   box-sizing: border-box;
 }
 
+.artist-header {
+  position: absolute;
+  inset: 0;
+  height: 0;
+  width: 0;
+}
+
 .artist-abanner {
   position: absolute;
   top: 7.5%;

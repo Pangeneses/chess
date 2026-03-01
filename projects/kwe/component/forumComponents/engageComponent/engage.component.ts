@@ -49,10 +49,10 @@ export class EngageComponent {
     private cdr: ChangeDetectorRef,
   ) {}
 
-  onUserChanged(user: UserExtended | null): void {
+  onUserChanged(user: UserExtended): void {
     this.CurrentUser = user;
 
-    if (this.CurrentUser?.Avatar) {
+    if (this.CurrentUser.Avatar) {
       this.pictureURL = `${this.AVATAR_REPO}/${this.CurrentUser.Avatar}`;
     } else {
       this.pictureURL = `${this.AVATAR_REPO}/d741b779-9c57-472a-a983-5c1dcaef7426.webp`;

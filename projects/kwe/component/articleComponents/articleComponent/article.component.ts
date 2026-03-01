@@ -12,7 +12,6 @@ import { ArticleService } from '../../../service/articleService/article.service'
 import { environment } from '../../../environments/environment';
 
 import { ArticleExtended } from '../../../types/articleTypes/article.types';
-import { CategoryEnum, UnspecifiedEnum } from '@kwe/types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-article',

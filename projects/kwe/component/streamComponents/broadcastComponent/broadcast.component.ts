@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -36,7 +36,7 @@ import {
   templateUrl: './broadcast.component.html',
   styleUrl: './broadcast.component.scss',
 })
-export class BroadcastComponent implements OnInit {
+export class BroadcastComponent {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/stream';
 
   CurrentUser: UserExtended | null = null;
@@ -60,22 +60,14 @@ export class BroadcastComponent implements OnInit {
   today = new Date();
 
   constructor(
-    private router: Router,
-    private userService: UserService,
     private streamService: StreamService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
-  ngOnInit(): void {
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
-
-      if (this.CurrentUser === null) {
-        this.router.navigate(['/']);
-        return;
-      }
-
-      this.userRole = this.CurrentUser?.Role || RoleEnum.Unauthorized;
-    });
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
+    this.userRole = this.CurrentUser?.Role || RoleEnum.Unauthorized;
+    this.cdr.detectChanges();
   }
 
   onCategoryChanged(filter: CategoryFilter): void {

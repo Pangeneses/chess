@@ -1,9 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 
 import { environment } from '../../../environments/environment';
@@ -17,11 +16,11 @@ import { ArtistExtended } from '@kwe/types/artistType/artist.type';
   templateUrl: './artist.component.html',
   styleUrl: './artist.component.scss',
 })
-export class ArtistComponent implements OnInit {
+export class ArtistComponent {
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
-  CurrentArtist: ArtistExtended | null = null;
   CurrentUser: UserExtended | null = null;
+  CurrentArtist: ArtistExtended | null = null;
 
   abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.webp';
 
@@ -35,16 +34,14 @@ export class ArtistComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private userService: UserService,
     private artistService: ArtistService,
     private cdr: ChangeDetectorRef,
   ) {}
 
-  ngOnInit(): void {
-    // Check for artist from navigation state first
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
     const navigation = this.router.currentNavigation();
     const stateArtist = navigation?.extras?.state?.['artist'] || history.state?.artist;
-
     if (stateArtist) {
       this.CurrentArtist = stateArtist;
       this.setArtistData(stateArtist);
@@ -52,17 +49,16 @@ export class ArtistComponent implements OnInit {
       return;
     }
 
-    // Check for artist ID in query params (shared link flow)
     this.route.queryParams.subscribe((params) => {
       const artistID = params['id'];
 
       if (artistID) {
         this.loadArtist(artistID);
       } else {
-        // No ID provided, try to load by current user
         this.loadArtistByUser();
       }
     });
+    this.cdr.detectChanges();
   }
 
   loadArtist(artistID: string) {
@@ -93,38 +89,27 @@ export class ArtistComponent implements OnInit {
   }
 
   loadArtistByUser() {
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
+    if (this.CurrentUser) {
+      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+        next: (response) => {
+          const artistData = response;
 
-      const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
-
-      if (!this.CurrentUser && !isSharedLink) {
-        this.router.navigate(['/landing']);
-        return;
-      }
-
-      if (this.CurrentUser?.ID) {
-        this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
-          next: (response) => {
-            const artistData = response;
-
-            if (!artistData) {
-              console.log('No artist exists yet for this user.');
-              this.loading = false;
-              return;
-            }
-
-            this.CurrentArtist = artistData;
-            this.setArtistData(artistData);
+          if (!artistData) {
+            console.log('No artist exists yet for this user.');
             this.loading = false;
-          },
-          error: (err) => {
-            console.error('Failed to load artist:', err);
-            this.loading = false;
-          },
-        });
-      }
-    });
+            return;
+          }
+
+          this.CurrentArtist = artistData;
+          this.setArtistData(artistData);
+          this.loading = false;
+        },
+        error: (err) => {
+          console.error('Failed to load artist:', err);
+          this.loading = false;
+        },
+      });
+    }
   }
 
   setArtistData(artist: ArtistExtended) {

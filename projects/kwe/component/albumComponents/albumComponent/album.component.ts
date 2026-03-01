@@ -1,12 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
-import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 import { AlbumService } from '../../../service/albumService/album.service';
 
@@ -22,12 +21,12 @@ import { AlbumExtended, TrackExtended } from '../../../types/albumTypes/album.ty
   templateUrl: './album.component.html',
   styleUrl: './album.component.scss',
 })
-export class AlbumComponent implements OnInit {
+export class AlbumComponent {
   readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
   readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
-  CurrentArtist: ArtistExtended | null = null;
   CurrentUser: UserExtended | null = null;
+  CurrentArtist: ArtistExtended | null = null;
   CurrentAlbum: AlbumExtended | null = null;
 
   platform: string = '';
@@ -41,7 +40,6 @@ export class AlbumComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private platformService: PlatformService,
-    private userService: UserService,
     private artistService: ArtistService,
     private albumService: AlbumService,
     private cdr: ChangeDetectorRef,
@@ -49,33 +47,19 @@ export class AlbumComponent implements OnInit {
     this.platform = this.platformService.platform;
   }
 
-  ngOnInit(): void {
-    // Setup user subscription
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
-
-      const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
-
-      if (!this.CurrentUser && !isSharedLink) {
-        this.router.navigate(['/landing']);
-        return;
-      }
-
-      if (this.CurrentUser?.ID) {
-        this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
-          next: (artist) => {
-            if (!artist) {
-              console.log('No artist exists yet for this user.');
-              return;
-            }
-            this.CurrentArtist = artist;
-          },
-          error: (err) => console.error('Failed to load artist:', err),
-        });
-      }
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
+    this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+      next: (artist) => {
+        if (!artist) {
+          console.log('No artist exists yet for this user.');
+          return;
+        }
+        this.CurrentArtist = artist;
+      },
+      error: (err) => console.error('Failed to load artist:', err),
     });
 
-    // Check for album from navigation state first
     const navigation = this.router.currentNavigation();
     const stateAlbum = navigation?.extras?.state?.['album'] || history.state?.album;
 
@@ -86,7 +70,6 @@ export class AlbumComponent implements OnInit {
       return;
     }
 
-    // Check for album ID in query params (shared link flow)
     this.route.queryParams.subscribe((params) => {
       const albumID = params['id'];
 
@@ -97,6 +80,7 @@ export class AlbumComponent implements OnInit {
         this.loading = false;
       }
     });
+    this.cdr.detectChanges();
   }
 
   loadAlbum(albumID: string) {

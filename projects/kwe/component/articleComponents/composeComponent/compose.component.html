@@ -1,5 +1,6 @@
 <div class="compose-container">
-  <app-component-header class="compose-header"></app-component-header>
+  <app-component-header class="compose-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
 
   <div class="compose-card">
     <div class="compose-confirm">

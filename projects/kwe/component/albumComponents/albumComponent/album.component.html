@@ -1,5 +1,6 @@
 <div class="album-container">
-  <app-component-header class="album-header"></app-component-header>
+  <app-component-header class="album-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
 
   <div class="album-info-card">
     <div class="album-nav">

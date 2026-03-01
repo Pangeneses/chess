@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -9,7 +9,6 @@ import { TitleComponent } from '../../../component/utilityComponents/titleCompon
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { UserService } from '../../../service/userService/user.service';
 import { VideoService } from '../../../service/videoService/video.service';
 
 import { environment } from '../../../environments/environment';
@@ -38,7 +37,7 @@ import {
   templateUrl: './record.component.html',
   styleUrl: './record.component.scss',
 })
-export class RecordComponent implements OnInit {
+export class RecordComponent {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/video';
 
   CurrentUser: UserExtended | null = null;
@@ -49,21 +48,14 @@ export class RecordComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private userService: UserService,
     private videoService: VideoService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
-  ngOnInit(): void {
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
-
-      if (this.CurrentUser === null) {
-        this.router.navigate(['/']);
-        return;
-      }
-
-      this.userRole = this.CurrentUser?.Role || RoleEnum.Unauthorized;
-    });
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
+    this.userRole = this.CurrentUser?.Role || RoleEnum.Unauthorized;
+    this.cdr.detectChanges();
   }
 
   categoryFilter: CategoryFilter = {

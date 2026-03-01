@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -7,7 +7,6 @@ import { FilterComponent } from '../../utilityComponents/filterComponent/filter.
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
-import { UserService } from '../../../service/userService/user.service';
 import { AlbumService } from '../../../service/albumService/album.service';
 
 import { environment } from '../../../environments/environment';
@@ -31,7 +30,7 @@ import { ArtistService } from '../../../service/artistService/artist.service';
   templateUrl: './collection.component.html',
   styleUrl: './collection.component.scss',
 })
-export class CollectionComponent implements OnInit {
+export class CollectionComponent {
   readonly ALBUM_COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
   CurrentArtist!: ArtistExtended;
@@ -50,39 +49,35 @@ export class CollectionComponent implements OnInit {
   constructor(
     private router: Router,
     private platformService: PlatformService,
-    private userService: UserService,
     private artistService: ArtistService,
     private albumService: AlbumService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
     this.albumService.albums$.subscribe((list) => {
       console.log(list);
       this.albumChunk = list;
     });
-    this.userService.currentUser$.subscribe((user) => {
-      if (!user) {
-        this.router.navigate(['/']);
-        return;
-      } else {
-        this.CurrentUser = user;
-      }
-
-      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
-        next: (artist: ArtistExtended) => {
-          if (!artist) {
-            console.log('No artist exists yet for this user.');
-            return;
-          }
-
-          this.CurrentArtist = artist;
-        },
-        error: (err) => console.error('Failed to load artist:', err),
-      });
-    });
   }
 
   ngOnInit(): void {
     this.fetch(this.filtered);
+  }
+
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
+    this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+      next: (artist: ArtistExtended) => {
+        if (!artist) {
+          console.log('No artist exists yet for this user.');
+          return;
+        }
+
+        this.CurrentArtist = artist;
+      },
+      error: (err) => console.error('Failed to load artist:', err),
+    });
+    this.cdr.detectChanges();
   }
 
   /* ---------------------------------------------

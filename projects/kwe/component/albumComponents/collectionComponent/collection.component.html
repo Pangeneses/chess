@@ -1,5 +1,6 @@
 <div class="collection-container">
-  <app-component-header class="collection-header"></app-component-header>
+  <app-component-header class="collection-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
 
   <app-component-filter class="collection-filter" (filtersChanged)="onFiltersChanged($event)" />
 

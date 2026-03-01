@@ -1,5 +1,6 @@
 <div class="broadcast-container">
-  <app-component-header class="broadcast-header"></app-component-header>
+  <app-component-header class="broadcast-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
 
   <div class="broadcast-card">
     <div class="broadcast-nav">

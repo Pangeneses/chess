@@ -12,6 +12,13 @@
   box-sizing: border-box;
 }
 
+.showcase-header {
+  position: absolute;
+  inset: 0;
+  height: 0;
+  width: 0;
+}
+
 .showcase-abanner {
   position: absolute;
   top: 7.5%;

@@ -1,10 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { throwError } from 'rxjs';
 
-import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 
 import { environment } from '../../../environments/environment';
@@ -36,40 +34,33 @@ export class ShowcaseComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private userService: UserService,
     private artistService: ArtistService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
-  ngOnInit(): void {
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
+    this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+      next: (artist) => {
+        if (!artist) {
+          this.isNew = true;
+          return;
+        }
 
-      if (!this.CurrentUser) {
-        this.router.navigate(['/']);
-        return;
-      }
+        this.CurrentArtist = artist;
+        this.isNew = false;
 
-      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
-        next: (artist) => {
-          if (!artist) {
-            this.isNew = true;
-            return;
-          }
+        this.artistName = artist.Name;
+        this.artistAbout = artist.About;
+        this.artistLocation = artist.Location;
 
-          this.CurrentArtist = artist;
-          this.isNew = false;
-
-          this.artistName = artist.Name;
-          this.artistAbout = artist.About;
-          this.artistLocation = artist.Location;
-
-          if (artist.ABanner) {
-            this.abannerURL = artist.ABanner;
-          }
-        },
-        error: (err) => console.error('Failed to load artist:', err),
-      });
+        if (artist.ABanner) {
+          this.abannerURL = artist.ABanner;
+        }
+      },
+      error: (err) => console.error('Failed to load artist:', err),
     });
+    this.cdr.detectChanges();
   }
 
   private async loadBannerFileFromURL() {
@@ -107,8 +98,8 @@ export class ShowcaseComponent implements OnInit {
 
     if (!allowedTypes.includes(file.type)) {
       alert('Only JPG or WEBP images are allowed.');
-      input.value = ''; 
-      this.abannerFile = null; 
+      input.value = '';
+      this.abannerFile = null;
       this.abannerURL = this.ABANNER_REPO + '/25f13215-abe6-499b-8507-4b38b0b8ca11.png';
       return;
     }

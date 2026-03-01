@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   Component,
   ElementRef,
-  OnInit,
   ViewChild,
   ViewChildren,
   QueryList,
@@ -43,7 +42,7 @@ import { Album, Track, CreatorCredit } from '../../../types/albumTypes/album.typ
   templateUrl: './produce.component.html',
   styleUrl: './produce.component.scss',
 })
-export class ProduceComponent implements OnInit {
+export class ProduceComponent {
   readonly COVER_REPO = environment.endpoints.cerberus.public + '/cover';
 
   CurrentUser: UserExtended | null = null;
@@ -78,27 +77,20 @@ export class ProduceComponent implements OnInit {
     private cdr: ChangeDetectorRef,
   ) {}
 
-  ngOnInit(): void {
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
+    this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
+      next: (artist) => {
+        if (!artist) {
+          console.log('No artist exists yet for this user.');
+          return;
+        }
 
-      if (!this.CurrentUser) {
-        this.router.navigate(['/']);
-        return;
-      }
-
-      this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
-        next: (artist) => {
-          if (!artist) {
-            console.log('No artist exists yet for this user.');
-            return;
-          }
-
-          this.CurrentArtist = artist;
-        },
-        error: (err) => console.error('Failed to load artist:', err),
-      });
+        this.CurrentArtist = artist;
+      },
+      error: (err) => console.error('Failed to load artist:', err),
     });
+    this.cdr.detectChanges();
   }
 
   /* ---------------------------------------------

@@ -40,7 +40,7 @@ export class StreamComponent implements OnInit, OnDestroy {
     const stateStream = navigation?.extras?.state?.['stream'] ?? history.state?.stream;
 
     if (!stateStream) {
-      this.router.navigate(['/']);
+      this.router.navigate(['/landing']);
       return;
     }
 
@@ -50,7 +50,7 @@ export class StreamComponent implements OnInit, OnDestroy {
     if (this.isLiveStream && this.CurrentStream!.mediasoupStreamId) {
       await this.startWatchingLiveStream(this.CurrentStream!.mediasoupStreamId);
     } else {
-      this.router.navigate(['/']);
+      this.router.navigate(['/landing']);
       return;
     }
 

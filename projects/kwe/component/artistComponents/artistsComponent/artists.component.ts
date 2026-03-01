@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -7,7 +7,6 @@ import { FilterComponent } from '../../utilityComponents/filterComponent/filter.
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
-import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 
 import { environment } from '../../../environments/environment';
@@ -29,7 +28,7 @@ import { Filter } from '../../../types/filterTypes/filter.types';
   templateUrl: './artists.component.html',
   styleUrl: './artists.component.scss',
 })
-export class ArtistsComponent implements OnInit {
+export class ArtistsComponent {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
@@ -47,25 +46,13 @@ export class ArtistsComponent implements OnInit {
   constructor(
     private router: Router,
     private platformService: PlatformService,
-    private userService: UserService,
     private artistService: ArtistService,
   ) {
     this.artistService.artists$.subscribe((list) => {
       this.artistChunk = list;
     });
     this.platform = this.platformService.platform;
-  }
-
-  ngOnInit(): void {
-    this.userService.currentUser$.subscribe((user) => {
-      this.CurrentUser = user;
-
-      if (this.CurrentUser === null) {
-        this.router.navigate(['/']);
-        return;
-      }
-      this.fetch(this.filtered, undefined, undefined);
-    });
+    this.fetch(this.filtered, undefined, undefined);
   }
 
   get lastCursor(): string | undefined {

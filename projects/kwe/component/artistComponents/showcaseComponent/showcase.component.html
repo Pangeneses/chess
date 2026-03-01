@@ -1,4 +1,7 @@
 <div class="showcase-container">
+  <app-component-header class="showcase-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
+
   <div class="showcase-abanner" (click)="onFileSelectTriggered()">
     <img src="{{ abannerURL }}" alt="Banner" />
   </div>
