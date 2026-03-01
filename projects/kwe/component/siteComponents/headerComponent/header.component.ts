@@ -21,7 +21,7 @@ export class HeaderComponent implements OnInit {
 
   platform = '';
 
-  @Output() userChanged = new EventEmitter<UserExtended | null>();
+  @Output() userChanged = new EventEmitter<UserExtended>();
 
   usersName = '';
 
@@ -54,9 +54,9 @@ export class HeaderComponent implements OnInit {
 
       if (this.CurrentUser) {
         this.usersName = this.CurrentUser.Username;
+        this.userChanged.emit(this.CurrentUser);
+      } else {
       }
-      
-      this.userChanged.emit(this.CurrentUser);
     });
   }
 
