@@ -40,6 +40,7 @@ export class ThreadComponent implements OnInit {
 
   ThreadUser: UserExtended | null = null;
   CurrentThread: ThreadExtended | null = null;
+  CurrentUser: UserExtended | null = null;
   posts: PostExtended[] = [];
   loading = true;
   error: string | null = null;
@@ -76,6 +77,10 @@ export class ThreadComponent implements OnInit {
     });
   }
 
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
+  }
+
   loadThread(threadID: string) {
     this.loading = true;
 
@@ -110,7 +115,7 @@ export class ThreadComponent implements OnInit {
         }
       });
     } else {
-      alert("Thread corrupt.");
+      alert('Thread corrupt.');
       this.router.navigate(['/forum']);
     }
   }
