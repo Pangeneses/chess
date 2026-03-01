@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../../component/siteComponents/headerComponent/header.component';
 
+import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 
 import { environment } from '../../../environments/environment';
@@ -36,9 +37,19 @@ export class ShowcaseComponent {
 
   constructor(
     private router: Router,
+    private userService: UserService,
     private artistService: ArtistService,
     private cdr: ChangeDetectorRef,
-  ) {}
+  ) {
+    this.userService.currentUser$.subscribe((user) => {
+      this.CurrentUser = user;
+
+      if (!this.CurrentUser || this.CurrentUser.Username === 'guestuser') {
+        this.router.navigate(['/']);
+        return;
+      }
+    });
+  }
 
   onUserChanged(user: UserExtended): void {
     this.CurrentUser = user;
