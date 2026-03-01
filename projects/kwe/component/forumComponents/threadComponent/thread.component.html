@@ -59,11 +59,13 @@
           <img class="thread-new-reply-img" src="icons/message-circle.svg" alt="Reply" />
         </div>
       } @else {
-        <div class="thread-new-reply" (click)="onSubmitReply()">
-          <img class="thread-new-reply-img" src="/icons/save.svg" alt="Save" />
-        </div>
-        <div class="thread-new-reply" (click)="onDiscardReply()">
-          <img class="thread-new-reply-img" src="/icons/trash.svg" alt="Trash" />
+        <div class="thread-confirm">
+          <div class="thread-new-reply" (click)="onSubmitReply()">
+            <img class="thread-new-reply-img" src="/icons/save.svg" alt="Save" />
+          </div>
+          <div class="thread-new-reply" (click)="onDiscardReply()">
+            <img class="thread-new-reply-img" src="/icons/trash.svg" alt="Trash" />
+          </div>
         </div>
       }
     </div>
