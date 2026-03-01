@@ -226,6 +226,9 @@ export class UserService {
 
   isValid(user: User): boolean {
     console.log(user);
+    console.log(!user.Username);
+    console.log(!this.validatePattern(user.Username, /^[a-zA-Z0-9]+$/));
+    console.log(user.Username.length < 8);
     if (
       !user.Username ||
       !this.validatePattern(user.Username, /^[a-zA-Z0-9]+$/) ||
