@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 import { DocumentComponent } from '../../../component/utilityComponents/documentComponent/document.component';
 
@@ -18,7 +18,7 @@ export class ReplyComponent {
 
   readonly AVATAR_REPO = environment.endpoints.auth.public;
 
-  CurrentUser: UserExtended | null = null;
+  @Input CurrentUser: UserExtended | null = null;
   richTextContent: string = '';
 
   constructor() {}

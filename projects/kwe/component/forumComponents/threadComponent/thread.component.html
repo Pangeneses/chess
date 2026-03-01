@@ -72,7 +72,11 @@
         }
 
         @if (isNewReply) {
-          <app-component-reply class="thread-reply-card" (contentChange)="replyContent = $event" />
+          <app-component-reply
+            class="thread-reply-card"
+            (contentChange)="replyContent = $event"
+            [CurrentUser]="CurrentUser"
+          />
         }
       </div>
     </div>
