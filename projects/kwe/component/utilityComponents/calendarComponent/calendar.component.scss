@@ -150,7 +150,7 @@
 }
 
 .calendar-simple {
-  flex: 1;
+  flex: 0 0 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -170,7 +170,7 @@
 }
 
 .calendar-simple-display {
-  flex: 1;
+  flex: 0 0 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
