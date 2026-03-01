@@ -136,9 +136,9 @@
 }
 
 .thread-new-reply {
-  flex: 1;
+  flex: 0 0 2.0rem;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   background-color: whitesmoke;
