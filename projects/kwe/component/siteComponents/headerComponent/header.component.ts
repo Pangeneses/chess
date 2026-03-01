@@ -56,6 +56,33 @@ export class HeaderComponent implements OnInit {
         this.usersName = this.CurrentUser.Username;
         this.userChanged.emit(this.CurrentUser);
       } else {
+        this.CurrentUser = UserExtended {
+          Avatar: '',
+          UserBio: '',
+          Username: 'Guest',
+          FirstName: '',
+          LastName: '',
+          AddressOne: '',
+          AddressTwo: '',
+          City:  '',
+          Region:  '',
+          Post:  '',
+          Country: '',
+          EMail:  '',
+          Cellphone:  '',
+          CellphoneRegion?:  '',
+          DateOfBirth:  '',
+          Password?: string;
+          ReEnter?: string;
+        }
+        
+        export interface UserExtended extends User {
+          ID: string;
+          Role: RoleEnum;
+          CreatedDate?: string;
+          UpdatedDate?: string;
+          token?: string;
+        }
       }
     });
   }

@@ -56,6 +56,8 @@ const loginUser = async (request, reply) => {
       });
     }
 
+    console.log(Username);
+
     const user = await UserModel.findOne({ Username });
 
     if (!user) {

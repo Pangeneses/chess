@@ -1,5 +1,6 @@
 export enum RoleEnum {
   Unauthorized = 'Unauthorized',
+  Guest = 'Guest',
   BannedUser = 'Banned User',
   SuspendedUser = 'Suspended User',
   NewUser = 'New User',
