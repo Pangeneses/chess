@@ -1,10 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, AfterViewInit, Input, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  ChangeDetectorRef,
+  OnChanges,
+  SimpleChanges,
+} from '@angular/core';
 
 import { DocumentComponent } from '../../../component/utilityComponents/documentComponent/document.component';
-
 import { environment } from '../../../environments/environment';
-
 import { UserExtended } from '../../../types/userTypes/user.types';
 
 @Component({
@@ -13,7 +19,7 @@ import { UserExtended } from '../../../types/userTypes/user.types';
   templateUrl: './reply.component.html',
   styleUrl: './reply.component.scss',
 })
-export class ReplyComponent implements AfterViewInit {
+export class ReplyComponent implements OnChanges {
   @Output() contentChange = new EventEmitter<string>();
 
   readonly AVATAR_REPO = environment.endpoints.auth.public;
@@ -21,12 +27,12 @@ export class ReplyComponent implements AfterViewInit {
   @Input() CurrentUser: UserExtended | null = null;
   richTextContent: string = '';
 
-  constructor(
-    public cdr: ChangeDetectorRef
-  ) {}
+  constructor(public cdr: ChangeDetectorRef) {}
 
-  ngAfterViewInit(): void {
-    this.cdr.detectChanges();
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['CurrentUser']) {
+      console.log('CurrentUser changed in ReplyComponent:', this.CurrentUser);
+      this.cdr.detectChanges();
+    }
   }
-
 }
