@@ -32,8 +32,6 @@ export class ArtistsComponent {
   readonly AVATAR_REPO = environment.endpoints.auth.public;
   readonly ABANNER_REPO = environment.endpoints.cerberus.public + '/abanner';
 
-  CurrentUser: UserExtended | null = null;
-
   artistChunk: ArtistExtended[] = [];
 
   isLoading = false;
