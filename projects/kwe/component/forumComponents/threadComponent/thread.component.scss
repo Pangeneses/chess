@@ -100,15 +100,6 @@
   background-color: whitesmoke;
 }
 
-.thread-reply {
-  flex: 0 0 7.0rem;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  padding: 0.5rem;
-  border-bottom: 3px solid black;
-}
-
 .thread-details {
   flex: 0 0 2.0rem;
   display: flex;
@@ -140,6 +131,11 @@
   max-height: 100%;
   max-width: 100%;
   height: 100%;
+  width: 100%;
+}
+
+.thread-reply {
+  flex: 0 0 9.0rem;
   width: 100%;
 }
 
