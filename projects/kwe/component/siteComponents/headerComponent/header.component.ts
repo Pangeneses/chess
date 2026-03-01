@@ -58,6 +58,7 @@ export class HeaderComponent implements OnInit {
         this.loginUserService.loginUser('guestuser', 'GuestPassword!555').subscribe({
           next: (res) => {
             this.isLoading = false;
+            sessionStorage.setItem('isSharedLink', 'false');
           },
         });
         return;
