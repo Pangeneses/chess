@@ -17,7 +17,8 @@ import { TrackExtended } from '../../types/albumTypes/album.types';
 
 @Injectable({ providedIn: 'root' })
 export class TrackService {
-  readonly TRACK_API = environment.endpoints.cerberus.data + '/track';
+  readonly TRACK_API = environment.endpoints.cerberus.baseV1 + '/track';
+  readonly TRACK_DATA = environment.endpoints.cerberus.data + '/track';
   readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
 
   private readonly STORAGE_KEY = 'tracks_v1';
@@ -139,7 +140,7 @@ export class TrackService {
   getTracksByAlbumID(albumId: string): Observable<TrackExtended[]> {
     const params = new HttpParams().set('TrackAlbumID', albumId).set('sort', 'TrackNumber');
 
-    return this.http.get<any>(`${this.TRACK_API}/chunk`, { params }).pipe(
+    return this.http.get<any>(`${this.TRACK_API}/list`, { params }).pipe(
       map((response) => {
         const tracksData = response.Tracks || response;
         return Array.isArray(tracksData) ? tracksData.map((t) => this.normalizeTrack(t)) : [];
@@ -229,11 +230,11 @@ export class TrackService {
      File Upload/Delete
   ------------------------------------------------------- */
   uploadTrackFile(formData: FormData): Observable<any> {
-    return this.http.post(`${this.TRACK_API}`, formData);
+    return this.http.post(`${this.TRACK_DATA}`, formData);
   }
 
   deleteTrackFile(filename: string): Observable<void> {
-    return this.http.delete<void>(`${this.TRACK_REPO}/${filename}`).pipe(
+    return this.http.delete<void>(`${this.TRACK_DATA}/${filename}`).pipe(
       catchError((err) => {
         console.error('Delete track file error:', err);
         throw err;
