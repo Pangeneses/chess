@@ -63,7 +63,6 @@ export class ProduceComponent {
   --------------------------------------------- */
   coverFile: File | null = null;
   coverURL = this.COVER_REPO + '/camera.webp';
-  coverFilename = '';
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   @ViewChildren(TrackComponent) trackComponents!: QueryList<TrackComponent>;
@@ -185,7 +184,7 @@ export class ProduceComponent {
   /* ---------------------------------------------
      Upload cover
   --------------------------------------------- */
-  private async uploadCover(): Promise<string> {
+  private async uploadCover() {
     if (!this.coverFile) {
       throw new Error('No cover file selected');
     }
@@ -194,8 +193,9 @@ export class ProduceComponent {
     form.append('file', this.coverFile);
 
     const res = await firstValueFrom(this.albumService.uploadAlbumCover(form));
-    this.coverFilename = res.filename;
-    return res.filename;
+    this.coverURL = this.COVER_REPO + res.filename;
+    
+    return;
   }
 
   /* ---------------------------------------------
@@ -252,7 +252,7 @@ export class ProduceComponent {
 
       const albumData: Album = {
         AlbumUserID: this.CurrentUser.ID,
-        AlbumCover: this.coverFilename,
+        AlbumCover: this.coverURL,
         AlbumTitle: this.albumTitle,
         AlbumCredits: this.credits,
         AlbumTracks: uploadedTracks,
@@ -274,8 +274,4 @@ export class ProduceComponent {
       alert('Album upload failed. Server will handle any necessary media rollback.');
     }
   }
-
-  /* ---------------------------------------------
-     Title helpers
-  --------------------------------------------- */
 }
