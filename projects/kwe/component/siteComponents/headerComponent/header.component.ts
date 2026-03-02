@@ -49,9 +49,17 @@ export class HeaderComponent implements OnInit {
     this.userService.currentUser$.subscribe((user) => {
       this.CurrentUser = user;
 
+      if (this.CurrentUser) {
+        this.usersName = this.CurrentUser.Username;
+        this.userChanged.emit(this.CurrentUser);
+      }
+
       const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
 
-      if ((this.CurrentUser === null || this.CurrentUser.Username === 'guestuser') && !isSharedLink) {
+      if (
+        (this.CurrentUser === null || this.CurrentUser.Username === 'guestuser') &&
+        !isSharedLink
+      ) {
         this.router.navigate(['/']);
         return;
       } else if (this.CurrentUser === null && isSharedLink) {
@@ -61,18 +69,13 @@ export class HeaderComponent implements OnInit {
             sessionStorage.setItem('isSharedLink', 'false');
           },
         });
-      }
-
-      if (this.CurrentUser) {
-        this.usersName = this.CurrentUser.Username;
-        this.userChanged.emit(this.CurrentUser);
+        return;
       }
     });
   }
 
   onPassport(): void {
-    if(this.usersName !== 'guestuser')
-    this.isPassport = true;
+    if (this.usersName !== 'guestuser') this.isPassport = true;
   }
 
   onClosePassport() {
