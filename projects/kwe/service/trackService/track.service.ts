@@ -144,7 +144,7 @@ export class TrackService {
     return this.http.get<any>(`${this.TRACK_API}/list`, { params }).pipe(
       map((response) => {
         const tracksData = response.Tracks || [];
-        return tracksData.map((t) => this.normalizeTrack(t));
+        return tracksData.map((t: TrackExtended) => this.normalizeTrack(t));
       }),
       tap((tracks) => this.merge(tracks)),
       catchError((err) => {
@@ -160,7 +160,7 @@ export class TrackService {
     return this.http.get<any>(`${this.TRACK_API}/album`, { params }).pipe(
       map((response) => {
         const tracksData = response.Tracks || [];
-        return tracksData.map((t) => this.normalizeTrack(t));
+        return tracksData.map((t: TrackExtended) => this.normalizeTrack(t));
       }),
       tap((tracks) => this.merge(tracks)),
       catchError((err) => {
