@@ -306,15 +306,11 @@ const deleteAlbum = async (req, res) => {
   }
 };
 
-/* ======================================================= */
-const COVER_DIR = '/srv/cerberus/public/cover';
-
-const COVER_REGEX =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i;
-
 /* =========================================================
    UPLOAD IMAGE
    ========================================================= */
+const COVER_DIR = '/srv/cerberus/public/cover';
+
 const uploadCover = async (req, res) => {
   if (!req.file) {
     return res.status(400).json({

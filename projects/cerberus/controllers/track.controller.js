@@ -10,7 +10,7 @@ const sanitizers = require('../services/sanitizer.service');
 const TRACK_FILE_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|mkv)$/i;
 
-const PUBLIC_TRACK_DIR = path.join(__dirname, '../public/track');
+const PUBLIC_TRACK_DIR = '/srv/cerberus/public/track';
 
 /* =========================================================
    CREATE NEW TRACK
