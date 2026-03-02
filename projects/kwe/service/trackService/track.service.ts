@@ -114,11 +114,8 @@ export class TrackService {
   /* -------------------------------------------------------
      Single Track CRUD
   ------------------------------------------------------- */
-  createTrack(formData: FormData): Observable<TrackExtended> {
-    return this.http.post<any>(`${this.TRACK_API}`, formData).pipe(
-      map((res) => this.normalizeTrack(res.Track)),
-      tap((track) => this.merge([track])),
-    );
+  createTrack(meta: any): Observable<TrackExtended> {
+    return this.http.post<any>(`${this.TRACK_API}`, meta);
   }
 
   getTrackByID(id: string): Observable<TrackExtended> {

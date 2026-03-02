@@ -264,32 +264,24 @@ export class TrackComponent implements OnInit {
       this.isUploading = true;
       this.uploadProgress.emit(0);
 
-      //
-      // STEP 1 — Upload file only
-      //
       const fileForm = new FormData();
       fileForm.append('file', this.trackFile);
 
       const fileRes = await firstValueFrom(this.trackService.uploadTrackFile(fileForm));
       const filename = fileRes.filename;
 
-      //
-      // STEP 2 — Create track metadata
-      //
-      const metaForm = new FormData();
-      metaForm.append('TrackUserID', this.userID);
-      metaForm.append('TrackAlbumID', this.albumID);
-      metaForm.append('TrackTitle', this.track.TrackTitle || '');
-      metaForm.append('TrackNumber', this.track.TrackNumber!.toString());
-      metaForm.append('TrackFilename', filename);
-      metaForm.append('TrackContainer', JSON.stringify(this.track.TrackContainer));
-      metaForm.append('TrackDate', this.track.TrackDate || new Date().toISOString());
+      const meta = {
+        TrackUserID: this.userID,
+        TrackAlbumID: this.albumID,
+        TrackTitle: this.track.TrackTitle,
+        TrackNumber: this.track.TrackNumber,
+        TrackFilename: filename,
+        TrackContainer: this.track.TrackContainer,
+        TrackDate: this.track.TrackDate,
+      };
 
-      const trackRes = await firstValueFrom(this.trackService.createTrack(metaForm));
+      const trackRes = await this.trackService.createTrack(meta);
 
-      //
-      // STEP 3 — Save result
-      //
       this.trackID = trackRes.TrackID;
       this.track.TrackID = trackRes.TrackID;
       this.track.TrackFilename = trackRes.TrackFilename;
