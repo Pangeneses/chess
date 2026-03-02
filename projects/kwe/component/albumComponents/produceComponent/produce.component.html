@@ -78,14 +78,16 @@
 
       <div class="produce-tracks">
         <div class="produce-track-list">
-          @for (trackID of trackIDs; track trackTrackFN($index, trackID)) {
-            <app-component-track
-              class="produce-track"
-              [trackNumber]="trackID + 1"
-              [albumID]="albumID"
-              [userID]="CurrentUser?.ID || ''"
-              (trackUploaded)="onTrackUploaded($event)"
-            />
+          @if (trackIDs) {
+            @for (trackID of trackIDs; track trackTrackFN($index, trackID)) {
+              <app-component-track
+                class="produce-track"
+                [trackNumber]="trackID + 1"
+                [albumID]="albumID"
+                [userID]="CurrentUser?.ID || ''"
+                (trackUploaded)="onTrackUploaded($event)"
+              />
+            }
           }
         </div>
         <div class="produce-add-track" (click)="onNewTrack()">

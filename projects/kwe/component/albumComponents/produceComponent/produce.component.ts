@@ -95,7 +95,7 @@ export class ProduceComponent {
       error: (err) => console.error('Failed to load artist:', err),
     });
     this.cdr.detectChanges();
-     this.trackComponents?.toArray()[0].Update();
+    this.onNewTrack();
   }
 
   /* ---------------------------------------------
@@ -134,7 +134,7 @@ export class ProduceComponent {
   /* ---------------------------------------------
      Tracks
   --------------------------------------------- */
-  trackIDs: number[] = [0];
+  trackIDs: number[] = [];
 
   trackTrackFN(_: number, trackID: number): number {
     return trackID;
