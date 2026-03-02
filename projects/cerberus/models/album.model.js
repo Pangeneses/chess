@@ -50,18 +50,6 @@ const AlbumSchema = new Schema({
   },
 
   /* ---------------------------------------------
-     EMBEDDED TRACKS (matches Track[])
-  --------------------------------------------- */
-  AlbumTracks: {
-    type: [TrackSchema],
-    required: true,
-    validate: {
-      validator: arr => Array.isArray(arr) && arr.length >= 1,
-      message: () => `Album must contain at least one track.`,
-    },
-  },
-
-  /* ---------------------------------------------
      CategoryFilter { category, subcategory }
   --------------------------------------------- */
   AlbumCategory: {
