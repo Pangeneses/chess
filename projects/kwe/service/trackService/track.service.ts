@@ -134,17 +134,35 @@ export class TrackService {
     );
   }
 
-  getTracksByAlbumID(albumId: string): Observable<TrackExtended[]> {
-    const params = new HttpParams().set('TrackAlbumID', albumId).set('sort', 'TrackNumber');
+  getTracksByIDs(trackIds: string[]): Observable<TrackExtended[]> {
+    let params = new HttpParams();
+
+    trackIds.forEach((id) => {
+      params = params.append('TrackIDs', id);
+    });
 
     return this.http.get<any>(`${this.TRACK_API}/list`, { params }).pipe(
       map((response) => {
-        const tracksData = response.Tracks || response;
-        return Array.isArray(tracksData) ? tracksData.map((t) => this.normalizeTrack(t)) : [];
+        const tracksData = response.Tracks || [];
+        return tracksData.map((t) => this.normalizeTrack(t));
       }),
-      tap((tracks) => {
-        this.merge(tracks);
+      tap((tracks) => this.merge(tracks)),
+      catchError((err) => {
+        console.error('Get tracks by IDs error:', err);
+        return of([]);
       }),
+    );
+  }
+
+  getTracksByAlbumID(albumId: string): Observable<TrackExtended[]> {
+    const params = new HttpParams().set('TrackAlbumID', albumId).set('sort', 'TrackNumber');
+
+    return this.http.get<any>(`${this.TRACK_API}/album`, { params }).pipe(
+      map((response) => {
+        const tracksData = response.Tracks || [];
+        return tracksData.map((t) => this.normalizeTrack(t));
+      }),
+      tap((tracks) => this.merge(tracks)),
       catchError((err) => {
         console.error('Get tracks by album error:', err);
         return of([]);

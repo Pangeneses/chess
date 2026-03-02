@@ -163,6 +163,42 @@ const getTrackList = async (req, res) => {
   }
 };
 
+const getTracksByAlbumID = async (req, res) => {
+  try {
+    const { TrackAlbumID, sort = 'TrackNumber' } = req.query;
+
+    if (!TrackAlbumID || !mongoose.Types.ObjectId.isValid(TrackAlbumID)) {
+      return res.status(400).json({ error: 'Valid TrackAlbumID is required.' });
+    }
+
+    const TrackModel = getTrackModel(req.dbName);
+
+    const tracks = await TrackModel.find({ TrackAlbumID })
+      .sort({ [sort]: 1 })
+      .lean();
+
+    const enriched = await Promise.all(
+      tracks.map(async (t) => {
+        const UserModel = getUserModel(req.dbName);
+        const user = await UserModel.findById(t.TrackUserID)
+          .select('Username')
+          .lean();
+
+        return {
+          ...t,
+          TrackID: t._id.toString(),
+          TrackUsername: user?.Username ?? null,
+        };
+      })
+    );
+
+    return res.status(200).json({ Tracks: enriched });
+  } catch (err) {
+    console.error('Fetch tracks by album failed:', err);
+    return res.status(500).json({ error: 'Failed to fetch tracks' });
+  }
+};
+
 /* =========================================================
    UPDATE / PATCH TRACK
    ========================================================= */
@@ -317,6 +353,7 @@ module.exports = {
   newTrack,
   getTrack,
   getTrackList,
+  getTracksByAlbumID,
   putTrack,
   patchTrack,
   deleteTrack,

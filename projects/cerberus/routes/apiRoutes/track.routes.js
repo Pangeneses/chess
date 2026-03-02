@@ -10,6 +10,8 @@ router.post('/', trackController.newTrack);
 // Get a paginated chunk of track
 router.get('/list', trackController.getTrackList);
 
+router.get('/album', trackController.getTracksByAlbumID);
+
 // Get a single track by ID
 router.get('/:id', trackController.getTrack);
 
