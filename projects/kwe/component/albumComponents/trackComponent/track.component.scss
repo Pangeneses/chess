@@ -48,9 +48,10 @@
 .track-samplerate-lbl,
 .track-channels-lbl {
   flex: 0 0 7rem;
-  padding-left: 0.5rem;
+  font-size: 1em;
   display: flex;
   align-items: center;
+  padding-left: 0.5rem;
   border: 1px solid black;
 }
 
@@ -68,9 +69,10 @@
 .track-channels {
   flex: 1;
   min-width: 0;
-  padding-left: 0.5rem;
+  font-size: 1em;
   display: flex;
   align-items: center;
+  padding-left: 0.5rem;
   border: 1px solid black;
 }
 
