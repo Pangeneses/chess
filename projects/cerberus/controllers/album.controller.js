@@ -339,22 +339,25 @@ const uploadCover = async (req, res) => {
    DELETE ABANNER
    ========================================================= */
 async function deleteCover(req, res) {
+  const filename = req.params.filename.toString();
+  const filePath = path.join(COVER_DIR, filename);
+
+  console.log(filePath);
+
+  await fs.unlink(filePath);
+
   try {
-    const filename = req.params.filename.toString();
-    const filePath = path.join(COVER_DIR, filename);
-
     await fs.unlink(filePath);
-
     return res.status(200).json({
       success: true,
-      message: 'Cover deleted successfully',
+      message: 'Track file deleted successfully',
     });
   } catch (err) {
     if (err.code === 'ENOENT') {
       return res.status(404).json({ error: 'File not found' });
     }
-    console.error('Cover delete failed:', err);
-    return res.status(500).json({ error: 'Failed to delete cover' });
+    console.error('Delete failed:', err);
+    return res.status(500).json({ error: 'Failed to delete file' });
   }
 }
 
