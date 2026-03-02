@@ -229,7 +229,7 @@ export class TrackService {
      File Upload/Delete
   ------------------------------------------------------- */
   uploadTrackFile(formData: FormData): Observable<any> {
-    return this.http.post(`${this.TRACK_API}/file`, formData);
+    return this.http.post(`${this.TRACK_API}`, formData);
   }
 
   deleteTrackFile(filename: string): Observable<void> {
