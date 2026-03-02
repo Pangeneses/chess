@@ -19,19 +19,11 @@ const newAlbum = async (req, res) => {
   const session = await hord.startSession();
   session.startTransaction();
 
-  let uploadedTrackFiles = [];
   let uploadedCoverFile = null;
 
   try {
-    const {
-      AlbumUserID,
-      AlbumTitle,
-      AlbumCredits,
-      AlbumCover,
-      AlbumTracks,
-      AlbumCategory,
-      AlbumHashtags,
-    } = req.body;
+    const { AlbumUserID, AlbumTitle, AlbumCredits, AlbumCover, AlbumCategory, AlbumHashtags } =
+      req.body;
 
     if (!AlbumUserID || !mongoose.Types.ObjectId.isValid(AlbumUserID)) {
       return res.status(400).json({ error: 'Valid AlbumUserID is required.' });
@@ -53,44 +45,7 @@ const newAlbum = async (req, res) => {
       return res.status(400).json({ error: 'AlbumCredits must be an array.' });
     }
 
-    if (Array.isArray(AlbumTracks) || AlbumTracks.length !== 0) {
-      return res.status(400).json({ error: 'Album must be empty.' });
-    }
-
     sanitizers.validateHashtags(AlbumHashtags || []);
-    
-    /* =========================================================
-       TRACK CREATION
-       ========================================================= */
-    const TrackModel = getTrackModel(req.dbName);
-    const embeddedTracks = [];
-
-    for (const track of AlbumTracks) {
-      if (!track.TrackFilename) {
-        throw new Error(`Track ${track.TrackNumber} missing TrackFilename`);
-      }
-
-      uploadedTrackFiles.push(track.TrackFilename);
-
-      const start = Date.now();
-
-      const trackDoc = await TrackModel.create(
-        [
-          {
-            TrackUserID: AlbumUserID,
-            TrackAlbumID: null,
-            TrackNumber: track.TrackNumber,
-            TrackTitle: track.TrackTitle,
-            TrackFilename: track.TrackFilename,
-            TrackContainer: track.TrackContainer,
-            TrackDate: track.TrackDate,
-          },
-        ],
-        { session },
-      );
-
-      embeddedTracks.push(trackDoc[0].toObject());
-    }
 
     /* =========================================================
        COVER FILE
@@ -114,7 +69,6 @@ const newAlbum = async (req, res) => {
           AlbumCover,
           AlbumTitle,
           AlbumCredits,
-          AlbumTracks: embeddedTracks,
           AlbumCategory: {
             category: AlbumCategory.category.replace(/[\s_]/g, ''),
             subcategory: AlbumCategory.subcategory.replace(/[\s_]/g, ''),
@@ -127,20 +81,8 @@ const newAlbum = async (req, res) => {
     );
 
     /* =========================================================
-       UPDATE TRACKS WITH ALBUM ID
-       ========================================================= */
-    const albumID = album[0]._id;
-
-    const updateStart = Date.now();
-    await TrackModel.updateMany(
-      { _id: { $in: embeddedTracks.map((t) => t._id) } },
-      { $set: { TrackAlbumID: albumID } },
-      { session },
-    );
-
-    /* =========================================================
        COMMIT
-       ========================================================= */
+    ========================================================= */
     await session.commitTransaction();
     session.endSession();
 
@@ -158,20 +100,6 @@ const newAlbum = async (req, res) => {
     console.log('[ROLLBACK] Aborting transaction…');
     await session.abortTransaction();
     session.endSession();
-
-    console.log('[ROLLBACK] Deleting uploaded files…');
-    try {
-      for (const filename of uploadedTrackFiles) {
-        console.log('Deleting track file:', filename);
-        await deleteTrackFile(filename);
-      }
-      if (uploadedCoverFile) {
-        console.log('Deleting cover file:', uploadedCoverFile);
-        await deleteCoverFile(uploadedCoverFile);
-      }
-    } catch (rollbackErr) {
-      console.error('❌ Rollback file deletion failed:', rollbackErr);
-    }
 
     console.log('[ROLLBACK] Completed.');
     return res.status(500).json({ error: 'Album creation failed. Rolled back media files.' });
@@ -410,55 +338,7 @@ const deleteAlbum = async (req, res) => {
 };
 
 /* ======================================================= */
-const TRACK_DIR = '/srv/cerberus/public/track';
 const COVER_DIR = '/srv/cerberus/public/cover';
-
-const TRACK_FILE_REGEX =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp3|wav|flac|ogg|m4a)$/i;
-
-/* =========================================================
-   UPLOAD TRACK FILE
-   ========================================================= */
-const uploadTrack = (req, res) => {
-  console.log('\n========== TRACK UPLOAD REQUEST ==========');
-  console.log('Timestamp:', new Date().toISOString());
-
-  console.log('req.file:', req.file);
-  console.log('req.body:', req.body);
-
-  if (!req.file) {
-    console.log('❌ No file received by multer');
-    return res.status(400).json({ error: 'No file uploaded' });
-  }
-
-  console.log('✔ File received:', {
-    filename: req.file.filename,
-    mimetype: req.file.mimetype,
-    size: req.file.size,
-  });
-
-  const publicURL = `https://pangeneses.com/public/track/${req.file.filename}`;
-
-  console.log('✔ Upload success, returning response');
-  return res.status(201).json({
-    success: true,
-    filename: req.file.filename,
-    url: publicURL,
-    message: 'Track file uploaded successfully',
-  });
-};
-
-/* =========================================================
-   DELETE TRACK FILE
-   ========================================================= */
-async function deleteTrack(filename) {
-  const filePath = path.join(TRACK_DIR, filename);
-  try {
-    await fs.unlink(filePath);
-  } catch (err) {
-    if (err.code !== 'ENOENT') console.error('Track rollback delete failed:', err);
-  }
-}
 
 const COVER_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|jpeg|png)$/i;
@@ -509,8 +389,6 @@ module.exports = {
   putAlbum,
   patchAlbum,
   deleteAlbum,
-  uploadTrack,
-  deleteTrack,
   uploadCover,
   deleteCover,
 };
