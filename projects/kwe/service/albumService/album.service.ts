@@ -6,29 +6,17 @@ import { map, tap, catchError } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 import { Filter } from '../../types/filterTypes/filter.types';
-import {
-  VideoCodecEnum,
-  BitRate,
-  AudioCodecEnum,
-  SampleRate,
-  BitDepth,
-  ContainerEnum,
-} from '../../types/mediaTypes/media.types';
 import { CategoryEnum, UnspecifiedEnum } from '../../types/enumTypes/enum.types';
 import {
   Album,
   AlbumExtended,
   AlbumsResponse,
-  Track,
-  TrackExtended,
 } from '../../types/albumTypes/album.types';
 
 @Injectable({ providedIn: 'root' })
 export class AlbumService {
   readonly ALBUM_API = environment.endpoints.cerberus.baseV1 + '/album';
   readonly COVER_API = environment.endpoints.cerberus.data + '/cover';
-  readonly TRACK_API = environment.endpoints.cerberus.data + '/track';
-  readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
 
   private readonly STORAGE_KEY = 'album_v1';
 
@@ -38,13 +26,6 @@ export class AlbumService {
   private activeFilterKey = '';
 
   constructor(private http: HttpClient) {
-    this.restore();
-  }
-
-  /* -------------------------------------------------------
-     Persistence
-  ------------------------------------------------------- */
-  private restore(): void {
     try {
       const raw = localStorage.getItem(this.STORAGE_KEY);
       if (!raw) return;
@@ -58,6 +39,9 @@ export class AlbumService {
     }
   }
 
+  /* -------------------------------------------------------
+     Persistence
+  ------------------------------------------------------- */
   private persist(list: AlbumExtended[]): void {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
   }
@@ -72,18 +56,15 @@ export class AlbumService {
   }
 
   /* -------------------------------------------------------
-   Normalization
-------------------------------------------------------- */
+     Normalization
+  ------------------------------------------------------- */
   private normalizeAlbum = (data: any): AlbumExtended => {
     return {
-      AlbumID: data.AlbumID ?? '',
+      AlbumID: data.AlbumID ?? data._id ?? '',
       AlbumUserID: data.AlbumUserID ?? '',
       AlbumCover: data.AlbumCover ?? '',
       AlbumTitle: data.AlbumTitle ?? '',
       AlbumCredits: Array.isArray(data.AlbumCredits) ? data.AlbumCredits : [],
-      AlbumTracks: Array.isArray(data.AlbumTracks)
-        ? data.AlbumTracks.map((t: any) => this.normalizeTrack(t))
-        : [],
       AlbumCategory: data.AlbumCategory ?? {
         category: CategoryEnum.Unspecified,
         subcategory: UnspecifiedEnum.Unspecified,
@@ -91,35 +72,6 @@ export class AlbumService {
       AlbumHashtags: Array.isArray(data.AlbumHashtags) ? data.AlbumHashtags : [],
       AlbumDate: data.AlbumDate ?? new Date().toISOString(),
       AlbumVisibility: data.AlbumVisibility ?? true,
-    };
-  };
-
-  private normalizeTrack = (data: any): TrackExtended => {
-    return {
-      TrackID: data.TrackID ?? '',
-      TrackNumber: data.TrackNumber ?? 0,
-      TrackUserID: data.TrackUserID ?? '',
-      TrackAlbumID: data.TrackAlbumID ?? '',
-      TrackTitle: data.TrackTitle ?? '',
-      TrackFilename: data.TrackFilename ?? '',
-      TrackContainer: data.TrackContainer ?? {
-        video: {
-          vcodec: VideoCodecEnum.Unspecified,
-          bitrate: BitRate.Unspecified,
-          width: 0,
-          height: 0,
-          fps: 0,
-        },
-        audio: {
-          acodec: AudioCodecEnum.Unspecified,
-          samplerate: SampleRate.Unspecified,
-          bitDepth: BitDepth.Unspecified,
-          channels: 0,
-        },
-        duration: '',
-        container: ContainerEnum.Unspecified,
-      },
-      TrackDate: data.TrackDate ?? '',
     };
   };
 
@@ -139,7 +91,9 @@ export class AlbumService {
   private merge(incoming: AlbumExtended[]): void {
     const map = new Map<string, AlbumExtended>();
 
-    [...this.albumsSubject.value, ...incoming].forEach((t) => map.set(t.AlbumID, t));
+    [...this.albumsSubject.value, ...incoming].forEach((album) => {
+      if (album.AlbumID) map.set(album.AlbumID, album);
+    });
 
     const merged = [...map.values()].sort(
       (a, b) => new Date(b.AlbumDate).getTime() - new Date(a.AlbumDate).getTime(),
@@ -150,8 +104,28 @@ export class AlbumService {
   }
 
   /* -------------------------------------------------------
-     Chunk Fetch
+     CRUD Operations
   ------------------------------------------------------- */
+  createAlbum(album: Album): Observable<AlbumExtended> {
+    return this.http.post<any>(`${this.ALBUM_API}`, album).pipe(
+      map((response) => {
+        const albumData = response.Album || response;
+        return this.normalizeAlbum(albumData);
+      }),
+      tap((newAlbum) => {
+        this.merge([newAlbum]);
+      }),
+      catchError((err) => {
+        console.error('Create album error:', err);
+        throw err;
+      })
+    );
+  }
+
+  newAlbum(album: Album): Observable<any> {
+    return this.createAlbum(album);
+  }
+
   fetchChunk(options: {
     limit: number;
     lastID?: string;
@@ -205,46 +179,131 @@ export class AlbumService {
       params = params.set('FilterTo', endOfDay.toISOString());
     }
 
-    return this.http
-      .get<AlbumsResponse>(`${environment.endpoints.cerberus.baseV1}/album/chunk`, { params })
-      .pipe(
-        map((res) => res.Albums),
-        map((arr) => arr.map(this.normalizeAlbum)),
-        tap((list) => {
-          if (list.length) this.merge(list);
-        }),
-        map((list) => list.length > 0),
-        catchError(() => of(false)),
-      );
+    return this.http.get<AlbumsResponse>(`${this.ALBUM_API}/chunk`, { params }).pipe(
+      map((res) => res.Albums || []),
+      map((arr) => arr.map(this.normalizeAlbum)),
+      tap((list) => {
+        if (list.length) this.merge(list);
+      }),
+      map((list) => list.length > 0),
+      catchError((err) => {
+        console.error('Fetch chunk error:', err);
+        return of(false);
+      }),
+    );
+  }
+
+  getAlbumByID(id: string): Observable<AlbumExtended> {
+    return this.http.get<any>(`${this.ALBUM_API}/${id}`).pipe(
+      map((response) => {
+        const albumData = response.Album || response;
+        return this.normalizeAlbum(albumData);
+      }),
+      tap((album) => {
+        this.merge([album]);
+      }),
+      catchError((err) => {
+        console.error('Get album by ID error:', err);
+        throw err;
+      })
+    );
+  }
+
+  updateAlbum(id: string, album: Album): Observable<AlbumExtended> {
+    return this.http.put<any>(`${this.ALBUM_API}/${id}`, album).pipe(
+      map((response) => {
+        const albumData = response.Album || response;
+        return this.normalizeAlbum(albumData);
+      }),
+      tap((updatedAlbum) => {
+        this.merge([updatedAlbum]);
+      }),
+      catchError((err) => {
+        console.error('Update album error:', err);
+        throw err;
+      })
+    );
+  }
+
+  patchAlbum(id: string, updates: Partial<Album>): Observable<AlbumExtended> {
+    return this.http.patch<any>(`${this.ALBUM_API}/${id}`, updates).pipe(
+      map((response) => {
+        const albumData = response.Album || response;
+        return this.normalizeAlbum(albumData);
+      }),
+      tap((updatedAlbum) => {
+        this.merge([updatedAlbum]);
+      }),
+      catchError((err) => {
+        console.error('Patch album error:', err);
+        throw err;
+      })
+    );
+  }
+
+  deleteAlbum(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.ALBUM_API}/${id}`).pipe(
+      tap(() => {
+        const current = this.albumsSubject.value;
+        const filtered = current.filter((album) => album.AlbumID !== id);
+        this.persist(filtered);
+        this.albumsSubject.next(filtered);
+      }),
+      catchError((err) => {
+        console.error('Delete album error:', err);
+        throw err;
+      })
+    );
   }
 
   /* -------------------------------------------------------
-     Single Album
+     Album Cover Operations
   ------------------------------------------------------- */
-  newAlbum(album: Album): Observable<any> {
-    console.log(album);
-    return this.http.post(`${this.ALBUM_API}`, album);
-  }
-
   uploadAlbumCover(formData: FormData): Observable<{ filename: string }> {
     return this.http.post<any>(`${this.COVER_API}`, formData).pipe(
       map((res) => ({
-        filename: res.file?.filename,
+        filename: res.filename || res.file?.filename || '',
       })),
+      catchError((err) => {
+        console.error('Upload album cover error:', err);
+        throw err;
+      })
     );
   }
 
-  getAlbumByID(id: string): Observable<any> {
-    return this.http.get(`${this.ALBUM_API}/${id}`).pipe(
-      map((response: any) => response.Album), 
+  deleteAlbumCover(filename: string): Observable<void> {
+    return this.http.delete<void>(`${this.COVER_API}/${filename}`).pipe(
+      catchError((err) => {
+        console.error('Delete album cover error:', err);
+        throw err;
+      })
     );
   }
 
-  getTrackByID(id: string): Observable<TrackExtended> {
-    return this.http.get<TrackExtended>(`${this.TRACK_API}/${id}`);
+  getAlbumCoverUrl(filename: string): string {
+    return `${environment.endpoints.cerberus.public}/cover/${filename}`;
   }
 
-  uploadVideoFile(formData: FormData): Observable<any> {
-    return this.http.post(`${this.TRACK_API}`, formData);
+  /* -------------------------------------------------------
+     Local State Management
+  ------------------------------------------------------- */
+  addAlbumToState(album: AlbumExtended): void {
+    this.merge([album]);
+  }
+
+  removeAlbumFromState(albumId: string): void {
+    const current = this.albumsSubject.value;
+    const filtered = current.filter((album) => album.AlbumID !== albumId);
+    this.persist(filtered);
+    this.albumsSubject.next(filtered);
+  }
+
+  updateAlbumInState(albumId: string, updates: Partial<AlbumExtended>): void {
+    const current = this.albumsSubject.value;
+    const updated = current.map((album) =>
+      album.AlbumID === albumId ? { ...album, ...updates } : album
+    );
+    this.persist(updated);
+    this.albumsSubject.next(updated);
   }
 }

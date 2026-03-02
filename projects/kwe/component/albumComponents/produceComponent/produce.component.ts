@@ -19,14 +19,13 @@ import { FooterComponent } from '../../siteComponents/footerComponent/footer.com
 
 import { environment } from '../../../environments/environment';
 
-import { UserService } from '../../../service/userService/user.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 import { AlbumService } from '../../../service/albumService/album.service';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
 import { ArtistExtended } from '../../../types/artistType/artist.type';
 import { CategoryEnum, CategoryFilter, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
-import { Album, Track, CreatorCredit } from '../../../types/albumTypes/album.types';
+import { Album, TrackExtended, CreatorCredit } from '../../../types/albumTypes/album.types';
 
 @Component({
   selector: 'app-component-produce',
@@ -51,6 +50,7 @@ export class ProduceComponent {
   CurrentArtist: ArtistExtended | null = null;
 
   albumTitle = '';
+  albumID = ''; // Generated after album creation
   categoryFilter: CategoryFilter = {
     category: CategoryEnum.Music,
     subcategory: UnspecifiedEnum.Unspecified,
@@ -58,11 +58,16 @@ export class ProduceComponent {
   hashtagInput = '';
   today = new Date();
 
+  // Upload state
+  isUploading = false;
+  uploadProgress = 0;
+
   /* ---------------------------------------------
      Cover
   --------------------------------------------- */
   coverFile: File | null = null;
   coverURL = this.COVER_REPO + '/camera.webp';
+  coverFilename = '';
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   @ViewChildren(TrackComponent) trackComponents!: QueryList<TrackComponent>;
@@ -183,24 +188,28 @@ export class ProduceComponent {
   /* ---------------------------------------------
      Upload cover
   --------------------------------------------- */
-  private async uploadCover() {
+  private async uploadCover(): Promise<string> {
     if (!this.coverFile) {
       throw new Error('No cover file selected');
     }
 
+    console.log('📤 Uploading cover...');
     const form = new FormData();
     form.append('file', this.coverFile);
 
     const res = await firstValueFrom(this.albumService.uploadAlbumCover(form));
-    this.coverURL = this.COVER_REPO + res.filename;
+    this.coverFilename = res.filename;
 
-    return;
+    console.log(`✅ Cover uploaded: ${this.coverFilename}`);
+    return this.coverFilename;
   }
 
   /* ---------------------------------------------
-     Submit Album
+     Submit Album (NEW WORKFLOW)
   --------------------------------------------- */
   async submitAlbum(): Promise<void> {
+    console.log('\n========== ALBUM SUBMISSION START ==========');
+
     if (!this.albumTitle) {
       alert('Title is required.');
       return;
@@ -216,61 +225,130 @@ export class ProduceComponent {
       return;
     }
 
+    const trackComps = this.trackComponents?.toArray() ?? [];
+
+    if (trackComps.length === 0) {
+      alert('Please add at least one track.');
+      return;
+    }
+
+    // Validate all tracks first
+    for (const comp of trackComps) {
+      if (comp.isFailed) {
+        alert('Make sure all tracks are clear (no red flags).');
+        return;
+      }
+
+      if (!comp.hasFile()) {
+        alert(`Track ${comp.trackNumber} is missing a file.`);
+        return;
+      }
+    }
+
+    this.isUploading = true;
+    let createdAlbumID: string | null = null;
+    const uploadedTracks: TrackExtended[] = [];
+
     try {
-      const uploadedTracks: Track[] = [];
+      // Step 1: Upload cover
+      console.log('Step 1: Upload cover');
+      const coverFilename = await this.uploadCover();
 
-      console.log(this.trackComponents);
-
-      const trackComps = this.trackComponents?.toArray() ?? [];
-
-      console.log(trackComps[0].isFailed);
-
-      for (const comp of trackComps) {
-        if (comp.isFailed) {
-          alert('Make sure all tracks are clear (no red flags).');
-          return;
-        }
-      }
-
-      console.log('here');
-
-      for (const comp of trackComps) {
-        const track = await Promise.race<Track>([
-          comp.uploadTrack(),
-          new Promise<Track>((_, reject) =>
-            setTimeout(() => reject('Track upload timeout'), 300000),
-          ),
-        ]);
-
-        if (track) {
-          uploadedTracks.push(track);
-        }
-      }
-
-      await this.uploadCover();
-
+      // Step 2: Create album (without tracks)
+      console.log('Step 2: Create album');
       const albumData: Album = {
         AlbumUserID: this.CurrentUser.ID,
-        AlbumCover: this.coverURL,
+        AlbumCover: coverFilename,
         AlbumTitle: this.albumTitle,
         AlbumCredits: this.credits,
-        AlbumTracks: uploadedTracks,
         AlbumCategory: this.categoryFilter,
         AlbumHashtags: this.parseHashtags(this.hashtagInput),
         AlbumDate: this.today.toISOString(),
         AlbumVisibility: true,
       };
 
-      console.log(uploadedTracks);
-      console.log(albumData);
+      const albumResponse = await firstValueFrom(this.albumService.createAlbum(albumData));
+      createdAlbumID = albumResponse.AlbumID;
+      this.albumID = createdAlbumID;
 
-      await firstValueFrom(this.albumService.newAlbum(albumData));
+      console.log(`✅ Album created with ID: ${createdAlbumID}`);
 
-      alert('Album uploaded!');
+      // Step 3: Upload tracks one by one
+      console.log('Step 3: Upload tracks');
+      for (let i = 0; i < trackComps.length; i++) {
+        const comp = trackComps[i];
+        
+        console.log(`Uploading track ${i + 1}/${trackComps.length}...`);
+        this.uploadProgress = Math.round(((i + 1) / trackComps.length) * 100);
+
+        // Set albumID on track component before upload
+        comp.albumID = createdAlbumID;
+        comp.userID = this.CurrentUser.ID;
+
+        const track = await Promise.race<TrackExtended>([
+          comp.uploadTrack(),
+          new Promise<TrackExtended>((_, reject) =>
+            setTimeout(() => reject(new Error('Track upload timeout')), 300000),
+          ),
+        ]);
+
+        uploadedTracks.push(track);
+        console.log(`✅ Track ${i + 1} uploaded:`, track.TrackID);
+      }
+
+      console.log(`✅ All ${uploadedTracks.length} tracks uploaded successfully`);
+      console.log('========== ALBUM SUBMISSION SUCCESS ==========\n');
+
+      alert('Album uploaded successfully!');
       this.router.navigate(['/repository']);
+
     } catch (err) {
-      console.error('Album submission failed:', err);
-      alert('Album upload failed. Server will handle any necessary media rollback.');
+      console.error('❌ Album submission failed:', err);
+      console.log('🔄 Starting rollback...');
+
+      // Rollback: Delete uploaded tracks
+      if (uploadedTracks.length > 0) {
+        console.log(`Rolling back ${uploadedTracks.length} tracks...`);
+        
+        for (const track of uploadedTracks) {
+          try {
+            const comp = trackComps.find(c => c.trackID === track.TrackID);
+            if (comp) {
+              await comp.deleteTrack();
+              console.log(`✅ Rolled back track: ${track.TrackID}`);
+            }
+          } catch (deleteErr) {
+            console.error(`⚠️ Failed to rollback track ${track.TrackID}:`, deleteErr);
+          }
+        }
+      }
+
+      // Rollback: Delete album
+      if (createdAlbumID) {
+        try {
+          await firstValueFrom(this.albumService.deleteAlbum(createdAlbumID));
+          console.log(`✅ Rolled back album: ${createdAlbumID}`);
+        } catch (deleteErr) {
+          console.error(`⚠️ Failed to rollback album:`, deleteErr);
+        }
+      }
+
+      // Rollback: Delete cover
+      if (this.coverFilename) {
+        try {
+          await firstValueFrom(this.albumService.deleteAlbumCover(this.coverFilename));
+          console.log(`✅ Rolled back cover: ${this.coverFilename}`);
+        } catch (deleteErr) {
+          console.error(`⚠️ Failed to rollback cover:`, deleteErr);
+        }
+      }
+
+      console.log('🔄 Rollback complete');
+      alert('Album upload failed. All changes have been rolled back.');
+      
+    } finally {
+      this.isUploading = false;
+      this.uploadProgress = 0;
     }
   }
 }

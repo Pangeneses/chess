@@ -10,10 +10,11 @@ import {
   EventEmitter,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { firstValueFrom } from 'rxjs';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
 import { MediaService } from '../../../service/mediaService/media.service';
-import { AlbumService } from '../../../service/albumService/album.service';
+import { TrackService } from '../../../service/trackService/track.service';
 
 import { environment } from '../../../environments/environment';
 
@@ -25,11 +26,10 @@ import {
   SampleRate,
   BitDepth,
   ContainerEnum,
-  MediaMetadata,
+  MultiMediaMetadata,
 } from '../../../types/mediaTypes/media.types';
 
-import { Track } from '../../../types/albumTypes/album.types';
-import { firstValueFrom } from 'rxjs';
+import { TrackExtended } from '../../../types/albumTypes/album.types';
 
 @Component({
   selector: 'app-component-track',
@@ -43,13 +43,18 @@ export class TrackComponent implements OnInit {
   userRole: RoleEnum = RoleEnum.Unauthorized;
   platform = '';
 
-  @Input('trackID') trackID!: number;
-  @Output() trackChanged = new EventEmitter<Track & { _file?: File }>();
+  @Input() trackNumber!: number;
+  @Input() albumID!: string;
+  @Input() userID!: string;
+  
+  @Output() trackUploaded = new EventEmitter<TrackExtended>();
+  @Output() trackValidated = new EventEmitter<boolean>();
+  @Output() uploadProgress = new EventEmitter<number>();
 
   trackFile: File | null = null;
   trackURL: string = this.TRACK_REPO + '/ReDS.mp4';
 
-  trackMetadata: MediaMetadata = {
+  trackMetadata: MultiMediaMetadata = {
     video: {
       vcodec: VideoCodecEnum.Unspecified,
       bitrate: BitRate.Unspecified,
@@ -67,7 +72,7 @@ export class TrackComponent implements OnInit {
     container: ContainerEnum.Unspecified,
   };
 
-  track: Track & { _file?: File } = {
+  track: Partial<TrackExtended> = {
     TrackNumber: 0,
     TrackUserID: '',
     TrackAlbumID: '',
@@ -77,24 +82,30 @@ export class TrackComponent implements OnInit {
     TrackDate: '',
   };
 
+  trackID: string = '';
+  
+  isUploading = false;
+  isUploaded = false;
+  uploadError: string | null = null;
+
   @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   constructor(
     private platformService: PlatformService,
     private mediaService: MediaService,
-    private albumService: AlbumService,
+    private trackService: TrackService,
     private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
   }
 
-  async ngOnInit(): Promise<void> {
-    this.track.TrackNumber = this.trackID ?? 0;
-    this.emitTrack();
+  ngOnInit(): void {
+    this.track.TrackNumber = this.trackNumber ?? 0;
+    this.track.TrackAlbumID = this.albumID ?? '';
+    this.track.TrackUserID = this.userID ?? '';
+    this.track.TrackDate = new Date().toISOString();
   }
-
-  today = new Date();
 
   /* ---------------------------------------------
      Video UI
@@ -122,7 +133,6 @@ export class TrackComponent implements OnInit {
 
     if (input.files && input.files.length > 0) {
       this.trackFile = input.files[0];
-      this.track._file = this.trackFile;
 
       const reader = new FileReader();
       reader.onload = () => {
@@ -134,14 +144,14 @@ export class TrackComponent implements OnInit {
 
       this.trackMetadata = await this.mediaService.probeMediaMetadata(this.trackFile);
 
-      this.isValidTrackMetadata(this.trackMetadata);
+      const isValid = this.isValidTrackMetadata(this.trackMetadata);
+      this.trackValidated.emit(isValid);
 
       if (this.trackMetadata) {
         this.track.TrackContainer = this.trackMetadata;
-        this.track.TrackDate = this.today.toISOString();
+        this.track.TrackDate = new Date().toISOString();
       }
 
-      this.emitTrack();
       this.cdr.detectChanges();
     }
   }
@@ -160,7 +170,7 @@ export class TrackComponent implements OnInit {
   isValidAChannels = true;
   isFailed = false;
 
-  isValidTrackMetadata(meta: MediaMetadata): boolean {
+  isValidTrackMetadata(meta: MultiMediaMetadata): boolean {
     const { video, audio, container } = meta;
 
     this.isValidContainer = true;
@@ -217,20 +227,19 @@ export class TrackComponent implements OnInit {
       !this.isValidAChannels;
 
     if (this.isFailed) {
-      console.log(
-        this.isValidContainer,
-        this.isValidVCodec,
-        this.isValidBitrate,
-        this.isValidWidth,
-        this.isValidHeight,
-        this.isValidFPS,
-        this.isValidSamplerate,
-        this.isValidBitDepth,
-        this.isValidAChannels,
-      );
+      console.log('Validation failed:', {
+        container: this.isValidContainer,
+        vcodec: this.isValidVCodec,
+        bitrate: this.isValidBitrate,
+        width: this.isValidWidth,
+        height: this.isValidHeight,
+        fps: this.isValidFPS,
+        samplerate: this.isValidSamplerate,
+        bitDepth: this.isValidBitDepth,
+        channels: this.isValidAChannels,
+      });
 
       this.isWarning = true;
-
       return false;
     }
 
@@ -238,74 +247,172 @@ export class TrackComponent implements OnInit {
   }
 
   /* ---------------------------------------------
-     UPLOAD TRACK (SCRUBBED + CORRECT)
+     UPLOAD TRACK
   --------------------------------------------- */
-  public async uploadTrack(): Promise<Track> {
+  public async uploadTrack(): Promise<TrackExtended> {
     console.log(`\n========== uploadTrack() START (Track #${this.track.TrackNumber}) ==========`);
+
+    if (this.isUploaded && this.trackID) {
+      console.log(`✔ Track #${this.track.TrackNumber} already uploaded (ID: ${this.trackID})`);
+      return this.track as TrackExtended;
+    }
 
     try {
       if (!this.trackFile) {
-        console.error(`❌ Track #${this.track.TrackNumber} has NO file`);
         throw new Error(`Track ${this.track.TrackNumber} missing file`);
       }
+
+      if (!this.albumID) {
+        throw new Error(`Track ${this.track.TrackNumber} missing AlbumID`);
+      }
+
+      if (!this.userID) {
+        throw new Error(`Track ${this.track.TrackNumber} missing UserID`);
+      }
+
+      this.isUploading = true;
+      this.uploadError = null;
+      this.uploadProgress.emit(0);
 
       console.log(`Track #${this.track.TrackNumber} file:`, {
         name: this.trackFile.name,
         size: this.trackFile.size,
         type: this.trackFile.type,
+        albumID: this.albumID,
+        userID: this.userID,
       });
 
-      const form = new FormData();
-      form.append('file', this.trackFile);
+      const formData = new FormData();
+      formData.append('file', this.trackFile);
+      formData.append('TrackNumber', this.track.TrackNumber!.toString());
+      formData.append('TrackAlbumID', this.albumID);
+      formData.append('TrackUserID', this.userID);
+      formData.append('TrackTitle', this.track.TrackTitle || '');
+      formData.append('TrackContainer', JSON.stringify(this.track.TrackContainer));
+      formData.append('TrackDate', this.track.TrackDate || new Date().toISOString());
 
-      console.log(`Sending upload request for Track #${this.track.TrackNumber}…`);
+      console.log(`Uploading Track #${this.track.TrackNumber}…`);
 
       const start = performance.now();
-      const res = await firstValueFrom(this.albumService.uploadVideoFile(form));
+      const response = await firstValueFrom(this.trackService.uploadTrackFile(formData));
       const duration = performance.now() - start;
 
       console.log(
-        `✔ uploadVideoFile() RESPONSE for Track #${this.track.TrackNumber} in ${duration.toFixed(0)}ms`,
-        res,
+        `✔ Upload response for Track #${this.track.TrackNumber} in ${duration.toFixed(0)}ms`,
+        response,
       );
 
-      if (!res || !res.filename) {
-        console.error(`❌ Invalid response for Track #${this.track.TrackNumber}`, res);
+      // Handle response format: { Track: {...} } or { Tracks: [{...}] }
+      const trackData = response.Track || (response.Tracks && response.Tracks[0]);
+
+      if (!trackData || !trackData.TrackID) {
         throw new Error(`Invalid upload response for Track ${this.track.TrackNumber}`);
       }
 
-      this.track.TrackFilename = res.filename;
+      this.trackID = trackData.TrackID;
+      this.track.TrackID = trackData.TrackID;
+      this.track.TrackFilename = trackData.TrackFilename;
+      this.isUploaded = true;
+      this.isUploading = false;
 
-      console.log(`✔ Track #${this.track.TrackNumber} assigned filename: ${res.filename}`);
+      console.log(`✔ Track #${this.track.TrackNumber} uploaded successfully:`, {
+        trackID: this.trackID,
+        filename: this.track.TrackFilename,
+      });
+
+      this.uploadProgress.emit(100);
+      this.trackUploaded.emit(trackData as TrackExtended);
 
       console.log(`========== uploadTrack() END (Track #${this.track.TrackNumber}) ==========\n`);
-      return this.track;
+      
+      return trackData as TrackExtended;
     } catch (err) {
+      this.isUploading = false;
+      this.uploadError = err instanceof Error ? err.message : 'Upload failed';
       console.error(`❌ uploadTrack() ERROR (Track #${this.track.TrackNumber})`, err);
-      throw err; // important: propagate to Promise.race
+      throw err;
     }
   }
 
   /* ---------------------------------------------
-     Title + emit
+     DELETE TRACK (Rollback)
+  --------------------------------------------- */
+  public async deleteTrack(): Promise<void> {
+    console.log(`\n========== deleteTrack() START (Track #${this.track.TrackNumber}) ==========`);
+
+    if (!this.trackID) {
+      console.log(`⚠ Track #${this.track.TrackNumber} has no ID, nothing to delete`);
+      return;
+    }
+
+    try {
+      console.log(`Deleting Track #${this.track.TrackNumber} (ID: ${this.trackID})…`);
+
+      await firstValueFrom(this.trackService.deleteTrack(this.trackID));
+
+      console.log(`✔ Track #${this.track.TrackNumber} deleted successfully`);
+
+      // Optionally delete the file if separate endpoint
+      if (this.track.TrackFilename) {
+        try {
+          await firstValueFrom(this.trackService.deleteTrackFile(this.track.TrackFilename));
+          console.log(`✔ Track file deleted: ${this.track.TrackFilename}`);
+        } catch (fileErr) {
+          console.warn(`⚠ Failed to delete track file:`, fileErr);
+        }
+      }
+
+      // Reset state
+      this.trackID = '';
+      this.isUploaded = false;
+      this.track.TrackID = undefined;
+      this.track.TrackFilename = '';
+
+      console.log(`========== deleteTrack() END (Track #${this.track.TrackNumber}) ==========\n`);
+    } catch (err) {
+      console.error(`❌ deleteTrack() ERROR (Track #${this.track.TrackNumber})`, err);
+      throw err;
+    }
+  }
+
+  /* ---------------------------------------------
+     Title + state
   --------------------------------------------- */
   onTitleInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.track.TrackTitle = input.value;
-    this.emitTrack();
   }
 
-  private emitTrack(): void {
-    this.trackChanged.emit(this.track);
-  }
-
-  onVideoClick(event: MouseEvent) {
+  onVideoClick(event: MouseEvent): void {
     event.preventDefault();
   }
 
   isWarning = false;
 
-  onCloseWarning() {
+  onCloseWarning(): void {
     this.isWarning = false;
+  }
+
+  /* ---------------------------------------------
+     Public getters for parent component
+  --------------------------------------------- */
+  public isReady(): boolean {
+    return !!this.trackFile && !this.isFailed && !!this.track.TrackTitle;
+  }
+
+  public hasFile(): boolean {
+    return !!this.trackFile;
+  }
+
+  public isValid(): boolean {
+    return !this.isFailed;
+  }
+
+  public getTrackData(): Partial<TrackExtended> {
+    return { ...this.track };
+  }
+
+  public getTrackID(): string {
+    return this.trackID;
   }
 }

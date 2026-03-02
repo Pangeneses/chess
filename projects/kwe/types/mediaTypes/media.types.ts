@@ -74,7 +74,7 @@ export enum AudioCodecEnum {
 }
 
 export enum SampleRate {
-  Unspecified = 'Unspecified',
+  Unspecified = 0,
 
   // Standard PCM
   SR8000 = 8000,
@@ -110,7 +110,7 @@ export enum SampleRate {
 }
 
 export enum BitDepth {
-  Unspecified = 'Unspecified',
+  Unspecified = 0,
 
   BD8 = 8,
   BD16 = 16,
@@ -186,7 +186,7 @@ export enum ContainerEnum {
   WEBM = 'webm',
 }
 
-export interface MediaMetadata {
+export interface MultiMediaMetadata {
   video: VideoCodec;
   audio: AudioCodec;
   duration: string;

@@ -53,12 +53,12 @@ const newAlbum = async (req, res) => {
       return res.status(400).json({ error: 'AlbumCredits must be an array.' });
     }
 
-    if (!Array.isArray(AlbumTracks) || AlbumTracks.length === 0) {
-      return res.status(400).json({ error: 'Album must contain at least one track.' });
+    if (Array.isArray(AlbumTracks) || AlbumTracks.length !== 0) {
+      return res.status(400).json({ error: 'Album must be empty.' });
     }
 
     sanitizers.validateHashtags(AlbumHashtags || []);
-
+    
     /* =========================================================
        TRACK CREATION
        ========================================================= */
@@ -418,9 +418,6 @@ const TRACK_FILE_REGEX =
 
 /* =========================================================
    UPLOAD TRACK FILE
-   ========================================================= */
-/* =========================================================
-   UPLOAD TRACK FILE (WITH LOGGING)
    ========================================================= */
 const uploadTrack = (req, res) => {
   console.log('\n========== TRACK UPLOAD REQUEST ==========');

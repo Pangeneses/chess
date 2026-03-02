@@ -7,7 +7,6 @@ const path = require('path');
 const { upload } = require('../../middleware/multer.middleware');
 const albumController = require('../../controllers/album.controller');
 
-/* File operations */
 router.post(
   '/',
   upload.single('file'),

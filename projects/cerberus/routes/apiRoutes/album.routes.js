@@ -19,6 +19,9 @@ router.put('/:id', albumController.putAlbum);
 // Patch (partial update) album by ID
 router.patch('/:id', albumController.patchAlbum);
 
+// Patch (partial update) album by ID
+router.patch('/:id', albumController.patchAlbum);
+
 // Delete album by ID
 router.delete('/:id', albumController.deleteAlbum);
 

@@ -1,4 +1,5 @@
 import { CategoryFilter } from '../enumTypes/enum.types';
+import { MultiMediaMetadata } from '../../types/mediaTypes/media.types';
 
 export interface CreatorCredit {
   _id: number; 
@@ -12,7 +13,7 @@ export interface Track {
   TrackNumber: number;
   TrackTitle: string;
   TrackFilename: string;
-  TrackContainer: MediaMetadata;
+  TrackContainer: MultiMediaMetadata;
   TrackDate: string;
 }
 
@@ -20,12 +21,15 @@ export interface TrackExtended extends Track {
   TrackID: string;
 }
 
+export interface TracksResponse {
+  Tracks: TrackExtended[];
+}
+
 export interface Album {
   AlbumUserID: string;
   AlbumCover: string;
   AlbumTitle: string;
   AlbumCredits: CreatorCredit[];
-  AlbumTracks: Track[];
   AlbumCategory: CategoryFilter;
   AlbumHashtags: string[];
   AlbumDate: string;
@@ -34,19 +38,8 @@ export interface Album {
 
 export interface AlbumExtended extends Album {
   AlbumID: string;
-  AlbumTracks: TrackExtended[];
 }
 
 export interface AlbumsResponse {
   Albums: AlbumExtended[];
-}
-
-import { MediaMetadata } from "../mediaTypes/media.types";
-
-export interface TrackExtended extends Track {
-  TrackID: string;
-}
-
-export interface TracksResponse {
-  Tracks: TrackExtended[];
 }
