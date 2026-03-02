@@ -88,7 +88,7 @@ export class ProduceComponent {
 
         this.CurrentArtist = artist;
 
-        this.coverURL = this.COVER_REPO + this.CurrentArtist.ABanner;
+        this.coverURL = this.COVER_REPO + '/' + this.CurrentArtist.ABanner;
       },
       error: (err) => console.error('Failed to load artist:', err),
     });
