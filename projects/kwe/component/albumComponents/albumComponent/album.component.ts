@@ -74,22 +74,20 @@ export class AlbumComponent {
           this.router.navigate(['/collection']);
         }
       }
+
+      this.artistService.getArtistByUserID(this.CurrentAlbum!.AlbumUserID).subscribe({
+        next: (artist) => {
+          if (!artist) {
+            console.log('No artist exists yet for this user.');
+            return;
+          }
+          this.CurrentArtist = artist;
+        },
+        error: (err) => console.error('Failed to load artist:', err),
+      });
+
+      this.cdr.detectChanges();
     });
-
-    console.log(this.CurrentAlbum!.AlbumUserID);
-
-    this.artistService.getArtistByUserID(this.CurrentAlbum!.AlbumUserID).subscribe({
-      next: (artist) => {
-        if (!artist) {
-          console.log('No artist exists yet for this user.');
-          return;
-        }
-        this.CurrentArtist = artist;
-      },
-      error: (err) => console.error('Failed to load artist:', err),
-    });
-
-    this.cdr.detectChanges();
   }
 
   loadAlbum(albumID: string): void {
