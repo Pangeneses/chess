@@ -338,12 +338,24 @@ const uploadCover = async (req, res) => {
 /* =========================================================
    DELETE ABANNER
    ========================================================= */
-async function deleteCover(filename) {
-  const filePath = path.join(COVER_DIR, filename);
+async function deleteCover(req, res) {
   try {
+    console.log(req.params);
+    const filename = req.params.filename;
+    const filePath = path.join(COVER_DIR, filename);
+
     await fs.unlink(filePath);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Cover deleted successfully',
+    });
   } catch (err) {
-    if (err.code !== 'ENOENT') console.error('Cover rollback delete failed:', err);
+    if (err.code === 'ENOENT') {
+      return res.status(404).json({ error: 'File not found' });
+    }
+    console.error('Cover delete failed:', err);
+    return res.status(500).json({ error: 'Failed to delete cover' });
   }
 }
 
