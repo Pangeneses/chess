@@ -95,6 +95,7 @@ export class ProduceComponent {
       error: (err) => console.error('Failed to load artist:', err),
     });
     this.cdr.detectChanges();
+     this.trackComponents?.toArray()[0].Update();
   }
 
   /* ---------------------------------------------

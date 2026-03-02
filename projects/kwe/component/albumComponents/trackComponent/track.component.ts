@@ -43,6 +43,8 @@ export class TrackComponent implements OnInit {
   userRole: RoleEnum = RoleEnum.Unauthorized;
   platform = '';
 
+  @Input() Update(){this.cdr.detectChanges()};
+
   @Input() trackNumber!: number;
   @Input() albumID!: string;
   @Input() userID!: string;
