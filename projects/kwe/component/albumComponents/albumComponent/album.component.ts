@@ -52,16 +52,6 @@ export class AlbumComponent {
 
   onUserChanged(user: UserExtended): void {
     this.CurrentUser = user;
-    this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
-      next: (artist) => {
-        if (!artist) {
-          console.log('No artist exists yet for this user.');
-          return;
-        }
-        this.CurrentArtist = artist;
-      },
-      error: (err) => console.error('Failed to load artist:', err),
-    });
 
     const navigation = this.router.currentNavigation();
     const stateAlbum = navigation?.extras?.state?.['album'] || history.state?.album;
@@ -81,8 +71,25 @@ export class AlbumComponent {
       } else {
         this.error = 'No Album ID provided.';
         this.loading = false;
+        if (this.CurrentUser?.Username !== 'guestuser') {
+          this.router.navigate(['/collection']);
+        } else {
+          this.router.navigate(['/']);
+        }
       }
     });
+
+    this.artistService.getArtistByUserID(this.CurrentAlbum!.AlbumUserID).subscribe({
+      next: (artist) => {
+        if (!artist) {
+          console.log('No artist exists yet for this user.');
+          return;
+        }
+        this.CurrentArtist = artist;
+      },
+      error: (err) => console.error('Failed to load artist:', err),
+    });
+
     this.cdr.detectChanges();
   }
 
@@ -120,10 +127,10 @@ export class AlbumComponent {
       next: (tracks) => {
         this.albumTracks = tracks.sort((a, b) => a.TrackNumber - b.TrackNumber);
         console.log('Tracks loaded:', this.albumTracks.length);
-        
+
         // Initialize first track after tracks are loaded
         this.initializeFirstTrack();
-        
+
         this.cdr.detectChanges();
       },
       error: (err) => {
