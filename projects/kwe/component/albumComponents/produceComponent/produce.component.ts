@@ -72,7 +72,6 @@ export class ProduceComponent {
   --------------------------------------------- */
   constructor(
     private router: Router,
-    private userService: UserService,
     private artistService: ArtistService,
     private albumService: AlbumService,
     private cdr: ChangeDetectorRef,
@@ -82,15 +81,14 @@ export class ProduceComponent {
     this.CurrentUser = user;
     this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
       next: (artist) => {
-
-        console.log(artist);
-        
         if (!artist) {
           console.log('No artist exists yet for this user.');
           return;
         }
 
         this.CurrentArtist = artist;
+
+        this.coverURL = this.COVER_REPO + this.CurrentArtist.ABanner;
       },
       error: (err) => console.error('Failed to load artist:', err),
     });
@@ -197,7 +195,7 @@ export class ProduceComponent {
 
     const res = await firstValueFrom(this.albumService.uploadAlbumCover(form));
     this.coverURL = this.COVER_REPO + res.filename;
-    
+
     return;
   }
 
