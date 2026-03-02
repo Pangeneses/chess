@@ -50,7 +50,7 @@ export class ProduceComponent {
   CurrentArtist: ArtistExtended | null = null;
 
   albumTitle = '';
-  albumID = ''; // Generated after album creation
+  albumID = '';
   categoryFilter: CategoryFilter = {
     category: CategoryEnum.Music,
     subcategory: UnspecifiedEnum.Unspecified,
@@ -58,7 +58,6 @@ export class ProduceComponent {
   hashtagInput = '';
   today = new Date();
 
-  // Upload state
   isUploading = false;
   uploadProgress = 0;
 
@@ -250,11 +249,9 @@ export class ProduceComponent {
     const uploadedTracks: TrackExtended[] = [];
 
     try {
-      // Step 1: Upload cover
       console.log('Step 1: Upload cover');
       const coverFilename = await this.uploadCover();
 
-      // Step 2: Create album (without tracks)
       console.log('Step 2: Create album');
       const albumData: Album = {
         AlbumUserID: this.CurrentUser.ID,
@@ -267,6 +264,7 @@ export class ProduceComponent {
         AlbumVisibility: true,
       };
 
+      console.log(albumData);
       const albumResponse = await firstValueFrom(this.albumService.createAlbum(albumData));
       createdAlbumID = albumResponse.AlbumID;
       this.albumID = createdAlbumID;
