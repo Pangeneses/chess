@@ -5,7 +5,6 @@ const fs = require('fs/promises');
 
 const getUserModel = require('../models/user.model');
 const getAlbumModel = require('../models/album.model');
-const getTrackModel = require('../models/track.model').getTrackModel;
 
 const getConnection = require('../db').getConnection;
 
@@ -61,7 +60,6 @@ const newAlbum = async (req, res) => {
        ========================================================= */
     const AlbumModel = getAlbumModel(req.dbName);
 
-    const albumStart = Date.now();
     const album = await AlbumModel.create(
       [
         {
@@ -90,7 +88,7 @@ const newAlbum = async (req, res) => {
       message: 'Album created',
       Album: {
         ...album[0].toObject(),
-        AlbumID: albumID.toString(),
+        AlbumID: album.id.toString(),
         AlbumUsername: user.Username,
       },
     });
