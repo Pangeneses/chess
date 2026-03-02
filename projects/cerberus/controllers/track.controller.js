@@ -20,8 +20,10 @@ const newTrack = async (req, res) => {
     const {
       TrackUserID,
       TrackAlbumID,
+      TrackNumber,
       TrackTitle,
       TrackFilename,
+      TrackContainer,
       TrackDate,
     } = req.body;
 
@@ -35,12 +37,20 @@ const newTrack = async (req, res) => {
       return res.status(400).json({ error: 'Valid TrackAlbumID is required.' });
     }
 
+    if (typeof TrackNumber !== 'number') {
+      return res.status(400).json({ error: 'TrackNumber must be a number.' });
+    }
+
     if (!TrackTitle || typeof TrackTitle !== 'string') {
       return res.status(400).json({ error: 'TrackTitle is required.' });
     }
 
     if (!TrackFilename || !TRACK_FILE_REGEX.test(TrackFilename)) {
-      return res.status(400).json({ error: 'Invalid track filename format.' });
+      return res.status(400).json({ error: 'Invalid TrackFilename format.' });
+    }
+
+    if (!TrackContainer || typeof TrackContainer !== 'object') {
+      return res.status(400).json({ error: 'TrackContainer is required.' });
     }
 
     /* ---------- create track ---------- */
@@ -50,8 +60,10 @@ const newTrack = async (req, res) => {
     const track = await new TrackModel({
       TrackUserID,
       TrackAlbumID,
+      TrackNumber,
       TrackTitle,
       TrackFilename,
+      TrackContainer,
       TrackDate: TrackDate || Date.now(),
       TrackVisibility: true,
     }).save();
@@ -63,6 +75,7 @@ const newTrack = async (req, res) => {
         TrackID: track._id.toString(),
       },
     });
+
   } catch (err) {
     console.error('Create track failed:', err);
     return res.status(500).json({ error: 'Internal server error' });
@@ -163,9 +176,33 @@ const updateTrackInternal = async (req, res) => {
   try {
     const updates = { ...req.body };
 
+    /* ---------- validation ---------- */
+
+    // TrackFilename (optional)
     if (updates.TrackFilename) {
       if (!TRACK_FILE_REGEX.test(updates.TrackFilename)) {
-        return res.status(400).json({ error: 'Invalid track filename format.' });
+        return res.status(400).json({ error: 'Invalid TrackFilename format.' });
+      }
+    }
+
+    // TrackNumber (optional)
+    if (updates.TrackNumber !== undefined) {
+      if (typeof updates.TrackNumber !== 'number') {
+        return res.status(400).json({ error: 'TrackNumber must be a number.' });
+      }
+    }
+
+    // TrackTitle (optional)
+    if (updates.TrackTitle !== undefined) {
+      if (typeof updates.TrackTitle !== 'string') {
+        return res.status(400).json({ error: 'TrackTitle must be a string.' });
+      }
+    }
+
+    // TrackContainer (optional)
+    if (updates.TrackContainer !== undefined) {
+      if (typeof updates.TrackContainer !== 'object') {
+        return res.status(400).json({ error: 'TrackContainer must be an object.' });
       }
     }
 
@@ -180,6 +217,7 @@ const updateTrackInternal = async (req, res) => {
       return res.status(404).json({ error: 'Track not found' });
     }
 
+    // hydrate username
     const UserModel = getUserModel(req.dbName);
     const user = await UserModel.findById(updated.TrackUserID)
       .select('Username')
@@ -193,6 +231,7 @@ const updateTrackInternal = async (req, res) => {
         TrackUsername: user?.Username ?? null,
       },
     });
+
   } catch (err) {
     console.error('Update track failed:', err);
     return res.status(500).json({ error: 'Failed to update track' });
@@ -201,6 +240,7 @@ const updateTrackInternal = async (req, res) => {
 
 const putTrack = updateTrackInternal;
 const patchTrack = updateTrackInternal;
+
 
 /* =========================================================
    DELETE TRACK
