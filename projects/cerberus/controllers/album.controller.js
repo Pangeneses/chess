@@ -24,8 +24,6 @@ const newAlbum = async (req, res) => {
     const { AlbumUserID, AlbumTitle, AlbumCredits, AlbumCover, AlbumCategory, AlbumHashtags } =
       req.body;
 
-      console.log(AlbumUserID, AlbumTitle, AlbumCredits, AlbumCover, AlbumCategory, AlbumHashtags);
-
     if (!AlbumUserID || !mongoose.Types.ObjectId.isValid(AlbumUserID)) {
       return res.status(400).json({ error: 'Valid AlbumUserID is required.' });
     }
@@ -62,19 +60,21 @@ const newAlbum = async (req, res) => {
        ========================================================= */
     const AlbumModel = getAlbumModel(req.dbName);
 
-    const album = await AlbumModel.create(
-      {
-        AlbumUserID,
-        AlbumCover,
-        AlbumTitle,
-        AlbumCredits,
-        AlbumCategory: {
-          category: AlbumCategory.category.replace(/[\s_]/g, ''),
-          subcategory: AlbumCategory.subcategory.replace(/[\s_]/g, ''),
+    const [album] = await AlbumModel.create(
+      [
+        {
+          AlbumUserID,
+          AlbumCover,
+          AlbumTitle,
+          AlbumCredits,
+          AlbumCategory: {
+            category: AlbumCategory.category.replace(/[\s_]/g, ''),
+            subcategory: AlbumCategory.subcategory.replace(/[\s_]/g, ''),
+          },
+          AlbumHashtags,
+          AlbumVisibility: true,
         },
-        AlbumHashtags,
-        AlbumVisibility: true,
-      },
+      ],
       { session },
     );
 
