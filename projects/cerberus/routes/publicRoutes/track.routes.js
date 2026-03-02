@@ -10,7 +10,7 @@ const trackController = require('../../controllers/track.controller');
 router.post(
   '/',
   upload.single('file'),
-  trackController.uploadTrack
+  trackController.newTrack
 );
 
 router.delete(
