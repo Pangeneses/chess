@@ -82,6 +82,9 @@ export class ProduceComponent {
     this.CurrentUser = user;
     this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
       next: (artist) => {
+
+        console.log(artist);
+        
         if (!artist) {
           console.log('No artist exists yet for this user.');
           return;
