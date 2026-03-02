@@ -61,20 +61,18 @@ const newAlbum = async (req, res) => {
     const AlbumModel = getAlbumModel(req.dbName);
 
     const album = await AlbumModel.create(
-      [
-        {
-          AlbumUserID,
-          AlbumCover,
-          AlbumTitle,
-          AlbumCredits,
-          AlbumCategory: {
-            category: AlbumCategory.category.replace(/[\s_]/g, ''),
-            subcategory: AlbumCategory.subcategory.replace(/[\s_]/g, ''),
-          },
-          AlbumHashtags,
-          AlbumVisibility: true,
+      {
+        AlbumUserID,
+        AlbumCover,
+        AlbumTitle,
+        AlbumCredits,
+        AlbumCategory: {
+          category: AlbumCategory.category.replace(/[\s_]/g, ''),
+          subcategory: AlbumCategory.subcategory.replace(/[\s_]/g, ''),
         },
-      ],
+        AlbumHashtags,
+        AlbumVisibility: true,
+      },
       { session },
     );
 
@@ -88,7 +86,7 @@ const newAlbum = async (req, res) => {
       message: 'Album created',
       Album: {
         ...album[0].toObject(),
-        AlbumID: album.id.toString(),
+        AlbumID: album._id.toString(),
         AlbumUsername: user.Username,
       },
     });
