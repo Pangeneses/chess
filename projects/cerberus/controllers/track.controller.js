@@ -26,6 +26,14 @@ const newTrack = async (req, res) => {
       TrackDate,
     } = req.body;
 
+    console.log(
+      TrackUserID,
+      TrackAlbumID,
+      TrackTitle,
+      TrackInfo,
+      TrackFilename,
+      TrackDate);
+
     /* ---------- validation ---------- */
 
     if (!TrackUserID || !mongoose.Types.ObjectId.isValid(TrackUserID)) {
