@@ -14,8 +14,8 @@ const MediaMetadataSchema = new Schema({
   },
   audio: {
     acodec: { type: String, required: true },
-    samplerate: { type: String, required: true },
-    bitDepth: { type: String, required: true },
+    samplerate: { type: Number, required: true },
+    bitDepth: { type: Number, required: true },
     channels: { type: Number, required: true },
   },
   duration: { type: String, required: true },
