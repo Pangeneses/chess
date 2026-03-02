@@ -79,6 +79,8 @@ export class AlbumComponent {
       }
     });
 
+    console.log(this.CurrentAlbum!.AlbumUserID);
+
     this.artistService.getArtistByUserID(this.CurrentAlbum!.AlbumUserID).subscribe({
       next: (artist) => {
         if (!artist) {
