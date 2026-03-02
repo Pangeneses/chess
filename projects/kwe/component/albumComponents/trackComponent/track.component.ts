@@ -280,7 +280,7 @@ export class TrackComponent implements OnInit {
         TrackDate: this.track.TrackDate,
       };
 
-      const trackRes = await this.trackService.createTrack(meta);
+      const trackRes = await firstValueFrom(this.trackService.createTrack(meta));
 
       this.trackID = trackRes.TrackID;
       this.track.TrackID = trackRes.TrackID;
