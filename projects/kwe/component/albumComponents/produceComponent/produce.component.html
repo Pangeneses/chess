@@ -4,17 +4,17 @@
   <div class="produce-card">
     <div class="produce-confirm">
       <div class="produce-confirm-accept" (click)="submitAlbum()">
-        <img src="/icons/save.svg" alt="Save" />
+        <img class="produce-confirm-img" src="/icons/save.svg" alt="Save" />
       </div>
 
       <div class="produce-confirm-reject" [routerLink]="['/collection']" routerLinkActive="active">
-        <img src="/icons/x.svg" alt="X" />
+        <img class="produce-confirm-img" src="/icons/x.svg" alt="X" />
       </div>
     </div>
 
     <div class="produce-creator-tab">
       <div class="produce-cover">
-        <img src="{{ coverURL }}" (click)="onFileSelectTriggered()" />
+        <img class="produce-cover-img" src="{{ coverURL }}" (click)="onFileSelectTriggered()" />
       </div>
       <input
         type="file"
@@ -25,10 +25,10 @@
       />
 
       <div class="produce-details">
-        <div class="produce-details-info">
-          <p>Band: {{ CurrentArtist?.Name }}</p>
-          <p>Date: {{ today | date: 'longDate' }}</p>
-          <p>About: {{ CurrentArtist?.About }}</p>
+        <div class="produce-detail">
+          <div class="produce-detail-l">Band: {{ CurrentArtist?.Name }}</div>
+          <div class="produce-detail-l">Date: {{ today | date: 'longDate' }}</div>
+          <div class="produce-detail-p">About: {{ CurrentArtist?.About }}</div>
         </div>
 
         <app-component-category
@@ -37,8 +37,8 @@
         ></app-component-category>
 
         <input
-          type="text"
           class="produce-details-hashtags"
+          type="text"
           [(ngModel)]="hashtagInput"
           placeholder="up to 5 #hashtags"
           (input)="onHashtagInput($event)"
@@ -48,40 +48,44 @@
     </div>
 
     <div class="produce-content">
-      <div class="produce-title">
-        <input
-          class="produce-title-text"
-          placeholder="ALBUM TITLE"
-          (keydown)="preventEnter($event)"
-          (blur)="onTitleBlur($event)"
-          [(ngModel)]="albumTitle"/>
-      </div>
+      <app-component-title
+        class="produce-title"
+        placeholder="ALBUM TITLE"
+        [minHeight]="2.5"
+        [maxHeight]="5.0"
+        [readonly]="false"
+        [(ngModel)]="albumTitle"
+      />
 
       <div class="produce-credits">
-        @for (credit of credits; track trackCreditsFN($index, credit)) {
-          <div class="produce-credit">
-            <div class="produce-credit-index-lbl">Index</div>
-            <div class="produce-credit-index">{{ credit._id }}</div>
-            <div class="produce-credit-title-lbl">Title</div>
-            <input class="produce-credit-title" [(ngModel)]="credit.title"/>
-            <div class="produce-credit-credit-lbl">Credit</div>
-            <input class="produce-credit-credit" [(ngModel)]="credit.credit"/>
-          </div>
-        }
-      </div>
-      <div class="produce-add-credit" (click)="onNewCredit()">
-        <img src="/icons/plus.svg" alt="Add" />
+        <div class="produce-credits-list">
+          @for (credit of credits; track trackCreditsFN($index, credit)) {
+            <div class="produce-credit">
+              <div class="produce-credit-index-lbl">Index</div>
+              <div class="produce-credit-index">{{ credit._id }}</div>
+              <div class="produce-credit-title-lbl">Title</div>
+              <input class="produce-credit-title" [(ngModel)]="credit.title" />
+              <div class="produce-credit-credit-lbl">Credit</div>
+              <input class="produce-credit-credit" [(ngModel)]="credit.credit" />
+            </div>
+          }
+        </div>
+        <div class="produce-add-credit" (click)="onNewCredit()">
+          <img class="produce-add-credit-img" src="/icons/plus.svg" alt="Add" />
+        </div>
       </div>
       <div class="produce-tracks">
-        @for (trackID of trackIDs; track trackTrackFN($index, trackID)) {
-          <app-component-track class="produce-track" [trackID]="trackID"></app-component-track>
-        }
+        <div class="produce-track-list">
+          @for (trackID of trackIDs; track trackTrackFN($index, trackID)) {
+            <app-component-track class="produce-track" [trackID]="trackID"></app-component-track>
+          }
+        </div>
+        <div class="produce-add-track" (click)="onNewTrack()">
+          <img class="produce-add-track-img" src="/icons/plus.svg" alt="Add" />
+        </div>
       </div>
-      <div class="produce-add-track" (click)="onNewTrack()">
-        <img src="/icons/plus.svg" alt="Add" />
-      </div>
+
+      <app-component-footer class="produce-footer"></app-component-footer>
     </div>
   </div>
-
-  <app-component-footer class="produce-footer"></app-component-footer>
 </div>

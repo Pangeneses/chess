@@ -12,9 +12,10 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
-import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
+import { TitleComponent } from '../../utilityComponents/titleComponent/title.component';
 import { CategoryComponent } from '../../utilityComponents/categoryComponent/category.component';
 import { TrackComponent } from '../trackComponent/track.component';
+import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { environment } from '../../../environments/environment';
 
@@ -33,9 +34,10 @@ import { Album, Track, CreatorCredit } from '../../../types/albumTypes/album.typ
     CommonModule,
     FormsModule,
     HeaderComponent,
-    FooterComponent,
     CategoryComponent,
     TrackComponent,
+    TitleComponent,
+    FooterComponent,
     RouterLink,
     RouterLinkActive,
   ],
@@ -276,15 +278,4 @@ export class ProduceComponent {
   /* ---------------------------------------------
      Title helpers
   --------------------------------------------- */
-  preventEnter(event: KeyboardEvent): void {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-    }
-  }
-
-  onTitleBlur(event: Event): void {
-    const el = event.target as HTMLTextAreaElement;
-    el.scrollTop = 0;
-    el.scrollLeft = 0;
-  }
 }
