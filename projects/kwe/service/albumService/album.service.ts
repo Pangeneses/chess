@@ -7,11 +7,7 @@ import { environment } from '../../environments/environment';
 
 import { Filter } from '../../types/filterTypes/filter.types';
 import { CategoryEnum, UnspecifiedEnum } from '../../types/enumTypes/enum.types';
-import {
-  Album,
-  AlbumExtended,
-  AlbumsResponse,
-} from '../../types/albumTypes/album.types';
+import { Album, AlbumExtended, AlbumsResponse } from '../../types/albumTypes/album.types';
 
 @Injectable({ providedIn: 'root' })
 export class AlbumService {
@@ -118,7 +114,7 @@ export class AlbumService {
       catchError((err) => {
         console.error('Create album error:', err);
         throw err;
-      })
+      }),
     );
   }
 
@@ -205,7 +201,7 @@ export class AlbumService {
       catchError((err) => {
         console.error('Get album by ID error:', err);
         throw err;
-      })
+      }),
     );
   }
 
@@ -221,7 +217,7 @@ export class AlbumService {
       catchError((err) => {
         console.error('Update album error:', err);
         throw err;
-      })
+      }),
     );
   }
 
@@ -237,7 +233,7 @@ export class AlbumService {
       catchError((err) => {
         console.error('Patch album error:', err);
         throw err;
-      })
+      }),
     );
   }
 
@@ -252,7 +248,7 @@ export class AlbumService {
       catchError((err) => {
         console.error('Delete album error:', err);
         throw err;
-      })
+      }),
     );
   }
 
@@ -267,7 +263,7 @@ export class AlbumService {
       catchError((err) => {
         console.error('Upload album cover error:', err);
         throw err;
-      })
+      }),
     );
   }
 
@@ -276,7 +272,7 @@ export class AlbumService {
       catchError((err) => {
         console.error('Delete album cover error:', err);
         throw err;
-      })
+      }),
     );
   }
 
@@ -301,7 +297,7 @@ export class AlbumService {
   updateAlbumInState(albumId: string, updates: Partial<AlbumExtended>): void {
     const current = this.albumsSubject.value;
     const updated = current.map((album) =>
-      album.AlbumID === albumId ? { ...album, ...updates } : album
+      album.AlbumID === albumId ? { ...album, ...updates } : album,
     );
     this.persist(updated);
     this.albumsSubject.next(updated);

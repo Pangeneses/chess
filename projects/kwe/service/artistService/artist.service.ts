@@ -11,7 +11,7 @@ import { Artist, ArtistExtended } from '../../types/artistType/artist.type';
 @Injectable({ providedIn: 'root' })
 export class ArtistService {
   readonly ARTIST_API = environment.endpoints.cerberus.baseV1 + '/artist';
-  readonly ABANNER_API = environment.endpoints.cerberus.data + '/abanner';
+  readonly ABANNER_API = environment.endpoints.cerberus.upload + '/abanner';
 
   private readonly STORAGE_KEY = 'artists_v1';
 
@@ -119,9 +119,7 @@ export class ArtistService {
   }
 
   getArtistByID(id: string): Observable<any> {
-    return this.http.get(`${this.ARTIST_API}/${id}`).pipe(
-      map((response: any) => response.Artist), 
-    );
+    return this.http.get(`${this.ARTIST_API}/${id}`).pipe(map((response: any) => response.Artist));
   }
 
   getArtistByUserID(id: string) {

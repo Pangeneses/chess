@@ -18,7 +18,7 @@ import { TrackExtended } from '../../types/albumTypes/album.types';
 @Injectable({ providedIn: 'root' })
 export class TrackService {
   readonly TRACK_API = environment.endpoints.cerberus.baseV1 + '/track';
-  readonly TRACK_DATA = environment.endpoints.cerberus.data + '/track';
+  readonly TRACK_DATA = environment.endpoints.cerberus.upload + '/track';
   readonly TRACK_REPO = environment.endpoints.cerberus.public + '/track';
 
   private readonly STORAGE_KEY = 'tracks_v1';

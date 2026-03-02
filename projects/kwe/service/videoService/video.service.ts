@@ -11,7 +11,7 @@ import { Video, VideoExtended, VideosResponse } from '../../types/videoTypes/vid
 @Injectable({ providedIn: 'root' })
 export class VideoService {
   readonly VIDEO_API = environment.endpoints.cerberus.baseV1 + '/video';
-  readonly VIDEO_DATA = environment.endpoints.cerberus.data + '/video';
+  readonly VIDEO_DATA = environment.endpoints.cerberus.upload + '/video';
 
   private readonly STORAGE_KEY = 'video_v1';
 
@@ -152,17 +152,15 @@ export class VideoService {
       params = params.set('FilterTo', endOfDay.toISOString());
     }
 
-    return this.http
-      .get<VideosResponse>(`${this.VIDEO_API}/chunk`, { params })
-      .pipe(
-        map((res) => res.Videos),
-        map((arr) => arr.map(this.normalize)),
-        tap((list) => {
-          if (list.length) this.merge(list);
-        }),
-        map((list) => list.length > 0),
-        catchError(() => of(false)),
-      );
+    return this.http.get<VideosResponse>(`${this.VIDEO_API}/chunk`, { params }).pipe(
+      map((res) => res.Videos),
+      map((arr) => arr.map(this.normalize)),
+      tap((list) => {
+        if (list.length) this.merge(list);
+      }),
+      map((list) => list.length > 0),
+      catchError(() => of(false)),
+    );
   }
 
   /* ---------- single ---------- */
@@ -180,9 +178,7 @@ export class VideoService {
   }
 
   getVideoByID(id: string): Observable<any> {
-    return this.http.get(`${this.VIDEO_API}/${id}`).pipe(
-      map((response: any) => response.Video), 
-    );
+    return this.http.get(`${this.VIDEO_API}/${id}`).pipe(map((response: any) => response.Video));
   }
 
   newVideo(video: Video): Observable<any> {
