@@ -62,6 +62,8 @@ export class AlbumComponent {
       this.loadAlbumTracks(stateAlbum.AlbumID);
       return;
     }
+    
+    console.log(this.CurrentAlbum!.AlbumUserID);
 
     this.route.queryParams.subscribe((params) => {
       const albumID = params['id'];
