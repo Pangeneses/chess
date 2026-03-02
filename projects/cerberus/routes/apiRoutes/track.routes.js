@@ -8,7 +8,7 @@ const trackController = require('../../controllers/track.controller');
 router.post('/', trackController.newTrack);
 
 // Get a paginated chunk of track
-router.get('/list', trackController.getTrackChunk);
+router.get('/list', trackController.getTrackList);
 
 // Get a single track by ID
 router.get('/:id', trackController.getTrack);

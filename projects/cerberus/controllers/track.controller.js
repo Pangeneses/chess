@@ -129,7 +129,7 @@ const getTrack = async (req, res) => {
 /* =========================================================
    GET TRACK BATCH (CHUNK)
    ========================================================= */
-const getTrackChunk = async (req, res) => {
+const getTrackList = async (req, res) => {
   try {
     let { TrackIDs } = req.query;
 
@@ -303,7 +303,7 @@ const deleteTrackFile = async (req, res) => {
 module.exports = {
   newTrack,
   getTrack,
-  getTrackChunk,
+  getTrackList,
   putTrack,
   patchTrack,
   deleteTrack,

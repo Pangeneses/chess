@@ -5,12 +5,12 @@ const router = express.Router();
 const path = require('path');
 
 const { upload } = require('../../middleware/multer.middleware');
-const albumController = require('../../controllers/album.controller');
+const trackController = require('../../controllers/track.controller');
 
 router.post(
   '/',
   upload.single('file'),
-  albumController.uploadTrack
+  trackController.uploadTrack
 );
 
 router.delete(
@@ -19,7 +19,7 @@ router.delete(
     req.params.filename = path.basename(req.params.filename);
     next();
   },
-  albumController.deleteTrack
+  trackController.deleteTrack
 );
 
 module.exports = router;
