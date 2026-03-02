@@ -270,7 +270,7 @@ const uploadTrackFile = (req, res) => {
    DELETE TRACK FILE
    ========================================================= */
 const deleteTrackFile = async (req, res) => {
-  const filename = req.params.filename;
+  const filename = req.params.filename.toString();
 
   if (!TRACK_FILE_REGEX.test(filename)) {
     return res.status(400).json({ error: 'Invalid filename format' });

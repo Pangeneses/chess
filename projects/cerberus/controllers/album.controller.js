@@ -340,8 +340,7 @@ const uploadCover = async (req, res) => {
    ========================================================= */
 async function deleteCover(req, res) {
   try {
-    console.log(req.params);
-    const filename = req.params.filename;
+    const filename = req.params.filename.toString();
     const filePath = path.join(COVER_DIR, filename);
 
     await fs.unlink(filePath);
