@@ -3,7 +3,6 @@ const path = require('path');
 const fs = require('fs/promises');
 
 const getUserModel = require('../models/user.model');
-const getAlbumModel = require('../models/album.model');
 const getTrackModel = require('../models/track.model');
 
 const sanitizers = require('../services/sanitizer.service');
@@ -49,15 +48,6 @@ const newTrack = async (req, res) => {
       return res.status(400).json({ error: 'Invalid track filename format.' });
     }
 
-    /* ---------- ensure album exists ---------- */
-
-    const AlbumModel = getAlbumModel(req.dbName);
-    const album = await AlbumModel.findById(TrackAlbumID);
-
-    if (!album) {
-      return res.status(404).json({ error: 'Album not found.' });
-    }
-
     /* ---------- create track ---------- */
 
     const TrackModel = getTrackModel(req.dbName);
@@ -71,11 +61,6 @@ const newTrack = async (req, res) => {
       TrackDate: TrackDate || Date.now(),
       TrackVisibility: true,
     }).save();
-
-    /* ---------- append to album ---------- */
-
-    album.AlbumTracks.push(track._id);
-    await album.save();
 
     return res.status(201).json({
       message: 'Track created',

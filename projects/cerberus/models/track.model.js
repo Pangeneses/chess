@@ -86,7 +86,4 @@ const getTrackModel = (dbName) => {
   return connection.model('TrackModel', TrackSchema);
 };
 
-module.exports = {
-  getTrackModel,
-  TrackSchema,
-};
+module.exports = getTrackModel;
