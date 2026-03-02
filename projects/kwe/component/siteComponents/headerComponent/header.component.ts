@@ -72,6 +72,7 @@ export class HeaderComponent implements OnInit {
   }
 
   onPassport(): void {
+    if(this.usersName !== 'guestuser')
     this.isPassport = true;
   }
 
