@@ -6,8 +6,6 @@ const fs = require('fs/promises');
 const getUserModel = require('../models/user.model');
 const getAlbumModel = require('../models/album.model');
 
-const getConnection = require('../db').getConnection;
-
 const sanitizers = require('../services/sanitizer.service');
 
 /* ========================================================= 
@@ -309,7 +307,7 @@ const deleteAlbum = async (req, res) => {
 /* =========================================================
    UPLOAD IMAGE
    ========================================================= */
-const COVER_DIR = '/srv/cerberus/public/cover';
+const COVER_DIR = '/srv/cerberus/api/public/cover';
 
 const uploadCover = async (req, res) => {
   if (!req.file) {

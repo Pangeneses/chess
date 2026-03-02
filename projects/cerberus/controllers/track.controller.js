@@ -10,7 +10,7 @@ const sanitizers = require('../services/sanitizer.service');
 const TRACK_FILE_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|mkv)$/i;
 
-const PUBLIC_TRACK_DIR = '/srv/cerberus/public/track';
+const TRACK_DIR = '/srv/cerberus/api/public/track';
 
 /* =========================================================
    CREATE NEW TRACK
@@ -276,7 +276,7 @@ const deleteTrackFile = async (req, res) => {
     return res.status(400).json({ error: 'Invalid filename format' });
   }
 
-  const filePath = path.join(PUBLIC_TRACK_DIR, filename);
+  const filePath = path.join(TRACK_DIR, filename);
 
   try {
     await fs.unlink(filePath);
