@@ -24,6 +24,8 @@ const newAlbum = async (req, res) => {
     const { AlbumUserID, AlbumTitle, AlbumCredits, AlbumCover, AlbumCategory, AlbumHashtags } =
       req.body;
 
+      console.log(AlbumUserID, AlbumTitle, AlbumCredits, AlbumCover, AlbumCategory, AlbumHashtags);
+
     if (!AlbumUserID || !mongoose.Types.ObjectId.isValid(AlbumUserID)) {
       return res.status(400).json({ error: 'Valid AlbumUserID is required.' });
     }
