@@ -21,18 +21,9 @@ const newTrack = async (req, res) => {
       TrackUserID,
       TrackAlbumID,
       TrackTitle,
-      TrackInfo,
       TrackFilename,
       TrackDate,
     } = req.body;
-
-    console.log(
-      TrackUserID,
-      TrackAlbumID,
-      TrackTitle,
-      TrackInfo,
-      TrackFilename,
-      TrackDate);
 
     /* ---------- validation ---------- */
 
@@ -48,10 +39,6 @@ const newTrack = async (req, res) => {
       return res.status(400).json({ error: 'TrackTitle is required.' });
     }
 
-    if (!Array.isArray(TrackInfo) || TrackInfo.some((i) => typeof i !== 'string')) {
-      return res.status(400).json({ error: 'TrackInfo must be an array of strings.' });
-    }
-
     if (!TrackFilename || !TRACK_FILE_REGEX.test(TrackFilename)) {
       return res.status(400).json({ error: 'Invalid track filename format.' });
     }
@@ -64,7 +51,6 @@ const newTrack = async (req, res) => {
       TrackUserID,
       TrackAlbumID,
       TrackTitle,
-      TrackInfo,
       TrackFilename,
       TrackDate: TrackDate || Date.now(),
       TrackVisibility: true,
@@ -176,12 +162,6 @@ const updateTrackInternal = async (req, res) => {
 
   try {
     const updates = { ...req.body };
-
-    if (updates.TrackInfo) {
-      if (!Array.isArray(updates.TrackInfo) || updates.TrackInfo.some((i) => typeof i !== 'string')) {
-        return res.status(400).json({ error: 'TrackInfo must be an array of strings.' });
-      }
-    }
 
     if (updates.TrackFilename) {
       if (!TRACK_FILE_REGEX.test(updates.TrackFilename)) {
