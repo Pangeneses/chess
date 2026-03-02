@@ -87,7 +87,7 @@ const newAlbum = async (req, res) => {
     return res.status(201).json({
       message: 'Album created',
       Album: {
-        ...album[0].toObject(),
+        ...album.toObject(),
         AlbumID: album._id.toString(),
         AlbumUsername: user.Username,
       },
