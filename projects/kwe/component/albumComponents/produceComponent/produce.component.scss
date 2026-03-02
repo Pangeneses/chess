@@ -186,6 +186,7 @@
 .produce-credit-title-lbl,
 .produce-credit-credit-lbl {
   flex: 0 0 7rem;
+  font-size: 1.0em;
   display: flex;
   padding-left: 0.2rem;
   align-items: center;
@@ -194,6 +195,7 @@
 
 .produce-credit-index {
   flex: 0 0 1.5rem;
+  font-size: 1.0em;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -203,6 +205,8 @@
 .produce-credit-title,
 .produce-credit-credit {
   flex: 1;
+  min-width: 0;
+  font-size: 1.0em;
   display: flex;
   padding-left: 0.2rem;
   align-items: center;
