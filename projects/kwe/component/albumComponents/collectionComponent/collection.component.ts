@@ -8,6 +8,7 @@ import { FooterComponent } from '../../siteComponents/footerComponent/footer.com
 
 import { PlatformService } from '../../../service/platformService/platform.service';
 import { AlbumService } from '../../../service/albumService/album.service';
+import { TrackService } from '../../../service/trackService/track.service';
 
 import { environment } from '../../../environments/environment';
 
@@ -37,6 +38,7 @@ export class CollectionComponent {
   CurrentUser!: UserExtended;
 
   albumChunk: AlbumExtended[] = [];
+  albumTracksMap = new Map<string, TrackExtended[]>();
 
   isLoading = false;
   hasMoreDown = true;
@@ -51,12 +53,15 @@ export class CollectionComponent {
     private platformService: PlatformService,
     private artistService: ArtistService,
     private albumService: AlbumService,
+    private trackService: TrackService,
     private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
     this.albumService.albums$.subscribe((list) => {
-      console.log(list);
+      console.log('Albums updated:', list.length);
       this.albumChunk = list;
+      // Load tracks for newly fetched albums
+      this.loadTracksForAlbums(list);
     });
   }
 
@@ -78,6 +83,33 @@ export class CollectionComponent {
       error: (err) => console.error('Failed to load artist:', err),
     });
     this.cdr.detectChanges();
+  }
+
+  /* ---------------------------------------------
+     Load Tracks for Albums
+  --------------------------------------------- */
+  private loadTracksForAlbums(albums: AlbumExtended[]): void {
+    albums.forEach(album => {
+      // Skip if already loaded
+      if (this.albumTracksMap.has(album.AlbumID)) {
+        return;
+      }
+
+      this.trackService.getTracksByAlbumID(album.AlbumID).subscribe({
+        next: (tracks) => {
+          this.albumTracksMap.set(album.AlbumID, tracks.sort((a, b) => a.TrackNumber - b.TrackNumber));
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          console.error(`Failed to load tracks for album ${album.AlbumID}:`, err);
+          this.albumTracksMap.set(album.AlbumID, []);
+        }
+      });
+    });
+  }
+
+  getAlbumTracks(albumID: string): TrackExtended[] {
+    return this.albumTracksMap.get(albumID) || [];
   }
 
   /* ---------------------------------------------
@@ -111,6 +143,7 @@ export class CollectionComponent {
   --------------------------------------------- */
   onFiltersChanged(filters: Filter): void {
     this.albumService.clearAlbums();
+    this.albumTracksMap.clear();
     this.filtered = filters;
 
     this.albumChunk = [];

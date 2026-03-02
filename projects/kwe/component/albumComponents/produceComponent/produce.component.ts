@@ -277,7 +277,7 @@ export class ProduceComponent {
       console.log('Step 3: Upload tracks');
       for (let i = 0; i < trackComps.length; i++) {
         const comp = trackComps[i];
-        
+
         console.log(`Uploading track ${i + 1}/${trackComps.length}...`);
         this.uploadProgress = Math.round(((i + 1) / trackComps.length) * 100);
 
@@ -301,7 +301,6 @@ export class ProduceComponent {
 
       alert('Album uploaded successfully!');
       this.router.navigate(['/repository']);
-
     } catch (err) {
       console.error('❌ Album submission failed:', err);
       console.log('🔄 Starting rollback...');
@@ -309,10 +308,10 @@ export class ProduceComponent {
       // Rollback: Delete uploaded tracks
       if (uploadedTracks.length > 0) {
         console.log(`Rolling back ${uploadedTracks.length} tracks...`);
-        
+
         for (const track of uploadedTracks) {
           try {
-            const comp = trackComps.find(c => c.trackID === track.TrackID);
+            const comp = trackComps.find((c) => c.trackID === track.TrackID);
             if (comp) {
               await comp.deleteTrack();
               console.log(`✅ Rolled back track: ${track.TrackID}`);
@@ -345,10 +344,14 @@ export class ProduceComponent {
 
       console.log('🔄 Rollback complete');
       alert('Album upload failed. All changes have been rolled back.');
-      
     } finally {
       this.isUploading = false;
       this.uploadProgress = 0;
     }
+  }
+
+  onTrackUploaded(track: TrackExtended): void {
+    console.log('Track uploaded:', track);
+    // Optional: store track references if needed
   }
 }

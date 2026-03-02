@@ -13,28 +13,28 @@
     <div class="track-tag">
       <div class="track-media-container-lbl">Container</div>
       <div class="track-media-container" [class.invalid]="!isValidContainer">
-        {{ track.TrackContainer.container }}
+        {{ track.TrackContainer?.container }}
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-duration-lbl">Duration</div>
       <div class="track-duration">
-        {{ track.TrackContainer.duration }}
+        {{ track.TrackContainer?.duration }}
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-resolution-lbl">Resolution</div>
       <div class="track-resolution" [class.invalid]="!isValidWidth || !isValidHeight">
-        {{ track.TrackContainer.video.width }} × {{ track.TrackContainer.video.height }}
+        {{ track.TrackContainer?.video?.width }} × {{ track.TrackContainer?.video?.height }}
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-fps-lbl">FPS</div>
       <div class="track-fps" [class.invalid]="!isValidFPS">
-        {{ track.TrackContainer.video.fps }}
+        {{ track.TrackContainer?.video?.fps }}
       </div>
     </div>
   </div>
@@ -43,42 +43,42 @@
     <div class="track-tag">
       <div class="track-vcodec-lbl">Video Codec</div>
       <div class="track-vcodec" [class.invalid]="!isValidVCodec">
-        {{ track.TrackContainer.video.vcodec }}
+        {{ track.TrackContainer?.video?.vcodec }}
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-bitrate-lbl">Bitrate</div>
       <div class="track-bitrate" [class.invalid]="!isValidBitrate">
-        {{ track.TrackContainer.video.bitrate }}
+        {{ track.TrackContainer?.video?.bitrate }}
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-acodec-lbl">Audio Codec</div>
       <div class="track-acodec">
-        {{ track.TrackContainer.audio.acodec }}
+        {{ track.TrackContainer?.audio?.acodec }}
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-samplerate-lbl">Sample Rate</div>
       <div class="track-samplerate" [class.invalid]="!isValidSamplerate">
-        {{ track.TrackContainer.audio.samplerate }}
+        {{ track.TrackContainer?.audio?.samplerate }}
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-bitdepth-lbl">Bit Depth</div>
       <div class="track-bitdepth" [class.invalid]="!isValidBitDepth">
-        {{ track.TrackContainer.audio.bitDepth }}
+        {{ track.TrackContainer?.audio?.bitDepth }}
       </div>
     </div>
 
     <div class="track-tag">
       <div class="track-channels-lbl">Channels</div>
       <div class="track-channels" [class.invalid]="!isValidAChannels">
-        {{ track.TrackContainer.audio.channels }}
+        {{ track.TrackContainer?.audio?.channels }}
       </div>
     </div>
   </div>

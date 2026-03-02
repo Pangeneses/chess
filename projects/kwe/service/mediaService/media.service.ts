@@ -7,7 +7,7 @@ import {
   SampleRate,
   BitDepth,
   ContainerEnum,
-  MediaMetadata,
+  MultiMediaMetadata,
 } from '../../types/mediaTypes/media.types';
 
 import MediaInfo from 'mediainfo.js';
@@ -23,7 +23,7 @@ interface MediaInfoFactoryOptions<TFormat extends FormatType> {
 
 @Injectable({ providedIn: 'root' })
 export class MediaService {
-  trackMetadata: MediaMetadata = {
+  trackMetadata: MultiMediaMetadata = {
     video: {
       vcodec: VideoCodecEnum.Unspecified,
       bitrate: BitRate.Unspecified,
@@ -45,7 +45,7 @@ export class MediaService {
   ) {
   }
 
-  public async probeMediaMetadata(file: File): Promise<MediaMetadata> {
+  public async probeMediaMetadata(file: File): Promise<MultiMediaMetadata> {
     const options: MediaInfoFactoryOptions<'object'> = {
       format: 'object',
       locateFile: (path: string, prefix: string) => {
@@ -70,8 +70,6 @@ export class MediaService {
       const video: any = tracks.find((t) => t['@type'] === 'Video') || {};
       const audio: any = tracks.find((t) => t['@type'] === 'Audio') || {};
 
-      //console.log(general, video, audio);
-
       return {
         video: {
           vcodec: this.mapVideoCodec(video?.Format),
@@ -82,10 +80,8 @@ export class MediaService {
         },
         audio: {
           acodec: this.mapAudioCodec(audio?.Format),
-          samplerate: this.mapSampleRate(
-            audio?.SamplingRate ? audio.SamplingRate.toString() : undefined,
-          ),
-          bitDepth: this.mapBitDepth(audio?.BitDepth ? audio.BitDepth.toString() : undefined),
+          samplerate: audio?.SamplingRate ? audio.SamplingRate : undefined,
+          bitDepth: audio?.BitDepth ? audio.BitDepth : undefined,
           channels: audio?.Channels ? parseInt(audio.Channels.toString(), 10) : 0,
         },
         duration: this.formatDuration(parseFloat(general.Duration.toString())),
@@ -159,20 +155,6 @@ export class MediaService {
     if (kbps < 100000) return BitRate.V100M;
 
     return BitRate.Lossless;
-  }
-
-  private mapSampleRate(sr?: string): SampleRate {
-    if (!sr) return SampleRate.Unspecified;
-
-    const value = parseInt(sr, 10);
-    return (SampleRate[value] as SampleRate) ?? SampleRate.Unspecified;
-  }
-
-  private mapBitDepth(depth?: string): BitDepth {
-    if (!depth) return BitDepth.Unspecified;
-
-    const value = parseInt(depth, 10);
-    return (BitDepth[value] as BitDepth) ?? BitDepth.Unspecified;
   }
 
   private detectContainer(filename: string): ContainerEnum {

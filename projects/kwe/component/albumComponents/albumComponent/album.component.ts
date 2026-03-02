@@ -8,6 +8,7 @@ import { FooterComponent } from '../../siteComponents/footerComponent/footer.com
 import { PlatformService } from '../../../service/platformService/platform.service';
 import { ArtistService } from '../../../service/artistService/artist.service';
 import { AlbumService } from '../../../service/albumService/album.service';
+import { TrackService } from '../../../service/trackService/track.service';
 
 import { environment } from '../../../environments/environment';
 
@@ -28,6 +29,7 @@ export class AlbumComponent {
   CurrentUser: UserExtended | null = null;
   CurrentArtist: ArtistExtended | null = null;
   CurrentAlbum: AlbumExtended | null = null;
+  albumTracks: TrackExtended[] = [];
 
   platform: string = '';
 
@@ -42,6 +44,7 @@ export class AlbumComponent {
     private platformService: PlatformService,
     private artistService: ArtistService,
     private albumService: AlbumService,
+    private trackService: TrackService,
     private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
@@ -66,7 +69,7 @@ export class AlbumComponent {
     if (stateAlbum) {
       this.CurrentAlbum = stateAlbum;
       this.loading = false;
-      this.initializeFirstTrack();
+      this.loadAlbumTracks(stateAlbum.AlbumID);
       return;
     }
 
@@ -83,7 +86,7 @@ export class AlbumComponent {
     this.cdr.detectChanges();
   }
 
-  loadAlbum(albumID: string) {
+  loadAlbum(albumID: string): void {
     this.loading = true;
 
     this.albumService.getAlbumByID(albumID).subscribe({
@@ -97,7 +100,10 @@ export class AlbumComponent {
         this.CurrentAlbum = albumData;
         this.loading = false;
 
-        console.log(this.CurrentAlbum);
+        console.log('Album loaded:', this.CurrentAlbum);
+
+        // Load tracks for this album
+        this.loadAlbumTracks(albumData.AlbumID);
 
         this.cdr.detectChanges();
       },
@@ -109,16 +115,33 @@ export class AlbumComponent {
     });
   }
 
-  initializeFirstTrack() {
-    if (!this.CurrentAlbum?.AlbumTracks) return;
+  loadAlbumTracks(albumID: string): void {
+    this.trackService.getTracksByAlbumID(albumID).subscribe({
+      next: (tracks) => {
+        this.albumTracks = tracks.sort((a, b) => a.TrackNumber - b.TrackNumber);
+        console.log('Tracks loaded:', this.albumTracks.length);
+        
+        // Initialize first track after tracks are loaded
+        this.initializeFirstTrack();
+        
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading tracks:', err);
+      },
+    });
+  }
 
-    const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === 0);
+  initializeFirstTrack(): void {
+    if (!this.albumTracks || this.albumTracks.length === 0) return;
+
+    const track = this.albumTracks.find((t) => t.TrackNumber === 0) || this.albumTracks[0];
     if (track) {
       this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
     }
   }
 
-  async newLink() {
+  async newLink(): Promise<void> {
     if (!this.CurrentAlbum) return;
 
     const baseUrl = window.location.origin;
@@ -142,9 +165,9 @@ export class AlbumComponent {
   playing = 0;
 
   onPlay(TrackNumber: number): void {
-    if (!this.CurrentAlbum?.AlbumTracks) return;
+    if (!this.albumTracks || this.albumTracks.length === 0) return;
 
-    const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === TrackNumber);
+    const track = this.albumTracks.find((t: TrackExtended) => t.TrackNumber === TrackNumber);
     if (track) {
       this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
       this.playing = track.TrackNumber;
@@ -157,12 +180,12 @@ export class AlbumComponent {
     }
   }
 
-  onVideoEnded() {
-    if (!this.CurrentAlbum?.AlbumTracks) return;
+  onVideoEnded(): void {
+    if (!this.albumTracks || this.albumTracks.length === 0) return;
 
-    if (this.playing + 1 < this.CurrentAlbum.AlbumTracks.length) {
+    if (this.playing + 1 < this.albumTracks.length) {
       this.playing = this.playing + 1;
-      const track = this.CurrentAlbum.AlbumTracks.find((a) => a.TrackNumber === this.playing);
+      const track = this.albumTracks.find((t: TrackExtended) => t.TrackNumber === this.playing);
       if (!track) {
         alert('Playback failure!');
         return;
