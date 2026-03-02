@@ -65,17 +65,13 @@ export class AlbumComponent {
     this.route.queryParams.subscribe((params) => {
       const albumID = params['id'];
 
-      console.log(albumID);
-
       if (albumID) {
         this.loadAlbum(albumID);
       } else {
-        this.error = 'No Album ID provided.';
-        this.loading = false;
-        if (this.CurrentUser?.Username !== 'guestuser') {
-          //this.router.navigate(['/collection']);
-        } else {
-          //this.router.navigate(['/']);
+        if (user.Username === 'guestuser') {
+          this.error = 'No Album ID provided.';
+          this.loading = false;
+          this.router.navigate(['/collection']);
         }
       }
     });
