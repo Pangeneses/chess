@@ -1,5 +1,6 @@
 <div class="produce-container">
-  <app-component-header class="produce-header"></app-component-header>
+  <app-component-header class="produce-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
 
   <div class="produce-card">
     <div class="produce-confirm">
