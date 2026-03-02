@@ -8,7 +8,7 @@ const getTrackModel = require('../models/track.model');
 const sanitizers = require('../services/sanitizer.service');
 
 const TRACK_FILE_REGEX =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp3|wav|flac|ogg|m4a)$/i;
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mp4|mkv)$/i;
 
 const PUBLIC_TRACK_DIR = path.join(__dirname, '../public/track');
 

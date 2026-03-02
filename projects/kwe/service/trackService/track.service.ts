@@ -113,19 +113,10 @@ export class TrackService {
   /* -------------------------------------------------------
      Single Track CRUD
   ------------------------------------------------------- */
-  createTrack(track: FormData): Observable<TrackExtended> {
-    return this.http.post<any>(`${this.TRACK_API}`, track).pipe(
-      map((response) => {
-        const trackData = response.Track || (response.Tracks && response.Tracks[0]);
-        return this.normalizeTrack(trackData);
-      }),
-      tap((track) => {
-        this.merge([track]);
-      }),
-      catchError((err) => {
-        console.error('Create track error:', err);
-        throw err;
-      }),
+  createTrack(formData: FormData): Observable<TrackExtended> {
+    return this.http.post<any>(`${this.TRACK_API}`, formData).pipe(
+      map((res) => this.normalizeTrack(res.Track)),
+      tap((track) => this.merge([track])),
     );
   }
 
@@ -238,19 +229,7 @@ export class TrackService {
      File Upload/Delete
   ------------------------------------------------------- */
   uploadTrackFile(formData: FormData): Observable<any> {
-    return this.http.post(`${this.TRACK_API}`, formData).pipe(
-      tap((response: any) => {
-        const trackData = response.Track || (response.Tracks && response.Tracks[0]);
-        if (trackData) {
-          const normalized = this.normalizeTrack(trackData);
-          this.merge([normalized]);
-        }
-      }),
-      catchError((err) => {
-        console.error('Upload track file error:', err);
-        throw err;
-      }),
-    );
+    return this.http.post(`${this.TRACK_API}/file`, formData);
   }
 
   deleteTrackFile(filename: string): Observable<void> {

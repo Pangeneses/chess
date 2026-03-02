@@ -46,7 +46,7 @@ export class TrackComponent implements OnInit {
   @Input() trackNumber!: number;
   @Input() albumID!: string;
   @Input() userID!: string;
-  
+
   @Output() trackUploaded = new EventEmitter<TrackExtended>();
   @Output() trackValidated = new EventEmitter<boolean>();
   @Output() uploadProgress = new EventEmitter<number>();
@@ -83,7 +83,7 @@ export class TrackComponent implements OnInit {
   };
 
   trackID: string = '';
-  
+
   isUploading = false;
   isUploaded = false;
   uploadError: string | null = null;
@@ -253,83 +253,55 @@ export class TrackComponent implements OnInit {
     console.log(`\n========== uploadTrack() START (Track #${this.track.TrackNumber}) ==========`);
 
     if (this.isUploaded && this.trackID) {
-      console.log(`✔ Track #${this.track.TrackNumber} already uploaded (ID: ${this.trackID})`);
       return this.track as TrackExtended;
     }
 
     try {
-      if (!this.trackFile) {
-        throw new Error(`Track ${this.track.TrackNumber} missing file`);
-      }
-
-      if (!this.albumID) {
-        throw new Error(`Track ${this.track.TrackNumber} missing AlbumID`);
-      }
-
-      if (!this.userID) {
-        throw new Error(`Track ${this.track.TrackNumber} missing UserID`);
-      }
+      if (!this.trackFile) throw new Error(`Track ${this.track.TrackNumber} missing file`);
+      if (!this.albumID) throw new Error(`Track ${this.track.TrackNumber} missing AlbumID`);
+      if (!this.userID) throw new Error(`Track ${this.track.TrackNumber} missing UserID`);
 
       this.isUploading = true;
-      this.uploadError = null;
       this.uploadProgress.emit(0);
 
-      console.log(`Track #${this.track.TrackNumber} file:`, {
-        name: this.trackFile.name,
-        size: this.trackFile.size,
-        type: this.trackFile.type,
-        albumID: this.albumID,
-        userID: this.userID,
-      });
+      //
+      // STEP 1 — Upload file only
+      //
+      const fileForm = new FormData();
+      fileForm.append('file', this.trackFile);
 
-      const formData = new FormData();
-      formData.append('file', this.trackFile);
-      formData.append('TrackNumber', this.track.TrackNumber!.toString());
-      formData.append('TrackAlbumID', this.albumID);
-      formData.append('TrackUserID', this.userID);
-      formData.append('TrackTitle', this.track.TrackTitle || '');
-      formData.append('TrackContainer', JSON.stringify(this.track.TrackContainer));
-      formData.append('TrackDate', this.track.TrackDate || new Date().toISOString());
+      const fileRes = await firstValueFrom(this.trackService.uploadTrackFile(fileForm));
+      const filename = fileRes.filename;
 
-      console.log(`Uploading Track #${this.track.TrackNumber}…`);
+      //
+      // STEP 2 — Create track metadata
+      //
+      const metaForm = new FormData();
+      metaForm.append('TrackUserID', this.userID);
+      metaForm.append('TrackAlbumID', this.albumID);
+      metaForm.append('TrackTitle', this.track.TrackTitle || '');
+      metaForm.append('TrackNumber', this.track.TrackNumber!.toString());
+      metaForm.append('TrackFilename', filename);
+      metaForm.append('TrackContainer', JSON.stringify(this.track.TrackContainer));
+      metaForm.append('TrackDate', this.track.TrackDate || new Date().toISOString());
 
-      const start = performance.now();
-      const response = await firstValueFrom(this.trackService.uploadTrackFile(formData));
-      const duration = performance.now() - start;
+      const trackRes = await firstValueFrom(this.trackService.createTrack(metaForm));
 
-      console.log(
-        `✔ Upload response for Track #${this.track.TrackNumber} in ${duration.toFixed(0)}ms`,
-        response,
-      );
-
-      // Handle response format: { Track: {...} } or { Tracks: [{...}] }
-      const trackData = response.Track || (response.Tracks && response.Tracks[0]);
-
-      if (!trackData || !trackData.TrackID) {
-        throw new Error(`Invalid upload response for Track ${this.track.TrackNumber}`);
-      }
-
-      this.trackID = trackData.TrackID;
-      this.track.TrackID = trackData.TrackID;
-      this.track.TrackFilename = trackData.TrackFilename;
+      //
+      // STEP 3 — Save result
+      //
+      this.trackID = trackRes.TrackID;
+      this.track.TrackID = trackRes.TrackID;
+      this.track.TrackFilename = trackRes.TrackFilename;
       this.isUploaded = true;
-      this.isUploading = false;
-
-      console.log(`✔ Track #${this.track.TrackNumber} uploaded successfully:`, {
-        trackID: this.trackID,
-        filename: this.track.TrackFilename,
-      });
 
       this.uploadProgress.emit(100);
-      this.trackUploaded.emit(trackData as TrackExtended);
+      this.trackUploaded.emit(trackRes);
 
-      console.log(`========== uploadTrack() END (Track #${this.track.TrackNumber}) ==========\n`);
-      
-      return trackData as TrackExtended;
+      return trackRes;
     } catch (err) {
       this.isUploading = false;
       this.uploadError = err instanceof Error ? err.message : 'Upload failed';
-      console.error(`❌ uploadTrack() ERROR (Track #${this.track.TrackNumber})`, err);
       throw err;
     }
   }

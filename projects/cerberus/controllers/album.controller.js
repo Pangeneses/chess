@@ -14,12 +14,6 @@ const sanitizers = require('../services/sanitizer.service');
    CREATE NEW ALBUM (WITH ROLLBACK) 
    ========================================================= */
 const newAlbum = async (req, res) => {
-  const hord = getConnection('hord');
-  const session = await hord.startSession();
-  session.startTransaction();
-
-  let uploadedCoverFile = null;
-
   try {
     const { AlbumUserID, AlbumTitle, AlbumCredits, AlbumCover, AlbumCategory, AlbumHashtags } =
       req.body;
@@ -46,43 +40,27 @@ const newAlbum = async (req, res) => {
 
     sanitizers.validateHashtags(AlbumHashtags || []);
 
-    /* =========================================================
-       COVER FILE
-       ========================================================= */
     if (!AlbumCover) {
-      throw new Error('AlbumCover filename missing');
+      return res.status(400).json({ error: 'AlbumCover is required.' });
     }
-
-    uploadedCoverFile = AlbumCover;
 
     /* =========================================================
        CREATE ALBUM DOCUMENT
        ========================================================= */
     const AlbumModel = getAlbumModel(req.dbName);
 
-    const [album] = await AlbumModel.create(
-      [
-        {
-          AlbumUserID,
-          AlbumCover,
-          AlbumTitle,
-          AlbumCredits,
-          AlbumCategory: {
-            category: AlbumCategory.category.replace(/[\s_]/g, ''),
-            subcategory: AlbumCategory.subcategory.replace(/[\s_]/g, ''),
-          },
-          AlbumHashtags,
-          AlbumVisibility: true,
-        },
-      ],
-      { session },
-    );
-
-    /* =========================================================
-       COMMIT
-    ========================================================= */
-    await session.commitTransaction();
-    session.endSession();
+    const album = await AlbumModel.create({
+      AlbumUserID,
+      AlbumCover,
+      AlbumTitle,
+      AlbumCredits,
+      AlbumCategory: {
+        category: AlbumCategory.category.replace(/[\s_]/g, ''),
+        subcategory: AlbumCategory.subcategory.replace(/[\s_]/g, ''),
+      },
+      AlbumHashtags,
+      AlbumVisibility: true,
+    });
 
     return res.status(201).json({
       message: 'Album created',
@@ -94,13 +72,6 @@ const newAlbum = async (req, res) => {
     });
   } catch (err) {
     console.error('\n❌ Create album failed:', err);
-
-    console.log('[ROLLBACK] Aborting transaction…');
-    await session.abortTransaction();
-    session.endSession();
-
-    console.log('[ROLLBACK] Completed.');
-    return res.status(500).json({ error: 'Album creation failed. Rolled back media files.' });
   }
 };
 
