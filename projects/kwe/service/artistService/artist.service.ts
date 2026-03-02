@@ -11,7 +11,7 @@ import { Artist, ArtistExtended } from '../../types/artistType/artist.type';
 @Injectable({ providedIn: 'root' })
 export class ArtistService {
   readonly ARTIST_API = environment.endpoints.cerberus.baseV1 + '/artist';
-  readonly ABANNER_API = environment.endpoints.cerberus.upload + '/abanner';
+  readonly ABANNER_API = environment.endpoints.cerberus.data + '/abanner';
 
   private readonly STORAGE_KEY = 'artists_v1';
 

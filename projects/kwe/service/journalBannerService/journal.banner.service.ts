@@ -8,7 +8,7 @@ import { environment } from '../../environments/environment';
   providedIn: 'root',
 })
 export class JournalBannerService {
-  readonly BANNER_REPO = environment.endpoints.cerberus.upload + '/jbanner';
+  readonly BANNER_REPO = environment.endpoints.cerberus.data + '/jbanner';
 
   constructor(private http: HttpClient) {}
 

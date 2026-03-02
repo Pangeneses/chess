@@ -11,7 +11,7 @@ import { Video, VideoExtended, VideosResponse } from '../../types/videoTypes/vid
 @Injectable({ providedIn: 'root' })
 export class VideoService {
   readonly VIDEO_API = environment.endpoints.cerberus.baseV1 + '/video';
-  readonly VIDEO_DATA = environment.endpoints.cerberus.upload + '/video';
+  readonly VIDEO_DATA = environment.endpoints.cerberus.data + '/video';
 
   private readonly STORAGE_KEY = 'video_v1';
 

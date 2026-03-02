@@ -12,7 +12,7 @@ import { environment } from '../../../environments/environment';
   styleUrl: './contact.component.scss',
 })
 export class ContactComponent {
-  ADMIN_API = environment.endpoints.cerberus.upload + '/admin';
+  ADMIN_API = environment.endpoints.cerberus.data + '/admin';
   AVATAR_REPO = environment.endpoints.auth.public;
 
   constructor(private http: HttpClient) {}
