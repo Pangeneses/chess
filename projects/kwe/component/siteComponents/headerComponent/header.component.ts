@@ -61,7 +61,6 @@ export class HeaderComponent implements OnInit {
             sessionStorage.setItem('isSharedLink', 'false');
           },
         });
-        return;
       }
 
       if (this.CurrentUser) {
