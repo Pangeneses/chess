@@ -60,10 +60,7 @@ export class AlbumComponent {
       this.CurrentAlbum = stateAlbum;
       this.loading = false;
       this.loadAlbumTracks(stateAlbum.AlbumID);
-      return;
     }
-    
-    console.log(this.CurrentAlbum!.AlbumUserID);
 
     this.route.queryParams.subscribe((params) => {
       const albumID = params['id'];
@@ -80,8 +77,6 @@ export class AlbumComponent {
         }
       }
     });
-
-    console.log(this.CurrentAlbum!.AlbumUserID);
 
     this.artistService.getArtistByUserID(this.CurrentAlbum!.AlbumUserID).subscribe({
       next: (artist) => {
