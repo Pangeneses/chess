@@ -154,21 +154,15 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background-color: whitesmoke;
-}
-
-.calendar-simple-presets {
-  flex: 0 0 22rem;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
   padding: 1rem;
+  background-color: whitesmoke;
 }
 
 .calendar-preset-option {
   flex: 0 0 2.5rem;
   display: flex;
   flex-direction: row;
+  align-items: center;
   gap: 0.5rem;
 }
 
@@ -185,33 +179,27 @@
   justify-content: center;
 }
 
-.calendar-selected-range-dates {
-  flex: 1 1 2rem;
-  min-height: 0;
-  min-width: 0;
+.calendar-selected-range-lbl {
+  flex: 0 0 2.5rem;
   display: flex;
   flex-direction: row;
-  gap: 0.25rem;
+  align-items: center;
 }
 
-.calendar-selected-lbl {
-  flex: 0 0 2rem;
-  min-width: 0;
-  min-height: 0;
+.calendar-selected-range-dates {
+  flex: 0 0 2.5rem;
   display: flex;
-  flex-direction: column;
-  align-items: start;
-  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .calendar-selected-txt {
   flex: 0 1 auto;
   min-width: 0;
-  max-height: 2rem;
   display: flex;
-  flex-direction: column;
-  align-items: start;
-  justify-content: center;
+  flex-direction: row;
+  align-items: center;
 }
 
 .calendar-selected-ico-img {
