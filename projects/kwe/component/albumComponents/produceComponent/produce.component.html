@@ -97,52 +97,56 @@
   </div>
 
   @if (isUploading) {
-    <div class="produce-upload">
-      @if (isUploadingCover) {
-        <div class="produce-upload-message">{{ message }}</div>
-        <button class="produce-upload-message">continue</button>
-      }
-      @if (isUploadingAlbum) {
-        <div class="produce-upload-message">{{ message }}</div>
-        <button class="produce-upload-message">continue</button>
-      }
-      @if (isUploadingTracks) {
-        <div class="produce-upload-message">{{ message }}</div>
-        <div class="product-progress">
-          <div class="product-progress-indicator">
-            <div class="product-progress-fill"></div>
+    <div class="produce-blur">
+      <div class="produce-upload">
+        @if (isUploadingCover) {
+          <div class="produce-upload-message">{{ message }}</div>
+          <button class="produce-upload-message">continue</button>
+        }
+        @if (isUploadingAlbum) {
+          <div class="produce-upload-message">{{ message }}</div>
+          <button class="produce-upload-message">continue</button>
+        }
+        @if (isUploadingTracks) {
+          <div class="produce-upload-message">{{ message }}</div>
+          <div class="product-progress">
+            <div class="product-progress-indicator">
+              <div class="product-progress-fill"></div>
+            </div>
+            <div class="product-progress-track">{{ trackNumber }}</div>
+            <div class="product-progress-of">of</div>
+            <div class="product-progress-tracks">{{ trackOf }}</div>
           </div>
-          <div class="product-progress-track">{{ trackNumber }}</div>
-          <div class="product-progress-of">of</div>
-          <div class="product-progress-tracks">{{ trackOf }}</div>
-        </div>
-        <button class="produce-upload-message">continue</button>
-      }
+          <button class="produce-upload-message">continue</button>
+        }
+      </div>
     </div>
   }
 
   @if (isRollback) {
-    <div class="produce-rollback">
-      @if (isRollbackTracks) {
-        <div class="produce-upload-message">{{ message }}</div>
-        <div class="product-progress">
-          <div class="product-progress-indicator">
-            <div class="product-progress-fill"></div>
+    <div class="produce-blur">
+      <div class="produce-rollback">
+        @if (isRollbackTracks) {
+          <div class="produce-upload-message">{{ message }}</div>
+          <div class="product-progress">
+            <div class="product-progress-indicator">
+              <div class="product-progress-fill"></div>
+            </div>
+            <div class="product-progress-track">{{ trackNumber }}</div>
+            <div class="product-progress-of">of</div>
+            <div class="product-progress-tracks">{{ trackOf }}</div>
           </div>
-          <div class="product-progress-track">{{ trackNumber }}</div>
-          <div class="product-progress-of">of</div>
-          <div class="product-progress-tracks">{{ trackOf }}</div>
-        </div>
-        <button class="produce-upload-message">continue</button>
-      }
-      @if (isRollbackAlbum) {
-        <div class="produce-upload-message">{{ message }}</div>
-        <button class="produce-upload-message">continue</button>
-      }
-      @if (isRollbackCover) {
-        <div class="produce-upload-message">{{ message }}</div>
-        <button class="produce-upload-message">continue</button>
-      }
+          <button class="produce-upload-message">continue</button>
+        }
+        @if (isRollbackAlbum) {
+          <div class="produce-upload-message">{{ message }}</div>
+          <button class="produce-upload-message">continue</button>
+        }
+        @if (isRollbackCover) {
+          <div class="produce-upload-message">{{ message }}</div>
+          <button class="produce-upload-message">continue</button>
+        }
+      </div>
     </div>
   }
 
