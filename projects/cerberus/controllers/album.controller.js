@@ -17,39 +17,31 @@ const newAlbum = async (req, res) => {
     const { AlbumUserID, AlbumTitle, AlbumCredits, AlbumCover, AlbumCategory, AlbumHashtags } =
       req.body;
 
-      console.log('step 1');
     if (!AlbumUserID || !mongoose.Types.ObjectId.isValid(AlbumUserID)) {
       return res.status(400).json({ error: 'Valid AlbumUserID is required.' });
     }
 
-      console.log('step 2');
     const UserModel = getUserModel(req.dbName);
     const user = await UserModel.findById(AlbumUserID).select('Username').lean();
 
-      console.log('step 3');
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
     }
 
-      console.log('step 4');
     if (!AlbumTitle) {
       return res.status(400).json({ error: 'AlbumTitle is required.' });
     }
 
-      console.log('step 5');
     if (!Array.isArray(AlbumCredits)) {
       return res.status(400).json({ error: 'AlbumCredits must be an array.' });
     }
 
-      console.log('step 6');
     sanitizers.validateHashtags(AlbumHashtags || []);
 
-      console.log('step 7');
     if (!AlbumCover) {
       return res.status(400).json({ error: 'AlbumCover is required.' });
     }
 
-      console.log('step 8');
     const AlbumModel = getAlbumModel(req.dbName);
 
     const album = await AlbumModel.create({
@@ -65,11 +57,9 @@ const newAlbum = async (req, res) => {
       AlbumVisibility: true,
     });
 
-      console.log('step 9');
     const ArtistModel = getArtistModel(req.dbName);
     const artist = await ArtistModel.findOne({ UserID: AlbumUserID }).select('Name').lean();
 
-      console.log('step 10');
     return res.status(201).json({
       message: 'Album created',
       Album: {

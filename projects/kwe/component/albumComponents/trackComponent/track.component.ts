@@ -44,8 +44,8 @@ export class TrackComponent implements OnInit {
   platform = '';
 
   @Input() trackNumber!: number;
-  @Input() albumID!: string;
-  @Input() userID!: string;
+  albumID = '';
+  userID = '';
 
   @Output() trackUploaded = new EventEmitter<TrackExtended>();
   @Output() trackValidated = new EventEmitter<boolean>();
@@ -97,8 +97,6 @@ export class TrackComponent implements OnInit {
 
   ngOnInit(): void {
     this.track.TrackNumber = this.trackNumber ?? 0;
-    this.track.TrackAlbumID = this.albumID ?? '';
-    this.track.TrackUserID = this.userID ?? '';
     this.track.TrackDate = new Date().toISOString();
   }
 
