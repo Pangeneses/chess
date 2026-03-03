@@ -208,7 +208,6 @@ export class ProduceComponent {
   private continue$ = new Subject<void>();
 
   onContinue(): void {
-    console.log('in');
     this.continue$.next();
   }
 
@@ -239,13 +238,15 @@ export class ProduceComponent {
       const cover = await this.uploadCover();
       this.coverFilename = cover.ret;
       this.message = cover.msg;
+      this.cdr.detectChanges();
 
       await firstValueFrom(this.continue$);
       if (!this.coverFilename) {
         this.isUploading = false;
         throw new Error('Cover creation failed.');
       }
-
+      this.cdr.detectChanges();
+      await firstValueFrom(this.continue$);
       this.phase = 'album';
 
       const album = await this.uploadAlbum();
