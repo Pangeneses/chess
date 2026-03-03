@@ -57,12 +57,6 @@ export class CollectionComponent {
     private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
-    this.albumService.albums$.subscribe((list) => {
-      console.log('Albums updated:', list.length);
-      this.albumChunk = list;
-      // Load tracks for newly fetched albums
-      this.loadTracksForAlbums(list);
-    });
   }
 
   ngOnInit(): void {
@@ -71,6 +65,7 @@ export class CollectionComponent {
 
   onUserChanged(user: UserExtended): void {
     this.CurrentUser = user;
+
     this.artistService.getArtistByUserID(this.CurrentUser.ID).subscribe({
       next: (artist: ArtistExtended) => {
         if (!artist) {
@@ -79,6 +74,11 @@ export class CollectionComponent {
         }
 
         this.CurrentArtist = artist;
+
+        this.albumService.albums$.subscribe((list) => {
+          this.albumChunk = list;
+          this.loadTracksForAlbums(list);
+        });
       },
       error: (err) => console.error('Failed to load artist:', err),
     });
@@ -89,7 +89,7 @@ export class CollectionComponent {
      Load Tracks for Albums
   --------------------------------------------- */
   private loadTracksForAlbums(albums: AlbumExtended[]): void {
-    albums.forEach(album => {
+    albums.forEach((album) => {
       // Skip if already loaded
       if (this.albumTracksMap.has(album.AlbumID)) {
         return;
@@ -97,13 +97,16 @@ export class CollectionComponent {
 
       this.trackService.getTracksByAlbumID(album.AlbumID).subscribe({
         next: (tracks) => {
-          this.albumTracksMap.set(album.AlbumID, tracks.sort((a, b) => a.TrackNumber - b.TrackNumber));
+          this.albumTracksMap.set(
+            album.AlbumID,
+            tracks.sort((a, b) => a.TrackNumber - b.TrackNumber),
+          );
           this.cdr.detectChanges();
         },
         error: (err) => {
           console.error(`Failed to load tracks for album ${album.AlbumID}:`, err);
           this.albumTracksMap.set(album.AlbumID, []);
-        }
+        },
       });
     });
   }
