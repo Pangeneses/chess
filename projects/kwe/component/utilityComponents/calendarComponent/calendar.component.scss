@@ -202,6 +202,16 @@
   gap: 0.25rem;
 }
 
+.calendar-selected-lbl {
+  flex: 0 0 2.5rem;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+
 .calendar-selected-txt {
   flex: 0 1 auto;
   min-width: 0;
