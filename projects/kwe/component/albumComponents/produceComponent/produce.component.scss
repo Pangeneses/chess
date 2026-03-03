@@ -275,7 +275,7 @@
   width: 100%;
   height: 100%;
   backdrop-filter: blur(10px);
-  z-index: 999;
+  z-index: 997;
 }
 
 .produce-upload,
@@ -294,16 +294,17 @@
   gap: 2rem;
   background-color: whitesmoke;
   border: 0.25rem solid #544380;
+  z-index: 998;
 }
 
 .produce-upload-message {
   flex: 4rem;
-
+  z-index: 999;
 }
 
-.produce-upload-action {
+.produce-upload-btn {
   flex: 4rem;
-
+  z-index: 999;
 }
 
 .produce-footer {

@@ -332,7 +332,7 @@ export class ProduceComponent {
 
     this.createdAlbum = await firstValueFrom(this.albumService.createAlbum(albumData));
 
-    if (this.createdAlbum) {
+    if (!this.createdAlbum) {
       this.message = 'Album creation failed.';
       await this.waitForContinue();
       this.isUploadingAlbum = false;
@@ -373,6 +373,8 @@ export class ProduceComponent {
       }
     }
 
+    this.createdTracks = [];
+
     for (let i = 0; i < trackComps.length; i++) {
       const comp = trackComps[i];
 
@@ -394,25 +396,22 @@ export class ProduceComponent {
       comp.userID = this.CurrentUser.ID;
 
       let timedout = false;
-      const track = await Promise.race<TrackExtended>([
-        comp.uploadTrack(),
-        new Promise<TrackExtended>((_, reject) =>
-          setTimeout(() => {
-            timedout = true;
-          }, 300000),
-        ),
-      ]);
-
-      this.createdTracks = [];
-      if (timedout) {
-        this.message = 'Track submission failed: timed out.';
+      try {
+        const track = await Promise.race<TrackExtended>([
+          comp.uploadTrack(),
+          new Promise<TrackExtended>((_, reject) =>
+            setTimeout(() => {
+              timedout = true;
+              reject(new Error('timeout'));
+            }, 300000),
+          ),
+        ]);
+        this.createdTracks.push(track);
+      } catch (err) {
+        this.message = timedout ? 'Track timed out.' : `Track failed: ${err}`;
         await this.waitForContinue();
         this.isUploadingTracks = false;
         return null;
-      } else {
-        this.createdTracks.push(track);
-        this.message = `Track ${i} submission succeeded: timed out.`;
-        await this.waitForContinue();
       }
     }
 
@@ -437,7 +436,7 @@ export class ProduceComponent {
         const trackComps = this.trackComponents?.toArray() ?? [];
 
         if (trackComps.length > 0) {
-          for (let i = trackComps.length - 1; i <= 0; i--) {
+          for (let i = trackComps.length - 1; i >= 0; i--) {
             try {
               if (trackComps[i]) {
                 await trackComps[i].deleteTrack();
@@ -500,7 +499,7 @@ export class ProduceComponent {
   }
 
   onContinue(): void {
-    console.log('in');//
+    console.log('in'); //
     if (this.continueResolver) {
       this.continueResolver();
       this.continueResolver = null;

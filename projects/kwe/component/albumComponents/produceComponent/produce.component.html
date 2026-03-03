@@ -101,11 +101,11 @@
       <div class="produce-upload">
         @if (isUploadingCover) {
           <div class="produce-upload-message">{{ message }}</div>
-          <button class="produce-upload-message" (click)="onContinue()">continue</button>
+          <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
         @if (isUploadingAlbum) {
           <div class="produce-upload-message">{{ message }}</div>
-          <button class="produce-upload-message" (click)="onContinue()">continue</button>
+          <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
         @if (isUploadingTracks) {
           <div class="produce-upload-message">{{ message }}</div>
@@ -117,7 +117,7 @@
             <div class="product-progress-of">of</div>
             <div class="product-progress-tracks">{{ trackOf }}</div>
           </div>
-          <button class="produce-upload-message" (click)="onContinue()">continue</button>
+          <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
       </div>
     </div>
@@ -136,15 +136,15 @@
             <div class="product-progress-of">of</div>
             <div class="product-progress-tracks">{{ trackOf }}</div>
           </div>
-          <button class="produce-upload-message" (click)="onContinue()">continue</button>
+          <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
         @if (isRollbackAlbum) {
           <div class="produce-upload-message">{{ message }}</div>
-          <button class="produce-upload-message" (click)="onContinue()">continue</button>
+          <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
         @if (isRollbackCover) {
           <div class="produce-upload-message">{{ message }}</div>
-          <button class="produce-upload-message" (click)="onContinue()">continue</button>
+          <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
       </div>
     </div>
