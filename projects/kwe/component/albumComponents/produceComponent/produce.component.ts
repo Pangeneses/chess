@@ -211,6 +211,11 @@ export class ProduceComponent {
     this.continue$.next();
   }
 
+  private nextContinue(): Promise<void> {
+    this.continue$ = new Subject<void>();
+    return firstValueFrom(this.continue$);
+  }
+
   isUploading = false;
   isRollback = false;
 
@@ -240,20 +245,19 @@ export class ProduceComponent {
       this.message = cover.msg;
       this.cdr.detectChanges();
 
-      await firstValueFrom(this.continue$);
+      await this.nextContinue();
       if (!this.coverFilename) {
         this.isUploading = false;
         throw new Error('Cover creation failed.');
       }
-      this.cdr.detectChanges();
-      await firstValueFrom(this.continue$);
+      
       this.phase = 'album';
 
       const album = await this.uploadAlbum();
       this.createdAlbum = album.ret;
       this.message = album.msg;
 
-      await firstValueFrom(this.continue$);
+      await this.nextContinue();
       if (!this.createdAlbum) {
         this.isUploading = false;
         throw new Error('Album creation failed.');
@@ -265,7 +269,7 @@ export class ProduceComponent {
       this.createdTracks = tracks.ret;
       this.message = tracks.msg;
 
-      await firstValueFrom(this.continue$);
+      await this.nextContinue();
       if (!this.createdTracks) {
         this.isUploading = false;
         throw new Error('Tracks creation failed.');
@@ -417,11 +421,11 @@ export class ProduceComponent {
           if (trackComps[i]) {
             await trackComps[i].deleteTrack();
             this.message = `Track ${i} deletion succeeded.`;
-            await firstValueFrom(this.continue$);
+            await this.nextContinue();
           }
         } catch (deleteErr) {
           this.message = `Track ${i} deletion failed.`;
-          await firstValueFrom(this.continue$);
+          await this.nextContinue();
           throw new Error(`⚠️ Failed to rollback track ${deleteErr}:`);
         }
       }
@@ -432,10 +436,10 @@ export class ProduceComponent {
       try {
         await firstValueFrom(this.albumService.deleteAlbum(this.createdAlbum.AlbumID));
         this.message = 'Album deletion succeeded.';
-        await firstValueFrom(this.continue$);
+        await this.nextContinue();
       } catch (deleteErr) {
         this.message = 'Album deletion failed.';
-        await firstValueFrom(this.continue$);
+        await this.nextContinue();
         throw new Error(`⚠️ Failed to rollback album ${deleteErr}:`);
       }
     }
@@ -445,15 +449,15 @@ export class ProduceComponent {
       try {
         await firstValueFrom(this.albumService.deleteAlbumCover(this.coverFilename));
         this.message = 'Cover deletion succeeded.';
-        await firstValueFrom(this.continue$);
+        await this.nextContinue();
       } catch (deleteErr) {
         this.message = 'Cover deletion failed.';
-        await firstValueFrom(this.continue$);
+        await this.nextContinue();
         throw new Error(`⚠️ Failed to rollback cover ${deleteErr}:`);
       }
     }
 
     this.message = 'Rollback succeeded.';
-    await firstValueFrom(this.continue$);
+    await this.nextContinue();
   }
 }
