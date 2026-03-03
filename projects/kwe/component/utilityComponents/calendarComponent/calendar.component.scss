@@ -185,7 +185,7 @@
   justify-content: center;
 }
 
-.calendar-simple-display {
+.calendar-selected-range {
   flex: 1;
   min-height: 0;
   display: flex;
@@ -194,16 +194,15 @@
   background-color: whitesmoke;
 }
 
-.calendar-simple-label {
+.calendar-selected-range-dates {
   flex: 0 0 2.5rem;
+  display: flex;
+  flex-direction: row;
+  gap: 0.25rem;
 }
 
-.calendar-simple-dates {
-  flex: 0 0 2.5rem;
-}
-
-.calendar-simple-arrow {
-  flex: 0 0 2.5rem;
+.calendar-selected-txt {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -182,12 +182,12 @@
           </label>
         </div>
 
-        <div class="calendar-simple-display">
-          <div class="calendar-simple-label">Selected Range:</div>
-          <div class="calendar-simple-dates">
-            <span>{{ renderStart | date: 'MMM d, yyyy' }}</span>
-            <span class="calendar-simple-arrow">→</span>
-            <span>{{ renderEnd | date: 'MMM d, yyyy' }}</span>
+        <div class="calendar-selected-range">
+          <div class="calendar-selected-txt">Selected Range:</div>
+          <div class="calendar-selected-range-dates">
+            <div class="calendar-selected-txt">{{ renderStart | date: 'MMM d, yyyy' }}</div>
+            <div class="calendar-selected-txt">→</div>
+            <div class="calendar-selected-txt">{{ renderEnd | date: 'MMM d, yyyy' }}</div>
           </div>
         </div>
       </div>
