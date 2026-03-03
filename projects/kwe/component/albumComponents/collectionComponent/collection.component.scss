@@ -141,22 +141,18 @@
   padding-left: 0.5rem;
   display: flex;
   flex-direction: row;
+  align-items: center;
   border-top: 1px solid black;
 }
 
-.album-author {
-  flex: 1;
-  font-size: 0.6em;
-}
-
-.album-date {
-  flex: 1;
-  font-size: 0.6em;
-}
-
+.album-author,
+.album-date,
 .album-category {
   flex: 1;
   font-size: 0.6em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 }
 
 .album-hashtags {
