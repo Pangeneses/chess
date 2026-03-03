@@ -467,33 +467,30 @@ export class ProduceComponent {
     await this.pause('Rollback succeeded.');
   }
 
-  private continueResolver: (() => void) | null = null;
+  private shouldContinue = false;
 
   private async pause(msg: string): Promise<void> {
-    this.ngZone.run(() => {
-      this.message = msg;
-      this.cdr.detectChanges();
-    });
+    this.message = msg;
+    this.cdr.detectChanges();
     await this.waitForContinue();
   }
 
-  private shouldContinue = false;
-
-  onContinue(): void {
-    console.log('in');
-    this.shouldContinue = true;
-    this.cdr.detectChanges();
-  }
-
-  waitForContinue(): Promise<void> {
+  private waitForContinue(): Promise<void> {
     this.shouldContinue = false;
     return new Promise((resolve) => {
       const interval = setInterval(() => {
         if (this.shouldContinue) {
           clearInterval(interval);
+          this.shouldContinue = false;
           resolve();
         }
       }, 100);
     });
+  }
+
+  onContinue(): void {
+    console.log('in');
+    this.shouldContinue = true;
+    this.cdr.detectChanges();
   }
 }
