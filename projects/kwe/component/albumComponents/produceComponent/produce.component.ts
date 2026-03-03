@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, Subject } from 'rxjs';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { TitleComponent } from '../../utilityComponents/titleComponent/title.component';
@@ -32,6 +32,15 @@ import {
   CreatorCredit,
   AlbumExtended,
 } from '../../../types/albumTypes/album.types';
+
+type UploadPhase =
+  | 'idle'
+  | 'cover'
+  | 'album'
+  | 'tracks'
+  | 'rollback-tracks'
+  | 'rollback-album'
+  | 'rollback-cover';
 
 @Component({
   selector: 'app-component-produce',
@@ -194,10 +203,17 @@ export class ProduceComponent {
   /* ---------------------------------------------
      Submit Album
   --------------------------------------------- */
+  phase: UploadPhase = 'idle';
+
+  private continue$ = new Subject<void>();
+
+  onContinue(): void {
+    console.log('in');
+    this.continue$.next();
+  }
+
   isUploading = false;
-  isUploadingCover = false;
-  isUploadingAlbum = false;
-  isUploadingTracks = false;
+  isRollback = false;
 
   message = '';
   trackNumber = '0';
@@ -210,31 +226,48 @@ export class ProduceComponent {
   createdTracks: TrackExtended[] | null = null;
 
   async submitAlbum(): Promise<void> {
-    this.isUploading = true;
-
     this.coverFilename = null;
     this.createdAlbum = null;
     this.createdTracks = [];
 
+    if (this.isUploading) return;
+    this.isUploading = true;
+
     try {
-      this.coverFilename = await this.uploadCover();
+      this.phase = 'cover';
 
+      const cover = await this.uploadCover();
+      this.coverFilename = cover.ret;
+      this.message = cover.msg;
+
+      await firstValueFrom(this.continue$);
       if (!this.coverFilename) {
-        throw new Error('Failed to upload cover.');
+        this.isUploading = false;
+        throw new Error('Cover creation failed.');
       }
 
-      this.cdr.detectChanges();
+      this.phase = 'album';
 
-      this.createdAlbum = await this.uploadAlbum();
+      const album = await this.uploadAlbum();
+      this.createdAlbum = album.ret;
+      this.message = album.msg;
 
+      await firstValueFrom(this.continue$);
       if (!this.createdAlbum) {
-        throw new Error('Failed to create album.');
+        this.isUploading = false;
+        throw new Error('Album creation failed.');
       }
 
-      this.createdTracks = await this.uploadTracks();
+      this.phase = 'tracks';
 
+      const tracks = await this.uploadTracks();
+      this.createdTracks = tracks.ret;
+      this.message = tracks.msg;
+
+      await firstValueFrom(this.continue$);
       if (!this.createdTracks) {
-        throw new Error('Failed to upload tracks.');
+        this.isUploading = false;
+        throw new Error('Tracks creation failed.');
       }
 
       alert('Album uploaded successfully!');
@@ -243,19 +276,21 @@ export class ProduceComponent {
       alert(`❌ Album submission failed: ${err}`);
       console.error('❌ Album submission failed:', err);
 
+      this.isRollback = true;
       try {
         this.rollback();
       } catch (err) {
         alert(`❌ Rollback failed: ${err}`);
         console.error('❌ Rollback failed:', err);
       }
+      this.isRollback = false;
 
       alert('Album upload failed. All changes have been rolled back.');
     } finally {
       this.isUploading = false;
-      this.isUploadingCover = false;
-      this.isUploadingAlbum = false;
-      this.isUploadingTracks = false;
+      this.isRollback = false;
+
+      this.phase = 'idle';
 
       this.message = '';
       this.trackNumber = '0';
@@ -267,13 +302,9 @@ export class ProduceComponent {
     }
   }
 
-  private async uploadCover(): Promise<string | null> {
-    this.isUploadingCover = true;
-
+  private async uploadCover(): Promise<{ ret: string | null; msg: string }> {
     if (!this.coverFile) {
-      await this.pause('Cannot create cover: missing cover file.');
-      this.isUploadingCover = false;
-      return null;
+      return { ret: null, msg: 'Cannot create cover: missing cover file.' };
     }
 
     const form = new FormData();
@@ -282,35 +313,23 @@ export class ProduceComponent {
     this.coverFilename = (await firstValueFrom(this.albumService.uploadAlbumCover(form))).filename;
 
     if (!this.coverFilename) {
-      await this.pause('Cover creation failed.');
-      this.isUploadingCover = false;
-      return null;
+      return { ret: null, msg: 'Cover creation failed.' };
     } else {
-      await this.pause('Cover creation succeeded.');
-      this.isUploadingCover = false;
-      return this.coverFilename;
+      return { ret: this.coverFilename, msg: 'Cover creation succeeded.' };
     }
   }
 
-  private async uploadAlbum(): Promise<AlbumExtended | null> {
-    this.isUploadingAlbum = true;
-
+  private async uploadAlbum(): Promise<{ ret: AlbumExtended | null; msg: string }> {
     if (!this.albumTitle) {
-      await this.pause('Cannot submit album: missing title.');
-      this.isUploadingAlbum = false;
-      return null;
+      return { ret: null, msg: 'Cannot submit album: missing title.' };
     }
 
     if (!this.CurrentUser) {
-      await this.pause('Cannot submit album: missing user.');
-      this.isUploadingAlbum = false;
-      return null;
+      return { ret: null, msg: 'Cannot submit album: missing user.' };
     }
 
     if (!this.coverFilename) {
-      await this.pause('Cannot submit album: missing cover.');
-      this.isUploadingAlbum = false;
-      return null;
+      return { ret: null, msg: 'Cannot submit album: missing cover.' };
     }
 
     const albumData: Album = {
@@ -327,38 +346,26 @@ export class ProduceComponent {
     this.createdAlbum = await firstValueFrom(this.albumService.createAlbum(albumData));
 
     if (!this.createdAlbum) {
-      await this.pause('Album creation failed.');
-      this.isUploadingAlbum = false;
-      return null;
+      return { ret: null, msg: 'Album creation failed.' };
     } else {
-      await this.pause('Album creation succeeded.');
-      this.isUploadingAlbum = false;
-      return this.createdAlbum;
+      return { ret: this.createdAlbum, msg: 'Album creation succeeded.' };
     }
   }
 
-  private async uploadTracks(): Promise<TrackExtended[] | null> {
-    this.isUploadingTracks = true;
-
+  private async uploadTracks(): Promise<{ ret: TrackExtended[] | null; msg: string }> {
     const trackComps = this.trackComponents?.toArray() ?? [];
 
     if (trackComps.length === 0) {
-      await this.pause('Please add at least one track.');
-      this.isUploadingTracks = false;
-      return null;
+      return { ret: null, msg: 'Please add at least one track.' };
     }
 
     for (const comp of trackComps) {
       if (comp.isFailed) {
-        await this.pause('Make sure all tracks are clear (no red flags).');
-        this.isUploadingTracks = false;
-        return null;
+        return { ret: null, msg: 'Make sure all tracks are clear (no red flags).' };
       }
 
       if (!comp.hasFile()) {
-        await this.pause(`Track ${comp.trackNumber} is missing a file.`);
-        this.isUploadingTracks = false;
-        return null;
+        return { ret: null, msg: `Track ${comp.trackNumber} is missing a file.` };
       }
     }
 
@@ -368,15 +375,11 @@ export class ProduceComponent {
       const comp = trackComps[i];
 
       if (!this.createdAlbum) {
-        await this.pause('Cannot submit track: missing album.');
-        this.isUploadingTracks = false;
-        return null;
+        return { ret: null, msg: 'Cannot submit track: missing album.' };
       }
 
       if (!this.CurrentUser) {
-        await this.pause('Cannot submit track: missing user.');
-        this.isUploadingTracks = false;
-        return null;
+        return { ret: null, msg: 'Cannot submit track: missing user.' };
       }
 
       comp.albumID = this.createdAlbum.AlbumID;
@@ -395,102 +398,61 @@ export class ProduceComponent {
         ]);
         this.createdTracks.push(track);
       } catch (err) {
-        await this.pause(timedout ? 'Track timed out.' : `Track failed: ${err}`);
-        this.isUploadingTracks = false;
-        return null;
+        return { ret: null, msg: timedout ? 'Track timed out.' : `Track failed: ${err}` };
       }
     }
 
-    await this.pause('Tracks uploaded successfully.');
-    this.isUploadingTracks = false;
-
-    return this.createdTracks;
+    return { ret: this.createdTracks, msg: 'Tracks uploaded successfully.' };
   }
 
-  isRollback = false;
-  isRollbackTracks = false;
-  isRollbackAlbum = false;
-  isRollbackCover = false;
-
   private async rollback() {
-    if (this.createdTracks) {
-      this.isRollbackTracks = true;
+    if (this.createdTracks && this.createdTracks.length > 0) {
+      this.phase = 'rollback-tracks';
 
-      if (this.createdTracks.length > 0) {
-        const trackComps = this.trackComponents?.toArray() ?? [];
+      const trackComps = this.trackComponents?.toArray() ?? [];
 
-        if (trackComps.length > 0) {
-          for (let i = trackComps.length - 1; i >= 0; i--) {
-            try {
-              if (trackComps[i]) {
-                await trackComps[i].deleteTrack();
-                await this.pause(`Track ${i} deletion succeeded.`);
-              }
-            } catch (deleteErr) {
-              await this.pause(`Track ${i} deletion failed.`);
-              this.isRollbackTracks = false;
-              throw new Error(`⚠️ Failed to rollback track ${deleteErr}:`);
-            }
+      for (let i = trackComps.length - 1; i >= 0; i--) {
+        try {
+          if (trackComps[i]) {
+            await trackComps[i].deleteTrack();
+            this.message = `Track ${i} deletion succeeded.`;
+            await firstValueFrom(this.continue$);
           }
+        } catch (deleteErr) {
+          this.message = `Track ${i} deletion failed.`;
+          await firstValueFrom(this.continue$);
+          throw new Error(`⚠️ Failed to rollback track ${deleteErr}:`);
         }
       }
     }
 
     if (this.createdAlbum) {
-      this.isRollbackAlbum = true;
-
+      this.phase = 'rollback-album';
       try {
         await firstValueFrom(this.albumService.deleteAlbum(this.createdAlbum.AlbumID));
-        await this.pause('Album deletion succeeded.');
-        this.isRollbackAlbum = false;
+        this.message = 'Album deletion succeeded.';
+        await firstValueFrom(this.continue$);
       } catch (deleteErr) {
-        await this.pause('Album deletion failed.');
-        this.isRollbackAlbum = false;
+        this.message = 'Album deletion failed.';
+        await firstValueFrom(this.continue$);
         throw new Error(`⚠️ Failed to rollback album ${deleteErr}:`);
       }
     }
 
     if (this.coverFilename) {
-      this.isRollbackCover = true;
-
+      this.phase = 'rollback-cover';
       try {
         await firstValueFrom(this.albumService.deleteAlbumCover(this.coverFilename));
-        await this.pause('Cover deletion succeeded.');
-        this.isRollbackCover = false;
+        this.message = 'Cover deletion succeeded.';
+        await firstValueFrom(this.continue$);
       } catch (deleteErr) {
-        await this.pause('Cover deletion failed.');
-        this.isRollbackCover = false;
+        this.message = 'Cover deletion failed.';
+        await firstValueFrom(this.continue$);
         throw new Error(`⚠️ Failed to rollback cover ${deleteErr}:`);
       }
     }
 
-    await this.pause('Rollback succeeded.');
-  }
-
-  private shouldContinue = false;
-
-  private async pause(msg: string): Promise<void> {
-    this.message = msg;
-    this.cdr.detectChanges();
-    await this.waitForContinue();
-  }
-
-  private waitForContinue(): Promise<void> {
-    this.shouldContinue = false;
-    return new Promise((resolve) => {
-      const interval = setInterval(() => {
-        if (this.shouldContinue) {
-          clearInterval(interval);
-          this.shouldContinue = false;
-          resolve();
-        }
-      }, 100);
-    });
-  }
-
-  onContinue(): void {
-    console.log('in');
-    this.shouldContinue = true;
-    this.cdr.detectChanges();
+    this.message = 'Rollback succeeded.';
+    await firstValueFrom(this.continue$);
   }
 }

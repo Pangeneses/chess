@@ -99,15 +99,15 @@
   @if (isUploading) {
     <div class="produce-blur">
       <div class="produce-upload">
-        @if (isUploadingCover) {
+        @if (phase === 'cover') {
           <div class="produce-upload-message">{{ message }}</div>
           <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
-        @if (isUploadingAlbum) {
+        @if (phase === 'album') {
           <div class="produce-upload-message">{{ message }}</div>
           <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
-        @if (isUploadingTracks) {
+        @if (phase === 'tracks') {
           <div class="produce-upload-message">{{ message }}</div>
           <div class="product-progress">
             <div class="product-progress-indicator">
@@ -126,7 +126,7 @@
   @if (isRollback) {
     <div class="produce-blur">
       <div class="produce-rollback">
-        @if (isRollbackTracks) {
+        @if (phase === 'rollback-tracks') {
           <div class="produce-upload-message">{{ message }}</div>
           <div class="product-progress">
             <div class="product-progress-indicator">
@@ -138,11 +138,11 @@
           </div>
           <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
-        @if (isRollbackAlbum) {
+        @if (phase === 'rollback-album') {
           <div class="produce-upload-message">{{ message }}</div>
           <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
-        @if (isRollbackCover) {
+        @if (phase === 'rollback-cover') {
           <div class="produce-upload-message">{{ message }}</div>
           <button class="produce-upload-btn" (click)="onContinue()">continue</button>
         }
