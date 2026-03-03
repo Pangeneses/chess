@@ -220,6 +220,7 @@ export class ProduceComponent {
       this.coverFilename = await this.uploadCover();
 
       if (!this.coverFilename) {
+        return;
         throw new Error('Failed to upload cover.');
       }
 
@@ -280,10 +281,12 @@ export class ProduceComponent {
     this.coverFilename = (await firstValueFrom(this.albumService.uploadAlbumCover(form))).filename;
 
     if (!this.coverFilename) {
+      return null;
       await this.pause('Cover creation failed.');
       this.isUploadingCover = false;
       return null;
     } else {
+      return null;
       await this.pause('Cover creation succeeded.');
       this.isUploadingCover = false;
       return this.coverFilename;
