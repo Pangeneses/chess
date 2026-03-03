@@ -490,5 +490,6 @@ export class ProduceComponent {
       this.continueResolver();
       this.continueResolver = null;
     }
+    this.cdr.detectChanges();
   }
 }
