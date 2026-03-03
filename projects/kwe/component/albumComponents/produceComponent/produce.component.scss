@@ -269,6 +269,34 @@
   max-height: 75%;
 }
 
+.produce-upload,
+.produce-rollback {
+  position: static;
+  top: 50%;
+  left: 50%;
+  height: 20rem;
+  width: 40rem;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem;
+  gap: 2rem;
+  background-color: whitesmoke;
+  border: 0.25rem solid #544380;
+}
+
+.produce-upload-message {
+  flex: 4rem;
+
+}
+
+.produce-upload-action {
+  flex: 4rem;
+
+}
+
 .produce-footer {
   position: absolute;
   bottom: 0%;
