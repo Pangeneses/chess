@@ -249,7 +249,7 @@ export class ProduceComponent {
         this.isUploading = false;
         throw new Error('Cover creation failed.');
       }
-      
+
       this.phase = 'album';
 
       const album = await this.uploadAlbum();
@@ -377,7 +377,10 @@ export class ProduceComponent {
 
     this.createdTracks = [];
 
+    this.trackOf = trackComps.length.toString();
     for (let i = 0; i < trackComps.length; i++) {
+      this.trackNumber = (i + 1).toString();
+
       const comp = trackComps[i];
 
       if (!this.createdAlbum) {

@@ -310,6 +310,31 @@
   z-index: 999;
 }
 
+.product-progress {
+  flex: 4rem;
+  display: flex;
+  flex-direction: row;
+  gap: 0.25rem;
+  z-index: 999;
+}
+
+.product-progress-indicator {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-progress-fill {
+
+}
+
+.product-progress-track,
+.product-progress-of,
+.product-progress-tracks {
+  flex: 1;
+  min-width: 0;
+
+}
+
 .produce-footer {
   position: absolute;
   bottom: 0%;
