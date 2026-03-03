@@ -268,9 +268,12 @@ export class ProduceComponent {
   }
 
   private async uploadCover(): Promise<string | null> {
+    this.isUploadingCover = true;
+
     if (!this.coverFile) {
       this.message = 'Cannot create cover: missing cover file.';
       await this.waitForContinue();
+      this.isUploadingCover = false;
       return null;
     }
 
@@ -282,30 +285,37 @@ export class ProduceComponent {
     if (this.coverFilename) {
       this.message = 'Cover creation failed.';
       await this.waitForContinue();
+      this.isUploadingCover = false;
       return null;
     } else {
       this.message = 'Cover creation succeeded.';
       await this.waitForContinue();
+      this.isUploadingCover = false;
       return this.coverFilename;
     }
   }
 
   private async uploadAlbum(): Promise<AlbumExtended | null> {
+    this.isUploadingAlbum = true;
+
     if (!this.albumTitle) {
       this.message = 'Cannot submit album: missing title.';
       await this.waitForContinue();
+      this.isUploadingAlbum = false;
       return null;
     }
 
     if (!this.CurrentUser) {
       this.message = 'Cannot submit album: missing user.';
       await this.waitForContinue();
+      this.isUploadingAlbum = false;
       return null;
     }
 
     if (!this.coverFilename) {
       this.message = 'Cannot submit album: missing cover.';
       await this.waitForContinue();
+      this.isUploadingAlbum = false;
       return null;
     }
 
@@ -325,20 +335,25 @@ export class ProduceComponent {
     if (this.createdAlbum) {
       this.message = 'Album creation failed.';
       await this.waitForContinue();
+      this.isUploadingAlbum = false;
       return null;
     } else {
       this.message = 'Album creation succeeded.';
       await this.waitForContinue();
+      this.isUploadingAlbum = false;
       return this.createdAlbum;
     }
   }
 
   private async uploadTracks(): Promise<TrackExtended[] | null> {
+    this.isUploadingTracks = true;
+
     const trackComps = this.trackComponents?.toArray() ?? [];
 
     if (trackComps.length === 0) {
       this.message = 'Please add at least one track.';
       await this.waitForContinue();
+      this.isUploadingTracks = false;
       return null;
     }
 
@@ -346,12 +361,14 @@ export class ProduceComponent {
       if (comp.isFailed) {
         this.message = 'Make sure all tracks are clear (no red flags).';
         await this.waitForContinue();
+        this.isUploadingTracks = false;
         return null;
       }
 
       if (!comp.hasFile()) {
         this.message = `Track ${comp.trackNumber} is missing a file.`;
         await this.waitForContinue();
+        this.isUploadingTracks = false;
         return null;
       }
     }
@@ -362,12 +379,14 @@ export class ProduceComponent {
       if (!this.createdAlbum) {
         this.message = 'Cannot submit track: missing album.';
         await this.waitForContinue();
+        this.isUploadingTracks = false;
         return null;
       }
 
       if (!this.CurrentUser) {
         this.message = 'Cannot submit track: missing user.';
         await this.waitForContinue();
+        this.isUploadingTracks = false;
         return null;
       }
 
@@ -388,6 +407,7 @@ export class ProduceComponent {
       if (timedout) {
         this.message = 'Track submission failed: timed out.';
         await this.waitForContinue();
+        this.isUploadingTracks = false;
         return null;
       } else {
         this.createdTracks.push(track);
@@ -399,6 +419,8 @@ export class ProduceComponent {
     this.message = 'Tracks uploaded successfuly.';
     await this.waitForContinue();
 
+    this.isUploadingTracks = false;
+
     return this.createdTracks;
   }
 
@@ -409,6 +431,8 @@ export class ProduceComponent {
 
   private async rollback() {
     if (this.createdTracks) {
+      this.isRollbackTracks = true;
+
       if (this.createdTracks.length > 0) {
         const trackComps = this.trackComponents?.toArray() ?? [];
 
@@ -423,6 +447,7 @@ export class ProduceComponent {
             } catch (deleteErr) {
               this.message = `Track ${i} deletion failed.`;
               await this.waitForContinue();
+              this.isRollbackTracks = false;
               throw new Error(`⚠️ Failed to rollback track ${deleteErr}:`);
             }
           }
@@ -431,25 +456,33 @@ export class ProduceComponent {
     }
 
     if (this.createdAlbum) {
+      this.isUploadingAlbum = true;
+
       try {
         await firstValueFrom(this.albumService.deleteAlbum(this.createdAlbum.AlbumID));
         this.message = `Album deletion succeeded.`;
         await this.waitForContinue();
+        this.isUploadingAlbum = false;
       } catch (deleteErr) {
         this.message = `Album deletion failed.`;
         await this.waitForContinue();
+        this.isUploadingAlbum = false;
         throw new Error(`⚠️ Failed to rollback album ${deleteErr}:`);
       }
     }
 
     if (this.coverFilename) {
+      this.isUploadingCover = true;
+
       try {
         await firstValueFrom(this.albumService.deleteAlbumCover(this.coverFilename));
         this.message = `Cover deletion succeeded.`;
         await this.waitForContinue();
+        this.isUploadingCover = false;
       } catch (deleteErr) {
         this.message = `Cover deletion failed.`;
         await this.waitForContinue();
+        this.isUploadingCover = false;
         throw new Error(`⚠️ Failed to rollback cover ${deleteErr}:`);
       }
     }
