@@ -282,7 +282,7 @@ export class ProduceComponent {
 
     this.coverFilename = (await firstValueFrom(this.albumService.uploadAlbumCover(form))).filename;
 
-    if (this.coverFilename) {
+    if (!this.coverFilename) {
       this.message = 'Cover creation failed.';
       await this.waitForContinue();
       this.isUploadingCover = false;
