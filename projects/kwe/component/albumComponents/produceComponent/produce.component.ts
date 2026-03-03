@@ -251,9 +251,6 @@ export class ProduceComponent {
         throw new Error('Cover creation failed.');
       }
       
-
-      return;
-
       this.phase = 'album';
 
       const album = await this.uploadAlbum();
@@ -261,6 +258,9 @@ export class ProduceComponent {
       this.message = album.msg;
 
       await this.nextContinue();
+
+
+      return;
       if (!this.createdAlbum) {
         this.isUploading = false;
         throw new Error('Album creation failed.');
