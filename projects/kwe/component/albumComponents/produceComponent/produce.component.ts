@@ -468,30 +468,25 @@ export class ProduceComponent {
   private continueResolver: (() => void) | null = null;
 
   private async pause(msg: string): Promise<void> {
-    console.log('in');
     this.ngZone.run(() => {
       this.message = msg;
       this.cdr.detectChanges();
-      console.log('cdr');
     });
-    console.log('pre');
     await this.waitForContinue();
-    console.log('post');
   }
 
   waitForContinue(): Promise<void> {
     return new Promise((resolve) => {
-      this.ngZone.run(() => {
-        this.continueResolver = resolve;
-        this.cdr.detectChanges();
-      });
+      this.continueResolver = resolve;
     });
   }
 
   onContinue(): void {
+    console.log('in');
     if (this.continueResolver) {
       this.continueResolver();
       this.continueResolver = null;
+      this.cdr.detectChanges();
     }
   }
 }
