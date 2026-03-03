@@ -209,6 +209,12 @@
   justify-content: center;
 }
 
+.calendar-selected-ico-img {
+  flex: 1;
+  max-height: 0.5rem;
+  max-width: 0.5rem;
+}
+
 .calendar-mode {
   flex: 0 0 2.5rem;
   display: flex;
