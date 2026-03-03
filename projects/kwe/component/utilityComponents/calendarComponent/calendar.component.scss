@@ -154,6 +154,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+  background-color: whitesmoke;
 }
 
 .calendar-simple-presets {
@@ -162,7 +163,6 @@
   display: flex;
   flex-direction: column;
   padding: 1rem;
-  background-color: whitesmoke;
 }
 
 .calendar-preset-option {
@@ -183,15 +183,6 @@
   flex-direction: column;
   align-items: start;
   justify-content: center;
-}
-
-.calendar-selected-range {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0rem 1rem 1rem 3.25rem;
-  background-color: whitesmoke;
 }
 
 .calendar-selected-range-dates {
