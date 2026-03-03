@@ -57,6 +57,10 @@ export class CollectionComponent {
     private cdr: ChangeDetectorRef,
   ) {
     this.platform = this.platformService.platform;
+    this.albumService.albums$.subscribe((list) => {
+      this.albumChunk = list;
+      this.loadTracksForAlbums(list);
+    });
   }
 
   ngOnInit(): void {
@@ -74,11 +78,6 @@ export class CollectionComponent {
         }
 
         this.CurrentArtist = artist;
-
-        this.albumService.albums$.subscribe((list) => {
-          this.albumChunk = list;
-          this.loadTracksForAlbums(list);
-        });
       },
       error: (err) => console.error('Failed to load artist:', err),
     });

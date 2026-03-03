@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs/promises');
 
 const getUserModel = require('../models/user.model');
+const getArtistModel = require('../models/artist.model');
 const getAlbumModel = require('../models/album.model');
 
 const sanitizers = require('../services/sanitizer.service');
@@ -42,6 +43,10 @@ const newAlbum = async (req, res) => {
       return res.status(400).json({ error: 'AlbumCover is required.' });
     }
 
+    const ArtistModel = getArtistModel(req.dbName);
+
+    const artist = await ArtistModel.findById(AlbumUserID).select('Name').lean();
+
     /* =========================================================
        CREATE ALBUM DOCUMENT
        ========================================================= */
@@ -66,6 +71,7 @@ const newAlbum = async (req, res) => {
         ...album.toObject(),
         AlbumID: album._id.toString(),
         AlbumUsername: user.Username,
+        AlbumArtist: artist.Name,
       },
     });
   } catch (err) {
@@ -91,6 +97,10 @@ const getAlbum = async (req, res) => {
       return res.status(404).json({ error: 'Album not found' });
     }
 
+    const ArtistModel = getArtistModel(req.dbName);
+
+    const artist = await ArtistModel.findById(AlbumUserID).select('Name').lean();
+
     return res.status(200).json({
       Album: {
         ...album,
@@ -99,6 +109,7 @@ const getAlbum = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory.category),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory.subcategory),
         },
+        AlbumArtist: artist.Name,
       },
     });
   } catch (err) {
@@ -112,12 +123,6 @@ const getAlbum = async (req, res) => {
    ========================================================= */
 const getAlbumChunk = async (req, res) => {
   try {
-    res.setHeader('Content-Encoding', 'identity');
-    console.log('\n================ GET ALBUM CHUNK ================');
-    console.log('Timestamp:', new Date().toISOString());
-    console.log('DB Origin:', req.dbName);
-    console.log('Raw Query Params:', req.query);
-
     let {
       limit,
       lastID,
@@ -181,21 +186,17 @@ const getAlbumChunk = async (req, res) => {
       console.log(`→ Pagination: _id ${direction === 'up' ? '>' : '<'} ${lastID}`);
     }
 
-    console.log('Final Mongo Filter:', JSON.stringify(filter, null, 2));
-    console.log('Sort Order:', sortOrder);
-    console.log('Limit:', chunkLimit);
-
     /* ---------- QUERY ---------- */
     const AlbumModel = getAlbumModel(req.dbName);
-    console.log('Using AlbumModel from DB:', req.dbName);
+    const ArtistModel = getArtistModel(req.dbName);
 
     const albums = await AlbumModel.find(filter).sort({ _id: sortOrder }).limit(chunkLimit).lean();
-
-    console.log(`→ Query returned ${albums.length} album(s)`);
 
     /* ---------- HYDRATION ---------- */
     const formatted = await Promise.all(
       albums.map(async (album) => {
+        const artist = await ArtistModel.findById(album.AlbumUserID).select('Name').lean();
+
         return {
           ...album,
           AlbumID: album._id.toString(),
@@ -203,11 +204,10 @@ const getAlbumChunk = async (req, res) => {
             category: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory.category),
             subcategory: sanitizers.insertSpacesBetweenLowerUpper(album.AlbumCategory.subcategory),
           },
+          AlbumArtist: artist?.Name || null,
         };
       }),
     );
-
-    console.log('→ Sending response with', formatted.length, 'album(s)');
     return res.status(200).json({ Albums: formatted });
   } catch (err) {
     console.error('❌ Album chunk failed:', err);
@@ -258,6 +258,10 @@ const updateAlbumInternal = async (req, res) => {
       return res.status(404).json({ error: 'Album not found' });
     }
 
+    const ArtistModel = getArtistModel(req.dbName);
+
+    const artist = await ArtistModel.findById(AlbumUserID).select('Name').lean();
+
     return res.status(200).json({
       message: 'Album updated',
       Album: {
@@ -267,6 +271,7 @@ const updateAlbumInternal = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumCategory.category),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumCategory.subcategory),
         },
+        AlbumArtis: artist.Name,
       },
     });
   } catch (err) {

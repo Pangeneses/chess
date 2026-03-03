@@ -65,6 +65,7 @@ export class AlbumService {
         category: CategoryEnum.Unspecified,
         subcategory: UnspecifiedEnum.Unspecified,
       },
+      AlbumArtist: data.AlbumArtist ?? '',
       AlbumHashtags: Array.isArray(data.AlbumHashtags) ? data.AlbumHashtags : [],
       AlbumDate: data.AlbumDate ?? new Date().toISOString(),
       AlbumVisibility: data.AlbumVisibility ?? true,

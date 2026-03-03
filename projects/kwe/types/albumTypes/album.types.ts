@@ -38,6 +38,7 @@ export interface Album {
 
 export interface AlbumExtended extends Album {
   AlbumID: string;
+  AlbumArtist: string;
 }
 
 export interface AlbumsResponse {
