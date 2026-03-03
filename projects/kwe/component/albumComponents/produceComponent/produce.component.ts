@@ -281,14 +281,13 @@ export class ProduceComponent {
     this.coverFilename = (await firstValueFrom(this.albumService.uploadAlbumCover(form))).filename;
 
     if (!this.coverFilename) {
-      return null;
       await this.pause('Cover creation failed.');
       this.isUploadingCover = false;
       return null;
     } else {
-      return null;
       await this.pause('Cover creation succeeded.');
       this.isUploadingCover = false;
+      return null;
       return this.coverFilename;
     }
   }
@@ -475,7 +474,7 @@ export class ProduceComponent {
       this.message = msg;
       this.cdr.detectChanges();
     });
-    await this.waitForContinue();
+    //await this.waitForContinue();
   }
 
   waitForContinue(): Promise<void> {
