@@ -474,21 +474,26 @@ export class ProduceComponent {
       this.message = msg;
       this.cdr.detectChanges();
     });
-    //await this.waitForContinue();
+    await this.waitForContinue();
   }
 
-  waitForContinue(): Promise<void> {
-    return new Promise((resolve) => {
-      this.continueResolver = resolve;
-    });
-  }
+  private shouldContinue = false;
 
   onContinue(): void {
     console.log('in');
-    if (this.continueResolver) {
-      this.continueResolver();
-      this.continueResolver = null;
-      this.cdr.detectChanges();
-    }
+    this.shouldContinue = true;
+    this.cdr.detectChanges();
+  }
+
+  waitForContinue(): Promise<void> {
+    this.shouldContinue = false;
+    return new Promise((resolve) => {
+      const interval = setInterval(() => {
+        if (this.shouldContinue) {
+          clearInterval(interval);
+          resolve();
+        }
+      }, 100);
+    });
   }
 }
