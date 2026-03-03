@@ -243,7 +243,6 @@ export class ProduceComponent {
       const cover = await this.uploadCover();
       this.coverFilename = cover.ret;
       this.message = cover.msg;
-      this.cdr.detectChanges();
 
       await this.nextContinue();
       if (!this.coverFilename) {
@@ -257,10 +256,9 @@ export class ProduceComponent {
       this.createdAlbum = album.ret;
       this.message = album.msg;
 
+      console.log(this.createdAlbum);
+
       await this.nextContinue();
-
-
-      return;
       if (!this.createdAlbum) {
         this.isUploading = false;
         throw new Error('Album creation failed.');
