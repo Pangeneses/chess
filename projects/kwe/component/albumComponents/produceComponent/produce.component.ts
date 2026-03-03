@@ -468,11 +468,15 @@ export class ProduceComponent {
   private continueResolver: (() => void) | null = null;
 
   private async pause(msg: string): Promise<void> {
+    console.log('in');
     this.ngZone.run(() => {
       this.message = msg;
       this.cdr.detectChanges();
+      console.log('cdr');
     });
+    console.log('pre');
     await this.waitForContinue();
+    console.log('post');
   }
 
   waitForContinue(): Promise<void> {
@@ -485,11 +489,9 @@ export class ProduceComponent {
   }
 
   onContinue(): void {
-    console.log('in');
     if (this.continueResolver) {
       this.continueResolver();
       this.continueResolver = null;
     }
-    this.cdr.detectChanges();
   }
 }
