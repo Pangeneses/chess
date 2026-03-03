@@ -22,7 +22,6 @@ const newAlbum = async (req, res) => {
     }
 
     const UserModel = getUserModel(req.dbName);
-
     const user = await UserModel.findById(AlbumUserID).select('Username').lean();
 
     if (!user) {
@@ -43,12 +42,6 @@ const newAlbum = async (req, res) => {
       return res.status(400).json({ error: 'AlbumCover is required.' });
     }
 
-    const ArtistModel = getArtistModel(req.dbName);
-    const artist = await ArtistModel.findOne({ UserID: album.AlbumUserID }).select('Name').lean();
-
-    /* =========================================================
-       CREATE ALBUM DOCUMENT
-       ========================================================= */
     const AlbumModel = getAlbumModel(req.dbName);
 
     const album = await AlbumModel.create({
@@ -64,17 +57,21 @@ const newAlbum = async (req, res) => {
       AlbumVisibility: true,
     });
 
+    const ArtistModel = getArtistModel(req.dbName);
+    const artist = await ArtistModel.findOne({ UserID: AlbumUserID }).select('Name').lean();
+
     return res.status(201).json({
       message: 'Album created',
       Album: {
         ...album.toObject(),
         AlbumID: album._id.toString(),
         AlbumUsername: user.Username,
-        AlbumArtist: artist.Name,
+        AlbumArtist: artist?.Name || null,
       },
     });
   } catch (err) {
     console.error('\n❌ Create album failed:', err);
+    return res.status(500).json({ error: 'Failed to create album' });  // ← was missing!
   }
 };
 
@@ -259,7 +256,7 @@ const updateAlbumInternal = async (req, res) => {
     }
 
     const ArtistModel = getArtistModel(req.dbName);
-    const artist = await ArtistModel.findOne({ UserID: album.AlbumUserID }).select('Name').lean();
+    const artist = await ArtistModel.findOne({ UserID: updated.AlbumUserID }).select('Name').lean();
 
     return res.status(200).json({
       message: 'Album updated',
@@ -270,7 +267,7 @@ const updateAlbumInternal = async (req, res) => {
           category: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumCategory.category),
           subcategory: sanitizers.insertSpacesBetweenLowerUpper(updated.AlbumCategory.subcategory),
         },
-        AlbumArtis: artist.Name,
+        AlbumArtist: artist.Name,
       },
     });
   } catch (err) {
