@@ -7,7 +7,7 @@
   <div class="collection-list-card">
     @if (platform == 'baphomet') {
       <div class="collection-list-new" [routerLink]="['/produce']" routerLinkActive="active">
-        <img src="/icons/turntable.svg" alt="New Stream" />
+        <img class="collection-list-new-img" src="/icons/turntable.svg" alt="New Stream" />
       </div>
     } @else {
       <div class="collection-list-new"></div>
@@ -24,7 +24,7 @@
                 <div class="album-track">
                   <div class="track-title">{{ track.TrackTitle }}</div>
                   <div class="track-play" (click)="listenToAlbum(album.AlbumID)">
-                    <img src="/icons/play.svg" alt="Play" />
+                    <img class="track-play-img" src="/icons/play.svg" alt="Play" />
                   </div>
                 </div>
               }

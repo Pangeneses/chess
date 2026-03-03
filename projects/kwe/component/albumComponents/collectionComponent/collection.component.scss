@@ -48,8 +48,9 @@
   background-color: whitesmoke;
 }
 
-.collection-list-new img {
-  width: 90%;
+.collection-list-new-img {
+  flex: 1;
+  max-width: 75%;
 }
 
 .collection-listed {
@@ -62,54 +63,30 @@
 }
 
 .collection-album-card {
-  flex: 1 0 auto;
-  max-height: 11rem;
-  overflow: hidden;
+  flex: 0 0 9rem;
+  min-height: 0;
   display: flex;
   flex-direction: row;
 }
 
 .album-content {
-  flex: 1 1 67.5%;
+  flex: 1;
   display: flex;
   flex-direction: column;
   padding: 0.15rem;
-  gap: 0.15rem;
   background-color: whitesmoke;
-}
-
-.album-image {
-  flex: 1 1 32.5%;
-  max-height: 100%;
-  min-width: 32.5%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: black;
-}
-
-.album-image img {
-  object-fit: contain;
-  max-height: 100%;
-  max-width: 100%;
-  height: 100%;
-  width: 100%;
 }
 
 .album-title {
   flex: 0 0 3rem;
   font-size: 1.5em;
-  max-height: 3rem;
+  min-height: 0;
   min-width: 100%;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
   overflow: hidden;
   text-overflow: ellipsis;
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 0.5rem;
   border-bottom: 1px solid black;
 }
 
@@ -124,37 +101,41 @@
 .album-track {
   flex: 0 0 2rem;
   width: 100%;
-  border: 1px solid black;
   display: flex;
   flex-direction: row;
+  border: 1px solid black;
 }
 
 .track-title {
   flex: 1;
+  min-width: 0;
   height: 100%;
   font-size: 1.25rem;
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 0.4rem;
 }
 
 .track-play {
   flex: 0 0 2rem;
   height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
 }
 
 .track-play img {
   object-fit: contain;
-  max-height: 90%;
-  max-width: 90%;
-  height: 90%;
-  width: 90%;
+  max-height: 80%;
+  max-width: 80%;
+  height: 80%;
+  width: 80%;
 }
 
 .album-footer {
-  flex: 0 0 0.8rem;
-  padding: 0.25rem 0.5rem 0rem 0.5rem;
+  flex: 0 0 1rem;
+  padding-left: 0.5rem;
   display: flex;
   flex-direction: row;
   border-top: 1px solid black;
@@ -176,10 +157,30 @@
 }
 
 .album-hashtags {
-  flex: 0 0 0.8rem;
-  padding-top: 0.5rem;
+  flex: 0 0 1rem;
   font-size: 0.6em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   border-top: 1px solid black;
+}
+
+.album-image {
+  flex: 0 0 16rem;
+  max-height: 100%;
+  min-width: 9rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+}
+
+.album-image-img {
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+  height: 100%;
+  width: 100%;
 }
 
 .collection-footer {
