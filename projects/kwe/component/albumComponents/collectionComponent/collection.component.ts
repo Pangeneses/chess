@@ -89,12 +89,9 @@ export class CollectionComponent {
   --------------------------------------------- */
   private loadTracksForAlbums(albums: AlbumExtended[]): void {
     albums.forEach((album) => {
-      // Skip if already loaded
       if (this.albumTracksMap.has(album.AlbumID)) {
         return;
       }
-
-      console.log(album);
 
       this.trackService.getTracksByAlbumID(album.AlbumID).subscribe({
         next: (tracks) => {
