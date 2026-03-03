@@ -94,6 +94,8 @@ export class CollectionComponent {
         return;
       }
 
+      console.log(album);
+
       this.trackService.getTracksByAlbumID(album.AlbumID).subscribe({
         next: (tracks) => {
           this.albumTracksMap.set(
