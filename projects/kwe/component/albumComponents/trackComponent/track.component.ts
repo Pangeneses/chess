@@ -51,6 +51,7 @@ export class TrackComponent implements OnInit {
   @Output() trackValidated = new EventEmitter<boolean>();
   @Output() uploadProgress = new EventEmitter<number>();
 
+  trackID: string = '';
   trackFile: File | null = null;
   trackURL: string = this.TRACK_REPO + '/ReDS.mp4';
 
@@ -81,12 +82,6 @@ export class TrackComponent implements OnInit {
     TrackFilename: '',
     TrackDate: '',
   };
-
-  trackID: string = '';
-
-  isUploading = false;
-  isUploaded = false;
-  uploadError: string | null = null;
 
   @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
@@ -250,9 +245,7 @@ export class TrackComponent implements OnInit {
      UPLOAD TRACK
   --------------------------------------------- */
   public async uploadTrack(): Promise<TrackExtended> {
-    console.log(`\n========== uploadTrack() START (Track #${this.track.TrackNumber}) ==========`);
-
-    if (this.isUploaded && this.trackID) {
+    if (this.trackID !== '') {
       return this.track as TrackExtended;
     }
 
@@ -260,9 +253,6 @@ export class TrackComponent implements OnInit {
       if (!this.trackFile) throw new Error(`Track ${this.track.TrackNumber} missing file`);
       if (!this.albumID) throw new Error(`Track ${this.track.TrackNumber} missing AlbumID`);
       if (!this.userID) throw new Error(`Track ${this.track.TrackNumber} missing UserID`);
-
-      this.isUploading = true;
-      this.uploadProgress.emit(0);
 
       const fileForm = new FormData();
       fileForm.append('file', this.trackFile);
@@ -285,15 +275,10 @@ export class TrackComponent implements OnInit {
       this.trackID = trackRes.TrackID;
       this.track.TrackID = trackRes.TrackID;
       this.track.TrackFilename = trackRes.TrackFilename;
-      this.isUploaded = true;
-
-      this.uploadProgress.emit(100);
-      this.trackUploaded.emit(trackRes);
 
       return trackRes;
     } catch (err) {
-      this.isUploading = false;
-      this.uploadError = err instanceof Error ? err.message : 'Upload failed';
+      err instanceof Error ? err.message : 'Upload failed';
       throw err;
     }
   }
@@ -302,40 +287,18 @@ export class TrackComponent implements OnInit {
      DELETE TRACK (Rollback)
   --------------------------------------------- */
   public async deleteTrack(): Promise<void> {
-    console.log(`\n========== deleteTrack() START (Track #${this.track.TrackNumber}) ==========`);
-
     if (!this.trackID) {
-      console.log(`⚠ Track #${this.track.TrackNumber} has no ID, nothing to delete`);
-      return;
+      throw new Error(`⚠ Track #${this.track.TrackNumber} has no ID, nothing to delete`);
     }
 
     try {
-      console.log(`Deleting Track #${this.track.TrackNumber} (ID: ${this.trackID})…`);
-
       await firstValueFrom(this.trackService.deleteTrack(this.trackID));
 
-      console.log(`✔ Track #${this.track.TrackNumber} deleted successfully`);
-
-      // Optionally delete the file if separate endpoint
-      if (this.track.TrackFilename) {
-        try {
-          await firstValueFrom(this.trackService.deleteTrackFile(this.track.TrackFilename));
-          console.log(`✔ Track file deleted: ${this.track.TrackFilename}`);
-        } catch (fileErr) {
-          console.warn(`⚠ Failed to delete track file:`, fileErr);
-        }
-      }
-
-      // Reset state
       this.trackID = '';
-      this.isUploaded = false;
       this.track.TrackID = undefined;
       this.track.TrackFilename = '';
-
-      console.log(`========== deleteTrack() END (Track #${this.track.TrackNumber}) ==========\n`);
     } catch (err) {
-      console.error(`❌ deleteTrack() ERROR (Track #${this.track.TrackNumber})`, err);
-      throw err;
+      throw new Error(`❌ deleteTrack(${this.track.TrackNumber}) ERROR: ${err}`);
     }
   }
 
