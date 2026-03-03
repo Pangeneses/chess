@@ -287,7 +287,6 @@ export class ProduceComponent {
     } else {
       await this.pause('Cover creation succeeded.');
       this.isUploadingCover = false;
-      return null;
       return this.coverFilename;
     }
   }
