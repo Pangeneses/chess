@@ -276,6 +276,7 @@
   height: 100%;
   backdrop-filter: blur(10px);
   z-index: 997;
+  pointer-events: none;
 }
 
 .produce-upload,
@@ -295,6 +296,7 @@
   background-color: whitesmoke;
   border: 0.25rem solid #544380;
   z-index: 998;
+  pointer-events: all;
 }
 
 .produce-upload-message {
