@@ -220,9 +220,10 @@ export class ProduceComponent {
       this.coverFilename = await this.uploadCover();
 
       if (!this.coverFilename) {
-        return;
         throw new Error('Failed to upload cover.');
       }
+
+      this.cdr.detectChanges();
 
       this.createdAlbum = await this.uploadAlbum();
 
