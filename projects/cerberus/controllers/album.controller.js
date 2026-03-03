@@ -197,6 +197,9 @@ const getAlbumChunk = async (req, res) => {
       albums.map(async (album) => {
         const artist = await ArtistModel.findById(album.AlbumUserID).select('Name').lean();
 
+        console.log(album.AlbumUserID);
+        console.log(artist);
+
         return {
           ...album,
           AlbumID: album._id.toString(),
