@@ -44,8 +44,7 @@ const newAlbum = async (req, res) => {
     }
 
     const ArtistModel = getArtistModel(req.dbName);
-
-    const artist = await ArtistModel.findById(AlbumUserID).select('Name').lean();
+    const artist = await ArtistModel.findOne({ UserID: album.AlbumUserID }).select('Name').lean();
 
     /* =========================================================
        CREATE ALBUM DOCUMENT
@@ -98,8 +97,7 @@ const getAlbum = async (req, res) => {
     }
 
     const ArtistModel = getArtistModel(req.dbName);
-
-    const artist = await ArtistModel.findById(AlbumUserID).select('Name').lean();
+    const artist = await ArtistModel.findOne({ UserID: album.AlbumUserID }).select('Name').lean();
 
     return res.status(200).json({
       Album: {
@@ -195,10 +193,9 @@ const getAlbumChunk = async (req, res) => {
     /* ---------- HYDRATION ---------- */
     const formatted = await Promise.all(
       albums.map(async (album) => {
-        const artist = await ArtistModel.findById(album.AlbumUserID).select('Name').lean();
-
-        console.log(album.AlbumUserID);
-        console.log(artist);
+        const artist = await ArtistModel.findOne({ UserID: album.AlbumUserID })
+          .select('Name')
+          .lean();
 
         return {
           ...album,
@@ -262,8 +259,7 @@ const updateAlbumInternal = async (req, res) => {
     }
 
     const ArtistModel = getArtistModel(req.dbName);
-
-    const artist = await ArtistModel.findById(AlbumUserID).select('Name').lean();
+    const artist = await ArtistModel.findOne({ UserID: album.AlbumUserID }).select('Name').lean();
 
     return res.status(200).json({
       message: 'Album updated',
