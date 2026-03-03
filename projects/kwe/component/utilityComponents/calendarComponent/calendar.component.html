@@ -84,112 +84,110 @@
       </div>
     } @else {
       <div class="calendar-simple">
-        <div class="calendar-simple-presets">
-          <label class="calendar-preset-option">
-            <input
-              class="calendar-radio-btn"
-              type="radio"
-              name="dateRange"
-              value="today"
-              [(ngModel)]="selectedPreset"
-              (change)="onPresetChange()"
-            />
-            <div class="calendar-radio-txt">Today</div>
-          </label>
+        <label class="calendar-preset-option">
+          <input
+            class="calendar-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="today"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="calendar-radio-txt">Today</div>
+        </label>
 
-          <label class="calendar-preset-option">
-            <input
-              class="calendar-radio-btn"
-              type="radio"
-              name="dateRange"
-              value="yesterday"
-              [(ngModel)]="selectedPreset"
-              (change)="onPresetChange()"
-            />
-            <div class="calendar-radio-txt">Yesterday</div>
-          </label>
+        <label class="calendar-preset-option">
+          <input
+            class="calendar-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="yesterday"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="calendar-radio-txt">Yesterday</div>
+        </label>
 
-          <label class="calendar-preset-option">
-            <input
-              class="calendar-radio-btn"
-              type="radio"
-              name="dateRange"
-              value="pastWeek"
-              [(ngModel)]="selectedPreset"
-              (change)="onPresetChange()"
-            />
-            <div class="calendar-radio-txt">Last 7 Days</div>
-          </label>
+        <label class="calendar-preset-option">
+          <input
+            class="calendar-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="pastWeek"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="calendar-radio-txt">Last 7 Days</div>
+        </label>
 
-          <label class="calendar-preset-option">
-            <input
-              class="calendar-radio-btn"
-              type="radio"
-              name="dateRange"
-              value="previousWeek"
-              [(ngModel)]="selectedPreset"
-              (change)="onPresetChange()"
-            />
-            <div class="calendar-radio-txt">Previous 7 Days</div>
-          </label>
+        <label class="calendar-preset-option">
+          <input
+            class="calendar-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="previousWeek"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="calendar-radio-txt">Previous 7 Days</div>
+        </label>
 
-          <label class="calendar-preset-option">
-            <input
-              class="calendar-radio-btn"
-              type="radio"
-              name="dateRange"
-              value="pastMonth"
-              [(ngModel)]="selectedPreset"
-              (change)="onPresetChange()"
-            />
-            <div class="calendar-radio-txt">Last 30 Days</div>
-          </label>
+        <label class="calendar-preset-option">
+          <input
+            class="calendar-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="pastMonth"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="calendar-radio-txt">Last 30 Days</div>
+        </label>
 
-          <label class="calendar-preset-option">
-            <input
-              class="calendar-radio-btn"
-              type="radio"
-              name="dateRange"
-              value="previousMonth"
-              [(ngModel)]="selectedPreset"
-              (change)="onPresetChange()"
-            />
-            <div class="calendar-radio-txt">Previous 30 Days</div>
-          </label>
+        <label class="calendar-preset-option">
+          <input
+            class="calendar-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="previousMonth"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="calendar-radio-txt">Previous 30 Days</div>
+        </label>
 
-          <label class="calendar-preset-option">
-            <input
-              class="calendar-radio-btn"
-              type="radio"
-              name="dateRange"
-              value="pastYear"
-              [(ngModel)]="selectedPreset"
-              (change)="onPresetChange()"
-            />
-            <div class="calendar-radio-txt">This Year</div>
-          </label>
+        <label class="calendar-preset-option">
+          <input
+            class="calendar-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="pastYear"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="calendar-radio-txt">This Year</div>
+        </label>
 
-          <label class="calendar-preset-option">
-            <input
-              class="calendar-radio-btn"
-              type="radio"
-              name="dateRange"
-              value="allTime"
-              [(ngModel)]="selectedPreset"
-              (change)="onPresetChange()"
-            />
-            <div class="calendar-radio-txt">All Time</div>
-          </label>
+        <label class="calendar-preset-option">
+          <input
+            class="calendar-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="allTime"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="calendar-radio-txt">All Time</div>
+        </label>
 
-          <div class="calendar-preset-option">Selected Range:</div>
+        <div class="calendar-preset-option">Selected Range:</div>
 
-          <div class="calendar-selected-range-dates">
-            <div class="calendar-selected-txt">{{ renderStart | date: 'MMM d, yyyy' }}</div>
-            <div class="calendar-selected-txt">
-              <img class="calendar-selected-ico-img" src="/icons/arrow-right.svg" alt="Save" />
-            </div>
-            <div class="calendar-selected-txt">{{ renderEnd | date: 'MMM d, yyyy' }}</div>
+        <div class="calendar-selected-range-dates">
+          <div class="calendar-selected-txt">{{ renderStart | date: 'MMM d, yyyy' }}</div>
+          <div class="calendar-selected-txt">
+            <img class="calendar-selected-ico-img" src="/icons/arrow-right.svg" alt="Save" />
           </div>
+          <div class="calendar-selected-txt">{{ renderEnd | date: 'MMM d, yyyy' }}</div>
         </div>
       </div>
     }
