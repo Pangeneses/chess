@@ -121,31 +121,26 @@ export class TrackComponent implements OnInit {
     this.fileInput.nativeElement.click();
   }
 
-  async onFileSelected(event: Event): Promise<void> {
+  onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
 
     if (input.files && input.files.length > 0) {
       this.trackFile = input.files[0];
+      this.trackURL = URL.createObjectURL(this.trackFile);
+      
+      this.mediaService.probeMediaMetadata(this.trackFile).then((metadata) => {
+        this.trackMetadata = metadata;
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (reader.result) {
-          this.trackURL = reader.result as string;
+        const isValid = this.isValidTrackMetadata(metadata);
+        this.trackValidated.emit(isValid);
+
+        if (metadata) {
+          this.track.TrackContainer = metadata;
+          this.track.TrackDate = new Date().toISOString();
         }
-      };
-      reader.readAsDataURL(this.trackFile);
 
-      this.trackMetadata = await this.mediaService.probeMediaMetadata(this.trackFile);
-
-      const isValid = this.isValidTrackMetadata(this.trackMetadata);
-      this.trackValidated.emit(isValid);
-
-      if (this.trackMetadata) {
-        this.track.TrackContainer = this.trackMetadata;
-        this.track.TrackDate = new Date().toISOString();
-      }
-
-      this.cdr.detectChanges();
+        this.cdr.detectChanges();
+      });
     }
   }
 

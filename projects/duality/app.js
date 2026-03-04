@@ -17,11 +17,6 @@ const app = Fastify({
 app.register(fastifyCors, {
   origin: (origin, cb) => {
     const allowedOrigins = [
-      'http://localhost:6001',
-      'http://localhost:6002',
-      'http://localhost:6003',
-      'http://localhost:6004',
-      'http://localhost:6005',
       'https://pangeneses.com',
       'https://hv4d.pangeneses.com',
       'https://www.pangeneses.com',

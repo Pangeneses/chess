@@ -139,12 +139,8 @@ export class RecordComponent {
 
     if (input.files && input.files.length > 0) {
       this.videoFile = input.files[0];
-
-      const reader = new FileReader();
-
-      reader.onload = () => (this.videoURL = reader.result as string);
-
-      reader.readAsDataURL(this.videoFile);
+      this.videoURL = URL.createObjectURL(this.videoFile);
+      this.cdr.detectChanges();
     }
   }
 

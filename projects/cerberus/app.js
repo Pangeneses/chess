@@ -25,11 +25,6 @@ app.use(express.urlencoded({ limit: '100000mb', extended: true }));
 
 app.use('/api/v1', cors({
   origin: [
-    'http://localhost:6001',
-    'http://localhost:6002',
-    'http://localhost:6003',
-    'http://localhost:6004',
-    'http://localhost:6005',
     'https://pangeneses.com',
     'https://upload.pangeneses.com',
     'https://hv4d.pangeneses.com',
