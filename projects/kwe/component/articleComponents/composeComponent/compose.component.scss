@@ -108,21 +108,27 @@
   background-color: whitesmoke;
 }
 
-.compose-detail-l {
+.engage-detail-l {
   flex: 0 0 1.5rem;
+  width: 100%;
   font-size: 1em;
-  line-height: 1.2em;
+  line-height: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
 }
 
-.compose-detail-p {
+.engage-detail-p {
   flex: 1;
-  min-width: 0;
+  min-height: 0;
+  width: 100%;
   font-size: 1em;
-  line-height: 1.2em;
-  gap: 0.15rem;
+  line-height: 1em;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.15rem;
   text-wrap: wrap;
-  border: none;
-  outline: none;
 }
 
 .compose-access,

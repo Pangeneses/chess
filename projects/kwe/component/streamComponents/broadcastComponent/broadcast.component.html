@@ -5,36 +5,30 @@
   <div class="broadcast-card">
     <div class="broadcast-nav">
       @if (!isLive) {
-        <div class="broadcast-nav-go-live" [class.live]="isLive" (click)="startBroadcast()">
-          <img src="/icons/monitor-play.svg" alt="start" />
+        <div class="broadcast-nav-btn" [class.live]="isLive" (click)="startBroadcast()">
+          <img class="broadcast-nav-img" src="/icons/monitor-play.svg" alt="start" />
         </div>
       } @else {
-        <div class="broadcast-nav-preview" (click)="openViewerPreview()">
-          <img src="/icons/eye.svg" alt="Preview" />
+        <div class="broadcast-nav-btn" (click)="openViewerPreview()">
+          <img class="broadcast-nav-img" src="/icons/eye.svg" alt="Preview" />
         </div>
       }
-
-      <div
-        class="broadcast-nav-end"
-        (click)="stopBroadcast()"
-        [routerLink]="['/broadcasts']"
-        routerLinkActive="active"
-      >
-        <img src="/icons/monitor-x.svg" alt="end" />
+      <div class="broadcast-nav-btn" (click)="stopBroadcast()">
+        <img class="broadcast-nav-img" src="/icons/monitor-x.svg" alt="end" />
       </div>
     </div>
 
-    <video
-      #localPreview
-      class="broadcast-stream"
-      autoplay
-      muted
-      playsinline
-      (dblclick)="toggleFullscreen($event)"
-    >
-      Your browser does not support video.
-    </video>
     @if (isLive) {
+      <video
+        class="broadcast-preview"
+        #localPreview
+        autoplay
+        muted
+        playsinline
+        (dblclick)="toggleFullscreen($event)"
+      >
+        Your browser does not support video.
+      </video>
       <div class="live-indicator">
         <span class="live-badge">🔴 LIVE</span>
       </div>
@@ -42,19 +36,21 @@
     @if (!isLive) {
       <div class="broadcast-creator-panel">
         <div class="broadcast-placeholder">
-          <img src="/icons/camera.svg" alt="Camera" />
-          <p>Click "Go Live" to start</p>
-          <p>broadcasting</p>
+          <img class="broadcast-placeholder-img" src="/icons/camera.svg" alt="Camera" />
+          <div class="broadcast-detail-l">Click "Go Live" to start</div>
+          <div class="broadcast-detail-l">broadcasting</div>
         </div>
 
         <div class="broadcast-details">
-          <div class="broadcast-creator-details">
-            <p>Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}</p>
-            <p>Date: {{ today | date: 'longDate' }}</p>
-            <p>About: {{ CurrentUser?.UserBio }}</p>
+          <div class="broadcast-detail">
+            <div class="broadcast-detail-l">
+              Author: {{ CurrentUser?.FirstName }} {{ CurrentUser?.LastName }}
+            </div>
+            <div class="broadcast-detail-l">Date: {{ today | date: 'longDate' }}</div>
             @if (streamId) {
-              <p>Stream ID: {{ streamId }}</p>
+              <div class="broadcast-detail-l">Stream ID: {{ streamId }}</div>
             }
+            <div class="broadcast-detail-p">About: {{ CurrentUser?.UserBio }}</div>
           </div>
 
           <app-component-category
@@ -81,7 +77,11 @@
           [disabled]="isLive"
         ></textarea>
 
-        <app-component-document [html]="richTextContent" (htmlChange)="richTextContent = $event">
+        <app-component-document
+          class="broadcast-document"
+          [html]="richTextContent"
+          (htmlChange)="richTextContent = $event"
+        >
         </app-component-document>
       </div>
     }

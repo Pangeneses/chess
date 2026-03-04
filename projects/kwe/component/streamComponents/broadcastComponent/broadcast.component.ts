@@ -8,7 +8,6 @@ import { CategoryComponent } from '../../utilityComponents/categoryComponent/cat
 import { DocumentComponent } from '../../utilityComponents/documentComponent/document.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
-import { UserService } from '../../../service/userService/user.service';
 import { StreamService } from '../../../service/streamService/stream.service';
 
 import { environment } from '../../../environments/environment';
