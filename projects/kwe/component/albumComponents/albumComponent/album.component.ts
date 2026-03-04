@@ -177,7 +177,7 @@ export class AlbumComponent {
   }
 
   mediaSource = '';
-  
+
   playing: number | null = null;
   isPlaying = false;
   isPaused = false;
@@ -191,15 +191,13 @@ export class AlbumComponent {
     const el = this.videoPlayer.nativeElement;
     const isSameTrack = this.playing === trackNumber;
 
-    if (isSameTrack && isPaused) {
-      // resume
+    if (isSameTrack && this.isPaused) {
       el.play();
       this.isPlaying = true;
       this.isPaused = false;
       return;
     }
 
-    // new track
     this.playing = trackNumber;
     this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
     this.isPlaying = false;
