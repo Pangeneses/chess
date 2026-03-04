@@ -64,11 +64,17 @@
       <div class="album-track">
         <div class="track-title">Track #{{ track?.TrackNumber }}: {{ track?.TrackTitle }}</div>
         @if (track?.TrackNumber === playing && (isPlaying || isPaused)) {
+          <div class="track-stop" (click)="onStop()">
+            <img class="track-stop-red" src="/icons/stop-red.jpg" alt="Stop" />
+            <img class="track-stop-img" src="/icons/square.svg" alt="Stop" />
+          </div>
+        }
+        @if (track?.TrackNumber === playing && (isPlaying || isPaused)) {
           <div class="track-pause" (click)="onPause()">
             @if (track?.TrackNumber === playing && isPaused) {
-              <img class="track-pause-red" src="/icons/pause-red.jpg" alt="Playing" />
+              <img class="track-pause-red" src="/icons/pause-red.jpg" alt="Paused" />
             }
-            <img class="track-pause-img" src="/icons/pause.svg" alt="Playing" />
+            <img class="track-pause-img" src="/icons/pause.svg" alt="Pause" />
           </div>
         }
         <div class="track-play" (click)="onPlay(track.TrackNumber)">
