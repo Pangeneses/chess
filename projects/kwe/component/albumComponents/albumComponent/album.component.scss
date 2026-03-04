@@ -246,7 +246,8 @@
 }
 
 .track-play,
-.track-pause {
+.track-pause,
+.track-stop {
   position: relative;
   flex: 0 0 2rem;
   display: flex;
@@ -271,7 +272,11 @@
   50% { opacity: 0.5; }
 }
 
-.track-pause-red {
+.track-pause-red,
+.track-stop-red,
+.track-play-img,
+.track-pause-img,
+.track-stop-img {
   position: absolute;
   inset: 0;
   object-fit: contain;
@@ -279,25 +284,6 @@
   max-width: 100%;
   height: 100%;
   width: 100%;
-}
-
-.track-play-img {
-  position: absolute;
-  inset: 0;
-  object-fit: contain;
-  max-height: 100%;
-  max-width: 100%;
-  height: 100%;
-  width: 100%;
-}
-
-.track-pause-img {
-  position: relative;
-  flex: 0 0 2rem;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
 }
 
 .album-footer {
