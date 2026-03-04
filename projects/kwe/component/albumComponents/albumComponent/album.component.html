@@ -52,6 +52,8 @@
       controls
       playsinline
       (ended)="onVideoEnded()"
+      (play)="isPlaying = true"
+      (pause)="isPlaying = false"
     >
       Your browser does not support the video tag.
     </video>
@@ -62,6 +64,9 @@
       <div class="album-track">
         <div class="track-title">Track #{{ track?.TrackNumber }}: {{ track?.TrackTitle }}</div>
         <div class="track-play" (click)="onPlay(track.TrackNumber)">
+          @if (track?.TrackNumber === playing && isPlaying) {
+            <img src="/icons/play-green.jpg" alt="Playing" />
+          }
           <img src="/icons/play.svg" alt="Play" />
         </div>
       </div>

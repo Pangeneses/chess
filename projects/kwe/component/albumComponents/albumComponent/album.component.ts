@@ -140,7 +140,6 @@ onUserChanged(user: UserExtended): void {
         this.albumTracks = tracks.sort((a, b) => a.TrackNumber - b.TrackNumber);
         console.log('Tracks loaded:', this.albumTracks.length);
 
-        // Initialize first track after tracks are loaded
         this.initializeFirstTrack();
 
         this.cdr.detectChanges();
@@ -182,6 +181,7 @@ onUserChanged(user: UserExtended): void {
 
   mediaSource = '';
   playing = 0;
+  isPlaying = false;
 
   onPlay(TrackNumber: number): void {
     if (!this.albumTracks || this.albumTracks.length === 0) return;
@@ -196,6 +196,8 @@ onUserChanged(user: UserExtended): void {
       const el = this.videoPlayer.nativeElement;
       el.currentTime = 0;
       el.play();
+
+      this.isPlaying = true;
     }
   }
 
@@ -215,6 +217,8 @@ onUserChanged(user: UserExtended): void {
       const el = this.videoPlayer.nativeElement;
       el.currentTime = 0;
       el.play();
+
+      this.isPlaying = false;
     }
   }
 }
