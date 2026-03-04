@@ -56,7 +56,7 @@
 
 .album-creator {
   flex: 0 0 24rem;
-  width: auto;
+  width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -67,7 +67,7 @@
   position: relative;
   flex: 1;
   min-height: 0;
-  width: auto;
+  width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -154,7 +154,7 @@
 
 .album-category {
   flex: 0 0 2rem;
-  width: auto;
+  width: 100%;
   min-width: 0;
   font-size: 1.2rem;
   display: flex;
@@ -166,7 +166,7 @@
 
 .album-subcategory {
   flex: 0 0 2rem;
-  width: auto;
+  width: 100%;
   min-width: 0;
   font-size: 1.2rem;
   display: flex;
@@ -178,7 +178,7 @@
 
 .album-hashtags {
   flex: 0 0 2rem;
-  width: auto;
+  width: 100%;
   min-width: 0;
   font-size: 1.2rem;
   display: flex;
@@ -190,7 +190,7 @@
 
 .album-credits {
   flex: 0 0 2rem;
-  width: auto;
+  width: 100%;
   min-width: 0;
   font-size: 1.2rem;
   display: flex;
