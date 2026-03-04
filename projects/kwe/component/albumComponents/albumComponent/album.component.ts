@@ -182,6 +182,8 @@ export class AlbumComponent {
   isPlaying = false;
   isPaused = false;
 
+  suppressNativeEvents = false;
+
   onPlay(trackNumber: number): void {
     if (!this.albumTracks?.length) return;
 
@@ -210,18 +212,34 @@ export class AlbumComponent {
   }
 
   onPause(): void {
+    this.suppressNativeEvents = true;
     this.videoPlayer.nativeElement.pause();
     this.isPlaying = false;
     this.isPaused = true;
+    this.suppressNativeEvents = false;
   }
 
   onStop(): void {
+    this.suppressNativeEvents = true;
     const el = this.videoPlayer.nativeElement;
     el.pause();
     el.currentTime = 0;
     this.isPlaying = false;
     this.isPaused = false;
     this.playing = null;
+    this.suppressNativeEvents = false;
+  }
+
+  onNativePause(): void {
+    if (this.suppressNativeEvents) return;
+    this.isPlaying = false;
+    this.isPaused = true;
+  }
+
+  onNativePlay(): void {
+    if (this.suppressNativeEvents) return;
+    this.isPlaying = true;
+    this.isPaused = false;
   }
 
   onVideoEnded(): void {
