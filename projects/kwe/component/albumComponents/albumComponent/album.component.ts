@@ -182,6 +182,9 @@ export class AlbumComponent {
   isPlaying = false;
   isPaused = false;
 
+  duration = 0;
+  currentTime = 0;
+
   onPlay(trackNumber: number): void {
     if (!this.albumTracks?.length) return;
 
