@@ -53,7 +53,7 @@
       playsinline
       (ended)="onVideoEnded()"
       (play)="isPlaying = true"
-      (pause)="isPlaying = false, isPaused = true"
+      (pause)="onVideoPaused()"
     >
       Your browser does not support the video tag.
     </video>
