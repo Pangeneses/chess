@@ -202,8 +202,7 @@ onUserChanged(user: UserExtended): void {
   onVideoEnded(): void {
     if (!this.albumTracks || this.albumTracks.length === 0) return;
 
-    if (this.playing + 1 < this.albumTracks.length) {
-      this.playing = this.playing + 1;
+    if (this.playing < this.albumTracks.length) {
       const track = this.albumTracks.find((t: TrackExtended) => t.TrackNumber === this.playing);
       if (!track) {
         alert('Playback failure!');
