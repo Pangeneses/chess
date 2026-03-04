@@ -198,12 +198,17 @@ export class AlbumComponent {
     }
   }
 
+  onPause() {
+    const el = this.videoPlayer.nativeElement;
+    el.pause();
+  }
+
   onVideoEnded(): void {
     if (!this.albumTracks || this.albumTracks.length === 0) return;
 
     if (this.playing < this.albumTracks.length) {
       this.playing++;
-      
+
       const track = this.albumTracks.find((t: TrackExtended) => t.TrackNumber === this.playing);
       if (!track) {
         alert('Playback failure!');
