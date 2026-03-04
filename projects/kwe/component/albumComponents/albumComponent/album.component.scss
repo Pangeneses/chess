@@ -246,6 +246,7 @@
 }
 
 .track-play {
+  position: relative;
   flex: 0 0 2rem;
   display: flex;
   flex-direction: row;
@@ -253,7 +254,7 @@
   justify-content: center;
 }
 
-.track-play img {
+.track-play-img {
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
