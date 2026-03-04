@@ -49,11 +49,8 @@
       #videoPlayer
       class="track-video"
       [src]="mediaSource"
-      controls
       playsinline
       (ended)="onVideoEnded()"
-      (pause)="onNativePause()"
-      (play)="onNativePlay()"
     >
       Your browser does not support the video tag.
     </video>

@@ -182,8 +182,6 @@ export class AlbumComponent {
   isPlaying = false;
   isPaused = false;
 
-  suppressNativeEvents = false;
-
   onPlay(trackNumber: number): void {
     if (!this.albumTracks?.length) return;
 
@@ -204,44 +202,27 @@ export class AlbumComponent {
     this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
     this.isPlaying = false;
     this.isPaused = false;
-    this.cdr.detectChanges();
 
     el.load();
     el.play();
+
     this.isPlaying = true;
   }
 
   onPause(): void {
-    this.suppressNativeEvents = true;
-    this.videoPlayer.nativeElement.pause();
+    const el = this.videoPlayer.nativeElement;
+    el.pause();
     this.isPlaying = false;
     this.isPaused = true;
-    setTimeout(() => (this.suppressNativeEvents = false), 50);
   }
 
   onStop(): void {
-    this.suppressNativeEvents = true;
     const el = this.videoPlayer.nativeElement;
     el.pause();
     el.currentTime = 0;
     this.isPlaying = false;
     this.isPaused = false;
     this.playing = null;
-    setTimeout(() => (this.suppressNativeEvents = false), 50);
-  }
-
-  onNativePause(): void {
-    if (this.suppressNativeEvents) return;
-    this.isPlaying = false;
-    this.isPaused = true;
-    this.cdr.detectChanges();
-  }
-
-  onNativePlay(): void {
-    if (this.suppressNativeEvents) return;
-    this.isPlaying = true;
-    this.isPaused = false;
-    this.cdr.detectChanges();
   }
 
   onVideoEnded(): void {
@@ -263,6 +244,7 @@ export class AlbumComponent {
     const el = this.videoPlayer.nativeElement;
     el.load();
     el.play();
+
     this.isPlaying = true;
     this.isPaused = false;
   }
