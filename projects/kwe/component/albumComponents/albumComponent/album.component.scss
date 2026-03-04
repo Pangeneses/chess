@@ -245,6 +245,15 @@
   padding-left: 0.5rem;
 }
 
+.track-pause-img {
+  position: relative;
+  flex: 0 0 2rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
 .track-play {
   position: relative;
   flex: 0 0 2rem;

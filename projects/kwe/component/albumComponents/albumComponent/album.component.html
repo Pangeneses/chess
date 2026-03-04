@@ -63,10 +63,12 @@
     @for (track of albumTracks; track trackFN($index, track)) {
       <div class="album-track">
         <div class="track-title">Track #{{ track?.TrackNumber }}: {{ track?.TrackTitle }}</div>
+        @if (track?.TrackNumber === playing && isPlaying) {
+          <div class="track-play" (click)="onPause()">
+            <img class="track-pause-img" src="/icons/pause.svg" alt="Playing" />
+          </div>
+        }
         <div class="track-play" (click)="onPlay(track.TrackNumber)">
-          @if (track?.TrackNumber === playing && isPlaying) {
-            <img class="track-pause-img" src="/icons/play-green.jpg" alt="Playing" click="onPause()" />
-          }
           @if (track?.TrackNumber === playing && isPlaying) {
             <img class="track-play-green" src="/icons/play-green.jpg" alt="Playing" />
           }
