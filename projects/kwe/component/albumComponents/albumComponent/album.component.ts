@@ -182,7 +182,7 @@ export class AlbumComponent {
   isPlaying = false;
   isPaused = false;
 
-  suppressNativeEvents = false;
+  suppressNativeEvents = true;
 
   onPlay(trackNumber: number): void {
     if (!this.albumTracks?.length) return;
@@ -212,22 +212,22 @@ export class AlbumComponent {
   }
 
   onPause(): void {
-    this.suppressNativeEvents = true;
+    //this.suppressNativeEvents = true;
     this.videoPlayer.nativeElement.pause();
     this.isPlaying = false;
     this.isPaused = true;
-    this.suppressNativeEvents = false;
+    //this.suppressNativeEvents = false;
   }
 
   onStop(): void {
-    this.suppressNativeEvents = true;
+    //this.suppressNativeEvents = true;
     const el = this.videoPlayer.nativeElement;
     el.pause();
     el.currentTime = 0;
     this.isPlaying = false;
     this.isPaused = false;
     this.playing = null;
-    this.suppressNativeEvents = false;
+    //this.suppressNativeEvents = false;
   }
 
   onNativePause(): void {
