@@ -214,11 +214,6 @@ export class AlbumComponent {
     el.pause();
   }
 
-  onVideoStop() {
-    this.isPlaying = false;
-    this.isPaused = false;
-  }
-
   onStop() {
     this.isPlaying = false;
     this.isPaused = false;
