@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/r
 import { switchMap, tap, EMPTY } from 'rxjs';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { TimesliderComponent } from '../../../component/utilityComponents/timesliderComponent/timeslider.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { PlatformService } from '../../../service/platformService/platform.service';
@@ -19,7 +20,14 @@ import { AlbumExtended, TrackExtended } from '../../../types/albumTypes/album.ty
 
 @Component({
   selector: 'app-component-album',
-  imports: [CommonModule, HeaderComponent, FooterComponent, RouterLink, RouterLinkActive],
+  imports: [
+    CommonModule,
+    HeaderComponent,
+    TimesliderComponent,
+    FooterComponent,
+    RouterLink,
+    RouterLinkActive,
+  ],
   templateUrl: './album.component.html',
   styleUrl: './album.component.scss',
 })
