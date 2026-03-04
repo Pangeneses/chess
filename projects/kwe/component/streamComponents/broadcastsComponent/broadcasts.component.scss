@@ -80,35 +80,6 @@
   }
 }
 
-.stream-content {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0.15rem;
-  background-color: whitesmoke;
-}
-
-.stream-title-row {
-  flex: 0 0 2.5rem;
-  display: flex;
-
-  align-items: center;
-  border-bottom: 1px solid black;
-}
-
-.stream-title {
-  flex: 1 1 auto;
-  font-size: 1.2em;
-  max-height: 3rem;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: inline-block;
-}
-
 .live-badge {
   flex: 0 0 auto;
   padding: 2px 8px;
@@ -120,40 +91,47 @@
   letter-spacing: 0.5px;
 }
 
-.stream-avatar {
-  flex: 1 1 32.5%;
-  max-height: 100%;
-  min-width: 32.5%;
+.stream-content {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: black;
+  flex-direction: column;
+  padding: 0.15rem;
+  background-color: whitesmoke;
 }
 
-.stream-avatar-img {
-  object-fit: contain;
-  max-height: 100%;
-  max-width: 100%;
-  height: 100%;
+.stream-title {
+  flex: 0 0 2.5rem;
+  min-height: 0;
   width: 100%;
-}
-
-.stream-plot {
-  flex: 0 1 5.6rem;
-  font-size: 0.8em;
-  line-height: 1.4em;
-  overflow-y: hidden;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
+  font-size: 1.2em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.stream-footer {
-  flex: 0 0 0.7rem;
-  padding-top: 0.25rem;
+.stream-plot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1rem;
   display: flex;
   flex-direction: row;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.stream-footer {
+  flex: 0 0 1rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding-left: .5rem;
   border-top: 1px solid black;
 }
 
@@ -174,10 +152,34 @@
 }
 
 .stream-hashtags {
-  flex: 0 0 0.7rem;
-  padding-top: 0.5rem;
+  flex: 0 0 1rem;
   font-size: 0.6em;
-  border-top: 1px solid black;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.stream-avatar {
+  flex: 0 0 16rem;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+}
+
+.stream-avatar-img {
+  flex: 1;
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+  height: 100%;
+  width: 100%;
 }
 
 .broadcasts-footer {
