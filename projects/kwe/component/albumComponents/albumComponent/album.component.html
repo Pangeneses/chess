@@ -65,7 +65,7 @@
         <div class="track-title">Track #{{ track?.TrackNumber }}: {{ track?.TrackTitle }}</div>
         <div class="track-play" (click)="onPlay(track.TrackNumber)">
           @if (track?.TrackNumber === playing && isPlaying) {
-            <img class="track-play-img" src="/icons/play-green.jpg" alt="Playing" />
+            <img class="track-play-green" src="/icons/play-green.jpg" alt="Playing" />
           }
           <img class="track-play-img" src="/icons/play.svg" alt="Play" />
         </div>
