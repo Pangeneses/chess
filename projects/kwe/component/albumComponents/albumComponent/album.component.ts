@@ -179,6 +179,7 @@ export class AlbumComponent {
   mediaSource = '';
   playing = 0;
   isPlaying = false;
+  isPaused = false;
 
   onPlay(TrackNumber: number): void {
     if (!this.albumTracks || this.albumTracks.length === 0) return;
@@ -195,10 +196,18 @@ export class AlbumComponent {
       el.play();
 
       this.isPlaying = true;
+      this.isPaused = false;
     }
   }
 
+  onVideoPaused(): void {
+    this.isPlaying = false;
+    this.isPaused = true;
+  }
+
   onPause() {
+    this.isPlaying = false;
+    this.isPaused = true;
     const el = this.videoPlayer.nativeElement;
     el.pause();
   }
@@ -223,6 +232,7 @@ export class AlbumComponent {
       el.play();
 
       this.isPlaying = false;
+      this.isPaused = true;
     }
   }
 }
