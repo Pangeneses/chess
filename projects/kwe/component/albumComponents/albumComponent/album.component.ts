@@ -183,7 +183,7 @@ export class AlbumComponent {
   trackFN(_: number, track: TrackExtended): string {
     return track.TrackID;
   }
-
+  
   mediaSource = '';
 
   playing: number | null = null;
@@ -213,11 +213,28 @@ export class AlbumComponent {
     this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
     this.isPlaying = false;
     this.isPaused = false;
+    this.currentTime = 0;
+    this.duration = 0;
+    this.cdr.detectChanges();
 
     el.load();
     el.play();
-
     this.isPlaying = true;
+  }
+
+  onSeek(time: number): void {
+    this.videoPlayer.nativeElement.currentTime = time;
+    this.currentTime = time;
+  }
+
+  onNativeTimeUpdate(): void {
+    this.currentTime = this.videoPlayer.nativeElement.currentTime;
+    this.cdr.detectChanges();
+  }
+
+  onNativeLoadedMetadata(): void {
+    this.duration = this.videoPlayer.nativeElement.duration || 0;
+    this.cdr.detectChanges();
   }
 
   onPause(): void {
@@ -234,6 +251,7 @@ export class AlbumComponent {
     this.isPlaying = false;
     this.isPaused = false;
     this.playing = null;
+    this.currentTime = 0;
   }
 
   onVideoEnded(): void {
@@ -245,17 +263,19 @@ export class AlbumComponent {
       this.isPlaying = false;
       this.isPaused = false;
       this.playing = null;
+      this.currentTime = 0;
       return;
     }
 
     this.playing = next.TrackNumber;
     this.mediaSource = this.TRACK_REPO + '/' + next.TrackFilename;
+    this.currentTime = 0;
+    this.duration = 0;
     this.cdr.detectChanges();
 
     const el = this.videoPlayer.nativeElement;
     el.load();
     el.play();
-
     this.isPlaying = true;
     this.isPaused = false;
   }
