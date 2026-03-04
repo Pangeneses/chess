@@ -51,59 +51,56 @@ export class AlbumComponent {
     this.platform = this.platformService.platform;
   }
 
-onUserChanged(user: UserExtended): void {
-  this.CurrentUser = user;
+  onUserChanged(user: UserExtended): void {
+    this.CurrentUser = user;
 
-  const nav = this.router.currentNavigation();
-  const navAlbum = nav?.extras?.state?.['album'] || history.state?.album;
+    const nav = this.router.currentNavigation();
+    const navAlbum = nav?.extras?.state?.['album'] || history.state?.album;
 
-  this.route.queryParams.pipe(
+    this.route.queryParams
+      .pipe(
+        switchMap((params) => {
+          const albumID = params['id'];
 
-    switchMap(params => {
-      const albumID = params['id'];
+          if (navAlbum) {
+            this.CurrentAlbum = navAlbum;
+            this.loading = false;
+            this.loadAlbumTracks(navAlbum.AlbumID);
 
-      if (navAlbum) {
-        this.CurrentAlbum = navAlbum;
-        this.loading = false;
-        this.loadAlbumTracks(navAlbum.AlbumID);
+            return this.artistService.getArtistByUserID(navAlbum.AlbumUserID);
+          }
 
-        return this.artistService.getArtistByUserID(navAlbum.AlbumUserID);
-      }
+          if (albumID) {
+            return this.albumService.getAlbumByID(albumID).pipe(
+              tap((album) => {
+                this.CurrentAlbum = album;
+                this.loadAlbumTracks(album.AlbumID);
+              }),
+              switchMap((album) => this.artistService.getArtistByUserID(album.AlbumUserID)),
+            );
+          }
 
-      if (albumID) {
-        return this.albumService.getAlbumByID(albumID).pipe(
-          tap(album => {
-            this.CurrentAlbum = album;
-            this.loadAlbumTracks(album.AlbumID);
-          }),
-          switchMap(album =>
-            this.artistService.getArtistByUserID(album.AlbumUserID)
-          )
-        );
-      }
+          if (user.Username === 'guestuser') {
+            this.error = 'No Album ID provided.';
+            this.loading = false;
+            this.router.navigate(['/collection']);
+          }
 
-      if (user.Username === 'guestuser') {
-        this.error = 'No Album ID provided.';
-        this.loading = false;
-        this.router.navigate(['/collection']);
-      }
-
-      return EMPTY;
-    })
-
-  ).subscribe({
-    next: artist => {
-      if (!artist) {
-        console.log('No artist exists yet for this user.');
-        return;
-      }
-      this.CurrentArtist = artist;
-      this.cdr.detectChanges();
-    },
-    error: err => console.error('Failed to load artist:', err)
-  });
-}
-
+          return EMPTY;
+        }),
+      )
+      .subscribe({
+        next: (artist) => {
+          if (!artist) {
+            console.log('No artist exists yet for this user.');
+            return;
+          }
+          this.CurrentArtist = artist;
+          this.cdr.detectChanges();
+        },
+        error: (err) => console.error('Failed to load artist:', err),
+      });
+  }
 
   loadAlbum(albumID: string): void {
     this.loading = true;
@@ -205,6 +202,8 @@ onUserChanged(user: UserExtended): void {
     if (!this.albumTracks || this.albumTracks.length === 0) return;
 
     if (this.playing < this.albumTracks.length) {
+      this.playing++;
+      
       const track = this.albumTracks.find((t: TrackExtended) => t.TrackNumber === this.playing);
       if (!track) {
         alert('Playback failure!');
