@@ -192,7 +192,9 @@ export class AlbumComponent {
       this.cdr.detectChanges();
 
       const el = this.videoPlayer.nativeElement;
-      el.currentTime = 0;
+      if (!this.isPaused) {
+        el.currentTime = 0;
+      }
       el.play();
 
       this.isPlaying = true;
