@@ -214,11 +214,18 @@ export class AlbumComponent {
     el.pause();
   }
 
-  onStop() {
+  onVideoStop() {
     this.isPlaying = false;
     this.isPaused = false;
     const el = this.videoPlayer.nativeElement;
     el.pause();
+    el.currentTime = 0;
+  }
+
+  onStop() {
+    this.isPlaying = false;
+    this.isPaused = false;
+    const el = this.videoPlayer.nativeElement;
     el.currentTime = 0;
   }
 
