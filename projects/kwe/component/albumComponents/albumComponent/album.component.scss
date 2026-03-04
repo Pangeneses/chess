@@ -255,7 +255,8 @@
 }
 
 .track-play-img {
-  position: relative;
+  position: absolute;
+  inset: 0;
   object-fit: contain;
   max-height: 100%;
   max-width: 100%;
