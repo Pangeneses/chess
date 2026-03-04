@@ -46,14 +46,20 @@
 
   <div class="album-player">
     <video
-      #videoPlayer
       class="track-video"
+      #videoPlayer
       [src]="mediaSource"
       playsinline
       (ended)="onVideoEnded()"
     >
       Your browser does not support the video tag.
     </video>
+    <app-component-timeslider
+      class="track-slider"
+      [currentTime]="currentTime"
+      [duration]="duration"
+      (seek)="onSeek($event)"
+    />
   </div>
 
   <div class="album-track-list">
