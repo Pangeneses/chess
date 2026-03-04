@@ -177,74 +177,75 @@ export class AlbumComponent {
   }
 
   mediaSource = '';
-  playing = 0;
+  
+  playing: number | null = null;
   isPlaying = false;
   isPaused = false;
 
-  onPlay(TrackNumber: number): void {
-    if (!this.albumTracks || this.albumTracks.length === 0) return;
+  onPlay(trackNumber: number): void {
+    if (!this.albumTracks?.length) return;
 
-    const track = this.albumTracks.find((t: TrackExtended) => t.TrackNumber === TrackNumber);
-    if (track) {
-      this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
-      this.playing = track.TrackNumber;
+    const track = this.albumTracks.find((t) => t.TrackNumber === trackNumber);
+    if (!track) return;
 
-      this.cdr.detectChanges();
+    const el = this.videoPlayer.nativeElement;
+    const isSameTrack = this.playing === trackNumber;
 
-      const el = this.videoPlayer.nativeElement;
-      if (!this.isPaused) {
-        el.currentTime = 0;
-      }
+    if (isSameTrack && isPaused) {
+      // resume
       el.play();
-
       this.isPlaying = true;
       this.isPaused = false;
+      return;
     }
+
+    // new track
+    this.playing = trackNumber;
+    this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
+    this.isPlaying = false;
+    this.isPaused = false;
+    this.cdr.detectChanges();
+
+    el.load();
+    el.play();
+    this.isPlaying = true;
   }
 
-  onVideoPaused(): void {
+  onPause(): void {
+    this.videoPlayer.nativeElement.pause();
     this.isPlaying = false;
     this.isPaused = true;
   }
 
-  onPause() {
-    if (this.isPlaying !== false && this.isPaused !== false) {
-      this.isPlaying = false;
-      this.isPaused = true;
-      const el = this.videoPlayer.nativeElement;
-      el.pause();
-    }
-  }
-
-  onStop() {
-    this.isPlaying = false;
-    this.isPaused = false;
+  onStop(): void {
     const el = this.videoPlayer.nativeElement;
     el.pause();
     el.currentTime = 0;
+    this.isPlaying = false;
+    this.isPaused = false;
+    this.playing = null;
   }
 
   onVideoEnded(): void {
-    if (!this.albumTracks || this.albumTracks.length === 0) return;
+    if (!this.albumTracks?.length) return;
+    const nextNumber = (this.playing ?? 0) + 1;
+    const next = this.albumTracks.find((t) => t.TrackNumber === nextNumber);
 
-    if (this.playing < this.albumTracks.length) {
-      this.playing++;
-
-      const track = this.albumTracks.find((t: TrackExtended) => t.TrackNumber === this.playing);
-      if (!track) {
-        alert('Playback failure!');
-        return;
-      }
-      this.mediaSource = this.TRACK_REPO + '/' + track.TrackFilename;
-
-      this.cdr.detectChanges();
-
-      const el = this.videoPlayer.nativeElement;
-      el.currentTime = 0;
-      el.play();
-
+    if (!next) {
       this.isPlaying = false;
-      this.isPaused = true;
+      this.isPaused = false;
+      this.playing = null;
+      return;
     }
+
+    this.playing = next.TrackNumber;
+    this.mediaSource = this.TRACK_REPO + '/' + next.TrackFilename;
+    this.cdr.detectChanges();
+
+    const el = this.videoPlayer.nativeElement;
+    el.load();
+    el.play();
+    this.isPlaying = true;
+    this.isPaused = false;
   }
 }
