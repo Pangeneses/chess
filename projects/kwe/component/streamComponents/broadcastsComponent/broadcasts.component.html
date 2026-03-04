@@ -16,9 +16,7 @@
       @for (stream of liveStreams; track streamTrackFN($index, stream)) {
         <div class="broadcasts-stream-card live" (click)="watchStream(stream)">
           <div class="stream-content">
-            <div class="stream-title-row">
-              <div class="stream-title" [innerHTML]="stream.StreamTitle"></div>
-            </div>
+            <div class="stream-title" [innerHTML]="stream.StreamTitle"></div>
 
             <div class="stream-plot" [innerHTML]="stream.StreamPlot"></div>
 
@@ -39,25 +37,13 @@
             </div>
           </div>
 
-          <div class="stream-image">
-            @if (stream.StreamAvatar) {
-              <img src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}" alt="Stream Image" />
-            } @else {
-              <img
-                src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp"
-                alt="Stream Image"
-              />
-            }
+          <div class="stream-avatar">
+            <img class="stream-avatar-img" src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}" alt="Stream Image" />
           </div>
         </div>
       }
-
-      @if (liveStreams.length > 0) {
-        <div class="section-divider"></div>
-      }
-
       @for (stream of archivedStreams; track streamTrackFN($index, stream)) {
-        <div class="broadcasts-stream-card" (click)="watchStream(stream)">
+        <div class="broadcasts-stream-card live" (click)="watchStream(stream)">
           <div class="stream-content">
             <div class="stream-title" [innerHTML]="stream.StreamTitle"></div>
 
@@ -67,8 +53,8 @@
               <div class="stream-author">
                 {{ stream.StreamUsername }}
               </div>
-              <div class="stream-date">
-                {{ stream.StreamDate | date: 'yyyy-MM-dd' }}
+              <div class="stream-duration">
+                {{ getStreamDuration(stream) }}
               </div>
               <div class="stream-category">
                 {{ stream.StreamCategory.category }}
@@ -80,15 +66,8 @@
             </div>
           </div>
 
-          <div class="stream-image">
-            @if (stream.StreamAvatar) {
-              <img src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}" alt="Stream Image" />
-            } @else {
-              <img
-                src="{{ AVATAR_REPO }}/d741b779-9c57-472a-a983-5c1dcaef7426.webp"
-                alt="Stream Image"
-              />
-            }
+          <div class="stream-avatar">
+            <img class="stream-avatar-img" src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}" alt="Stream Image" />
           </div>
         </div>
       } @empty {
