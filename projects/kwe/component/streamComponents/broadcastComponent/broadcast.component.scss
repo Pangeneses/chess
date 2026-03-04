@@ -99,6 +99,9 @@
 .broadcast-creator-panel {
   flex: 0 0 24rem;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .broadcast-placeholder {
