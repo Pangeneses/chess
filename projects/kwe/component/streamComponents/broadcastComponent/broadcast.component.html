@@ -70,12 +70,14 @@
       </div>
 
       <div class="broadcast-content">
-        <textarea
+        <app-component-title
           class="broadcast-title"
-          placeholder="STREAM TITLE"
-          [(ngModel)]="streamTitle"
-          [disabled]="isLive"
-        ></textarea>
+          placeholder="BROADCAST TITLE"
+          [minHeight]="2.5"
+          [maxHeight]="5.0"
+          [readonly]="false"
+          [(ngModel)]="broadcastTitle"
+        />
 
         <app-component-document
           class="broadcast-document"
