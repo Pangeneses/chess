@@ -234,12 +234,14 @@ export class AlbumComponent {
     if (this.suppressNativeEvents) return;
     this.isPlaying = false;
     this.isPaused = true;
+    this.cdr.detectChanges();
   }
 
   onNativePlay(): void {
     if (this.suppressNativeEvents) return;
     this.isPlaying = true;
     this.isPaused = false;
+    this.cdr.detectChanges();
   }
 
   onVideoEnded(): void {
