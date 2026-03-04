@@ -208,17 +208,18 @@ export class AlbumComponent {
   }
 
   onPause() {
-    this.isPlaying = false;
-    this.isPaused = true;
-    const el = this.videoPlayer.nativeElement;
-    el.pause();
+    if (this.isPlaying !== false && this.isPaused !== false) {
+      this.isPlaying = false;
+      this.isPaused = true;
+      const el = this.videoPlayer.nativeElement;
+      el.pause();
+    }
   }
 
   onStop() {
     this.isPlaying = false;
     this.isPaused = false;
     const el = this.videoPlayer.nativeElement;
-    el.pause();
     el.currentTime = 0;
   }
 
