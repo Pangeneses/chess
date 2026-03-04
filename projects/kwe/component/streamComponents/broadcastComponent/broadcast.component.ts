@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -30,8 +29,6 @@ import {
     DocumentComponent,
     HeaderComponent,
     FooterComponent,
-    RouterLink,
-    RouterLinkActive,
     FormsModule,
   ],
   templateUrl: './broadcast.component.html',
