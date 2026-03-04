@@ -38,7 +38,11 @@
           </div>
 
           <div class="stream-avatar">
-            <img class="stream-avatar-img" src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}" alt="Stream Image" />
+            <img
+              class="stream-avatar-img"
+              src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}"
+              alt="Stream Image"
+            />
           </div>
         </div>
       }
@@ -67,13 +71,15 @@
           </div>
 
           <div class="stream-avatar">
-            <img class="stream-avatar-img" src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}" alt="Stream Image" />
+            <img
+              class="stream-avatar-img"
+              src="{{ AVATAR_REPO }}/{{ stream.StreamAvatar }}"
+              alt="Stream Image"
+            />
           </div>
         </div>
       } @empty {
-        <div class="broadcasts-stream-card">
-          <div class="stream-title">No streams found.</div>
-        </div>
+        <div class="stream-title">No streams found.</div>
       }
     </div>
   </div>
