@@ -112,37 +112,51 @@ export class BroadcastComponent {
     }
 
     if (this.categoryFilter.category === CategoryEnum.Unspecified) {
-      alert('Please specify category.');
+      alert('Cannot start stream: required catagory selection.');
       return;
     }
 
-    try {
-      this.localStream = await navigator.mediaDevices.getUserMedia({
-        video: { width: 1920, height: 1080 },
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      });
-
-      this.localPreview.nativeElement.srcObject = this.localStream;
-
-      const streamData = {
-        StreamUserID: this.CurrentUser!.ID,
-        StreamTitle: this.streamTitle,
-        StreamPlot: this.richTextContent,
-        StreamDate: new Date().toISOString(),
-        StreamCategory: this.categoryFilter,
-        StreamHashtags: this.parseHashtags(this.hashtagInput),
-        StreamVisibility: true,
-        isLive: true,
-      };
-
-      this.streamId = await this.streamService.startProducing(this.localStream, streamData);
-      this.isLive = true;
-
-      alert(`Stream live! ID: ${this.streamId}`);
-    } catch (err) {
-      console.error('BroadcastComponent startBroadcast error', err);
-      alert('Failed to start broadcast');
+    if (
+      this.categoryFilter.subcategory === 'Unspecified' &&
+      !(
+        this.categoryFilter.category === CategoryEnum.ReDS ||
+        this.categoryFilter.category === CategoryEnum.HoRD
+      )
+    ) {
+      alert('Cannot start stream: required subcatagory selection.');
+      return;
     }
+
+  try {
+    this.localStream = await navigator.mediaDevices.getUserMedia({
+      video: { width: 1920, height: 1080 },
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    });
+
+    this.isLive = true;
+    this.cdr.detectChanges();
+
+    this.localPreview.nativeElement.srcObject = this.localStream;
+
+    const streamData = {
+      StreamUserID: this.CurrentUser!.ID,
+      StreamTitle: this.streamTitle,
+      StreamPlot: this.richTextContent,
+      StreamDate: new Date().toISOString(),
+      StreamCategory: this.categoryFilter,
+      StreamHashtags: this.parseHashtags(this.hashtagInput),
+      StreamVisibility: true,
+      isLive: true,
+    };
+
+    this.streamId = await this.streamService.startProducing(this.localStream, streamData);
+
+    alert(`Stream live! ID: ${this.streamId}`);
+  } catch (err) {
+    this.isLive = false; 
+    console.error('BroadcastComponent startBroadcast error', err);
+    alert('Failed to start broadcast');
+  }
   }
 
   stopBroadcast(): void {

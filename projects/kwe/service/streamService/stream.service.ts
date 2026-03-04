@@ -499,8 +499,6 @@ export class StreamService {
 
         mediaStream.addTrack(consumer.track);
 
-        mediaStream.addTrack(consumer.track);
-
         this.consumers.set(`${streamId}-${kind}`, consumer);
       } catch (error) {
         console.warn('startConsuming() failed to consume kind', kind, 'error', error);
