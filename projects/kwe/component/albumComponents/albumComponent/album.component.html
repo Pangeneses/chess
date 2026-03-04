@@ -70,7 +70,7 @@
         <div class="track-title">Track #{{ track?.TrackNumber }}: {{ track?.TrackTitle }}</div>
         @if (track?.TrackNumber === playing && (isPlaying || isPaused)) {
           <div class="track-stop" (click)="onStop()">
-            <img class="track-stop-red" src="/icons/pause-red.jpg" alt="Stop" />
+            <img class="track-stop-red" src="/icons/stop-red.jpg" alt="Stop" />
             <img class="track-stop-img" src="/icons/square.svg" alt="Stop" />
           </div>
         }
