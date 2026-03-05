@@ -26,7 +26,7 @@ async function startRecording(streamId, stream) {
   console.log('startRecording() called:', streamId);
 
   const router = getRouter();
-  const filename = `${uuidv4()}.mp4`;
+  const filename = `${uuidv4()}.webm`;
   const filePath = path.join(PUBLIC_STREAM_DIR, filename);
   const sdpPath = path.join(PUBLIC_STREAM_DIR, `${uuidv4()}.sdp`);
 
@@ -65,7 +65,12 @@ async function startRecording(streamId, stream) {
   await videoTransport.connect({ ip: '127.0.0.1', port: videoRtpPort, rtcpPort: videoRtcpPort });
   await audioTransport.connect({ ip: '127.0.0.1', port: audioRtpPort, rtcpPort: audioRtcpPort });
 
-  console.log('startRecording() ports:', { videoRtpPort, videoRtcpPort, audioRtpPort, audioRtcpPort });
+  console.log('startRecording() ports:', {
+    videoRtpPort,
+    videoRtcpPort,
+    audioRtpPort,
+    audioRtcpPort,
+  });
 
   const videoCodec = videoConsumer.rtpParameters.codecs[0];
   const audioCodec = audioConsumer.rtpParameters.codecs[0];
@@ -97,9 +102,7 @@ async function startRecording(streamId, stream) {
     '-c:v',
     'copy',
     '-c:a',
-    'aac',
-    '-movflags',
-    '+faststart',
+    'libopus',
     filePath,
   ]);
 

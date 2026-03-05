@@ -482,6 +482,8 @@ const deleteStream = async (req, res) => {
    SAVE STREAM ARCHIVE (optional - for post-stream recording)
    ========================================================= */
 const saveStreamArchive = async (req, res) => {
+  console.log('saveStreamArchive body:', req.body);
+  
   try {
     const { mediasoupStreamId, filename } = req.body;
 
