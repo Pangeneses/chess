@@ -177,7 +177,7 @@ export class BroadcastComponent {
     this.isLive = false;
     this.streamId = null;
 
-    this.rou
+    this.router.navigate(['/broadcasts']);
   }
 
   openViewerPreview(): void {
