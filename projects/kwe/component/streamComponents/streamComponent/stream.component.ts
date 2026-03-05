@@ -92,7 +92,7 @@ export class StreamComponent implements OnInit, OnDestroy {
   onClose() {
     this.streamService.disconnectSocket();
 
-    this.router.navigate(['/broadcast']);
+    this.router.navigate(['/broadcasts']);
   }
 
   ngOnDestroy(): void {
