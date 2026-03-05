@@ -133,6 +133,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  overflow: auto;
   gap: 0.15rem;
 }
 
@@ -215,6 +216,7 @@
 .stream-text-container {
   flex: 1;
   height: 100%;
+  background-color: whitesmoke;
 }
 
 .stream-footer {
