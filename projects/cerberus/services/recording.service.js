@@ -1,13 +1,10 @@
 const { spawn } = require('child_process');
 const { getRouter } = require('./mediasoup.service');
-
 const fs = require('fs');
 const path = require('path');
-
 const { v4: uuidv4 } = require('uuid');
 
 const PUBLIC_STREAM_DIR = path.join(__dirname, '../public/stream');
-
 const recordings = new Map();
 
 async function startRecording(streamId, stream) {
@@ -16,79 +13,85 @@ async function startRecording(streamId, stream) {
   const router = getRouter();
   const filename = `${uuidv4()}.mp4`;
   const filePath = path.join(PUBLIC_STREAM_DIR, filename);
+  const sdpPath = path.join(PUBLIC_STREAM_DIR, `${uuidv4()}.sdp`);
+
+  const videoProducer = stream.producers.get('video');
+  const audioProducer = stream.producers.get('audio');
 
   const videoTransport = await router.createPlainTransport({
     listenIp: { ip: '127.0.0.1' },
     rtcpMux: false,
-    comedia: false,
+    comedia: true,
   });
 
   const audioTransport = await router.createPlainTransport({
     listenIp: { ip: '127.0.0.1' },
     rtcpMux: false,
-    comedia: false,
+    comedia: true,
   });
 
-  const videoProducer = stream.producers.get('video');
-  const audioProducer = stream.producers.get('audio');
+  const videoConsumer = await videoTransport.consume({
+    producerId: videoProducer.id,
+    rtpCapabilities: router.rtpCapabilities,
+    paused: false,
+  });
 
-  let videoConsumer = null;
-  let audioConsumer = null;
+  const audioConsumer = await audioTransport.consume({
+    producerId: audioProducer.id,
+    rtpCapabilities: router.rtpCapabilities,
+    paused: false,
+  });
 
-  const ffmpegArgs = ['-y'];
+  const videoPort = videoTransport.tuple.localPort;
+  const videoRtcpPort = videoTransport.rtcpTuple.localPort;
+  const audioPort = audioTransport.tuple.localPort;
+  const audioRtcpPort = audioTransport.rtcpTuple.localPort;
 
-  if (videoProducer) {
-    videoConsumer = await videoTransport.consume({
-      producerId: videoProducer.id,
-      rtpCapabilities: router.rtpCapabilities,
-      paused: false,
-    });
+  console.log('startRecording() ports:', { videoPort, videoRtcpPort, audioPort, audioRtcpPort });
 
-    const videoPort = videoTransport.tuple.localPort;
-    const videoRtcpPort = videoTransport.rtcpTuple.localPort;
-fs.writeFileSync(sdpPath, sdp);
-console.log('SDP written to:', sdpPath);
-console.log('SDP content:', fs.readFileSync(sdpPath, 'utf8'));
-    ffmpegArgs.push(
-      '-protocol_whitelist', 'pipe,udp,rtp',
-      '-f', 'sdp',
-      '-i', buildSDP('video', videoPort, videoRtcpPort, videoConsumer.rtpParameters),
-    );
-  }
+  const videoCodec = videoConsumer.rtpParameters.codecs[0];
+  const audioCodec = audioConsumer.rtpParameters.codecs[0];
 
-  if (audioProducer) {
-    audioConsumer = await audioTransport.consume({
-      producerId: audioProducer.id,
-      rtpCapabilities: router.rtpCapabilities,
-      paused: false,
-    });
+  const sdp = [
+    'v=0',
+    'o=- 0 0 IN IP4 127.0.0.1',
+    's=mediasoup',
+    'c=IN IP4 127.0.0.1',
+    't=0 0',
+    `m=video ${videoPort} RTP/AVP ${videoCodec.payloadType}`,
+    `a=rtpmap:${videoCodec.payloadType} VP8/${videoCodec.clockRate}`,
+    `a=rtcp:${videoRtcpPort}`,
+    `m=audio ${audioPort} RTP/AVP ${audioCodec.payloadType}`,
+    `a=rtpmap:${audioCodec.payloadType} opus/${audioCodec.clockRate}/2`,
+    `a=rtcp:${audioRtcpPort}`,
+    '',
+  ].join('\r\n');
 
-    const audioPort = audioTransport.tuple.localPort;
-    const audioRtcpPort = audioTransport.rtcpTuple.localPort;
+  fs.writeFileSync(sdpPath, sdp);
+  console.log('SDP written to:', sdpPath);
 
-    ffmpegArgs.push(
-      '-protocol_whitelist', 'pipe,udp,rtp',
-      '-f', 'sdp',
-      '-i', buildSDP('audio', audioPort, audioRtcpPort, audioConsumer.rtpParameters),
-    );
-  }
-
-  ffmpegArgs.push(
+  const ffmpeg = spawn('ffmpeg', [
+    '-y',
+    '-protocol_whitelist', 'file,udp,rtp',
+    '-i', sdpPath,
     '-c:v', 'copy',
     '-c:a', 'aac',
     '-movflags', '+faststart',
     filePath,
-  );
-
-  const ffmpeg = spawn('ffmpeg', ffmpegArgs);
+  ]);
 
   ffmpeg.stdout.on('data', (d) => console.log('ffmpeg stdout:', d.toString()));
   ffmpeg.stderr.on('data', (d) => console.log('ffmpeg stderr:', d.toString()));
-  ffmpeg.on('close', (code) => console.log('ffmpeg closed, code:', code));
+  ffmpeg.on('close', (code) => {
+    console.log('ffmpeg closed, code:', code);
+    try { fs.unlinkSync(sdpPath); } catch {}
+  });
+  ffmpeg.on('error', (err) => console.error('ffmpeg spawn error:', err));
 
   recordings.set(streamId, {
     ffmpeg,
     filename,
+    sdpPath,
     videoTransport,
     audioTransport,
     videoConsumer,
@@ -118,41 +121,8 @@ async function stopRecording(streamId) {
 
   recordings.delete(streamId);
 
-  console.log('Recording stopped:', { streamId, filename: rec.filename });
+  console.log('stopRecording() done:', rec.filename);
   return rec.filename;
-}
-
-function buildSDP(kind, port, rtcpPort, rtpParameters) {
-  const codec = rtpParameters.codecs[0];
-  const payloadType = codec.payloadType;
-  const clockRate = codec.clockRate;
-
-  if (kind === 'video') {
-    return [
-      'v=0',
-      'o=- 0 0 IN IP4 127.0.0.1',
-      's=mediasoup',
-      'c=IN IP4 127.0.0.1',
-      't=0 0',
-      `m=video ${port} RTP/AVP ${payloadType}`,
-      `a=rtpmap:${payloadType} VP8/${clockRate}`,
-      `a=rtcp:${rtcpPort}`,
-      '',
-    ].join('\r\n');
-  } else {
-    const channels = codec.channels ?? 2;
-    return [
-      'v=0',
-      'o=- 0 0 IN IP4 127.0.0.1',
-      's=mediasoup',
-      'c=IN IP4 127.0.0.1',
-      't=0 0',
-      `m=audio ${port} RTP/AVP ${payloadType}`,
-      `a=rtpmap:${payloadType} opus/${clockRate}/${channels}`,
-      `a=rtcp:${rtcpPort}`,
-      '',
-    ].join('\r\n');
-  }
 }
 
 module.exports = { startRecording, stopRecording };
