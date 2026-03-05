@@ -65,7 +65,7 @@ async function startRecording(streamId, stream) {
   await videoTransport.connect({ ip: '127.0.0.1', port: videoRtpPort, rtcpPort: videoRtcpPort });
   await audioTransport.connect({ ip: '127.0.0.1', port: audioRtpPort, rtcpPort: audioRtcpPort });
 
-  console.log('startRecording() ports:', { videoPort, videoRtcpPort, audioPort, audioRtcpPort });
+  console.log('startRecording() ports:', { videoRtpPort, videoRtcpPort, audioRtpPort, audioRtcpPort });
 
   const videoCodec = videoConsumer.rtpParameters.codecs[0];
   const audioCodec = audioConsumer.rtpParameters.codecs[0];
