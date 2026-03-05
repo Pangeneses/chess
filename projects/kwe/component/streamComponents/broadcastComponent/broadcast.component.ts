@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
@@ -58,6 +59,7 @@ export class BroadcastComponent {
   today = new Date();
 
   constructor(
+    private router: Router,
     private streamService: StreamService,
     private cdr: ChangeDetectorRef,
   ) {}
@@ -174,6 +176,8 @@ export class BroadcastComponent {
 
     this.isLive = false;
     this.streamId = null;
+
+    this.rou
   }
 
   openViewerPreview(): void {
