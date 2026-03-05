@@ -5,6 +5,8 @@ const axios = require('axios');
 
 const { startRecording, stopRecording } = require('./recording.service');
 
+const headers = { 'x-internal-secret': process.env.INTERNAL_SECRET };
+
 const streams = new Map();
 let io;
 
@@ -299,10 +301,14 @@ function initializeSFUSignaling(server) {
 
       if (filename) {
         try {
-          await axios.post('http://127.0.0.1:50002/api/v1/stream/archive', {
-            mediasoupStreamId: streamId,
-            filename,
-          });
+          await axios.post(
+            'http://127.0.0.1:50002/api/v1/stream/archive',
+            {
+              mediasoupStreamId: streamId,
+              filename,
+            },
+            { headers },
+          );
           console.log('Archive saved to DB:', filename);
         } catch (err) {
           console.error('Failed to save archive to DB:', err.message);
@@ -337,14 +343,17 @@ async function cleanupClient(socketId) {
       transport.close();
       stream.transports.delete(socketId);
 
-      // if this was the broadcaster, stop recording
       const filename = await stopRecording(streamId);
       if (filename) {
         try {
-          await axios.post('http://127.0.0.1:50002/api/v1/stream/archive', {
-            mediasoupStreamId: streamId,
-            filename,
-          });
+          await axios.post(
+            'http://127.0.0.1:50002/api/v1/stream/archive',
+            {
+              mediasoupStreamId: streamId,
+              filename,
+            },
+            { headers },
+          );
         } catch (err) {
           console.error('cleanupClient() failed to save archive:', err.message);
         }

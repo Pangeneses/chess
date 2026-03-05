@@ -11,14 +11,16 @@ const { v4: uuidv4 } = require('uuid');
 const PUBLIC_STREAM_DIR = path.join(__dirname, '../public/stream');
 const recordings = new Map();
 
-function getPort() {
+function getPort(start = 42000) {
   return new Promise((resolve, reject) => {
-    const srv = net.createServer();
-    srv.listen(0, '127.0.0.1', () => {
-      const port = srv.address().port;
-      srv.close(() => resolve(port));
-    });
-    srv.on('error', reject);
+    const tryPort = (port) => {
+      const srv = require('dgram').createSocket('udp4');
+      srv.bind(port, '127.0.0.1', () => {
+        srv.close(() => resolve(port));
+      });
+      srv.on('error', () => tryPort(port + 2));
+    };
+    tryPort(start + Math.floor(Math.random() * 1000) * 2);
   });
 }
 
@@ -35,13 +37,13 @@ async function startRecording(streamId, stream) {
 
   const videoTransport = await router.createPlainTransport({
     listenIp: { ip: '127.0.0.1' },
-    rtcpMux: false,
+    rtcpMux: true, // ← single port for RTP+RTCP
     comedia: false,
   });
 
   const audioTransport = await router.createPlainTransport({
     listenIp: { ip: '127.0.0.1' },
-    rtcpMux: false,
+    rtcpMux: true,
     comedia: false,
   });
 
@@ -57,13 +59,11 @@ async function startRecording(streamId, stream) {
     paused: false,
   });
 
-  const videoRtpPort = await getPort();
-  const videoRtcpPort = await getPort();
-  const audioRtpPort = await getPort();
-  const audioRtcpPort = await getPort();
+  const videoRtpPort = await getPort(42000);
+  const audioRtpPort = await getPort(43000);
 
-  await videoTransport.connect({ ip: '127.0.0.1', port: videoRtpPort, rtcpPort: videoRtcpPort });
-  await audioTransport.connect({ ip: '127.0.0.1', port: audioRtpPort, rtcpPort: audioRtcpPort });
+  await videoTransport.connect({ ip: '127.0.0.1', port: videoRtpPort });
+  await audioTransport.connect({ ip: '127.0.0.1', port: audioRtpPort });
 
   console.log('startRecording() ports:', {
     videoRtpPort,
@@ -83,10 +83,10 @@ async function startRecording(streamId, stream) {
     't=0 0',
     `m=video ${videoRtpPort} RTP/AVP ${videoCodec.payloadType}`,
     `a=rtpmap:${videoCodec.payloadType} VP8/${videoCodec.clockRate}`,
-    `a=rtcp:${videoRtcpPort}`,
+    `a=rtcp-mux`,
     `m=audio ${audioRtpPort} RTP/AVP ${audioCodec.payloadType}`,
     `a=rtpmap:${audioCodec.payloadType} opus/${audioCodec.clockRate}/2`,
-    `a=rtcp:${audioRtcpPort}`,
+    `a=rtcp-mux`,
     '',
   ].join('\r\n');
 

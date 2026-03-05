@@ -1,7 +1,14 @@
 const jwt = require('jsonwebtoken');
 
 function authorize(roles = []) {
-  return async function (request, reply, next) {
+  return async function (req, res, next) {
+    if (
+      req.headers['x-internal-secret'] &&
+      req.headers['x-internal-secret'] === process.env.INTERNAL_SECRET
+    ) {
+      return next();
+    }
+
     const authHeader = request.headers['authorization'];
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
