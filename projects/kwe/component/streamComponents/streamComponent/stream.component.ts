@@ -3,6 +3,7 @@ import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/co
 import { Router } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
+import { TitleComponent } from '../../utilityComponents/titleComponent/title.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
 
 import { StreamService } from '../../../service/streamService/stream.service';
@@ -12,7 +13,7 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
 
 @Component({
   selector: 'app-component-stream',
-  imports: [CommonModule, HeaderComponent, FooterComponent],
+  imports: [CommonModule, TitleComponent, HeaderComponent, FooterComponent],
   templateUrl: './stream.component.html',
   styleUrls: ['./stream.component.scss'],
 })
@@ -90,7 +91,7 @@ export class StreamComponent implements OnInit, OnDestroy {
   onClose() {
     this.streamService.disconnectSocket();
 
-    this.router.navigate(['/broadcast'])
+    this.router.navigate(['/broadcast']);
   }
 
   ngOnDestroy(): void {
