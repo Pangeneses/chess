@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router } from '@angular/router';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { FooterComponent } from '../../siteComponents/footerComponent/footer.component';
@@ -12,7 +12,7 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
 
 @Component({
   selector: 'app-component-stream',
-  imports: [CommonModule, HeaderComponent, FooterComponent, RouterLink, RouterLinkActive],
+  imports: [CommonModule, HeaderComponent, FooterComponent],
   templateUrl: './stream.component.html',
   styleUrls: ['./stream.component.scss'],
 })
@@ -59,6 +59,8 @@ export class StreamComponent implements OnInit, OnDestroy {
 
   async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {
     try {
+      this.streamService.connectSocket();
+
       const mediaStream = await this.streamService.startConsuming(mediasoupStreamId);
 
       const attach = () => {
@@ -85,7 +87,15 @@ export class StreamComponent implements OnInit, OnDestroy {
     }
   }
 
+  onClose() {
+    this.streamService.disconnectSocket();
+
+    this.router.navigate(['/broadcast'])
+  }
+
   ngOnDestroy(): void {
+    this.streamService.disconnectSocket();
+
     if (this.querySub) {
       this.querySub.unsubscribe();
     }

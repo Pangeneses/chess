@@ -26,15 +26,11 @@
   left: 10%;
   width: 80%;
   background-color: #544380;
-  border: 3px solid #544380;
 }
 
 .stream-close {
-  position: absolute;
-  inset: 0;
+  flex: 0 0 2rem;
   height: 100%;
-  width: 2%;
-  padding: 0.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,42 +38,37 @@
 }
 
 .stream-close img {
-  width: 95%;
+  flex: 1;
+  max-width: 75%;
 }
 
 .stream-journal-info {
-  position: absolute;
-  top: 0;
+  flex: 0 0 24rem;
+  min-width: 0;
   height: 100%;
-  left: 2%;
-  width: 25%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
-.stream-detail-split {
+.stream-preview {
   position: relative;
-  inset: 0;
-  height: 50%;
+  flex: 1;
+  min-height: 0;
   width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   background-color: black;
 }
 
-.stream-preview-container {
-  position: relative;
+.stream-player {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: #000;
-  overflow: hidden;
-}
-
-.stream-preview {
-  object-fit: contain;
-  max-height: 100%;
-  max-width: 100%;
-  width: 100%;
-  height: 100%;
+  background: black;
 }
 
 .live-indicator {
@@ -131,112 +122,95 @@
 }
 
 .stream-details {
-  position: absolute;
-  top: 0;
-  height: calc(100% - 7.2em);
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  padding-left: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.stream-detail {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  font-size: 1em;
-  line-height: 1.2em;
-  text-wrap: wrap;
-  overflow-y: scroll;
+  padding: 0.5rem;
   background-color: whitesmoke;
-  border: 2px solid #544380;
+}
 
-  p {
-    margin: 0.25em 0;
-  }
+.broadcast-detail-l {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  font-size: 1em;
+  line-height: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+
+.broadcast-detail-p {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  font-size: 1em;
+  line-height: 1em;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.15rem;
+  text-wrap: wrap;
 }
 
 .stream-id {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  font-size: 1em;
+  line-height: 1em;
   font-family: 'Courier New', monospace;
-  font-size: 0.75em;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: 0.5rem;  
   color: #666;
-  word-break: break-all;
-  padding: 0.5rem;
-  background: #f5f5f5;
-  border-radius: 4px;
-  margin-top: 0.5rem;
 }
 
-.stream-category {
-  position: absolute;
-  bottom: 4.8rem;
-  height: 2.4rem;
-  width: 100%;
-  font-size: 1em;
-  padding: 0.35rem;
-  display: flex;
-  align-items: center;
-  background-color: whitesmoke;
-  border: 2px solid #544380;
-}
-
-.stream-subcategory {
-  position: absolute;
-  bottom: 2.4rem;
-  height: 2.4rem;
-  width: 100%;
-  font-size: 1em;
-  padding: 0.35rem;
-  display: flex;
-  align-items: center;
-  background-color: whitesmoke;
-  border: 2px solid #544380;
-}
-
+.stream-category,
+.stream-subcategory,
 .stream-hashtags {
-  position: absolute;
-  bottom: 0rem;
-  height: 2.4rem;
+  flex: 0 0 2.5rem;
   width: 100%;
   font-size: 1em;
-  padding: 0.35rem;
+  padding: 0.5rem;
   display: flex;
   align-items: center;
   background-color: whitesmoke;
-  border: 2px solid #544380;
+  outline: none;
+  border: none;
 }
 
 .stream-content {
-  position: absolute;
-  top: 0;
-  left: 27%;
-  width: 73%;
+  flex: 1;
+  min-width: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   gap: 0.15rem;
-  border: 2px solid #544380;
 }
 
-.stream-title {
-  flex: 0 0 10%;
-  font-size: 1.4em;
-  padding: 0.15rem;
-  background-color: whitesmoke;
+.broadcast-title {
+  flex: 0 0 auto;
+  width: 100%;
 }
 
 .stream-text-container {
-  flex: 0 1 auto;
-  overflow-y: scroll;
-  padding: 0.35rem;
-  background-color: whitesmoke;
-  scrollbar-color: #544380 whitesmoke;
-}
-
-::ng-deep .stream-text-container p {
-  display: block;
-  flex: 0 0 auto;
-  min-height: auto;
-  height: auto;
-  margin: 0.4em 0;
-  padding: 0.15rem;
-  line-height: 1.4;
+  flex: 1;
+  height: 100%;
 }
 
 .stream-footer {

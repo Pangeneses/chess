@@ -26,9 +26,7 @@ export class StreamService {
   private producers: Map<string, mediasoup.types.Producer> = new Map();
   private consumers: Map<string, mediasoup.types.Consumer> = new Map();
 
-  constructor(private http: HttpClient) {
-    
-  }
+  constructor(private http: HttpClient) {}
 
   /* ---------- Persistence ---------- */
 
@@ -244,6 +242,17 @@ export class StreamService {
 
   /* ---------- Socket.io Connection ---------- */
 
+  connectSocket(): void {
+    if (this.socket?.connected) return;
+    this.initializeSocket();
+  }
+
+  disconnectSocket(): void {
+    if (this.socket) {
+      this.socket.disconnect();
+    }
+  }
+
   private initializeSocket(): void {
     this.socket = io('https://media.pangeneses.com:8444', {
       path: '/socket.io/',
@@ -311,7 +320,6 @@ export class StreamService {
   /* ---------- Producer (Broadcaster) Methods ---------- */
 
   async startProducing(stream: MediaStream, metadata: any): Promise<string> {
-    this.initializeSocket();
     await this.initializeDevice();
 
     if (!this.device || !this.device.loaded) {

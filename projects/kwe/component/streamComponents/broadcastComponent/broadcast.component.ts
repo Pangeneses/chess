@@ -127,39 +127,43 @@ export class BroadcastComponent {
       return;
     }
 
-  try {
-    this.localStream = await navigator.mediaDevices.getUserMedia({
-      video: { width: 1920, height: 1080 },
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    });
+    this.streamService.connectSocket();
 
-    this.isLive = true;
-    this.cdr.detectChanges();
+    try {
+      this.localStream = await navigator.mediaDevices.getUserMedia({
+        video: { width: 1920, height: 1080 },
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      });
 
-    this.localPreview.nativeElement.srcObject = this.localStream;
+      this.isLive = true;
+      this.cdr.detectChanges();
 
-    const streamData = {
-      StreamUserID: this.CurrentUser!.ID,
-      StreamTitle: this.streamTitle,
-      StreamPlot: this.richTextContent,
-      StreamDate: new Date().toISOString(),
-      StreamCategory: this.categoryFilter,
-      StreamHashtags: this.parseHashtags(this.hashtagInput),
-      StreamVisibility: true,
-      isLive: true,
-    };
+      this.localPreview.nativeElement.srcObject = this.localStream;
 
-    this.streamId = await this.streamService.startProducing(this.localStream, streamData);
+      const streamData = {
+        StreamUserID: this.CurrentUser!.ID,
+        StreamTitle: this.streamTitle,
+        StreamPlot: this.richTextContent,
+        StreamDate: new Date().toISOString(),
+        StreamCategory: this.categoryFilter,
+        StreamHashtags: this.parseHashtags(this.hashtagInput),
+        StreamVisibility: true,
+        isLive: true,
+      };
 
-    alert(`Stream live! ID: ${this.streamId}`);
-  } catch (err) {
-    this.isLive = false; 
-    console.error('BroadcastComponent startBroadcast error', err);
-    alert('Failed to start broadcast');
-  }
+      this.streamId = await this.streamService.startProducing(this.localStream, streamData);
+
+      alert(`Stream live! ID: ${this.streamId}`);
+    } catch (err) {
+      this.isLive = false;
+      console.error('BroadcastComponent startBroadcast error', err);
+      alert('Failed to start broadcast');
+    }
   }
 
   stopBroadcast(): void {
+    this.streamService.disconnectSocket();
+
     if (this.localStream) {
       this.localStream.getTracks().forEach((track) => track.stop());
     }

@@ -2,66 +2,71 @@
   <app-component-header class="stream-header"></app-component-header>
 
   <div class="stream-card">
-    <div class="stream-close" [routerLink]="['/broadcasts']" routerLinkActive="active">
+    <div class="stream-close" (click)="onClose()">
       <img src="/icons/x.svg" alt="X" />
     </div>
 
     <div class="stream-journal-info">
-      <div class="stream-detail-split">
-        <div class="stream-preview-container">
-          <video #streamPlayer class="stream-preview" autoplay muted playsinline controls>
-            Your browser does not support the video tag.
-          </video>
+      <div class="stream-preview">
+        <video #streamPlayer class="stream-player" autoplay muted playsinline controls>
+          Your browser does not support the video tag.
+        </video>
 
-          @if (isLiveStream) {
-            <div class="live-indicator">
-              <span class="live-badge">🔴 LIVE</span>
-            </div>
-          }
+        @if (isLiveStream) {
+          <div class="live-indicator">
+            <span class="live-badge">🔴 LIVE</span>
+          </div>
+        }
 
-          @if (loading) {
-            <div class="stream-loading">
-              <p>Loading stream...</p>
-            </div>
-          }
+        @if (loading) {
+          <div class="stream-loading">
+            <p>Loading stream...</p>
+          </div>
+        }
 
-          @if (error) {
-            <div class="stream-error">
-              <p>{{ error }}</p>
-            </div>
-          }
-        </div>
+        @if (error) {
+          <div class="stream-error">
+            <p>{{ error }}</p>
+          </div>
+        }
       </div>
 
-      <div class="stream-detail-split">
-        <div class="stream-details">
-          <p>Author: {{ CurrentStream?.StreamUsername }}</p>
-          <p>Date: {{ CurrentStream?.StreamDate | date: 'yyyy-MM-dd HH:mm' }}</p>
-          <p>Details: {{ CurrentStream?.StreamUserBio }}</p>
+      <div class="stream-details">
+        <div class="stream-detail">
+          <div class="stream-detail-l">Author: {{ CurrentStream?.StreamUsername }}</div>
+          <div class="stream-detail-l">Date: {{ CurrentStream?.StreamDate | date: 'yyyy-MM-dd HH:mm' }}</div>
+          <div class="stream-detail-p">Details: {{ CurrentStream?.StreamUserBio }}</div>
 
           @if (isLiveStream && CurrentStream?.mediasoupStreamId) {
-            <p class="stream-id">Stream ID: {{ CurrentStream?.mediasoupStreamId }}</p>
+            <div class="stream-id">Stream ID: {{ CurrentStream?.mediasoupStreamId }}</div>
           }
         </div>
 
         <div class="stream-category">
-          <p>Category: {{ CurrentStream?.StreamCategory?.category }}</p>
+          {{ CurrentStream?.StreamCategory?.category }}
         </div>
 
         <div class="stream-subcategory">
-          <p>Subcategory: {{ CurrentStream?.StreamCategory?.subcategory }}</p>
+          {{ CurrentStream?.StreamCategory?.subcategory }}
         </div>
 
         <div class="stream-hashtags">
           @if (CurrentStream?.StreamHashtags?.length) {
-            <p>{{ CurrentStream?.StreamHashtags?.join(', ') }}</p>
+            {{ CurrentStream?.StreamHashtags?.join(', ') }}
           }
         </div>
       </div>
     </div>
 
     <div class="stream-content">
-      <div class="stream-title" [innerHTML]="CurrentStream?.StreamTitle"></div>
+        <app-component-title
+          class="stream-title"
+          [minHeight]="2.5"
+          [maxHeight]="5.0"
+          [readonly]="false"
+          [(ngModel)]="CurrentStream?.StreamTitle"
+        />
+
       <div class="stream-text-container" [innerHTML]="CurrentStream?.StreamPlot"></div>
     </div>
   </div>
