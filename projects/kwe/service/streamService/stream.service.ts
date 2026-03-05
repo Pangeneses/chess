@@ -27,7 +27,7 @@ export class StreamService {
   private consumers: Map<string, mediasoup.types.Consumer> = new Map();
 
   constructor(private http: HttpClient) {
-    this.initializeSocket();
+    
   }
 
   /* ---------- Persistence ---------- */
@@ -272,21 +272,24 @@ export class StreamService {
   /* ---------- Mediasoup Device Initialization ---------- */
 
   private async initializeDevice(): Promise<void> {
-    if (this.device?.loaded) {
-      console.log('initializeDevice() device already loaded');
-      return;
-    }
+    console.log('initializeDevice() called, socket connected:', this.socket.connected);
+
+    if (this.device?.loaded) return;
 
     try {
       this.device = new mediasoup.Device();
+      console.log('device created, requesting rtpCapabilities...');
 
       const rtpCapabilities = await this.socketRequest<mediasoup.types.RtpCapabilities>(
         'getRouterRtpCapabilities',
         {},
       );
+      console.log('rtpCapabilities received:', !!rtpCapabilities);
 
       await this.device.load({ routerRtpCapabilities: rtpCapabilities });
+      console.log('device loaded');
     } catch (err) {
+      console.error('initializeDevice() failed:', err);
       throw err;
     }
   }
@@ -308,6 +311,7 @@ export class StreamService {
   /* ---------- Producer (Broadcaster) Methods ---------- */
 
   async startProducing(stream: MediaStream, metadata: any): Promise<string> {
+    this.initializeSocket();
     await this.initializeDevice();
 
     if (!this.device || !this.device.loaded) {
