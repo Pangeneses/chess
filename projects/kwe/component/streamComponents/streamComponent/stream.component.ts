@@ -51,10 +51,8 @@ export class StreamComponent implements OnInit, OnDestroy {
 
     if (this.isLiveStream && this.CurrentStream!.mediasoupStreamId) {
       await this.startWatchingLiveStream(this.CurrentStream!.mediasoupStreamId);
-    } else {
-      this.router.navigate(['/']);
-      return;
     }
+    // ← archived streams just fall through, video element uses StreamFilename
 
     this.loading = false;
   }

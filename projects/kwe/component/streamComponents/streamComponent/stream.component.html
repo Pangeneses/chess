@@ -8,9 +8,14 @@
 
     <div class="stream-journal-info">
       <div class="stream-preview">
-        <video #streamPlayer class="stream-player" autoplay muted playsinline controls>
-          Your browser does not support the video tag.
-        </video>
+        @if (!isLiveStream && CurrentStream?.StreamFilename) {
+          <video #streamPlayer class="stream-player" autoplay muted playsinline controls>
+            Your browser does not support the video tag.
+          </video>
+        }
+        @if (isLiveStream) {
+          <video #streamPlayer autoplay muted playsinline></video>
+        }
 
         @if (isLiveStream) {
           <div class="live-indicator">
@@ -34,7 +39,9 @@
       <div class="stream-details">
         <div class="stream-detail">
           <div class="stream-detail-l">Author: {{ CurrentStream?.StreamUsername }}</div>
-          <div class="stream-detail-l">Date: {{ CurrentStream?.StreamDate | date: 'yyyy-MM-dd HH:mm' }}</div>
+          <div class="stream-detail-l">
+            Date: {{ CurrentStream?.StreamDate | date: 'yyyy-MM-dd HH:mm' }}
+          </div>
           <div class="stream-detail-p">Details: {{ CurrentStream?.StreamUserBio }}</div>
 
           @if (isLiveStream && CurrentStream?.mediasoupStreamId) {
@@ -59,13 +66,13 @@
     </div>
 
     <div class="stream-content">
-        <app-component-title
-          class="stream-title"
-          [minHeight]="2.5"
-          [maxHeight]="5.0"
-          [readonly]="false"
-          [(ngModel)]="CurrentStream!.StreamTitle"
-        />
+      <app-component-title
+        class="stream-title"
+        [minHeight]="2.5"
+        [maxHeight]="5.0"
+        [readonly]="false"
+        [(ngModel)]="CurrentStream!.StreamTitle"
+      />
 
       <div class="stream-text-container" [innerHTML]="CurrentStream?.StreamPlot"></div>
     </div>

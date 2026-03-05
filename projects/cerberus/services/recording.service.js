@@ -43,11 +43,6 @@ async function startRecording(streamId, stream) {
       paused: false,
     });
 
-    await videoTransport.connect({
-      ip: '127.0.0.1',
-      port: videoConsumer.rtpParameters.encodings[0].ssrc,
-    });
-
     const videoPort = videoTransport.tuple.localPort;
     const videoRtcpPort = videoTransport.rtcpTuple.localPort;
 
@@ -63,11 +58,6 @@ async function startRecording(streamId, stream) {
       producerId: audioProducer.id,
       rtpCapabilities: router.rtpCapabilities,
       paused: false,
-    });
-
-    await audioTransport.connect({
-      ip: '127.0.0.1',
-      port: audioConsumer.rtpParameters.encodings[0].ssrc,
     });
 
     const audioPort = audioTransport.tuple.localPort;
