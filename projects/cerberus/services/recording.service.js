@@ -67,9 +67,7 @@ async function startRecording(streamId, stream) {
 
   console.log('startRecording() ports:', {
     videoRtpPort,
-    videoRtcpPort,
     audioRtpPort,
-    audioRtcpPort,
   });
 
   const videoCodec = videoConsumer.rtpParameters.codecs[0];
