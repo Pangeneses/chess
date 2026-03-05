@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 import { HeaderComponent } from '../../siteComponents/headerComponent/header.component';
 import { TitleComponent } from '../../utilityComponents/titleComponent/title.component';
@@ -13,7 +14,7 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
 
 @Component({
   selector: 'app-component-stream',
-  imports: [CommonModule, TitleComponent, HeaderComponent, FooterComponent],
+  imports: [CommonModule, FormsModule, TitleComponent, HeaderComponent, FooterComponent],
   templateUrl: './stream.component.html',
   styleUrls: ['./stream.component.scss'],
 })
