@@ -1,9 +1,12 @@
 const express = require('express');
 const router = express.Router();
 
+const authorize = require('../middleware/authorize.middleware');
+
 const subdomainMiddleware = require('../middleware/subdomain.middleware');
 
 router.use(subdomainMiddleware);
+router.use(authorize());
 
 const adminRoutes = require('./publicRoutes/admin.routes');
 const abannerRoutes = require('./publicRoutes/abanner.routes');

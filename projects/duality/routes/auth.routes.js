@@ -1,6 +1,8 @@
 
 const usersRoutes = require('./user.routes');
 
+const authorize = require('../middleware/authorize.middleware');
+
 async function authRoutes(fastify, opts) {
   
   fastify.get('/', async () => {

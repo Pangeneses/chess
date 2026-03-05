@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { catchError, map, tap, throwError, Observable } from 'rxjs';
+import { catchError, tap, throwError, Observable } from 'rxjs';
 
+import { AuthService } from '../authService/auth.service';
 import { PlatformService } from '../platformService/platform.service';
 import { UserService } from '../userService/user.service';
 
@@ -21,6 +22,7 @@ export class LoginUserService {
     private http: HttpClient,
     private platformService: PlatformService,
     private userService: UserService,
+    private authService: AuthService,
     private router: Router,
   ) {
     this.platform = this.platformService.platform;
@@ -48,7 +50,9 @@ export class LoginUserService {
             throw this.createAuthError('INVALID_USER_DATA', 'Invalid user data received');
           }
 
-          console.log(this.platform, this.platform, res.user.Role);
+          if (res.token) {
+            this.authService.setToken(res.token);
+          }
 
           if (
             (this.platform === 'baphomet' || this.platform === 'admin') &&

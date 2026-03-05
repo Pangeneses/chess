@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 
 const UserModel = require('../models/user.model');
@@ -56,8 +57,6 @@ const loginUser = async (request, reply) => {
       });
     }
 
-    console.log(Username);
-
     const user = await UserModel.findOne({ Username });
 
     if (!user) {
@@ -76,13 +75,27 @@ const loginUser = async (request, reply) => {
       });
     }
 
+    const token = jwt.sign(
+      {
+        id: user._id.toString(),
+        username: user.Username,
+        role: user.Role,
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: '8h' },
+    );
+
     const userData = user.toObject();
     userData.ID = userData._id;
     delete userData._id;
     delete userData.Password;
     delete userData.ReEnter;
 
-    return reply.status(200).send({ success: true, user: userData });
+    return reply.status(200).send({
+      success: true,
+      token,
+      user: userData,
+    });
   } catch (error) {
     console.error('Login error:', error);
     return reply.status(500).send({ success: false, message: 'Server error' });

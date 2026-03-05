@@ -39,6 +39,7 @@ export interface ListedUser {
 
 export interface LoginResponse {
   success: boolean;
+  token: string;
   user: UserExtended;
   message?: string;
 }

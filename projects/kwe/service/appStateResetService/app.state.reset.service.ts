@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 
+import { AuthService } from '../authService/auth.service';
+
 import { UserService } from '../../service/userService/user.service';
 import { UsersService } from '../usersService/users.service';
 import { ArtistService } from '../../service/artistService/artist.service';
@@ -14,6 +16,7 @@ import { ShopService } from '../../service/shopService/shop.service';
 @Injectable({ providedIn: 'root' })
 export class Reset {
   constructor(
+    private authService: AuthService,
     private userService: UserService,
     private usersService: UsersService,
     private artistService: ArtistService,
@@ -27,6 +30,7 @@ export class Reset {
   ) {}
 
   reset(): void {
+    this.authService.clearToken();
     this.userService.clearCurrentUser();
     this.userService.setCurrentUser(null);
     this.usersService.clearCurrentUsers();

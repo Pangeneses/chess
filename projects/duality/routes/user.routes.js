@@ -1,8 +1,11 @@
 const { userSchema } = require('../schemas/user.schema');
 
+const authorize = require('../middleware/authorize.middleware');
+
 const userController = require('../controllers/user.controller');
 
 async function userRoutes(fastify) {
+  //PUBLIC
   fastify.post('/login', {
     schema: {
       body: {
@@ -24,6 +27,11 @@ async function userRoutes(fastify) {
     handler: userController.createUser,
   });
 
+  fastify.get('/public/:id', {
+    handler: userController.getPublicUserByID,
+  });
+
+  // PROTECTED
   fastify.put('/:id', {
     schema: {
       params: {
@@ -37,16 +45,15 @@ async function userRoutes(fastify) {
         properties: userSchema.properties,
       },
     },
+    preHandler: authorize(['Active User', 'Creator', 'Admin', 'Baphomet']),
     handler: userController.updateUser,
   });
 
   fastify.get('/:id', {
+    preHandler: authorize(['Active User', 'Creator', 'Admin', 'Baphomet']),
     handler: userController.getUserByID,
   });
 
-  fastify.get('/public/:id', {
-    handler: userController.getPublicUserByID,
-  });
 }
 
 module.exports = userRoutes;

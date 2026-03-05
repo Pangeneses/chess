@@ -23,7 +23,6 @@ function authorize(roles = []) {
         return;
       }
 
-      // allow request to continue
     } catch (err) {
       reply.code(401).send({ message: 'Invalid or expired token' });
     }
