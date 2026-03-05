@@ -64,7 +64,7 @@
           [minHeight]="2.5"
           [maxHeight]="5.0"
           [readonly]="false"
-          [(ngModel)]="CurrentStream?.StreamTitle"
+          [(ngModel)]="CurrentStream!.StreamTitle"
         />
 
       <div class="stream-text-container" [innerHTML]="CurrentStream?.StreamPlot"></div>
