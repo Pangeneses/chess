@@ -45,7 +45,9 @@ async function startRecording(streamId, stream) {
 
     const videoPort = videoTransport.tuple.localPort;
     const videoRtcpPort = videoTransport.rtcpTuple.localPort;
-
+fs.writeFileSync(sdpPath, sdp);
+console.log('SDP written to:', sdpPath);
+console.log('SDP content:', fs.readFileSync(sdpPath, 'utf8'));
     ffmpegArgs.push(
       '-protocol_whitelist', 'pipe,udp,rtp',
       '-f', 'sdp',
