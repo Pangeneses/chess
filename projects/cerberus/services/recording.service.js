@@ -1,6 +1,7 @@
 const { spawn } = require('child_process');
 const { getRouter } = require('./mediasoup.service');
 
+const fs = require('fs');
 const path = require('path');
 
 const { v4: uuidv4 } = require('uuid');
