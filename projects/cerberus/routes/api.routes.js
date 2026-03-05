@@ -18,14 +18,15 @@ const streamRoutes = require('./apiRoutes/stream.routes');
 const albumRoutes = require('./apiRoutes/album.routes');
 const trackRoutes = require('./apiRoutes/track.routes');
 
-router.use('/artist', artistRoutes);
-router.use('/thread', threadRoutes);
-router.use('/post', postRoutes);
-router.use('/article', articleRoutes);
-router.use('/journal', journalRoutes);
-router.use('/video', videoRoutes);
-router.use('/stream', streamRoutes);
-router.use('/album', albumRoutes);
-router.use('/track', trackRoutes);
+router.use('/artist', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), artistRoutes);
+router.use('/thread', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), threadRoutes);
+router.use('/post', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), postRoutes);
+router.use('/article', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), articleRoutes);
+router.use('/journal', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), journalRoutes);
+router.use('/video', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), videoRoutes);
+router.use('/stream', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), streamRoutes);
+router.use('/album', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), albumRoutes);
+router.use('/track', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), trackRoutes);
 
 module.exports = router;
+

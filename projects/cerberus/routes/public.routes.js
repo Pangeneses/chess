@@ -16,12 +16,12 @@ const trackRoutes = require('./publicRoutes/track.routes');
 const coverRoutes = require('./publicRoutes/cover.routes');
 const otherRoutes = require('./publicRoutes/other.routes');
 
-router.use('/admin', adminRoutes);
-router.use('/abanner', abannerRoutes);
-router.use('/jbanner', jbannerRoutes);
-router.use('/video', videoRoutes);
-router.use('/track', trackRoutes);
-router.use('/cover', coverRoutes);
-router.use('/other', otherRoutes);
+router.use('/admin', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), adminRoutes);
+router.use('/abanner', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), abannerRoutes);
+router.use('/jbanner', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), jbannerRoutes);
+router.use('/video', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), videoRoutes);
+router.use('/track', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), trackRoutes);
+router.use('/cover', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), coverRoutes);
+router.use('/other', authorize(['Guest', 'New User', 'Active User', 'Inactive User', 'Creator', 'Admin', 'Baphomet']), otherRoutes);
 
 module.exports = router;
