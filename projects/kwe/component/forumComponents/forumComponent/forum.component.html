@@ -27,7 +27,13 @@
               </div>
 
               <div class="thread-category">
-                {{ thread.ThreadCategory.category }}@if(thread.ThreadCategory.category !== 'Red Dragon Society' && thread.ThreadCategory.category !== 'House of Red Dragon'){: {{ thread.ThreadCategory.subcategory }}}
+                {{ thread.ThreadCategory.category }}
+                @if (
+                  thread.ThreadCategory.category !== 'Red Dragon Society' &&
+                  thread.ThreadCategory.category !== 'House of Red Dragon'
+                ) {
+                  : {{ thread.ThreadCategory.subcategory }}
+                }
               </div>
             </div>
 
@@ -37,13 +43,15 @@
           </div>
 
           <div class="thread-avatar">
-            <img class="thread-avatar-img" src="{{ AVATAR_REPO }}/{{ thread.ThreadAvatar }}" alt="Avatar" />
+            <img
+              class="thread-avatar-img"
+              src="{{ AVATAR_REPO }}/{{ thread.ThreadAvatar }}"
+              alt="Avatar"
+            />
           </div>
         </div>
       } @empty {
-        <div class="forum-thread">
-          <div class="thread-title">No thread found.</div>
-        </div>
+        <div class="thread-title">No thread found.</div>
       }
     </div>
   </div>
