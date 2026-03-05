@@ -1,6 +1,10 @@
 const socketIO = require('socket.io');
 const { getRouter } = require('./mediasoup.service');
 
+const axios = require('axios');
+
+const { startRecording, stopRecording } = require('./recording.service');
+
 const streams = new Map();
 let io;
 
@@ -66,7 +70,8 @@ function initializeSFUSignaling(server) {
         const transport = await router.createWebRtcTransport({
           listenIps: [
             { ip: '0.0.0.0', announcedIp: '192.168.1.65' },
-            { ip: '0.0.0.0', announcedIp: '66.183.153.24' }],
+            { ip: '0.0.0.0', announcedIp: '66.183.153.24' },
+          ],
           enableUdp: true,
           enableTcp: true,
           preferUdp: true,
@@ -141,6 +146,19 @@ function initializeSFUSignaling(server) {
 
         socket.broadcast.emit('streamAvailable', { streamId });
 
+        stream.producers.set(kind, producer);
+
+        if (stream.producers.has('video') && stream.producers.has('audio')) {
+          startRecording(streamId, stream)
+            .then((filename) => {
+              stream.recordingFilename = filename;
+              console.log('Recording started for stream:', streamId, filename);
+            })
+            .catch((err) => {
+              console.error('Failed to start recording:', err);
+            });
+        }
+
         callback?.({ id: producer.id });
       } catch (err) {
         console.error('produce error:', err);
@@ -162,7 +180,8 @@ function initializeSFUSignaling(server) {
         const transport = await router.createWebRtcTransport({
           listenIps: [
             { ip: '0.0.0.0', announcedIp: '192.168.1.65' },
-            { ip: '0.0.0.0', announcedIp: '66.183.153.24' }],
+            { ip: '0.0.0.0', announcedIp: '66.183.153.24' },
+          ],
           enableUdp: true,
           enableTcp: true,
           preferUdp: true,
@@ -267,21 +286,28 @@ function initializeSFUSignaling(server) {
       }
     });
 
-    socket.on('stopBroadcast', ({ streamId }) => {
-      console.log('stopBroadcast request:', { streamId });
-
+    socket.on('stopBroadcast', async ({ streamId }) => {
       const stream = streams.get(streamId);
-      if (!stream) {
-        console.log('stopBroadcast: stream not found');
-        return;
-      }
+      if (!stream) return;
+
+      const filename = await stopRecording(streamId);
 
       stream.transports.forEach((t) => t.close());
       streams.delete(streamId);
 
       io.emit('streamEnded', { streamId });
 
-      console.log('Broadcast stopped:', streamId);
+      if (filename) {
+        try {
+          await axios.post('http://127.0.0.1:50002/api/v1/stream/archive', {
+            mediasoupStreamId: streamId,
+            filename,
+          });
+          console.log('Archive saved to DB:', filename);
+        } catch (err) {
+          console.error('Failed to save archive to DB:', err.message);
+        }
+      }
     });
   });
 
@@ -303,32 +329,40 @@ function ensureStream(streamId) {
   return streams.get(streamId);
 }
 
-function cleanupClient(socketId) {
-  console.log('cleanupClient called:', socketId);
-
-  streams.forEach((stream, streamId) => {
+async function cleanupClient(socketId) {
+  for (const [streamId, stream] of streams.entries()) {
     const transport = stream.transports.get(socketId);
 
     if (transport) {
-      console.log('Closing transport for socket:', socketId);
       transport.close();
       stream.transports.delete(socketId);
+
+      // if this was the broadcaster, stop recording
+      const filename = await stopRecording(streamId);
+      if (filename) {
+        try {
+          await axios.post('http://127.0.0.1:50002/api/v1/stream/archive', {
+            mediasoupStreamId: streamId,
+            filename,
+          });
+        } catch (err) {
+          console.error('cleanupClient() failed to save archive:', err.message);
+        }
+      }
     }
 
     [...stream.consumers.keys()]
       .filter((key) => key.startsWith(socketId))
       .forEach((key) => {
-        console.log('Closing consumer for socket:', key);
         stream.consumers.get(key)?.close();
         stream.consumers.delete(key);
       });
 
     if (stream.transports.size === 0) {
-      console.log('No transports left, removing stream:', streamId);
       streams.delete(streamId);
       io.emit('streamEnded', { streamId });
     }
-  });
+  }
 }
 
 module.exports = { initializeSFUSignaling };
