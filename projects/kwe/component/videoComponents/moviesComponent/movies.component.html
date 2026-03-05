@@ -25,7 +25,7 @@
                 {{ video.VideoUsername }}
               </div>
               <div class="video-date">
-                {{ video.VideoDate | date:'yyyy-MM-dd' }}
+                {{ video.VideoDate | date: 'yyyy-MM-dd' }}
               </div>
               <div class="video-category">
                 {{ video.VideoCategory.category }}
@@ -39,7 +39,11 @@
 
           <div class="video-avatar">
             @if (video.VideoAvatar) {
-              <img class="video-avatar-img" src="{{ AVATAR_REPO }}/{{ video?.VideoAvatar }}" alt="Video Image" />
+              <img
+                class="video-avatar-img"
+                src="{{ AVATAR_REPO }}/{{ video?.VideoAvatar }}"
+                alt="Video Image"
+              />
             }
             @if (!video.VideoAvatar) {
               <img
@@ -51,9 +55,7 @@
           </div>
         </div>
       } @empty {
-        <div class="movies-video">
-          <div class="video-title">No video found.</div>
-        </div>
+        <div class="video-title">No video found.</div>
       }
     </div>
   </div>
