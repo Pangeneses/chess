@@ -1,4 +1,4 @@
-const InternalStream = require('../models/internal.model');
+const InternalStream = require('../models/internal.model')();
 
 exports.storedb = async (req, res) => {
   try {
