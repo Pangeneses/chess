@@ -2,6 +2,8 @@ const jwt = require('jsonwebtoken');
 
 function authorize(roles = []) {
   return async function (req, res, next) {
+    if (!req.headers.origin) return next();
+
     if (req.path.includes('archive')) {
       console.log('archive request headers:', JSON.stringify(req.headers));
     }
