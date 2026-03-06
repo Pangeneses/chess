@@ -3,13 +3,6 @@ const router = express.Router();
 
 const streamController = require('../../controllers/stream.controller');
 
-const authorize = require('../../middleware/authorize.middleware');
-
-// Get stream by Mediasoup ID (for live stream lookup)
-router.get('/mediasoup/:mediasoupStreamId', streamController.getStreamByMediasoupId);
-
-router.use(authorize());
-
 // Create a new live stream
 router.post('/', streamController.newStream);
 
@@ -24,6 +17,9 @@ router.get('/live', streamController.getLiveStreams);
 
 // Get a paginated chunk of streams
 router.get('/chunk', streamController.getStreamChunk);
+
+// Get stream by Mediasoup ID (for live stream lookup)
+router.get('/mediasoup/:mediasoupStreamId', streamController.getStreamByMediasoupId);
 
 // Get a single stream by MongoDB ID
 router.get('/:id', streamController.getStream);

@@ -298,8 +298,7 @@ function initializeSFUSignaling(server) {
       if (filename) {
         try {
           const { data } = await axios.get(
-            `http://127.0.0.1:50002/api/v1/stream/mediasoup/${streamId}`,
-            { headers: { 'x-internal-secret': process.env.INTERNAL_SECRET } },
+            `http://127.0.0.1:50002/api/internal/${streamId}`
           );
 
           const dbOrigin = data.Stream.dbOrigin;
@@ -354,8 +353,7 @@ async function cleanupClient(socketId) {
       if (filename) {
         try {
           const { data } = await axios.get(
-            `http://127.0.0.1:50002/api/v1/stream/mediasoup/${streamId}`,
-            { headers: { 'x-internal-secret': process.env.INTERNAL_SECRET } },
+            `http://127.0.0.1:50002/api/internal/${streamId}`,
           );
 
           const dbOrigin = data.Stream.dbOrigin;

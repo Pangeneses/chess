@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const apiRoutes = require('./routes/api.routes');
+const internalRoutes = require('./routes/internal.routes');
 const publicRoutes = require('./routes/public.routes');
 
 const app = express();
@@ -67,6 +68,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/v1', apiRoutes);
+app.use('/api/internal', apiRoutes);
 app.use('/api/public', publicRoutes);
 app.use('/public', express.static('public'));
 
