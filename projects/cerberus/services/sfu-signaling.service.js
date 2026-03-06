@@ -304,6 +304,8 @@ function initializeSFUSignaling(server) {
 
           const dbOrigin = data.Stream.dbOrigin;
 
+          console.log('dbOrigin: ', dbOrigin);
+
           await axios.post(
             'http://127.0.0.1:50002/api/v1/stream/archive',
             { mediasoupStreamId: streamId, filename },
@@ -357,6 +359,8 @@ async function cleanupClient(socketId) {
           );
 
           const dbOrigin = data.Stream.dbOrigin;
+
+          console.log('dbOrigin: ', dbOrigin);
 
           await axios.post(
             'http://127.0.0.1:50002/api/v1/stream/archive',
