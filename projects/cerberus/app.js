@@ -27,7 +27,7 @@ app.use(
   '/api/v1',
   cors({
     origin: function (origin, callback) {
-      if (!origin) return callback(null, true); 
+      if (!origin) return callback(null, true);
       const allowed = [
         'https://pangeneses.com',
         'https://upload.pangeneses.com',
@@ -44,7 +44,13 @@ app.use(
       return callback(new Error('Unknown origin'));
     },
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'x-db-origin'],
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'X-Requested-With',
+      'x-db-origin',
+      'x-internal-secret',
+    ],
     credentials: true,
     preflightContinue: false,
     optionsSuccessStatus: 204,
