@@ -120,20 +120,15 @@
   border-top: 1px solid black;
 }
 
-.stream-author {
-  flex: 1;
-  font-size: 0.6em;
-}
-
-.stream-date,
-.stream-duration {
-  flex: 1;
-  font-size: 0.6em;
-}
-
+.stream-author,
+.stream-duration,
 .stream-category {
   flex: 1;
   font-size: 0.6em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
 }
 
 .stream-hashtags {
@@ -141,9 +136,9 @@
   font-size: 0.6em;
   display: flex;
   flex-direction: row;
-  padding-left: 0.5rem;
   align-items: center;
-  justify-content: center;
+  justify-content: start;
+  padding-left: 0.5rem;
   border-top: 1px solid black;
 }
 
