@@ -66,14 +66,15 @@
     </div>
 
     <div class="stream-content">
-      <app-component-title
-        class="stream-title"
-        [minHeight]="2.5"
-        [maxHeight]="5.0"
-        [readonly]="true"
-        [(ngModel)]="CurrentStream!.StreamTitle"
-      />
-
+      @if (CurrentStream?.StreamTitle) {
+        <app-component-title
+          class="stream-title"
+          [minHeight]="2.5"
+          [maxHeight]="5.0"
+          [readonly]="true"
+          [(ngModel)]="CurrentStream!.StreamTitle"
+        />
+      }
       <div class="stream-text-container" [innerHTML]="CurrentStream?.StreamPlot"></div>
     </div>
   </div>
