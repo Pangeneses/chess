@@ -336,7 +336,7 @@ function ensureStream(streamId) {
     console.log('New stream entry created:', streamId);
   }
 
-  return ensureStream(streamId);
+  return streams.get(streamId);
 }
 
 async function cleanupClient(socketId) {
