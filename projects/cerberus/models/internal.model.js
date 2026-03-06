@@ -21,6 +21,6 @@ const InternalStreamSchema = new Schema({
 });
 
 module.exports = function getInternalStreamModel() {
-  const conn = getConnection('hord'); 
+  const conn = getConnection('hord');
   return conn.model('InternalStream', InternalStreamSchema, 'internal_streams');
 };

@@ -2,14 +2,12 @@ const getInternalStreamModel = require('../models/internal.model');
 
 exports.storedb = async (req, res) => {
   try {
-    const InternalStream = getInternalStreamModel(); 
-
-    const { mediasoupStreamId, dbOrigin } = req.body;
+    const InternalStream = getInternalStreamModel(); // <-- call here
 
     await InternalStream.findOneAndUpdate(
-      { mediasoupStreamId },
-      { dbOrigin },
-      { upsert: true }
+      { mediasoupStreamId: req.body.mediasoupStreamId },
+      { dbOrigin: req.body.dbOrigin },
+      { upsert: true },
     );
 
     res.json({ ok: true });
@@ -21,10 +19,10 @@ exports.storedb = async (req, res) => {
 
 exports.getdb = async (req, res) => {
   try {
-    const InternalStream = getInternalStreamModel();
+    const InternalStream = getInternalStreamModel(); // <-- call here
 
     const record = await InternalStream.findOne({
-      mediasoupStreamId: req.params.mediasoupStreamId
+      mediasoupStreamId: req.params.mediasoupStreamId,
     });
 
     if (!record) return res.status(404).json({ error: 'Not found' });
