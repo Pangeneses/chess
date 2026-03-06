@@ -2,6 +2,9 @@ const jwt = require('jsonwebtoken');
 
 function authorize(roles = []) {
   return async function (req, res, next) {
+    if (req.path.includes('archive')) {
+      console.log('archive request headers:', JSON.stringify(req.headers));
+    }
     console.log(
       'authorize() secret match:',
       req.headers['x-internal-secret'] === process.env.INTERNAL_SECRET,
