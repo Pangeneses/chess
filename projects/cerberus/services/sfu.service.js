@@ -13,8 +13,6 @@ async function initializeMediasoup() {
       rtcMaxPort: 41000,
     });
 
-    console.log('Mediasoup worker created', { pid: worker.pid });
-
     worker.on('died', () => {
       console.error('Mediasoup worker died', { pid: worker.pid });
       setTimeout(() => process.exit(1), 2000);
@@ -39,7 +37,6 @@ async function initializeMediasoup() {
       ],
     });
 
-    console.log('Mediasoup router created');
   } catch (error) {
     console.error('initializeMediasoup() failed', error);
     throw error;
@@ -47,8 +44,6 @@ async function initializeMediasoup() {
 }
 
 function getRouter() {
-  console.log('getRouter() called');
-
   if (!router) {
     console.error('getRouter() router not initialized');
     throw new Error('Router not initialized. Call initializeMediasoup() first.');
@@ -58,8 +53,6 @@ function getRouter() {
 }
 
 function getWorker() {
-  console.log('getWorker() called');
-
   if (!worker) {
     console.error('getWorker() worker not initialized');
     throw new Error('Worker not initialized. Call initializeMediasoup() first.');

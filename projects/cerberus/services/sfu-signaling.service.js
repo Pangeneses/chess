@@ -42,15 +42,12 @@ function initializeSFUSignaling(server) {
   });
 
   io.on('connection', (socket) => {
-    console.log('Client connected:', socket.id);
-
     socket.on('disconnect', (reason) => {
       console.log('Client disconnected:', socket.id, 'reason:', reason);
       cleanupClient(socket.id);
     });
 
     socket.on('getRouterRtpCapabilities', (data, callback) => {
-      console.log('getRouterRtpCapabilities request from', socket.id);
       try {
         const router = getRouter();
         callback?.(router.rtpCapabilities);
@@ -61,8 +58,6 @@ function initializeSFUSignaling(server) {
     });
 
     socket.on('createProducerTransport', async ({ streamId } = {}, callback) => {
-      console.log('createProducerTransport request:', { streamId, socketId: socket.id });
-
       try {
         const router = getRouter();
         const transport = await router.createWebRtcTransport({
@@ -76,12 +71,6 @@ function initializeSFUSignaling(server) {
         });
 
         ensureStream(streamId).transports.set(socket.id, transport);
-
-        console.log('Producer transport created:', {
-          streamId,
-          transportId: transport.id,
-          socketId: socket.id,
-        });
 
         callback?.({
           id: transport.id,
@@ -98,18 +87,11 @@ function initializeSFUSignaling(server) {
     socket.on('connectProducerTransport', async (data, callback) => {
       const { streamId, dtlsParameters } = data;
 
-      console.log('connectProducerTransport request:', { streamId, socketId: socket.id });
-
       try {
         const stream = ensureStream(streamId);
         const transport = stream?.transports.get(socket.id);
 
         await transport.connect({ dtlsParameters });
-
-        console.log('Producer transport connected:', {
-          streamId,
-          socketId: socket.id,
-        });
 
         callback({ success: true });
       } catch (err) {
@@ -119,8 +101,6 @@ function initializeSFUSignaling(server) {
     });
 
     socket.on('produce', async ({ streamId, kind, rtpParameters }, callback) => {
-      console.log('produce request:', { streamId, kind, socketId: socket.id });
-
       try {
         const stream = ensureStream(streamId);
         const transport = stream.transports.get(socket.id);
@@ -136,12 +116,6 @@ function initializeSFUSignaling(server) {
 
         stream.producers.set(kind, producer);
 
-        console.log('Producer stored:', {
-          streamId,
-          kind,
-          producerId: producer.id,
-        });
-
         socket.broadcast.emit('streamAvailable', { streamId });
 
         stream.producers.set(kind, producer);
@@ -150,7 +124,6 @@ function initializeSFUSignaling(server) {
           startRecording(streamId, stream)
             .then((filename) => {
               stream.recordingFilename = filename;
-              console.log('Recording started for stream:', streamId, filename);
             })
             .catch((err) => {
               console.error('Failed to start recording:', err);
@@ -165,8 +138,6 @@ function initializeSFUSignaling(server) {
     });
 
     socket.on('createConsumerTransport', async ({ streamId } = {}, callback) => {
-      console.log('createConsumerTransport request:', { streamId, socketId: socket.id });
-
       try {
         if (!streams.has(streamId)) {
           console.log('Stream not found for consumer transport:', streamId);
@@ -187,12 +158,6 @@ function initializeSFUSignaling(server) {
 
         ensureStream(streamId).transports.set(socket.id, transport);
 
-        console.log('Consumer transport created:', {
-          streamId,
-          transportId: transport.id,
-          socketId: socket.id,
-        });
-
         callback?.({
           id: transport.id,
           iceParameters: transport.iceParameters,
@@ -206,18 +171,11 @@ function initializeSFUSignaling(server) {
     });
 
     socket.on('connectConsumerTransport', async ({ streamId, dtlsParameters } = {}, callback) => {
-      console.log('connectConsumerTransport request:', { streamId, socketId: socket.id });
-
       try {
         const stream = ensureStream(streamId);
         const transport = stream?.transports.get(socket.id);
 
         await transport.connect({ dtlsParameters });
-
-        console.log('Consumer transport connected:', {
-          streamId,
-          socketId: socket.id,
-        });
 
         callback?.({ success: true });
       } catch (err) {
@@ -227,16 +185,8 @@ function initializeSFUSignaling(server) {
     });
 
     socket.on('consume', async ({ streamId, kind, rtpCapabilities }, callback) => {
-      console.log('consume request:', { streamId, kind, socketId: socket.id });
-
       try {
         const stream = ensureStream(streamId);
-
-        console.log('consume stream entry:', {
-          exists: !!stream,
-          streamId,
-          producers: stream?.producers ? [...stream.producers.keys()] : null,
-        });
 
         if (!stream) {
           callback?.({ error: 'Stream not available' });
@@ -257,6 +207,7 @@ function initializeSFUSignaling(server) {
           rtpCapabilities,
           paused: false,
         });
+
         if (consumer.kind === 'video') {
           consumer.requestKeyFrame();
         }
@@ -264,13 +215,6 @@ function initializeSFUSignaling(server) {
         await consumer.resume();
 
         stream.consumers.set(`${socket.id}-${kind}`, consumer);
-
-        console.log('Consumer created:', {
-          streamId,
-          kind,
-          consumerId: consumer.id,
-          socketId: socket.id,
-        });
 
         callback?.({
           id: consumer.id,
@@ -294,14 +238,12 @@ function initializeSFUSignaling(server) {
       streams.delete(streamId);
 
       io.emit('streamEnded', { streamId });
-      console.log('INTERNAL_SECRET at archive call:', process.env.INTERNAL_SECRET);
+      
       if (filename) {
         try {
           const { data } = await axios.get(`http://127.0.0.1:50002/api/internal/${streamId}`);
 
           const dbOrigin = data.dbOrigin;
-
-          console.log('dbOrigin: ', dbOrigin);
 
           await axios.post(
             'http://127.0.0.1:50002/api/v1/stream/archive',
@@ -313,7 +255,6 @@ function initializeSFUSignaling(server) {
               },
             },
           );
-          console.log('Archive saved to DB:', filename);
         } catch (err) {
           console.error('Failed to save archive to DB:', err.message);
         }
@@ -325,15 +266,12 @@ function initializeSFUSignaling(server) {
 }
 
 function ensureStream(streamId) {
-  console.log('ensureStream called:', streamId);
-
   if (!streams.has(streamId)) {
     streams.set(streamId, {
       producers: new Map(),
       transports: new Map(),
       consumers: new Map(),
     });
-    console.log('New stream entry created:', streamId);
   }
 
   return streams.get(streamId);
@@ -346,15 +284,13 @@ async function cleanupClient(socketId) {
     if (transport) {
       transport.close();
       stream.transports.delete(socketId);
-      console.log('INTERNAL_SECRET at archive call:', process.env.INTERNAL_SECRET);
+      
       const filename = await stopRecording(streamId);
       if (filename) {
         try {
           const { data } = await axios.get(`http://127.0.0.1:50002/api/internal/${streamId}`);
 
           const dbOrigin = data.dbOrigin;
-
-          console.log('dbOrigin: ', dbOrigin);
 
           await axios.post(
             'http://127.0.0.1:50002/api/v1/stream/archive',

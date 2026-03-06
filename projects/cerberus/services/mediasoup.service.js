@@ -11,8 +11,6 @@ async function initializeMediasoup() {
       rtcMaxPort: 41000,
     });
 
-    console.log('Mediasoup worker created', { pid: worker.pid });
-
     worker.on('died', () => {
       console.error('Mediasoup worker died', { pid: worker.pid });
       setTimeout(() => process.exit(1), 2000);
