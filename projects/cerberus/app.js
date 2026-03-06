@@ -26,23 +26,18 @@ app.use(express.urlencoded({ limit: '100000mb', extended: true }));
 app.use(
   '/api/v1',
   cors({
-    origin: function (origin, callback) {
-      if (!origin) return callback(null, true);
-      const allowed = [
-        'https://pangeneses.com',
-        'https://upload.pangeneses.com',
-        'https://hv4d.pangeneses.com',
-        'https://www.pangeneses.com',
-        'https://admin.reddragonsociety.com',
-        'https://reddragonsociety.com',
-        'https://www.reddragonsociety.com',
-        'https://baphomet.houseofreddragon.com',
-        'https://houseofreddragon.com',
-        'https://www.houseofreddragon.com',
-      ];
-      if (allowed.includes(origin)) return callback(null, true);
-      return callback(new Error('Unknown origin'));
-    },
+    origin: [
+      'https://pangeneses.com',
+      'https://upload.pangeneses.com',
+      'https://hv4d.pangeneses.com',
+      'https://www.pangeneses.com',
+      'https://admin.reddragonsociety.com',
+      'https://reddragonsociety.com',
+      'https://www.reddragonsociety.com',
+      'https://baphomet.houseofreddragon.com',
+      'https://houseofreddragon.com',
+      'https://www.houseofreddragon.com',
+    ],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: [
       'Content-Type',
