@@ -61,12 +61,12 @@
                 {{ getStreamDuration(stream) }}
               </div>
               <div class="stream-category">
-                {{ article.ArticleCategory.category }}
+                {{ stream.StreamCategory.category }}
                 @if (
-                  article.ArticleCategory.category !== 'Red Dragon Society' &&
-                  article.ArticleCategory.category !== 'House of Red Dragon'
+                  stream.StreamCategory.category !== 'Red Dragon Society' &&
+                  stream.StreamCategory.category !== 'House of Red Dragon'
                 ) {
-                  : {{ article.ArticleCategory.subcategory }}
+                  : {{ stream.StreamCategory.subcategory }}
                 }
               </div>
             </div>
