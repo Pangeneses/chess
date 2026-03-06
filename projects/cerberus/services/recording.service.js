@@ -73,6 +73,8 @@ async function startRecording(streamId, stream) {
   const videoCodec = videoConsumer.rtpParameters.codecs[0];
   const audioCodec = audioConsumer.rtpParameters.codecs[0];
 
+  videoConsumer.requestKeyFrame();
+
   const sdp = [
     'v=0',
     'o=- 0 0 IN IP4 127.0.0.1',
