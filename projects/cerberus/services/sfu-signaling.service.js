@@ -301,7 +301,8 @@ function initializeSFUSignaling(server) {
             `http://127.0.0.1:50002/api/internal/${streamId}`
           );
 
-          const dbOrigin = data.Stream.dbOrigin;
+          const dbOrigin = data.dbOrigin;
+
 
           console.log('dbOrigin: ', dbOrigin);
 
@@ -356,7 +357,8 @@ async function cleanupClient(socketId) {
             `http://127.0.0.1:50002/api/internal/${streamId}`,
           );
 
-          const dbOrigin = data.Stream.dbOrigin;
+          const dbOrigin = data.dbOrigin;
+
 
           console.log('dbOrigin: ', dbOrigin);
 
