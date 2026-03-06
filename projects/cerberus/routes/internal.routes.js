@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const internalController = require('../../controllers/internal.controller');
+const internalController = require('../controllers/internal.controller');
 
 // store dbOrigin
 router.post('/', internalController.storedb);
