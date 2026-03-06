@@ -79,8 +79,6 @@ const newStream = async (req, res) => {
       }
     );
 
-    console.log(stream);
-
     return res.status(201).json({
       message: 'Live stream created',
       Stream: {

@@ -2,7 +2,7 @@ const getInternalStreamModel = require('../models/internal.model');
 
 exports.storedb = async (req, res) => {
   try {
-    const InternalStream = getInternalStreamModel(); // <-- call here
+    const InternalStream = getInternalStreamModel(); 
 
     await InternalStream.findOneAndUpdate(
       { mediasoupStreamId: req.body.mediasoupStreamId },
@@ -19,7 +19,7 @@ exports.storedb = async (req, res) => {
 
 exports.getdb = async (req, res) => {
   try {
-    const InternalStream = getInternalStreamModel(); // <-- call here
+    const InternalStream = getInternalStreamModel();
 
     const record = await InternalStream.findOne({
       mediasoupStreamId: req.params.mediasoupStreamId,
