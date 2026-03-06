@@ -157,4 +157,11 @@ async function stopRecording(streamId) {
   return rec.filename;
 }
 
-module.exports = { startRecording, stopRecording };
+function requestKeyFrame(streamId) {
+  const rec = recordings.get(streamId);
+  if (rec?.videoConsumer) {
+    rec.videoConsumer.requestKeyFrame();
+  }
+}
+
+module.exports = { startRecording, stopRecording, requestKeyFrame };

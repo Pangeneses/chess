@@ -3,7 +3,7 @@ const { getRouter } = require('./mediasoup.service');
 
 const axios = require('axios');
 
-const { startRecording, stopRecording } = require('./recording.service');
+const { startRecording, stopRecording, requestKeyFrame } = require('./recording.service');
 
 const streams = new Map();
 let io;
@@ -124,12 +124,7 @@ function initializeSFUSignaling(server) {
           startRecording(streamId, stream)
             .then((filename) => {
               stream.recordingFilename = filename;
-              setTimeout(() => {
-                const videoProducer = stream.producers.get('video');
-                if (videoProducer) {
-                  videoProducer.requestKeyFrame();
-                }
-              }, 500);
+              setTimeout(() => requestKeyFrame(streamId), 500);
             })
             .catch((err) => {
               console.error('Failed to start recording:', err);
