@@ -1,7 +1,11 @@
 const { spawn } = require('child_process');
 const { getRouter } = require('./mediasoup.service');
+
 const fs = require('fs');
 const path = require('path');
+
+const net = require('net');
+
 const { v4: uuidv4 } = require('uuid');
 
 const PUBLIC_STREAM_DIR = path.join(__dirname, '../public/stream');
@@ -33,7 +37,7 @@ async function startRecording(streamId, stream) {
 
   const videoTransport = await router.createPlainTransport({
     listenIp: { ip: '127.0.0.1' },
-    rtcpMux: true,
+    rtcpMux: true, // ← single port for RTP+RTCP
     comedia: false,
   });
 
@@ -77,30 +81,20 @@ async function startRecording(streamId, stream) {
     't=0 0',
     `m=video ${videoRtpPort} RTP/AVP ${videoCodec.payloadType}`,
     `a=rtpmap:${videoCodec.payloadType} VP8/${videoCodec.clockRate}`,
-    'a=rtcp-mux',
+    `a=rtcp-mux`,
     `m=audio ${audioRtpPort} RTP/AVP ${audioCodec.payloadType}`,
     `a=rtpmap:${audioCodec.payloadType} opus/${audioCodec.clockRate}/2`,
-    'a=rtcp-mux',
+    `a=rtcp-mux`,
     '',
   ].join('\r\n');
 
   fs.writeFileSync(sdpPath, sdp);
   console.log('SDP written to:', sdpPath);
 
-  // 🔑 This is the correct place to request a keyframe
-  if (videoConsumer.requestKeyFrame) {
-    console.log('Requesting keyframe from video consumer...');
-    videoConsumer.requestKeyFrame();
-  }
-
   const ffmpeg = spawn('ffmpeg', [
     '-y',
     '-protocol_whitelist',
     'file,udp,rtp',
-    '-analyzeduration',
-    '100M',
-    '-probesize',
-    '100M',
     '-i',
     sdpPath,
     '-c:v',
