@@ -3,7 +3,7 @@ const router = express.Router();
 
 const streamController = require('../../controllers/stream.controller');
 
-const authorize = require('../middleware/authorize.middleware');
+const authorize = require('../../middleware/authorize.middleware');
 
 // Get stream by Mediasoup ID (for live stream lookup)
 router.get('/mediasoup/:mediasoupStreamId', streamController.getStreamByMediasoupId);
