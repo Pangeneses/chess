@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -18,7 +18,7 @@ import { StreamExtended } from '../../../types/streamTypes/stream.types';
   templateUrl: './stream.component.html',
   styleUrls: ['./stream.component.scss'],
 })
-export class StreamComponent implements OnInit, OnDestroy {
+export class StreamComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly VIDEO_REPO = environment.endpoints.cerberus.public + '/stream';
 
   @ViewChild('streamPlayer', { static: false })
@@ -55,6 +55,17 @@ export class StreamComponent implements OnInit, OnDestroy {
     // ← archived streams just fall through, video element uses StreamFilename
 
     this.loading = false;
+  }
+
+  ngAfterViewInit(): void {
+    if (!this.isLiveStream && this.CurrentStream?.StreamFilename) {
+      const el = this.streamPlayer?.nativeElement;
+      if (el) {
+        el.src = `${this.VIDEO_REPO}/${this.CurrentStream.StreamFilename}`;
+        el.load();
+        el.play().catch(() => {});
+      }
+    }
   }
 
   async startWatchingLiveStream(mediasoupStreamId: string): Promise<void> {

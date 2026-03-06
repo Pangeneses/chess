@@ -9,7 +9,7 @@
     <div class="stream-journal-info">
       <div class="stream-preview">
         @if (!isLiveStream && CurrentStream?.StreamFilename) {
-          <video #streamPlayer class="stream-player" autoplay muted playsinline controls>
+          <video #streamPlayer class="stream-player" controls playsinline>
             Your browser does not support the video tag.
           </video>
         }
