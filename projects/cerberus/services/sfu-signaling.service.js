@@ -9,8 +9,6 @@ const streams = new Map();
 let io;
 
 function initializeSFUSignaling(server) {
-  console.log('initializeSFUSignaling() called');
-
   io = socketIO(server, {
     path: '/socket.io/',
     transports: ['websocket'],
@@ -296,7 +294,7 @@ function initializeSFUSignaling(server) {
       streams.delete(streamId);
 
       io.emit('streamEnded', { streamId });
-
+console.log('INTERNAL_SECRET at archive call:', process.env.INTERNAL_SECRET);
       if (filename) {
         try {
           await axios.post(
@@ -337,7 +335,7 @@ async function cleanupClient(socketId) {
     if (transport) {
       transport.close();
       stream.transports.delete(socketId);
-
+console.log('INTERNAL_SECRET at archive call:', process.env.INTERNAL_SECRET);
       const filename = await stopRecording(streamId);
       if (filename) {
         try {

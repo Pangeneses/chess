@@ -2,9 +2,15 @@ const jwt = require('jsonwebtoken');
 
 function authorize(roles = []) {
   return async function (req, res, next) {
-    console.log('authorize() secret match:', req.headers['x-internal-secret'] === process.env.INTERNAL_SECRET, '| env set:', !!process.env.INTERNAL_SECRET);
-    console.log('header:', req.headers['x-internal-secret']);//
-console.log('env:', process.env.INTERNAL_SECRET);
+    console.log(
+      'authorize() secret match:',
+      req.headers['x-internal-secret'] === process.env.INTERNAL_SECRET,
+      '| env set:',
+      !!process.env.INTERNAL_SECRET,
+    );
+    console.log('header:', req.headers['x-internal-secret']); //
+    console.log('env:', process.env.INTERNAL_SECRET);
+
     if (
       req.headers['x-internal-secret'] &&
       req.headers['x-internal-secret'] === process.env.INTERNAL_SECRET

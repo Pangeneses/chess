@@ -4,8 +4,6 @@ let worker;
 let router;
 
 async function initializeMediasoup() {
-  console.log('initializeMediasoup() called');
-
   try {
     worker = await mediasoup.createWorker({
       logLevel: 'warn',
@@ -38,8 +36,6 @@ async function initializeMediasoup() {
         },
       ],
     });
-
-    console.log('Mediasoup router created');
   } catch (error) {
     console.error('initializeMediasoup() failed', error);
     throw error;
@@ -47,14 +43,11 @@ async function initializeMediasoup() {
 }
 
 function getRouter() {
-  console.log('getRouter() called');
-
   if (!router) {
     console.error('getRouter() router not initialized');
     throw new Error('Router not initialized. Call initializeMediasoup() first.');
   }
 
-  console.log('getRouter() returning router');
   return router;
 }
 
