@@ -303,11 +303,8 @@ function initializeSFUSignaling(server) {
         try {
           await axios.post(
             'http://127.0.0.1:50002/api/v1/stream/archive',
-            {
-              mediasoupStreamId: streamId,
-              filename,
-            },
-            { headers },
+            { mediasoupStreamId: streamId, filename },
+            { headers: { 'x-internal-secret': process.env.INTERNAL_SECRET } },
           );
           console.log('Archive saved to DB:', filename);
         } catch (err) {
@@ -348,11 +345,8 @@ async function cleanupClient(socketId) {
         try {
           await axios.post(
             'http://127.0.0.1:50002/api/v1/stream/archive',
-            {
-              mediasoupStreamId: streamId,
-              filename,
-            },
-            { headers },
+            { mediasoupStreamId: streamId, filename },
+            { headers: { 'x-internal-secret': process.env.INTERNAL_SECRET } },
           );
         } catch (err) {
           console.error('cleanupClient() failed to save archive:', err.message);
