@@ -94,7 +94,6 @@ const StreamSchema = new Schema({
 });
 
 StreamSchema.index({ isLive: 1, StreamDate: -1 });
-StreamSchema.index({ mediasoupStreamId: 1 });
 StreamSchema.index({ StreamUserID: 1, StreamDate: -1 });
 
 const getStreamModel = (dbName) => {

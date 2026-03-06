@@ -101,6 +101,8 @@ async function startRecording(streamId, stream) {
     '10000000',
     '-analyzeduration',
     '5000000',
+    '-max_delay',
+    '500000',
     '-i',
     sdpPath,
     '-c:v',
