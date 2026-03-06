@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 
-// const authorize = require('../middleware/authorize.middleware')
 const streamController = require('../../controllers/stream.controller');
 
 // Create a new live stream
