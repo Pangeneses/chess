@@ -28,7 +28,6 @@ app.use(
   '/api/v1',
   cors({
     origin: [
-      'http://127.0.0.1',
       'https://pangeneses.com',
       'https://upload.pangeneses.com',
       'https://hv4d.pangeneses.com',
@@ -69,7 +68,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/v1', apiRoutes);
-app.use('/api/internal', apiRoutes);
+app.use('/api/internal', internalRoutes);
 app.use('/api/public', publicRoutes);
 app.use('/public', express.static('public'));
 
