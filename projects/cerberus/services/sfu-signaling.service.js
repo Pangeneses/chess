@@ -5,8 +5,6 @@ const axios = require('axios');
 
 const { startRecording, stopRecording } = require('./recording.service');
 
-const headers = { 'x-internal-secret': process.env.INTERNAL_SECRET };
-
 const streams = new Map();
 let io;
 
