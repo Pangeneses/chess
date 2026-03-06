@@ -1,4 +1,4 @@
-const { connections } = require('../db');
+const { getConnection } = require('../db');
 const mongoose = require('mongoose');
 
 const Schema = mongoose.Schema;
@@ -20,7 +20,7 @@ const InternalStreamSchema = new Schema({
   },
 });
 
-module.exports = connections.hord.model(
+module.exports = getConnection('hord').model(
   'InternalStream',
   InternalStreamSchema,
   'internal_streams'
