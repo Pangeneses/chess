@@ -1,12 +1,10 @@
-const InternalStream = require('../models/internal.model')();
+const getInternalStreamModel = require('../models/internal.model');
 
 exports.storedb = async (req, res) => {
   try {
-    const { mediasoupStreamId, dbOrigin } = req.body;
+    const InternalStream = getInternalStreamModel(); 
 
-    if (!mediasoupStreamId || !dbOrigin) {
-      return res.status(400).json({ error: 'Missing fields' });
-    }
+    const { mediasoupStreamId, dbOrigin } = req.body;
 
     await InternalStream.findOneAndUpdate(
       { mediasoupStreamId },
@@ -14,7 +12,7 @@ exports.storedb = async (req, res) => {
       { upsert: true }
     );
 
-    res.status(200).json({ message: 'Stored' });
+    res.json({ ok: true });
   } catch (err) {
     console.error('Internal store failed:', err);
     res.status(500).json({ error: 'Internal error' });
@@ -23,15 +21,15 @@ exports.storedb = async (req, res) => {
 
 exports.getdb = async (req, res) => {
   try {
-    const { mediasoupStreamId } = req.params;
+    const InternalStream = getInternalStreamModel();
 
-    const record = await InternalStream.findOne({ mediasoupStreamId });
+    const record = await InternalStream.findOne({
+      mediasoupStreamId: req.params.mediasoupStreamId
+    });
 
-    if (!record) {
-      return res.status(404).json({ error: 'Not found' });
-    }
+    if (!record) return res.status(404).json({ error: 'Not found' });
 
-    res.status(200).json({ dbOrigin: record.dbOrigin });
+    res.json({ dbOrigin: record.dbOrigin });
   } catch (err) {
     console.error('Internal lookup failed:', err);
     res.status(500).json({ error: 'Internal error' });
