@@ -5,6 +5,8 @@ const fs = require('fs/promises');
 const getUserModel = require('../models/user.model');
 const getStreamModel = require('../models/stream.model');
 
+const axios = require('axios');
+
 const sanitizers = require('../services/sanitizer.service');
 
 const PUBLIC_VIDEO_DIR = path.join(__dirname, '../public/stream');
@@ -68,6 +70,14 @@ const newStream = async (req, res) => {
       mediasoupStreamId,
       dbOrigin: req.dbName, 
     }).save();
+
+    await axios.post(
+      'http://127.0.0.1:50002/api/internal',
+      {
+        mediasoupStreamId: stream.mediasoupStreamId,
+        dbOrigin: req.dbName
+      }
+    );
 
     console.log(stream);
 

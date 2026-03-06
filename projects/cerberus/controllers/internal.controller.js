@@ -20,3 +20,20 @@ exports.storedb = async (req, res) => {
     res.status(500).json({ error: 'Internal error' });
   }
 };
+
+exports.getdb = async (req, res) => {
+  try {
+    const { mediasoupStreamId } = req.params;
+
+    const record = await InternalStream.findOne({ mediasoupStreamId });
+
+    if (!record) {
+      return res.status(404).json({ error: 'Not found' });
+    }
+
+    res.status(200).json({ dbOrigin: record.dbOrigin });
+  } catch (err) {
+    console.error('Internal lookup failed:', err);
+    res.status(500).json({ error: 'Internal error' });
+  }
+};
