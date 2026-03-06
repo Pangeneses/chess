@@ -20,8 +20,12 @@ const InternalStreamSchema = new Schema({
   },
 });
 
-module.exports = getConnection('hord').model(
-  'InternalStream',
-  InternalStreamSchema,
-  'internal_streams'
-);
+let model;
+
+module.exports = () => {
+  if (!model) {
+    const conn = getConnection('hord');   // <-- now safe
+    model = conn.model('InternalStream', InternalStreamSchema, 'internal_streams');
+  }
+  return model;
+};
