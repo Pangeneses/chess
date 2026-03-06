@@ -54,6 +54,8 @@ const newStream = async (req, res) => {
       return res.status(409).json({ error: 'Stream already exists with this ID.' });
     }
 
+    console.log(req.dbName);
+
     const stream = await new StreamModel({
       StreamUserID: new mongoose.Types.ObjectId(StreamUserID),
       StreamTitle,
@@ -66,6 +68,8 @@ const newStream = async (req, res) => {
       mediasoupStreamId,
       dbOrigin: req.dbName, 
     }).save();
+
+    console.log(stream);
 
     return res.status(201).json({
       message: 'Live stream created',
