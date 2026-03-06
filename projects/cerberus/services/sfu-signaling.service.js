@@ -310,7 +310,7 @@ function initializeSFUSignaling(server) {
             {
               headers: {
                 'x-internal-secret': process.env.INTERNAL_SECRET,
-                'x-db-origin': 'CORRECT_VALUE_HERE',
+                'x-db-origin': dbOrigin,
               },
             },
           );
@@ -364,7 +364,7 @@ async function cleanupClient(socketId) {
             {
               headers: {
                 'x-internal-secret': process.env.INTERNAL_SECRET,
-                'x-db-origin': 'CORRECT_VALUE_HERE',
+                'x-db-origin': dbOrigin,
               },
             },
           );
