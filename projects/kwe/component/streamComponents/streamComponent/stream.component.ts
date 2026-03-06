@@ -49,6 +49,8 @@ export class StreamComponent implements OnInit, AfterViewInit, OnDestroy {
     this.CurrentStream = stateStream;
     this.isLiveStream = !!stateStream.isLive;
 
+    console.log(this.CurrentStream); 
+
     if (this.isLiveStream && this.CurrentStream!.mediasoupStreamId) {
       await this.startWatchingLiveStream(this.CurrentStream!.mediasoupStreamId);
     }
