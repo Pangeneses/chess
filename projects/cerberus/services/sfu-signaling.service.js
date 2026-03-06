@@ -294,13 +294,25 @@ function initializeSFUSignaling(server) {
       streams.delete(streamId);
 
       io.emit('streamEnded', { streamId });
-console.log('INTERNAL_SECRET at archive call:', process.env.INTERNAL_SECRET);
+      console.log('INTERNAL_SECRET at archive call:', process.env.INTERNAL_SECRET);
       if (filename) {
         try {
+          const { data } = await axios.get(
+            `http://127.0.0.1:50002/api/v1/stream/mediasoup/${streamId}`,
+            { headers: { 'x-internal-secret': process.env.INTERNAL_SECRET } },
+          );
+
+          const dbOrigin = data.Stream.dbOrigin;
+
           await axios.post(
             'http://127.0.0.1:50002/api/v1/stream/archive',
             { mediasoupStreamId: streamId, filename },
-            { headers: { 'x-internal-secret': process.env.INTERNAL_SECRET } },
+            {
+              headers: {
+                'x-internal-secret': process.env.INTERNAL_SECRET,
+                'x-db-origin': 'CORRECT_VALUE_HERE',
+              },
+            },
           );
           console.log('Archive saved to DB:', filename);
         } catch (err) {
@@ -335,20 +347,32 @@ async function cleanupClient(socketId) {
     if (transport) {
       transport.close();
       stream.transports.delete(socketId);
-console.log('INTERNAL_SECRET at archive call:', process.env.INTERNAL_SECRET);
+      console.log('INTERNAL_SECRET at archive call:', process.env.INTERNAL_SECRET);
       const filename = await stopRecording(streamId);
       if (filename) {
         try {
+          const { data } = await axios.get(
+            `http://127.0.0.1:50002/api/v1/stream/mediasoup/${streamId}`,
+            { headers: { 'x-internal-secret': process.env.INTERNAL_SECRET } },
+          );
+
+          const dbOrigin = data.Stream.dbOrigin;
+
           await axios.post(
             'http://127.0.0.1:50002/api/v1/stream/archive',
             { mediasoupStreamId: streamId, filename },
-            { headers: { 'x-internal-secret': process.env.INTERNAL_SECRET } },
+            {
+              headers: {
+                'x-internal-secret': process.env.INTERNAL_SECRET,
+                'x-db-origin': 'CORRECT_VALUE_HERE',
+              },
+            },
           );
         } catch (err) {
-  console.log('Archive error status:', err.response?.status);
-  console.log('Archive error data:', JSON.stringify(err.response?.data));
-  console.log('Archive error message:', err.message);
-  console.error('cleanupClient() failed to save archive:', err.message);
+          console.log('Archive error status:', err.response?.status);
+          console.log('Archive error data:', JSON.stringify(err.response?.data));
+          console.log('Archive error message:', err.message);
+          console.error('cleanupClient() failed to save archive:', err.message);
         }
       }
     }

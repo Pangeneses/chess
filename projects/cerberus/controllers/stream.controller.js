@@ -64,6 +64,7 @@ const newStream = async (req, res) => {
       StreamVisibility,
       isLive: true,
       mediasoupStreamId,
+      dbName: req.dbName, 
     }).save();
 
     return res.status(201).json({

@@ -80,6 +80,11 @@ const StreamSchema = new Schema({
       message: (props) => `Stream filename must be a valid UUID.(mp4|webm) format.`,
     },
   },
+  dbOrigin: {
+    type: String,
+    required: true,
+    unique: false
+  },
   StreamVisibility: {
     type: Boolean,
     required: false,
