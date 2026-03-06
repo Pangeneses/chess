@@ -101,7 +101,7 @@ function initializeSFUSignaling(server) {
       console.log('connectProducerTransport request:', { streamId, socketId: socket.id });
 
       try {
-        const stream = streams.get(streamId);
+        const stream = ensureStream(streamId);
         const transport = stream?.transports.get(socket.id);
 
         await transport.connect({ dtlsParameters });
@@ -122,7 +122,7 @@ function initializeSFUSignaling(server) {
       console.log('produce request:', { streamId, kind, socketId: socket.id });
 
       try {
-        const stream = streams.get(streamId);
+        const stream = ensureStream(streamId);
         const transport = stream.transports.get(socket.id);
 
         const producer = await transport.produce({ kind, rtpParameters });
@@ -185,7 +185,7 @@ function initializeSFUSignaling(server) {
           preferUdp: true,
         });
 
-        streams.get(streamId).transports.set(socket.id, transport);
+        ensureStream(streamId).transports.set(socket.id, transport);
 
         console.log('Consumer transport created:', {
           streamId,
@@ -209,7 +209,7 @@ function initializeSFUSignaling(server) {
       console.log('connectConsumerTransport request:', { streamId, socketId: socket.id });
 
       try {
-        const stream = streams.get(streamId);
+        const stream = ensureStream(streamId);
         const transport = stream?.transports.get(socket.id);
 
         await transport.connect({ dtlsParameters });
@@ -230,7 +230,7 @@ function initializeSFUSignaling(server) {
       console.log('consume request:', { streamId, kind, socketId: socket.id });
 
       try {
-        const stream = streams.get(streamId);
+        const stream = ensureStream(streamId);
 
         console.log('consume stream entry:', {
           exists: !!stream,
@@ -285,7 +285,7 @@ function initializeSFUSignaling(server) {
     });
 
     socket.on('stopBroadcast', async ({ streamId }) => {
-      const stream = streams.get(streamId);
+      const stream = ensureStream(streamId);
       if (!stream) return;
 
       const filename = await stopRecording(streamId);
@@ -336,7 +336,7 @@ function ensureStream(streamId) {
     console.log('New stream entry created:', streamId);
   }
 
-  return streams.get(streamId);
+  return ensureStream(streamId);
 }
 
 async function cleanupClient(socketId) {
@@ -382,7 +382,7 @@ async function cleanupClient(socketId) {
         stream.consumers.delete(key);
       });
 
-    if (stream.transports.size === 0 && !recordings.has(streamId)) {
+    if (stream.transports.size === 0) {
       streams.delete(streamId);
       io.emit('streamEnded', { streamId });
     }
