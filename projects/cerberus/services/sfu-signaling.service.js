@@ -124,6 +124,12 @@ function initializeSFUSignaling(server) {
           startRecording(streamId, stream)
             .then((filename) => {
               stream.recordingFilename = filename;
+              setTimeout(() => {
+                const videoProducer = stream.producers.get('video');
+                if (videoProducer) {
+                  videoProducer.requestKeyFrame();
+                }
+              }, 500);
             })
             .catch((err) => {
               console.error('Failed to start recording:', err);
@@ -238,7 +244,7 @@ function initializeSFUSignaling(server) {
       streams.delete(streamId);
 
       io.emit('streamEnded', { streamId });
-      
+
       if (filename) {
         try {
           const { data } = await axios.get(`http://127.0.0.1:50002/api/internal/${streamId}`);
@@ -284,7 +290,7 @@ async function cleanupClient(socketId) {
     if (transport) {
       transport.close();
       stream.transports.delete(socketId);
-      
+
       const filename = await stopRecording(streamId);
       if (filename) {
         try {
