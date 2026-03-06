@@ -345,7 +345,10 @@ console.log('INTERNAL_SECRET at archive call:', process.env.INTERNAL_SECRET);
             { headers: { 'x-internal-secret': process.env.INTERNAL_SECRET } },
           );
         } catch (err) {
-          console.error('cleanupClient() failed to save archive:', err.message);
+  console.log('Archive error status:', err.response?.status);
+  console.log('Archive error data:', JSON.stringify(err.response?.data));
+  console.log('Archive error message:', err.message);
+  console.error('cleanupClient() failed to save archive:', err.message);
         }
       }
     }
