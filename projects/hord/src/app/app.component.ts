@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import {
@@ -14,19 +14,9 @@ import { AuthModalService } from '@kwe/service/authModalService/auth.modal.servi
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
   title = 'House of Red Dragon';
-
   PassportForm = PassportForm;
 
-  constructor(
-    public authModal: AuthModalService,
-    private cdr: ChangeDetectorRef,
-  ) {}
-
-  ngOnInit() {
-    this.authModal.isVisible$.subscribe(() => {
-      this.cdr.detectChanges();
-    });
-  }
+  constructor(public authModal: AuthModalService) {}
 }
