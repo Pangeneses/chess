@@ -30,6 +30,7 @@ export class LandingComponent {
   }
 
   onEnter(): void {
+  console.log('onEnter fired');
     this.router.navigate(['/gate']);
     this.cdr.detectChanges();
   }
