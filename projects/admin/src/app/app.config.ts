@@ -10,7 +10,7 @@ import { PLATFORM_TOKEN } from '@kwe/service/platformService/platform.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection(),
+    provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(withInterceptors([dbOriginInterceptor('reds'), authInterceptor])),
     { provide: PLATFORM_TOKEN, useValue: 'admin' },
