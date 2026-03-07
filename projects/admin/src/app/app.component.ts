@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { PassportComponent } from '@kwe/component/passportComponents/passportComponent/passport.component';
+
 import { AuthModalService } from '@kwe/service/authModalService/auth.modal.services';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, PassportComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
