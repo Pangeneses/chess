@@ -1,1 +1,6 @@
-<router-outlet class="app-router"></router-outlet>
+<router-outlet class="app-router">
+  <app-component-passport 
+    (onLogin)="authModal.resolveLogin()"
+    (onDismiss)="authModal.dismissLogin()" 
+  />
+</router-outlet>
