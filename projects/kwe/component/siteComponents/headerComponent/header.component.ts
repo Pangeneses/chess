@@ -58,6 +58,8 @@ export class HeaderComponent implements OnInit {
         return;
       }
 
+      this.isPassport = false;
+
       const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
 
       if (isSharedLink) {
