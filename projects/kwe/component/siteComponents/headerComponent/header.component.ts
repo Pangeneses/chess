@@ -52,24 +52,26 @@ export class HeaderComponent implements OnInit {
       if (this.CurrentUser) {
         this.usersName = this.CurrentUser.Username;
         this.userChanged.emit(this.CurrentUser);
+        return;
       }
 
       const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
+      const currentUrl = this.router.url;
+      const isAuthRoute =
+        currentUrl === '/' || currentUrl === '/landing' || currentUrl === '/account';
 
-      if (
-        (this.CurrentUser === null || this.CurrentUser.Username === 'guestuser') &&
-        !isSharedLink
-      ) {
-        this.router.navigate(['/']);
-        return;
-      } else if (this.CurrentUser === null && isSharedLink) {
+      if (isSharedLink) {
         this.loginUserService.loginUser('guestuser', 'GuestPassword!555').subscribe({
-          next: (res) => {
+          next: () => {
             this.isLoading = false;
             sessionStorage.setItem('isSharedLink', 'false');
           },
         });
         return;
+      }
+
+      if (!isAuthRoute) {
+        this.router.navigate(['/']);
       }
     });
   }
