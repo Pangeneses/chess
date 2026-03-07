@@ -2,7 +2,7 @@ import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { AuthService } from '../service/authService/auth.service';
-import { AuthModalService } from '../service/authModalService/auth-modal.service';
+import { AuthModalService } from '../service/authModalService/auth.modal.services';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
