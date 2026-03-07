@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, ChangeDetectorRef } from '@angular/core';
+import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 
 import {
   PassportComponent,
@@ -18,5 +18,17 @@ export class AppComponent {
   title = 'Admin';
   PassportForm = PassportForm;
 
-  constructor(public authModal: AuthModalService) {}
+  constructor(
+    public router: Router,
+    public authModal: AuthModalService,
+    public cdr: ChangeDetectorRef,
+  ) {}
+
+  ngOnInit() {
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.cdr.detectChanges();
+      }
+    });
+  }
 }
