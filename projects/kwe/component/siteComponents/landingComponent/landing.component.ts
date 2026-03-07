@@ -29,13 +29,8 @@ export class LandingComponent {
   }
 
   onEnter(): void {
-    this.router
-      .navigate(['/gate'])
-      .then((result) => {
-        console.log('navigate result:', result);
-      })
-      .catch((err) => {
-        console.error('navigate error:', err);
-      });
+    this.router.navigate(['/gate']).then(() => {
+      this.cdr.detectChanges();
+    });
   }
 }
