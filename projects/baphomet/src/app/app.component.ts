@@ -1,7 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { PassportComponent, PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
+import {
+  PassportComponent,
+  PassportForm,
+} from '@kwe/component/passportComponents/passportComponent/passport.component';
 
 import { AuthModalService } from '@kwe/service/authModalService/auth.modal.services';
 
@@ -11,10 +14,19 @@ import { AuthModalService } from '@kwe/service/authModalService/auth.modal.servi
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
-export class AppComponent {
-  title = 'Admin';
+export class AppComponent implements OnInit {
+  title = 'Baphomet';
 
   PassportForm = PassportForm;
-  
-  constructor(public authModal: AuthModalService) {}
+
+  constructor(
+    public authModal: AuthModalService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  ngOnInit() {
+    this.authModal.isVisible$.subscribe(() => {
+      this.cdr.detectChanges();
+    });
+  }
 }
