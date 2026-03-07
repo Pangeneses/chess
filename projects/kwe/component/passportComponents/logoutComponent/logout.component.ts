@@ -19,6 +19,6 @@ export class LogoutComponent {
 
   onLogout() {
     this.reset.reset();
-    setTimeout(() => this.router.navigate(['/']), 150);
+    setTimeout(() => (window.location.href = '/'), 150);
   }
 }
