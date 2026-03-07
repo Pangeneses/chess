@@ -1,6 +1,6 @@
 <router-outlet class="app-router"></router-outlet>
 
-@if (authModal.isVisible | async) {
+@if (authModal.isVisible()) {
 <app-component-passport
   class="app-passport"
   (loggedIn)="authModal.resolveLogin()"

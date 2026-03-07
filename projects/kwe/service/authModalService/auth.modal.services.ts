@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable, Subject, BehaviorSubject } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Injectable({ providedIn: 'root' })
 export class AuthModalService {
@@ -7,11 +8,8 @@ export class AuthModalService {
   private loginDismiss$ = new Subject<void>();
 
   private visible$ = new BehaviorSubject<boolean>(false);
-  isVisible$ = this.visible$.asObservable();
 
-  get isVisible(): boolean {
-    return this.visible$.value;
-  }
+  isVisible = toSignal(this.visible$, { initialValue: false });
 
   showLoginModal(): Observable<void> {
     this.visible$.next(true);

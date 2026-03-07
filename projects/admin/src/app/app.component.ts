@@ -1,6 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { async } from 'rxjs';
+
 import {
   PassportComponent,
   PassportForm,
@@ -30,3 +32,5 @@ export class AppComponent implements OnInit {
     });
   }
 }
+
+
