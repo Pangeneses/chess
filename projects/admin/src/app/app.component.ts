@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { PassportComponent, PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
@@ -16,5 +16,12 @@ export class AppComponent {
 
   PassportForm = PassportForm;
   
-  constructor(public authModal: AuthModalService) {}
+  constructor(public authModal: AuthModalService
+    private cdr: ChangeDetectorRef,) {}
+
+  ngOnInit() {
+    this.authModal.isVisible$.subscribe(() => {
+      this.cdr.detectChanges();
+    });
+  }
 }
