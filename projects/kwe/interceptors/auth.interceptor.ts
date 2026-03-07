@@ -20,7 +20,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (err.status === 401) {
         return authModal.showLoginModal().pipe(
           switchMap(() => {
-            // re-clone with new token after login
             const newToken = auth.getToken();
             const retryReq = newToken ? req.clone({
               setHeaders: { Authorization: `Bearer ${newToken}` }

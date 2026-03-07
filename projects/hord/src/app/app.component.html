@@ -1,5 +1,6 @@
 <router-outlet class="app-router"></router-outlet>
 
+@if (authModal.isVisible) {
 <app-component-passport
   class="app-passport"
   (loggedIn)="authModal.resolveLogin()"
@@ -9,3 +10,4 @@
   [isTabLogin]="true"
   [isTabLogout]="true"
 />
+}
