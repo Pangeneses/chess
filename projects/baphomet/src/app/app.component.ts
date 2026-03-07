@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { PassportComponent } from '@kwe/component/passportComponents/passportComponent/passport.component';
+import { PassportComponent, PassportForm } from '@kwe/component/passportComponents/passportComponent/passport.component';
 
 import { AuthModalService } from '@kwe/service/authModalService/auth.modal.services';
 
@@ -13,6 +13,8 @@ import { AuthModalService } from '@kwe/service/authModalService/auth.modal.servi
 })
 export class AppComponent {
   title = 'Admin';
+
+  PassportForm = PassportForm;
   
   constructor(public authModal: AuthModalService) {}
 }
