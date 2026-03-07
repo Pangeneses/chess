@@ -1,3 +1,5 @@
+<router-outlet class="app-router"></router-outlet>
+
 <app-component-passport
   class="app-passport"
   (loggedIn)="authModal.resolveLogin()"
@@ -7,5 +9,3 @@
   [isTabLogin]="true"
   [isTabLogout]="true"
 />
-
-<router-outlet class="app-router"></router-outlet>
