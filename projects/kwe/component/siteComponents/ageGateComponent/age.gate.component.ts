@@ -52,7 +52,6 @@ export class AgeGateComponent implements OnInit {
           this.reset.reset();
         } catch (error) {
           console.error('Invalid share token', error);
-          this.router.navigate(['/']);
         }
       } else {
         sessionStorage.removeItem('isSharedLink');
@@ -107,7 +106,7 @@ export class AgeGateComponent implements OnInit {
         state: { sharedLink: true },
       });
     } else {
-      this.router.navigate(['/']);
+      window.location.href = '/';
     }
   }
 }

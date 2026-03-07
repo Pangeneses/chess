@@ -58,7 +58,7 @@ export class LoginUserService {
             (this.platform === 'baphomet' || this.platform === 'admin') &&
             res.user.Role !== 'Baphomet'
           ) {
-            this.router.navigate(['/']);
+            window.location.href = '/';
             throw this.createAuthError('UNAUTHORIZED', 'Not allowed on this platform');
           }
 

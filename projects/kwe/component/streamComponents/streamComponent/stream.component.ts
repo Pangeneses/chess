@@ -42,7 +42,6 @@ export class StreamComponent implements OnInit, AfterViewInit, OnDestroy {
     const stateStream = navigation?.extras?.state?.['stream'] ?? history.state?.stream;
 
     if (!stateStream) {
-      this.router.navigate(['/']);
       return;
     }
 

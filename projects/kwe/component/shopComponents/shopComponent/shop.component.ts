@@ -14,7 +14,12 @@ import { ShopService } from '../../../service/shopService/shop.service';
 import { environment } from '../../../environments/environment';
 
 import { UserExtended } from '../../../types/userTypes/user.types';
-import { RoleEnum, CategoryFilter, CategoryEnum, UnspecifiedEnum } from '../../../types/enumTypes/enum.types';
+import {
+  RoleEnum,
+  CategoryFilter,
+  CategoryEnum,
+  UnspecifiedEnum,
+} from '../../../types/enumTypes/enum.types';
 
 @Component({
   selector: 'app-component-shop',
@@ -53,7 +58,6 @@ export class ShopComponent implements OnInit {
       this.CurrentUser = user;
 
       if (this.CurrentUser === null) {
-        this.router.navigate(['/']);
         return;
       }
 

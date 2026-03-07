@@ -43,7 +43,6 @@ export class JournalComponent implements OnInit {
       this.CurrentUser = user;
 
       if (this.CurrentUser === null) {
-        this.router.navigate(['/']);
         return;
       }
 
@@ -52,7 +51,7 @@ export class JournalComponent implements OnInit {
           this.CurrentJournal = journal;
           this.bannerURL = this.JBANNER_REPO + '/' + this.CurrentJournal.JournalBanner;
           this.journalDesc.nativeElement.value = this.CurrentJournal.JournalDesc;
-        } 
+        }
       });
     });
   }

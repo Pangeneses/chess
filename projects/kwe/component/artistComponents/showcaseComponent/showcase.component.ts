@@ -41,11 +41,6 @@ export class ShowcaseComponent {
   ) {
     this.userService.currentUser$.subscribe((user) => {
       this.CurrentUser = user;
-
-      if (!this.CurrentUser || this.CurrentUser.Username === 'guestuser') {
-        this.router.navigate(['/']);
-        return;
-      }
     });
   }
 
