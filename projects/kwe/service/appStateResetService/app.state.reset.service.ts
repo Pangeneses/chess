@@ -32,7 +32,6 @@ export class Reset {
   reset(): void {
     this.authService.clearToken();
     this.userService.clearCurrentUser();
-    this.userService.setCurrentUser(null);
     this.usersService.clearCurrentUsers();
     this.usersService.clearCurrentUsers();
     this.artistService.clearArtists();
