@@ -29,9 +29,13 @@ export class LandingComponent {
   }
 
   onEnter(): void {
-    console.log('onEnter fired');
-    console.log('current nav:', this.router.getCurrentNavigation());
-    console.log('url:', this.router.url);
-    this.router.navigate(['/gate']);
+    this.router
+      .navigate(['/gate'])
+      .then((result) => {
+        console.log('navigate result:', result);
+      })
+      .catch((err) => {
+        console.error('navigate error:', err);
+      });
   }
 }
