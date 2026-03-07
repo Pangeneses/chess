@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { Reset } from '../../../service/appStateResetService/app.state.reset.service';
@@ -27,7 +27,9 @@ export class AgeGateComponent implements OnInit {
     private reset: Reset,
     private route: ActivatedRoute,
     private router: Router,
+    private cdr: ChangeDetectorRef,
   ) {
+    this.cdr.detectChanges();
     this.IMAGE_REPO =
       environment.endpoints[
         this.platformService.platform as keyof typeof environment.endpoints
