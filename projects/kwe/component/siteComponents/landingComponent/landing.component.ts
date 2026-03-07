@@ -12,7 +12,6 @@ import { environment } from '../../../environments/environment';
   styleUrl: './landing.component.scss',
 })
 export class LandingComponent {
-
   IMAGE_REPO = '';
 
   landingUrl = '';
@@ -21,7 +20,7 @@ export class LandingComponent {
     private platformService: PlatformService,
     private router: Router,
     private cdr: ChangeDetectorRef,
-  ){
+  ) {
     this.IMAGE_REPO =
       environment.endpoints[
         this.platformService.platform as keyof typeof environment.endpoints
@@ -30,9 +29,9 @@ export class LandingComponent {
   }
 
   onEnter(): void {
-  console.log('onEnter fired');
-  window.location.href = '/gate';
-    this.cdr.detectChanges();
+    console.log('onEnter fired');
+    console.log('current nav:', this.router.getCurrentNavigation());
+    console.log('url:', this.router.url);
+    this.router.navigate(['/gate']);
   }
-
 }
