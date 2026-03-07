@@ -1,6 +1,11 @@
 <router-outlet class="app-router">
   <app-component-passport 
-    (onLogin)="authModal.resolveLogin()"
-    (onDismiss)="authModal.dismissLogin()" 
+    class="app-passport"
+    (loggedIn)="authModal.resolveLogin()"
+    (notify)="authModal.dismissLogin()" 
+    [passportForm]="PassportForm.Login"
+    [isTabExit]="true"
+    [isTabLogin]="true"
+    [isTabLogout]="true"
   />
 </router-outlet>

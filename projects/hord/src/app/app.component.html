@@ -1,6 +1,6 @@
 <router-outlet class="app-router">
   <app-component-passport 
-    class="account-passport"
+    class="app-passport"
     (loggedIn)="authModal.resolveLogin()"
     (notify)="authModal.dismissLogin()" 
     [passportForm]="PassportForm.Login"
