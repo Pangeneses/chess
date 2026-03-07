@@ -31,7 +31,7 @@ export class LandingComponent {
 
   onEnter(): void {
   console.log('onEnter fired');
-    this.router.navigate(['/gate']);
+  window.location.href = '/gate';
     this.cdr.detectChanges();
   }
 
