@@ -29,7 +29,6 @@ export class AgeGateComponent implements OnInit {
     private router: Router,
     private cdr: ChangeDetectorRef,
   ) {
-    this.cdr.detectChanges();
     this.IMAGE_REPO =
       environment.endpoints[
         this.platformService.platform as keyof typeof environment.endpoints
@@ -41,6 +40,7 @@ export class AgeGateComponent implements OnInit {
     this.route.paramMap.subscribe((params) => {
       const shareToken = params.get('shareToken');
 
+    this.cdr.detectChanges();
       if (shareToken) {
         try {
           const decoded = this.decodeShareToken(shareToken);
