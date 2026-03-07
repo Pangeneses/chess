@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
+import { Subject, takeUntil } from 'rxjs';
 
 import { PassportComponent } from '../../passportComponents/passportComponent/passport.component';
 
@@ -19,6 +20,8 @@ import { UserExtended } from '../../../types/userTypes/user.types';
 })
 export class HeaderComponent implements OnInit {
   readonly IMAGE_REPO: string = '';
+
+  private destroy$ = new Subject<void>();
 
   platform = '';
 
@@ -46,7 +49,7 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.userService.currentUser$.subscribe((user) => {
+    this.userService.currentUser$.pipe(takeUntil(this.destroy$)).subscribe((user) => {
       this.CurrentUser = user;
 
       if (this.CurrentUser) {
@@ -56,9 +59,6 @@ export class HeaderComponent implements OnInit {
       }
 
       const isSharedLink = sessionStorage.getItem('isSharedLink') === 'true';
-      const currentUrl = this.router.url;
-      const isAuthRoute =
-        currentUrl === '/' || currentUrl === '/landing' || currentUrl === '/account';
 
       if (isSharedLink) {
         this.loginUserService.loginUser('guestuser', 'GuestPassword!555').subscribe({
@@ -67,13 +67,13 @@ export class HeaderComponent implements OnInit {
             sessionStorage.setItem('isSharedLink', 'false');
           },
         });
-        return;
-      }
-
-      if (!isAuthRoute) {
-        this.router.navigate(['/']);
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   onPassport(): void {
