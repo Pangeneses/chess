@@ -115,16 +115,16 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
 
   format(cmd: string) {
     switch (cmd) {
-      case 'bold':           return this.toggleInline('strong');
-      case 'italic':         return this.toggleInline('em');
-      case 'underline':      return this.toggleInline('u');
-      case 'strikeThrough':  return this.toggleInline('s');
-      case 'superscript':    return this.toggleScript('super');
-      case 'subscript':      return this.toggleScript('sub');
-      case 'insertUnorderedList': return this.insertList('ul');
-      case 'insertOrderedList':   return this.insertList('ol');
-      case 'indent':         return this.adjustIndent(1);
-      case 'outdent':        return this.adjustIndent(-1);
+      case 'bold':                 return this.toggleInline('strong');
+      case 'italic':               return this.toggleInline('em');
+      case 'underline':            return this.toggleInline('u');
+      case 'strikeThrough':        return this.toggleInline('s');
+      case 'superscript':          return this.toggleScript('super');
+      case 'subscript':            return this.toggleScript('sub');
+      case 'insertUnorderedList':  return this.insertList('ul');
+      case 'insertOrderedList':    return this.insertList('ol');
+      case 'indent':               return this.adjustIndent(1);
+      case 'outdent':              return this.adjustIndent(-1);
     }
   }
 
