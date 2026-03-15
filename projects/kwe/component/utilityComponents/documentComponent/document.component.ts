@@ -77,8 +77,10 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
     const walker = this.doc.createTreeWalker(this.root, NodeFilter.SHOW_TEXT);
 
     let charCount = 0;
-    let startNode: Text | null = null, startOffset = 0;
-    let endNode: Text | null = null, endOffset = 0;
+    let startNode: Text | null = null,
+      startOffset = 0;
+    let endNode: Text | null = null,
+      endOffset = 0;
 
     let node: Text | null;
     while ((node = walker.nextNode() as Text | null)) {
@@ -115,16 +117,26 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
 
   format(cmd: string) {
     switch (cmd) {
-      case 'bold':                 return this.toggleInline('strong');
-      case 'italic':               return this.toggleInline('em');
-      case 'underline':            return this.toggleInline('u');
-      case 'strikeThrough':        return this.toggleInline('s');
-      case 'superscript':          return this.toggleScript('super');
-      case 'subscript':            return this.toggleScript('sub');
-      case 'insertUnorderedList':  return this.insertList('ul');
-      case 'insertOrderedList':    return this.insertList('ol');
-      case 'indent':               return this.adjustIndent(1);
-      case 'outdent':              return this.adjustIndent(-1);
+      case 'bold':
+        return this.toggleInline('strong');
+      case 'italic':
+        return this.toggleInline('em');
+      case 'underline':
+        return this.toggleInline('u');
+      case 'strikeThrough':
+        return this.toggleInline('s');
+      case 'superscript':
+        return this.toggleScript('super');
+      case 'subscript':
+        return this.toggleScript('sub');
+      case 'insertUnorderedList':
+        return this.insertList('ul');
+      case 'insertOrderedList':
+        return this.insertList('ol');
+      case 'indent':
+        return this.adjustIndent(1);
+      case 'outdent':
+        return this.adjustIndent(-1);
     }
   }
 
@@ -148,19 +160,31 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
   ============================================================ */
 
   toggleInline(tag: string) {
-    this.withSelection(range => {
+    this.withSelection((range) => {
       const tagName = tag.toUpperCase();
 
       if (this.rangeHasTag(range, tagName)) {
-        this.unwrapNodes(range, node =>
-          (node as Element).tagName === tagName
-        );
+        this.unwrapNodes(range, (node) => (node as Element).tagName === tagName);
       } else {
         const el = this.doc.createElement(tag);
         el.appendChild(range.extractContents());
         range.insertNode(el);
       }
+
+      // clean up empty nodes and normalize adjacent text
+      this.root.normalize();
+      this.cleanEmpty(this.root);
     });
+  }
+
+  private cleanEmpty(node: Node) {
+    const children = Array.from(node.childNodes);
+    for (const child of children) {
+      if (child.nodeType === Node.ELEMENT_NODE) {
+        this.cleanEmpty(child);
+        if ((child as Element).innerHTML === '') child.parentNode?.removeChild(child);
+      }
+    }
   }
 
   /* ============================================================
@@ -168,12 +192,14 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
   ============================================================ */
 
   toggleScript(type: 'super' | 'sub') {
-    this.withSelection(range => {
+    this.withSelection((range) => {
       const current = this.getScriptState(range);
 
-      this.unwrapNodes(range, node =>
-        node instanceof HTMLElement &&
-        (node.style.verticalAlign === 'super' || node.style.verticalAlign === 'sub')
+      this.unwrapNodes(
+        range,
+        (node) =>
+          node instanceof HTMLElement &&
+          (node.style.verticalAlign === 'super' || node.style.verticalAlign === 'sub'),
       );
 
       if (current !== type) {
@@ -187,9 +213,10 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
   }
 
   private getScriptState(range: Range): 'super' | 'sub' | 'none' {
-    let node: Node | null = range.startContainer instanceof Text
-      ? range.startContainer.parentElement
-      : range.startContainer;
+    let node: Node | null =
+      range.startContainer instanceof Text
+        ? range.startContainer.parentElement
+        : range.startContainer;
 
     while (node && node !== this.root) {
       if (node instanceof HTMLElement) {
@@ -252,7 +279,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
   }
 
   applyBlock(tag: string) {
-    this.withSelection(range => {
+    this.withSelection((range) => {
       const block = this.getBlockAncestor(range);
       if (!block) return;
 
@@ -271,7 +298,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
   ============================================================ */
 
   insertList(type: 'ul' | 'ol') {
-    this.withSelection(range => {
+    this.withSelection((range) => {
       const block = this.getBlockAncestor(range);
       if (!block) return;
 
@@ -284,7 +311,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
   }
 
   adjustIndent(level: number) {
-    this.withSelection(range => {
+    this.withSelection((range) => {
       let li = range.startContainer as HTMLElement;
       while (li && li.tagName !== 'LI') li = li.parentElement!;
       if (!li) return;
@@ -305,7 +332,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
   ============================================================ */
 
   insertHtml(html: string) {
-    this.withSelection(range => {
+    this.withSelection((range) => {
       range.deleteContents();
       range.insertNode(range.createContextualFragment(html));
     });
@@ -338,7 +365,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
   private applyInlineStyle(prop: keyof CSSStyleDeclaration, value: string) {
     if (!value) return;
 
-    this.withSelection(range => {
+    this.withSelection((range) => {
       const span = this.doc.createElement('span');
       (span.style as any)[prop] = value;
       span.appendChild(range.extractContents());
