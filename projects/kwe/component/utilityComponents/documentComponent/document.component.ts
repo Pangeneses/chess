@@ -8,7 +8,7 @@ import {
   Output,
   EventEmitter,
   OnChanges,
-  SimpleChanges
+  SimpleChanges,
 } from '@angular/core';
 
 import { CommonModule, DOCUMENT } from '@angular/common';
@@ -20,7 +20,6 @@ import { CommonModule, DOCUMENT } from '@angular/common';
   styleUrls: ['./document.component.scss'],
 })
 export class DocumentComponent implements AfterViewInit, OnChanges {
-
   constructor(@Inject(DOCUMENT) private doc: Document) {}
 
   @ViewChild('editor') editor!: ElementRef<HTMLDivElement>;
@@ -30,21 +29,13 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
 
   private ready = false;
 
-  /* ============================================================
-     LIFECYCLE
-  ============================================================ */
-
   ngAfterViewInit() {
     this.editor.nativeElement.innerHTML = this.html || '';
     this.ready = true;
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    if (
-      changes['html'] &&
-      this.ready &&
-      this.editor.nativeElement.innerHTML !== this.html
-    ) {
+    if (changes['html'] && this.ready && this.editor.nativeElement.innerHTML !== this.html) {
       this.editor.nativeElement.innerHTML = this.html || '';
     }
   }
@@ -66,10 +57,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
   /**
    * Save selection as character offsets relative to editor root
    */
-  private saveSelection():
-    | { start: number; end: number }
-    | null {
-
+  private saveSelection(): { start: number; end: number } | null {
     const sel = this.getSelection();
     if (!sel) return null;
 
@@ -90,10 +78,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
    */
   private restoreSelection(bookmark: { start: number; end: number }) {
     const root = this.editor.nativeElement;
-    const walker = this.doc.createTreeWalker(
-      root,
-      NodeFilter.SHOW_TEXT
-    );
+    const walker = this.doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
 
     let charCount = 0;
     let startNode: Text | null = null;
@@ -154,41 +139,23 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
     this.emitHtml();
   }
 
-  private rangeHasTag(
-    range: Range,
-    tagName: string,
-    root: HTMLElement
-  ): boolean {
-    const walker = this.doc.createTreeWalker(
-      root,
-      NodeFilter.SHOW_ELEMENT,
-      {
-        acceptNode: (node: any) =>
-          node.tagName === tagName &&
-          range.intersectsNode(node)
-            ? NodeFilter.FILTER_ACCEPT
-            : NodeFilter.FILTER_SKIP
-      }
-    );
+  private rangeHasTag(range: Range, tagName: string, root: HTMLElement): boolean {
+    const walker = this.doc.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+      acceptNode: (node: any) =>
+        node.tagName === tagName && range.intersectsNode(node)
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_SKIP,
+    });
     return walker.nextNode() !== null;
   }
 
-  private unwrapTag(
-    range: Range,
-    tagName: string,
-    root: HTMLElement
-  ) {
-    const walker = this.doc.createTreeWalker(
-      root,
-      NodeFilter.SHOW_ELEMENT,
-      {
-        acceptNode: (node: any) =>
-          node.tagName === tagName &&
-          range.intersectsNode(node)
-            ? NodeFilter.FILTER_ACCEPT
-            : NodeFilter.FILTER_SKIP
-      }
-    );
+  private unwrapTag(range: Range, tagName: string, root: HTMLElement) {
+    const walker = this.doc.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+      acceptNode: (node: any) =>
+        node.tagName === tagName && range.intersectsNode(node)
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_SKIP,
+    });
 
     const targets: HTMLElement[] = [];
     let n = walker.nextNode();
@@ -234,8 +201,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
     while (node && node !== this.editor.nativeElement) {
       if (
         node instanceof HTMLElement &&
-        (node.style.verticalAlign === 'super' ||
-         node.style.verticalAlign === 'sub')
+        (node.style.verticalAlign === 'super' || node.style.verticalAlign === 'sub')
       ) {
         return node.style.verticalAlign as any;
       }
@@ -246,19 +212,14 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
 
   private unwrapScript(range: Range) {
     const root = this.editor.nativeElement;
-    const walker = this.doc.createTreeWalker(
-      root,
-      NodeFilter.SHOW_ELEMENT,
-      {
-        acceptNode: (node: any) =>
-          node.style &&
-          (node.style.verticalAlign === 'super' ||
-           node.style.verticalAlign === 'sub') &&
-          range.intersectsNode(node)
-            ? NodeFilter.FILTER_ACCEPT
-            : NodeFilter.FILTER_SKIP
-      }
-    );
+    const walker = this.doc.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+      acceptNode: (node: any) =>
+        node.style &&
+        (node.style.verticalAlign === 'super' || node.style.verticalAlign === 'sub') &&
+        range.intersectsNode(node)
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_SKIP,
+    });
 
     const targets: HTMLElement[] = [];
     let n = walker.nextNode();
@@ -288,7 +249,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
     while (
       block &&
       block !== this.editor.nativeElement &&
-      !['P','DIV','H1','H2','H3','H4','LI'].includes(block.tagName)
+      !['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'LI'].includes(block.tagName)
     ) {
       block = block.parentElement!;
     }
@@ -321,7 +282,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
     while (
       block &&
       block !== this.editor.nativeElement &&
-      !['P','DIV','LI'].includes(block.tagName)
+      !['P', 'DIV', 'LI'].includes(block.tagName)
     ) {
       block = block.parentElement!;
     }
@@ -388,18 +349,8 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
     if (src) this.insertHtml(`<img src="${src}" alt="">`);
   }
 
-  insertVideo() {
-    const src = prompt('Video URL:');
-    if (src)
-      this.insertHtml(
-        `<video controls src="${src}" style="max-width:100%"></video>`
-      );
-  }
-
   insertFunction() {
-    this.insertHtml(
-      `<span class="mathjax">\\( x^2 + y^2 = z^2 \\)</span>`
-    );
+    this.insertHtml(`<span class="mathjax">\\( x^2 + y^2 = z^2 \\)</span>`);
   }
 
   /* ============================================================
@@ -416,10 +367,7 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
     if (size) this.applyInlineStyle('fontSize', size + 'px');
   }
 
-  private applyInlineStyle(
-    prop: keyof CSSStyleDeclaration,
-    value: string
-  ) {
+  private applyInlineStyle(prop: keyof CSSStyleDeclaration, value: string) {
     const range = this.getRange();
     if (!range) return;
 
@@ -440,16 +388,36 @@ export class DocumentComponent implements AfterViewInit, OnChanges {
 
   format(cmd: string) {
     switch (cmd) {
-      case 'bold': this.toggleInline('strong'); break;
-      case 'italic': this.toggleInline('em'); break;
-      case 'underline': this.toggleInline('u'); break;
-      case 'strikeThrough': this.toggleInline('s'); break;
-      case 'superscript': this.toggleScript('super'); break;
-      case 'subscript': this.toggleScript('sub'); break;
-      case 'insertUnorderedList': this.insertList('ul'); break;
-      case 'insertOrderedList': this.insertList('ol'); break;
-      case 'indent': this.adjustIndent(1); break;
-      case 'outdent': this.adjustIndent(-1); break;
+      case 'bold':
+        this.toggleInline('strong');
+        break;
+      case 'italic':
+        this.toggleInline('em');
+        break;
+      case 'underline':
+        this.toggleInline('u');
+        break;
+      case 'strikeThrough':
+        this.toggleInline('s');
+        break;
+      case 'superscript':
+        this.toggleScript('super');
+        break;
+      case 'subscript':
+        this.toggleScript('sub');
+        break;
+      case 'insertUnorderedList':
+        this.insertList('ul');
+        break;
+      case 'insertOrderedList':
+        this.insertList('ol');
+        break;
+      case 'indent':
+        this.adjustIndent(1);
+        break;
+      case 'outdent':
+        this.adjustIndent(-1);
+        break;
     }
   }
 
