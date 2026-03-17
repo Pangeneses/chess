@@ -1,3 +1,4 @@
+import { CommonModule, DOCUMENT } from '@angular/common';
 import {
   Component,
   AfterViewInit,
@@ -11,8 +12,6 @@ import {
   SimpleChanges,
 } from '@angular/core';
 
-import { CommonModule, DOCUMENT } from '@angular/common';
-
 @Component({
   selector: 'app-component-document',
   imports: [CommonModule],
@@ -20,7 +19,11 @@ import { CommonModule, DOCUMENT } from '@angular/common';
   styleUrls: ['./document.component.scss'],
 })
 export class DocumentComponent implements AfterViewInit, OnChanges {
-  constructor(@Inject(DOCUMENT) private doc: Document) {}
+  @Inject(DOCUMENT) doc: Document;
+
+  constructor() {
+    this.doc = new Document();
+  }
 
   @ViewChild('editor') editor!: ElementRef<HTMLDivElement>;
 
