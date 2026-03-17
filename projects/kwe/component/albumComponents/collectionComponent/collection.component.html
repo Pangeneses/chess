@@ -1,7 +1,4 @@
 <div class="collection-container">
-  <app-component-header class="collection-header" (userChanged)="onUserChanged($event)">
-  </app-component-header>
-
   <app-component-filter class="collection-filter" (filtersChanged)="onFiltersChanged($event)" />
 
   <div class="collection-list-card">
@@ -65,5 +62,7 @@
     </div>
   </div>
 
+  <app-component-header class="collection-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
   <app-component-footer class="collection-footer"></app-component-footer>
 </div>

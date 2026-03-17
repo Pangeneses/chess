@@ -1,7 +1,4 @@
 <div class="record-container">
-  <app-component-header class="record-header" (userChanged)="onUserChanged($event)">
-  </app-component-header>
-
   <div class="record-card">
     <div class="record-confirm">
       <div class="record-confirm-accept" (click)="submitVideo()">
@@ -74,5 +71,7 @@
     </div>
   </div>
 
+  <app-component-header class="record-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
   <app-component-footer class="record-footer"></app-component-footer>
 </div>

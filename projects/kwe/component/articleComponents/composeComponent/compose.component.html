@@ -1,7 +1,4 @@
 <div class="compose-container">
-  <app-component-header class="compose-header" (userChanged)="onUserChanged($event)">
-  </app-component-header>
-
   <div class="compose-card">
     <div class="compose-confirm">
       <div class="compose-confirm-accept" (click)="submitArticle()">
@@ -95,5 +92,7 @@
     </div>
   }
 
+  <app-component-header class="compose-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
   <app-component-footer class="compose-footer"></app-component-footer>
 </div>

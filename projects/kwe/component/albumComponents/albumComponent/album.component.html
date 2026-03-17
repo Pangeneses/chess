@@ -1,7 +1,4 @@
 <div class="album-container">
-  <app-component-header class="album-header" (userChanged)="onUserChanged($event)">
-  </app-component-header>
-
   <div class="album-info-card">
     <div class="album-nav">
       <div class="album-nav-link" (click)="newLink()">
@@ -92,5 +89,7 @@
     }
   </div>
 
+  <app-component-header class="album-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
   <app-component-footer class="album-footer"></app-component-footer>
 </div>

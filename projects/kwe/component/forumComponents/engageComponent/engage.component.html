@@ -1,7 +1,4 @@
 <div class="engage-container">
-  <app-component-header class="engage-header" (userChanged)="onUserChanged($event)">
-  </app-component-header>
-
   <div class="engage-card">
     <div class="engage-confirm">
       <div class="engage-confirm-accept" (click)="submitThread()">
@@ -72,5 +69,7 @@
     </div>
   </div>
 
+  <app-component-header class="engage-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
   <app-component-footer class="engage-footer"></app-component-footer>
 </div>

@@ -1,7 +1,4 @@
 <div class="thread-container">
-  <app-component-header class="thread-header" (userChanged)="onUserChanged($event)">
-  </app-component-header>
-
   <div class="thread-card">
     <div class="thread-nav">
       <div class="thread-nav-tab" (click)="newLink()">
@@ -71,5 +68,7 @@
     </div>
   </div>
 
+  <app-component-header class="thread-header" (userChanged)="onUserChanged($event)">
+  </app-component-header>
   <app-component-footer class="thread-footer"></app-component-footer>
 </div>
