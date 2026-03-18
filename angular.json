@@ -129,7 +129,7 @@
           "builder": "@angular/build:application",
           "options": {
             "serviceWorker": false,
-            "outputPath": "/srv/landing/client",
+            "outputPath": "/srv/cobalt/client/landing",
             "browser": "projects/landing/src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "projects/landing/tsconfig.app.json",
@@ -236,7 +236,7 @@
           "builder": "@angular/build:application",
           "options": {
             "serviceWorker": false,
-            "outputPath": "/srv/machine/client",
+            "outputPath": "/srv/cobalt/client/machine",
             "browser": "projects/machine/src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "projects/machine/tsconfig.app.json",
