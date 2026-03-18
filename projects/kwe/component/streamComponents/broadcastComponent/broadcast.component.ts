@@ -121,8 +121,8 @@ export class BroadcastComponent {
     if (
       this.categoryFilter.subcategory === 'Unspecified' &&
       !(
-        this.categoryFilter.category === CategoryEnum.ReDS ||
-        this.categoryFilter.category === CategoryEnum.HoRD
+        this.categoryFilter.category === CategoryEnum.landing ||
+        this.categoryFilter.category === CategoryEnum.machine
       )
     ) {
       alert('Cannot start stream: required subcatagory selection.');

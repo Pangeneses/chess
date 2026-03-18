@@ -25,34 +25,16 @@
   "files": [],
   "references": [
     {
-      "path": "./projects/hv4d/tsconfig.app.json"
+      "path": "./projects/landing/tsconfig.app.json"
     },
     {
-      "path": "./projects/hv4d/tsconfig.spec.json"
+      "path": "./projects/landing/tsconfig.spec.json"
     },
     {
-      "path": "./projects/reds/tsconfig.app.json"
+      "path": "./projects/machine/tsconfig.app.json"
     },
     {
-      "path": "./projects/reds/tsconfig.spec.json"
+      "path": "./projects/machine/tsconfig.spec.json"
     },
-    {
-      "path": "./projects/admin/tsconfig.app.json"
-    },
-    {
-      "path": "./projects/admin/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/hord/tsconfig.app.json"
-    },
-    {
-      "path": "./projects/hord/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/baphomet/tsconfig.app.json"
-    },
-    {
-      "path": "./projects/baphomet/tsconfig.spec.json"
-    }
   ]
 }

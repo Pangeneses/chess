@@ -21,8 +21,8 @@ export enum CategoryEnum {
   Entertainment = 'Entertainment',
   Artist = 'Artist',
   Shop = 'Shop',
-  ReDS = 'Red Dragon Society',
-  HoRD = 'House of Red Dragon',
+  landing = 'Machine',
+  machine = 'House of Red Dragon',
 }
 
 export enum UnspecifiedEnum {
@@ -140,7 +140,6 @@ export enum MusicEnum {
   SoundArt = 'SoundArt',
 }
 
-
 export enum EntertainmentEnum {
   Unspecified = 'Unspecified',
   Film = 'Film',
@@ -164,14 +163,14 @@ export enum ShopEnum {
   Furniture = 'Furniture',
   LiveEvents = 'Live Events',
   Software = 'Software',
-  HoRD = 'House of Red Dragon',
+  machine = 'House of Red Dragon',
 }
 
-export enum ReDS {
+export enum landing {
   Unspecified = 'Unspecified',
 }
 
-export enum HoRD {
+export enum machine {
   Unspecified = 'Unspecified',
 }
 
@@ -183,8 +182,8 @@ export type SubcategoryEnum =
   | ArtsEnum
   | EntertainmentEnum
   | ShopEnum
-  | ReDS
-  | HoRD;
+  | landing
+  | machine;
 
 export type CategoryFilter = {
   category: CategoryEnum;

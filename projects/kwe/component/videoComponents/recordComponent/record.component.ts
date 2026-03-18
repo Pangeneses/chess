@@ -110,7 +110,7 @@ export class RecordComponent {
   today = new Date();
 
   videoFile: File | null = null;
-  videoURL = this.VIDEO_REPO + '/ReDS.mp4';
+  videoURL = this.VIDEO_REPO + '/landing.mp4';
 
   @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
 

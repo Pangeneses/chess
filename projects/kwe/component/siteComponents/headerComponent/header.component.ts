@@ -111,11 +111,11 @@ export class HeaderComponent implements OnInit {
   }
 
   onNavigate007(): void {
-    if (this.platformService.platform === 'reds') {
+    if (this.platformService.platform === 'landing') {
       window.location.href = 'https://houseofreddragon.com';
     } else if (this.platformService.platform === 'admin') {
       window.location.href = 'https://baphomet.houseofreddragon.com';
-    } else if (this.platformService.platform === 'hord') {
+    } else if (this.platformService.platform === 'machine') {
       this.router.navigate(['/vendors']);
     } else if (this.platformService.platform === 'baphomet') {
       this.router.navigate(['/vendors']);

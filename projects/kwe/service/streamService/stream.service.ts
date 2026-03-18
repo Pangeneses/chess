@@ -254,7 +254,7 @@ export class StreamService {
   }
 
   private initializeSocket(): void {
-    this.socket = io('https://media.pangeneses.com:8444', {
+    this.socket = io('https://media.cobalt.com:8444', {
       path: '/socket.io/',
       transports: ['websocket'],
       reconnection: true,

@@ -53,7 +53,7 @@ export class TrackComponent implements OnInit {
 
   trackID: string = '';
   trackFile: File | null = null;
-  trackURL: string = this.TRACK_REPO + '/ReDS.mp4';
+  trackURL: string = this.TRACK_REPO + '/landing.mp4';
 
   trackMetadata: MultiMediaMetadata = {
     video: {
@@ -127,7 +127,7 @@ export class TrackComponent implements OnInit {
     if (input.files && input.files.length > 0) {
       this.trackFile = input.files[0];
       this.trackURL = URL.createObjectURL(this.trackFile);
-      
+
       this.mediaService.probeMediaMetadata(this.trackFile).then((metadata) => {
         this.trackMetadata = metadata;
 

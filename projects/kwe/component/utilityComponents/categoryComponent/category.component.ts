@@ -13,10 +13,10 @@ import {
   EntertainmentEnum,
   ArtistEnum,
   ShopEnum,
-  ReDS,
-  HoRD,
+  landing,
+  machine,
   SubcategoryEnum,
-  CategoryFilter
+  CategoryFilter,
 } from '../../../types/enumTypes/enum.types';
 
 @Component({
@@ -30,9 +30,7 @@ export class CategoryComponent {
 
   CategoryEnum = CategoryEnum;
 
-  constructor(
-    private router: Router,
-  ) {
+  constructor(private router: Router) {
     if (this.isProducePage) {
       this.selectedCategory = CategoryEnum.Music;
     }
@@ -59,8 +57,8 @@ export class CategoryComponent {
     [CategoryEnum.Entertainment]: EntertainmentEnum,
     [CategoryEnum.Artist]: ArtistEnum,
     [CategoryEnum.Shop]: ShopEnum,
-    [CategoryEnum.ReDS]: ReDS,
-    [CategoryEnum.HoRD]: HoRD,
+    [CategoryEnum.landing]: landing,
+    [CategoryEnum.machine]: machine,
   };
 
   selectedSubcategory: SubcategoryEnum = UnspecifiedEnum.Unspecified;

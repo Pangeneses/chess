@@ -135,7 +135,7 @@ export class PostService {
   connect(): void {
     if (this.socket) return;
 
-    this.socket = io(this.endpoints.reds.app, {
+    this.socket = io(this.endpoints.landing.app, {
       transports: ['websocket'],
     });
 

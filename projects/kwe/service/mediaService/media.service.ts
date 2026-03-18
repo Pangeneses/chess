@@ -41,15 +41,13 @@ export class MediaService {
     container: ContainerEnum.Unspecified,
   };
 
-  constructor(
-  ) {
-  }
+  constructor() {}
 
   public async probeMediaMetadata(file: File): Promise<MultiMediaMetadata> {
     const options: MediaInfoFactoryOptions<'object'> = {
       format: 'object',
       locateFile: (path: string, prefix: string) => {
-        return `https://pangeneses.com/data/${path}`;
+        return `https://cobalt.com/data/${path}`;
       },
     };
 
@@ -187,5 +185,4 @@ export class MediaService {
 
     return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
   }
-
 }
