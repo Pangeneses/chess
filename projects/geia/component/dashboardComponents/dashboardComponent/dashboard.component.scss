@@ -120,14 +120,16 @@
   flex: auto;
   display: flex;
   flex-direction: row;
+  gap: 0.25rem;
 }
 
 .dashboard-menu-item-ico {
-  flex: 2.0rem;
+  flex: auto;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  padding: 0.15rem;
   filter: brightness(0) saturate(100%) 
         invert(32%) sepia(18%) saturate(1000%) hue-rotate(275deg)
         brightness(100%) contrast(105%);
