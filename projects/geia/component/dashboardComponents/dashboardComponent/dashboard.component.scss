@@ -83,6 +83,26 @@
   width: 100%;
 }
 
+.dashboard-frame {
+  position: absolute;
+  left: 12%;
+  top: 10%;
+  width: 76%;
+  height: 80%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.dashboard-frame-img {
+  flex: 1;
+  object-fit: contain;
+  max-width: 100%;
+  width: 100%;
+}v
+
 .dashboard-menu {
   position: absolute;
   top: 2rem;
