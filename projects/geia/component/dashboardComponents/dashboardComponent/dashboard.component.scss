@@ -123,6 +123,11 @@
 }
 
 .dashboard-menu-item-ico {
+  flex: 3.0rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
   filter: brightness(0) saturate(100%) 
         invert(32%) sepia(18%) saturate(1000%) hue-rotate(275deg)
         brightness(100%) contrast(105%);
