@@ -22,7 +22,7 @@ export class AccountComponent {
   ){}
 
   onLogin() {
-    this.router.navigate(['/landing/dashboard']);
+    this.router.navigate(['/dashboard']);
     this.cdr.detectChanges();
   }
 }

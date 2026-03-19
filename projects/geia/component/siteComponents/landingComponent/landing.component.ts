@@ -34,7 +34,7 @@ export class LandingComponent implements OnInit {
   }
 
   onEnter(): void {
-    this.router.navigate(['/landing/gate']).then(() => {
+    this.router.navigate(['/gate']).then(() => {
       this.cdr.detectChanges();
     });
   }

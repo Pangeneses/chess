@@ -63,7 +63,7 @@ export class AgeGateComponent implements OnInit {
   onAgeVerified(isAdult: boolean): void {
     if (isAdult) {
       sessionStorage.setItem('ageVerified', 'true');
-      this.router.navigate(['/landing/account']);
+      this.router.navigate(['/account']);
     } else {
       window.location.href = 'https://www.google.com';
     }
