@@ -63,11 +63,7 @@ export class AgeGateComponent implements OnInit {
   onAgeVerified(isAdult: boolean): void {
     if (isAdult) {
       sessionStorage.setItem('ageVerified', 'true');
-      if (this.isSharedLink) {
-        this.navigateToTarget(this.pendingRoute, this.pendingId);
-      } else {
-        this.router.navigate(['/account']);
-      }
+      this.router.navigate(['/landing/account']);
     } else {
       window.location.href = 'https://www.google.com';
     }
@@ -77,36 +73,5 @@ export class AgeGateComponent implements OnInit {
     const decoded = atob(token);
     const [route, id] = decoded.split('|');
     return { route, id };
-  }
-
-  private navigateToTarget(route: string, id: string): void {
-    if (route === 'thread') {
-      this.router.navigate(['/thread'], {
-        queryParams: { id },
-        state: { sharedLink: true },
-      });
-    } else if (route === 'article') {
-      this.router.navigate(['/article'], {
-        queryParams: { id },
-        state: { sharedLink: true },
-      });
-    } else if (route === 'video') {
-      this.router.navigate(['/video'], {
-        queryParams: { id },
-        state: { sharedLink: true },
-      });
-    } else if (route === 'album') {
-      this.router.navigate(['/album'], {
-        queryParams: { id },
-        state: { sharedLink: true },
-      });
-    } else if (route === 'artist') {
-      this.router.navigate(['/artist'], {
-        queryParams: { id },
-        state: { sharedLink: true },
-      });
-    } else {
-      window.location.href = '/';
-    }
   }
 }
