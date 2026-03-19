@@ -13,11 +13,11 @@ export class DashboardComponent {
   SAPPHIRE_REPO = environment.endpoints.landing.public;
 
   wallpaperUrl = '';
-  pangenesesUrl = '';
+  iridiumUrl = '';
 
   constructor() {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/DefaultWallpaper.webp';
-    this.pangenesesUrl = this.SAPPHIRE_REPO + '/Pangeneses.webp';
+    this.iridiumUrl = this.SAPPHIRE_REPO + '/Landing.webp';
   }
 
 

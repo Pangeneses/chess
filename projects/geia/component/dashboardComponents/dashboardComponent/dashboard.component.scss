@@ -30,11 +30,11 @@
   height: 100%;
 }
 
-.dashboard-pangeneses {
+.dashboard-iridium {
   position: absolute;
   left: 2rem;
   top: 2rem;
-  width: 25rem;
+  width: 15rem;
   height: auto;
   display: flex;
   flex-direction: row;
@@ -43,7 +43,7 @@
   overflow-x: hidden;
 }
 
-.dashboard-pangeneses-img {
+.dashboard-iridium-img {
   flex: 1;
   object-fit: contain;
   max-width: 100%;
