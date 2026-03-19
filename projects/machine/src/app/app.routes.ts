@@ -45,7 +45,7 @@ import { ShopComponent } from '@kwe/component/shopComponents/shopComponent/shop.
 import { AuthGuard } from '@kwe/interceptors/auth.guard.interceptor';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: '/landing' },
+  { path: '', pathMatch: 'full', redirectTo: '/landing/landing' },
   { path: 'landing', component: LandingComponent },
   { path: 'gate', component: AgeGateComponent },
   { path: 'gate/:shareToken', component: AgeGateComponent },
@@ -71,5 +71,5 @@ export const routes: Routes = [
   { path: 'vendors', component: VendorsComponent, canActivate: [AuthGuard] },
   { path: 'sell', component: SellComponent, canActivate: [AuthGuard] },
   { path: 'shop', component: ShopComponent, canActivate: [AuthGuard] },
-  { path: '**', redirectTo: '/landing' },
+  { path: '**', redirectTo: '/landing/landing' },
 ];
