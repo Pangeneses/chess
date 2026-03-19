@@ -4,9 +4,9 @@ import { RouterOutlet } from '@angular/router';
 import {
   PassportComponent,
   PassportForm,
-} from '@kwe/component/passportComponents/passportComponent/passport.component';
+} from '@geia/component/passportComponents/passportComponent/passport.component';
 
-import { AuthModalService } from '@kwe/service/authModalService/auth.modal.services';
+import { AuthModalService } from '@geia/service/authModalService/auth.modal.services';
 
 @Component({
   selector: 'app-root',
@@ -15,7 +15,7 @@ import { AuthModalService } from '@kwe/service/authModalService/auth.modal.servi
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  title = 'Machine';
+  title = 'Landing';
   PassportForm = PassportForm;
 
   constructor(public authModal: AuthModalService) {}
