@@ -13,10 +13,12 @@ export class DashboardComponent {
   SAPPHIRE_REPO = environment.endpoints.landing.public;
 
   wallpaperUrl = '';
+  bannerUrl = '';
   iridiumUrl = '';
 
   constructor() {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/DefaultWallpaper.webp';
+    this.bannerUrl = this.SAPPHIRE_REPO + '/CelticBanner.webp';
     this.iridiumUrl = this.SAPPHIRE_REPO + '/Landing.webp';
   }
 
