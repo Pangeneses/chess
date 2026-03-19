@@ -13,11 +13,11 @@ import { DashboardComponent } from '@geia/component/dashboardComponents/dashboar
 import { AuthGuard } from '@geia/interceptors/auth.guard.interceptor';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: '/landing/landing' },
-  { path: '/landing/landing', component: LandingComponent },
-  { path: '/landing/gate', component: AgeGateComponent },
-  { path: '/landing/gate/:shareToken', component: AgeGateComponent },
-  { path: '/landing/account', component: AccountComponent },
-  { path: '/landing/dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
-  { path: '**', redirectTo: '/landing/landing' },
+  { path: '', pathMatch: 'full', redirectTo: 'landing/landing' },
+  { path: 'landing/landing', component: LandingComponent },
+  { path: 'landing/gate', component: AgeGateComponent },
+  { path: 'landing/gate/:shareToken', component: AgeGateComponent },
+  { path: 'landing/account', component: AccountComponent },
+  { path: 'landing/dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
+  { path: '**', redirectTo: 'landing/landing' },
 ];
