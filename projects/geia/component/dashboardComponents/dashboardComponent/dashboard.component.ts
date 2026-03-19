@@ -15,7 +15,7 @@ export class DashboardComponent {
   wallpaperUrl = '';
 
   constructor() {
-    this.wallpaperUrl = this.SAPPHIRE_REPO + '/DefaultWalpaper.webp';
+    this.wallpaperUrl = this.SAPPHIRE_REPO + '/DefaultWallpaper.webp';
   }
 
 
