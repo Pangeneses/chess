@@ -1,21 +1,14 @@
 import { Routes } from '@angular/router';
 
-/*********** SITE **************/
-import { LandingComponent } from '@geia/component/siteComponents/landingComponent/landing.component';
-import { AgeGateComponent } from '@geia/component/siteComponents/ageGateComponent/age.gate.component';
-import { AccountComponent } from '@geia/component/siteComponents/accountComponent/account.component';
-
-/************ DASHBOARD **************/
+/************ MACHINE **************/
+import { MachineComponent } from './component/machineComponent/machine.component';
 
 /************ ROUTES **************/
 
 import { AuthGuard } from '@geia/interceptors/auth.guard.interceptor';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: '/machine/landing' },
-  { path: '/machine/landing', component: LandingComponent },
-  { path: '/machine/gate', component: AgeGateComponent },
-  { path: '/machine/gate/:shareToken', component: AgeGateComponent },
-  { path: '/machine/account', component: AccountComponent },
-  { path: '**', redirectTo: '/machine/landing' },
+  { path: '', pathMatch: 'full', redirectTo: 'machine' },
+  { path: 'machine', component: MachineComponent, canActivate: [AuthGuard] },
+  { path: '**', redirectTo: 'machine' },
 ];

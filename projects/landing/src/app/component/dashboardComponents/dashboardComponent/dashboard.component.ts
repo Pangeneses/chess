@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, DOCUMENT, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
-import { environment } from '../../../environments/environment';
+import {  } from '@angular/core';
+
+import { environment } from '@geia/environments/environment';
 
 @Component({
   selector: 'app-component-dashboard',
@@ -16,13 +19,16 @@ export class DashboardComponent {
   bannerUrl = '';
   iridiumUrl = '';
 
-  constructor() {
+  constructor(
+    private router: Router) {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/DefaultWallpaper.webp';
     this.bannerUrl = this.SAPPHIRE_REPO + '/CelticBanner.webp';
     this.iridiumUrl = this.SAPPHIRE_REPO + '/Landing.webp';
   }
 
-
+  machine() {
+    inject(DOCUMENT).location.href = 'https://cobalt.pangeneses.com/machine/';
+  }
 
 
 

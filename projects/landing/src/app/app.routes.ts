@@ -6,7 +6,7 @@ import { AgeGateComponent } from '@geia/component/siteComponents/ageGateComponen
 import { AccountComponent } from '@geia/component/siteComponents/accountComponent/account.component';
 
 /************ DASHBOARD **************/
-import { DashboardComponent } from '@geia/component/dashboardComponents/dashboardComponent/dashboard.component'
+import { DashboardComponent } from 'src/app/component/dashboardComponents/dashboardComponent/dashboard.component';
 
 /************ ROUTES **************/
 
