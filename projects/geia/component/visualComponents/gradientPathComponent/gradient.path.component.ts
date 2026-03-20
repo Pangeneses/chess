@@ -276,16 +276,13 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
   }
 
   // ── Helpers ────────────────────────────────────────────────────────────────
-  private normal(
-    a: [number, number, number],
-    b: [number, number, number]
-  ): [number, number] {
+  private normal(a: [number, number, number], b: [number, number, number]): [number, number] {
     const dx = b[0] - a[0];
     const dy = b[1] - a[1];
     const len = Math.hypot(dx, dy) || 1;
     return [-dy / len, dx / len];
   }
- 
+
   private sampleGradient(t: number): [number, number, number, number] {
     const stops = this.stops;
     if (stops.length === 0) return [1, 1, 1, 1];
