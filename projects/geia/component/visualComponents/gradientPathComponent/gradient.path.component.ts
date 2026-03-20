@@ -87,8 +87,15 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   private initGL() {
     const canvas = this.canvasRef.nativeElement;
-    this.gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
-    if (!this.gl) { console.error('GradientPathComponent: WebGL not supported'); return; }
+    this.gl = canvas.getContext('webgl', {
+      alpha: true,
+      antialias: true,
+      premultipliedAlpha: false,
+    });
+    if (!this.gl) {
+      console.error('GradientPathComponent: WebGL not supported');
+      return;
+    }
 
     const gl = this.gl;
     this.program = this.buildProgram(gl);
@@ -180,10 +187,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   // ── Path Sampling ──────────────────────────────────────────────────────────
 
-  /**
-   * Samples an SVG path string into an array of [x, y, t] points
-   * where t is normalized arc-length 0..1.
-   */
   private samplePath(d: string, samples: number): Array<[number, number, number]> {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.style.position = 'absolute';
@@ -210,23 +213,13 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   // ── Tessellation ───────────────────────────────────────────────────────────
 
-  /**
-   * Builds a triangle strip from path points.
-   * Each segment emits: outer vertex, center vertex, inner vertex
-   * with colors interpolated from gradient stops along the path (t axis)
-   * and dark→light→dark across the thickness.
-   */
-  private tessellate(
-    pts: Array<[number, number, number]>,
-    thickness: number
-  ): number[] {
+  private tessellate(pts: Array<[number, number, number]>, thickness: number): number[] {
     const half = thickness / 2;
     const verts: number[] = [];
 
     for (let i = 0; i < pts.length; i++) {
       const [x, y, t] = pts[i];
 
-      // Normal perpendicular to path
       let nx: number, ny: number;
       if (i === 0) {
         [nx, ny] = this.normal(pts[0], pts[1]);
@@ -240,54 +233,49 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
         ny = (ny1 + ny2) / len;
       }
 
-      // Along-path color from gradient stops
       const pathColor = this.sampleGradient(t);
 
-      // Across-thickness: dark at edges, light at center
-      const outer = this.mulColor(pathColor, 0.35);
-      const center = pathColor;
-      const inner = this.mulColor(pathColor, 0.35);
+      const outer = this.mulColor(pathColor, -1.0);
+      const center = this.mulColor(pathColor, 0.0);
+      const inner = this.mulColor(pathColor, 1.0);
 
-      // Outer edge
       verts.push(x + nx * half, y + ny * half, ...outer);
-      // Center highlight
       verts.push(x, y, ...center);
-      // Inner edge  
       verts.push(x - nx * half, y - ny * half, ...inner);
-
-      // Degenerate triangle to separate — duplicate last and next first
-      // (handled implicitly by triangle strip topology)
     }
 
-    // Convert 3-row samples to proper triangle strip
-    // row layout: [outer_i, center_i, inner_i, outer_i+1, center_i+1, inner_i+1 ...]
-    // We need: outer_i, inner_i, outer_i+1, inner_i+1 etc with center woven in
-    // Rebuild as proper strip
     const strip: number[] = [];
-    const stride = 3; // outer, center, inner per sample
+    const stride = 3;
 
     for (let i = 0; i < pts.length - 1; i++) {
       const base = i * stride * 6;
       const next = (i + 1) * stride * 6;
 
-      // quad: outer_i, center_i, outer_i+1, center_i+1
-      strip.push(...verts.slice(base, base + 6));           // outer i
-      strip.push(...verts.slice(base + 6, base + 12));      // center i
-      strip.push(...verts.slice(next, next + 6));            // outer i+1
-      strip.push(...verts.slice(next + 6, next + 12));       // center i+1
+      // outer_i, center_i, outer_i+1 — triangle 1
+      strip.push(...verts.slice(base, base + 6));
+      strip.push(...verts.slice(base + 6, base + 12));
+      strip.push(...verts.slice(next, next + 6));
 
-      // quad: center_i, inner_i, center_i+1, inner_i+1
-      strip.push(...verts.slice(base + 6, base + 12));      // center i
-      strip.push(...verts.slice(base + 12, base + 18));     // inner i
-      strip.push(...verts.slice(next + 6, next + 12));       // center i+1
-      strip.push(...verts.slice(next + 12, next + 18));      // inner i+1
+      // center_i, outer_i+1, center_i+1 — triangle 2
+      strip.push(...verts.slice(base + 6, base + 12));
+      strip.push(...verts.slice(next, next + 6));
+      strip.push(...verts.slice(next + 6, next + 12));
+
+      // center_i, inner_i, center_i+1 — triangle 3
+      strip.push(...verts.slice(base + 6, base + 12));
+      strip.push(...verts.slice(base + 12, base + 18));
+      strip.push(...verts.slice(next + 6, next + 12));
+
+      // inner_i, center_i+1, inner_i+1 — triangle 4
+      strip.push(...verts.slice(base + 12, base + 18));
+      strip.push(...verts.slice(next + 6, next + 12));
+      strip.push(...verts.slice(next + 12, next + 18));
     }
 
     return strip;
   }
 
   // ── Helpers ────────────────────────────────────────────────────────────────
-
   private normal(
     a: [number, number, number],
     b: [number, number, number]
@@ -297,7 +285,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const len = Math.hypot(dx, dy) || 1;
     return [-dy / len, dx / len];
   }
-
+ 
   private sampleGradient(t: number): [number, number, number, number] {
     const stops = this.stops;
     if (stops.length === 0) return [1, 1, 1, 1];
@@ -322,8 +310,10 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   private mulColor(
     c: [number, number, number, number],
-    factor: number
+    side: number,
   ): [number, number, number, number] {
-    return [c[0] * factor, c[1] * factor, c[2] * factor, c[3]];
+    const bevel = 1.0 - Math.abs(side);
+    const brightness = 0.35 + 0.65 * bevel;
+    return [c[0] * brightness, c[1] * brightness, c[2] * brightness, c[3]];
   }
 }
