@@ -12,6 +12,9 @@ import { Component } from "@angular/core";
 export class MachineComponent {
 
 
+  constructor() {
+
+  }
 
 
 
