@@ -1,1 +1,13 @@
+.machine-container {
+  position: static;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  background-color: #682f6f;
+}
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
