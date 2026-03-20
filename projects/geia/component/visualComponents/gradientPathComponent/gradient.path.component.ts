@@ -213,67 +213,54 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   // ── Tessellation ───────────────────────────────────────────────────────────
 
-  private tessellate(pts: Array<[number, number, number]>, thickness: number): number[] {
-    const half = thickness / 2;
-    const verts: number[] = [];
+private tessellate(pts: Array<[number, number, number]>, thickness: number): number[] {
+  const half = thickness / 2;
+  const samples: Array<{ ox: number; oy: number; ix: number; iy: number; color: [number, number, number, number] }> = [];
 
-    for (let i = 0; i < pts.length; i++) {
-      const [x, y, t] = pts[i];
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y, t] = pts[i];
 
-      let nx: number, ny: number;
-      if (i === 0) {
-        [nx, ny] = this.normal(pts[0], pts[1]);
-      } else if (i === pts.length - 1) {
-        [nx, ny] = this.normal(pts[i - 1], pts[i]);
-      } else {
-        const [nx1, ny1] = this.normal(pts[i - 1], pts[i]);
-        const [nx2, ny2] = this.normal(pts[i], pts[i + 1]);
-        const len = Math.hypot(nx1 + nx2, ny1 + ny2) || 1;
-        nx = (nx1 + nx2) / len;
-        ny = (ny1 + ny2) / len;
-      }
-
-      const pathColor = this.sampleGradient(t);
-
-      const outer = this.mulColor(pathColor, -1.0);
-      const center = this.mulColor(pathColor, 0.0);
-      const inner = this.mulColor(pathColor, 1.0);
-
-      verts.push(x + nx * half, y + ny * half, ...outer);
-      verts.push(x, y, ...center);
-      verts.push(x - nx * half, y - ny * half, ...inner);
+    let nx: number, ny: number;
+    if (i === 0) {
+      [nx, ny] = this.normal(pts[0], pts[1]);
+    } else if (i === pts.length - 1) {
+      [nx, ny] = this.normal(pts[i - 1], pts[i]);
+    } else {
+      const [nx1, ny1] = this.normal(pts[i - 1], pts[i]);
+      const [nx2, ny2] = this.normal(pts[i], pts[i + 1]);
+      const len = Math.hypot(nx1 + nx2, ny1 + ny2) || 1;
+      nx = (nx1 + nx2) / len;
+      ny = (ny1 + ny2) / len;
     }
 
-    const strip: number[] = [];
-    const stride = 3;
-
-    for (let i = 0; i < pts.length - 1; i++) {
-      const base = i * stride * 6;
-      const next = (i + 1) * stride * 6;
-
-      // outer_i, center_i, outer_i+1 — triangle 1
-      strip.push(...verts.slice(base, base + 6));
-      strip.push(...verts.slice(base + 6, base + 12));
-      strip.push(...verts.slice(next, next + 6));
-
-      // center_i, outer_i+1, center_i+1 — triangle 2
-      strip.push(...verts.slice(base + 6, base + 12));
-      strip.push(...verts.slice(next, next + 6));
-      strip.push(...verts.slice(next + 6, next + 12));
-
-      // center_i, inner_i, center_i+1 — triangle 3
-      strip.push(...verts.slice(base + 6, base + 12));
-      strip.push(...verts.slice(base + 12, base + 18));
-      strip.push(...verts.slice(next + 6, next + 12));
-
-      // inner_i, center_i+1, inner_i+1 — triangle 4
-      strip.push(...verts.slice(base + 12, base + 18));
-      strip.push(...verts.slice(next + 6, next + 12));
-      strip.push(...verts.slice(next + 12, next + 18));
-    }
-
-    return strip;
+    samples.push({
+      ox: x + nx * half,
+      oy: y + ny * half,
+      ix: x - nx * half,
+      iy: y - ny * half,
+      color: this.sampleGradient(t),
+    });
   }
+
+  const verts: number[] = [];
+
+  for (let i = 0; i < samples.length - 1; i++) {
+    const a = samples[i];
+    const b = samples[i + 1];
+
+    // triangle 1: outer_i, inner_i, outer_i+1
+    verts.push(a.ox, a.oy, ...a.color);
+    verts.push(a.ix, a.iy, ...a.color);
+    verts.push(b.ox, b.oy, ...b.color);
+
+    // triangle 2: inner_i, outer_i+1, inner_i+1
+    verts.push(a.ix, a.iy, ...a.color);
+    verts.push(b.ox, b.oy, ...b.color);
+    verts.push(b.ix, b.iy, ...b.color);
+  }
+
+  return verts;
+}
 
   // ── Helpers ────────────────────────────────────────────────────────────────
   private normal(a: [number, number, number], b: [number, number, number]): [number, number] {
