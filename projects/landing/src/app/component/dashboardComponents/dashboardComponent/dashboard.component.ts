@@ -27,6 +27,7 @@ export class DashboardComponent {
   }
 
   machine() {
+    console.log("hai");
     this.doc.location.href = 'https://cobalt.pangeneses.com/machine/';
   }
 
