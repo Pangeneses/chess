@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { LoginComponent } from '../loginComponent/login.component';
 import { ForgotComponent } from '../forgotComponent/forgot.component';
 import { ProfileComponent } from '../profileComponent/profile.component';
-import { JournalComponent } from '../journalComponent/journal.component';
 import { WalletComponent } from '../walletComponent/wallet.component';
 import { SettingsComponent } from '../settingsComponent/settings.component';
 import { UsersComponent } from '../usersComponent/users.component';
@@ -29,7 +28,6 @@ export enum PassportForm {
     LoginComponent,
     ForgotComponent,
     ProfileComponent,
-    JournalComponent,
     WalletComponent,
     SettingsComponent,
     UsersComponent,
@@ -57,7 +55,6 @@ export class PassportComponent implements AfterContentInit {
   @ViewChild('formLogin') formLogin!: LoginComponent;
   @ViewChild('formForgot') formForgot!: ForgotComponent;
   @ViewChild('formProfile') formProfile!: ProfileComponent;
-  @ViewChild('formJournal') formJournal!: JournalComponent;
   @ViewChild('formWallet') formWallet!: WalletComponent;
   @ViewChild('formSettings') formSettings!: SettingsComponent;
   @ViewChild('formUsers') formUsers!: UsersComponent;
@@ -156,9 +153,6 @@ export class PassportComponent implements AfterContentInit {
         break;
       case PassportForm.Profile:
         this.formProfile.onUpdate();
-        break;
-      case PassportForm.Journal:
-        this.formJournal.onUpdate();
         break;
       case PassportForm.Wallet:
         this.formWallet.onUpdate();
