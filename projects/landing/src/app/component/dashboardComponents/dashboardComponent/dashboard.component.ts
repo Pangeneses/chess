@@ -1,5 +1,4 @@
 import { Component, DOCUMENT, inject } from '@angular/core';
-import { Router } from '@angular/router';
 
 import {  } from '@angular/core';
 
@@ -20,14 +19,14 @@ export class DashboardComponent {
   iridiumUrl = '';
 
   constructor(
-    private router: Router) {
+    private doc = inject(DOCUMENT)) {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/DefaultWallpaper.webp';
     this.bannerUrl = this.SAPPHIRE_REPO + '/CelticBanner.webp';
     this.iridiumUrl = this.SAPPHIRE_REPO + '/Landing.webp';
   }
 
   machine() {
-    inject(DOCUMENT).location.href = 'https://cobalt.pangeneses.com/machine/';
+    this.doc.location.href = 'https://cobalt.pangeneses.com/machine/';
   }
 
 
