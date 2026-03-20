@@ -14,12 +14,13 @@ export class DashboardComponent {
   LANDING_API = environment.endpoints.sapphire.baseV1 + '/landing';
   SAPPHIRE_REPO = environment.endpoints.landing.public;
 
+  private doc = inject(DOCUMENT);
+
   wallpaperUrl = '';
   bannerUrl = '';
   iridiumUrl = '';
 
-  constructor(
-    private doc = inject(DOCUMENT)) {
+  constructor() {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/DefaultWallpaper.webp';
     this.bannerUrl = this.SAPPHIRE_REPO + '/CelticBanner.webp';
     this.iridiumUrl = this.SAPPHIRE_REPO + '/Landing.webp';
