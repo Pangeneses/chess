@@ -1,14 +1,4 @@
-import {
-  Component,
-  Input,
-  OnChanges,
-  OnDestroy,
-  AfterViewInit,
-  ViewChild,
-  ElementRef,
-  SimpleChanges,
-  inject,
-} from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, AfterViewInit, ViewChild, ElementRef, SimpleChanges, inject } from '@angular/core';
 import { SVGService, GradientStop, AbsPathSegment } from '../../../service/svgService/svg.service';
 
 @Component({
@@ -78,7 +68,10 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
   private initGL() {
     const canvas = this.canvasRef.nativeElement;
     this.gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
-    if (!this.gl) { console.error('GradientPathComponent: WebGL not supported'); return; }
+    if (!this.gl) {
+      console.error('GradientPathComponent: WebGL not supported');
+      return;
+    }
     const gl = this.gl;
     this.program = this.buildProgram(gl);
     this.vbo = gl.createBuffer();
@@ -134,6 +127,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
     // parse segments, apply thickness
     const segments = this.svg.toSegments(this.path);
+    console.log(segments.map((s) => ({ type: s.type, startT: s.startT, endT: s.endT })));
     if (segments.length === 0) return;
 
     const thickness = this.thickness * this.dpr;
