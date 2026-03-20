@@ -119,10 +119,12 @@
 }
 
 .dashboard-menu-item {
+  position: relative;
   flex: auto;
   display: flex;
   flex-direction: row;
   gap: 0.25rem;
+  cursor: pointer;
 }
 
 .dashboard-menu-item-ico {
@@ -150,6 +152,18 @@
   border-left: 3px solid #682f6f;
 }
 
-.dashboard-menu-item-text:hover {
-  text-decoration: underline;
+.dashboard-menu-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #682f6f;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.dashboard-menu-item:hover::after {
+  opacity: 1;
 }
