@@ -15,10 +15,10 @@ export interface GradientStop {
 }
 
 @Component({
-  selector: 'app-component-border',
+  selector: 'app-component-gradient-path',
   imports: [],
-  templateUrl: './border.component.html',
-  styleUrl: './border.component.scss',
+  templateUrl: './gradient.path.component.html',
+  styleUrl: './gradient.path.component.scss',
 })
 export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() path: string = '';
