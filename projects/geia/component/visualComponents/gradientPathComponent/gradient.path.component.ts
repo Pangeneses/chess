@@ -7,40 +7,34 @@ import {
   ViewChild,
   ElementRef,
   SimpleChanges,
+  inject,
 } from '@angular/core';
-
-export interface GradientStop {
-  offset: number;
-  color: [number, number, number, number];
-}
+import { SVGService, GradientStop, AbsPathSegment } from '../../../service/svgService/svg.service';
 
 @Component({
   selector: 'app-component-gradient-path',
+  standalone: true,
   imports: [],
   templateUrl: './gradient.path.component.html',
   styleUrl: './gradient.path.component.scss',
 })
 export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() path: string = '';
-
   @Input() stops: GradientStop[] = [
     { offset: 0.0, color: [0.18, 0.18, 0.18, 1.0] },
     { offset: 0.5, color: [0.85, 0.85, 0.85, 1.0] },
     { offset: 1.0, color: [0.18, 0.18, 0.18, 1.0] },
   ];
-
   @Input() thickness: number = 6;
-
   @Input() dpr: number = window.devicePixelRatio || 1;
 
   @ViewChild('glCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
+  private svg = inject(SVGService);
   private gl: WebGLRenderingContext | null = null;
   private program: WebGLProgram | null = null;
   private vbo: WebGLBuffer | null = null;
   private resizeObserver!: ResizeObserver;
-
-  // ── Shaders ────────────────────────────────────────────────────────────────
 
   private readonly VERT = `
     attribute vec2 a_position;
@@ -64,13 +58,11 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     }
   `;
 
-  // ── Lifecycle ──────────────────────────────────────────────────────────────
-
   ngAfterViewInit() {
     this.initGL();
     this.resizeObserver = new ResizeObserver(() => this.onResize());
     this.resizeObserver.observe(this.canvasRef.nativeElement.parentElement!);
-    this.render();
+    this.onResize();
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -83,24 +75,13 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     if (this.gl && this.program) this.gl.deleteProgram(this.program);
   }
 
-  // ── GL Init ────────────────────────────────────────────────────────────────
-
   private initGL() {
     const canvas = this.canvasRef.nativeElement;
-    this.gl = canvas.getContext('webgl', {
-      alpha: true,
-      antialias: true,
-      premultipliedAlpha: false,
-    });
-    if (!this.gl) {
-      console.error('GradientPathComponent: WebGL not supported');
-      return;
-    }
-
+    this.gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+    if (!this.gl) { console.error('GradientPathComponent: WebGL not supported'); return; }
     const gl = this.gl;
     this.program = this.buildProgram(gl);
     this.vbo = gl.createBuffer();
-
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   }
@@ -122,13 +103,11 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.shaderSource(s, src);
     gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      console.error('GradientPathComponent shader error:', gl.getShaderInfoLog(s));
+      console.error('GradientPathComponent shader:', gl.getShaderInfoLog(s));
       return null;
     }
     return s;
   }
-
-  // ── Resize ─────────────────────────────────────────────────────────────────
 
   private onResize() {
     const canvas = this.canvasRef.nativeElement;
@@ -142,39 +121,48 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     this.render();
   }
 
-  // ── Render ─────────────────────────────────────────────────────────────────
-
   private render() {
     if (!this.gl || !this.program || !this.path) return;
 
     const gl = this.gl;
-    const canvas = this.canvasRef.nativeElement;
-    const W = canvas.width;
-    const H = canvas.height;
+    const W = this.canvasRef.nativeElement.width;
+    const H = this.canvasRef.nativeElement.height;
 
     gl.viewport(0, 0, W, H);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    const points = this.samplePath(this.path, 512);
-    if (points.length < 2) return;
+    // parse segments, apply thickness
+    const segments = this.svg.toSegments(this.path);
+    if (segments.length === 0) return;
 
     const thickness = this.thickness * this.dpr;
-    const verts = this.tessellate(points, thickness);
-    if (verts.length === 0) return;
+    for (const seg of segments) {
+      seg.options.thickness = thickness;
+    }
 
+    // tessellate all segments, map t to color, flatten to float buffer
+    const floats: number[] = [];
+
+    for (const seg of segments) {
+      const verts = this.svg.tessellateSegment(seg);
+      for (const [x, y, t] of verts) {
+        const [r, g, b, a] = this.svg.sampleGradient(t, this.stops);
+        floats.push(x, y, r, g, b, a);
+      }
+    }
+
+    if (floats.length === 0) return;
+
+    const STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT;
     gl.useProgram(this.program);
+    gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), W, H);
 
-    const uRes = gl.getUniformLocation(this.program, 'u_resolution');
-    gl.uniform2f(uRes, W, H);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(floats), gl.DYNAMIC_DRAW);
 
     const aPos = gl.getAttribLocation(this.program, 'a_position');
     const aCol = gl.getAttribLocation(this.program, 'a_color');
-
-    const STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT; // x y r g b a
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
 
     gl.enableVertexAttribArray(aPos);
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE, 0);
@@ -182,122 +170,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.enableVertexAttribArray(aCol);
     gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
 
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, verts.length / 6);
-  }
-
-  // ── Path Sampling ──────────────────────────────────────────────────────────
-
-  private samplePath(d: string, samples: number): Array<[number, number, number]> {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.style.position = 'absolute';
-    svg.style.visibility = 'hidden';
-    svg.style.pointerEvents = 'none';
-    document.body.appendChild(svg);
-
-    const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    pathEl.setAttribute('d', d);
-    svg.appendChild(pathEl);
-
-    const total = pathEl.getTotalLength();
-    const pts: Array<[number, number, number]> = [];
-
-    for (let i = 0; i <= samples; i++) {
-      const len = (i / samples) * total;
-      const pt = pathEl.getPointAtLength(len);
-      pts.push([pt.x, pt.y, len / total]);
-    }
-
-    document.body.removeChild(svg);
-    return pts;
-  }
-
-  // ── Tessellation ───────────────────────────────────────────────────────────
-
-private tessellate(pts: Array<[number, number, number]>, thickness: number): number[] {
-  const half = thickness / 2;
-  const samples: Array<{ ox: number; oy: number; ix: number; iy: number; color: [number, number, number, number] }> = [];
-
-  for (let i = 0; i < pts.length; i++) {
-    const [x, y, t] = pts[i];
-
-    let nx: number, ny: number;
-    if (i === 0) {
-      [nx, ny] = this.normal(pts[0], pts[1]);
-    } else if (i === pts.length - 1) {
-      [nx, ny] = this.normal(pts[i - 1], pts[i]);
-    } else {
-      const [nx1, ny1] = this.normal(pts[i - 1], pts[i]);
-      const [nx2, ny2] = this.normal(pts[i], pts[i + 1]);
-      const len = Math.hypot(nx1 + nx2, ny1 + ny2) || 1;
-      nx = (nx1 + nx2) / len;
-      ny = (ny1 + ny2) / len;
-    }
-
-    samples.push({
-      ox: x + nx * half,
-      oy: y + ny * half,
-      ix: x - nx * half,
-      iy: y - ny * half,
-      color: this.sampleGradient(t),
-    });
-  }
-
-  const verts: number[] = [];
-
-  for (let i = 0; i < samples.length - 1; i++) {
-    const a = samples[i];
-    const b = samples[i + 1];
-
-    // triangle 1: outer_i, inner_i, outer_i+1
-    verts.push(a.ox, a.oy, ...a.color);
-    verts.push(a.ix, a.iy, ...a.color);
-    verts.push(b.ox, b.oy, ...b.color);
-
-    // triangle 2: inner_i, outer_i+1, inner_i+1
-    verts.push(a.ix, a.iy, ...a.color);
-    verts.push(b.ox, b.oy, ...b.color);
-    verts.push(b.ix, b.iy, ...b.color);
-  }
-
-  return verts;
-}
-
-  // ── Helpers ────────────────────────────────────────────────────────────────
-  private normal(a: [number, number, number], b: [number, number, number]): [number, number] {
-    const dx = b[0] - a[0];
-    const dy = b[1] - a[1];
-    const len = Math.hypot(dx, dy) || 1;
-    return [-dy / len, dx / len];
-  }
-
-  private sampleGradient(t: number): [number, number, number, number] {
-    const stops = this.stops;
-    if (stops.length === 0) return [1, 1, 1, 1];
-    if (t <= stops[0].offset) return [...stops[0].color];
-    if (t >= stops[stops.length - 1].offset) return [...stops[stops.length - 1].color];
-
-    for (let i = 0; i < stops.length - 1; i++) {
-      const a = stops[i];
-      const b = stops[i + 1];
-      if (t >= a.offset && t <= b.offset) {
-        const f = (t - a.offset) / (b.offset - a.offset);
-        return [
-          a.color[0] + (b.color[0] - a.color[0]) * f,
-          a.color[1] + (b.color[1] - a.color[1]) * f,
-          a.color[2] + (b.color[2] - a.color[2]) * f,
-          a.color[3] + (b.color[3] - a.color[3]) * f,
-        ];
-      }
-    }
-    return [...stops[stops.length - 1].color];
-  }
-
-  private mulColor(
-    c: [number, number, number, number],
-    side: number,
-  ): [number, number, number, number] {
-    const bevel = 1.0 - Math.abs(side);
-    const brightness = 0.35 + 0.65 * bevel;
-    return [c[0] * brightness, c[1] * brightness, c[2] * brightness, c[3]];
+    gl.drawArrays(gl.TRIANGLES, 0, floats.length / 6);
   }
 }
