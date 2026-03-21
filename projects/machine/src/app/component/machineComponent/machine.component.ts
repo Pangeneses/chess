@@ -42,9 +42,9 @@ export class MachineComponent {
     const H = window.innerHeight;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
-    const x0 = W * 0.13;
+    const x0 = W * 0.1;
     const y0 = rem * 7.5;
-    const x1 = x0 + W * 0.74;
+    const x1 = x0 + W * 0.8;
     const y1 = H - rem * 10;
 
     this.path = `M ${x0} ${y0} L ${x1} ${y0} L ${x1} ${y1} L ${x0} ${y1} Z`;
