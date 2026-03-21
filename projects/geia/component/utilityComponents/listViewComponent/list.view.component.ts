@@ -4,10 +4,10 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { ListViewNode, ListViewStem, ListViewLeaf, isStem } from '../../../types/listViewTypes/list.view.types';
 
 @Component({
-  selector: 'app-component-tree',
+  selector: 'app-component-list-view',
   imports: [CommonModule],
-  templateUrl: './tree.component.html',
-  styleUrl: './tree.component.scss',
+  templateUrl: './list-view.component.html',
+  styleUrl: './list-view.component.scss',
 })
 export class ListViewComponent {
   @Input() label: string = '';
