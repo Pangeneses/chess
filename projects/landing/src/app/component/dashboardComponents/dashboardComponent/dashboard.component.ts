@@ -22,10 +22,7 @@ export class DashboardComponent implements AfterViewInit {
   private resizeTimeout: any;
   path = '';
 
-  constructor(
-    private el: ElementRef,
-    private cdr: ChangeDetectorRef,
-  ) {
+  constructor(private cdr: ChangeDetectorRef) {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/DefaultWallpaper.webp';
     this.bannerUrl = this.SAPPHIRE_REPO + '/CelticBanner.webp';
     this.iridiumUrl = this.SAPPHIRE_REPO + '/Landing.webp';
@@ -33,14 +30,21 @@ export class DashboardComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     this.computePath();
+
     const observer = new ResizeObserver(() => {
       clearTimeout(this.resizeTimeout);
-      this.resizeTimeout = setTimeout(() => { 
+      this.resizeTimeout = setTimeout(() => {
         this.computePath();
         this.cdr.detectChanges();
       }, 100);
     });
-    observer.observe(this.el.nativeElement);
+    window.addEventListener('resize', () => {
+      clearTimeout(this.resizeTimeout);
+      this.resizeTimeout = setTimeout(() => {
+        this.computePath();
+        this.cdr.detectChanges();
+      }, 100);
+    });
   }
 
   private computePath() {
