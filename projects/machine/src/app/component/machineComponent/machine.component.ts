@@ -56,9 +56,7 @@ export class MachineComponent {
 
     this.pathPagesFrame = `M ${x0 + offset} ${y0 + offset} L ${x2} ${y0 + offset} L ${x2} ${y1 - offset} L ${x0 + offset} ${y1 - offset} Z`;
 
-    const x3 = x1 - x2;
-
-    this.pathPageFrame = `M ${x3 - offset} ${y0 + offset} L ${x1 - offset} ${y0 + offset} L ${x1 - offset} ${y1 - offset} L ${x3 + offset} ${y1 - offset} Z`;
+    this.pathPageFrame = `M ${x2 + offset} ${y0 + offset} L ${x1 - offset} ${y0 + offset} L ${x1 - offset} ${y1 - offset} L ${x2 + offset} ${y1 - offset} Z`;
   }
 
   landing() {
