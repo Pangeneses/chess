@@ -1,5 +1,5 @@
 ﻿import { CommonModule } from '@angular/common';
-import { Component, ChangeDetectorRef, inject, DOCUMENT } from '@angular/core';
+import { Component, ViewChild, ElementRef, ChangeDetectorRef, inject, DOCUMENT } from '@angular/core';
 
 import { GradientPathComponent } from '@geia/component/visualComponents/gradientPathComponent/gradient.path.component';
 import { ListViewComponent } from '@geia/component/utilityComponents/listViewComponent/list.view.component';
@@ -49,40 +49,44 @@ export class MachineComponent {
     });
   }
 
-  rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  @ViewChild('machineCard') machineCardRef!: ElementRef;
 
-  Width = window.innerWidth;
-  Height = window.innerHeight;
+  rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
   offset = 12;
 
   private computePath() {
-    const MachineFrame: coord = ((): coord => {
-      const top = this.rem * 7.5;
-      const left = this.Width * 0.1;
-      const bottom = top + 0.77 * this.Height;
-      const right = left + this.Width * 0.8;
+    const card = this.machineCardRef.nativeElement;
+    const cardRect = card.getBoundingClientRect();
 
-      return { top, left, bottom, right };
-    })();
+    const W = cardRect.width;
+    const H = cardRect.height;
+    const ox = cardRect.left;
+    const oy = cardRect.top;
 
-    const MachinePagesFrame: coord = ((): coord => {
-      const top = MachineFrame.top + this.offset;
-      const left = MachineFrame.left + this.offset;
-      const bottom = MachineFrame.bottom - this.offset;
-      const right = left + 25 * this.rem;
+    const offset = this.offset;
+    const rem = this.rem;
 
-      return { top, left, bottom, right };
-    })();
+    const MachineFrame: coord = {
+      top: oy,
+      left: ox,
+      bottom: oy + H,
+      right: ox + W,
+    };
 
-    const MachinePageFrame: coord = ((): coord => {
-      const top = MachinePagesFrame.top;
-      const left = MachinePagesFrame.right + this.offset;
-      const bottom = MachinePagesFrame.bottom;
-      const right = MachineFrame.right - this.offset;
+    const MachinePagesFrame: coord = {
+      top: oy + offset,
+      left: ox + offset,
+      bottom: oy + H - offset,
+      right: ox + offset + 25 * rem,
+    };
 
-      return { top, left, bottom, right };
-    })();
+    const MachinePageFrame: coord = {
+      top: MachinePagesFrame.top,
+      left: MachinePagesFrame.right + offset,
+      bottom: MachinePagesFrame.bottom,
+      right: ox + W - offset,
+    };
 
     this.pathFrame = `M ${MachineFrame.left} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.bottom} L ${MachineFrame.left} ${MachineFrame.bottom} Z`;
 
