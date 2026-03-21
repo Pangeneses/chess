@@ -21,10 +21,12 @@
 }
 
 .gradient-path-content {
-  display: inherit;
-  flex-direction: inherit;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  display: inherit;
+  flex-direction: inherit;
   gap: inherit;
   padding: inherit;
 }
