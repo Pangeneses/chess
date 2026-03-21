@@ -69,8 +69,8 @@ export class MachineComponent {
 
     const offset = this.borderThickness/2;
 
-    const oy = cardRect.top - offset;
-    const ox = cardRect.left - offset;
+    const oy = cardRect.bottom - offset;
+    const ox = cardRect.right - offset;
 
     const MachineFrame: coord = {
       top: offset,
@@ -88,8 +88,8 @@ export class MachineComponent {
 
     const offset = this.borderThickness/2;
 
-    const oy = cardRect.top - offset;
-    const ox = cardRect.left - offset;
+    const oy = cardRect.bottom - offset;
+    const ox = cardRect.right - offset;
 
     const MachinePagesFrame: coord = {
       top: offset,
@@ -107,8 +107,8 @@ export class MachineComponent {
 
     const offset = this.borderThickness/2;
 
-    const oy = cardRect.top - offset;
-    const ox = cardRect.left - offset;
+    const oy = cardRect.bottom - offset;
+    const ox = cardRect.right - offset;
 
     const MachinePageFrame: coord = {
       top: offset,
