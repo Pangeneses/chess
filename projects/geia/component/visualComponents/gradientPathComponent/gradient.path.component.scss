@@ -1,12 +1,5 @@
-:host {
-  display: block;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
 .gradient-path-canvas {
-  position: absolute;
+  position: relative;
   inset: 0;
   width: 100%;
   height: 100%;
