@@ -17,9 +17,9 @@
   align-items: center;
 }
 
-.list-view-tree,
-.list-view-tree-expanded {
+.list-view-tree {
   flex: 1;
+  height: auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
