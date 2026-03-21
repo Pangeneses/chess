@@ -16,6 +16,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     { offset: 1.0, color: [0.18, 0.18, 0.18, 1.0] },
   ];
   @Input() thickness: number = 6;
+  @Input() fill: [number, number, number, number] = [0, 0, 0, 0];
   @Input() dpr: number = window.devicePixelRatio || 1;
 
   @ViewChild('glCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
@@ -125,7 +126,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    // parse segments, apply thickness
     const segments = this.svg.toSegments(this.path);
     console.log(segments.map((s) => ({ type: s.type, startT: s.startT, endT: s.endT })));
     if (segments.length === 0) return;
@@ -135,8 +135,12 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
       seg.options.thickness = thickness;
     }
 
-    // tessellate all segments, map t to color, flatten to float buffer
     const floats: number[] = [];
+
+    const fillPts = this.svg.tessellateFill(segments);
+    for (const [x, y] of fillPts) {
+      floats.push(x, y, ...this.fill);
+    }
 
     for (const seg of segments) {
       const verts = this.svg.tessellateSegment(seg, this.stops);

@@ -830,6 +830,35 @@ export class SVGService {
     return pts;
   }
 
+  tessellateFill(segments: AbsPathSegment[]): Array<[number, number]> {
+    if (segments.length === 0) return [];
+    if (segments[segments.length - 1].type !== 'Z') return [];
+
+    const outline: Array<[number, number]> = [];
+    for (const seg of segments) {
+      const pts = this.segmentPoints(seg);
+      for (let i = 0; i < pts.length - 1; i++) {
+        outline.push(pts[i]);
+      }
+    }
+
+    if (outline.length < 3) return [];
+
+    const cx = outline.reduce((s, p) => s + p[0], 0) / outline.length;
+    const cy = outline.reduce((s, p) => s + p[1], 0) / outline.length;
+
+    const verts: Array<[number, number]> = [];
+    for (let i = 0; i < outline.length; i++) {
+      const a = outline[i];
+      const b = outline[(i + 1) % outline.length];
+      verts.push([cx, cy]);
+      verts.push([a[0], a[1]]);
+      verts.push([b[0], b[1]]);
+    }
+
+    return verts;
+  }
+
   tessellateSegment(seg: AbsPathSegment, stops: GradientStop[]): number[] {
     const verts: number[] = [];
     const half = seg.options.thickness / 2;
