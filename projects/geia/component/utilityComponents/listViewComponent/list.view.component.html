@@ -3,7 +3,7 @@
   <ng-container *ngTemplateOutlet="nodeList; context: { nodes: nodes, depth: 0 }"></ng-container>
 
   <ng-template #nodeList let-nodes="nodes" let-depth="depth">
-    <div class="list-view-tree">
+    <div class="list-view-tree" [style.padding-left.rem]="depth">
       @for (node of nodes; track node.id) {
         @if (isStem(node)) {
           <div class="list-view-stem" (click)="toggle(node.id, node.children)">
