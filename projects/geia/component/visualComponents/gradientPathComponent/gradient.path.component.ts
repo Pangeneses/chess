@@ -105,9 +105,9 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   private onResize() {
     const canvas = this.canvasRef.nativeElement;
-    const parent = canvas.parentElement!;
-    const w = parent.clientWidth;
-    const h = parent.clientHeight;
+    const container = canvas.parentElement!;
+    const w = container.offsetWidth;
+    const h = container.offsetHeight;
     canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;
     canvas.width = Math.round(w * this.dpr);
