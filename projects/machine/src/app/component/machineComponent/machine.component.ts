@@ -3,6 +3,7 @@ import { Component, ChangeDetectorRef, inject, DOCUMENT } from "@angular/core";
 
 import { GradientPathComponent } from '@geia/component/visualComponents/gradientPathComponent/gradient.path.component';
 
+import { environment } from '@geia/environments/environment';
 
 @Component({
   selector: 'app-component-machine',
@@ -11,6 +12,7 @@ import { GradientPathComponent } from '@geia/component/visualComponents/gradient
   styleUrls: ['./machine.component.scss'],
 })
 export class MachineComponent {
+  SAPPHIRE_REPO = environment.endpoints.landing.public;
 
   private doc = inject(DOCUMENT);
 
