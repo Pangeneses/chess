@@ -6,17 +6,13 @@
     <div class="list-view-tree">
       @for (node of nodes; track node.id) {
         @if (isStem(node)) {
-          <div class="list-view-stem" (click)="toggle(node.id)">
+          <div class="list-view-stem" (click)="toggle(node.id, node.children)">
             <img class="list-view-ico" [src]="isExpanded(node.id) ? expandedIco : collapsedIco" alt="Node" />
             <span class="list-view-label">{{ node.label }}</span>
           </div>
           @if (isExpanded(node.id)) {
-            <ng-container *ngTemplateOutlet="nodeList; context: { nodes: node.children, depth: depth + 1 }"></ng-container>
+            <ng-container *ngTemplateOutlet="nodeList; context: { nodes: visibleNodes.get(node.id), depth: depth + 1 }"></ng-container>
           }
-        } @else {
-          <div class="list-view-leaf" (click)="onleafClick(node)">
-            <span class="list-view-label">{{ node.label }}</span>
-          </div>
         }
       }
     </div>

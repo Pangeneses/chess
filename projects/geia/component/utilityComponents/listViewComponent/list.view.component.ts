@@ -17,13 +17,19 @@ export class ListViewComponent {
 
   @Output() leafClick = new EventEmitter<ListViewLeaf>();
 
-  expanded = new Set<string>();
-
   isStem = isStem;
 
-  toggle(id: string) {
-    if (this.expanded.has(id)) this.expanded.delete(id);
-    else this.expanded.add(id);
+  expanded = new Set<string>();
+  visibleNodes = new Map<string, ListViewNode[]>();
+
+  toggle(id: string, children: ListViewNode[]) {
+    if (this.expanded.has(id)) {
+      this.expanded.delete(id);
+      this.visibleNodes.delete(id);
+    } else {
+      this.expanded.add(id);
+      this.visibleNodes.set(id, children);
+    }
   }
 
   isExpanded(id: string): boolean {
