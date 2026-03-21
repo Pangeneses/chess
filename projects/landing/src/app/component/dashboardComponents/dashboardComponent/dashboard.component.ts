@@ -11,7 +11,7 @@ import { environment } from '@geia/environments/environment';
 })
 export class DashboardComponent implements AfterViewInit {
   LANDING_API = environment.endpoints.sapphire.baseV1 + '/landing';
-  SAPPHIRE_REPO = environment.endpoints.landing.public;
+  SAPPHIRE_REPO = environment.endpoints.machine.public;
 
   private doc = inject(DOCUMENT);
 
