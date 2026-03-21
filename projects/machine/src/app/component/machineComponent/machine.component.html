@@ -1,14 +1,33 @@
 <div class="machine-container">
   <div class="machine-background"></div>
 
-  <div style="position: relative">
+  <div class="machine">
+    <div class="machine-item" (click)="machine()" >
+      <img class="machine-item-ico" src="icons/folder-git.svg" alt="Machine" />
+      <img class="machine-item-text" src="{{ SAPPHIRE_REPO }}/Machine.webp" alt="Machine" />
+    </div>
+  </div>
+
+  <div class="machine-menu">
+    <div class="machine-menu-item">
+      <img class="machine-menu-item-ico" src="icons/door-open.svg" alt="Exit" />
+      <img class="machine-menu-item-text" src="{{ SAPPHIRE_REPO }}/Exit.webp" alt="Exit" />
+    </div>
+    <div class="machine-menu-item" (click)="machine()" >
+      <img class="machine-menu-item-ico" src="icons/folder-git.svg" alt="Machine" />
+      <img class="machine-menu-item-text" src="{{ SAPPHIRE_REPO }}/Machine.webp" alt="Machine" />
+    </div>
+  </div>
+
+  <div class="machine-frame">
     <app-component-gradient-path
-      [path]="'M 10 10 L 500 10 Q 560 10 560 70 L 560 400 Q 560 460 500 460 L 10 460 Q 0 460 0 450 Z'"
-      [thickness]="8"
+      [path]="path"
+      [thickness]="16"
+      [fill]="[0.0, 0.0, 0.0, 0.5]"
       [stops]="[
-        { offset: 0.0, color: [1.0, 0.0, 0.0, 1.0] },
-        { offset: 0.5, color: [0.0, 1.0, 0.0, 1.0] },
-        { offset: 1.0, color: [0.0, 0.0, 1.0, 1.0] },
+        { offset: 0.0, color: [0.1, 0.1, 0.1, 1.0] },
+        { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
+        { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
       ]"
     />
   </div>
