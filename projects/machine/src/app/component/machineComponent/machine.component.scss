@@ -147,7 +147,10 @@
 }
 
 .machine-pages-frame {
-
+  position: relative;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .machine-pages {
@@ -165,7 +168,10 @@
 }
 
 .machine-page-frame {
-
+  position: relative;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .machine-page {
