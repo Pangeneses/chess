@@ -1,8 +1,7 @@
 .gradient-path-container {
   position: relative;
-  inset: 0;
-  height: 100%;
   width: 100%;
+  height: 100%;
 }
 
 *,
@@ -19,7 +18,7 @@
   pointer-events: none;
 }
 
-.gradient-path-child {
+.gradient-path-content {
   position: absolute;
   inset: 0;
   width: 100%;
