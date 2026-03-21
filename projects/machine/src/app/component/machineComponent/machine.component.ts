@@ -78,7 +78,7 @@ export class MachineComponent {
     const h = card.clientHeight;
     const offset = this.borderThickness / 2;
 
-    this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
+    this.pathPagesFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
 
   computePageFramePath() {
@@ -87,7 +87,7 @@ export class MachineComponent {
     const h = card.clientHeight;
     const offset = this.borderThickness / 2;
 
-    this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
+    this.pathPageFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
 
   landing() {
