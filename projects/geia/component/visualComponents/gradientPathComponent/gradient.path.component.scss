@@ -1,3 +1,21 @@
+.gradient-path-content {
+  position: inherit;
+  flex: inherit;
+  inset: inherit;
+  height: inherit;
+  width: inherit;
+  display: inherit;
+  flex-direction: inherit;
+  gap: inherit;
+  padding: inherit;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 .gradient-path-canvas {
   position: absolute;
   inset: 0;
@@ -8,12 +26,9 @@
 
 .gradient-path-content {
   position: absolute;
-  flex: 1;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: inherit;
-  flex-direction: inherit;
   gap: inherit;
   padding: inherit;
 }
