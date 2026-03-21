@@ -22,9 +22,21 @@
 
   <div class="machine-frame">
     <app-component-gradient-path
-      [path]="path"
+      [path]="pathFrame"
       [thickness]="16"
       [fill]="[0.0, 0.0, 0.0, 0.5]"
+      [stops]="[
+        { offset: 0.0, color: [0.1, 0.1, 0.1, 1.0] },
+        { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
+        { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
+      ]"
+    />
+  </div>
+
+  <div class="machine-frame">
+    <app-component-gradient-path
+      [path]="pathPagesFrame"
+      [thickness]="16"
       [stops]="[
         { offset: 0.0, color: [0.1, 0.1, 0.1, 1.0] },
         { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
