@@ -19,7 +19,6 @@ export class DashboardComponent implements AfterViewInit {
   bannerUrl = '';
   iridiumUrl = '';
 
-  private resizeTimeout: any;
   path = '';
 
   constructor(private cdr: ChangeDetectorRef) {
@@ -32,18 +31,12 @@ export class DashboardComponent implements AfterViewInit {
     this.computePath();
 
     const observer = new ResizeObserver(() => {
-      clearTimeout(this.resizeTimeout);
-      this.resizeTimeout = setTimeout(() => {
-        this.computePath();
-        this.cdr.detectChanges();
-      }, 30);
+      this.computePath();
+      this.cdr.detectChanges();
     });
     window.addEventListener('resize', () => {
-      clearTimeout(this.resizeTimeout);
-      this.resizeTimeout = setTimeout(() => {
-        this.computePath();
-        this.cdr.detectChanges();
-      }, 100);
+      this.computePath();
+      this.cdr.detectChanges();
     });
   }
 
