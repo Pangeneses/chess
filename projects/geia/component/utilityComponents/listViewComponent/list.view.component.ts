@@ -20,20 +20,11 @@ export class ListViewComponent implements OnInit {
   @Output() leafClick = new EventEmitter<ListViewLeaf>();
 
   expanded = new Set<string>();
-  listedNodes: ListViewNode[] = [];
   visibleNodes = new Map<string, ListViewNode[]>();
 
   constructor() {}
 
   ngOnInit() {
-    for (const node of this.nodes) {
-      this.listedNodes.push(this.stripChildren(node));
-    }
-  }
-
-  private stripChildren(node: ListViewNode): ListViewNode {
-    if (!isStem(node)) return node;
-    return { ...node, children: [] };
   }
 
   toggle(id: string, children: ListViewNode[]) {

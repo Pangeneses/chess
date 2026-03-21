@@ -1,24 +1,32 @@
-:host {
-  display: block;
-}
-
 .list-view-container {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.25rem;
 }
 
 .list-view-header {
-  padding: 0.5rem;
+  flex: 0 0 1.25rem;  
   font-weight: bold;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 }
 
 .list-view-tree {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  gap: 0.15rem;
   padding-left: calc(var(--depth) * 16px);
 }
 
 .list-view-stem {
+  flex: 0 0 1.25rem;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -33,6 +41,10 @@
 }
 
 .list-view-leaf {
+  flex: 0 0 1.25rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   padding: 0.25rem 0.5rem;
   cursor: pointer;
   user-select: none;
