@@ -15,13 +15,13 @@ export class MachineComponent {
   SAPPHIRE_REPO = environment.endpoints.landing.public;
 
   private doc = inject(DOCUMENT);
-  
+
   wallpaperUrl = '';
 
   path = '';
 
   constructor(private cdr: ChangeDetectorRef) {
-
+    this.wallpaperUrl = this.SAPPHIRE_REPO + '/Backdrop.webp';
   }
 
   ngAfterViewInit() {
