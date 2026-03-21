@@ -4,7 +4,7 @@
   </div>
 
   <div class="machine">
-    <div class="machine-item" >
+    <div class="machine-item">
       <img class="machine-item-text" src="{{ SAPPHIRE_REPO }}/Machine.webp" alt="Machine" />
     </div>
   </div>
@@ -14,7 +14,7 @@
       <img class="machine-menu-item-ico" src="icons/door-open.svg" alt="Exit" />
       <img class="machine-menu-item-text" src="{{ SAPPHIRE_REPO }}/Exit.webp" alt="Exit" />
     </div>
-    <div class="machine-menu-item" (click)="landing()" >
+    <div class="machine-menu-item" (click)="landing()">
       <img class="machine-menu-item-ico" src="icons/folder-search.svg" alt="Landing" />
       <img class="machine-menu-item-text" src="{{ SAPPHIRE_REPO }}/Landing.webp" alt="Landing" />
     </div>
@@ -58,4 +58,13 @@
       ]"
     />
   </div>
+
+  <app-component-tree
+    class="machine-pages"
+    label="Machine Pages"
+    [nodes]="machineTree"
+    [nodeIco]="'icons/chevron-right.svg'"
+    [terminateIco]="'icons/chevron-down.svg'"
+    (pageClick)="onPageClick($event)"
+  />
 </div>

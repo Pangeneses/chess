@@ -1,0 +1,24 @@
+<div class="list-view-container">
+  <div class="list-view-header">{{ label }}</div>
+  <ng-container *ngTemplateOutlet="nodeList; context: { nodes: nodes, depth: 0 }"></ng-container>
+</div>
+
+<ng-template #nodeList let-nodes="nodes" let-depth="depth">
+  <div class="list-view-tree" [style.padding-left.px]="depth * 16">
+    @for (node of nodes; track node.id) {
+      @if (isStem(node)) {
+        <div class="list-view-stem" (click)="toggle(node.id)">
+          <img class="list-view-ico" [src]="isExpanded(node.id) ? terminateIco : nodeIco" alt="" />
+          <span class="list-view-label">{{ node.label }}</span>
+        </div>
+        @if (isExpanded(node.id)) {
+          <ng-container *ngTemplateOutlet="nodeList; context: { nodes: node.children, depth: depth + 1 }"></ng-container>
+        }
+      } @else {
+        <div class="list-view-leaf" (click)="onleafClick(node)">
+          <span class="list-view-label">{{ node.label }}</span>
+        </div>
+      }
+    }
+  </div>
+</ng-template>

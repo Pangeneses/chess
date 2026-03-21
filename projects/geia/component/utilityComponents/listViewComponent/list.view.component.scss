@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.list-view-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-view-header {
+  padding: 0.5rem;
+  font-weight: bold;
+}
+
+.list-view-tree {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-view-stem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.list-view-leaf {
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.list-view-ico {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.list-view-label {
+  flex: 1;
+}
