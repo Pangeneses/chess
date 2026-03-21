@@ -50,7 +50,7 @@ export class MachineComponent {
 
     this.pathFrame = `M ${x0} ${y0} L ${x1} ${y0} L ${x1} ${y1} L ${x0} ${y1} Z`;
 
-    const x2 = x0 + W * 0.25;
+    const x2 = x0 + W * 0.2;
     const offset = 12;
 
     this.pathPagesFrame = `M ${x0 + offset} ${y0 + offset} L ${x2} ${y0 + offset} L ${x2} ${y1 - offset} L ${x0 + offset} ${y1 - offset} Z`;
