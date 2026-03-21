@@ -11,12 +11,24 @@
   box-sizing: border-box;
 }
 
-.machine-background {
+.machine-wallpaper {
   position: absolute;
   inset: 0;
   height: 100%;
   width: 100%;
-  background-color: #f8e6ff;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  overflow-y: hidden;
+}
+
+.machine-wallpaper-img {
+  flex: 1;
+  object-fit: contain;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
 }
 
 .machine {

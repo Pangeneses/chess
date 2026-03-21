@@ -15,6 +15,8 @@ export class MachineComponent {
   SAPPHIRE_REPO = environment.endpoints.landing.public;
 
   private doc = inject(DOCUMENT);
+  
+  wallpaperUrl = '';
 
   path = '';
 
