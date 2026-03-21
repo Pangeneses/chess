@@ -22,7 +22,7 @@
 
   <div class="machine-card">
     <app-component-gradient-path
-      #machineCard
+      #frame
       class="machine-frame"
       [path]="pathFrame"
       [thickness]="16"
@@ -34,8 +34,8 @@
       ]"
     >
       <app-component-gradient-path
-        #machinePagesCard
-        class="machine-pages-frame"
+        #framePages
+        class="machine-frame-pages"
         [path]="pathPagesFrame"
         [thickness]="16"
         [fill]="[0.8, 0.8, 0.82, 1.0]"
@@ -56,8 +56,8 @@
       </app-component-gradient-path>
 
       <app-component-gradient-path
-        #machinePageCard
-        class="machine-page-frame"
+        #framePage
+        class="machine-frame-page"
         [path]="pathPageFrame"
         [thickness]="borderThickness"
         [fill]="[0.8, 0.8, 0.82, 1.0]"

@@ -49,9 +49,9 @@ export class MachineComponent {
     });
   }
 
-  @ViewChild('machineCard', { read: ElementRef }) machineCardRef!: ElementRef;
-  @ViewChild('machinePagesCard', { read: ElementRef }) machinePagesCardRef!: ElementRef;
-  @ViewChild('machinePageCard', { read: ElementRef }) machinePageCardRef!: ElementRef;
+  @ViewChild('frame', { read: ElementRef }) frameRef!: ElementRef;
+  @ViewChild('framePages', { read: ElementRef }) framePagesRef!: ElementRef;
+  @ViewChild('framePage', { read: ElementRef }) framePageRef!: ElementRef;
 
   borderThickness = 16;
 
@@ -64,7 +64,7 @@ export class MachineComponent {
   }
 
   computeFramePath() {
-    const card = this.machineCardRef.nativeElement;
+    const card = this.frameRef.nativeElement;
     const w = card.clientWidth;
     const h = card.clientHeight;
     const offset = this.borderThickness / 2;
@@ -73,7 +73,7 @@ export class MachineComponent {
   }
 
   computePagesFramePath() {
-    const card = this.machinePagesCardRef.nativeElement;
+    const card = this.framePagesRef.nativeElement;
     const w = card.clientWidth;
     const h = card.clientHeight;
     const offset = this.borderThickness / 2;
@@ -82,7 +82,7 @@ export class MachineComponent {
   }
 
   computePageFramePath() {
-    const card = this.machinePageCardRef.nativeElement;
+    const card = this.framePageRef.nativeElement;
     const w = card.clientWidth;
     const h = card.clientHeight;
     const offset = this.borderThickness / 2;
