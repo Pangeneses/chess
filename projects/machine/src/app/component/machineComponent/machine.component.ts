@@ -44,8 +44,8 @@ export class MachineComponent {
 
     const x0 = W * 0.1;
     const y0 = rem * 7.5;
-    const x1 = x0 + W * 0.75;
-    const y1 = y0 + 0.8 * H;
+    const x1 = x0 + W * 0.8;
+    const y1 = y0 + 0.77 * H;
 
     this.path = `M ${x0} ${y0} L ${x1} ${y0} L ${x1} ${y1} L ${x0} ${y1} Z`;
   }
