@@ -50,8 +50,8 @@ export class MachineComponent {
   }
 
   @ViewChild('machineCard') machineCardRef!: ElementRef;
-  @ViewChild('machinePagesCard') machinePagesCardRef!: ElementRef;
-  @ViewChild('machinePageCard') machinePageCardRef!: ElementRef;
+  @ViewChild('machinePagesCard', { read: ElementRef }) machinePagesCardRef!: ElementRef;
+  @ViewChild('machinePageCard', { read: ElementRef }) machinePageCardRef!: ElementRef;
 
   borderThickness = 16;
 
