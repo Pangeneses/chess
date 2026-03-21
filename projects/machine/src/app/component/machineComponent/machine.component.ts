@@ -49,7 +49,7 @@ export class MachineComponent {
     });
   }
 
-  @ViewChild('machineCard') machineCardRef!: ElementRef;
+  @ViewChild('machineCard', { read: ElementRef }) machineCardRef!: ElementRef;
   @ViewChild('machinePagesCard', { read: ElementRef }) machinePagesCardRef!: ElementRef;
   @ViewChild('machinePageCard', { read: ElementRef }) machinePageCardRef!: ElementRef;
 

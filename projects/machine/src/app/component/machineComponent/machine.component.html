@@ -20,53 +20,52 @@
     </div>
   </div>
 
-  <div #machineCard class="machine-card">
+  <app-component-gradient-path
+    #machineCard
+    class="machine-frame"
+    [path]="pathFrame"
+    [thickness]="16"
+    [fill]="[0.0, 0.0, 0.0, 0.5]"
+    [stops]="[
+      { offset: 0.0, color: [0.1, 0.1, 0.1, 1.0] },
+      { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
+      { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
+    ]"
+  >
     <app-component-gradient-path
-      class="machine-frame"
-      [path]="pathFrame"
+      #machinePagesCard
+      class="machine-pages-frame"
+      [path]="pathPagesFrame"
       [thickness]="16"
-      [fill]="[0.0, 0.0, 0.0, 0.5]"
+      [fill]="[0.8, 0.8, 0.82, 1.0]"
       [stops]="[
         { offset: 0.0, color: [0.1, 0.1, 0.1, 1.0] },
         { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
         { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
       ]"
     >
-      <app-component-gradient-path
-        #machinePagesCard
-        class="machine-pages-frame"
-        [path]="pathPagesFrame"
-        [thickness]="16"
-        [fill]="[0.8, 0.8, 0.82, 1.0]"
-        [stops]="[
-          { offset: 0.0, color: [0.1, 0.1, 0.1, 1.0] },
-          { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
-          { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
-        ]"
-      >
-        <app-component-list-view
-          class="machine-pages"
-          label="Machine Pages"
-          [nodes]="machineTree"
-          [collapsedIco]="'icons/chevron-right.svg'"
-          [expandedIco]="'icons/chevron-down.svg'"
-          (leafClick)="onLeafClick($event)"
-        />
-      </app-component-gradient-path>
-
-      <app-component-gradient-path
-        #machinePageCard
-        class="machine-page-frame"
-        [path]="pathPageFrame"
-        [thickness]="borderThickness"
-        [fill]="[0.8, 0.8, 0.82, 1.0]"
-        [stops]="[
-          { offset: 0.0, color: [0.1, 0.1, 0.1, 1.0] },
-          { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
-          { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
-        ]"
-      >
-      </app-component-gradient-path>
+      <app-component-list-view
+        class="machine-pages"
+        label="Machine Pages"
+        [nodes]="machineTree"
+        [collapsedIco]="'icons/chevron-right.svg'"
+        [expandedIco]="'icons/chevron-down.svg'"
+        (leafClick)="onLeafClick($event)"
+      />
     </app-component-gradient-path>
-  </div>
+
+    <app-component-gradient-path
+      #machinePageCard
+      class="machine-page-frame"
+      [path]="pathPageFrame"
+      [thickness]="borderThickness"
+      [fill]="[0.8, 0.8, 0.82, 1.0]"
+      [stops]="[
+        { offset: 0.0, color: [0.1, 0.1, 0.1, 1.0] },
+        { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
+        { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
+      ]"
+    >
+    </app-component-gradient-path>
+  </app-component-gradient-path>
 </div>
