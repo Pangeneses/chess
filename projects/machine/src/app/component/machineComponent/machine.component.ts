@@ -102,7 +102,7 @@ export class MachineComponent {
   }
 
   computePageFramePath() {
-    const card = this.machinePagesCardRef.nativeElement;
+    const card = this.machinePageCardRef.nativeElement;
     const cardRect = card.getBoundingClientRect();
 
     const offset = this.borderThickness/2;
