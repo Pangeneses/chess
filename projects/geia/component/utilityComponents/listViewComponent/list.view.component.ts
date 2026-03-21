@@ -27,12 +27,13 @@ export class ListViewComponent implements OnInit {
 
   ngOnInit() {
     for (const node of this.nodes) {
-      if (isStem(node)) {
-        this.listedNodes.push({ ...node, children: [] });
-      } else {
-        this.listedNodes.push(node);
-      }
+      this.listedNodes.push(this.stripChildren(node));
     }
+  }
+
+  private stripChildren(node: ListViewNode): ListViewNode {
+    if (!isStem(node)) return node;
+    return { ...node, children: [] };
   }
 
   toggle(id: string, children: ListViewNode[]) {
