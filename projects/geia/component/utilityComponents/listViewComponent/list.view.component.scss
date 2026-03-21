@@ -26,15 +26,7 @@
   gap: 0.15rem;
 }
 
-.list-view-stem {
-  flex: 0 0 1.25rem;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.5rem;
-  padding-left: calc(var(--depth) * 16px);
-}
-
+.list-view-stem,
 .list-view-leaf {
   flex: 0 0 1.25rem;
   display: flex;
