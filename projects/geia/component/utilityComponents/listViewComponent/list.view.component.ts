@@ -6,8 +6,8 @@ import { ListViewNode, ListViewStem, ListViewLeaf, isStem } from '../../../types
 @Component({
   selector: 'app-component-list-view',
   imports: [CommonModule],
-  templateUrl: './list-view.component.html',
-  styleUrl: './list-view.component.scss',
+  templateUrl: './list.view.component.html',
+  styleUrl: './list.view.component.scss',
 })
 export class ListViewComponent {
   @Input() label: string = '';
