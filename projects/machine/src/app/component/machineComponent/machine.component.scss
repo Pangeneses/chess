@@ -133,9 +133,8 @@
 }
 
 .machine-pages {
-  position: absolute;
-  top: 12rem;
-  left: 15rem;
-  height: auto;
-  width: 20rem;
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
 }
