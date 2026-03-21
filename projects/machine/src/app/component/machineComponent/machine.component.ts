@@ -43,7 +43,7 @@ export class MachineComponent {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
     const x0 = W * 0.13;
-    const y0 = rem * 10.75;
+    const y0 = rem * 7.5;
     const x1 = x0 + W * 0.74;
     const y1 = H - rem * 10;
 
