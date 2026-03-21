@@ -5,12 +5,13 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.25rem;
   padding: 0.25rem;
 }
 
 .list-view-header {
-  flex: 0 0 1.25rem;  
+  flex: 0 0 2.5rem;
+  font-size: 2.25rem;  
   font-weight: bold;
   display: flex;
   flex-direction: row;
@@ -28,7 +29,8 @@
 
 .list-view-stem,
 .list-view-leaf {
-  flex: 0 0 1.25rem;
+  flex: 0 0 1.5rem;
+  font-size: 1.25rem;
   display: flex;
   flex-direction: row;
   align-items: center;
