@@ -25,6 +25,7 @@ export class ListViewComponent implements OnInit {
   constructor() {}
 
   ngOnInit() {
+    
   }
 
   toggle(id: string, children: ListViewNode[]) {

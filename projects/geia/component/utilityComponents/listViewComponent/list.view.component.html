@@ -14,7 +14,7 @@
             <ng-container *ngTemplateOutlet="nodeList; context: { nodes: node.children, depth: depth + 1 }"></ng-container>
           }
         } @else {
-          <div class="list-view-leaf" (click)="onleafClick(node)">
+          <div class="list-view-stem" (click)="toggle(node.id, node.children)">
             <span class="list-view-label">{{ node.label }}</span>
           </div>
         }
