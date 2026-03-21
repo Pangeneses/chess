@@ -36,7 +36,7 @@ export class DashboardComponent implements AfterViewInit {
       this.resizeTimeout = setTimeout(() => {
         this.computePath();
         this.cdr.detectChanges();
-      }, 100);
+      }, 30);
     });
     window.addEventListener('resize', () => {
       clearTimeout(this.resizeTimeout);
