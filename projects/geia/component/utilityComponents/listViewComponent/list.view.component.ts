@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 
 import { ListViewNode, ListViewStem, ListViewLeaf, isStem } from '../../../types/listViewTypes/list.view.types';
 
@@ -9,7 +9,9 @@ import { ListViewNode, ListViewStem, ListViewLeaf, isStem } from '../../../types
   templateUrl: './list.view.component.html',
   styleUrl: './list.view.component.scss',
 })
-export class ListViewComponent {
+export class ListViewComponent implements OnInit {
+  isStem = isStem;
+
   @Input() label: string = '';
   @Input() nodes: ListViewNode[] = [];
   @Input() collapsedIco: string = '';
@@ -17,10 +19,21 @@ export class ListViewComponent {
 
   @Output() leafClick = new EventEmitter<ListViewLeaf>();
 
-  isStem = isStem;
-
   expanded = new Set<string>();
+  listedNodes: ListViewNode[] = [];
   visibleNodes = new Map<string, ListViewNode[]>();
+
+  constructor() {}
+
+  ngOnInit() {
+    for (const node of this.nodes) {
+      if (isStem(node)) {
+        this.listedNodes.push({ ...node, children: [] });
+      } else {
+        this.listedNodes.push(node);
+      }
+    }
+  }
 
   toggle(id: string, children: ListViewNode[]) {
     if (this.expanded.has(id)) {

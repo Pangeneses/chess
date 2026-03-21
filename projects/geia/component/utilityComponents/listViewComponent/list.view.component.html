@@ -4,7 +4,7 @@
 
   <ng-template #nodeList let-nodes="nodes" let-depth="depth">
     <div class="list-view-tree">
-      @for (node of nodes; track node.id) {
+      @for (node of listedNodes; track node.id) {
         @if (isStem(node)) {
           <div class="list-view-stem" (click)="toggle(node.id, node.children)">
             <img class="list-view-ico" [src]="isExpanded(node.id) ? expandedIco : collapsedIco" alt="Node" />
