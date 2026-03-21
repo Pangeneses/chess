@@ -76,7 +76,7 @@ export class MachineComponent {
 
   MachinePageFrame: coord = ((): coord => {
     const top = this.MachinePagesFrame.top;
-    const left = this.MachinePagesFrame.right + (2 * this.offset);
+    const left = this.MachinePagesFrame.right + this.offset;
     const bottom = this.MachinePagesFrame.bottom;
     const right = this.MachineFrame.right - this.offset;
 
