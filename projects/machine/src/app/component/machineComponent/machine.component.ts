@@ -1,9 +1,11 @@
-﻿import { CommonModule } from "@angular/common";
-import { Component, ChangeDetectorRef, inject, DOCUMENT } from "@angular/core";
+﻿import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectorRef, inject, DOCUMENT } from '@angular/core';
 
 import { GradientPathComponent } from '@geia/component/visualComponents/gradientPathComponent/gradient.path.component';
 
 import { environment } from '@geia/environments/environment';
+
+import { ListViewNode } from '@geia/types/listViewTypes/list.view.types';
 
 @Component({
   selector: 'app-component-machine',
@@ -62,4 +64,30 @@ export class MachineComponent {
   landing() {
     this.doc.location.href = 'https://cobalt.pangeneses.com/landing/landing';
   }
+
+  onLeafClick(leaf: string) {
+    
+  }
+
+  machineTree: ListViewNode[] = [
+    {
+      id: 'cat-001',
+      label: 'Category001',
+      children: [
+        { id: 'page-001', label: 'Page001' },
+        { id: 'page-002', label: 'Page002' },
+      ],
+    },
+    {
+      id: 'cat-002',
+      label: 'Category002',
+      children: [
+        {
+          id: 'cat-003',
+          label: 'Category003',
+          children: [{ id: 'page-003', label: 'Page003' }],
+        },
+      ],
+    },
+  ];
 }
