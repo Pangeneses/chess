@@ -67,7 +67,7 @@ export class MachineComponent {
     const card = this.machineCardRef.nativeElement;
     const w = card.clientWidth;
     const h = card.clientHeight;
-    const offset = this.borderThickness / 2;
+    const offset = 0; //this.borderThickness / 2;
 
     this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
@@ -76,7 +76,7 @@ export class MachineComponent {
     const card = this.machinePagesCardRef.nativeElement;
     const w = card.clientWidth;
     const h = card.clientHeight;
-    const offset = this.borderThickness / 2;
+    const offset = 0; //this.borderThickness / 2;
 
     this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
@@ -85,7 +85,7 @@ export class MachineComponent {
     const card = this.machinePageCardRef.nativeElement;
     const w = card.clientWidth;
     const h = card.clientHeight;
-    const offset = this.borderThickness / 2;
+    const offset = 0; //this.borderThickness / 2;
 
     this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
