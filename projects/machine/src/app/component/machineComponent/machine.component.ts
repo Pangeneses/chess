@@ -57,7 +57,7 @@ export class MachineComponent {
 
   rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
-  private computePath() {    
+  private computePath() {
     this.computeFramePath();
     this.computePagesFramePath();
     this.computePageFramePath();
@@ -65,60 +65,29 @@ export class MachineComponent {
 
   computeFramePath() {
     const card = this.machineCardRef.nativeElement;
-    const cardRect = card.getBoundingClientRect();
+    const w = card.clientWidth;
+    const h = card.clientHeight;
+    const offset = this.borderThickness / 2;
 
-    const offset = this.borderThickness/2;
-
-    const oy = cardRect.bottom - offset;
-    const ox = cardRect.right - offset;
-
-    const frame: coord = {
-      top: offset,
-      left: offset,
-      bottom: oy,
-      right: ox,
-    };
-
-    this.pathFrame = `M ${frame.left} ${frame.top} L ${frame.right} ${frame.top} L ${frame.right} ${frame.bottom} L ${frame.left} ${frame.bottom} Z`;
+    this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
 
   computePagesFramePath() {
-    const card = this.machinePagesCardRef.nativeElement;
-    const cardRect = card.getBoundingClientRect();
+    const card = this.machineCardRef.nativeElement;
+    const w = card.clientWidth;
+    const h = card.clientHeight;
+    const offset = this.borderThickness / 2;
 
-    const offset = this.borderThickness/2;
-
-    const oy = cardRect.bottom - offset;
-    const ox = cardRect.right - offset;
-
-    const frame: coord = {
-      top: offset,
-      left: offset,
-      bottom: oy,
-      right: ox,
-    };
-
-    this.pathPagesFrame = `M ${frame.left} ${frame.top} L ${frame.right} ${frame.top} L ${frame.right} ${frame.bottom} L ${frame.left} ${frame.bottom} Z`;   
+    this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
 
   computePageFramePath() {
-    const card = this.machinePageCardRef.nativeElement;
-    const cardRect = card.getBoundingClientRect();
+    const card = this.machineCardRef.nativeElement;
+    const w = card.clientWidth;
+    const h = card.clientHeight;
+    const offset = this.borderThickness / 2;
 
-    const offset = this.borderThickness/2;
-
-    const oy = cardRect.bottom - offset;
-    const ox = cardRect.right - offset;
-
-    const frame: coord = {
-      top: offset,
-      left: offset,
-      bottom: oy,
-      right: ox,
-    };
-
-    this.pathPageFrame = `M ${frame.left} ${frame.top} L ${frame.right} ${frame.top} L ${frame.right} ${frame.bottom} L ${frame.left} ${frame.bottom} Z`;
-    
+    this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
 
   landing() {
