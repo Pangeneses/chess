@@ -20,6 +20,7 @@ export class MachineComponent {
 
   pathFrame = '';
   pathPagesFrame = '';
+  pathPageFrame = '';
 
   constructor(private cdr: ChangeDetectorRef) {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/Backdrop.webp';
@@ -54,6 +55,10 @@ export class MachineComponent {
     const offset = 12;
 
     this.pathPagesFrame = `M ${x0 + offset} ${y0 + offset} L ${x2} ${y0 + offset} L ${x2} ${y1 - offset} L ${x0 + offset} ${y1 - offset} Z`;
+
+    const x3 = x1 - x2;
+
+    this.pathPagesFrame = `M ${x3 + offset} ${y0 + offset} L ${x1} ${y0 + offset} L ${x1} ${y1 - offset} L ${x3 + offset} ${y1 - offset} Z`;
   }
 
   landing() {
