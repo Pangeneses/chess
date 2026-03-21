@@ -72,14 +72,14 @@ export class MachineComponent {
     const oy = cardRect.bottom - offset;
     const ox = cardRect.right - offset;
 
-    const MachineFrame: coord = {
+    const frame: coord = {
       top: offset,
       left: offset,
       bottom: oy,
       right: ox,
     };
 
-    this.pathFrame = `M ${MachineFrame.left} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.bottom} L ${MachineFrame.left} ${MachineFrame.bottom} Z`;
+    this.pathFrame = `M ${frame.left} ${frame.top} L ${frame.right} ${frame.top} L ${frame.right} ${frame.bottom} L ${frame.left} ${frame.bottom} Z`;
   }
 
   computePagesFramePath() {
@@ -91,14 +91,14 @@ export class MachineComponent {
     const oy = cardRect.bottom - offset;
     const ox = cardRect.right - offset;
 
-    const MachinePagesFrame: coord = {
+    const frame: coord = {
       top: offset,
       left: offset,
       bottom: oy,
       right: ox,
     };
 
-    this.pathPagesFrame = `M ${MachinePagesFrame.left} ${MachinePagesFrame.top} L ${MachinePagesFrame.right} ${MachinePagesFrame.top} L ${MachinePagesFrame.right} ${MachinePagesFrame.bottom} L ${MachinePagesFrame.left} ${MachinePagesFrame.bottom} Z`;   
+    this.pathPagesFrame = `M ${frame.left} ${frame.top} L ${frame.right} ${frame.top} L ${frame.right} ${frame.bottom} L ${frame.left} ${frame.bottom} Z`;   
   }
 
   computePageFramePath() {
@@ -110,14 +110,14 @@ export class MachineComponent {
     const oy = cardRect.bottom - offset;
     const ox = cardRect.right - offset;
 
-    const MachinePageFrame: coord = {
+    const frame: coord = {
       top: offset,
       left: offset,
       bottom: oy,
       right: ox,
     };
 
-    this.pathPageFrame = `M ${MachinePageFrame.left} ${MachinePageFrame.top} L ${MachinePageFrame.right} ${MachinePageFrame.top} L ${MachinePageFrame.right} ${MachinePageFrame.bottom} L ${MachinePageFrame.left} ${MachinePageFrame.bottom} Z`;
+    this.pathPageFrame = `M ${frame.left} ${frame.top} L ${frame.right} ${frame.top} L ${frame.right} ${frame.bottom} L ${frame.left} ${frame.bottom} Z`;
     
   }
 
