@@ -125,6 +125,21 @@
   opacity: 1;
 }
 
+.machine-frame-container {
+  position: static;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.machine-frame {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+
+
 .machine-pages-frame {
   position: absolute;
   inset: 0;
