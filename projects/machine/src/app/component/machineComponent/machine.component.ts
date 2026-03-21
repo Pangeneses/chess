@@ -50,11 +50,7 @@ export class MachineComponent {
     this.path = `M ${x0} ${y0} L ${x1} ${y0} L ${x1} ${y1} L ${x0} ${y1} Z`;
   }
 
-  machine() {
-    this.doc.location.href = 'https://cobalt.pangeneses.com/machine/';
+  landing() {
+    this.doc.location.href = 'https://cobalt.pangeneses.com/landing/landing';
   }
-
-
-
-
 }
