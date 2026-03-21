@@ -50,51 +50,75 @@ export class MachineComponent {
   }
 
   @ViewChild('machineCard') machineCardRef!: ElementRef;
+  @ViewChild('machinePagesCard') machinePagesCardRef!: ElementRef;
+  @ViewChild('machinePageCard') machinePageCardRef!: ElementRef;
 
   borderThickness = 16;
 
   rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
-  offset = 12;
+  private computePath() {    
+    this.computeFramePath();
+    this.computePagesFramePath();
+    this.computePageFramePath();
+  }
 
-  private computePath() {
+  computeFramePath() {
     const card = this.machineCardRef.nativeElement;
     const cardRect = card.getBoundingClientRect();
 
-    const W = cardRect.width;
-    const H = cardRect.height;
-    const ox = cardRect.left;
-    const oy = cardRect.top;
+    const offset = this.borderThickness/2;
 
-    const offset = this.offset;
-    const rem = this.rem;
+    const oy = cardRect.top - offset;
+    const ox = cardRect.left - offset;
 
     const MachineFrame: coord = {
-      top: this.borderThickness/2,
-      left: this.borderThickness/2,
-      bottom: H - this.borderThickness/2,
-      right: W - this.borderThickness/2,
+      top: offset,
+      left: offset,
+      bottom: oy,
+      right: ox,
     };
+
+    this.pathFrame = `M ${MachineFrame.left} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.bottom} L ${MachineFrame.left} ${MachineFrame.bottom} Z`;
+  }
+
+  computePagesFramePath() {
+    const card = this.machinePagesCardRef.nativeElement;
+    const cardRect = card.getBoundingClientRect();
+
+    const offset = this.borderThickness/2;
+
+    const oy = cardRect.top - offset;
+    const ox = cardRect.left - offset;
 
     const MachinePagesFrame: coord = {
       top: offset,
       left: offset,
-      bottom: oy + H - offset,
-      right: ox + offset + 25 * rem,
+      bottom: oy,
+      right: ox,
     };
+
+    this.pathPagesFrame = `M ${MachinePagesFrame.left} ${MachinePagesFrame.top} L ${MachinePagesFrame.right} ${MachinePagesFrame.top} L ${MachinePagesFrame.right} ${MachinePagesFrame.bottom} L ${MachinePagesFrame.left} ${MachinePagesFrame.bottom} Z`;   
+  }
+
+  computePageFramePath() {
+    const card = this.machinePagesCardRef.nativeElement;
+    const cardRect = card.getBoundingClientRect();
+
+    const offset = this.borderThickness/2;
+
+    const oy = cardRect.top - offset;
+    const ox = cardRect.left - offset;
 
     const MachinePageFrame: coord = {
-      top: MachinePagesFrame.top,
-      left: MachinePagesFrame.right + offset,
-      bottom: MachinePagesFrame.bottom,
-      right: ox + W - offset,
+      top: offset,
+      left: offset,
+      bottom: oy,
+      right: ox,
     };
 
-    this.pathFrame = `M ${MachineFrame.left} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.bottom} L ${MachineFrame.left} ${MachineFrame.bottom} Z`;
-
-    this.pathPagesFrame = `M ${MachinePagesFrame.left} ${MachinePagesFrame.top} L ${MachinePagesFrame.right} ${MachinePagesFrame.top} L ${MachinePagesFrame.right} ${MachinePagesFrame.bottom} L ${MachinePagesFrame.left} ${MachinePagesFrame.bottom} Z`;
-
     this.pathPageFrame = `M ${MachinePageFrame.left} ${MachinePageFrame.top} L ${MachinePageFrame.right} ${MachinePageFrame.top} L ${MachinePageFrame.right} ${MachinePageFrame.bottom} L ${MachinePageFrame.left} ${MachinePageFrame.bottom} Z`;
+    
   }
 
   landing() {
