@@ -68,15 +68,15 @@ export class MachineComponent {
     const rem = this.rem;
 
     const MachineFrame: coord = {
-      top: oy,
-      left: ox,
+      top: offset,
+      left: offset,
       bottom: oy + H,
       right: ox + W,
     };
 
     const MachinePagesFrame: coord = {
-      top: oy + offset,
-      left: ox + offset,
+      top: offset,
+      left: offset,
       bottom: oy + H - offset,
       right: ox + offset + 25 * rem,
     };
