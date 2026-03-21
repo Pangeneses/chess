@@ -59,6 +59,9 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
   }
 
   ngOnChanges(changes: SimpleChanges) {
+    if (changes['canvassWidth'] || changes['canvassHeight']) {
+      if (this.canvasRef) this.onResize();
+    }
     if (this.gl) this.render();
   }
 
