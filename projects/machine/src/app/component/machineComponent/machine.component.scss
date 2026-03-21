@@ -125,7 +125,7 @@
   opacity: 1;
 }
 
-.machine-frame-container {
+.machine-frame-card {
   position: static;
   inset: 0;
   height: 100%;
@@ -139,12 +139,15 @@
   width: 100%;
 }
 
-
-.machine-pages-frame {
+.machine-pages-card {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.machine-pages-frame {
+
 }
 
 .machine-pages {
@@ -154,9 +157,20 @@
   width: 100%;
 }
 
-.machine-page-frame {
+.machine-page-card {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.machine-page-frame {
+
+}
+
+.machine-page {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
 }

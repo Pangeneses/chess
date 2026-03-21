@@ -8,6 +8,13 @@ import { environment } from '@geia/environments/environment';
 
 import { ListViewNode, ListViewLeaf } from '@geia/types/listViewTypes/list.view.types';
 
+type coord = {
+  top: number;
+  left: number;
+  bottom: number;
+  right: number;
+};
+
 @Component({
   selector: 'app-component-machine',
   imports: [CommonModule, GradientPathComponent, ListViewComponent],
@@ -42,33 +49,53 @@ export class MachineComponent {
     });
   }
 
+  rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+
+  Width = window.innerWidth;
+  Height = window.innerHeight;
+
+  offset = 12;
+
+  MachineFrame: coord = ((): coord => {
+    const top = this.rem * 7.5;
+    const left = this.Width * 0.1;
+    const bottom = top + 0.77 * this.Height;
+    const right = left + this.Width * 0.8;
+
+    return { top, left, bottom, right };
+  })();
+
+  MachinePagesFrame: coord = ((): coord => {
+    const top = this.rem * 7.5;
+    const left = this.Width * 0.1;
+    const bottom = top + 0.77 * this.Height;
+    const right = this.Width * 0.8;
+
+    return { top, left, bottom, right };
+  })();
+
+  MachinePageFrame: coord = ((): coord => {
+    const top = this.rem * 7.5;
+    const left = this.Width * 0.1;
+    const bottom = top + 0.77 * this.Height;
+    const right = this.Width * 0.8;
+
+    return { top, left, bottom, right };
+  })();
+
   private computePath() {
-    const W = window.innerWidth;
-    const H = window.innerHeight;
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    this.pathFrame = `M ${this.MachineFrame.left} ${this.MachineFrame.top} L ${this.MachineFrame.right} ${this.MachineFrame.top} L ${this.MachineFrame.right} ${this.MachineFrame.bottom} L ${this.MachineFrame.left} ${this.MachineFrame.bottom} Z`;
 
-    const x0 = W * 0.1;
-    const y0 = rem * 7.5;
-    const x1 = x0 + W * 0.8;
-    const y1 = y0 + 0.77 * H;
-
-    this.pathFrame = `M ${x0} ${y0} L ${x1} ${y0} L ${x1} ${y1} L ${x0} ${y1} Z`;
-
-    const x2 = x0 + W * 0.2;
-    const offset = 12;
-
-    this.pathPagesFrame = `M ${x0 + offset} ${y0 + offset} L ${x2} ${y0 + offset} L ${x2} ${y1 - offset} L ${x0 + offset} ${y1 - offset} Z`;
-
-    this.pathPageFrame = `M ${x2 + offset} ${y0 + offset} L ${x1 - offset} ${y0 + offset} L ${x1 - offset} ${y1 - offset} L ${x2 + offset} ${y1 - offset} Z`;
+    this.pathPagesFrame = `M ${this.MachinePagesFrame.left} ${this.MachinePagesFrame.top} L ${this.MachinePagesFrame.right} ${this.MachinePagesFrame.top} L ${this.MachinePagesFrame.right} ${this.MachinePagesFrame.bottom} L ${this.MachinePagesFrame.left} ${this.MachinePagesFrame.bottom} Z`;
+    
+    this.pathPageFrame = `M ${this.MachinePageFrame.left} ${this.MachinePageFrame.top} L ${this.MachinePageFrame.right} ${this.MachinePageFrame.top} L ${this.MachinePageFrame.right} ${this.MachinePageFrame.bottom} L ${this.MachinePageFrame.left} ${this.MachinePageFrame.bottom} Z`;
   }
 
   landing() {
     this.doc.location.href = 'https://cobalt.pangeneses.com/landing/landing';
   }
 
-  onLeafClick(leaf: ListViewLeaf) {
-
-  }
+  onLeafClick(leaf: ListViewLeaf) {}
 
   machineTree: ListViewNode[] = [
     {
