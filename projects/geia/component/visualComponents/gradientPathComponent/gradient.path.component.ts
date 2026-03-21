@@ -52,7 +52,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     this.initGL();
     this.resizeObserver = new ResizeObserver(() => this.onResize());
     this.resizeObserver.observe(this.canvasRef.nativeElement.parentElement!);
-    this.onResize();
+    requestAnimationFrame(() => this.onResize());
   }
 
   ngOnChanges(changes: SimpleChanges) {
