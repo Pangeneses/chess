@@ -9,6 +9,8 @@ import { SVGService, GradientStop, AbsPathSegment } from '../../../service/svgSe
   styleUrl: './gradient.path.component.scss',
 })
 export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestroy {
+  @Input() canvassHeight: number = 0;
+  @Input() canvassWidth: number = 0;
   @Input() path: string = '';
   @Input() stops: GradientStop[] = [
     { offset: 0.0, color: [0.18, 0.18, 0.18, 1.0] },
@@ -105,9 +107,8 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   private onResize() {
     const canvas = this.canvasRef.nativeElement;
-    const container = canvas.parentElement!;
-    const w = container.offsetWidth;
-    const h = container.offsetHeight;
+    const w = this.canvassWidth;
+    const h = this.canvassHeight;
     console.log(w, h);
     canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;

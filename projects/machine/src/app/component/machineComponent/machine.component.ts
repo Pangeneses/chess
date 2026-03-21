@@ -62,30 +62,48 @@ export class MachineComponent {
     this.computePagesFramePath();
     this.computePageFramePath();
   }
+  
+  frameHeight = 0;
+  frameWidth = 0;
 
   computeFramePath() {
     const card = this.frameRef.nativeElement;
     const w = card.clientWidth;
     const h = card.clientHeight;
     const offset = this.borderThickness / 2;
+ 
+    this.frameHeight = w;
+    this.frameWidth = h;
 
     this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
+  
+  framePagesHeight = 0;
+  framePagesWidth = 0;
 
   computePagesFramePath() {
     const card = this.framePagesRef.nativeElement;
     const w = card.clientWidth;
     const h = card.clientHeight;
     const offset = this.borderThickness / 2;
+ 
+    this.framePagesHeight = w;
+    this.framePagesWidth = h;
 
     this.pathPagesFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
+  
+  framePageHeight = 0;
+  framePageWidth = 0;
 
   computePageFramePath() {
     const card = this.framePageRef.nativeElement;
     const w = card.clientWidth;
     const h = card.clientHeight;
     const offset = this.borderThickness / 2;
+ 
+    this.framePageHeight = w;
+    this.framePageWidth = h;
 
     this.pathPageFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
