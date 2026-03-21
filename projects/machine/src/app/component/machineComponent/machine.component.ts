@@ -12,7 +12,7 @@ import { environment } from '@geia/environments/environment';
   styleUrls: ['./machine.component.scss'],
 })
 export class MachineComponent {
-  SAPPHIRE_REPO = environment.endpoints.landing.public;
+  SAPPHIRE_REPO = environment.endpoints.machine.public;
 
   private doc = inject(DOCUMENT);
 
