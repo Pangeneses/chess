@@ -12,8 +12,8 @@ import { ListViewNode, ListViewStem, ListViewLeaf, isStem } from '../../../types
 export class ListViewComponent {
   @Input() label: string = '';
   @Input() nodes: ListViewNode[] = [];
-  @Input() nodeIco: string = '';
-  @Input() terminateIco: string = '';
+  @Input() collapsedIco: string = '';
+  @Input() expandedIco: string = '';
 
   @Output() leafClick = new EventEmitter<ListViewLeaf>();
 

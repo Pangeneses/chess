@@ -15,6 +15,7 @@
 .list-view-tree {
   display: flex;
   flex-direction: column;
+  padding-left: calc(var(--depth) * 16px);
 }
 
 .list-view-stem {
