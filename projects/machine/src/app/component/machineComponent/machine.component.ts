@@ -51,6 +51,8 @@ export class MachineComponent {
 
   @ViewChild('machineCard') machineCardRef!: ElementRef;
 
+  borderThickness = 16;
+
   rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
   offset = 12;
@@ -68,10 +70,10 @@ export class MachineComponent {
     const rem = this.rem;
 
     const MachineFrame: coord = {
-      top: 0,
-      left: 0,
-      bottom: H,
-      right: W,
+      top: this.borderThickness/2,
+      left: this.borderThickness/2,
+      bottom: H - this.borderThickness/2,
+      right: W - this.borderThickness/2,
     };
 
     const MachinePagesFrame: coord = {
