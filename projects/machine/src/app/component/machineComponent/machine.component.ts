@@ -2,6 +2,7 @@
 import { Component, ChangeDetectorRef, inject, DOCUMENT } from '@angular/core';
 
 import { GradientPathComponent } from '@geia/component/visualComponents/gradientPathComponent/gradient.path.component';
+import { ListViewComponent } from '@geia/component/utilityComponents/listViewComponent/list.view.component';
 
 import { environment } from '@geia/environments/environment';
 
@@ -9,7 +10,7 @@ import { ListViewNode } from '@geia/types/listViewTypes/list.view.types';
 
 @Component({
   selector: 'app-component-machine',
-  imports: [CommonModule, GradientPathComponent],
+  imports: [CommonModule, GradientPathComponent, ListViewComponent],
   templateUrl: './machine.component.html',
   styleUrls: ['./machine.component.scss'],
 })
@@ -66,7 +67,7 @@ export class MachineComponent {
   }
 
   onLeafClick(leaf: string) {
-    
+
   }
 
   machineTree: ListViewNode[] = [
