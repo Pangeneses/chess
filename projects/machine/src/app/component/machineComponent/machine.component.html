@@ -31,9 +31,7 @@
         { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
         { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
       ]"
-    />
-
-    <div class="machine-pages-card">
+    >
       <app-component-gradient-path
         class="machine-pages-frame"
         [path]="pathPagesFrame"
@@ -44,18 +42,17 @@
           { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
           { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
         ]"
-      />
-      <app-component-list-view
-        class="machine-pages"
-        label="Machine Pages"
-        [nodes]="machineTree"
-        [collapsedIco]="'icons/chevron-right.svg'"
-        [expandedIco]="'icons/chevron-down.svg'"
-        (leafClick)="onLeafClick($event)"
-      />
-    </div>
+      >
+        <app-component-list-view
+          class="machine-pages"
+          label="Machine Pages"
+          [nodes]="machineTree"
+          [collapsedIco]="'icons/chevron-right.svg'"
+          [expandedIco]="'icons/chevron-down.svg'"
+          (leafClick)="onLeafClick($event)"
+        />
+      </app-component-gradient-path>
 
-    <div class="machine-page-card">
       <app-component-gradient-path
         class="machine-page-frame"
         [path]="pathPageFrame"
@@ -66,7 +63,8 @@
           { offset: 0.5, color: [0.75, 0.735, 0.73, 1.0] },
           { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
         ]"
-      />
-    </div>
+      >
+      </app-component-gradient-path>
+    </app-component-gradient-path>
   </div>
 </div>

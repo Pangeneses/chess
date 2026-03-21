@@ -133,36 +133,38 @@
   width: 80%;
   display: flex;
   flex-direction: row;
+  padding: 16px;
+}
+
+.machine-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
   gap: 16px;
   padding: 16px;
 }
 
-.machine-frame,
-.machine-pages-frame,
-.machine-page-frame {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-}
-
-.machine-pages-card {
-  position: relative;
+.machine-pages-frame {
   flex: 0 0 25rem;
-  inset: 0;
   height: 100%;
+  display: flex;
+  flex-direction: row;
 }
 
 .machine-pages {
-  position: relative;
-  inset: 0;
+  flex: 1;
   height: 100%;
-  width: 100%;
 }
 
-.machine-page {
-  position: relative;
+.machine-page-frame {
   flex: 1;
   height: 100%;
   min-width: none;
+  display: flex;
+  flex-direction: row;
+}
+
+.machine-page {
+  flex: 1;
+  height: 100%;
 }
