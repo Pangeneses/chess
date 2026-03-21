@@ -1,13 +1,17 @@
 .gradient-path-canvas {
-  position: absolute;
+  position: relative;
   inset: 0;
   height: 100%;
   width: 100%;
   pointer-events: none;
+  display: inherit;
+  flex-direction: inherit;
+  gap: inherit;
+  padding: inherit;
 }
 
 .gradient-path-content {
-  position: absolute;
+  position: relative;
   inset: 0;
   width: 100%;
   height: 100%;
