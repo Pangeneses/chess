@@ -68,8 +68,8 @@ export class MachineComponent {
 
   computeFramePath() {
     const card = this.frameRef.nativeElement;
-    const w = card.clientWidth;
     const h = card.clientHeight;
+    const w = card.clientWidth;
     const offset = this.borderThickness / 2;
  
     this.frameHeight = h;
@@ -83,8 +83,8 @@ export class MachineComponent {
 
   computePagesFramePath() {
     const card = this.framePagesRef.nativeElement;
-    const w = card.clientWidth;
     const h = card.clientHeight;
+    const w = card.clientWidth;
     const offset = this.borderThickness / 2;
  
     this.framePagesHeight = h;
@@ -98,8 +98,8 @@ export class MachineComponent {
 
   computePageFramePath() {
     const card = this.framePageRef.nativeElement;
-    const w = card.clientWidth;
     const h = card.clientHeight;
+    const w = card.clientWidth;
     const offset = this.borderThickness / 2;
  
     this.framePageHeight = h;
