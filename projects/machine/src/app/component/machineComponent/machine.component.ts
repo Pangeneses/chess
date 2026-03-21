@@ -6,7 +6,7 @@ import { ListViewComponent } from '@geia/component/utilityComponents/listViewCom
 
 import { environment } from '@geia/environments/environment';
 
-import { ListViewNode } from '@geia/types/listViewTypes/list.view.types';
+import { ListViewNode, ListViewLeaf } from '@geia/types/listViewTypes/list.view.types';
 
 @Component({
   selector: 'app-component-machine',
@@ -66,7 +66,7 @@ export class MachineComponent {
     this.doc.location.href = 'https://cobalt.pangeneses.com/landing/landing';
   }
 
-  onLeafClick(leaf: string) {
+  onLeafClick(leaf: ListViewLeaf) {
 
   }
 
