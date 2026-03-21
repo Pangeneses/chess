@@ -1,5 +1,4 @@
-import { Component, AfterViewInit, DOCUMENT, Inject, ElementRef } from '@angular/core';
-import {} from '@angular/core';
+import { Component, AfterViewInit, DOCUMENT, inject, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { GradientPathComponent } from '@geia/component/visualComponents/gradientPathComponent/gradient.path.component';
 
 import { environment } from '@geia/environments/environment';
@@ -14,6 +13,8 @@ export class DashboardComponent implements AfterViewInit {
   LANDING_API = environment.endpoints.sapphire.baseV1 + '/landing';
   SAPPHIRE_REPO = environment.endpoints.landing.public;
 
+  private doc = inject(DOCUMENT);
+
   wallpaperUrl = '';
   bannerUrl = '';
   iridiumUrl = '';
@@ -23,7 +24,7 @@ export class DashboardComponent implements AfterViewInit {
 
   constructor(
     private el: ElementRef,
-    @Inject(DOCUMENT) private doc: Document,
+    private cdr: ChangeDetectorRef,
   ) {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/DefaultWallpaper.webp';
     this.bannerUrl = this.SAPPHIRE_REPO + '/CelticBanner.webp';
@@ -34,7 +35,10 @@ export class DashboardComponent implements AfterViewInit {
     this.computePath();
     const observer = new ResizeObserver(() => {
       clearTimeout(this.resizeTimeout);
-      this.resizeTimeout = setTimeout(() => this.computePath(), 100);
+      this.resizeTimeout = setTimeout(() => { 
+        this.computePath();
+        this.cdr.detectChanges();
+      }, 100);
     });
     observer.observe(this.el.nativeElement);
   }
@@ -45,9 +49,9 @@ export class DashboardComponent implements AfterViewInit {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
     const x0 = W * 0.13;
-    const y0 = rem * 10.5;
+    const y0 = rem * 10.75;
     const x1 = x0 + W * 0.74;
-    const y1 = H - rem * 10; // calc(100% - 20rem) == H - 20rem, so y1 = y0 + (H - 20rem)
+    const y1 = H - rem * 10;
 
     this.path = `M ${x0} ${y0} L ${x1} ${y0} L ${x1} ${y1} L ${x0} ${y1} Z`;
   }
