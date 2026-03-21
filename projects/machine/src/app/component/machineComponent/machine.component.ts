@@ -56,39 +56,39 @@ export class MachineComponent {
 
   offset = 12;
 
-  MachineFrame: coord = ((): coord => {
-    const top = this.rem * 7.5;
-    const left = this.Width * 0.1;
-    const bottom = top + 0.77 * this.Height;
-    const right = left + this.Width * 0.8;
-
-    return { top, left, bottom, right };
-  })();
-
-  MachinePagesFrame: coord = ((): coord => {
-    const top = this.MachineFrame.top + this.offset;
-    const left = this.MachineFrame.left + this.offset;
-    const bottom = this.MachineFrame.bottom - this.offset;
-    const right = left + 25 * this.rem;
-
-    return { top, left, bottom, right };
-  })();
-
-  MachinePageFrame: coord = ((): coord => {
-    const top = this.MachinePagesFrame.top;
-    const left = this.MachinePagesFrame.right + this.offset;
-    const bottom = this.MachinePagesFrame.bottom;
-    const right = this.MachineFrame.right - this.offset;
-
-    return { top, left, bottom, right };
-  })();
-
   private computePath() {
-    this.pathFrame = `M ${this.MachineFrame.left} ${this.MachineFrame.top} L ${this.MachineFrame.right} ${this.MachineFrame.top} L ${this.MachineFrame.right} ${this.MachineFrame.bottom} L ${this.MachineFrame.left} ${this.MachineFrame.bottom} Z`;
+    const MachineFrame: coord = ((): coord => {
+      const top = this.rem * 7.5;
+      const left = this.Width * 0.1;
+      const bottom = top + 0.77 * this.Height;
+      const right = left + this.Width * 0.8;
 
-    this.pathPagesFrame = `M ${this.MachinePagesFrame.left} ${this.MachinePagesFrame.top} L ${this.MachinePagesFrame.right} ${this.MachinePagesFrame.top} L ${this.MachinePagesFrame.right} ${this.MachinePagesFrame.bottom} L ${this.MachinePagesFrame.left} ${this.MachinePagesFrame.bottom} Z`;
+      return { top, left, bottom, right };
+    })();
 
-    this.pathPageFrame = `M ${this.MachinePageFrame.left} ${this.MachinePageFrame.top} L ${this.MachinePageFrame.right} ${this.MachinePageFrame.top} L ${this.MachinePageFrame.right} ${this.MachinePageFrame.bottom} L ${this.MachinePageFrame.left} ${this.MachinePageFrame.bottom} Z`;
+    const MachinePagesFrame: coord = ((): coord => {
+      const top = MachineFrame.top + this.offset;
+      const left = MachineFrame.left + this.offset;
+      const bottom = MachineFrame.bottom - this.offset;
+      const right = left + 25 * this.rem;
+
+      return { top, left, bottom, right };
+    })();
+
+    const MachinePageFrame: coord = ((): coord => {
+      const top = MachinePagesFrame.top;
+      const left = MachinePagesFrame.right + this.offset;
+      const bottom = MachinePagesFrame.bottom;
+      const right = MachineFrame.right - this.offset;
+
+      return { top, left, bottom, right };
+    })();
+
+    this.pathFrame = `M ${MachineFrame.left} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.top} L ${MachineFrame.right} ${MachineFrame.bottom} L ${MachineFrame.left} ${MachineFrame.bottom} Z`;
+
+    this.pathPagesFrame = `M ${MachinePagesFrame.left} ${MachinePagesFrame.top} L ${MachinePagesFrame.right} ${MachinePagesFrame.top} L ${MachinePagesFrame.right} ${MachinePagesFrame.bottom} L ${MachinePagesFrame.left} ${MachinePagesFrame.bottom} Z`;
+
+    this.pathPageFrame = `M ${MachinePageFrame.left} ${MachinePageFrame.top} L ${MachinePageFrame.right} ${MachinePageFrame.top} L ${MachinePageFrame.right} ${MachinePageFrame.bottom} L ${MachinePageFrame.left} ${MachinePageFrame.bottom} Z`;
   }
 
   landing() {
