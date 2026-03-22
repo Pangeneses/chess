@@ -53,6 +53,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   ngAfterViewInit() {
     this.initGL();
+    this.measureHiddenScale();
     this.resizeObserver = new ResizeObserver(() => this.onResize());
     this.resizeObserver.observe(this.canvasRef.nativeElement.parentElement!);
     requestAnimationFrame(() => this.onResize());
@@ -108,6 +109,49 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     return s;
   }
 
+  private hiddenScale: number = 1;
+
+  private measureHiddenScale(): void {
+    const gl = this.gl!;
+    const canvas = this.canvasRef.nativeElement;
+
+    const cssWidth = 100;
+    const expectedPixels = Math.round(cssWidth * this.dpr);
+
+    const testVerts = new Float32Array([0, 0.5, 1, 1, 1, 1, cssWidth, 0.5, 1, 1, 1, 1]);
+
+    if (this.program) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(this.program);
+      gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), canvas.width, canvas.height);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, testVerts, gl.STATIC_DRAW);
+
+      const STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT;
+      const aPos = gl.getAttribLocation(this.program, 'a_position');
+      const aCol = gl.getAttribLocation(this.program, 'a_color');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE, 0);
+      gl.enableVertexAttribArray(aCol);
+      gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
+
+      gl.drawArrays(gl.LINES, 0, 2);
+
+      const pixels = new Uint8Array(canvas.width * 4);
+      gl.readPixels(0, Math.floor(canvas.height / 2), canvas.width, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+
+      let count = 0;
+      for (let i = 0; i < canvas.width; i++) {
+        if (pixels[i * 4 + 3] > 0) count++;
+      }
+
+      this.hiddenScale = count > 0 ? count / cssWidth : 1;
+      console.log('hiddenScale', this.hiddenScale, 'expected', expectedPixels, 'measured', count);
+    }
+  }
+
   private onResize() {
     const canvas = this.canvasRef.nativeElement;
     const w = this.canvasWidth;
@@ -117,20 +161,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     canvas.width = Math.round(w * this.dpr);
     canvas.height = Math.round(h * this.dpr);
     this.render();
-  }
-
-  detectHiDPI(): boolean {
-    const div = document.createElement('div');
-    div.style.width = '1px';
-    div.style.height = '1px';
-    div.style.position = 'absolute';
-    div.style.top = '-10000px';
-    document.body.appendChild(div);
-
-    const rect = div.getBoundingClientRect();
-    document.body.removeChild(div);
-
-    return rect.width < 1;
   }
 
   private render() {
