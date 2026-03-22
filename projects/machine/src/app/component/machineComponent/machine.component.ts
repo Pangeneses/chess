@@ -70,12 +70,11 @@ export class MachineComponent {
     const card = this.frameRef.nativeElement;
     const h = card.clientHeight;
     const w = card.clientWidth;
-    const offset = this.borderThickness / 2;
  
     this.frameHeight = h;
     this.frameWidth = w;
 
-    this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
+    this.pathFrame = `M ${0} ${0} L ${w} ${0} L ${w} ${h} L ${0} ${h} Z`;
   }
   
   framePagesHeight = 0;
@@ -85,12 +84,11 @@ export class MachineComponent {
     const card = this.framePagesRef.nativeElement;
     const h = card.clientHeight;
     const w = card.clientWidth;
-    const offset = this.borderThickness / 2;
  
     this.framePagesHeight = h;
     this.framePagesWidth = w;
 
-    this.pathPagesFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
+    this.pathPagesFrame = `M ${0} ${0} L ${w} ${0} L ${w} ${h} L ${0} ${h} Z`;
   }
   
   framePageHeight = 0;
@@ -100,12 +98,11 @@ export class MachineComponent {
     const card = this.framePageRef.nativeElement;
     const h = card.clientHeight;
     const w = card.clientWidth;
-    const offset = this.borderThickness / 2;
  
     this.framePageHeight = h;
     this.framePageWidth = w;
 
-    this.pathPageFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
+    this.pathPageFrame = `M ${0} ${0} L ${w} ${0} L ${w} ${h} L ${0} ${h} Z`;
   }
 
   landing() {
