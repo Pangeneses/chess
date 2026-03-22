@@ -93,8 +93,8 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
     void main() {
       // side: -1 outer, +1 inner → map to 0..1 for gradient
-      float side = v_kind > 0.5 ? -v_side : v_side;
-      float t = (side + 1.0) / 2.0;
+      // float side = v_kind > 0.5 ? -v_side : v_side;
+      float t = (v_side + 1.0) / 2.0;
       gl_FragColor = sampleGrad(t);
     }
   `;
@@ -131,6 +131,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     this.fillProgram = this.buildProgram(gl, this.FILL_VERT, this.FILL_FRAG);
     this.pathProgram = this.buildProgram(gl, this.PATH_VERT, this.PATH_FRAG);
     this.vbo = gl.createBuffer();
+    gl.disable(gl.CULL_FACE);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   }
