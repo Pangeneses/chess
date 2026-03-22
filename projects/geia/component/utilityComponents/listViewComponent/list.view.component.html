@@ -1,6 +1,6 @@
 <div class="list-view-container">
   <div class="list-view-header">{{ label }}</div>
-  <ng-container *ngTemplateOutlet="nodeList; context: { nodes: nodes, depth: 1 }"></ng-container>
+  <ng-container *ngTemplateOutlet="nodeList; context: { nodes: nodes, depth: 0 }"></ng-container>
 
   <ng-template #nodeList let-nodes="nodes" let-depth="depth">
     <div class="list-view-tree" [style.padding-left.rem]="depth">
@@ -15,6 +15,7 @@
           }
         } @else {
           <div class="list-view-stem" (click)="toggle(node.id, node.children)">
+            <img class="list-view-ico" alt="Node" />
             <span class="list-view-label">{{ node.label }}</span>
           </div>
         }
