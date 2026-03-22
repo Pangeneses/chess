@@ -6,7 +6,7 @@
 }
 
 :host {
-  --border: 16px;
+  --border-offset-offset: 8px;
 }
 
 *,
@@ -135,7 +135,7 @@
   width: 80%;
   display: flex;
   flex-direction: row;
-  padding: var(--border);
+  padding: var(--border-offset);
 }
 
 .machine-frame {
@@ -148,7 +148,7 @@
 .machine-pages-card {
   position: relative;
   flex: 0 0 25rem;
-  padding: var(--border);
+  padding: var(--border-offset);
 }
 
 .machine-frame-pages,
@@ -163,7 +163,7 @@
   position: relative;
   flex: 1;
   height: 100%;
-  padding: var(--border);
+  padding: var(--border-offset);
 }
 
 .machine-frame-page,
