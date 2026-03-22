@@ -878,61 +878,106 @@ export class SVGService {
     return verts;
   }
 
-  tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
-    const verts: number[] = [];
-    const half = segA.options.thickness / 2;
-    const t = segA.endT;
+tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
+  const verts: number[] = [];
+  const half = segA.options.thickness / 2;
+  const t = segA.endT;
 
-    const ptsA = this.segmentPoints(segA);
-    const ptsB = this.segmentPoints(segB);
+  const ptsA = this.segmentPoints(segA);
+  const ptsB = this.segmentPoints(segB);
 
-    const nA = ptsA.length;
-    const nB = ptsB.length;
+  const nA = ptsA.length;
+  const nB = ptsB.length;
 
-    // --- MATCH SEGMENT SETBACK LOGIC ---
-    const tEndA = this.tangentOf(ptsA[nA - 2], ptsA[nA - 1]);
-    const tStartB = this.tangentOf(ptsB[0], ptsB[1]);
+  // --- MATCH SEGMENT SETBACK LOGIC ---
+  const tEndA = this.tangentOf(ptsA[nA - 2], ptsA[nA - 1]);
+  const tStartB = this.tangentOf(ptsB[0], ptsB[1]);
 
-    const endSetbackA = !segA.options.end.cap ? half * Math.tan(Math.abs((segA.options.end as MiterOptions).angle) / 2) : 0;
+  const endSetbackA = !segA.options.end.cap
+    ? half * Math.tan(Math.abs((segA.options.end as MiterOptions).angle) / 2)
+    : 0;
 
-    const startSetbackB = !segB.options.start.cap ? half * Math.tan(Math.abs((segB.options.start as MiterOptions).angle) / 2) : 0;
+  const startSetbackB = !segB.options.start.cap
+    ? half * Math.tan(Math.abs((segB.options.start as MiterOptions).angle) / 2)
+    : 0;
 
-    const A_end: [number, number] = [ptsA[nA - 1][0] - tEndA[0] * endSetbackA, ptsA[nA - 1][1] - tEndA[1] * endSetbackA];
+  const A_end: [number, number] = [
+    ptsA[nA - 1][0] - tEndA[0] * endSetbackA,
+    ptsA[nA - 1][1] - tEndA[1] * endSetbackA,
+  ];
 
-    const B_start: [number, number] = [ptsB[0][0] + tStartB[0] * startSetbackB, ptsB[0][1] + tStartB[1] * startSetbackB];
+  const B_start: [number, number] = [
+    ptsB[0][0] + tStartB[0] * startSetbackB,
+    ptsB[0][1] + tStartB[1] * startSetbackB,
+  ];
 
-    // --- PERPS AT THOSE REAL ENDPOINTS ---
-    const perpA = this.perp(ptsA[nA - 2], ptsA[nA - 1]);
-    const perpB = this.perp(ptsB[0], ptsB[1]);
+  // --- AVERAGED PERPS (same idea as tessellateSegment) ---
+  const perpA = (() => {
+    const p1 = this.perp(ptsA[nA - 2], ptsA[nA - 1]);
+    const p2 = this.perp(ptsA[nA - 3], ptsA[nA - 2]);
+    const mx = p1[0] + p2[0];
+    const my = p1[1] + p2[1];
+    const len = Math.hypot(mx, my) || 1;
+    return [mx / len, my / len] as [number, number];
+  })();
 
-    const outerA: [number, number] = [A_end[0] + perpA[0] * half, A_end[1] + perpA[1] * half];
-    const innerA: [number, number] = [A_end[0] - perpA[0] * half, A_end[1] - perpA[1] * half];
+  const perpB = (() => {
+    const p1 = this.perp(ptsB[0], ptsB[1]);
+    const p2 = this.perp(ptsB[1], ptsB[2] ?? ptsB[1]);
+    const mx = p1[0] + p2[0];
+    const my = p1[1] + p2[1];
+    const len = Math.hypot(mx, my) || 1;
+    return [mx / len, my / len] as [number, number];
+  })();
 
-    const outerB: [number, number] = [B_start[0] + perpB[0] * half, B_start[1] + perpB[1] * half];
-    const innerB: [number, number] = [B_start[0] - perpB[0] * half, B_start[1] - perpB[1] * half];
+  const outerA: [number, number] = [
+    A_end[0] + perpA[0] * half,
+    A_end[1] + perpA[1] * half,
+  ];
+  const innerA: [number, number] = [
+    A_end[0] - perpA[0] * half,
+    A_end[1] - perpA[1] * half,
+  ];
 
-    // --- OFFSET-EDGE TANGENTS FOR TRUE MITER ---
-    const A_prev_outer: [number, number] = [ptsA[nA - 2][0] + perpA[0] * half, ptsA[nA - 2][1] + perpA[1] * half];
-    const B_next_outer: [number, number] = [ptsB[1][0] + perpB[0] * half, ptsB[1][1] + perpB[1] * half];
+  const outerB: [number, number] = [
+    B_start[0] + perpB[0] * half,
+    B_start[1] + perpB[1] * half,
+  ];
+  const innerB: [number, number] = [
+    B_start[0] - perpB[0] * half,
+    B_start[1] - perpB[1] * half,
+  ];
 
-    const tA = this.tangentOf(A_prev_outer, outerA);
-    const tB = this.tangentOf(outerB, B_next_outer);
+  // offset-edge tangents
+  const A_prev_outer: [number, number] = [
+    ptsA[nA - 2][0] + perpA[0] * half,
+    ptsA[nA - 2][1] + perpA[1] * half,
+  ];
+  const B_next_outer: [number, number] = [
+    ptsB[1][0] + perpB[0] * half,
+    ptsB[1][1] + perpB[1] * half,
+  ];
 
-    const outerMiter = this.lineIntersect(outerA, tA, outerB, tB) ?? outerA;
+  const tA = this.tangentOf(A_prev_outer, outerA);
+  const tB = this.tangentOf(outerB, B_next_outer);
 
-    const innerMiter = this.lineIntersect(innerA, tA, innerB, tB) ?? innerA;
+  const outerMiter = this.lineIntersect(outerA, tA, outerB, tB) ?? outerA;
+  const innerMiter = this.lineIntersect(innerA, tA, innerB, tB) ?? innerA;
 
-    // --- EMIT JOIN TRIS ---
-    verts.push(outerMiter[0], outerMiter[1], t, -1, 1);
-    verts.push(innerMiter[0], innerMiter[1], t, 1, 1);
-    verts.push(outerB[0], outerB[1], t, -1, 1);
+  const kind = 1.0;
 
-    verts.push(innerMiter[0], innerMiter[1], t, 1, 1);
-    verts.push(innerB[0], innerB[1], t, 1, 1);
-    verts.push(outerB[0], outerB[1], t, -1, 1);
+  // two tris, consistent winding
+  verts.push(outerMiter[0], outerMiter[1], t, -1, kind);
+  verts.push(innerMiter[0], innerMiter[1], t,  1, kind);
+  verts.push(outerB[0],     outerB[1],     t, -1, kind);
 
-    return verts;
-  }
+  verts.push(innerMiter[0], innerMiter[1], t,  1, kind);
+  verts.push(innerB[0],     innerB[1],     t,  1, kind);
+  verts.push(outerB[0],     outerB[1],     t, -1, kind);
+
+  return verts;
+}
+
 
   private tangentOf(a: [number, number], b: [number, number]): [number, number] {
     const dx = b[0] - a[0];
