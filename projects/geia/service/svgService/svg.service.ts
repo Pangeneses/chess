@@ -881,34 +881,64 @@ export class SVGService {
     const half = segA.options.thickness / 2;
     const t = segA.endT;
 
-    const [jx, jy] = segA.type === 'L' || segA.type === 'Z' ? [segA.x1, segA.y1] : this.segmentPoints(segA).at(-1)!;
+    const ptsA = this.segmentPoints(segA);
+    const ptsB = this.segmentPoints(segB);
 
-    const tangentA = this.segEndTangent(segA);
-    const tangentB = this.segStartTangent(segB);
+    const [jx, jy] = ptsA[ptsA.length - 1];
 
-    const perpA = this.perp([0, 0], tangentA);
-    const perpB = this.perp([0, 0], tangentB);
+    const perpA = this.perp(ptsA[ptsA.length - 2], ptsA[ptsA.length - 1]);
+    const perpB = this.perp(ptsB[0], ptsB[1]);
 
-    const endPerp = !segA.options.end.cap ? this.rotateMiter(perpA, segA.options.end.angle) : perpA;
-    const startPerp = !segB.options.start.cap ? this.rotateMiter(perpB, segB.options.start.angle) : perpB;
+    // tangent directions
+    const tA = this.tangentOf(ptsA[ptsA.length - 2], ptsA[ptsA.length - 1]);
+    const tB = this.tangentOf(ptsB[0], ptsB[1]);
 
-    console.log('perpA', perpA, 'perpB', perpB);
-console.log('endPerp', endPerp, 'startPerp', startPerp);
+    // outer and inner edge endpoints at join for each segment
+    const outerA: [number, number] = [jx + perpA[0] * half, jy + perpA[1] * half];
+    const innerA: [number, number] = [jx - perpA[0] * half, jy - perpA[1] * half];
+    const outerB: [number, number] = [jx + perpB[0] * half, jy + perpB[1] * half];
+    const innerB: [number, number] = [jx - perpB[0] * half, jy - perpB[1] * half];
 
-    const outerA: [number, number] = [jx + endPerp[0] * half, jy + endPerp[1] * half];
-    const innerA: [number, number] = [jx - endPerp[0] * half, jy - endPerp[1] * half];
-    const outerB: [number, number] = [jx + startPerp[0] * half, jy + startPerp[1] * half];
-    const innerB: [number, number] = [jx - startPerp[0] * half, jy - startPerp[1] * half];
+    // intersect outer edges
+    const outerMiter = this.lineIntersect(outerA, tA, outerB, tB) ?? outerA;
+    // intersect inner edges
+    const innerMiter = this.lineIntersect(innerA, tA, innerB, tB) ?? innerA;
 
+    // join quad: outerA, innerA, outerMiter, innerMiter
+    verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
+    verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
     verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
+
+    verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
     verts.push(innerA[0], innerA[1], t, 1.0, 1.0);
+    verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
+
+    verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
+    verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
     verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
 
-    verts.push(innerA[0], innerA[1], t, 1.0, 1.0);
+    verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
     verts.push(innerB[0], innerB[1], t, 1.0, 1.0);
     verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
 
     return verts;
+  }
+
+  private tangentOf(a: [number, number], b: [number, number]): [number, number] {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy) || 1;
+    return [dx / len, dy / len];
+  }
+
+  private lineIntersect(p1: [number, number], d1: [number, number], p2: [number, number], d2: [number, number]): [number, number] | null {
+    // p1 + t*d1 = p2 + s*d2
+    const dx = p2[0] - p1[0];
+    const dy = p2[1] - p1[1];
+    const cross = d1[0] * d2[1] - d1[1] * d2[0];
+    if (Math.abs(cross) < 1e-10) return null; // parallel
+    const t = (dx * d2[1] - dy * d2[0]) / cross;
+    return [p1[0] + t * d1[0], p1[1] + t * d1[1]];
   }
 
   tessellateSegment(seg: AbsPathSegment): number[] {
@@ -973,7 +1003,7 @@ console.log('endPerp', endPerp, 'startPerp', startPerp);
       const [bnx, bny] = perps[i + 1];
       const at = tOf(i);
       const bt = tOf(i + 1);
-      
+
       // x y t side kind
       verts.push(ax + anx * half, ay + any * half, at, 1.0, 0.0);
       verts.push(ax - anx * half, ay - any * half, at, -1.0, 0.0);
