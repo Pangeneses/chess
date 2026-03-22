@@ -1,6 +1,6 @@
 <div class="list-view-container" [style.height.rem]="numVisible * 1.5">
   <div class="list-view-header">{{ label }}</div>
-  <ng-container *ngTemplateOutlet="nodeList; context: { nodes: nodes, depth: 0 }"></ng-container>
+  <ng-container *ngTemplateOutlet="nodeList; context: { nodes: nodes, depth: 2 }"></ng-container>
 
   <ng-template #nodeList let-nodes="nodes" let-depth="depth">
     <div class="list-view-tree" [style.padding-left.rem]="depth">
