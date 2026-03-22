@@ -235,8 +235,8 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.vertexAttribPointer(aBorderSide, 1, gl.FLOAT, false, BORDER_STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
     gl.drawArrays(gl.TRIANGLES, 0, borderFloats.length / 3);
 
-    this.renderDebugPoints(segments);
-    this.renderDebugTris(segments);
+    //this.renderDebugPoints(segments);
+    //this.renderDebugTris(segments);
   }
 
   private renderDebugPoints(segments: AbsPathSegment[]): void {
