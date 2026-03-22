@@ -108,50 +108,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     return s;
   }
 
-  private hiddenScale: number = 1;
-
-  private measureHiddenScale(): void {
-    const gl = this.gl!;
-    const canvas = this.canvasRef.nativeElement;
-
-    const cssWidth = 100;
-    const expectedPixels = Math.round(cssWidth * this.dpr);
-
-    const cy = canvas.height / 2;
-    const testVerts = new Float32Array([0, cy, 1, 1, 1, 1, cssWidth, cy, 1, 1, 1, 1]);
-
-    if (this.program) {
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.useProgram(this.program);
-      gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), canvas.width, canvas.height);
-      gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
-      gl.bufferData(gl.ARRAY_BUFFER, testVerts, gl.STATIC_DRAW);
-
-      const STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT;
-      const aPos = gl.getAttribLocation(this.program, 'a_position');
-      const aCol = gl.getAttribLocation(this.program, 'a_color');
-      gl.enableVertexAttribArray(aPos);
-      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE, 0);
-      gl.enableVertexAttribArray(aCol);
-      gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
-
-      gl.drawArrays(gl.LINES, 0, 2);
-
-      const pixels = new Uint8Array(canvas.width * 4);
-      gl.readPixels(0, Math.floor(canvas.height / 2), canvas.width, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
-
-      let count = 0;
-      for (let i = 0; i < canvas.width; i++) {
-        if (pixels[i * 4 + 3] > 0) count++;
-      }
-
-      this.hiddenScale = count > 0 ? count / cssWidth : 1;
-      console.log('hiddenScale', this.hiddenScale, 'expected', expectedPixels, 'measured', count);
-    }
-  }
-
   private detectCompositorScale(): number {
     const div = document.createElement('div');
     div.style.width = '100px';
@@ -174,7 +130,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     canvas.style.height = `${h}px`;
     canvas.width = Math.round(w * this.dpr);
     canvas.height = Math.round(h * this.dpr);
-    this.measureHiddenScale();
     this.render();
   }
 
@@ -192,9 +147,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const segments = this.svg.toSegments(this.path);
     if (segments.length === 0) return;
 
-    console.log(this.detectCompositorScale());
-    const thickness = this.thickness * this.hiddenScale;
-    console.log(thickness);
+    const thickness = this.thickness * this.dpr;
     for (const seg of segments) {
       seg.options.thickness = thickness;
     }
@@ -205,6 +158,8 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     for (const [x, y] of fillPts) {
       floats.push(x, y, ...this.fill);
     }
+
+    this.renderDebugPoints(segments);
 
     for (const seg of segments) {
       const verts = this.svg.tessellateSegment(seg, this.stops);
@@ -232,5 +187,63 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
 
     gl.drawArrays(gl.TRIANGLES, 0, floats.length / 6);
+  }
+
+  private renderDebugPoints(segments: AbsPathSegment[]): void {
+    const gl = this.gl!;
+    const W = this.canvasRef.nativeElement.width;
+    const H = this.canvasRef.nativeElement.height;
+
+    const floats: number[] = [];
+    const half = segments[0]?.options.thickness / 2;
+
+    for (const seg of segments) {
+      const pts = this.svg.segmentPoints(seg);
+      const n = pts.length;
+
+      for (let i = 0; i < n; i++) {
+        const [x, y] = pts[i];
+
+        floats.push(x, y, 1, 1, 1, 1);
+
+        let nx: number, ny: number;
+        if (i === 0) {
+          [nx, ny] = this.svg.perp(pts[0], pts[1]);
+        } else if (i === n - 1) {
+          [nx, ny] = this.svg.perp(pts[i - 1], pts[i]);
+        } else {
+          const p1 = this.svg.perp(pts[i - 1], pts[i]);
+          const p2 = this.svg.perp(pts[i], pts[i + 1]);
+          const mx = p1[0] + p2[0];
+          const my = p1[1] + p2[1];
+          const len = Math.hypot(mx, my) || 1;
+          nx = mx / len;
+          ny = my / len;
+        }
+
+        // outer — red
+        floats.push(x + nx * half, y + ny * half, 1, 0, 0, 1);
+        // inner — blue
+        floats.push(x - nx * half, y - ny * half, 0, 0, 1, 1);
+      }
+    }
+
+    if (this.program) {
+      gl.useProgram(this.program);
+      gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), W, H);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(floats), gl.DYNAMIC_DRAW);
+
+      const STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT;
+      const aPos = gl.getAttribLocation(this.program, 'a_position');
+      const aCol = gl.getAttribLocation(this.program, 'a_color');
+
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE, 0);
+      gl.enableVertexAttribArray(aCol);
+      gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
+
+      gl.drawArrays(gl.POINTS, 0, floats.length / 6);
+    }
   }
 }

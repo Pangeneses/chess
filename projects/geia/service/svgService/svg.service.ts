@@ -101,7 +101,7 @@ export interface GradientStop {
 export class SVGService {
   constructor() {}
 
-  private toPoints(d: string): Array<[number, number]> {
+  public toPoints(d: string): Array<[number, number]> {
     const points: Array<[number, number]> = [];
     let cx = 0,
       cy = 0;
@@ -368,7 +368,7 @@ export class SVGService {
     return points;
   }
 
-  private sampleCubic(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, out: Array<[number, number]>, steps = 16) {
+  public sampleCubic(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, out: Array<[number, number]>, steps = 16) {
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       const mt = 1 - t;
@@ -378,7 +378,7 @@ export class SVGService {
     }
   }
 
-  private sampleQuadratic(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, out: Array<[number, number]>, steps = 16) {
+  public sampleQuadratic(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, out: Array<[number, number]>, steps = 16) {
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       const mt = 1 - t;
@@ -388,7 +388,19 @@ export class SVGService {
     }
   }
 
-  private sampleArc(x0: number, y0: number, rx: number, ry: number, xRot: number, largeArc: number, sweep: number, x1: number, y1: number, out: Array<[number, number]>, steps = 16) {
+  public sampleArc(
+    x0: number,
+    y0: number,
+    rx: number,
+    ry: number,
+    xRot: number,
+    largeArc: number,
+    sweep: number,
+    x1: number,
+    y1: number,
+    out: Array<[number, number]>,
+    steps = 16,
+  ) {
     const phi = (xRot * Math.PI) / 180;
     const cosPhi = Math.cos(phi),
       sinPhi = Math.sin(phi);
@@ -760,14 +772,14 @@ export class SVGService {
     return segments;
   }
 
-  private segmentArcLength(seg: AbsPathSegment): number {
+  public segmentArcLength(seg: AbsPathSegment): number {
     const pts = this.segmentPoints(seg);
     let len = 0;
     for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
     return len;
   }
 
-  private segStartTangent(seg: AbsPathSegment): [number, number] {
+  public segStartTangent(seg: AbsPathSegment): [number, number] {
     switch (seg.type) {
       case 'L':
       case 'Z':
@@ -783,7 +795,7 @@ export class SVGService {
     }
   }
 
-  private segEndTangent(seg: AbsPathSegment): [number, number] {
+  public segEndTangent(seg: AbsPathSegment): [number, number] {
     switch (seg.type) {
       case 'L':
       case 'Z':
@@ -800,14 +812,14 @@ export class SVGService {
     }
   }
 
-  private miterAngle(a: [number, number], b: [number, number]): number {
+  public miterAngle(a: [number, number], b: [number, number]): number {
     let diff = Math.atan2(b[1], b[0]) - Math.atan2(a[1], a[0]);
     while (diff > Math.PI) diff -= 2 * Math.PI;
     while (diff < -Math.PI) diff += 2 * Math.PI;
     return diff;
   }
 
-  private segmentPoints(seg: AbsPathSegment): Array<[number, number]> {
+  public segmentPoints(seg: AbsPathSegment): Array<[number, number]> {
     const pts: Array<[number, number]> = [];
     switch (seg.type) {
       case 'L':
@@ -893,22 +905,18 @@ export class SVGService {
       const [anx, any] = perps[i];
       const [bnx, bny] = perps[i + 1];
 
-      // edge a, center a, edge b
       verts.push(ax + anx * half, ay + any * half, ...c0);
       verts.push(ax, ay, ...c1);
       verts.push(bx + bnx * half, by + bny * half, ...c0);
 
-      // center a, edge b, center b
       verts.push(ax, ay, ...c1);
       verts.push(bx + bnx * half, by + bny * half, ...c0);
       verts.push(bx, by, ...c1);
 
-      // center a, inner a, center b
       verts.push(ax, ay, ...c1);
       verts.push(ax - anx * half, ay - any * half, ...c2);
       verts.push(bx, by, ...c1);
 
-      // inner a, center b, inner b
       verts.push(ax - anx * half, ay - any * half, ...c2);
       verts.push(bx, by, ...c1);
       verts.push(bx - bnx * half, by - bny * half, ...c2);
@@ -917,13 +925,13 @@ export class SVGService {
     return verts;
   }
 
-  private rotateMiter(n: [number, number], angle: number): [number, number] {
+  public rotateMiter(n: [number, number], angle: number): [number, number] {
     const cos = Math.cos(angle / 2);
     const sin = Math.sin(angle / 2);
     return [n[0] * cos - n[1] * sin, n[0] * sin + n[1] * cos];
   }
 
-  private perp(a: [number, number], b: [number, number]): [number, number] {
+  public perp(a: [number, number], b: [number, number]): [number, number] {
     const dx = b[0] - a[0];
     const dy = b[1] - a[1];
     const len = Math.hypot(dx, dy) || 1;
@@ -940,9 +948,15 @@ export class SVGService {
       const b = stops[i + 1];
       if (t >= a.offset && t <= b.offset) {
         const f = (t - a.offset) / (b.offset - a.offset);
-        return [a.color[0] + (b.color[0] - a.color[0]) * f, a.color[1] + (b.color[1] - a.color[1]) * f, a.color[2] + (b.color[2] - a.color[2]) * f, a.color[3] + (b.color[3] - a.color[3]) * f];
+        return [
+          a.color[0] + (b.color[0] - a.color[0]) * f,
+          a.color[1] + (b.color[1] - a.color[1]) * f,
+          a.color[2] + (b.color[2] - a.color[2]) * f,
+          a.color[3] + (b.color[3] - a.color[3]) * f,
+        ];
       }
     }
     return [...stops[stops.length - 1].color];
   }
+
 }
