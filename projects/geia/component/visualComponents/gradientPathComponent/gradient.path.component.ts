@@ -341,4 +341,9 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
     gl.drawArrays(gl.LINES, 0, floats.length / 6);
   }
+
+  private pushLine(floats: number[], a: [number, number], b: [number, number], color: [number, number, number, number]): void {
+    floats.push(a[0], a[1], ...color);
+    floats.push(b[0], b[1], ...color);
+  }
 }
