@@ -187,6 +187,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.drawArrays(gl.TRIANGLES, 0, floats.length / 6);
 
     this.renderDebugPoints(segments);
+    this.renderDebugTris(segments);
   }
 
   private renderDebugPoints(segments: AbsPathSegment[]): void {
@@ -230,7 +231,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
       }
     }
 
-
     if (this.program) {
       gl.useProgram(this.program);
       gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), this.canvasWidth, this.canvasHeight);
@@ -248,5 +248,79 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
       gl.drawArrays(gl.POINTS, 0, floats.length / 6);
     }
+  }
+
+  private renderDebugTris(segments: AbsPathSegment[]): void {
+    const gl = this.gl!;
+    const W = this.canvasRef.nativeElement.width;
+    const H = this.canvasRef.nativeElement.height;
+
+    const floats: number[] = [];
+    const half = segments[0]?.options.thickness / 2;
+
+    for (const seg of segments) {
+      const pts = this.svg.segmentPoints(seg);
+      const n = pts.length;
+
+      for (let i = 0; i < n - 1; i++) {
+        const [ax, ay] = pts[i];
+        const [bx, by] = pts[i + 1];
+
+        const pa = this.svg.perp(pts[i], pts[i + 1]);
+        const pb = this.svg.perp(pts[i], pts[i + 1]);
+
+        const o_a: [number, number] = [ax + pa[0] * half, ay + pa[1] * half];
+        const c_a: [number, number] = [ax, ay];
+        const i_a: [number, number] = [ax - pa[0] * half, ay - pa[1] * half];
+
+        const o_b: [number, number] = [bx + pb[0] * half, by + pb[1] * half];
+        const c_b: [number, number] = [bx, by];
+        const i_b: [number, number] = [bx - pb[0] * half, by - pb[1] * half];
+
+        const yellow: [number, number, number, number] = [1, 1, 0, 1];
+
+        // tri 1: outer_a, center_a, outer_b
+        this.pushLine(floats, o_a, c_a, yellow);
+        this.pushLine(floats, c_a, o_b, yellow);
+        this.pushLine(floats, o_b, o_a, yellow);
+
+        // tri 2: center_a, outer_b, center_b
+        this.pushLine(floats, c_a, o_b, yellow);
+        this.pushLine(floats, o_b, c_b, yellow);
+        this.pushLine(floats, c_b, c_a, yellow);
+
+        // tri 3: center_a, inner_a, center_b
+        this.pushLine(floats, c_a, i_a, yellow);
+        this.pushLine(floats, i_a, c_b, yellow);
+        this.pushLine(floats, c_b, c_a, yellow);
+
+        // tri 4: inner_a, center_b, inner_b
+        this.pushLine(floats, i_a, c_b, yellow);
+        this.pushLine(floats, c_b, i_b, yellow);
+        this.pushLine(floats, i_b, i_a, yellow);
+      }
+    }
+
+    if (this.program) {
+      gl.useProgram(this.program);
+      gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), this.canvasWidth, this.canvasHeight);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(floats), gl.DYNAMIC_DRAW);
+
+      const STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT;
+      const aPos = gl.getAttribLocation(this.program, 'a_position');
+      const aCol = gl.getAttribLocation(this.program, 'a_color');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE, 0);
+      gl.enableVertexAttribArray(aCol);
+      gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
+
+      gl.drawArrays(gl.LINES, 0, floats.length / 6);
+    }
+  }
+
+  private pushLine(floats: number[], a: [number, number], b: [number, number], color: [number, number, number, number]): void {
+    floats.push(a[0], a[1], ...color);
+    floats.push(b[0], b[1], ...color);
   }
 }
