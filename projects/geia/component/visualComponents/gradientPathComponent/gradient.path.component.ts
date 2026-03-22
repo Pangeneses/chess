@@ -53,7 +53,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   ngAfterViewInit() {
     this.initGL();
-    this.measureHiddenScale();
     this.resizeObserver = new ResizeObserver(() => this.onResize());
     this.resizeObserver.observe(this.canvasRef.nativeElement.parentElement!);
     requestAnimationFrame(() => this.onResize());
@@ -160,6 +159,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     canvas.style.height = `${h}px`;
     canvas.width = Math.round(w * this.dpr);
     canvas.height = Math.round(h * this.dpr);
+    this.measureHiddenScale();
     this.render();
   }
 
