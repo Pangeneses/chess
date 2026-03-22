@@ -115,26 +115,121 @@ export class MachineComponent {
   onLeafClick(leaf: ListViewLeaf) {}
 
   machineTree: ListViewNode[] = [
-    {
-      id: 'cat-001',
-      label: 'Category001',
-      children: [
-        { id: 'page-001', label: 'Page001' },
-        { id: 'page-002', label: 'Page002' },
-      ],
-    },
-    {
-      id: 'cat-002',
-      label: 'Category002',
-      children: [
-        {
-          id: 'cat-003',
-          label: 'Category003',
-          children: [{ id: 'page-003', label: 'Page003' }],
-        },
-      ],
-    },
-  ];
+  {
+    id: "ProfilePage",
+    label: "Profile",
+    children: []
+  },
+  {
+    id: "AccountPage",
+    label: "Account",
+    children: [
+      { id: "Level1AccountPage", label: "Level 1 Account" },
+      { id: "Level2AccountPage", label: "Level 2 Account" },
+      { id: "Level3AccountPage", label: "Level 3 Account" },
+      { id: "Level4AccountPage", label: "Level 4 Account" }
+    ]
+  },
+  {
+    id: "URIPage",
+    label: "URI",
+    children: [
+      { id: "ArchiveURIPage", label: "Archive" },
+      { id: "DatabaseURIPage", label: "Database" },
+      { id: "DirectoryURIPage", label: "Directory" },
+      { id: "NetworkURIPage", label: "Network URI" }
+    ]
+  },
+  {
+    id: "RUNTIMEPage",
+    label: "RUNTIME",
+    children: [
+      { id: "EnterprisePage", label: "Enterprise" },
+      { id: "WindowPage", label: "Window" },
+      { id: "SoftDrivePage", label: "Drive" },
+      { id: "SoftPartitionPage", label: "Image" },
+      { id: "PromptPage", label: "Prompt" },
+      { id: "DebugPage", label: "Debug" },
+      { id: "MetricPage", label: "Metric" }
+    ]
+  },
+  {
+    id: "DataBindingPage",
+    label: "Data Binding",
+    children: [
+      { id: "BinaryBindingPage", label: "Binary" },
+      { id: "JSONBindingPage", label: "JSON" },
+      { id: "XMLBindingPage", label: "XM" },
+      { id: "XAMLBindingPage", label: "XAM" },
+      { id: "QIFBindingPage", label: "QIF" },
+      { id: "PostgresBindingPage", label: "Postgres" }
+    ]
+  },
+  {
+    id: "IOPage",
+    label: "IO",
+    children: [
+      { id: "AcceleratorPage", label: "Accelerator" },
+      { id: "DevicePage", label: "Device" },
+      { id: "StoragePage", label: "Storage" },
+      { id: "MemoryPage", label: "Memory" },
+      { id: "ProcessorPage", label: "Processor" }
+    ]
+  },
+  {
+    id: "LibraryPage",
+    label: "Library",
+    children: [
+      { id: "CObjectPage", label: "CObject" },
+      { id: "LanePage", label: "Lane" },
+      { id: "IteratorPage", label: "Iterator" },
+      { id: "OperatorPage", label: "Operator" },
+      { id: "ValuePage", label: "Value" },
+      { id: "ReturnPage", label: "Return" }
+    ]
+  },
+  {
+    id: "UXPage",
+    label: "UX",
+    children: [
+      { id: "XamlResourcePage", label: "Xaml Resource" },
+      { id: "XamlControlPage", label: "Xaml Control" },
+      { id: "XamlPgPage", label: "Xaml Page" },
+      { id: "XamlToolBarPage", label: "Xaml Tool Bar" },
+      { id: "XamlWidgetPage", label: "Xaml Widget" },
+      { id: "XamlContextMenuPage", label: "Xaml Context Menu" }
+    ]
+  },
+  {
+    id: "PipelinePage",
+    label: "Pipeline",
+    children: [
+      { id: "BitmapPage", label: "Bitmap" },
+      { id: "TopologyPage", label: "Topology" },
+      { id: "PreProcessPage", label: "Pre-Processing" },
+      { id: "PostProcessPage", label: "Post-Processing" },
+      { id: "ComputeKernelPage", label: "Compute Kernel" }
+    ]
+  },
+  {
+    id: "ProcessPage",
+    label: "Process",
+    children: [
+      { id: "ApplicationPage", label: "Application" },
+      { id: "ShellPage", label: "Shell" },
+      { id: "AsyncPage", label: "Async" },
+      { id: "RPCPage", label: "RPC" },
+      { id: "PipePage", label: "Pipe" },
+      { id: "SharedMemPage", label: "Shared Memory" }
+    ]
+  },
+  {
+    id: "ProjectIndexPage",
+    label: "Projects",
+    children: []
+  }
+];
+
 }
 
 
