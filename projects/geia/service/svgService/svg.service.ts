@@ -890,8 +890,17 @@ export class SVGService {
     const perpB = this.perp(ptsB[0], ptsB[1]);
 
     // tangent directions
-    const tA = this.tangentOf(ptsA[ptsA.length - 2], ptsA[ptsA.length - 1]);
-    const tB = this.tangentOf(ptsB[0], ptsB[1]);
+    const tA = this.tangentOf(
+      [ptsA[ptsA.length - 2][0] + perpA[0] * half, ptsA[ptsA.length - 2][1] + perpA[1] * half],
+
+      [ptsA[ptsA.length - 1][0] + perpA[0] * half, ptsA[ptsA.length - 1][1] + perpA[1] * half],
+    );
+
+    const tB = this.tangentOf(
+      [ptsB[0][0] + perpB[0] * half, ptsB[0][1] + perpB[1] * half],
+
+      [ptsB[1][0] + perpB[0] * half, ptsB[1][1] + perpB[1] * half],
+    );
 
     // outer and inner edge endpoints at join for each segment
     const outerA: [number, number] = [jx + perpA[0] * half, jy + perpA[1] * half];
