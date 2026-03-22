@@ -11,7 +11,7 @@
             <span class="list-view-label">{{ node.label }}</span>
           </div>
           @if (isExpanded(node.id)) {
-            <ng-container *ngTemplateOutlet="nodeList; context: { nodes: node.children, depth: depth + 0.5 }"></ng-container>
+            <ng-container *ngTemplateOutlet="nodeList; context: { nodes: node.children, depth: depth + 1 }"></ng-container>
           }
         } @else {
           <div class="list-view-stem" (click)="toggle(node.id, node.children)">
