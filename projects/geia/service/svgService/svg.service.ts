@@ -1,957 +1,329 @@
-import { Injectable } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, AfterViewInit, ViewChild, ElementRef, SimpleChanges, inject } from '@angular/core';
+import { SVGService, GradientStop, AbsPathSegment } from '../../../service/svgService/svg.service';
 
-export type CapStyle = 'butt' | 'round' | 'square';
-
-export type JoinStyle = 'bevel' | 'radius' | 'butt';
-
-export interface CapOptions {
-  cap: true;
-  style: CapStyle;
-}
-
-export interface JoinOptions {
-  cap: true;
-  style: JoinStyle;
-}
-
-export interface MiterOptions {
-  cap: false;
-  angle: number;
-}
-
-export type EndOptions = CapOptions | MiterOptions;
-
-export interface SegmentOptions {
-  thickness: number;
-  start: EndOptions;
-  end: EndOptions;
-}
-
-export type AbsPathSegment =
-  | {
-      type: 'L';
-      x0: number;
-      y0: number;
-      x1: number;
-      y1: number;
-      startT: number;
-      endT: number;
-      options: SegmentOptions;
-    }
-  | {
-      type: 'C';
-      x0: number;
-      y0: number;
-      c1x: number;
-      c1y: number;
-      c2x: number;
-      c2y: number;
-      x1: number;
-      y1: number;
-      startT: number;
-      endT: number;
-      options: SegmentOptions;
-    }
-  | {
-      type: 'Q';
-      x0: number;
-      y0: number;
-      cx: number;
-      cy: number;
-      x1: number;
-      y1: number;
-      startT: number;
-      endT: number;
-      options: SegmentOptions;
-    }
-  | {
-      type: 'A';
-      x0: number;
-      y0: number;
-      rx: number;
-      ry: number;
-      rot: number;
-      large: number;
-      sweep: number;
-      x1: number;
-      y1: number;
-      startT: number;
-      endT: number;
-      options: SegmentOptions;
-    }
-  | {
-      type: 'Z';
-      x0: number;
-      y0: number;
-      x1: number;
-      y1: number;
-      startT: number;
-      endT: number;
-      options: SegmentOptions;
-    };
-
-export interface GradientStop {
-  offset: number;
-  color: [number, number, number, number];
-}
-
-@Injectable({
-  providedIn: 'root',
+@Component({
+  selector: 'app-component-gradient-path',
+  standalone: true,
+  imports: [],
+  templateUrl: './gradient.path.component.html',
+  styleUrl: './gradient.path.component.scss',
 })
-export class SVGService {
-  constructor() {}
+export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestroy {
+  @Input() canvasHeight: number = 0;
+  @Input() canvasWidth: number = 0;
+  @Input() path: string = '';
+  @Input() stops: GradientStop[] = [
+    { offset: 0.0, color: [0.18, 0.18, 0.18, 1.0] },
+    { offset: 0.5, color: [0.85, 0.85, 0.85, 1.0] },
+    { offset: 1.0, color: [0.18, 0.18, 0.18, 1.0] },
+  ];
+  @Input() thickness: number = 6;
+  @Input() fill: [number, number, number, number] = [0, 0, 0, 0];
+  @Input() dpr: number = window.devicePixelRatio || 1;
 
-  public toPoints(d: string): Array<[number, number]> {
-    const points: Array<[number, number]> = [];
-    let cx = 0,
-      cy = 0;
-    let sx = 0,
-      sy = 0;
-    let qx = 0,
-      qy = 0;
-    let bx = 0,
-      by = 0;
+  @ViewChild('glCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
-    const re = /([MmZzLlHhVvCcSsQqTtAa])([^MmZzLlHhVvCcSsQqTtAa]*)/g;
-    let match: RegExpExecArray | null;
+  private svg = inject(SVGService);
+  private gl: WebGLRenderingContext | null = null;
+  private borderProgram: WebGLProgram | null = null;
+  private fillProgram: WebGLProgram | null = null;
+  private vbo: WebGLBuffer | null = null;
+  private resizeObserver!: ResizeObserver;
 
-    while ((match = re.exec(d)) !== null) {
-      const cmd = match[1];
-      const args = match[2]
-        .trim()
-        .split(/[\s,]+/)
-        .filter(Boolean)
-        .map(Number);
-      let i = 0;
-
-      const next = () => args[i++];
-
-      switch (cmd) {
-        case 'M':
-          cx = next();
-          cy = next();
-          sx = cx;
-          sy = cy;
-          points.push([cx, cy]);
-          while (i < args.length) {
-            cx = next();
-            cy = next();
-            points.push([cx, cy]);
-          }
-          break;
-
-        case 'm':
-          cx += next();
-          cy += next();
-          sx = cx;
-          sy = cy;
-          points.push([cx, cy]);
-          while (i < args.length) {
-            cx += next();
-            cy += next();
-            points.push([cx, cy]);
-          }
-          break;
-
-        case 'L':
-          while (i < args.length) {
-            cx = next();
-            cy = next();
-            points.push([cx, cy]);
-          }
-          break;
-
-        case 'l':
-          while (i < args.length) {
-            cx += next();
-            cy += next();
-            points.push([cx, cy]);
-          }
-          break;
-
-        case 'H':
-          while (i < args.length) {
-            cx = next();
-            points.push([cx, cy]);
-          }
-          break;
-
-        case 'h':
-          while (i < args.length) {
-            cx += next();
-            points.push([cx, cy]);
-          }
-          break;
-
-        case 'V':
-          while (i < args.length) {
-            cy = next();
-            points.push([cx, cy]);
-          }
-          break;
-
-        case 'v':
-          while (i < args.length) {
-            cy += next();
-            points.push([cx, cy]);
-          }
-          break;
-
-        case 'C':
-          while (i < args.length) {
-            const c1x = next(),
-              c1y = next();
-            const c2x = next(),
-              c2y = next();
-            const ex = next(),
-              ey = next();
-            this.sampleCubic(cx, cy, c1x, c1y, c2x, c2y, ex, ey, points);
-            bx = c2x;
-            by = c2y;
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 'c':
-          while (i < args.length) {
-            const c1x = cx + next(),
-              c1y = cy + next();
-            const c2x = cx + next(),
-              c2y = cy + next();
-            const ex = cx + next(),
-              ey = cy + next();
-            this.sampleCubic(cx, cy, c1x, c1y, c2x, c2y, ex, ey, points);
-            bx = c2x;
-            by = c2y;
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 'S':
-          while (i < args.length) {
-            const c1x = 2 * cx - bx,
-              c1y = 2 * cy - by;
-            const c2x = next(),
-              c2y = next();
-            const ex = next(),
-              ey = next();
-            this.sampleCubic(cx, cy, c1x, c1y, c2x, c2y, ex, ey, points);
-            bx = c2x;
-            by = c2y;
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 's':
-          while (i < args.length) {
-            const c1x = 2 * cx - bx,
-              c1y = 2 * cy - by;
-            const c2x = cx + next(),
-              c2y = cy + next();
-            const ex = cx + next(),
-              ey = cy + next();
-            this.sampleCubic(cx, cy, c1x, c1y, c2x, c2y, ex, ey, points);
-            bx = c2x;
-            by = c2y;
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 'Q':
-          while (i < args.length) {
-            const c1x = next(),
-              c1y = next();
-            const ex = next(),
-              ey = next();
-            this.sampleQuadratic(cx, cy, c1x, c1y, ex, ey, points);
-            qx = c1x;
-            qy = c1y;
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 'q':
-          while (i < args.length) {
-            const c1x = cx + next(),
-              c1y = cy + next();
-            const ex = cx + next(),
-              ey = cy + next();
-            this.sampleQuadratic(cx, cy, c1x, c1y, ex, ey, points);
-            qx = c1x;
-            qy = c1y;
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 'T':
-          while (i < args.length) {
-            const c1x = 2 * cx - qx,
-              c1y = 2 * cy - qy;
-            const ex = next(),
-              ey = next();
-            this.sampleQuadratic(cx, cy, c1x, c1y, ex, ey, points);
-            qx = c1x;
-            qy = c1y;
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 't':
-          while (i < args.length) {
-            const c1x = 2 * cx - qx,
-              c1y = 2 * cy - qy;
-            const ex = cx + next(),
-              ey = cy + next();
-            this.sampleQuadratic(cx, cy, c1x, c1y, ex, ey, points);
-            qx = c1x;
-            qy = c1y;
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 'A':
-          while (i < args.length) {
-            const rx = next(),
-              ry = next(),
-              rot = next();
-            const large = next(),
-              sweep = next();
-            const ex = next(),
-              ey = next();
-            this.sampleArc(cx, cy, rx, ry, rot, large, sweep, ex, ey, points);
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 'a':
-          while (i < args.length) {
-            const rx = next(),
-              ry = next(),
-              rot = next();
-            const large = next(),
-              sweep = next();
-            const ex = cx + next(),
-              ey = cy + next();
-            this.sampleArc(cx, cy, rx, ry, rot, large, sweep, ex, ey, points);
-            cx = ex;
-            cy = ey;
-          }
-          break;
-
-        case 'Z':
-        case 'z':
-          points.push([sx, sy]);
-          cx = sx;
-          cy = sy;
-          break;
-      }
-
-      if (!'CcSs'.includes(cmd)) {
-        bx = cx;
-        by = cy;
-      }
-      if (!'QqTt'.includes(cmd)) {
-        qx = cx;
-        qy = cy;
-      }
+  private readonly BORDER_VERT = `
+    attribute vec2 a_position;
+    attribute float a_side;
+    uniform vec2 u_resolution;
+    varying float v_side;
+    void main() {
+      vec2 clip = (a_position / u_resolution) * 2.0 - 1.0;
+      gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
+      v_side = a_side;
     }
+  `;
 
-    return points;
-  }
+  private readonly BORDER_FRAG = `
+    precision mediump float;
+    varying float v_side;
+    uniform float u_stopOffsets[16];
+    uniform vec4  u_stopColors[16];
+    uniform int   u_stopCount;
 
-  public sampleCubic(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, out: Array<[number, number]>, steps = 16) {
-    for (let i = 1; i <= steps; i++) {
-      const t = i / steps;
-      const mt = 1 - t;
-      const x = mt ** 3 * x0 + 3 * mt ** 2 * t * x1 + 3 * mt * t ** 2 * x2 + t ** 3 * x3;
-      const y = mt ** 3 * y0 + 3 * mt ** 2 * t * y1 + 3 * mt * t ** 2 * y2 + t ** 3 * y3;
-      out.push([x, y]);
-    }
-  }
-
-  public sampleQuadratic(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, out: Array<[number, number]>, steps = 16) {
-    for (let i = 1; i <= steps; i++) {
-      const t = i / steps;
-      const mt = 1 - t;
-      const x = mt ** 2 * x0 + 2 * mt * t * x1 + t ** 2 * x2;
-      const y = mt ** 2 * y0 + 2 * mt * t * y1 + t ** 2 * y2;
-      out.push([x, y]);
-    }
-  }
-
-  public sampleArc(
-    x0: number,
-    y0: number,
-    rx: number,
-    ry: number,
-    xRot: number,
-    largeArc: number,
-    sweep: number,
-    x1: number,
-    y1: number,
-    out: Array<[number, number]>,
-    steps = 16,
-  ) {
-    const phi = (xRot * Math.PI) / 180;
-    const cosPhi = Math.cos(phi),
-      sinPhi = Math.sin(phi);
-
-    const dx = (x0 - x1) / 2,
-      dy = (y0 - y1) / 2;
-    const x1p = cosPhi * dx + sinPhi * dy;
-    const y1p = -sinPhi * dx + cosPhi * dy;
-
-    const x1p2 = x1p * x1p,
-      y1p2 = y1p * y1p;
-    let rx2 = rx * rx,
-      ry2 = ry * ry;
-
-    const lambda = x1p2 / rx2 + y1p2 / ry2;
-    if (lambda > 1) {
-      const s = Math.sqrt(lambda);
-      rx *= s;
-      ry *= s;
-      rx2 = rx * rx;
-      ry2 = ry * ry;
-    }
-
-    const sign = largeArc !== sweep ? 1 : -1;
-    const sq = Math.max(0, (rx2 * ry2 - rx2 * y1p2 - ry2 * x1p2) / (rx2 * y1p2 + ry2 * x1p2));
-    const coef = sign * Math.sqrt(sq);
-
-    const cxp = (coef * rx * y1p) / ry;
-    const cyp = (-coef * ry * x1p) / rx;
-
-    const cx = cosPhi * cxp - sinPhi * cyp + (x0 + x1) / 2;
-    const cy = sinPhi * cxp + cosPhi * cyp + (y0 + y1) / 2;
-
-    const ux = (x1p - cxp) / rx,
-      uy = (y1p - cyp) / ry;
-    const vx = (-x1p - cxp) / rx,
-      vy = (-y1p - cyp) / ry;
-
-    let startAngle = Math.atan2(uy, ux);
-    let dAngle = Math.atan2(vy, vx) - startAngle;
-
-    if (!sweep && dAngle > 0) dAngle -= 2 * Math.PI;
-    if (sweep && dAngle < 0) dAngle += 2 * Math.PI;
-
-    for (let i = 1; i <= steps; i++) {
-      const t = i / steps;
-      const angle = startAngle + dAngle * t;
-      const x = cosPhi * rx * Math.cos(angle) - sinPhi * ry * Math.sin(angle) + cx;
-      const y = sinPhi * rx * Math.cos(angle) + cosPhi * ry * Math.sin(angle) + cy;
-      out.push([x, y]);
-    }
-  }
-
-  toSegments(d: string): AbsPathSegment[] {
-    const segments: AbsPathSegment[] = [];
-    let cx = 0,
-      cy = 0;
-    let sx = 0,
-      sy = 0;
-    let qx = 0,
-      qy = 0;
-    let bx = 0,
-      by = 0;
-
-    const defaultOptions = (): SegmentOptions => ({
-      thickness: 1,
-      start: { cap: true, style: 'butt' },
-      end: { cap: true, style: 'butt' },
-    });
-
-    const re = /([MmZzLlHhVvCcSsQqTtAa])([^MmZzLlHhVvCcSsQqTtAa]*)/g;
-    let match: RegExpExecArray | null;
-
-    while ((match = re.exec(d)) !== null) {
-      const cmd = match[1];
-      const args = match[2]
-        .trim()
-        .split(/[\s,]+/)
-        .filter(Boolean)
-        .map(Number);
-      let i = 0;
-      const next = () => args[i++];
-
-      switch (cmd) {
-        case 'M':
-        case 'm': {
-          const abs = cmd === 'M';
-          cx = abs ? next() : cx + next();
-          cy = abs ? next() : cy + next();
-          sx = cx;
-          sy = cy;
-          while (i < args.length) {
-            const x1 = abs ? next() : cx + next();
-            const y1 = abs ? next() : cy + next();
-            segments.push({
-              type: 'L',
-              x0: cx,
-              y0: cy,
-              x1,
-              y1,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-            cx = x1;
-            cy = y1;
-          }
-          break;
-        }
-        case 'L':
-        case 'l': {
-          const abs = cmd === 'L';
-          while (i < args.length) {
-            const x1 = abs ? next() : cx + next();
-            const y1 = abs ? next() : cy + next();
-            segments.push({
-              type: 'L',
-              x0: cx,
-              y0: cy,
-              x1,
-              y1,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-            cx = x1;
-            cy = y1;
-          }
-          break;
-        }
-        case 'H':
-        case 'h': {
-          const abs = cmd === 'H';
-          while (i < args.length) {
-            const x1 = abs ? next() : cx + next();
-            segments.push({
-              type: 'L',
-              x0: cx,
-              y0: cy,
-              x1,
-              y1: cy,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-            cx = x1;
-          }
-          break;
-        }
-        case 'V':
-        case 'v': {
-          const abs = cmd === 'V';
-          while (i < args.length) {
-            const y1 = abs ? next() : cy + next();
-            segments.push({
-              type: 'L',
-              x0: cx,
-              y0: cy,
-              x1: cx,
-              y1,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-            cy = y1;
-          }
-          break;
-        }
-        case 'C':
-        case 'c': {
-          const abs = cmd === 'C';
-          while (i < args.length) {
-            const c1x = abs ? next() : cx + next();
-            const c1y = abs ? next() : cy + next();
-            const c2x = abs ? next() : cx + next();
-            const c2y = abs ? next() : cy + next();
-            const x1 = abs ? next() : cx + next();
-            const y1 = abs ? next() : cy + next();
-            segments.push({
-              type: 'C',
-              x0: cx,
-              y0: cy,
-              c1x,
-              c1y,
-              c2x,
-              c2y,
-              x1,
-              y1,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-            bx = c2x;
-            by = c2y;
-            cx = x1;
-            cy = y1;
-          }
-          break;
-        }
-        case 'S':
-        case 's': {
-          const abs = cmd === 'S';
-          while (i < args.length) {
-            const c1x = 2 * cx - bx;
-            const c1y = 2 * cy - by;
-            const c2x = abs ? next() : cx + next();
-            const c2y = abs ? next() : cy + next();
-            const x1 = abs ? next() : cx + next();
-            const y1 = abs ? next() : cy + next();
-            segments.push({
-              type: 'C',
-              x0: cx,
-              y0: cy,
-              c1x,
-              c1y,
-              c2x,
-              c2y,
-              x1,
-              y1,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-            bx = c2x;
-            by = c2y;
-            cx = x1;
-            cy = y1;
-          }
-          break;
-        }
-        case 'Q':
-        case 'q': {
-          const abs = cmd === 'Q';
-          while (i < args.length) {
-            const qcx = abs ? next() : cx + next();
-            const qcy = abs ? next() : cy + next();
-            const x1 = abs ? next() : cx + next();
-            const y1 = abs ? next() : cy + next();
-            segments.push({
-              type: 'Q',
-              x0: cx,
-              y0: cy,
-              cx: qcx,
-              cy: qcy,
-              x1,
-              y1,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-            qx = qcx;
-            qy = qcy;
-            cx = x1;
-            cy = y1;
-          }
-          break;
-        }
-        case 'T':
-        case 't': {
-          const abs = cmd === 'T';
-          while (i < args.length) {
-            const qcx = 2 * cx - qx;
-            const qcy = 2 * cy - qy;
-            const x1 = abs ? next() : cx + next();
-            const y1 = abs ? next() : cy + next();
-            segments.push({
-              type: 'Q',
-              x0: cx,
-              y0: cy,
-              cx: qcx,
-              cy: qcy,
-              x1,
-              y1,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-            qx = qcx;
-            qy = qcy;
-            cx = x1;
-            cy = y1;
-          }
-          break;
-        }
-        case 'A':
-        case 'a': {
-          const abs = cmd === 'A';
-          while (i < args.length) {
-            const rx = next();
-            const ry = next();
-            const rot = next();
-            const large = next();
-            const sweep = next();
-            const x1 = abs ? next() : cx + next();
-            const y1 = abs ? next() : cy + next();
-            segments.push({
-              type: 'A',
-              x0: cx,
-              y0: cy,
-              rx,
-              ry,
-              rot,
-              large,
-              sweep,
-              x1,
-              y1,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-            cx = x1;
-            cy = y1;
-          }
-          break;
-        }
-        case 'Z':
-        case 'z': {
-          if (cx !== sx || cy !== sy) {
-            segments.push({
-              type: 'Z',
-              x0: cx,
-              y0: cy,
-              x1: sx,
-              y1: sy,
-              startT: 0,
-              endT: 0,
-              options: defaultOptions(),
-            });
-          }
-          cx = sx;
-          cy = sy;
-          break;
+    vec4 sampleGrad(float t) {
+      if (t <= u_stopOffsets[0]) return u_stopColors[0];
+      for (int i = 0; i < 15; i++) {
+        if (i >= u_stopCount - 1) break;
+        if (t >= u_stopOffsets[i] && t <= u_stopOffsets[i + 1]) {
+          float f = (t - u_stopOffsets[i]) / (u_stopOffsets[i + 1] - u_stopOffsets[i]);
+          return mix(u_stopColors[i], u_stopColors[i + 1], f);
         }
       }
-
-      if (!'CcSs'.includes(cmd)) {
-        bx = cx;
-        by = cy;
-      }
-      if (!'QqTt'.includes(cmd)) {
-        qx = cx;
-        qy = cy;
-      }
+      return u_stopColors[u_stopCount - 1];
     }
 
-    const lengths = segments.map((s) => this.segmentArcLength(s));
-    const total = lengths.reduce((a, b) => a + b, 0);
-    let t = 0;
-    for (let i = 0; i < segments.length; i++) {
-      segments[i].startT = t;
-      t += lengths[i] / total;
-      segments[i].endT = t;
+    void main() {
+      float t = (v_side + 1.0) / 2.0;
+      gl_FragColor = sampleGrad(t);
     }
+  `;
 
-    const closed = segments.length > 0 && segments[segments.length - 1].type === 'Z';
-
-    for (let i = 0; i < segments.length - 1; i++) {
-      const angle = this.miterAngle(this.segEndTangent(segments[i]), this.segStartTangent(segments[i + 1]));
-      segments[i].options.end = { cap: false, angle: angle };
-      segments[i + 1].options.start = { cap: false, angle: -angle };
+  private readonly FILL_VERT = `
+    attribute vec2 a_position;
+    attribute vec4 a_color;
+    uniform vec2 u_resolution;
+    varying vec4 v_color;
+    void main() {
+      vec2 clip = (a_position / u_resolution) * 2.0 - 1.0;
+      gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
+      v_color = a_color;
     }
+  `;
 
-    if (closed) {
-      const angle = this.miterAngle(this.segEndTangent(segments[segments.length - 1]), this.segStartTangent(segments[0]));
-      segments[segments.length - 1].options.end = { cap: false, angle: angle };
-      segments[0].options.start = { cap: false, angle: -angle };
+  private readonly FILL_FRAG = `
+    precision mediump float;
+    varying vec4 v_color;
+    void main() {
+      gl_FragColor = v_color;
     }
+  `;
 
-    return segments;
+  ngAfterViewInit() {
+    this.initGL();
+    this.resizeObserver = new ResizeObserver(() => this.onResize());
+    this.resizeObserver.observe(this.canvasRef.nativeElement.parentElement!);
+    requestAnimationFrame(() => this.onResize());
   }
 
-  public segmentArcLength(seg: AbsPathSegment): number {
-    const pts = this.segmentPoints(seg);
-    let len = 0;
-    for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-    return len;
-  }
-
-  public segStartTangent(seg: AbsPathSegment): [number, number] {
-    switch (seg.type) {
-      case 'L':
-      case 'Z':
-        return [seg.x1 - seg.x0, seg.y1 - seg.y0];
-      case 'C':
-        return [seg.c1x - seg.x0, seg.c1y - seg.y0];
-      case 'Q':
-        return [seg.cx - seg.x0, seg.cy - seg.y0];
-      case 'A': {
-        const pts = this.segmentPoints(seg);
-        return [pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]];
-      }
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['canvasWidth'] || changes['canvasHeight']) {
+      if (this.canvasRef) this.onResize();
     }
+    if (this.gl) this.render();
   }
 
-  public segEndTangent(seg: AbsPathSegment): [number, number] {
-    switch (seg.type) {
-      case 'L':
-      case 'Z':
-        return [seg.x1 - seg.x0, seg.y1 - seg.y0];
-      case 'C':
-        return [seg.x1 - seg.c2x, seg.y1 - seg.c2y];
-      case 'Q':
-        return [seg.x1 - seg.cx, seg.y1 - seg.cy];
-      case 'A': {
-        const pts = this.segmentPoints(seg);
-        const n = pts.length;
-        return [pts[n - 1][0] - pts[n - 2][0], pts[n - 1][1] - pts[n - 2][1]];
-      }
+  ngOnDestroy() {
+    this.resizeObserver?.disconnect();
+    if (this.gl && this.vbo) this.gl.deleteBuffer(this.vbo);
+    if (this.gl && this.borderProgram) this.gl.deleteProgram(this.borderProgram);
+    if (this.gl && this.fillProgram) this.gl.deleteProgram(this.fillProgram);
+  }
+
+  private initGL() {
+    const canvas = this.canvasRef.nativeElement;
+    this.gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+    if (!this.gl) { console.error('GradientPathComponent: WebGL not supported'); return; }
+    const gl = this.gl;
+    this.borderProgram = this.buildProgram(gl, this.BORDER_VERT, this.BORDER_FRAG);
+    this.fillProgram   = this.buildProgram(gl, this.FILL_VERT,   this.FILL_FRAG);
+    this.vbo = gl.createBuffer();
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  }
+
+  private buildProgram(gl: WebGLRenderingContext, vert: string, frag: string): WebGLProgram | null {
+    const vs = this.compileShader(gl, gl.VERTEX_SHADER,   vert);
+    const fs = this.compileShader(gl, gl.FRAGMENT_SHADER, frag);
+    if (!vs || !fs) return null;
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    return prog;
+  }
+
+  private compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
+    const s = gl.createShader(type)!;
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      console.error('GradientPathComponent shader:', gl.getShaderInfoLog(s));
+      gl.deleteShader(s);
+      return null;
     }
+    return s;
   }
 
-  public miterAngle(a: [number, number], b: [number, number]): number {
-    let diff = Math.atan2(b[1], b[0]) - Math.atan2(a[1], a[0]);
-    while (diff > Math.PI) diff -= 2 * Math.PI;
-    while (diff < -Math.PI) diff += 2 * Math.PI;
-    return diff;
+  private onResize() {
+    const canvas = this.canvasRef.nativeElement;
+    const w = this.canvasWidth;
+    const h = this.canvasHeight;
+    canvas.style.width  = `${w}px`;
+    canvas.style.height = `${h}px`;
+    canvas.width  = Math.round(w * this.dpr);
+    canvas.height = Math.round(h * this.dpr);
+    this.render();
   }
 
-  public segmentPoints(seg: AbsPathSegment): Array<[number, number]> {
-    const pts: Array<[number, number]> = [];
-    switch (seg.type) {
-      case 'L':
-      case 'Z':
-        pts.push([seg.x0, seg.y0], [seg.x1, seg.y1]);
-        break;
-      case 'C':
-        pts.push([seg.x0, seg.y0]);
-        this.sampleCubic(seg.x0, seg.y0, seg.c1x, seg.c1y, seg.c2x, seg.c2y, seg.x1, seg.y1, pts);
-        break;
-      case 'Q':
-        pts.push([seg.x0, seg.y0]);
-        this.sampleQuadratic(seg.x0, seg.y0, seg.cx, seg.cy, seg.x1, seg.y1, pts);
-        break;
-      case 'A':
-        pts.push([seg.x0, seg.y0]);
-        this.sampleArc(seg.x0, seg.y0, seg.rx, seg.ry, seg.rot, seg.large, seg.sweep, seg.x1, seg.y1, pts);
-        break;
+  private render() {
+    if (!this.gl || !this.borderProgram || !this.fillProgram || !this.path) return;
+
+    const gl = this.gl;
+    const W  = this.canvasRef.nativeElement.width;
+    const H  = this.canvasRef.nativeElement.height;
+
+    gl.viewport(0, 0, W, H);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    const segments = this.svg.toSegments(this.path);
+    if (segments.length === 0) return;
+
+    const thickness = this.thickness * this.dpr;
+    for (const seg of segments) seg.options.thickness = thickness;
+
+    // ── Fill pass ──────────────────────────────────────────────────────────
+    const fillPts = this.svg.tessellateFill(segments);
+    if (fillPts.length > 0) {
+      const fillFloats: number[] = [];
+      for (const [x, y] of fillPts) fillFloats.push(x, y, ...this.fill);
+
+      const FILL_STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT;
+      gl.useProgram(this.fillProgram);
+      gl.uniform2f(gl.getUniformLocation(this.fillProgram, 'u_resolution'), W, H);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(fillFloats), gl.DYNAMIC_DRAW);
+
+      const aFillPos = gl.getAttribLocation(this.fillProgram, 'a_position');
+      const aFillCol = gl.getAttribLocation(this.fillProgram, 'a_color');
+      gl.enableVertexAttribArray(aFillPos);
+      gl.vertexAttribPointer(aFillPos, 2, gl.FLOAT, false, FILL_STRIDE, 0);
+      gl.enableVertexAttribArray(aFillCol);
+      gl.vertexAttribPointer(aFillCol, 4, gl.FLOAT, false, FILL_STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
+      gl.drawArrays(gl.TRIANGLES, 0, fillFloats.length / 6);
     }
-    return pts;
-  }
 
-  tessellateFill(segments: AbsPathSegment[]): Array<[number, number]> {
-    if (segments.length === 0) return [];
-    if (segments[segments.length - 1].type !== 'Z') return [];
-
-    const outline: Array<[number, number]> = [];
+    // ── Border pass ────────────────────────────────────────────────────────
+    const borderFloats: number[] = [];
     for (const seg of segments) {
-      const pts = this.segmentPoints(seg);
-      for (let i = 0; i < pts.length - 1; i++) {
-        outline.push(pts[i]);
-      }
+      const verts = this.svg.tessellateSegment(seg, this.stops);
+      for (const v of verts) borderFloats.push(v);
     }
 
-    if (outline.length < 3) return [];
+    if (borderFloats.length === 0) return;
 
-    const cx = outline.reduce((s, p) => s + p[0], 0) / outline.length;
-    const cy = outline.reduce((s, p) => s + p[1], 0) / outline.length;
+    const BORDER_STRIDE = 3 * Float32Array.BYTES_PER_ELEMENT;
+    gl.useProgram(this.borderProgram);
+    gl.uniform2f(gl.getUniformLocation(this.borderProgram, 'u_resolution'), W, H);
 
-    const verts: Array<[number, number]> = [];
-    for (let i = 0; i < outline.length; i++) {
-      const a = outline[i];
-      const b = outline[(i + 1) % outline.length];
-      verts.push([cx, cy]);
-      verts.push([a[0], a[1]]);
-      verts.push([b[0], b[1]]);
-    }
-
-    return verts;
-  }
-
-  tessellateSegment(seg: AbsPathSegment, stops: GradientStop[]): number[] {
-    const verts: number[] = [];
-    const half = seg.options.thickness / 2;
-    const pts = this.segmentPoints(seg);
-    const n = pts.length;
-
-    const perps: Array<[number, number]> = [];
+    const n = Math.min(this.stops.length, 16);
+    const offsets = new Float32Array(16);
+    const colors  = new Float32Array(64);
     for (let i = 0; i < n; i++) {
-      if (i === 0) {
-        const p = this.perp(pts[0], pts[1]);
-        perps.push(!seg.options.start.cap ? this.rotateMiter(p, seg.options.start.angle) : p);
-      } else if (i === n - 1) {
-        const p = this.perp(pts[i - 1], pts[i]);
-        perps.push(!seg.options.end.cap ? this.rotateMiter(p, seg.options.end.angle) : p);
-      } else {
-        const p1 = this.perp(pts[i - 1], pts[i]);
-        const p2 = this.perp(pts[i], pts[i + 1]);
-        const mx = p1[0] + p2[0];
-        const my = p1[1] + p2[1];
-        const len = Math.hypot(mx, my) || 1;
-        perps.push([mx / len, my / len]);
+      offsets[i]        = this.stops[i].offset;
+      colors[i * 4 + 0] = this.stops[i].color[0];
+      colors[i * 4 + 1] = this.stops[i].color[1];
+      colors[i * 4 + 2] = this.stops[i].color[2];
+      colors[i * 4 + 3] = this.stops[i].color[3];
+    }
+    gl.uniform1i( gl.getUniformLocation(this.borderProgram, 'u_stopCount'),   n);
+    gl.uniform1fv(gl.getUniformLocation(this.borderProgram, 'u_stopOffsets'), offsets);
+    gl.uniform4fv(gl.getUniformLocation(this.borderProgram, 'u_stopColors'),  colors);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(borderFloats), gl.DYNAMIC_DRAW);
+
+    const aBorderPos  = gl.getAttribLocation(this.borderProgram, 'a_position');
+    const aBorderSide = gl.getAttribLocation(this.borderProgram, 'a_side');
+    gl.enableVertexAttribArray(aBorderPos);
+    gl.vertexAttribPointer(aBorderPos,  2, gl.FLOAT, false, BORDER_STRIDE, 0);
+    gl.enableVertexAttribArray(aBorderSide);
+    gl.vertexAttribPointer(aBorderSide, 1, gl.FLOAT, false, BORDER_STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
+    gl.drawArrays(gl.TRIANGLES, 0, borderFloats.length / 3);
+
+    this.renderDebugPoints(segments);
+    this.renderDebugTris(segments);
+  }
+
+  private renderDebugPoints(segments: AbsPathSegment[]): void {
+    if (!this.gl || !this.fillProgram) return;
+    const gl   = this.gl;
+    const half = segments[0]?.options.thickness / 2;
+    const floats: number[] = [];
+
+    for (const seg of segments) {
+      const pts = this.svg.segmentPoints(seg);
+      const n   = pts.length;
+      for (let i = 0; i < n; i++) {
+        const [x, y] = pts[i];
+        floats.push(x, y, 1, 1, 1, 1);
+        let nx: number, ny: number;
+        if (i === 0) {
+          [nx, ny] = this.svg.perp(pts[0], pts[1]);
+        } else if (i === n - 1) {
+          [nx, ny] = this.svg.perp(pts[i - 1], pts[i]);
+        } else {
+          const p1 = this.svg.perp(pts[i - 1], pts[i]);
+          const p2 = this.svg.perp(pts[i], pts[i + 1]);
+          const mx = p1[0] + p2[0];
+          const my = p1[1] + p2[1];
+          const len = Math.hypot(mx, my) || 1;
+          nx = mx / len; ny = my / len;
+        }
+        floats.push(x + nx * half, y + ny * half, 1, 0, 0, 1);
+        floats.push(x,             y,             0, 1, 0, 1);
+        floats.push(x - nx * half, y - ny * half, 0, 0, 1, 1);
       }
     }
 
-    for (let i = 0; i < n - 1; i++) {
-      const [ax, ay] = pts[i];
-      const [bx, by] = pts[i + 1];
-      const [anx, any] = perps[i];
-      const [bnx, bny] = perps[i + 1];
-
-      verts.push(ax + anx * half, ay + any * half, -1.0);
-      verts.push(ax, ay, 0.0);
-      verts.push(bx + bnx * half, by + bny * half, -1.0);
-
-      verts.push(ax, ay, 0.0);
-      verts.push(bx + bnx * half, by + bny * half, -1.0);
-      verts.push(bx, by, 0.0);
-
-      verts.push(ax, ay, 0.0);
-      verts.push(ax - anx * half, ay - any * half, 1.0);
-      verts.push(bx, by, 0.0);
-
-      verts.push(ax - anx * half, ay - any * half, 1.0);
-      verts.push(bx, by, 0.0);
-      verts.push(bx - bnx * half, by - bny * half, 1.0);
-    }
-
-    return verts;
+    const STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT;
+    gl.useProgram(this.fillProgram);
+    gl.uniform2f(gl.getUniformLocation(this.fillProgram, 'u_resolution'), this.canvasWidth, this.canvasHeight);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(floats), gl.DYNAMIC_DRAW);
+    const aPos = gl.getAttribLocation(this.fillProgram, 'a_position');
+    const aCol = gl.getAttribLocation(this.fillProgram, 'a_color');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE, 0);
+    gl.enableVertexAttribArray(aCol);
+    gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
+    gl.drawArrays(gl.POINTS, 0, floats.length / 6);
   }
 
-  public rotateMiter(n: [number, number], angle: number): [number, number] {
-    const cos = Math.cos(angle / 2);
-    const sin = Math.sin(angle / 2);
-    return [n[0] * cos - n[1] * sin, n[0] * sin + n[1] * cos];
-  }
+  private renderDebugTris(segments: AbsPathSegment[]): void {
+    if (!this.gl || !this.fillProgram) return;
+    const gl   = this.gl;
+    const half = segments[0]?.options.thickness / 2;
+    const floats: number[] = [];
 
-  public perp(a: [number, number], b: [number, number]): [number, number] {
-    const dx = b[0] - a[0];
-    const dy = b[1] - a[1];
-    const len = Math.hypot(dx, dy) || 1;
-    return [-dy / len, dx / len];
-  }
-
-  sampleGradient(t: number, stops: GradientStop[]): [number, number, number, number] {
-    if (stops.length === 0) return [1, 1, 1, 1];
-    if (t <= stops[0].offset) return [...stops[0].color];
-    if (t >= stops[stops.length - 1].offset) return [...stops[stops.length - 1].color];
-
-    for (let i = 0; i < stops.length - 1; i++) {
-      const a = stops[i];
-      const b = stops[i + 1];
-      if (t >= a.offset && t <= b.offset) {
-        const f = (t - a.offset) / (b.offset - a.offset);
-        return [
-          a.color[0] + (b.color[0] - a.color[0]) * f,
-          a.color[1] + (b.color[1] - a.color[1]) * f,
-          a.color[2] + (b.color[2] - a.color[2]) * f,
-          a.color[3] + (b.color[3] - a.color[3]) * f,
-        ];
+    for (const seg of segments) {
+      const pts = this.svg.segmentPoints(seg);
+      const n   = pts.length;
+      for (let i = 0; i < n - 1; i++) {
+        const [ax, ay] = pts[i];
+        const [bx, by] = pts[i + 1];
+        const pa = this.svg.perp(pts[i], pts[i + 1]);
+        const o_a: [number, number] = [ax + pa[0] * half, ay + pa[1] * half];
+        const c_a: [number, number] = [ax, ay];
+        const i_a: [number, number] = [ax - pa[0] * half, ay - pa[1] * half];
+        const o_b: [number, number] = [bx + pa[0] * half, by + pa[1] * half];
+        const c_b: [number, number] = [bx, by];
+        const i_b: [number, number] = [bx - pa[0] * half, by - pa[1] * half];
+        const y: [number, number, number, number] = [1, 1, 0, 1];
+        this.pushLine(floats, o_a, c_a, y); this.pushLine(floats, c_a, o_b, y); this.pushLine(floats, o_b, o_a, y);
+        this.pushLine(floats, c_a, o_b, y); this.pushLine(floats, o_b, c_b, y); this.pushLine(floats, c_b, c_a, y);
+        this.pushLine(floats, c_a, i_a, y); this.pushLine(floats, i_a, c_b, y); this.pushLine(floats, c_b, c_a, y);
+        this.pushLine(floats, i_a, c_b, y); this.pushLine(floats, c_b, i_b, y); this.pushLine(floats, i_b, i_a, y);
       }
     }
-    return [...stops[stops.length - 1].color];
+
+    const STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT;
+    gl.useProgram(this.fillProgram);
+    gl.uniform2f(gl.getUniformLocation(this.fillProgram, 'u_resolution'), this.canvasWidth, this.canvasHeight);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(floats), gl.DYNAMIC_DRAW);
+    const aPos = gl.getAttribLocation(this.fillProgram, 'a_position');
+    const aCol = gl.getAttribLocation(this.fillProgram, 'a_color');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE, 0);
+    gl.enableVertexAttribArray(aCol);
+    gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
+    gl.drawArrays(gl.LINES, 0, floats.length / 6);
+  }
+
+  private pushLine(floats: number[], a: [number, number], b: [number, number], color: [number, number, number, number]): void {
+    floats.push(a[0], a[1], ...color);
+    floats.push(b[0], b[1], ...color);
   }
 }
