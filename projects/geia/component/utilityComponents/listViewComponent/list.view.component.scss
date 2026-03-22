@@ -7,7 +7,6 @@
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.25rem;
-  overflow-y: scroll;
 }
 
 .list-view-header {
@@ -28,6 +27,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
+  overflow-y: scroll;
 }
 
 .list-view-stem,
