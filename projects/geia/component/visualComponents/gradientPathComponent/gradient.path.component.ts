@@ -19,7 +19,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
   ];
   @Input() thickness: number = 16;
   @Input() fill: [number, number, number, number] = [0, 0, 0, 0];
-  @Input() dpr: number = 1; //window.devicePixelRatio || 1;
+  @Input() dpr: number = screen.width / window.innerWidth || 1;
 
   @ViewChild('glCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
@@ -135,7 +135,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const segments = this.svg.toSegments(this.path);
     if (segments.length === 0) return;
 
-    const thickness = this.thickness * 1.33;
+    const thickness = this.thickness * this.dpr;
     for (const seg of segments) {
       seg.options.thickness = thickness;
       console.log(window.devicePixelRatio, screen.width, screen.height, window.innerWidth, window.innerHeight);
