@@ -135,7 +135,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const segments = this.svg.toSegments(this.path);
     if (segments.length === 0) return;
 
-    const thickness = this.thickness * this.dpr;;
+    const thickness = this.thickness * this.dpr;
     for (const seg of segments) {
       seg.options.thickness = thickness;
     }
