@@ -881,9 +881,6 @@ export class SVGService {
     const half = segA.options.thickness / 2;
     const t = segA.endT;
 
-    console.log('segA.end', segA.options.end);
-console.log('segB.start', segB.options.start);
-
     const [jx, jy] = segA.type === 'L' || segA.type === 'Z' ? [segA.x1, segA.y1] : this.segmentPoints(segA).at(-1)!;
 
     const tangentA = this.segEndTangent(segA);
@@ -894,6 +891,9 @@ console.log('segB.start', segB.options.start);
 
     const endPerp = !segA.options.end.cap ? this.rotateMiter(perpA, segA.options.end.angle) : perpA;
     const startPerp = !segB.options.start.cap ? this.rotateMiter(perpB, segB.options.start.angle) : perpB;
+
+    console.log('perpA', perpA, 'perpB', perpB);
+console.log('endPerp', endPerp, 'startPerp', startPerp);
 
     const outerA: [number, number] = [jx + endPerp[0] * half, jy + endPerp[1] * half];
     const innerA: [number, number] = [jx - endPerp[0] * half, jy - endPerp[1] * half];
