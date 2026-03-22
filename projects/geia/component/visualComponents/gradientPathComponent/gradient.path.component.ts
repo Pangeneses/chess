@@ -123,7 +123,10 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
   private initGL() {
     const canvas = this.canvasRef.nativeElement;
     this.gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
-    if (!this.gl) { console.error('GradientPathComponent: WebGL not supported'); return; }
+    if (!this.gl) {
+      console.error('GradientPathComponent: WebGL not supported');
+      return;
+    }
     const gl = this.gl;
     this.fillProgram = this.buildProgram(gl, this.FILL_VERT, this.FILL_FRAG);
     this.pathProgram = this.buildProgram(gl, this.PATH_VERT, this.PATH_FRAG);
@@ -133,7 +136,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
   }
 
   private buildProgram(gl: WebGLRenderingContext, vert: string, frag: string): WebGLProgram | null {
-    const vs = this.compileShader(gl, gl.VERTEX_SHADER,   vert);
+    const vs = this.compileShader(gl, gl.VERTEX_SHADER, vert);
     const fs = this.compileShader(gl, gl.FRAGMENT_SHADER, frag);
     if (!vs || !fs) return null;
     const prog = gl.createProgram()!;
@@ -161,9 +164,9 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const canvas = this.canvasRef.nativeElement;
     const w = this.canvasWidth;
     const h = this.canvasHeight;
-    canvas.style.width  = `${w}px`;
+    canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;
-    canvas.width  = Math.round(w * this.dpr);
+    canvas.width = Math.round(w * this.dpr);
     canvas.height = Math.round(h * this.dpr);
     this.render();
   }
@@ -172,8 +175,8 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     if (!this.gl || !this.fillProgram || !this.pathProgram || !this.path) return;
 
     const gl = this.gl;
-    const W  = this.canvasRef.nativeElement.width;
-    const H  = this.canvasRef.nativeElement.height;
+    const W = this.canvasRef.nativeElement.width;
+    const H = this.canvasRef.nativeElement.height;
 
     gl.viewport(0, 0, W, H);
     gl.clearColor(0, 0, 0, 0);
@@ -216,30 +219,30 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
     const n = Math.min(this.stops.length, 16);
     const offsets = new Float32Array(16);
-    const colors  = new Float32Array(64);
+    const colors = new Float32Array(64);
     for (let i = 0; i < n; i++) {
-      offsets[i]        = this.stops[i].offset;
+      offsets[i] = this.stops[i].offset;
       colors[i * 4 + 0] = this.stops[i].color[0];
       colors[i * 4 + 1] = this.stops[i].color[1];
       colors[i * 4 + 2] = this.stops[i].color[2];
       colors[i * 4 + 3] = this.stops[i].color[3];
     }
-    gl.uniform1i( gl.getUniformLocation(this.pathProgram, 'u_stopCount'),   n);
+    gl.uniform1i(gl.getUniformLocation(this.pathProgram, 'u_stopCount'), n);
     gl.uniform1fv(gl.getUniformLocation(this.pathProgram, 'u_stopOffsets'), offsets);
-    gl.uniform4fv(gl.getUniformLocation(this.pathProgram, 'u_stopColors'),  colors);
+    gl.uniform4fv(gl.getUniformLocation(this.pathProgram, 'u_stopColors'), colors);
 
     gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pathVerts), gl.DYNAMIC_DRAW);
 
-    const aPos  = gl.getAttribLocation(this.pathProgram, 'a_position');
-    const aT    = gl.getAttribLocation(this.pathProgram, 'a_t');
+    const aPos = gl.getAttribLocation(this.pathProgram, 'a_position');
+    const aT = gl.getAttribLocation(this.pathProgram, 'a_t');
     const aSide = gl.getAttribLocation(this.pathProgram, 'a_side');
     const aKind = gl.getAttribLocation(this.pathProgram, 'a_kind');
 
     gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos,  2, gl.FLOAT, false, PATH_STRIDE, 0);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, PATH_STRIDE, 0);
     gl.enableVertexAttribArray(aT);
-    gl.vertexAttribPointer(aT,    1, gl.FLOAT, false, PATH_STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
+    gl.vertexAttribPointer(aT, 1, gl.FLOAT, false, PATH_STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
     gl.enableVertexAttribArray(aSide);
     gl.vertexAttribPointer(aSide, 1, gl.FLOAT, false, PATH_STRIDE, 3 * Float32Array.BYTES_PER_ELEMENT);
     gl.enableVertexAttribArray(aKind);
@@ -253,13 +256,13 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   private renderDebugPoints(segments: AbsPathSegment[]): void {
     if (!this.gl || !this.fillProgram) return;
-    const gl   = this.gl;
+    const gl = this.gl;
     const half = segments[0]?.options.thickness / 2;
     const floats: number[] = [];
 
     for (const seg of segments) {
       const pts = this.svg.segmentPoints(seg);
-      const n   = pts.length;
+      const n = pts.length;
       for (let i = 0; i < n; i++) {
         const [x, y] = pts[i];
         floats.push(x, y, 1, 1, 1, 1);
@@ -274,10 +277,11 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
           const mx = p1[0] + p2[0];
           const my = p1[1] + p2[1];
           const len = Math.hypot(mx, my) || 1;
-          nx = mx / len; ny = my / len;
+          nx = mx / len;
+          ny = my / len;
         }
         floats.push(x + nx * half, y + ny * half, 1, 0, 0, 1);
-        floats.push(x,             y,             0, 1, 0, 1);
+        floats.push(x, y, 0, 1, 0, 1);
         floats.push(x - nx * half, y - ny * half, 0, 0, 1, 1);
       }
     }
@@ -298,27 +302,30 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   private renderDebugTris(segments: AbsPathSegment[]): void {
     if (!this.gl || !this.fillProgram) return;
-    const gl   = this.gl;
-    const half = segments[0]?.options.thickness / 2;
+    const gl = this.gl;
     const floats: number[] = [];
+    const y: [number, number, number, number] = [1, 1, 0, 1];
 
-    for (const seg of segments) {
-      const pts = this.svg.segmentPoints(seg);
-      const n   = pts.length;
-      for (let i = 0; i < n - 1; i++) {
-        const [ax, ay] = pts[i];
-        const [bx, by] = pts[i + 1];
-        const pa = this.svg.perp(pts[i], pts[i + 1]);
-        const o_a: [number, number] = [ax + pa[0] * half, ay + pa[1] * half];
-        const i_a: [number, number] = [ax - pa[0] * half, ay - pa[1] * half];
-        const o_b: [number, number] = [bx + pa[0] * half, by + pa[1] * half];
-        const i_b: [number, number] = [bx - pa[0] * half, by - pa[1] * half];
-        const y: [number, number, number, number] = [1, 1, 0, 1];
-        this.pushLine(floats, o_a, i_a, y);
-        this.pushLine(floats, i_a, i_b, y);
-        this.pushLine(floats, i_b, o_b, y);
-        this.pushLine(floats, o_b, o_a, y);
-      }
+    const pathVerts = this.svg.tessellatePath(segments);
+
+    // each quad = 6 vertices = 2 tris, stride 5: x y t side kind
+    // draw outline of each quad (every 6 verts = one quad)
+    for (let i = 0; i < pathVerts.length; i += 30) {
+      // quad 1: verts 0,1,2,3,4,5 → positions at 0,5 / 1,6 / 2,7 / 3,8 / 4,9
+      const v = (offset: number): [number, number] => [pathVerts[i + offset], pathVerts[i + offset + 1]];
+
+      // tri 1 verts: 0, 5, 10 (first triangle of quad)
+      // tri 2 verts: 5, 15, 10 (second triangle of quad)
+      // outline the quad: outer_a → inner_a → inner_b → outer_b → outer_a
+      const outer_a = v(0);
+      const inner_a = v(5);
+      const inner_b = v(15);
+      const outer_b = v(10);
+
+      this.pushLine(floats, outer_a, inner_a, y);
+      this.pushLine(floats, inner_a, inner_b, y);
+      this.pushLine(floats, inner_b, outer_b, y);
+      this.pushLine(floats, outer_b, outer_a, y);
     }
 
     const STRIDE = 6 * Float32Array.BYTES_PER_ELEMENT;
@@ -333,10 +340,5 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.enableVertexAttribArray(aCol);
     gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
     gl.drawArrays(gl.LINES, 0, floats.length / 6);
-  }
-
-  private pushLine(floats: number[], a: [number, number], b: [number, number], color: [number, number, number, number]): void {
-    floats.push(a[0], a[1], ...color);
-    floats.push(b[0], b[1], ...color);
   }
 }
