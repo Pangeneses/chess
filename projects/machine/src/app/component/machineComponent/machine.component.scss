@@ -135,16 +135,16 @@
   flex-direction: row;
 }
 
-.machine-frame,
-.machine-frame-pages,
-.machine-frame-page {
+.machine-frame {
   position: absolute;
   inset: 0;
   height: 100%;
   width: 100%;
 }
 
+.machine-frame-pages,
 .machine-pages-card {
+  position: absolute;
   flex: 0 0 25rem;
   height: 100%;
   padding: 16px;
@@ -157,6 +157,7 @@
   width: 100%;
 }
 
+.machine-frame-page,
 .machine-page-card {
   flex: 1;
   height: 100%;
