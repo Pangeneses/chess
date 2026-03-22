@@ -127,8 +127,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const W = this.canvasRef.nativeElement.width;
     const H = this.canvasRef.nativeElement.height;
 
-    const realDPR = gl.drawingBufferWidth / W;
-
     console.log(W, H);
     gl.viewport(0, 0, W, H);
     gl.clearColor(0, 0, 0, 0);
@@ -137,7 +135,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const segments = this.svg.toSegments(this.path);
     if (segments.length === 0) return;
 
-    const thickness = this.thickness * realDPR;
+    const thickness = this.thickness * this.dpr;
     for (const seg of segments) {
       seg.options.thickness = thickness;
     }
