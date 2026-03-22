@@ -925,6 +925,10 @@ export class SVGService {
     verts.push(innerMiter[0], innerMiter[1], t, 1, 1);
     verts.push(outerB[0], outerB[1], t, -1, 1);
 
+    verts.push(innerMiter[0], innerMiter[1], t, 1, 1);
+    verts.push(innerB[0], innerB[1], t, 1, 1);
+    verts.push(outerB[0], outerB[1], t, -1, 1);
+
     return verts;
   }
 
