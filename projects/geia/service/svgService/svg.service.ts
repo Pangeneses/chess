@@ -884,48 +884,73 @@ tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
   const ptsA = this.segmentPoints(segA);
   const ptsB = this.segmentPoints(segB);
 
-  // join point (shared end/start)
-  const [jx, jy] = ptsA[ptsA.length - 1];
+  // centerline join point
+  const join = ptsA[ptsA.length - 1];
 
   // perps at the join
   const perpA = this.perp(ptsA[ptsA.length - 2], ptsA[ptsA.length - 1]);
   const perpB = this.perp(ptsB[0], ptsB[1]);
 
-  // outer / inner edge points at the join
-  const outerA: [number, number] = [jx + perpA[0] * half, jx + perpA[1] * half];
-  const innerA: [number, number] = [jx - perpA[0] * half, jy - perpA[1] * half];
-  const outerB: [number, number] = [jx + perpB[0] * half, jy + perpB[1] * half];
-  const innerB: [number, number] = [jx - perpB[0] * half, jy - perpB[1] * half];
+  // --- OUTER EDGE ---
 
-  // edge tangents (offset edges, not centerline)
-  const outerATan = this.tangentOf(
-    [ptsA[ptsA.length - 2][0] + perpA[0] * half,
-     ptsA[ptsA.length - 2][1] + perpA[1] * half],
-    outerA
-  );
-  const outerBTan = this.tangentOf(
-    [ptsB[0][0] + perpB[0] * half,
-     ptsB[0][1] + perpB[1] * half],
-    outerB
-  );
+  // A outer edge: prev → join
+  const A_prev_outer: [number, number] = [
+    ptsA[ptsA.length - 2][0] + perpA[0] * half,
+    ptsA[ptsA.length - 2][1] + perpA[1] * half,
+  ];
+  const A_join_outer: [number, number] = [
+    join[0] + perpA[0] * half,
+    join[1] + perpA[1] * half,
+  ];
 
-  const innerATan = this.tangentOf(
-    [ptsA[ptsA.length - 2][0] - perpA[0] * half,
-     ptsA[ptsA.length - 2][1] - perpA[1] * half],
-    innerA
-  );
-  const innerBTan = this.tangentOf(
-    [ptsB[0][0] - perpB[0] * half,
-     ptsB[0][1] - perpB[1] * half],
-    innerB
-  );
+  // B outer edge: join → next
+  const B_join_outer: [number, number] = [
+    ptsB[0][0] + perpB[0] * half,
+    ptsB[0][1] + perpB[1] * half,
+  ];
+  const B_next_outer: [number, number] = [
+    ptsB[1][0] + perpB[0] * half,
+    ptsB[1][1] + perpB[1] * half,
+  ];
 
-  // intersect outer edges
-  const outerMiter = this.lineIntersect(outerA, outerATan, outerB, outerBTan) ?? outerA;
-  // intersect inner edges
-  const innerMiter = this.lineIntersect(innerA, innerATan, innerB, innerBTan) ?? innerA;
+  const tA_outer = this.tangentOf(A_prev_outer, A_join_outer);
+  const tB_outer = this.tangentOf(B_join_outer, B_next_outer);
 
-  // two tris: [outer miter, inner miter, outerB] and [inner miter, innerB, outerB]
+  const outerMiter =
+    this.lineIntersect(A_join_outer, tA_outer, B_join_outer, tB_outer) ??
+    A_join_outer;
+
+  // --- INNER EDGE ---
+
+  const A_prev_inner: [number, number] = [
+    ptsA[ptsA.length - 2][0] - perpA[0] * half,
+    ptsA[ptsA.length - 2][1] - perpA[1] * half,
+  ];
+  const A_join_inner: [number, number] = [
+    join[0] - perpA[0] * half,
+    join[1] - perpA[1] * half,
+  ];
+
+  const B_join_inner: [number, number] = [
+    ptsB[0][0] - perpB[0] * half,
+    ptsB[0][1] - perpB[1] * half,
+  ];
+  const B_next_inner: [number, number] = [
+    ptsB[1][0] - perpB[0] * half,
+    ptsB[1][1] - perpB[1] * half,
+  ];
+
+  const tA_inner = this.tangentOf(A_prev_inner, A_join_inner);
+  const tB_inner = this.tangentOf(B_join_inner, B_next_inner);
+
+  const innerMiter =
+    this.lineIntersect(A_join_inner, tA_inner, B_join_inner, tB_inner) ??
+    A_join_inner;
+
+  // two tris: [outerMiter, innerMiter, outerB] and [innerMiter, innerB, outerB]
+  const outerB = B_join_outer;
+  const innerB = B_join_inner;
+
   verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
   verts.push(innerMiter[0], innerMiter[1], t,  1.0, 1.0);
   verts.push(outerB[0],     outerB[1],     t, -1.0, 1.0);
@@ -936,6 +961,7 @@ tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
 
   return verts;
 }
+
 
 
   private tangentOf(a: [number, number], b: [number, number]): [number, number] {
