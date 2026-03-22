@@ -146,7 +146,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     }
 
     for (const seg of segments) {
-      const verts = this.svg.tessellateSegment(seg, this.stops);
+      const verts = this.svg.tessellatePath(segments, this.stops);
       for (let i = 0; i < verts.length; i += 6) {
         floats.push(verts[i], verts[i + 1], verts[i + 2], verts[i + 3], verts[i + 4], verts[i + 5]);
       }

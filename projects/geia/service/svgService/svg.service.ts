@@ -871,6 +871,53 @@ export class SVGService {
     return verts;
   }
 
+  tessellatePath(segments: AbsPathSegment[], stops: GradientStop[]): number[] {
+    const verts: number[] = [];
+
+    for (let i = 0; i < segments.length; i++) {
+      verts.push(...this.tessellateSegment(segments[i], stops));
+      if (i < segments.length - 1) {
+        verts.push(...this.tessellateMiterJoin(segments[i], segments[i + 1]));
+      }
+    }
+
+    return verts;
+  }
+
+  tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
+    const verts: number[] = [];
+    const half = segA.options.thickness / 2;
+
+    const ptsA = this.segmentPoints(segA);
+    const ptsB = this.segmentPoints(segB);
+
+    const joinPt = ptsA[ptsA.length - 1];
+
+    const perpA = this.perp(ptsA[ptsA.length - 2], ptsA[ptsA.length - 1]);
+
+    const perpB = this.perp(ptsB[0], ptsB[1]);
+
+    const endPerp = !segA.options.end.cap ? this.rotateMiter(perpA, segA.options.end.angle) : perpA;
+    const startPerp = !segB.options.start.cap ? this.rotateMiter(perpB, segB.options.start.angle) : perpB;
+
+    const [jx, jy] = joinPt;
+
+    const outerA: [number, number] = [jx + endPerp[0] * half, jy + endPerp[1] * half];
+    const innerA: [number, number] = [jx - endPerp[0] * half, jy - endPerp[1] * half];
+    const outerB: [number, number] = [jx + startPerp[0] * half, jy + startPerp[1] * half];
+    const innerB: [number, number] = [jx - startPerp[0] * half, jy - startPerp[1] * half];
+
+    verts.push(outerA[0], outerA[1], -1.0);
+    verts.push(innerA[0], innerA[1], 1.0);
+    verts.push(outerB[0], outerB[1], -1.0);
+
+    verts.push(innerA[0], innerA[1], 1.0);
+    verts.push(innerB[0], innerB[1], 1.0);
+    verts.push(outerB[0], outerB[1], -1.0);
+
+    return verts;
+  }
+
   tessellateSegment(seg: AbsPathSegment, stops: GradientStop[]): number[] {
     const verts: number[] = [];
     const half = seg.options.thickness / 2;
@@ -958,5 +1005,4 @@ export class SVGService {
     }
     return [...stops[stops.length - 1].color];
   }
-
 }
