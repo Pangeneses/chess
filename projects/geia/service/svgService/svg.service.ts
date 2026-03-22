@@ -951,13 +951,26 @@ tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
     this.lineIntersect(innerA, tA, innerB, tB) ?? innerA;
 
   // --- EMIT JOIN TRIS ---
-  verts.push(outerMiter[0], outerMiter[1], t, -1, 1);
-  verts.push(innerMiter[0], innerMiter[1], t,  1, 1);
-  verts.push(outerB[0],     outerB[1],     t, -1, 1);
+  const turn = tA[0] * tB[1] - tA[1] * tB[0];
 
+// Tri 1 is always the same
+verts.push(outerMiter[0], outerMiter[1], t, -1, 1);
+verts.push(innerMiter[0], innerMiter[1], t,  1, 1);
+verts.push(outerB[0],     outerB[1],     t, -1, 1);
+
+// Tri 2 flips depending on turn direction
+if (turn > 0) {
+  // left turn
   verts.push(innerMiter[0], innerMiter[1], t,  1, 1);
   verts.push(innerB[0],     innerB[1],     t,  1, 1);
   verts.push(outerB[0],     outerB[1],     t, -1, 1);
+} else {
+  // right turn — flip winding
+  verts.push(innerMiter[0], innerMiter[1], t,  1, 1);
+  verts.push(outerB[0],     outerB[1],     t, -1, 1);
+  verts.push(innerB[0],     innerB[1],     t,  1, 1);
+}
+
 
   return verts;
 }
