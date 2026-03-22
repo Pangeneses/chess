@@ -138,8 +138,10 @@
 .machine-frame,
 .machine-frame-pages,
 .machine-frame-page {
-  flex: 1;
+  position: absolute;
+  inset: 0;
   height: 100%;
+  width: 100%;
 }
 
 .machine-pages-card {
