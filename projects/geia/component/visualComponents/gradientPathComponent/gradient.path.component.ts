@@ -152,6 +152,20 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     }
   }
 
+  private detectCompositorScale(): number {
+    const div = document.createElement('div');
+    div.style.width = '100px';
+    div.style.height = '1px';
+    div.style.position = 'fixed';
+    div.style.top = '0';
+    div.style.left = '0';
+    div.style.visibility = 'hidden';
+    document.body.appendChild(div);
+    const rect = div.getBoundingClientRect();
+    document.body.removeChild(div);
+    return rect.width / 100;
+  }
+
   private onResize() {
     const canvas = this.canvasRef.nativeElement;
     const w = this.canvasWidth;
@@ -178,6 +192,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const segments = this.svg.toSegments(this.path);
     if (segments.length === 0) return;
 
+    console.log(this.detectCompositorScale());
     const thickness = this.thickness * this.hiddenScale;
     console.log(thickness);
     for (const seg of segments) {
