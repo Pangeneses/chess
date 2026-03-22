@@ -865,9 +865,7 @@ export class SVGService {
     for (let i = 0; i < segments.length; i++) {
       verts.push(...this.tessellateSegment(segments[i]));
       if (i < segments.length - 1) {
-        const joinVerts = this.tessellateMiterJoin(segments[i], segments[i + 1]);
-        console.log('join verts', joinVerts.length, joinVerts);
-        verts.push(...joinVerts);
+        verts.push(...this.tessellateMiterJoin(segments[i], segments[i + 1]));
       }
     }
 
@@ -882,6 +880,9 @@ export class SVGService {
     const verts: number[] = [];
     const half = segA.options.thickness / 2;
     const t = segA.endT;
+
+    console.log('segA.end', segA.options.end);
+console.log('segB.start', segB.options.start);
 
     const [jx, jy] = segA.type === 'L' || segA.type === 'Z' ? [segA.x1, segA.y1] : this.segmentPoints(segA).at(-1)!;
 
@@ -972,7 +973,7 @@ export class SVGService {
       const [bnx, bny] = perps[i + 1];
       const at = tOf(i);
       const bt = tOf(i + 1);
-
+      
       // x y t side kind
       verts.push(ax + anx * half, ay + any * half, at, 1.0, 0.0);
       verts.push(ax - anx * half, ay - any * half, at, -1.0, 0.0);
