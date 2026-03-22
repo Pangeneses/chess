@@ -19,7 +19,10 @@
 }
 
 .list-view-tree {
-  flex: 0 0 3rem;
+  position: relative;
+  height: auto;
+  min-height: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
