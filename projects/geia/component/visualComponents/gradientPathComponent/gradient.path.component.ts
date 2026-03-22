@@ -159,8 +159,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
       floats.push(x, y, ...this.fill);
     }
 
-    this.renderDebugPoints(segments);
-
     for (const seg of segments) {
       const verts = this.svg.tessellateSegment(seg, this.stops);
       for (let i = 0; i < verts.length; i += 6) {
@@ -187,6 +185,8 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
 
     gl.drawArrays(gl.TRIANGLES, 0, floats.length / 6);
+
+    this.renderDebugPoints(segments);
   }
 
   private renderDebugPoints(segments: AbsPathSegment[]): void {
