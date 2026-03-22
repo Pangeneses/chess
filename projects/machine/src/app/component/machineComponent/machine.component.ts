@@ -85,7 +85,7 @@ export class MachineComponent {
     const card = this.framePagesRef.nativeElement;
     const h = card.clientHeight;
     const w = card.clientWidth;
-    const offset = this.borderThickness / 2;
+    const offset = 0; //this.borderThickness / 2;
  
     this.framePagesHeight = h;
     this.framePagesWidth = w;
