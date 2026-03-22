@@ -142,14 +142,14 @@
   width: 100%;
 }
 
-.machine-frame-pages,
-.machine-pages-card {
-  position: absolute;
+.machine-pages-card {  
+  position: relative;
   flex: 0 0 25rem;
   height: 100%;
   padding: 16px;
 }
 
+.machine-frame-pages,
 .machine-pages {
   position: absolute;
   inset: 0;
@@ -157,13 +157,14 @@
   width: 100%;
 }
 
-.machine-frame-page,
 .machine-page-card {
+  position: relative;
   flex: 1;
   height: 100%;
   padding: 16px;
 }
 
+.machine-frame-page,
 .machine-page {
   position: absolute;
   inset: 0;
