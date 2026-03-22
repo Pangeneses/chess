@@ -951,7 +951,7 @@ tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
     this.lineIntersect(innerA, tA, innerB, tB) ?? innerA;
 
   // --- EMIT JOIN TRIS ---
-  const turn = tA[0] * tB[1] - tA[1] * tB[0];
+  const turn = tA[1] * tB[0] - tA[0] * tB[1];
 
 // Tri 1 is always the same
 verts.push(outerMiter[0], outerMiter[1], t, -1, 1);
