@@ -138,6 +138,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const thickness = this.thickness * 1.33;
     for (const seg of segments) {
       seg.options.thickness = thickness;
+      console.log(window.devicePixelRatio, screen.width, screen.height, window.innerWidth, window.innerHeight);
     }
 
     const floats: number[] = [];
