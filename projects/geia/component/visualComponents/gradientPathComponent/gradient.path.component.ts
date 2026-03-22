@@ -17,9 +17,9 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     { offset: 0.5, color: [0.85, 0.85, 0.85, 1.0] },
     { offset: 1.0, color: [0.18, 0.18, 0.18, 1.0] },
   ];
-  @Input() thickness: number = 16;
+  @Input() thickness: number = 6;
   @Input() fill: [number, number, number, number] = [0, 0, 0, 0];
-  @Input() dpr: number = window.innerWidth/screen.width || 1;
+  @Input() dpr: number = window.devicePixelRatio || 1;
 
   @ViewChild('glCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
@@ -112,11 +112,11 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const canvas = this.canvasRef.nativeElement;
     const w = this.canvasWidth;
     const h = this.canvasHeight;
+    console.log(w, h);
     canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;
     canvas.width = Math.round(w * this.dpr);
     canvas.height = Math.round(h * this.dpr);
-    console.log(canvas);
     this.render();
   }
 
