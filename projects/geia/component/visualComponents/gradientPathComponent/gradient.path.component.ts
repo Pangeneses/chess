@@ -19,7 +19,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
   ];
   @Input() thickness: number = 16;
   @Input() fill: [number, number, number, number] = [0, 0, 0, 0];
-  @Input() dpr: number = window.devicePixelRatio || 1;
+  @Input() dpr: number = 2; //window.devicePixelRatio || 1;
 
   @ViewChild('glCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
