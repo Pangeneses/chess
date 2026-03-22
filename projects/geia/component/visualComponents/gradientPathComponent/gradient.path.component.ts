@@ -91,12 +91,14 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
       return u_stopColors[15];
     }
 
-    void main() {
-      // side: -1 outer, +1 inner → map to 0..1 for gradient
-      float side = v_kind > 0.5 ? -v_side : v_side;
-      float t = (side + 1.0) / 2.0;
-      gl_FragColor = sampleGrad(t);
-    }
+void main() {
+  if (v_kind > 0.5) {
+    gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0); // bright red for joins
+  } else {
+    float t = (v_side + 1.0) / 2.0;
+    gl_FragColor = sampleGrad(t);
+  }
+}
   `;
 
   ngAfterViewInit() {
