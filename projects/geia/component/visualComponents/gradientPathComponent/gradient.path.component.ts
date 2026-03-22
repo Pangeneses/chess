@@ -112,12 +112,25 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const canvas = this.canvasRef.nativeElement;
     const w = this.canvasWidth;
     const h = this.canvasHeight;
-    console.log(w, h);
     canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;
     canvas.width = Math.round(w * this.dpr);
     canvas.height = Math.round(h * this.dpr);
     this.render();
+  }
+
+  detectHiDPI(): boolean {
+    const div = document.createElement('div');
+    div.style.width = '1px';
+    div.style.height = '1px';
+    div.style.position = 'absolute';
+    div.style.top = '-10000px';
+    document.body.appendChild(div);
+
+    const rect = div.getBoundingClientRect();
+    document.body.removeChild(div);
+
+    return rect.width < 1;
   }
 
   private render() {
@@ -127,7 +140,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const W = this.canvasRef.nativeElement.width;
     const H = this.canvasRef.nativeElement.height;
 
-    console.log(W, H);
+    console.log(this.detectHiDPI());
     gl.viewport(0, 0, W, H);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
