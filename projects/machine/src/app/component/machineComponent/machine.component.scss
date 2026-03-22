@@ -5,6 +5,10 @@
   width: 100%;
 }
 
+:host {
+  --border-offset: 16px;
+}
+
 *,
 *::before,
 *::after {
@@ -131,6 +135,7 @@
   width: 80%;
   display: flex;
   flex-direction: row;
+  padding: var(--border-offset);
 }
 
 .machine-frame {
@@ -157,6 +162,7 @@
   position: relative;
   flex: 1;
   height: 100%;
+  padding: var(--border-offset);
 }
 
 .machine-frame-page,
