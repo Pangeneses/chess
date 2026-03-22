@@ -223,6 +223,8 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
         // outer — red
         floats.push(x + nx * half, y + ny * half, 1, 0, 0, 1);
+        // outer — green
+        floats.push(x, y, 0, 1, 0, 1);
         // inner — blue
         floats.push(x - nx * half, y - ny * half, 0, 0, 1, 1);
       }
@@ -230,7 +232,6 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
 
     if (this.program) {
-    console.log(gl.getUniformLocation(this.program, 'u_resolution'));
       gl.useProgram(this.program);
       gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), this.canvasWidth, this.canvasHeight);
       gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
