@@ -117,7 +117,8 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const cssWidth = 100;
     const expectedPixels = Math.round(cssWidth * this.dpr);
 
-    const testVerts = new Float32Array([0, 0.5, 1, 1, 1, 1, cssWidth, 0.5, 1, 1, 1, 1]);
+    const cy = canvas.height / 2;
+    const testVerts = new Float32Array([0, cy, 1, 1, 1, 1, cssWidth, cy, 1, 1, 1, 1]);
 
     if (this.program) {
       gl.viewport(0, 0, canvas.width, canvas.height);
