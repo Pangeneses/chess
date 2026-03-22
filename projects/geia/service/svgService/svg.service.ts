@@ -914,6 +914,7 @@ export class SVGService {
     const pts = this.segmentPoints(seg);
     const n = pts.length;
 
+    // arc lengths for t interpolation
     const arcLengths: number[] = [0];
     for (let i = 1; i < n; i++) {
       arcLengths.push(arcLengths[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -921,15 +922,40 @@ export class SVGService {
     const segLen = arcLengths[n - 1] || 1;
     const tOf = (i: number) => seg.startT + (arcLengths[i] / segLen) * (seg.endT - seg.startT);
 
+    // tangent helpers
+    const tangentOf = (a: [number, number], b: [number, number]): [number, number] => {
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy) || 1;
+      return [dx / len, dy / len];
+    };
+
+    // setback distances — how far to pull the body end back from the join point
+    const startSetback = !seg.options.start.cap ? half * Math.tan(Math.abs((seg.options.start as MiterOptions).angle) / 2) : 0;
+
+    const endSetback = !seg.options.end.cap ? half * Math.tan(Math.abs((seg.options.end as MiterOptions).angle) / 2) : 0;
+
+    // setback start and end positions along tangent
+    const tStart = tangentOf(pts[0], pts[1]);
+    const tEnd = tangentOf(pts[n - 2], pts[n - 1]);
+
+    const startPt: [number, number] = [pts[0][0] + tStart[0] * startSetback, pts[0][1] + tStart[1] * startSetback];
+
+    const endPt: [number, number] = [pts[n - 1][0] - tEnd[0] * endSetback, pts[n - 1][1] - tEnd[1] * endSetback];
+
+    // build working point list with setback applied at ends
+    const wpts: Array<[number, number]> = [startPt, ...pts.slice(1, n - 1), endPt];
+
+    // perps — straight perpendicular at all points, no miter rotation
     const perps: Array<[number, number]> = [];
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < wpts.length; i++) {
       if (i === 0) {
-        perps.push(this.perp(pts[0], pts[1]));
-      } else if (i === n - 1) {
-        perps.push(this.perp(pts[i - 1], pts[i]));
+        perps.push(this.perp(wpts[0], wpts[1]));
+      } else if (i === wpts.length - 1) {
+        perps.push(this.perp(wpts[i - 1], wpts[i]));
       } else {
-        const p1 = this.perp(pts[i - 1], pts[i]);
-        const p2 = this.perp(pts[i], pts[i + 1]);
+        const p1 = this.perp(wpts[i - 1], wpts[i]);
+        const p2 = this.perp(wpts[i], wpts[i + 1]);
         const mx = p1[0] + p2[0];
         const my = p1[1] + p2[1];
         const len = Math.hypot(mx, my) || 1;
@@ -937,9 +963,9 @@ export class SVGService {
       }
     }
 
-    for (let i = 0; i < n - 1; i++) {
-      const [ax, ay] = pts[i];
-      const [bx, by] = pts[i + 1];
+    for (let i = 0; i < wpts.length - 1; i++) {
+      const [ax, ay] = wpts[i];
+      const [bx, by] = wpts[i + 1];
       const [anx, any] = perps[i];
       const [bnx, bny] = perps[i + 1];
       const at = tOf(i);
