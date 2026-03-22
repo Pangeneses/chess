@@ -58,7 +58,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
           return mix(u_stopColors[i], u_stopColors[i + 1], f);
         }
       }
-      return u_stopColors[u_stopCount - 1];
+      return u_stopColors[15];
     }
 
     void main() {
@@ -111,17 +111,20 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
   private initGL() {
     const canvas = this.canvasRef.nativeElement;
     this.gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
-    if (!this.gl) { console.error('GradientPathComponent: WebGL not supported'); return; }
+    if (!this.gl) {
+      console.error('GradientPathComponent: WebGL not supported');
+      return;
+    }
     const gl = this.gl;
     this.borderProgram = this.buildProgram(gl, this.BORDER_VERT, this.BORDER_FRAG);
-    this.fillProgram   = this.buildProgram(gl, this.FILL_VERT,   this.FILL_FRAG);
+    this.fillProgram = this.buildProgram(gl, this.FILL_VERT, this.FILL_FRAG);
     this.vbo = gl.createBuffer();
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   }
 
   private buildProgram(gl: WebGLRenderingContext, vert: string, frag: string): WebGLProgram | null {
-    const vs = this.compileShader(gl, gl.VERTEX_SHADER,   vert);
+    const vs = this.compileShader(gl, gl.VERTEX_SHADER, vert);
     const fs = this.compileShader(gl, gl.FRAGMENT_SHADER, frag);
     if (!vs || !fs) return null;
     const prog = gl.createProgram()!;
@@ -149,9 +152,9 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     const canvas = this.canvasRef.nativeElement;
     const w = this.canvasWidth;
     const h = this.canvasHeight;
-    canvas.style.width  = `${w}px`;
+    canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;
-    canvas.width  = Math.round(w * this.dpr);
+    canvas.width = Math.round(w * this.dpr);
     canvas.height = Math.round(h * this.dpr);
     this.render();
   }
@@ -160,8 +163,8 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     if (!this.gl || !this.borderProgram || !this.fillProgram || !this.path) return;
 
     const gl = this.gl;
-    const W  = this.canvasRef.nativeElement.width;
-    const H  = this.canvasRef.nativeElement.height;
+    const W = this.canvasRef.nativeElement.width;
+    const H = this.canvasRef.nativeElement.height;
 
     gl.viewport(0, 0, W, H);
     gl.clearColor(0, 0, 0, 0);
@@ -209,25 +212,25 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
     const n = Math.min(this.stops.length, 16);
     const offsets = new Float32Array(16);
-    const colors  = new Float32Array(64);
+    const colors = new Float32Array(64);
     for (let i = 0; i < n; i++) {
-      offsets[i]        = this.stops[i].offset;
+      offsets[i] = this.stops[i].offset;
       colors[i * 4 + 0] = this.stops[i].color[0];
       colors[i * 4 + 1] = this.stops[i].color[1];
       colors[i * 4 + 2] = this.stops[i].color[2];
       colors[i * 4 + 3] = this.stops[i].color[3];
     }
-    gl.uniform1i( gl.getUniformLocation(this.borderProgram, 'u_stopCount'),   n);
+    gl.uniform1i(gl.getUniformLocation(this.borderProgram, 'u_stopCount'), n);
     gl.uniform1fv(gl.getUniformLocation(this.borderProgram, 'u_stopOffsets'), offsets);
-    gl.uniform4fv(gl.getUniformLocation(this.borderProgram, 'u_stopColors'),  colors);
+    gl.uniform4fv(gl.getUniformLocation(this.borderProgram, 'u_stopColors'), colors);
 
     gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(borderFloats), gl.DYNAMIC_DRAW);
 
-    const aBorderPos  = gl.getAttribLocation(this.borderProgram, 'a_position');
+    const aBorderPos = gl.getAttribLocation(this.borderProgram, 'a_position');
     const aBorderSide = gl.getAttribLocation(this.borderProgram, 'a_side');
     gl.enableVertexAttribArray(aBorderPos);
-    gl.vertexAttribPointer(aBorderPos,  2, gl.FLOAT, false, BORDER_STRIDE, 0);
+    gl.vertexAttribPointer(aBorderPos, 2, gl.FLOAT, false, BORDER_STRIDE, 0);
     gl.enableVertexAttribArray(aBorderSide);
     gl.vertexAttribPointer(aBorderSide, 1, gl.FLOAT, false, BORDER_STRIDE, 2 * Float32Array.BYTES_PER_ELEMENT);
     gl.drawArrays(gl.TRIANGLES, 0, borderFloats.length / 3);
@@ -238,13 +241,13 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   private renderDebugPoints(segments: AbsPathSegment[]): void {
     if (!this.gl || !this.fillProgram) return;
-    const gl   = this.gl;
+    const gl = this.gl;
     const half = segments[0]?.options.thickness / 2;
     const floats: number[] = [];
 
     for (const seg of segments) {
       const pts = this.svg.segmentPoints(seg);
-      const n   = pts.length;
+      const n = pts.length;
       for (let i = 0; i < n; i++) {
         const [x, y] = pts[i];
         floats.push(x, y, 1, 1, 1, 1);
@@ -259,10 +262,11 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
           const mx = p1[0] + p2[0];
           const my = p1[1] + p2[1];
           const len = Math.hypot(mx, my) || 1;
-          nx = mx / len; ny = my / len;
+          nx = mx / len;
+          ny = my / len;
         }
         floats.push(x + nx * half, y + ny * half, 1, 0, 0, 1);
-        floats.push(x,             y,             0, 1, 0, 1);
+        floats.push(x, y, 0, 1, 0, 1);
         floats.push(x - nx * half, y - ny * half, 0, 0, 1, 1);
       }
     }
@@ -283,13 +287,13 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
   private renderDebugTris(segments: AbsPathSegment[]): void {
     if (!this.gl || !this.fillProgram) return;
-    const gl   = this.gl;
+    const gl = this.gl;
     const half = segments[0]?.options.thickness / 2;
     const floats: number[] = [];
 
     for (const seg of segments) {
       const pts = this.svg.segmentPoints(seg);
-      const n   = pts.length;
+      const n = pts.length;
       for (let i = 0; i < n - 1; i++) {
         const [ax, ay] = pts[i];
         const [bx, by] = pts[i + 1];
@@ -301,10 +305,18 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
         const c_b: [number, number] = [bx, by];
         const i_b: [number, number] = [bx - pa[0] * half, by - pa[1] * half];
         const y: [number, number, number, number] = [1, 1, 0, 1];
-        this.pushLine(floats, o_a, c_a, y); this.pushLine(floats, c_a, o_b, y); this.pushLine(floats, o_b, o_a, y);
-        this.pushLine(floats, c_a, o_b, y); this.pushLine(floats, o_b, c_b, y); this.pushLine(floats, c_b, c_a, y);
-        this.pushLine(floats, c_a, i_a, y); this.pushLine(floats, i_a, c_b, y); this.pushLine(floats, c_b, c_a, y);
-        this.pushLine(floats, i_a, c_b, y); this.pushLine(floats, c_b, i_b, y); this.pushLine(floats, i_b, i_a, y);
+        this.pushLine(floats, o_a, c_a, y);
+        this.pushLine(floats, c_a, o_b, y);
+        this.pushLine(floats, o_b, o_a, y);
+        this.pushLine(floats, c_a, o_b, y);
+        this.pushLine(floats, o_b, c_b, y);
+        this.pushLine(floats, c_b, c_a, y);
+        this.pushLine(floats, c_a, i_a, y);
+        this.pushLine(floats, i_a, c_b, y);
+        this.pushLine(floats, c_b, c_a, y);
+        this.pushLine(floats, i_a, c_b, y);
+        this.pushLine(floats, c_b, i_b, y);
+        this.pushLine(floats, i_b, i_a, y);
       }
     }
 
