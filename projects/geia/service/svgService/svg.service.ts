@@ -861,7 +861,7 @@ export class SVGService {
 
   tessellateSegment(seg: AbsPathSegment, stops: GradientStop[]): number[] {
     const verts: number[] = [];
-    const half = (seg.options.thickness/2);
+    const half = seg.options.thickness / 2;
     const pts = this.segmentPoints(seg);
     const n = pts.length;
 
