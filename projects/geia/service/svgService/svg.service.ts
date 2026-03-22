@@ -101,6 +101,11 @@ export interface GradientStop {
 export class SVGService {
   constructor() {}
 
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
+  /*                                               POINTS                                                  */
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
   public toPoints(d: string): Array<[number, number]> {
     const points: Array<[number, number]> = [];
     let cx = 0,
@@ -454,6 +459,34 @@ export class SVGService {
     }
   }
 
+  public segmentPoints(seg: AbsPathSegment): Array<[number, number]> {
+    const pts: Array<[number, number]> = [];
+    switch (seg.type) {
+      case 'L':
+      case 'Z':
+        pts.push([seg.x0, seg.y0], [seg.x1, seg.y1]);
+        break;
+      case 'C':
+        pts.push([seg.x0, seg.y0]);
+        this.sampleCubic(seg.x0, seg.y0, seg.c1x, seg.c1y, seg.c2x, seg.c2y, seg.x1, seg.y1, pts);
+        break;
+      case 'Q':
+        pts.push([seg.x0, seg.y0]);
+        this.sampleQuadratic(seg.x0, seg.y0, seg.cx, seg.cy, seg.x1, seg.y1, pts);
+        break;
+      case 'A':
+        pts.push([seg.x0, seg.y0]);
+        this.sampleArc(seg.x0, seg.y0, seg.rx, seg.ry, seg.rot, seg.large, seg.sweep, seg.x1, seg.y1, pts);
+        break;
+    }
+    return pts;
+  }
+
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
+  /*                                              SEGMENTS                                                 */
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
   toSegments(d: string): AbsPathSegment[] {
     const segments: AbsPathSegment[] = [];
     let cx = 0,
@@ -819,29 +852,117 @@ export class SVGService {
     return diff;
   }
 
-  public segmentPoints(seg: AbsPathSegment): Array<[number, number]> {
-    const pts: Array<[number, number]> = [];
-    switch (seg.type) {
-      case 'L':
-      case 'Z':
-        pts.push([seg.x0, seg.y0], [seg.x1, seg.y1]);
-        break;
-      case 'C':
-        pts.push([seg.x0, seg.y0]);
-        this.sampleCubic(seg.x0, seg.y0, seg.c1x, seg.c1y, seg.c2x, seg.c2y, seg.x1, seg.y1, pts);
-        break;
-      case 'Q':
-        pts.push([seg.x0, seg.y0]);
-        this.sampleQuadratic(seg.x0, seg.y0, seg.cx, seg.cy, seg.x1, seg.y1, pts);
-        break;
-      case 'A':
-        pts.push([seg.x0, seg.y0]);
-        this.sampleArc(seg.x0, seg.y0, seg.rx, seg.ry, seg.rot, seg.large, seg.sweep, seg.x1, seg.y1, pts);
-        break;
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
+  /*                                              TESELATE                                                 */
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
+  tessellatePath(segments: AbsPathSegment[]): number[] {
+    const verts: number[] = [];
+
+    const closed = segments.length > 0 && segments[segments.length - 1].type === 'Z';
+
+    for (let i = 0; i < segments.length; i++) {
+      verts.push(...this.tessellateSegment(segments[i]));
+      if (i < segments.length - 1) {
+        verts.push(...this.tessellateMiterJoin(segments[i], segments[i + 1]));
+      }
     }
-    return pts;
+
+    if (closed) {
+      verts.push(...this.tessellateMiterJoin(segments[segments.length - 1], segments[0]));
+    }
+
+    return verts;
   }
 
+  tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
+    const verts: number[] = [];
+    const half = segA.options.thickness / 2;
+    const t = segA.endT;
+
+    const [jx, jy] = segA.type === 'L' || segA.type === 'Z' ? [segA.x1, segA.y1] : this.segmentPoints(segA).at(-1)!;
+
+    const tangentA = this.segEndTangent(segA);
+    const tangentB = this.segStartTangent(segB);
+
+    const perpA = this.perp([0, 0], tangentA);
+    const perpB = this.perp([0, 0], tangentB);
+
+    const endPerp = !segA.options.end.cap ? this.rotateMiter(perpA, segA.options.end.angle) : perpA;
+    const startPerp = !segB.options.start.cap ? this.rotateMiter(perpB, segB.options.start.angle) : perpB;
+
+    const outerA: [number, number] = [jx + endPerp[0] * half, jy + endPerp[1] * half];
+    const innerA: [number, number] = [jx - endPerp[0] * half, jy - endPerp[1] * half];
+    const outerB: [number, number] = [jx + startPerp[0] * half, jy + startPerp[1] * half];
+    const innerB: [number, number] = [jx - startPerp[0] * half, jy - startPerp[1] * half];
+
+    verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
+    verts.push(innerA[0], innerA[1], t, 1.0, 1.0);
+    verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
+
+    verts.push(innerA[0], innerA[1], t, 1.0, 1.0);
+    verts.push(innerB[0], innerB[1], t, 1.0, 1.0);
+    verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
+
+    return verts;
+  }
+
+  tessellateSegment(seg: AbsPathSegment): number[] {
+    const verts: number[] = [];
+    const half = seg.options.thickness / 2;
+    const pts = this.segmentPoints(seg);
+    const n = pts.length;
+
+    const arcLengths: number[] = [0];
+    for (let i = 1; i < n; i++) {
+      arcLengths.push(arcLengths[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    }
+    const segLen = arcLengths[n - 1] || 1;
+    const tOf = (i: number) => seg.startT + (arcLengths[i] / segLen) * (seg.endT - seg.startT);
+
+    const perps: Array<[number, number]> = [];
+    for (let i = 0; i < n; i++) {
+      if (i === 0) {
+        perps.push(this.perp(pts[0], pts[1]));
+      } else if (i === n - 1) {
+        perps.push(this.perp(pts[i - 1], pts[i]));
+      } else {
+        const p1 = this.perp(pts[i - 1], pts[i]);
+        const p2 = this.perp(pts[i], pts[i + 1]);
+        const mx = p1[0] + p2[0];
+        const my = p1[1] + p2[1];
+        const len = Math.hypot(mx, my) || 1;
+        perps.push([mx / len, my / len]);
+      }
+    }
+
+    for (let i = 0; i < n - 1; i++) {
+      const [ax, ay] = pts[i];
+      const [bx, by] = pts[i + 1];
+      const [anx, any] = perps[i];
+      const [bnx, bny] = perps[i + 1];
+      const at = tOf(i);
+      const bt = tOf(i + 1);
+
+      // x y t side kind
+      verts.push(ax + anx * half, ay + any * half, at, -1.0, 0.0);
+      verts.push(ax - anx * half, ay - any * half, at, 1.0, 0.0);
+      verts.push(bx + bnx * half, by + bny * half, bt, -1.0, 0.0);
+
+      verts.push(ax - anx * half, ay - any * half, at, 1.0, 0.0);
+      verts.push(bx - bnx * half, by - bny * half, bt, 1.0, 0.0);
+      verts.push(bx + bnx * half, by + bny * half, bt, -1.0, 0.0);
+    }
+
+    return verts;
+  }
+
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
+  /*                                           TESELATE FILL                                               */
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
   tessellateFill(segments: AbsPathSegment[]): Array<[number, number]> {
     if (segments.length === 0) return [];
     if (segments[segments.length - 1].type !== 'Z') return [];
@@ -871,107 +992,6 @@ export class SVGService {
     return verts;
   }
 
-  tessellatePath(segments: AbsPathSegment[], stops: GradientStop[]): number[] {
-    const verts: number[] = [];
-
-    for (let i = 0; i < segments.length; i++) {
-      verts.push(...this.tessellateSegment(segments[i], stops));
-      if (i < segments.length - 1) {
-        verts.push(...this.tessellateMiterJoin(segments[i], segments[i + 1]));
-      }
-    }
-
-    return verts;
-  }
-
-  tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
-    const verts: number[] = [];
-    const half = segA.options.thickness / 2;
-
-    const ptsA = this.segmentPoints(segA);
-    const ptsB = this.segmentPoints(segB);
-
-    const joinPt = ptsA[ptsA.length - 1];
-
-    const perpA = this.perp(ptsA[ptsA.length - 2], ptsA[ptsA.length - 1]);
-
-    const perpB = this.perp(ptsB[0], ptsB[1]);
-
-    const endPerp = !segA.options.end.cap ? this.rotateMiter(perpA, segA.options.end.angle) : perpA;
-    const startPerp = !segB.options.start.cap ? this.rotateMiter(perpB, segB.options.start.angle) : perpB;
-
-    const [jx, jy] = joinPt;
-
-    const outerA: [number, number] = [jx + endPerp[0] * half, jy + endPerp[1] * half];
-    const innerA: [number, number] = [jx - endPerp[0] * half, jy - endPerp[1] * half];
-    const outerB: [number, number] = [jx + startPerp[0] * half, jy + startPerp[1] * half];
-    const innerB: [number, number] = [jx - startPerp[0] * half, jy - startPerp[1] * half];
-
-    verts.push(outerA[0], outerA[1], -1.0);
-    verts.push(innerA[0], innerA[1], 1.0);
-    verts.push(outerB[0], outerB[1], -1.0);
-
-    verts.push(innerA[0], innerA[1], 1.0);
-    verts.push(innerB[0], innerB[1], 1.0);
-    verts.push(outerB[0], outerB[1], -1.0);
-
-    return verts;
-  }
-
-  tessellateSegment(seg: AbsPathSegment, stops: GradientStop[]): number[] {
-    const verts: number[] = [];
-    const half = seg.options.thickness / 2;
-    const pts = this.segmentPoints(seg);
-    const n = pts.length;
-
-    const perps: Array<[number, number]> = [];
-    for (let i = 0; i < n; i++) {
-      if (i === 0) {
-        const p = this.perp(pts[0], pts[1]);
-        perps.push(!seg.options.start.cap ? this.rotateMiter(p, seg.options.start.angle) : p);
-      } else if (i === n - 1) {
-        const p = this.perp(pts[i - 1], pts[i]);
-        perps.push(!seg.options.end.cap ? this.rotateMiter(p, seg.options.end.angle) : p);
-      } else {
-        const p1 = this.perp(pts[i - 1], pts[i]);
-        const p2 = this.perp(pts[i], pts[i + 1]);
-        const mx = p1[0] + p2[0];
-        const my = p1[1] + p2[1];
-        const len = Math.hypot(mx, my) || 1;
-        perps.push([mx / len, my / len]);
-      }
-    }
-
-    const c0 = this.sampleGradient(0.0, stops); // one edge
-    const c1 = this.sampleGradient(0.5, stops); // center
-    const c2 = this.sampleGradient(1.0, stops); // other edge
-
-    for (let i = 0; i < n - 1; i++) {
-      const [ax, ay] = pts[i];
-      const [bx, by] = pts[i + 1];
-      const [anx, any] = perps[i];
-      const [bnx, bny] = perps[i + 1];
-
-      verts.push(ax + anx * half, ay + any * half, ...c0);
-      verts.push(ax, ay, ...c1);
-      verts.push(bx + bnx * half, by + bny * half, ...c0);
-
-      verts.push(ax, ay, ...c1);
-      verts.push(bx + bnx * half, by + bny * half, ...c0);
-      verts.push(bx, by, ...c1);
-
-      verts.push(ax, ay, ...c1);
-      verts.push(ax - anx * half, ay - any * half, ...c2);
-      verts.push(bx, by, ...c1);
-
-      verts.push(ax - anx * half, ay - any * half, ...c2);
-      verts.push(bx, by, ...c1);
-      verts.push(bx - bnx * half, by - bny * half, ...c2);
-    }
-
-    return verts;
-  }
-
   public rotateMiter(n: [number, number], angle: number): [number, number] {
     const cos = Math.cos(angle / 2);
     const sin = Math.sin(angle / 2);
@@ -985,6 +1005,11 @@ export class SVGService {
     return [-dy / len, dx / len];
   }
 
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
+  /*                                              GRADIENT                                                 */
+  /*********************************************************************************************************/
+  /*********************************************************************************************************/
   sampleGradient(t: number, stops: GradientStop[]): [number, number, number, number] {
     if (stops.length === 0) return [1, 1, 1, 1];
     if (t <= stops[0].offset) return [...stops[0].color];
