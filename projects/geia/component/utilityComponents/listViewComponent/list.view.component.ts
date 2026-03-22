@@ -22,10 +22,12 @@ export class ListViewComponent implements OnInit {
   expanded = new Set<string>();
   visibleNodes = new Map<string, ListViewNode[]>();
 
+  numVisible = 0;
+
   constructor() {}
 
   ngOnInit() {
-    
+    this.numVisible = this.visibleNodes.size;
   }
 
   toggle(id: string, children: ListViewNode[]) {
@@ -36,6 +38,7 @@ export class ListViewComponent implements OnInit {
       this.expanded.add(id);
       this.visibleNodes.set(id, children);
     }
+    this.numVisible = this.visibleNodes.size;
   }
 
   isExpanded(id: string): boolean {
