@@ -117,8 +117,7 @@ export class MachineComponent {
   machineTree: ListViewNode[] = [
   {
     id: "ProfilePage",
-    label: "Profile",
-    children: []
+    label: "Profile"
   },
   {
     id: "AccountPage",
@@ -141,8 +140,8 @@ export class MachineComponent {
     ]
   },
   {
-    id: "RUNTIMEPage",
-    label: "RUNTIME",
+    id: "RuntimePage",
+    label: "Runtime",
     children: [
       { id: "EnterprisePage", label: "Enterprise" },
       { id: "WindowPage", label: "Window" },
@@ -159,10 +158,11 @@ export class MachineComponent {
     children: [
       { id: "BinaryBindingPage", label: "Binary" },
       { id: "JSONBindingPage", label: "JSON" },
-      { id: "XMLBindingPage", label: "XM" },
-      { id: "XAMLBindingPage", label: "XAM" },
+      { id: "XMLBindingPage", label: "XML" },
+      { id: "HTMLBindingPage", label: "HTML" },
       { id: "QIFBindingPage", label: "QIF" },
-      { id: "PostgresBindingPage", label: "Postgres" }
+      { id: "PostgresBindingPage", label: "PostgreSQL" },
+      { id: "MongoBindingPage", label: "MongoDB" }
     ]
   },
   {
@@ -180,7 +180,7 @@ export class MachineComponent {
     id: "LibraryPage",
     label: "Library",
     children: [
-      { id: "CObjectPage", label: "CObject" },
+      { id: "ObjectPage", label: "Object" },
       { id: "LanePage", label: "Lane" },
       { id: "IteratorPage", label: "Iterator" },
       { id: "OperatorPage", label: "Operator" },
@@ -192,12 +192,12 @@ export class MachineComponent {
     id: "UXPage",
     label: "UX",
     children: [
-      { id: "XamlResourcePage", label: "Xaml Resource" },
-      { id: "XamlControlPage", label: "Xaml Control" },
-      { id: "XamlPgPage", label: "Xaml Page" },
-      { id: "XamlToolBarPage", label: "Xaml Tool Bar" },
-      { id: "XamlWidgetPage", label: "Xaml Widget" },
-      { id: "XamlContextMenuPage", label: "Xaml Context Menu" }
+      { id: "ResourcePage", label: "UX Resource" },
+      { id: "ControlPage", label: "UX Control" },
+      { id: "PgPage", label: "UX Page" },
+      { id: "ToolBarPage", label: "UX Tool Bar" },
+      { id: "WidgetPage", label: "UX Widget" },
+      { id: "ContextMenuPage", label: "UX Context Menu" }
     ]
   },
   {
