@@ -151,7 +151,6 @@
   display: flex;
   flex-direction: row;
   padding: 1.5rem;
-  overflow-y: scroll;
 }
 
 .machine-frame-pages {
@@ -165,6 +164,7 @@
   flex: 1;
   min-width: 0;
   height: 100%;
+  overflow-y: scroll;
 }
 
 .machine-page-card {
