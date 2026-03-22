@@ -875,7 +875,6 @@ export class SVGService {
 
     return verts;
   }
-
 tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
   const verts: number[] = [];
   const half = segA.options.thickness / 2;
@@ -892,73 +891,35 @@ tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
   const perpA = this.perp(A_prev, A_join);
   const perpB = this.perp(B_join, B_next);
 
-  // --- OUTER EDGE ---
-  const A_prev_outer: [number, number] = [
-    A_prev[0] + perpA[0] * half,
-    A_prev[1] + perpA[1] * half,
-  ];
-  const A_join_outer: [number, number] = [
+  const outerA: [number, number] = [
     A_join[0] + perpA[0] * half,
     A_join[1] + perpA[1] * half,
   ];
-
-  const B_join_outer: [number, number] = [
-    B_join[0] + perpB[0] * half,
-    B_join[1] + perpB[1] * half,
-  ];
-  const B_next_outer: [number, number] = [
-    B_next[0] + perpB[0] * half,
-    B_next[1] + perpB[1] * half,
-  ];
-
-  const tA_outer = this.tangentOf(A_prev_outer, A_join_outer);
-  const tB_outer = this.tangentOf(B_join_outer, B_next_outer);
-
-  const outerMiter =
-    this.lineIntersect(A_join_outer, tA_outer, B_join_outer, tB_outer) ??
-    A_join_outer;
-
-  // --- INNER EDGE ---
-  const A_prev_inner: [number, number] = [
-    A_prev[0] - perpA[0] * half,
-    A_prev[1] - perpA[1] * half,
-  ];
-  const A_join_inner: [number, number] = [
+  const innerA: [number, number] = [
     A_join[0] - perpA[0] * half,
     A_join[1] - perpA[1] * half,
   ];
 
-  const B_join_inner: [number, number] = [
+  const outerB: [number, number] = [
+    B_join[0] + perpB[0] * half,
+    B_join[1] + perpB[1] * half,
+  ];
+  const innerB: [number, number] = [
     B_join[0] - perpB[0] * half,
     B_join[1] - perpB[1] * half,
   ];
-  const B_next_inner: [number, number] = [
-    B_next[0] - perpB[0] * half,
-    B_next[1] - perpB[1] * half,
-  ];
 
-  const tA_inner = this.tangentOf(A_prev_inner, A_join_inner);
-  const tB_inner = this.tangentOf(B_join_inner, B_next_inner);
+  // simple bevel: outerA → innerA → innerB → outerB
+  verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
+  verts.push(innerA[0], innerA[1], t,  1.0, 1.0);
+  verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
 
-  const innerMiter =
-    this.lineIntersect(A_join_inner, tA_inner, B_join_inner, tB_inner) ??
-    A_join_inner;
-
-  // Build the two triangles
-  const outerB = B_join_outer;
-  const innerB = B_join_inner;
-
-  verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
-  verts.push(innerMiter[0], innerMiter[1], t,  1.0, 1.0);
-  verts.push(outerB[0],     outerB[1],     t, -1.0, 1.0);
-
-  verts.push(innerMiter[0], innerMiter[1], t,  1.0, 1.0);
-  verts.push(innerB[0],     innerB[1],     t,  1.0, 1.0);
-  verts.push(outerB[0],     outerB[1],     t, -1.0, 1.0);
+  verts.push(innerA[0], innerA[1], t,  1.0, 1.0);
+  verts.push(innerB[0], innerB[1], t,  1.0, 1.0);
+  verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
 
   return verts;
 }
-
 
 
 
