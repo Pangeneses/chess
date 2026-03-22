@@ -884,31 +884,56 @@ tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
   const ptsA = this.segmentPoints(segA);
   const ptsB = this.segmentPoints(segB);
 
-  const A_join = ptsA[ptsA.length - 1];
-  const B_join = ptsB[0];
+  const nA = ptsA.length;
+  const nB = ptsB.length;
 
-  const perpA = this.perp(ptsA[ptsA.length - 2], A_join);
-  const perpB = this.perp(B_join, ptsB[1]);
+  // tangents at ends
+  const tEndA = this.tangentOf(ptsA[nA - 2], ptsA[nA - 1]);
+  const tStartB = this.tangentOf(ptsB[0], ptsB[1]);
+
+  // same setback logic as tessellateSegment
+  const endSetbackA = !segA.options.end.cap
+    ? half * Math.tan(Math.abs((segA.options.end as MiterOptions).angle) / 2)
+    : 0;
+
+  const startSetbackB = !segB.options.start.cap
+    ? half * Math.tan(Math.abs((segB.options.start as MiterOptions).angle) / 2)
+    : 0;
+
+  // body end / start points (matching tessellateSegment)
+  const A_end: [number, number] = [
+    ptsA[nA - 1][0] - tEndA[0] * endSetbackA,
+    ptsA[nA - 1][1] - tEndA[1] * endSetbackA,
+  ];
+
+  const B_start: [number, number] = [
+    ptsB[0][0] + tStartB[0] * startSetbackB,
+    ptsB[0][1] + tStartB[1] * startSetbackB,
+  ];
+
+  // perps at those ends
+  const perpA = this.perp(ptsA[nA - 2], ptsA[nA - 1]);
+  const perpB = this.perp(ptsB[0], ptsB[1]);
 
   const outerA: [number, number] = [
-    A_join[0] + perpA[0] * half,
-    A_join[1] + perpA[1] * half,
+    A_end[0] + perpA[0] * half,
+    A_end[1] + perpA[1] * half,
   ];
   const innerA: [number, number] = [
-    A_join[0] - perpA[0] * half,
-    A_join[1] - perpA[1] * half,
+    A_end[0] - perpA[0] * half,
+    A_end[1] - perpA[1] * half,
   ];
 
   const outerB: [number, number] = [
-    B_join[0] + perpB[0] * half,
-    B_join[1] + perpB[1] * half,
+    B_start[0] + perpB[0] * half,
+    B_start[1] + perpB[1] * half,
   ];
   const innerB: [number, number] = [
-    B_join[0] - perpB[0] * half,
-    B_join[1] - perpB[1] * half,
+    B_start[0] - perpB[0] * half,
+    B_start[1] - perpB[1] * half,
   ];
 
-  // bevel join: outerA → innerA → innerB → outerB
+  // bevel join between body edges (no centerline involved)
   verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
   verts.push(innerA[0], innerA[1], t,  1.0, 1.0);
   verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
