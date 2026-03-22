@@ -148,15 +148,22 @@
 .machine-pages-card {
   position: relative;
   flex: 0 0 25rem;
+  display: flex;
+  flex-direction: row;
   padding: 0.5rem;
 }
 
-.machine-frame-pages,
-.machine-pages {
+.machine-frame-pages {
   position: absolute;
   inset: 0;
   height: 100%;
   width: 100%;
+}
+
+.machine-pages {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
 }
 
 .machine-page-card {
