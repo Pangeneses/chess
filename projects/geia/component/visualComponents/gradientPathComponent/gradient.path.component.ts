@@ -17,7 +17,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     { offset: 0.5, color: [0.85, 0.85, 0.85, 1.0] },
     { offset: 1.0, color: [0.18, 0.18, 0.18, 1.0] },
   ];
-  @Input() thickness: number = 6;
+  @Input() thickness: number = 16;
   @Input() fill: [number, number, number, number] = [0, 0, 0, 0];
   @Input() dpr: number = window.devicePixelRatio || 1;
 
