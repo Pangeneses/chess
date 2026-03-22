@@ -1,13 +1,11 @@
 .list-view-container {
   position: relative;
   inset: 0;
-  height: 100%;
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.25rem;
-  overflow-y: scroll;
 }
 
 .list-view-header {
@@ -22,6 +20,7 @@
 
 .list-view-tree {
   position: relative;
+  height: auto;
   min-height: 0;
   width: 100%;
   display: flex;
