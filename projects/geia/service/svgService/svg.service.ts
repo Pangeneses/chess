@@ -876,53 +876,67 @@ export class SVGService {
     return verts;
   }
 
-  tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
-    const verts: number[] = [];
-    const half = segA.options.thickness / 2;
-    const t = segA.endT;
+tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
+  const verts: number[] = [];
+  const half = segA.options.thickness / 2;
+  const t = segA.endT;
 
-    const ptsA = this.segmentPoints(segA);
-    const ptsB = this.segmentPoints(segB);
+  const ptsA = this.segmentPoints(segA);
+  const ptsB = this.segmentPoints(segB);
 
-    const [jx, jy] = ptsA[ptsA.length - 1];
+  // join point (shared end/start)
+  const [jx, jy] = ptsA[ptsA.length - 1];
 
-    const perpA = this.perp(ptsA[ptsA.length - 2], ptsA[ptsA.length - 1]);
-    const perpB = this.perp(ptsB[0], ptsB[1]);
+  // perps at the join
+  const perpA = this.perp(ptsA[ptsA.length - 2], ptsA[ptsA.length - 1]);
+  const perpB = this.perp(ptsB[0], ptsB[1]);
 
-    // tangent directions
-    const tA = this.tangentOf(
-      [ptsA[ptsA.length - 2][0] + perpA[0] * half, ptsA[ptsA.length - 2][1] + perpA[1] * half],
+  // outer / inner edge points at the join
+  const outerA: [number, number] = [jx + perpA[0] * half, jx + perpA[1] * half];
+  const innerA: [number, number] = [jx - perpA[0] * half, jy - perpA[1] * half];
+  const outerB: [number, number] = [jx + perpB[0] * half, jy + perpB[1] * half];
+  const innerB: [number, number] = [jx - perpB[0] * half, jy - perpB[1] * half];
 
-      [ptsA[ptsA.length - 1][0] + perpA[0] * half, ptsA[ptsA.length - 1][1] + perpA[1] * half],
-    );
+  // edge tangents (offset edges, not centerline)
+  const outerATan = this.tangentOf(
+    [ptsA[ptsA.length - 2][0] + perpA[0] * half,
+     ptsA[ptsA.length - 2][1] + perpA[1] * half],
+    outerA
+  );
+  const outerBTan = this.tangentOf(
+    [ptsB[0][0] + perpB[0] * half,
+     ptsB[0][1] + perpB[1] * half],
+    outerB
+  );
 
-    const tB = this.tangentOf(
-      [ptsB[0][0] + perpB[0] * half, ptsB[0][1] + perpB[1] * half],
+  const innerATan = this.tangentOf(
+    [ptsA[ptsA.length - 2][0] - perpA[0] * half,
+     ptsA[ptsA.length - 2][1] - perpA[1] * half],
+    innerA
+  );
+  const innerBTan = this.tangentOf(
+    [ptsB[0][0] - perpB[0] * half,
+     ptsB[0][1] - perpB[1] * half],
+    innerB
+  );
 
-      [ptsB[1][0] + perpB[0] * half, ptsB[1][1] + perpB[1] * half],
-    );
+  // intersect outer edges
+  const outerMiter = this.lineIntersect(outerA, outerATan, outerB, outerBTan) ?? outerA;
+  // intersect inner edges
+  const innerMiter = this.lineIntersect(innerA, innerATan, innerB, innerBTan) ?? innerA;
 
-    // outer and inner edge endpoints at join for each segment
-    const outerA: [number, number] = [jx + perpA[0] * half, jy + perpA[1] * half];
-    const innerA: [number, number] = [jx - perpA[0] * half, jy - perpA[1] * half];
-    const outerB: [number, number] = [jx + perpB[0] * half, jy + perpB[1] * half];
-    const innerB: [number, number] = [jx - perpB[0] * half, jy - perpB[1] * half];
+  // two tris: [outer miter, inner miter, outerB] and [inner miter, innerB, outerB]
+  verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
+  verts.push(innerMiter[0], innerMiter[1], t,  1.0, 1.0);
+  verts.push(outerB[0],     outerB[1],     t, -1.0, 1.0);
 
-    // intersect outer edges
-    const outerMiter = this.lineIntersect(outerA, tA, outerB, tB) ?? outerA;
-    // intersect inner edges
-    const innerMiter = this.lineIntersect(innerA, tA, innerB, tB) ?? innerA;
+  verts.push(innerMiter[0], innerMiter[1], t,  1.0, 1.0);
+  verts.push(innerB[0],     innerB[1],     t,  1.0, 1.0);
+  verts.push(outerB[0],     outerB[1],     t, -1.0, 1.0);
 
-    verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
-    verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
-    verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
+  return verts;
+}
 
-    verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
-    verts.push(innerB[0], innerB[1], t, 1.0, 1.0);
-    verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
-
-    return verts;
-  }
 
   private tangentOf(a: [number, number], b: [number, number]): [number, number] {
     const dx = b[0] - a[0];
