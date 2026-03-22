@@ -43,7 +43,7 @@
   width: auto;
   display: flex;
   flex-direction: row-reverse;
-  gap: 1.0rem;
+  gap: 1rem;
   padding: 0.25rem;
   background-color: #00000080;
   border: 2px solid #d2d2d2;
@@ -58,7 +58,7 @@
   width: auto;
   display: flex;
   flex-direction: row-reverse;
-  gap: 1.0rem;
+  gap: 1rem;
   padding: 0.25rem;
   background-color: #00000080;
   border: 2px solid #d2d2d2;
@@ -82,9 +82,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.15rem;
-  filter: brightness(0) saturate(100%) 
-        invert(32%) sepia(18%) saturate(1000%) hue-rotate(275deg)
-        brightness(130%) contrast(105%);
+  filter: brightness(0) saturate(100%) invert(32%) sepia(18%) saturate(1000%) hue-rotate(275deg) brightness(130%) contrast(105%);
 }
 
 .machine-item-text {
@@ -147,10 +145,9 @@
   width: 100%;
 }
 
-.machine-pages-card {  
+.machine-pages-card {
   position: relative;
   flex: 0 0 25rem;
-  height: calc(100% - calc(2 * var(--border)));
   padding: var(--border);
 }
 
@@ -166,7 +163,6 @@
   position: relative;
   flex: 1;
   height: 100%;
-  height: calc(100% - calc(2 * var(--border)));
   padding: var(--border);
 }
 
