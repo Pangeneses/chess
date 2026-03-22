@@ -133,6 +133,7 @@ void main() {
     this.fillProgram = this.buildProgram(gl, this.FILL_VERT, this.FILL_FRAG);
     this.pathProgram = this.buildProgram(gl, this.PATH_VERT, this.PATH_FRAG);
     this.vbo = gl.createBuffer();
+    gl.disable(gl.CULL_FACE);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   }
