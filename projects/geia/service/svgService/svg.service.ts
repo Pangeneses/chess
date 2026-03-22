@@ -875,6 +875,7 @@ export class SVGService {
 
     return verts;
   }
+
 tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
   const verts: number[] = [];
   const half = segA.options.thickness / 2;
@@ -883,13 +884,11 @@ tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
   const ptsA = this.segmentPoints(segA);
   const ptsB = this.segmentPoints(segB);
 
-  const A_prev = ptsA[ptsA.length - 2];
   const A_join = ptsA[ptsA.length - 1];
   const B_join = ptsB[0];
-  const B_next = ptsB[1];
 
-  const perpA = this.perp(A_prev, A_join);
-  const perpB = this.perp(B_join, B_next);
+  const perpA = this.perp(ptsA[ptsA.length - 2], A_join);
+  const perpB = this.perp(B_join, ptsB[1]);
 
   const outerA: [number, number] = [
     A_join[0] + perpA[0] * half,
@@ -909,7 +908,7 @@ tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
     B_join[1] - perpB[1] * half,
   ];
 
-  // simple bevel: outerA → innerA → innerB → outerB
+  // bevel join: outerA → innerA → innerB → outerB
   verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
   verts.push(innerA[0], innerA[1], t,  1.0, 1.0);
   verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
@@ -920,7 +919,6 @@ tessellateMiterJoin(segA: AbsPathSegment, segB: AbsPathSegment): number[] {
 
   return verts;
 }
-
 
 
   private tangentOf(a: [number, number], b: [number, number]): [number, number] {
