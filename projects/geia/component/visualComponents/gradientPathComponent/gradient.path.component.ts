@@ -230,7 +230,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
     if (this.program) {
       gl.useProgram(this.program);
-      gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), W, H);
+      gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), this.canvasWidth, this.canvasHeight);
       gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(floats), gl.DYNAMIC_DRAW);
 
