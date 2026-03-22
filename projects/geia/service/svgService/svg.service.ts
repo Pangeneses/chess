@@ -970,15 +970,15 @@ export class SVGService {
       const [bnx, bny] = perps[i + 1];
       const at = tOf(i);
       const bt = tOf(i + 1);
-
+      
       // x y t side kind
-      verts.push(ax + anx * half, ay + any * half, at, -1.0, 0.0);
-      verts.push(ax - anx * half, ay - any * half, at, 1.0, 0.0);
-      verts.push(bx + bnx * half, by + bny * half, bt, -1.0, 0.0);
+      verts.push(ax + anx * half, ay + any * half, at, 1.0, 0.0);
+      verts.push(ax - anx * half, ay - any * half, at, -1.0, 0.0);
+      verts.push(bx + bnx * half, by + bny * half, bt, 1.0, 0.0);
 
-      verts.push(ax - anx * half, ay - any * half, at, 1.0, 0.0);
-      verts.push(bx - bnx * half, by - bny * half, bt, 1.0, 0.0);
-      verts.push(bx + bnx * half, by + bny * half, bt, -1.0, 0.0);
+      verts.push(ax - anx * half, ay - any * half, at, -1.0, 0.0);
+      verts.push(bx - bnx * half, by - bny * half, bt, -1.0, 0.0);
+      verts.push(bx + bnx * half, by + bny * half, bt, 1.0, 0.0);
     }
 
     return verts;
