@@ -895,31 +895,27 @@ export class SVGService {
       }
     }
 
-    const c0 = this.sampleGradient(0.0, stops); // one edge
-    const c1 = this.sampleGradient(0.5, stops); // center
-    const c2 = this.sampleGradient(1.0, stops); // other edge
-
     for (let i = 0; i < n - 1; i++) {
       const [ax, ay] = pts[i];
       const [bx, by] = pts[i + 1];
       const [anx, any] = perps[i];
       const [bnx, bny] = perps[i + 1];
 
-      verts.push(ax + anx * half, ay + any * half, ...c0);
-      verts.push(ax, ay, ...c1);
-      verts.push(bx + bnx * half, by + bny * half, ...c0);
+      verts.push(ax + anx * half, ay + any * half, -1.0);
+      verts.push(ax, ay, 0.0);
+      verts.push(bx + bnx * half, by + bny * half, -1.0);
 
-      verts.push(ax, ay, ...c1);
-      verts.push(bx + bnx * half, by + bny * half, ...c0);
-      verts.push(bx, by, ...c1);
+      verts.push(ax, ay, 0.0);
+      verts.push(bx + bnx * half, by + bny * half, -1.0);
+      verts.push(bx, by, 0.0);
 
-      verts.push(ax, ay, ...c1);
-      verts.push(ax - anx * half, ay - any * half, ...c2);
-      verts.push(bx, by, ...c1);
+      verts.push(ax, ay, 0.0);
+      verts.push(ax - anx * half, ay - any * half, 1.0);
+      verts.push(bx, by, 0.0);
 
-      verts.push(ax - anx * half, ay - any * half, ...c2);
-      verts.push(bx, by, ...c1);
-      verts.push(bx - bnx * half, by - bny * half, ...c2);
+      verts.push(ax - anx * half, ay - any * half, 1.0);
+      verts.push(bx, by, 0.0);
+      verts.push(bx - bnx * half, by - bny * half, 1.0);
     }
 
     return verts;
@@ -958,5 +954,4 @@ export class SVGService {
     }
     return [...stops[stops.length - 1].color];
   }
-
 }
