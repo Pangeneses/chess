@@ -924,7 +924,7 @@ export class SVGService {
     console.log(innerA, innerB, outerA, outerB, innerMiter, outerMiter);
 
     verts.push(innerA[0], innerA[1], t, 1.0, 1.0);
-    verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
+    verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
     verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
 
     verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
