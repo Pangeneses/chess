@@ -940,13 +940,13 @@ export class SVGService {
       verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
       verts.push(innerB[0], innerB[1], t, 1.0, 1.0);
     } else {
-      verts.push(innerB[0], innerB[1], t, 1.0, 1.0);
-      verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
-      verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
+      verts.push(outerA[0], outerA[1], t, 1.0, 1.0);
+      verts.push(outerMiter[0], outerMiter[1], t, 1.0, 1.0);
+      verts.push(innerMiter[0], innerMiter[1], t, -1.0, 1.0);
 
-      verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
-      verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
-      verts.push(innerA[0], innerA[1], t, 1.0, 1.0);
+      verts.push(outerMiter[0], outerMiter[1], t, 1.0, 1.0);
+      verts.push(innerMiter[0], innerMiter[1], t, -1.0, 1.0);
+      verts.push(outerB[0], innerB[1], t, 1.0, 1.0);
     }
 
     return verts;
