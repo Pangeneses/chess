@@ -75,7 +75,9 @@ export class MachineComponent {
     this.frameHeight = h;
     this.frameWidth = w;
 
-    this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
+    //this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
+
+    this.pathFrame = `M ${offset} ${offset} L ${-w + offset} ${-offset} L ${-w + offset} ${-h + offset} L ${-offset} ${h + offset} Z`;
   }
   
   framePagesHeight = 0;
