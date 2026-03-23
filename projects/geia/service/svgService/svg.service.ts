@@ -897,6 +897,8 @@ export class SVGService {
 
     const startSetbackB = !segB.options.start.cap ? half * Math.tan(Math.abs((segB.options.start as MiterOptions).angle) / 2) : 0;
 
+    console.log(endSetbackA, startSetbackB);
+
     const A_end: [number, number] = [ptsA[nA - 1][0] - tEndA[0] * endSetbackA, ptsA[nA - 1][1] - tEndA[1] * endSetbackA];
 
     const B_start: [number, number] = [ptsB[0][0] + tStartB[0] * startSetbackB, ptsB[0][1] + tStartB[1] * startSetbackB];
