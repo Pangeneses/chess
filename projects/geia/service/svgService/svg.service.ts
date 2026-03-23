@@ -889,7 +889,6 @@ export class SVGService {
     const nA = ptsA.length;
     const nB = ptsB.length;
 
-    // --- MATCH SEGMENT SETBACK LOGIC ---
     const tEndA = this.tangentOf(ptsA[nA - 2], ptsA[nA - 1]);
     const tStartB = this.tangentOf(ptsB[0], ptsB[1]);
 
@@ -901,7 +900,6 @@ export class SVGService {
 
     const B_start: [number, number] = [ptsB[0][0] + tStartB[0] * startSetbackB, ptsB[0][1] + tStartB[1] * startSetbackB];
 
-    // --- PERPS AT THOSE REAL ENDPOINTS ---
     const perpA = this.perp(ptsA[nA - 2], ptsA[nA - 1]);
     const perpB = this.perp(ptsB[0], ptsB[1]);
 
@@ -910,10 +908,6 @@ export class SVGService {
 
     const outerB: [number, number] = [B_start[0] + perpB[0] * half, B_start[1] + perpB[1] * half];
     const innerB: [number, number] = [B_start[0] - perpB[0] * half, B_start[1] - perpB[1] * half];
-
-    // --- OFFSET-EDGE TANGENTS FOR TRUE MITER ---
-    const A_prev_outer: [number, number] = [ptsA[nA - 2][0] + perpA[0] * half, ptsA[nA - 2][1] + perpA[1] * half];
-    const B_next_outer: [number, number] = [ptsB[1][0] + perpB[0] * half, ptsB[1][1] + perpB[1] * half];
 
     const tA = this.tangentOf(ptsA[nA - 2], ptsA[nA - 1]);
     const tB = this.tangentOf(ptsB[0], ptsB[1]);
@@ -928,8 +922,6 @@ export class SVGService {
     }
 
     const outerCollapsed = same(outerA, outerB) && same(outerA, outerMiter);
-
-    console.log(outerCollapsed);
 
     if (outerCollapsed) {
       verts.push(innerA[0], innerA[1], t, 1.0, 1.0);
