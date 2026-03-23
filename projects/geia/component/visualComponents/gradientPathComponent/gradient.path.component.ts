@@ -251,7 +251,7 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
     gl.drawArrays(gl.TRIANGLES, 0, pathVerts.length / 5);
 
     //this.renderDebugPoints(segments);
-    //this.renderDebugTris(segments);
+    this.renderDebugTris(segments);
   }
 
   private renderDebugPoints(segments: AbsPathSegment[]): void {
