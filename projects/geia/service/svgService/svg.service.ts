@@ -921,6 +921,8 @@ export class SVGService {
     const outerMiter = this.lineIntersect(outerA, tA, outerB, tB) ?? outerA;
     const innerMiter = this.lineIntersect(innerA, tA, innerB, tB) ?? innerA;
 
+    console.log(outerA, outerB, tA, tB);
+
     // --- EMIT JOIN TRIS ---
     verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
     verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
