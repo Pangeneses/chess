@@ -866,7 +866,7 @@ export class SVGService {
       verts.push(...this.tessellateSegment(segments[i]));
       if (i < segments.length - 1) {
         let stuff = this.tessellateMiterJoin(segments[i], segments[i + 1]);
-        // console.log(stuff);
+        console.log(stuff);
         verts.push(...stuff);
       }
     }
