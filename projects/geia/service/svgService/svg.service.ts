@@ -865,11 +865,9 @@ export class SVGService {
     for (let i = 0; i < segments.length; i++) {
       verts.push(...this.tessellateSegment(segments[i]));
       if (i < segments.length - 1) {
-
         let stuff = this.tessellateMiterJoin(segments[i], segments[i + 1]);
         console.log(stuff);
         verts.push(...stuff);
-
       }
     }
 
@@ -917,11 +915,10 @@ export class SVGService {
     const A_prev_outer: [number, number] = [ptsA[nA - 2][0] + perpA[0] * half, ptsA[nA - 2][1] + perpA[1] * half];
     const B_next_outer: [number, number] = [ptsB[1][0] + perpB[0] * half, ptsB[1][1] + perpB[1] * half];
 
-    const tA = this.tangentOf(A_prev_outer, outerA);
-    const tB = this.tangentOf(outerB, B_next_outer);
+    const tA = this.tangentOf(ptsA[nA - 2], ptsA[nA - 1]);
+    const tB = this.tangentOf(ptsB[0], ptsB[1]);
 
     const outerMiter = this.lineIntersect(outerA, tA, outerB, tB) ?? outerA;
-
     const innerMiter = this.lineIntersect(innerA, tA, innerB, tB) ?? innerA;
 
     // --- EMIT JOIN TRIS ---
