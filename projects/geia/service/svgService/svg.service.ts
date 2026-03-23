@@ -928,21 +928,21 @@ export class SVGService {
     }
 
     if (same(innerA, innerB) && same(innerA, innerMiter)) {
-      verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
-      verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
-      verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
-
-      verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
       verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
       verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
+      verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
+
+      verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
+      verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
+      verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
     } else {
-      verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
-      verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
-      verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
-
-      verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
       verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
       verts.push(outerB[0], outerB[1], t, -1.0, 1.0);
+      verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
+
+      verts.push(innerMiter[0], innerMiter[1], t, 1.0, 1.0);
+      verts.push(outerMiter[0], outerMiter[1], t, -1.0, 1.0);
+      verts.push(outerA[0], outerA[1], t, -1.0, 1.0);
     }
 
     return verts;
