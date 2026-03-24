@@ -32,7 +32,7 @@
         <app-component-forgot #formForgot></app-component-forgot>
       }
       @if (passportForm == PassportForm.User) {
-        <app-component-user #formProfile></app-component-user>
+        <app-component-user #formUser></app-component-user>
       }
       @if (passportForm == PassportForm.Wallet) {
         <app-component-wallet #formWallet></app-component-wallet>
@@ -62,9 +62,9 @@
           <img class="passport-tab-img" src="/icons/key-round.svg" alt="Forgot Password" />
         </div>
       }
-      @if (isTabProfile) {
-        <div class="passport-tab" (click)="onTab(PassportForm.Profile)">
-          <img class="passport-tab-img" src="/icons/user.svg" alt="Profile" />
+      @if (isTabUser) {
+        <div class="passport-tab" (click)="onTab(PassportForm.User)">
+          <img class="passport-tab-img" src="/icons/user.svg" alt="User" />
         </div>
       }
       @if (isTabJournal) {
