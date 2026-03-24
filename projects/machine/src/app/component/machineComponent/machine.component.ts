@@ -1,5 +1,6 @@
 ﻿import { CommonModule } from '@angular/common';
 import { Component, ViewChild, ElementRef, ChangeDetectorRef, inject, DOCUMENT } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 import { GradientPathComponent } from '@geia/component/visualComponents/gradientPathComponent/gradient.path.component';
 import { ListViewComponent } from '@geia/component/utilityComponents/listViewComponent/list.view.component';
@@ -17,7 +18,7 @@ type coord = {
 
 @Component({
   selector: 'app-component-machine',
-  imports: [CommonModule, GradientPathComponent, ListViewComponent],
+  imports: [CommonModule, RouterOutlet, GradientPathComponent, ListViewComponent],
   templateUrl: './machine.component.html',
   styleUrls: ['./machine.component.scss'],
 })
@@ -62,7 +63,7 @@ export class MachineComponent {
     this.computePagesFramePath();
     this.computePageFramePath();
   }
-  
+
   frameHeight = 0;
   frameWidth = 0;
 
@@ -70,14 +71,14 @@ export class MachineComponent {
     const card = this.frameRef.nativeElement;
     const h = card.clientHeight;
     const w = card.clientWidth;
-    const offset = this.borderThickness/2;
- 
+    const offset = this.borderThickness / 2;
+
     this.frameHeight = h;
     this.frameWidth = w;
 
     this.pathFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
-  
+
   framePagesHeight = 0;
   framePagesWidth = 0;
 
@@ -85,14 +86,14 @@ export class MachineComponent {
     const card = this.framePagesRef.nativeElement;
     const h = card.clientHeight;
     const w = card.clientWidth;
-    const offset = this.borderThickness/2;
- 
+    const offset = this.borderThickness / 2;
+
     this.framePagesHeight = h;
     this.framePagesWidth = w;
 
     this.pathPagesFrame = `M ${offset} ${offset} L ${w - offset} ${offset} L ${w - offset} ${h - offset} L ${offset} ${h - offset} Z`;
   }
-  
+
   framePageHeight = 0;
   framePageWidth = 0;
 
@@ -100,8 +101,8 @@ export class MachineComponent {
     const card = this.framePageRef.nativeElement;
     const h = card.clientHeight;
     const w = card.clientWidth;
-    const offset = this.borderThickness/2;
- 
+    const offset = this.borderThickness / 2;
+
     this.framePageHeight = h;
     this.framePageWidth = w;
 
@@ -115,121 +116,118 @@ export class MachineComponent {
   onLeafClick(leaf: ListViewLeaf) {}
 
   machineTree: ListViewNode[] = [
-  {
-    id: "ProfilePage",
-    label: "Profile"
-  },
-  {
-    id: "AccountPage",
-    label: "Account",
-    children: [
-      { id: "Level1AccountPage", label: "Level 1 Account" },
-      { id: "Level2AccountPage", label: "Level 2 Account" },
-      { id: "Level3AccountPage", label: "Level 3 Account" },
-      { id: "Level4AccountPage", label: "Level 4 Account" }
-    ]
-  },
-  {
-    id: "URIPage",
-    label: "URI",
-    children: [
-      { id: "ArchiveURIPage", label: "Archive" },
-      { id: "DatabaseURIPage", label: "Database" },
-      { id: "DirectoryURIPage", label: "Directory" },
-      { id: "NetworkURIPage", label: "Network URI" }
-    ]
-  },
-  {
-    id: "RuntimePage",
-    label: "Runtime",
-    children: [
-      { id: "EnterprisePage", label: "Enterprise" },
-      { id: "WindowPage", label: "Window" },
-      { id: "SoftDrivePage", label: "Drive" },
-      { id: "SoftPartitionPage", label: "Image" },
-      { id: "PromptPage", label: "Prompt" },
-      { id: "DebugPage", label: "Debug" },
-      { id: "MetricPage", label: "Metric" }
-    ]
-  },
-  {
-    id: "DataBindingPage",
-    label: "Data Binding",
-    children: [
-      { id: "BinaryBindingPage", label: "Binary" },
-      { id: "JSONBindingPage", label: "JSON" },
-      { id: "XMLBindingPage", label: "XML" },
-      { id: "HTMLBindingPage", label: "HTML" },
-      { id: "QIFBindingPage", label: "QIF" },
-      { id: "PostgresBindingPage", label: "PostgreSQL" },
-      { id: "MongoBindingPage", label: "MongoDB" }
-    ]
-  },
-  {
-    id: "IOPage",
-    label: "IO",
-    children: [
-      { id: "AcceleratorPage", label: "Accelerator" },
-      { id: "DevicePage", label: "Device" },
-      { id: "StoragePage", label: "Storage" },
-      { id: "MemoryPage", label: "Memory" },
-      { id: "ProcessorPage", label: "Processor" }
-    ]
-  },
-  {
-    id: "LibraryPage",
-    label: "Library",
-    children: [
-      { id: "ObjectPage", label: "Object" },
-      { id: "LanePage", label: "Lane" },
-      { id: "IteratorPage", label: "Iterator" },
-      { id: "OperatorPage", label: "Operator" },
-      { id: "ValuePage", label: "Value" },
-      { id: "ReturnPage", label: "Return" }
-    ]
-  },
-  {
-    id: "UXPage",
-    label: "UX",
-    children: [
-      { id: "ResourcePage", label: "UX Resource" },
-      { id: "ControlPage", label: "UX Control" },
-      { id: "PgPage", label: "UX Page" },
-      { id: "ToolBarPage", label: "UX Tool Bar" },
-      { id: "WidgetPage", label: "UX Widget" },
-      { id: "ContextMenuPage", label: "UX Context Menu" }
-    ]
-  },
-  {
-    id: "PipelinePage",
-    label: "Pipeline",
-    children: [
-      { id: "BitmapPage", label: "Bitmap" },
-      { id: "TopologyPage", label: "Topology" },
-      { id: "PreProcessPage", label: "Pre-Processing" },
-      { id: "PostProcessPage", label: "Post-Processing" },
-      { id: "ComputeKernelPage", label: "Compute Kernel" }
-    ]
-  },
-  {
-    id: "ProcessPage",
-    label: "Process",
-    children: [
-      { id: "ApplicationPage", label: "Application" },
-      { id: "ShellPage", label: "Shell" },
-      { id: "AsyncPage", label: "Async" },
-      { id: "RPCPage", label: "RPC" },
-      { id: "PipePage", label: "Pipe" },
-      { id: "SharedMemPage", label: "Shared Memory" }
-    ]
-  },
-  {
-    id: "ProjectIndexPage",
-    label: "Projects",
-    children: []
-  }
-];
-
+    {
+      id: 'ProfilePage',
+      label: 'Profile',
+    },
+    {
+      id: 'AccountPage',
+      label: 'Account',
+      children: [
+        { id: 'Level1AccountPage', label: 'Level 1 Account' },
+        { id: 'Level2AccountPage', label: 'Level 2 Account' },
+        { id: 'Level3AccountPage', label: 'Level 3 Account' },
+        { id: 'Level4AccountPage', label: 'Level 4 Account' },
+      ],
+    },
+    {
+      id: 'URIPage',
+      label: 'URI',
+      children: [
+        { id: 'ArchiveURIPage', label: 'Archive' },
+        { id: 'DatabaseURIPage', label: 'Database' },
+        { id: 'DirectoryURIPage', label: 'Directory' },
+        { id: 'NetworkURIPage', label: 'Network URI' },
+      ],
+    },
+    {
+      id: 'RuntimePage',
+      label: 'Runtime',
+      children: [
+        { id: 'EnterprisePage', label: 'Enterprise' },
+        { id: 'WindowPage', label: 'Window' },
+        { id: 'SoftDrivePage', label: 'Drive' },
+        { id: 'SoftPartitionPage', label: 'Image' },
+        { id: 'PromptPage', label: 'Prompt' },
+        { id: 'DebugPage', label: 'Debug' },
+        { id: 'StatsPage', label: 'Metric' },
+      ],
+    },
+    {
+      id: 'DataBindingPage',
+      label: 'Data Binding',
+      children: [
+        { id: 'BinaryBindingPage', label: 'Binary' },
+        { id: 'JSONBindingPage', label: 'JSON' },
+        { id: 'XMLBindingPage', label: 'XML' },
+        { id: 'HTMLBindingPage', label: 'HTML' },
+        { id: 'QIFBindingPage', label: 'QIF' },
+        { id: 'PostgresBindingPage', label: 'PostgreSQL' },
+        { id: 'MongoBindingPage', label: 'MongoDB' },
+      ],
+    },
+    {
+      id: 'IOPage',
+      label: 'IO',
+      children: [
+        { id: 'AcceleratorPage', label: 'Accelerator' },
+        { id: 'DevicePage', label: 'Device' },
+        { id: 'StoragePage', label: 'Storage' },
+        { id: 'MemoryPage', label: 'Memory' },
+        { id: 'ProcessorPage', label: 'Processor' },
+      ],
+    },
+    {
+      id: 'LibraryPage',
+      label: 'Library',
+      children: [
+        { id: 'ObjectPage', label: 'Object' },
+        { id: 'LanePage', label: 'Lane' },
+        { id: 'IteratorPage', label: 'Iterator' },
+        { id: 'OperatorPage', label: 'Operator' },
+        { id: 'ValuePage', label: 'Value' },
+        { id: 'ReturnPage', label: 'Return' },
+      ],
+    },
+    {
+      id: 'UXPage',
+      label: 'UX',
+      children: [
+        { id: 'ResourcePage', label: 'UX Resource' },
+        { id: 'ControlPage', label: 'UX Control' },
+        { id: 'FormPage', label: 'UX Form' },
+        { id: 'ToolbarPage', label: 'UX Toolbar' },
+        { id: 'WidgetPage', label: 'UX Widget' },
+        { id: 'ContextPage', label: 'UX Context Menu' },
+      ],
+    },
+    {
+      id: 'PipelinePage',
+      label: 'Pipeline',
+      children: [
+        { id: 'BitmapPage', label: 'Bitmap' },
+        { id: 'TopologyPage', label: 'Topology' },
+        { id: 'PreProcessPage', label: 'Pre-Processing' },
+        { id: 'PostProcessPage', label: 'Post-Processing' },
+        { id: 'ComputeKernelPage', label: 'Compute Kernel' },
+      ],
+    },
+    {
+      id: 'ProcessPage',
+      label: 'Process',
+      children: [
+        { id: 'ApplicationPage', label: 'Application' },
+        { id: 'ShellPage', label: 'Shell' },
+        { id: 'AsyncPage', label: 'Async' },
+        { id: 'RPCPage', label: 'RPC' },
+        { id: 'PipePage', label: 'Pipe' },
+        { id: 'SharedMemPage', label: 'Shared Memory' },
+      ],
+    },
+    {
+      id: 'ProjectIndexPage',
+      label: 'Projects',
+      children: [],
+    },
+  ];
 }
-
-

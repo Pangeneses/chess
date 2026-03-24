@@ -308,15 +308,9 @@ export class GradientPathComponent implements AfterViewInit, OnChanges, OnDestro
 
     const pathVerts = this.svg.tessellatePath(segments);
 
-    // each quad = 6 vertices = 2 tris, stride 5: x y t side kind
-    // draw outline of each quad (every 6 verts = one quad)
     for (let i = 0; i < pathVerts.length; i += 30) {
-      // quad 1: verts 0,1,2,3,4,5 → positions at 0,5 / 1,6 / 2,7 / 3,8 / 4,9
       const v = (offset: number): [number, number] => [pathVerts[i + offset], pathVerts[i + offset + 1]];
 
-      // tri 1 verts: 0, 5, 10 (first triangle of quad)
-      // tri 2 verts: 5, 15, 10 (second triangle of quad)
-      // outline the quad: outer_a → inner_a → inner_b → outer_b → outer_a
       const outer_a = v(0);
       const inner_a = v(5);
       const inner_b = v(15);

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { LoginComponent } from '../loginComponent/login.component';
 import { ForgotComponent } from '../forgotComponent/forgot.component';
-import { ProfileComponent } from '../profileComponent/profile.component';
+import { UserComponent } from '../userComponent/user.component';
 import { WalletComponent } from '../walletComponent/wallet.component';
 import { SettingsComponent } from '../settingsComponent/settings.component';
 import { UsersComponent } from '../usersComponent/users.component';
@@ -13,7 +13,7 @@ import { LogoutComponent } from '../logoutComponent/logout.component';
 export enum PassportForm {
   Login = 'LOGIN',
   Forgot = 'FORGOT',
-  Profile = 'PROFILE',
+  User = 'User',
   Journal = 'JOURNAL',
   Wallet = 'WALLET',
   Settings = 'SETTINGS',
@@ -24,22 +24,12 @@ export enum PassportForm {
 
 @Component({
   selector: 'app-component-passport',
-  imports: [
-    LoginComponent,
-    ForgotComponent,
-    ProfileComponent,
-    WalletComponent,
-    SettingsComponent,
-    UsersComponent,
-    ContactComponent,
-    LogoutComponent,
-    CommonModule,
-  ],
+  imports: [LoginComponent, ForgotComponent, UserComponent, WalletComponent, SettingsComponent, UsersComponent, ContactComponent, LogoutComponent, CommonModule],
   templateUrl: './passport.component.html',
   styleUrl: './passport.component.scss',
   host: {
     '[style.--passport-width]': 'width + "rem"',
-    '[style.--passport-height]': 'height + "rem"'
+    '[style.--passport-height]': 'height + "rem"',
   },
 })
 export class PassportComponent implements AfterContentInit {
@@ -54,7 +44,7 @@ export class PassportComponent implements AfterContentInit {
 
   @ViewChild('formLogin') formLogin!: LoginComponent;
   @ViewChild('formForgot') formForgot!: ForgotComponent;
-  @ViewChild('formProfile') formProfile!: ProfileComponent;
+  @ViewChild('formUser') formUser!: UserComponent;
   @ViewChild('formWallet') formWallet!: WalletComponent;
   @ViewChild('formSettings') formSettings!: SettingsComponent;
   @ViewChild('formUsers') formUsers!: UsersComponent;
@@ -66,8 +56,8 @@ export class PassportComponent implements AfterContentInit {
       this.passportForm = PassportForm.Login;
     } else if (this.isTabForgot == true) {
       this.passportForm = PassportForm.Forgot;
-    } else if (this.isTabProfile == true) {
-      this.passportForm = PassportForm.Profile;
+    } else if (this.isTabUser == true) {
+      this.passportForm = PassportForm.User;
     } else if (this.isTabJournal == true) {
       this.passportForm = PassportForm.Journal;
     } else if (this.isTabWallet == true) {
@@ -91,7 +81,7 @@ export class PassportComponent implements AfterContentInit {
         this.isTabUpdate = false;
         this.isTabDiscard = false;
         break;
-      case PassportForm.Profile:
+      case PassportForm.User:
         this.isTabUpdate = true;
         this.isTabDiscard = true;
         break;
@@ -133,7 +123,7 @@ export class PassportComponent implements AfterContentInit {
 
   @Input() isTabLogin: boolean = false;
   @Input() isTabForgot: boolean = false;
-  @Input() isTabProfile: boolean = false;
+  @Input() isTabUser: boolean = false;
   @Input() isTabJournal: boolean = false;
   @Input() isTabWallet: boolean = false;
   @Input() isTabSettings: boolean = false;
@@ -151,8 +141,8 @@ export class PassportComponent implements AfterContentInit {
         break;
       case PassportForm.Forgot:
         break;
-      case PassportForm.Profile:
-        this.formProfile.onUpdate();
+      case PassportForm.User:
+        this.formUser.onUpdate();
         break;
       case PassportForm.Wallet:
         this.formWallet.onUpdate();
@@ -188,8 +178,8 @@ export class PassportComponent implements AfterContentInit {
         this.isTabUpdate = false;
         this.isTabDiscard = false;
         break;
-      case PassportForm.Profile:
-        this.passportForm = PassportForm.Profile;
+      case PassportForm.User:
+        this.passportForm = PassportForm.User;
         this.isTabUpdate = true;
         this.isTabDiscard = true;
         break;
