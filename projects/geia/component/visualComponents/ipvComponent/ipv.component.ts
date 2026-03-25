@@ -1,7 +1,7 @@
 import { Component, Output, Input, EventEmitter } from '@angular/core';
 
 @Component({
-  selector: 'app-conponent-ipv',
+  selector: 'app-component-ipv',
   templateUrl: './ipv.component.html',
   styleUrls: ['./ipv.component.scss'],
 })

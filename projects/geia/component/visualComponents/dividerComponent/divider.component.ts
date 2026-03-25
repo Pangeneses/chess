@@ -3,7 +3,7 @@ import { Component, Input } from '@angular/core';
 export type Color = [number, number, number, number];
 
 @Component({
-  selector: 'app-conponent-divider',
+  selector: 'app-component-divider',
   template: `
     <div style="height:1rem; padding:0 {{ pad }}rem; display:flex; align-items:flex-end;">
       <div style="height:0.5rem; width:100%; border-bottom:{{ thickness }}px solid rgba({{ color[0] }},{{ color[1] }},{{ color[2] }},{{ color[3] }});"></div>

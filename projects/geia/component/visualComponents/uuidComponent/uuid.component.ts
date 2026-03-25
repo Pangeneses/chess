@@ -1,7 +1,7 @@
 import { Component, Output, Input, EventEmitter } from '@angular/core';
 
 @Component({
-  selector: 'app-conponent-uuid',
+  selector: 'app-component-uuid',
   templateUrl: './uuid.component.html',
   styleUrls: ['./uuid.component.scss'],
 })
