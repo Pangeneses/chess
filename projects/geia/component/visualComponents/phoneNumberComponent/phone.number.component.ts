@@ -220,7 +220,7 @@ export class PhoneNumberComponent {
     this.selectCountry = false;
   }
 
-  onBlur() {
+  onExit() {
     this.selectCountry = false;
   }
 }
