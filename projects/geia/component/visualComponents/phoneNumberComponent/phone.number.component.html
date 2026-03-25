@@ -20,7 +20,7 @@
     </select>
     <div class="ux-selection-card">
       @for (region of regions; track region.code) {
-        <div class="ux-region" (click)="selectFromUI(region.region)">
+        <div class="ux-region" (click)="selectFromUI(region.code)">
           <div class="ux-region-flag" [innerHTML]="region.flag"></div>
           <div class="ux-region-dial">{{ region.dialCode }}</div>
           <div class="ux-region-name">{{ region.name }}</div>
