@@ -5,8 +5,7 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   templateUrl: './mmm.component.html',
   styleUrls: ['./mmm.component.scss'],
 })
-export class MmmComponent {
-
+export class MMMComponent {
   @Output() emitNew = new EventEmitter<void>();
   @Output() emitFind = new EventEmitter<void>();
 
@@ -18,18 +17,11 @@ export class MmmComponent {
 
   isValid = false;
 
-  constructor() {
-  }
+  constructor() {}
 
-  onNew() {
+  onNew() {}
 
-  }
+  onFind() {}
 
-  onFind () {
-
-  }
-
-  onInput () {
-
-  }
+  onInput() {}
 }

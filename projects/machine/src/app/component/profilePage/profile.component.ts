@@ -1,11 +1,18 @@
-﻿import { CommonModule } from "@angular/common";
-import { Component } from "@angular/core";
+﻿import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 
-
+import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
+import { ChronoComponent } from '@geia/component/visualComponents/chronoComponent/chrono.component';
+import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
+import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
+import { AddressComponent } from '@geia/component/visualComponents/addressComponent/address.component';
+import { PostalCodeComponent } from '@geia/component/visualComponents/postalCodeComponent/postal.code.component';
+import { EmailComponent } from '@geia/component/visualComponents/emailComponent/email.component';
+import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
 @Component({
   selector: 'app-component-profile',
-  imports: [CommonModule],
+  imports: [CommonModule, UuidComponent, ChronoComponent, DividerComponent, BlockComponent, AddressComponent, PostalCodeComponent, EmailComponent, TextComponent],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss'],
 })
@@ -15,5 +22,5 @@ export class ProfileComponent {
 
 
 
-
+  
 }
