@@ -55,6 +55,7 @@
   align-items: center;
   gap: 0.15rem;
   overflow-y: scroll;
+  overflow-x: hidden;
   background-color: whitesmoke;
   border: 1px solid black;
 }
@@ -66,7 +67,6 @@
   flex-direction: row;
   padding: 0.25rem;
   gap: 0.25rem;
-  overflow: hidden;
 }
 
 .ux-region-flag {
