@@ -1,5 +1,5 @@
 <div class="ux-container">
-  <div class="ux-label"></div>
+  <div class="ux-label">{{ label }}</div>
   <input class="ux-input" type="text" [value]="txt" [class.invalid]="!isValid" />
   @if (ImpNew) {
     <div class="ux-new" (click)="onNew()">
