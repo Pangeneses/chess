@@ -1,0 +1,120 @@
+import { Component, OnInit, AfterViewInit, Output, Input, EventEmitter, ElementRef, HostListener } from '@angular/core';
+
+import { PhoneNumberUtil } from 'google-libphonenumber';
+import twemoji from 'twemoji';
+
+export interface Region {
+  code: string;
+  name: string;
+  dialCode: string;
+  flag: string;
+}
+
+@Component({
+  selector: 'app-component-region',
+  templateUrl: './region.component.html',
+  styleUrls: ['./region.component.scss'],
+})
+export class RegionComponent implements OnInit, AfterViewInit {
+  @Output() emitUpdated = new EventEmitter<Region>();
+
+  private phoneUtil = PhoneNumberUtil.getInstance();
+
+  constructor(private elRef: ElementRef) {}
+
+  regions: Region[] = [];
+
+  region: Region = { code: '', name: 'CA', dialCode: '', flag: '' };
+
+  selectCountry = false;
+
+  ngOnInit(): void {
+    this.buildRegionList();
+
+    this.updateCountry(this.region.name);
+  }
+
+  ngAfterViewInit(): void {
+    twemoji.parse(this.elRef.nativeElement, {
+      folder: 'svg',
+      ext: '.svg',
+    });
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocClick(event: MouseEvent) {
+    const clickedInside = this.elRef.nativeElement.contains(event.target);
+    if (!clickedInside) {
+      this.selectCountry = false;
+    }
+  }
+
+  private buildRegionList() {
+    try {
+      const regionSet = this.phoneUtil.getSupportedRegions();
+
+      const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+
+      this.regions = Array.from(regionSet)
+        .map((code) => ({
+          code: code,
+          name: regionNames.of(code) || code,
+          dialCode: '+' + this.phoneUtil.getCountryCodeForRegion(code),
+          flag: this.getFlagEmoji(code),
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+    } catch (err) {
+      console.error('Failed to build region map', err);
+
+      this.regions = [];
+    }
+  }
+
+  private getFlagEmoji(iso: string): string {
+    if (!iso || iso.length !== 2) return '🏳️';
+
+    const emoji = iso
+      .toUpperCase()
+      .split('')
+      .map((c) => String.fromCodePoint(127397 + c.charCodeAt(0)))
+      .join('');
+
+    return twemoji.parse(emoji, { folder: 'svg', ext: '.svg' });
+  }
+
+  selectACountry() {
+    this.selectCountry = !this.selectCountry;
+
+    if (this.selectCountry) {
+      setTimeout(() => {
+        const container = this.elRef.nativeElement.querySelector('.phone-selection-card');
+
+        if (container) {
+          twemoji.parse(container, { folder: 'svg', ext: '.svg' });
+        }
+      }, 0);
+    }
+  }
+
+  onSelectCountry(code: string) {
+    this.updateCountry(code);
+
+    this.selectCountry = false;
+  }
+
+  updateCountry(iso: string) {
+    this.region.name = iso.toUpperCase();
+
+    this.region.flag = this.getFlagEmoji(iso);
+
+    try {
+      const code = this.phoneUtil.getCountryCodeForRegion(iso);
+
+      this.region.dialCode = `+${code}`;
+
+      this.emitUpdated.emit();
+    } catch {
+      this.region.dialCode = '+';
+    }
+  }
+}
