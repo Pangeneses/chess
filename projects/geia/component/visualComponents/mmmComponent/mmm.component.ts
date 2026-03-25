@@ -12,12 +12,12 @@ export class MMMComponent implements OnChanges {
 
   @Input() label: string = '';
   @Input() mmm: MMM = [0, 0, 0];
-  
+
   txt: string = '';
 
   mil = 0;
   maj = 0;
-  min = 0; 
+  min = 0;
 
   isValid = false;
 
@@ -28,19 +28,25 @@ export class MMMComponent implements OnChanges {
     this.maj = 0;
     this.min = 0;
 
-    this.txt = this.mil + '.' + this.maj + '.' + this.min;
+    this.txt = this.mil + '.' + this.pad(this.maj) + '.' + this.pad(this.min);
   }
 
   ngOnChanges() {
     this.mil = this.mmm[0];
     this.maj = this.mmm[1];
     this.min = this.mmm[2];
+
+    this.txt = this.mil + '.' + this.pad(this.maj) + '.' + this.pad(this.min);
+  }
+
+  private pad(n: number): string {
+    return n.toString().padStart(3, '0');
   }
 
   onMil() {
     this.mil = this.mil + 1;
 
-    this.txt = this.mil + '.' + this.maj + '.' + this.min;
+    this.txt = this.mil + '.' + this.pad(this.maj) + '.' + this.pad(this.min);
 
     this.emitNext.emit();
   }
@@ -48,7 +54,7 @@ export class MMMComponent implements OnChanges {
   onMaj() {
     this.maj = this.maj + 1;
 
-    this.txt = this.mil + '.' + this.maj + '.' + this.min;
+    this.txt = this.mil + '.' + this.pad(this.maj) + '.' + this.pad(this.min);
 
     this.emitNext.emit();
   }
@@ -56,7 +62,7 @@ export class MMMComponent implements OnChanges {
   onMin() {
     this.min = this.min + 1;
 
-    this.txt = this.mil + '.' + this.maj + '.' + this.min;
+    this.txt = this.mil + '.' + this.pad(this.maj) + '.' + this.pad(this.min);
 
     this.emitNext.emit();
   }
