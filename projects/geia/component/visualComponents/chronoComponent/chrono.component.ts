@@ -14,7 +14,7 @@ export enum ChronoFormat {
 export class ChronoComponent implements OnChanges {
   @Output() emitNew = new EventEmitter<void>();
 
-  @Input() ImpNew = false;
+  @Input() ImpCurrent = false;
   @Input() format: ChronoFormat = ChronoFormat.CHRONO;
 
   @Input() label = '';
