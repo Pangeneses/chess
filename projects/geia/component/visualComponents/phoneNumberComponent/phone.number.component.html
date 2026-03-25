@@ -16,7 +16,7 @@
     <button class="ux-off-click" tabindex="0" (click)="onExit()">
       <img class="ux-off-click-ico" src="/icons/x.svg" alt="Close Ico" />
     </button>
-    <div class="ux-selection-card" tabindex="0" (blur)="onBlur()">
+    <div class="ux-selection-card" tabindex="0">
       @for (region of regions; track region.code) {
         <div class="ux-region" (click)="onSelectCountry(region.code)">
           <div class="ux-region-flag" [innerHTML]="region.flag"></div>
