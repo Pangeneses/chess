@@ -3,7 +3,7 @@ import { Component, ViewChild, ElementRef, ChangeDetectorRef, inject, DOCUMENT }
 import { RouterOutlet } from '@angular/router';
 
 import { GradientPathComponent } from '@geia/component/visualComponents/gradientPathComponent/gradient.path.component';
-import { ListViewComponent } from '@geia/component/utilityComponents/listViewComponent/list.view.component';
+import { ListViewComponent } from '@geia/component/visualComponents/listViewComponent/list.view.component';
 
 import { environment } from '@geia/environments/environment';
 
