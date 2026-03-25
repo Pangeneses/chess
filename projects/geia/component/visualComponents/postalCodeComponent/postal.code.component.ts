@@ -17,7 +17,9 @@ export class PostalCodeComponent {
 
   isValid = false;
 
-  constructor() {}
+  constructor() {
+    this.isValid = true;
+  }
 
   onNew() {}
 

@@ -17,7 +17,9 @@ export class IndexerComponent {
   index = 0;
   selected = this.list[this.index];
 
-  constructor() {}
+  constructor() {
+    this.isValid = true;
+  }
 
   onUp() {
     if (this.index + 1 !== this.list.length) {

@@ -9,7 +9,11 @@ export class AddressComponent {
   @Input() label: string = '';
   @Input() txt: string = '';
 
-  constructor() {}
+  isValid = true;
+
+  constructor() {
+    this.isValid = true;
+  }
 
   onInput(event: any) {
     let value: string = event.target.value;

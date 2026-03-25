@@ -17,7 +17,9 @@ export class ListComponent {
 
   isValid = false;
 
-  constructor() {}
+  constructor() {
+    this.isValid = true;
+  }
 
   onNew() {}
 

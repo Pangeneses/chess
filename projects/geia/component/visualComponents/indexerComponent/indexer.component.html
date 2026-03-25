@@ -1,6 +1,6 @@
 <div class="ux-container">
   <div class="ux-label"></div>
-  <div class="ux-textbox">{{selected}}</div>
+  <input class="ux-textbox" type="text" [value]="txt" [class.invalid]="!isValid" />
   <div class="ux-indexer">
     <button class="ux-chevron" (click)="onUp()">
       <img class="ux-ico" src="/icons/chevron-up.svg" alt="New Ico" />

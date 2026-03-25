@@ -1,11 +1,6 @@
 <div class="ux-container">
   <div class="ux-label"></div>
-  <div class="ux-textbox">
-    @if (isValid) {
-      <div class="ux-invalid"></div>
-      <input class="ux-textbox" type="text" [value]="txt" (input)="onInput($event)" />
-    }
-  </div>
+  <input class="ux-textbox" type="text" [value]="txt" [class.invalid]="!isValid" />
   @if (ImpNew) {
     <div class="ux-new" (click)="onNew()">
       <img class="ux-ico" src="/icons/file-plus-corner.svg" alt="New Ico" />

@@ -22,7 +22,9 @@ export class ChronoComponent implements OnChanges {
 
   isValid = false;
 
-  constructor() {}
+  constructor() {
+    this.isValid = true;
+  }
 
   ngOnChanges(): void {
     if (this.txt != null) {

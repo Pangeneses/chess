@@ -17,7 +17,9 @@ export class MMMComponent {
 
   isValid = false;
 
-  constructor() {}
+  constructor() {
+    this.isValid = true;
+  }
 
   onNew() {}
 

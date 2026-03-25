@@ -16,7 +16,9 @@ export class EmailComponent {
 
   isValid = false;
 
-  constructor() {}
+  constructor() {
+    this.isValid = true;
+  }
 
   onFind(): void {
     if (this.isValid) {

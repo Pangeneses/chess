@@ -13,13 +13,15 @@ export class UuidComponent {
   @Input() ImpFind: boolean = false;
 
   @Input() label: string = '';
-  
+
   @Input() txt: string = '';
   @Input() uid: bigint = 0n;
 
   isValid = false;
 
-  constructor() {}
+  constructor() {
+    this.isValid = true;
+  }
 
   onNew() {
     this.generate();

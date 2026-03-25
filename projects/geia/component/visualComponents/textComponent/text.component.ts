@@ -17,7 +17,9 @@ export class TextComponent {
 
   isValid = false;
 
-  constructor() {}
+  constructor() {
+    this.isValid = true;
+  }
 
   onNew() {}
 

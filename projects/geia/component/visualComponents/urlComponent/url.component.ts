@@ -17,7 +17,9 @@ export class UrlComponent {
 
   isValid = false;
 
-  constructor() {}
+  constructor() {
+    this.isValid = true;
+  }
 
   onNew() {}
 

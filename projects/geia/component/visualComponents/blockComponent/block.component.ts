@@ -9,5 +9,9 @@ export class BlockComponent {
   @Input() label: string = '';
   @Input() txt: string = '';
 
-  constructor() {}
+  isValid = true;
+
+  constructor() {
+    this.isValid = true;
+  }
 }
