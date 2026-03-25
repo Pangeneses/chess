@@ -103,13 +103,13 @@ export class PhoneNumberComponent {
   onInput(e: Event) {
     const input = e.target as HTMLInputElement;
 
-    const raw = input.txt.replace(/[^\d]/g, '');
+    const raw = input.value.replace(/[^\d]/g, '');
 
     this.txt = raw;
 
     this.formatCellphone();
 
-    input.txt = this.formatted;
+    input.value = this.formatted;
   }
 
   private formatCellphone() {
@@ -146,7 +146,7 @@ export class PhoneNumberComponent {
     this.formatted = formatted;
 
     if (this.phoneInput) {
-      this.phoneInput.nativeElement.txt = this.formatted;
+      this.phoneInput.nativeElement.value = this.formatted;
     }
   }
 

@@ -9,6 +9,7 @@ import { DividerComponent } from '@geia/component/visualComponents/dividerCompon
 import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
 import { AddressComponent } from '@geia/component/visualComponents/addressComponent/address.component';
 import { PostalCodeComponent } from '@geia/component/visualComponents/postalCodeComponent/postal.code.component';
+import { PhoneNumberComponent } from '@geia/component/visualComponents/phoneNumberComponent/phone.number.component';
 import { EmailComponent } from '@geia/component/visualComponents/emailComponent/email.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
@@ -26,6 +27,7 @@ import { EnterpriseService } from '@geia/service/pageServices/enterpriseService/
     BlockComponent,
     AddressComponent,
     PostalCodeComponent,
+    PhoneNumberComponent,
     EmailComponent,
     TextComponent,
   ],
