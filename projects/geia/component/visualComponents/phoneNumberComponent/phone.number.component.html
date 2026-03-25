@@ -1,7 +1,7 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
   
-  <app-component-region class="ux-region" (emitUpdated)="onUpdate($event)"></app-component-region>
+  <app-component-region class="ux-region" (emitUpdated)="onUpdated($event)"></app-component-region>
 
   <input class="ux-input" #uxInput type="tel" [placeholder]="placeholder" (input)="onInput($event)" />
 
