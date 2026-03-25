@@ -192,8 +192,8 @@
 .machine-page-router {
   flex: 1;
   height: 100%;
+  overflow: scroll;
   scrollbar-width: none; 
-  overflow-y: scroll;
 }
 
 .machine-pages::-webkit-scrollbar {
