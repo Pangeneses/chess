@@ -25,7 +25,7 @@ export class MMMComponent implements OnChanges {
     this.isValid = true;
   }
 
-  OnChanges() {
+  ngOnChanges() {
     this.mil = this.mmm[0];
     this.maj = this.mmm[1];
     this.min = this.mmm[2];
