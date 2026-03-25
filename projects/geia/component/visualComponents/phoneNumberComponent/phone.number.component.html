@@ -1,6 +1,6 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
-  <div class="ux-area-code" (click)="selectACountry()" >
+  <div class="ux-area-code" (click)="selectACountry()">
     <div class="ux-flag" [innerHTML]="flagEmoji"></div>
     <div class="ux-code">{{ dialCode }}</div>
     <img class="ux-down" src="/icons/chevron-up.svg" alt="Down Ico" />
@@ -13,10 +13,7 @@
   </div>
 
   @if (selectCountry) {
-    <button class="ux-off-click" tabindex="0" (click)="onExit()">
-      <img class="ux-off-click-ico" src="/icons/x.svg" alt="Close Ico" />
-    </button>
-    <div class="ux-selection-card" tabindex="0">
+    <div class="ux-selection-card" tabindex="0" (focusout)="onExit()">
       @for (region of regions; track region.code) {
         <div class="ux-region" (click)="onSelectCountry(region.code)">
           <div class="ux-region-flag" [innerHTML]="region.flag"></div>
