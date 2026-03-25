@@ -10,7 +10,7 @@ import { Profile, ProfileExtended } from '../../../types/pageTypes/profileTypes/
 @Injectable({
   providedIn: 'root',
 })
-export class ProfilePageService {
+export class ProfileService {
   readonly Profile_API = environment.endpoints.auth.baseV1 + '/Profiles';
 
   private currentProfileSubject = new BehaviorSubject<ProfileExtended | null>(null);

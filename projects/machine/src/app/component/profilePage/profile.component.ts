@@ -12,7 +12,7 @@ import { PostalCodeComponent } from '@geia/component/visualComponents/postalCode
 import { EmailComponent } from '@geia/component/visualComponents/emailComponent/email.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
-
+import { ProfileService } from '@geia/service/pageServices/profileService/profile.service';
 
 @Component({
   selector: 'app-component-profile',
@@ -35,7 +35,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 export class ProfileComponent {
   form: FormGroup;
 
-  constructor(private userService: UserService) {
-    this.form = userService.formBuilder();
+  constructor(private profileService: ProfileService) {
+    this.form = profileService.formBuilder();
   }
 }
