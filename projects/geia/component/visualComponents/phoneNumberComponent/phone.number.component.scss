@@ -21,7 +21,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: left;
+  justify-content: flex-start;
   padding-left: 0.5rem;
   outline: none;
   border: 1px solid rgb(65, 64, 64);
@@ -29,7 +29,7 @@
 }
 
 .ux-input.invalid {
-  background-color: #e6bfbf; 
+  background-color: #e6bfbf;
 }
 
 .ux-invalid {
