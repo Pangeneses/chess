@@ -29,7 +29,7 @@ export class PhoneNumberComponent {
 
   }
 
-  onInput () {
+  onInput (event: string) {
 
   }
 }

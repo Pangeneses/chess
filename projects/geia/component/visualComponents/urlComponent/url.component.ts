@@ -29,7 +29,7 @@ export class UrlComponent {
 
   }
 
-  onInput () {
+  onInput (event: string) {
 
   }
 }

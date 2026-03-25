@@ -29,7 +29,7 @@ export class TextComponent {
 
   }
 
-  onInput () {
+  onInput (event: string) {
 
   }
 }

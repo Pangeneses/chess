@@ -29,7 +29,7 @@ export class IpvComponent {
 
   }
 
-  onInput () {
+  onInput (event: string) {
 
   }
 }

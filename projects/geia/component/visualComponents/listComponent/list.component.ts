@@ -29,7 +29,7 @@ export class ListComponent {
 
   }
 
-  onInput () {
+  onInput (event: string) {
 
   }
 }
