@@ -20,7 +20,7 @@
 }
 
 .profile-page-section-one {
-  flex: 0 0 ;
+  flex: 0 0 calc(3rem + var(--border-offset));
   min-height: 0;
   width: 100%;
   display: flex;
