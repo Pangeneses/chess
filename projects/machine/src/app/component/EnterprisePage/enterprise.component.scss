@@ -2,7 +2,7 @@
   --offset: 0.20rem;
 }
 
-.profile-page-container {
+.enterprise-page-container {
   position: relative;
   inset: 0;
   height: 100%;
@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.profile-page-section-one {
+.enterprise-page-section-one {
   flex: 0 0 calc(3rem + var(--border-offset));
   min-height: 0;
   width: 100%;
@@ -28,7 +28,7 @@
   gap: var(--offset);
 }
 
-.profile-page-unique {
+.enterprise-page-unique {
   flex: 1;
   height: auto;
   min-height: 0;
@@ -37,17 +37,17 @@
   gap: var(--offset);
 }
 
-.profile-page-uuid {
+.enterprise-page-uuid {
   flex: 0 0 1.5rem;
   width: 100%;
 }
         
-.profile-page-mmm {
+.enterprise-page-mmm {
   flex: 0 0 1.5rem;
   width: 100%;
 }
 
-.profile-page-timestamp {
+.enterprise-page-timestamp {
   flex: 1;
   height: auto;
   min-height: 0;
@@ -56,22 +56,22 @@
   gap: var(--offset);  
 }
 
-.profile-page-created {
+.enterprise-page-created {
   flex: 0 0 1.5rem;
   width: 100%;
 }
 
-.profile-page-updated {
+.enterprise-page-updated {
   flex: 0 0 1.5rem;
   width: 100%;
 }
 
-.profile-page-make-current {
+.enterprise-page-make-current {
   flex: 0 0 1.5rem;
   width: 100%;
 }
 
-.profile-page-section-two {
+.enterprise-page-section-two {
   flex: 0 0 auto;
   width: 100%;
   display: flex;
@@ -79,7 +79,7 @@
   gap: var(--offset);
 }
 
-.profile-page-contact {
+.enterprise-page-contact {
   flex: 0 0 1.5rem;
   width: 100%;
   display: flex;
@@ -87,27 +87,27 @@
   gap: var(--offset);
 }
   
-.profile-page-first-name {
+.enterprise-page-first-name {
   flex: 1;
   height: 100%;
 }
   
-.profile-page-last-name {
+.enterprise-page-last-name {
   flex: 1;
   height: 100%;
 }
 
-.profile-page-address-one {
+.enterprise-page-address-one {
   flex: 0 0 1.5rem;
   width: 100%;
 }
 
-.profile-page-address-two {
+.enterprise-page-address-two {
   flex: 0 0 1.5rem;
   width: 100%;
 }
 
-.profile-page-local-one {
+.enterprise-page-local-one {
   flex: 0 0 1.5rem;
   width: 100%;
   display: flex;
@@ -115,17 +115,17 @@
   gap: var(--offset);
 }
 
-.profile-page-city { 
+.enterprise-page-city { 
   flex: 1;
   height: 100%;
 }
   
-.profile-page-postal-code {
+.enterprise-page-postal-code {
   flex: 1;
   height: 100%;
 }
 
-.profile-page-local-two {
+.enterprise-page-local-two {
   flex: 0 0 1.5rem;
   width: 100%;
   display: flex;
@@ -133,37 +133,37 @@
   gap: var(--offset);
 }
 
-.profile-page-region { 
+.enterprise-page-region { 
   flex: 1;
   height: 100%;
 }
 
-.profile-page-country {
+.enterprise-page-country {
   flex: 1;
   height: 100%;
 }
 
-.profile-page-email {
+.enterprise-page-email {
   flex: 0 0 1.5rem;
   width: 100%;
 }
 
-.profile-page-primary-phone {
+.enterprise-page-primary-phone {
   flex: 0 0 1.5rem;
   width: 100%;
 }
 
-.profile-page-secondary-phone {
+.enterprise-page-secondary-phone {
   flex: 0 0 1.5rem;
   width: 100%;
 }
 
-.profile-page-section-divider {
+.enterprise-page-section-divider {
   flex: 0 0 1rem;
   width: 100%;
 }
 
-.profile-page-comments {
+.enterprise-page-comments {
   flex: 0 0 25rem;
   width: 100%;
 }

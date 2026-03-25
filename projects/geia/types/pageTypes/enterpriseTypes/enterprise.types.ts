@@ -1,7 +1,7 @@
 import { RoleEnum } from '../../enumTypes/enum.types';
 
-export interface Profile {
-  ProfileMMM: string;
+export interface Enterprise {
+  EnterpriseMMM: string;
   FirstName: string;
   LastName: string;
   AddressOne: string;
@@ -18,7 +18,7 @@ export interface Profile {
   Comments: string;
 }
 
-export interface ProfileExtended extends Profile {
+export interface EnterpriseExtended extends Enterprise {
   ID: string;
   CreatedDate: string;
   UpdatedDate: string;

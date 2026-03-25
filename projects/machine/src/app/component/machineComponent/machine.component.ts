@@ -57,7 +57,7 @@ export class MachineComponent {
       this.cdr.detectChanges();
     });
 
-    this.router.navigate(['/machine/profile']);
+    this.router.navigate(['/machine/enterprise']);
   }
 
   @ViewChild('frame', { read: ElementRef }) frameRef!: ElementRef;

@@ -1,0 +1,35 @@
+<form class="enterprise-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="enterprise-page-section-one">
+    <div class="enterprise-page-unique">
+      <app-component-uuid class="enterprise-page-uuid" label="enterprise UUID" />
+      <app-component-mmm class="enterprise-page-mmm" label="enterprise MMM" />
+    </div>
+    <div class="enterprise-page-timestamp">
+      <app-component-chrono class="enterprise-page-created" label="Created" />
+      <app-component-chrono class="enterprise-page-updated" label="Updated" />
+    </div>
+  </div>
+  <button class="enterprise-page-make-current">MAKE CURRENT</button>
+  <app-component-divider class="enterprise-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <div class="enterprise-page-section-two">
+    <div class="enterprise-page-contact">
+      <app-component-block class="enterprise-page-first-name" label="First Name" />
+      <app-component-block class="enterprise-page-last-name" label="Last Name" />
+    </div>
+    <app-component-address class="enterprise-page-address-one" label="Address One" />
+    <app-component-block class="enterprise-page-address-two" label="Address Two" />
+    <div class="enterprise-page-local-one">
+      <app-component-block class="enterprise-page-city" label="City" />
+      <app-component-postal-code class="enterprise-page-postal-code" label="Postal Code" />
+    </div>
+    <div class="enterprise-page-local-two">
+      <app-component-block class="enterprise-page-region" label="Region" />
+      <app-component-block class="enterprise-page-country" label="Country" />
+    </div>
+    <app-component-email class="enterprise-page-email" label="EMail" />
+    <app-component-block class="enterprise-page-primary-phone" label="Primary Phone" />
+    <app-component-block class="enterprise-page-secondary-phone" label="Secondary Phone" />
+    <app-component-divider class="enterprise-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <app-component-text class="enterprise-page-comments" placeholder="comments . . ." />
+  </div>
+</form>

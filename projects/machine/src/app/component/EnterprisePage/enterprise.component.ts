@@ -12,10 +12,10 @@ import { PostalCodeComponent } from '@geia/component/visualComponents/postalCode
 import { EmailComponent } from '@geia/component/visualComponents/emailComponent/email.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
-import { ProfileService } from '@geia/service/pageServices/profileService/profile.service';
+import { EnterpriseService } from '@geia/service/pageServices/enterpriseService/enterprise.service';
 
 @Component({
-  selector: 'app-component-profile',
+  selector: 'app-component-enterprise',
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -29,14 +29,14 @@ import { ProfileService } from '@geia/service/pageServices/profileService/profil
     EmailComponent,
     TextComponent,
   ],
-  templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.scss'],
+  templateUrl: './enterprise.component.html',
+  styleUrls: ['./enterprise.component.scss'],
 })
-export class ProfileComponent {
+export class EnterprisePageComponent {
   form: FormGroup;
 
-  constructor(private profileService: ProfileService) {
-    this.form = profileService.formBuilder();
+  constructor(private enterpriseService: ProfileService) {
+    this.form = enterpriseService.formBuilder();
   }
 
   onUpdate() {

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProfilePageComponent } from './profile.component';
+import { EnterprisePageComponent } from './enterprise.component';
 
-describe('ProfilePageComponent', () => {
-  let component: ProfilePageComponent;
-  let fixture: ComponentFixture<ProfilePageComponent>;
+describe('EnterprisePageComponent', () => {
+  let component: EnterprisePageComponent;
+  let fixture: ComponentFixture<EnterprisePageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProfilePageComponent],
+      imports: [EnterprisePageComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ProfilePageComponent);
+    fixture = TestBed.createComponent(EnterprisePageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
