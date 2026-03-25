@@ -1,14 +1,3 @@
 <div class="ux-container">
-  <div class="ux-label"></div>
-  <input class="ux-textbox" type="text" [value]="txt" />
-  @if (ImpNew) {
-    <div class="ux-new" (click)="onNew()">
-      <img class="ux-ico" src="/icons/file-plus-corner.svg" alt="New Ico" />
-    </div>
-  }
-  @if (ImpFind) {
-    <div class="ux-find" (click)="onFind()" (input)="onInput($event)">
-      <img class="ux-ico" src="/icons/search.svg" alt="Search Ico" />
-    </div>
-  }
+  <input class="ux-textbox" type="text" [value]="txt" [placeholder]="placeholder" />
 </div>

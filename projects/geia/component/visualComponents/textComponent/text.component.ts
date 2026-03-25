@@ -12,7 +12,7 @@ export class TextComponent {
   @Input() ImpNew: boolean = false;
   @Input() ImpFind: boolean = false;
 
-  @Input() label: string = '';
+  @Input() placeholder: string = '';
   @Input() txt: string = '';
 
   isValid = false;
