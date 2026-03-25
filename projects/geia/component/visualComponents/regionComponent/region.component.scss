@@ -65,6 +65,7 @@
   width: 10rem;
   display: flex;
   flex-direction: row;
+  align-items: center;
   gap: 0.25rem;
 }
 
@@ -89,7 +90,7 @@
 .ux-region-name {
   flex: 1;
   min-width: 0;
-  height: 2rem;
+  height: 1.25rem;
   font-size: 1rem;
   display: flex;
   align-items: center;
