@@ -91,11 +91,29 @@
   height: 75%;
 }
 
+.ux-off-click {
+  position: absolute;
+  bottom: 10rem;
+  left: 10rem;
+  height: 1.5rem;
+  width: 1.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: red; 
+}
+
+.ux-off-click-ico {
+  filter: brightness(0) saturate(100%) invert(0%) sepia(100%) saturate(1000%) hue-rotate(0deg)
+    brightness(100%) contrast(100%);
+}
+
 .ux-selection-card {
   position: absolute;
-  bottom: 18.5%;
-  left: 0%;
-  width: 57.5%;
+  bottom: 2rem;
+  left: 0;
+  width: 10rem;
   height: 8rem;
   overflow-y: scroll;
   background-color: whitesmoke;

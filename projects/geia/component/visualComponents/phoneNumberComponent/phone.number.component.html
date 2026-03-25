@@ -3,16 +3,19 @@
   <div class="ux-area-code" (click)="selectACountry()" >
     <div class="ux-flag" [innerHTML]="flagEmoji"></div>
     <div class="ux-code">{{ dialCode }}</div>
-    <img class="ux-down" src="/icons/chevron-up.svg" />
+    <img class="ux-down" src="/icons/chevron-up.svg" alt="Down Ico" />
   </div>
 
   <input class="ux-input" #uxInput type="tel" [placeholder]="placeholder" (input)="onInput($event)" />
 
   <div class="ux-ico">
-    <img src="/icons/phone.svg" />
+    <img src="/icons/phone.svg" alt="Phone Ico" />
   </div>
 
   @if (selectCountry) {
+    <button class="ux-off-click" tabindex="0" (blur)="onBlur()">
+      <img class="ux-off-click-ico" src="/icons/x.svg" alt="Close Ico" />
+    </button>
     <div class="ux-selection-card" tabindex="0" (blur)="onBlur()">
       @for (region of regions; track region.code) {
         <div class="ux-region" (click)="onSelectCountry(region.code)">
