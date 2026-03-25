@@ -176,6 +176,11 @@
   position: relative;
   flex: 1;
   height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
 }
 
 .machine-page-frame {
@@ -186,9 +191,6 @@
 }
 
 .machine-page-router {
-  position: absolute;
-  inset: 0;
+  flex: 1;
   height: 100%;
-  width: 100%;
-  margin: 1rem;
 }
