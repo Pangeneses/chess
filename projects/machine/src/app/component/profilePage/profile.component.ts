@@ -38,4 +38,8 @@ export class ProfileComponent {
   constructor(private profileService: ProfileService) {
     this.form = profileService.formBuilder();
   }
+
+  onUpdate() {
+    
+  }
 }
