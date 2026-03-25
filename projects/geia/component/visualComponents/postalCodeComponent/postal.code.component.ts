@@ -6,12 +6,6 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./postal.code.component.scss'],
 })
 export class PostalCodeComponent {
-  @Output() emitNew = new EventEmitter<void>();
-  @Output() emitFind = new EventEmitter<void>();
-
-  @Input() ImpNew: boolean = false;
-  @Input() ImpFind: boolean = false;
-
   @Input() label: string = '';
   @Input() txt: string = '';
 
