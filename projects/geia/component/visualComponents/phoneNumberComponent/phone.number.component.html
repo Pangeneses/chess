@@ -1,14 +1,24 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
-  <input class="ux-input" type="text" [value]="txt" [class.invalid]="!isValid" />
-  @if (ImpNew) {
-    <div class="ux-new" (click)="onNew()">
-      <img class="ux-ico" src="/icons/file-plus-corner.svg" alt="New Ico" />
-    </div>
-  }
-  @if (ImpFind) {
-    <div class="ux-find" (click)="onFind()" (input)="onInput($event)">
-      <img class="ux-ico" src="/icons/search.svg" alt="Search Ico" />
+  <div class="ux-flag" [innerHTML]="flagEmoji"></div>
+  <div class="ux-code">{{ dialCode }}</div>
+  <img class="ux-down" src="/icons/chevron-up.svg" (click)="selectACountry()" />
+
+  <input class="ux-input" #uxInput type="tel" [placeholder]="placeholder" (input)="onInput($event)" />
+
+  <div class="ux-ico">
+    <img src="/icons/ux.svg" />
+  </div>
+
+  @if (selectCountry) {
+    <div class="ux-selection-card">
+      @for (region of regions; track region.code) {
+        <div class="ux-region" (click)="onSelectCountry(region.code)">
+          <div class="ux-region-flag" [innerHTML]="region.flag"></div>
+          <div class="ux-region-dial">{{ region.dialCode }}</div>
+          <div class="ux-region-name">{{ region.name }}</div>
+        </div>
+      }
     </div>
   }
 </div>
