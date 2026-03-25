@@ -127,8 +127,8 @@ export class MachineComponent {
 
   machineTree: ListViewNode[] = [
     {
-      id: 'ProfilePage',
-      label: 'Profile',
+      id: 'EnterprisePage',
+      label: 'Enterprise',
     },
     {
       id: 'AccountPage',

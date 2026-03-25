@@ -35,7 +35,7 @@ import { EnterpriseService } from '@geia/service/pageServices/enterpriseService/
 export class EnterprisePageComponent {
   form: FormGroup;
 
-  constructor(private enterpriseService: ProfileService) {
+  constructor(private enterpriseService: EnterpriseService) {
     this.form = enterpriseService.formBuilder();
   }
 
