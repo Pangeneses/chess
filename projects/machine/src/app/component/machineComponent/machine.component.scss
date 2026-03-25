@@ -192,5 +192,10 @@
 .machine-page-router {
   flex: 1;
   height: 100%;
+  scrollbar-width: 0.5rem; 
   overflow-y: auto;
+}
+
+.machine-pages::-webkit-scrollbar {
+  display: block;
 }
