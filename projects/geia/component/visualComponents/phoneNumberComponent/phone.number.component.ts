@@ -220,7 +220,12 @@ export class PhoneNumberComponent {
     this.selectCountry = false;
   }
 
-  onExit() {
+  @ViewChild('nativeSelect') nativeSelect!: ElementRef<HTMLSelectElement>;
+
+  selectFromUI(code: string) {
+    this.nativeSelect.nativeElement.value = code;
+    this.nativeSelect.nativeElement.dispatchEvent(new Event('change'));
+
     this.selectCountry = false;
   }
 }
