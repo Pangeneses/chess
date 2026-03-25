@@ -216,3 +216,12 @@
   height: 0;
   background: transparent;
 }
+
+.machine-page-router::-webkit-scrollbar:vertical {
+  width: 0; 
+  background: transparent;          
+}
+
+.machine-page-router::-webkit-scrollbar:horizontal {
+  height: 8px;        
+}
