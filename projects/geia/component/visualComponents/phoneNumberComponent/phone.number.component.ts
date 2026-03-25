@@ -6,7 +6,6 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./phone.number.component.scss'],
 })
 export class PhoneNumberComponent {
-
   @Output() emitNew = new EventEmitter<void>();
   @Output() emitFind = new EventEmitter<void>();
 
@@ -18,18 +17,11 @@ export class PhoneNumberComponent {
 
   isValid = false;
 
-  constructor() {
-  }
+  constructor() {}
 
-  onNew() {
+  onNew() {}
 
-  }
+  onFind() {}
 
-  onFind () {
-
-  }
-
-  onInput (event: string) {
-
-  }
+  onInput(event: any) {}
 }

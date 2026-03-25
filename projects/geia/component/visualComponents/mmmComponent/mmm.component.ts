@@ -23,7 +23,5 @@ export class MMMComponent {
 
   onFind() {}
 
-  onInput (event: string) {
-
-  }
+  onInput(event: any) {}
 }
