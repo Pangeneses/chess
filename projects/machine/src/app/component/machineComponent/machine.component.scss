@@ -24,6 +24,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  overflow-y: hidden;
 }
 
 .machine-wallpaper-img {
@@ -196,6 +197,6 @@
   scrollbar-width: none; 
 }
 
-.machine-page::-webkit-scrollbar {
+.machine-page-router::-webkit-scrollbar {
   display: none;
 }
