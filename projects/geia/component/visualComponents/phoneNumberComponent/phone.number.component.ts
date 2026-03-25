@@ -6,6 +6,7 @@ import twemoji from 'twemoji';
 
 @Component({
   selector: 'app-component-phone-number',
+  imports: [FormsModule],
   templateUrl: './phone.number.component.html',
   styleUrls: ['./phone.number.component.scss'],
 })
