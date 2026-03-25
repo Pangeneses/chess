@@ -4,13 +4,163 @@
   height: 100%;
   width: 100%;
   display: flex;
-  flex-direction: row;
-  padding: 0.15rem;
-  border: 1px solid rgb(65, 64, 64);
+  flex-direction: column;
+  padding: 1rem;
+  overflow-y: auto;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+.profile-page-section-one {
+  flex: 0 0 3rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
+}
+
+.profile-page-unique {
+  flex: 1;
+  height: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.profile-page-uuid {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+        
+.profile-page-mmm {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.profile-page-timestamp {
+  flex: 1;
+  height: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;  
+}
+
+.profile-page-created {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.profile-page-updated {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.profile-page-make-current {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.profile-page-section-two {
+  flex: 0 0 13rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.profile-page-section-divider {
+  flex: 0 0 1rem;
+}
+
+.profile-page-contact {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
+}
+  
+.profile-page-first-name {
+  flex: 1;
+  height: 100%;
+}
+  
+.profile-page-last-name {
+  flex: 1;
+  height: 100%;
+}
+
+.profile-page-address-one {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.profile-page-local-one {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
+}
+
+.profile-page-address-two {
+  flex: 1;
+  height: 100%;
+}
+
+.profile-page-city { 
+  flex: 1;
+  height: 100%;
+}
+
+.profile-page-local-two {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
+}
+
+.profile-page-region { 
+  flex: 0 0 40%;
+  height: 100%;  
+}
+
+.profile-page-country {
+  flex: 0 0 40%;
+  height: 100%;  
+}
+  
+.profile-page-postal-code {
+  flex: 0 0 20%;
+  height: 100%;  
+}
+
+.profile-page-email {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.profile-page-primary-phone {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.profile-page-secondary-phone {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.profile-page-section-divider {
+  flex: 0 0 1rem;
+  width: 100%;
+}
+
+.profile-page-comments {
+  flex: 0 0 25rem;
+  width: 100%;
 }
