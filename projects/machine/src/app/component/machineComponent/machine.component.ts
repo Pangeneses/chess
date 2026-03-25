@@ -1,6 +1,6 @@
 ﻿import { CommonModule } from '@angular/common';
 import { Component, ViewChild, ElementRef, ChangeDetectorRef, inject, DOCUMENT } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 
 import { GradientPathComponent } from '@geia/component/visualComponents/gradientPathComponent/gradient.path.component';
 import { ListViewComponent } from '@geia/component/visualComponents/listViewComponent/list.view.component';
@@ -33,7 +33,9 @@ export class MachineComponent {
   pathPagesFrame = '';
   pathPageFrame = '';
 
-  constructor(private cdr: ChangeDetectorRef) {
+  constructor(
+    private router: Router,
+    private cdr: ChangeDetectorRef) {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/Backdrop.webp';
   }
 
@@ -48,6 +50,8 @@ export class MachineComponent {
       this.computePath();
       this.cdr.detectChanges();
     });
+
+    this.router.navigate(['/machine/profile']);
   }
 
   @ViewChild('frame', { read: ElementRef }) frameRef!: ElementRef;
