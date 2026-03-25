@@ -17,6 +17,7 @@
 
 .profile-page-section-one {
   flex: 0 0 auto;
+  min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -26,6 +27,7 @@
 .profile-page-unique {
   flex: 1;
   height: auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -44,6 +46,7 @@
 .profile-page-timestamp {
   flex: 1;
   height: auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;  
