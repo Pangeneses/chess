@@ -24,6 +24,7 @@ export class PhoneNumberComponent {
   private phoneUtil = PhoneNumberUtil.getInstance();
   private formatter?: AsYouTypeFormatter;
 
+  regionCode: string = '';
   dialCode: string = '+1';
   flagEmoji: string = '';
   formatted: string = '';
