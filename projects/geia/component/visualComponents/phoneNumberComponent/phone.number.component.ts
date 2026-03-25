@@ -216,8 +216,9 @@ export class PhoneNumberComponent {
     }
   }
 
-  onSelectCountry(regionCode: string) {
-    this.updateCountry(regionCode);
+  onSelectCountry(event: Event) {
+    const select = event.target as HTMLSelectElement;
+    this.updateCountry(select.value);
 
     this.selectCountry = false;
   }
