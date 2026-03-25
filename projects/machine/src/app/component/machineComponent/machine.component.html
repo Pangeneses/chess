@@ -61,7 +61,6 @@
     </div>
 
     <div class="machine-page-card">
-      <router-outlet class="machine-page-router"></router-outlet>
       <app-component-gradient-path
         #framePage
         class="machine-page-frame"
@@ -76,6 +75,7 @@
           { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
         ]"
       />
+      <router-outlet class="machine-page-router"></router-outlet>
     </div>
   </div>
 </div>
