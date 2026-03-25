@@ -1,4 +1,5 @@
 import { Component, ViewChild, Output, Input, EventEmitter, ElementRef } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 import { PhoneNumberUtil, PhoneNumberFormat, PhoneNumberType, AsYouTypeFormatter, PhoneNumber } from 'google-libphonenumber';
 import twemoji from 'twemoji';
