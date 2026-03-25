@@ -13,7 +13,7 @@
   </div>
 
   @if (selectCountry) {
-    <div class="ux-selection-card">
+    <div class="ux-selection-card" (blur)="onBlur()">
       @for (region of regions; track region.code) {
         <div class="ux-region" (click)="onSelectCountry(region.code)">
           <div class="ux-region-flag" [innerHTML]="region.flag"></div>

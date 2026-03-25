@@ -219,4 +219,8 @@ export class PhoneNumberComponent {
 
     this.selectCountry = false;
   }
+
+  onBlur() {
+    this.selectCountry = false;
+  }
 }
