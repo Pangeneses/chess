@@ -20,9 +20,8 @@
     </div>
   </div>
 
-  <div class="machine-card">
+  <div #frame class="machine-card">
     <app-component-gradient-path
-      #frame
       class="machine-frame"
       [canvasHeight]="frameHeight"
       [canvasWidth]="frameWidth"
@@ -35,9 +34,8 @@
         { offset: 1.0, color: [0.1, 0.1, 0.1, 1.0] },
       ]"
     />
-    <div class="machine-pages-card">
+    <div #pagesFrame class="machine-pages-card">
       <app-component-gradient-path
-        #pagesFrame
         class="machine-pages-frame"
         [canvasHeight]="framePagesHeight"
         [canvasWidth]="framePagesWidth"
@@ -60,9 +58,8 @@
       />
     </div>
 
-    <div class="machine-page-card">
+    <div #pageFrame class="machine-page-card">
       <app-component-gradient-path
-        #pageFrame        
         class="machine-page-frame"
         [canvasHeight]="framePageHeight"
         [canvasWidth]="framePageWidth"
