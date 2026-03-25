@@ -56,7 +56,6 @@ export class UserComponent implements OnInit, AfterViewInit {
 
   constructor(
     private userService: UserService,
-    private avatarService: AvatarService,
   ) {
     this.form = userService.formBuilder();
   }
