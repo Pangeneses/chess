@@ -13,6 +13,7 @@ export class UuidComponent {
   @Input() ImpFind: boolean = false;
 
   @Input() label: string = '';
+  
   @Input() txt: string = '';
   @Input() uid: bigint = 0n;
 
