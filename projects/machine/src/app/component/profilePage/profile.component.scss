@@ -129,17 +129,17 @@
 }
 
 .profile-page-region { 
-  flex: 0 0 35%;
+  flex: 0 0 0.35;
   height: 100%;  
 }
 
 .profile-page-country {
-  flex: 0 0 35%;
+  flex: 0 0 0.35;
   height: 100%;  
 }
   
 .profile-page-postal-code {
-  flex: 1;
+  flex: 0.3;
   min-width: 0;
   height: 100%;  
 }
