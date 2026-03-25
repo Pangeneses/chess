@@ -1,7 +1,7 @@
 <div class="ux-container">
   <div class="ux-area-code" (click)="selectACountry()">
-    <div class="ux-flag" [innerHTML]="flagEmoji"></div>
-    <div class="ux-code">{{ dialCode }}</div>
+    <div class="ux-flag" [innerHTML]="region.flag"></div>
+    <div class="ux-code">{{ region.dialCode }}</div>
     <img class="ux-down" src="/icons/chevron-up.svg" alt="Down Ico" />
   </div>
   @if (selectCountry) {
