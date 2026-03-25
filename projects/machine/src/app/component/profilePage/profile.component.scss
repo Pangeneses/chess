@@ -102,6 +102,11 @@
   width: 100%;
 }
 
+.profile-page-address-two {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
 .profile-page-local-one {
   flex: 0 0 1.5rem;
   width: 100%;
@@ -110,12 +115,12 @@
   gap: var(--offset);
 }
 
-.profile-page-address-two {
+.profile-page-city { 
   flex: 1;
   height: 100%;
 }
-
-.profile-page-city { 
+  
+.profile-page-postal-code {
   flex: 1;
   height: 100%;
 }
@@ -129,19 +134,13 @@
 }
 
 .profile-page-region { 
-  flex: 0 0 0.35;
-  height: 100%;  
+  flex: 1;
+  height: 100%;
 }
 
 .profile-page-country {
-  flex: 0 0 0.35;
-  height: 100%;  
-}
-  
-.profile-page-postal-code {
-  flex: 0 0 0.3;
-  min-width: 0;
-  height: 100%;  
+  flex: 1;
+  height: 100%;
 }
 
 .profile-page-email {
