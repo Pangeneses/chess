@@ -91,6 +91,14 @@
   height: 75%;
 }
 
+.ux-native-select {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 10.5rem;
+  width: 14rem;
+  height: 7rem;
+}
+
 .ux-selection-card {
   position: absolute;
   bottom: 2rem;
@@ -100,14 +108,6 @@
   overflow-y: scroll;
   background-color: whitesmoke;
   border: 1px solid black;
-}
-
-.ux-native-select {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  height: 0;
-  width: 0;
 }
 
 .ux-region {
