@@ -23,6 +23,12 @@ export class MMMComponent implements OnChanges {
 
   constructor() {
     this.isValid = true;
+
+    this.mil = 0;
+    this.maj = 0;
+    this.min = 0;
+
+    this.txt = this.mil + '.' + this.maj + '.' + this.min;
   }
 
   ngOnChanges() {
@@ -33,13 +39,25 @@ export class MMMComponent implements OnChanges {
 
   onMil() {
     this.mil = this.mil + 1;
+
+    this.txt = this.mil + '.' + this.maj + '.' + this.min;
+
+    this.emitNext.emit();
   }
 
   onMaj() {
     this.maj = this.maj + 1;
+
+    this.txt = this.mil + '.' + this.maj + '.' + this.min;
+
+    this.emitNext.emit();
   }
 
   onMin() {
     this.min = this.min + 1;
+
+    this.txt = this.mil + '.' + this.maj + '.' + this.min;
+
+    this.emitNext.emit();
   }
 }
