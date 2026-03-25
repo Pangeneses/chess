@@ -6,24 +6,20 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./mmm.component.scss'],
 })
 export class MMMComponent {
-  @Output() emitNew = new EventEmitter<void>();
-  @Output() emitFind = new EventEmitter<void>();
-
-  @Input() ImpNew: boolean = false;
-  @Input() ImpFind: boolean = false;
+  @Output() emitNext = new EventEmitter<void>();
 
   @Input() label: string = '';
   @Input() txt: string = '';
+
+  mil = 0;
+  maj = 0;
+  min = 0; 
 
   isValid = false;
 
   constructor() {
     this.isValid = true;
   }
-
-  onNew() {}
-
-  onFind() {}
 
   onInput(event: any) {}
 }

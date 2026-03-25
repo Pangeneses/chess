@@ -1,14 +1,10 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
-  <input class="ux-input" type="text" [value]="txt" [class.invalid]="!isValid" />
-  @if (ImpNew) {
-    <div class="ux-new" (click)="onNew()">
-      <img class="ux-ico" src="/icons/file-plus-corner.svg" alt="New Ico" />
-    </div>
-  }
-  @if (ImpFind) {
-    <div class="ux-find" (click)="onFind()" (input)="onInput($event)">
-      <img class="ux-ico" src="/icons/search.svg" alt="Search Ico" />
-    </div>
-  }
+  <div class="ux-selector">
+    <select class="ux-dropdown" [(ngModel)]="selected">
+      @for (item of list; track list.value) {
+        <option class="ux-item" [ngValue]="item">{{ item }}</option>
+      }
+    </select>
+  </div>
 </div>

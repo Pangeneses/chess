@@ -1,11 +1,11 @@
-import { Component, Output, Input, EventEmitter } from '@angular/core';
+import { Component, OnChanges, Output, Input, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-component-indexer',
   templateUrl: './indexer.component.html',
   styleUrls: ['./indexer.component.scss'],
 })
-export class IndexerComponent {
+export class IndexerComponent implements OnChanges {
   @Output() emitIndexed = new EventEmitter<number>();
 
   @Input() list: string[] = [];
@@ -15,10 +15,16 @@ export class IndexerComponent {
   isValid = false;
 
   index = 0;
-  selected = this.list[this.index];
+  selected = '';
 
   constructor() {
     this.isValid = true;
+  }
+
+  ngOnChanges() {
+    if (!this.selected && this.list.length > 0) {
+      this.selected = this.list[0];
+    }
   }
 
   onUp() {

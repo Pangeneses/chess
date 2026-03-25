@@ -1,4 +1,7 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
   <input class="ux-input" type="text" [value]="txt" [class.invalid]="!isValid" />
+  <button class="ux-connect" (click)="connect()">
+    <img class="ux-ico" src="/icons/nfc.svg" alt="Connect Ico" />
+  </button>
 </div>
