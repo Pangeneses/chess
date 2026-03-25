@@ -13,9 +13,9 @@
   </div>
 
   @if (selectCountry) {
-    <select #nativeSelect class="ux-native-select" [(ngModel)]="regions" (change)="onSelectCountry($event.target.value)">
+    <select #nativeSelect class="ux-native-select" [(ngModel)]="regions" (change)="onSelectCountry($event.target.code)">
       @for (region of regions; track region.code) {
-        <option [value]="region.code">{{ region.name }}</option>
+        <option [value]="region.code">{{ region.dialCode }}</option>
       }
     </select>
     <div class="ux-selection-card">
