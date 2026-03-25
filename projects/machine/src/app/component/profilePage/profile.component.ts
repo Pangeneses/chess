@@ -1,6 +1,6 @@
 ﻿import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 import { MMMComponent } from '@geia/component/visualComponents/mmmComponent/mmm.component';
@@ -16,7 +16,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   selector: 'app-component-profile',
   imports: [
     CommonModule,
-    FormGroup,
+    ReactiveFormsModule,
     MMMComponent,
     UuidComponent,
     ChronoComponent,
