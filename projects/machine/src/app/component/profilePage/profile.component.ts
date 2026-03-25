@@ -1,5 +1,6 @@
 ﻿import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 import { MMMComponent } from '@geia/component/visualComponents/mmmComponent/mmm.component';
@@ -13,7 +14,19 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-component-profile',
-  imports: [CommonModule, MMMComponent, UuidComponent, ChronoComponent, DividerComponent, BlockComponent, AddressComponent, PostalCodeComponent, EmailComponent, TextComponent],
+  imports: [
+    CommonModule,
+    FormGroup,
+    MMMComponent,
+    UuidComponent,
+    ChronoComponent,
+    DividerComponent,
+    BlockComponent,
+    AddressComponent,
+    PostalCodeComponent,
+    EmailComponent,
+    TextComponent,
+  ],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss'],
 })
