@@ -35,7 +35,8 @@ export class MachineComponent {
 
   constructor(
     private router: Router,
-    private cdr: ChangeDetectorRef) {
+    private cdr: ChangeDetectorRef,
+  ) {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/Backdrop.webp';
   }
 
@@ -46,6 +47,11 @@ export class MachineComponent {
       this.computePath();
       this.cdr.detectChanges();
     });
+
+    observer.observe(this.frameRef.nativeElement);
+    observer.observe(this.pagesFrameRef.nativeElement);
+    observer.observe(this.pageFrameRef.nativeElement);
+
     window.addEventListener('resize', () => {
       this.computePath();
       this.cdr.detectChanges();
@@ -55,8 +61,8 @@ export class MachineComponent {
   }
 
   @ViewChild('frame', { read: ElementRef }) frameRef!: ElementRef;
-  @ViewChild('framePages', { read: ElementRef }) framePagesRef!: ElementRef;
-  @ViewChild('framePage', { read: ElementRef }) framePageRef!: ElementRef;
+  @ViewChild('pagesFrame', { read: ElementRef }) pagesFrameRef!: ElementRef;
+  @ViewChild('pageFrame', { read: ElementRef }) pageFrameRef!: ElementRef;
 
   borderThickness = 16;
 
@@ -87,7 +93,7 @@ export class MachineComponent {
   framePagesWidth = 0;
 
   computePagesFramePath() {
-    const card = this.framePagesRef.nativeElement;
+    const card = this.pagesFrameRef.nativeElement;
     const h = card.clientHeight;
     const w = card.clientWidth;
     const offset = this.borderThickness / 2;
@@ -102,7 +108,7 @@ export class MachineComponent {
   framePageWidth = 0;
 
   computePageFramePath() {
-    const card = this.framePageRef.nativeElement;
+    const card = this.pageFrameRef.nativeElement;
     const h = card.clientHeight;
     const w = card.clientWidth;
     const offset = this.borderThickness / 2;
