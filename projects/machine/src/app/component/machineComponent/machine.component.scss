@@ -182,6 +182,9 @@
   align-items: start;
   justify-content: start;
   padding: 2rem;
+  box-shadow:
+    inset 0 0 0 2rem rgb(65, 64, 64),
+    inset 0 0 0 calc(2ren + 1px) transparent;
 }
 
 .machine-page-frame {
@@ -196,7 +199,6 @@
   height: 100%;
   overflow: scroll;
   scrollbar-width: 0; 
-  border: 1px solid rgb(65, 64, 64);
 }
 
 .machine-page-router::-webkit-scrollbar {
