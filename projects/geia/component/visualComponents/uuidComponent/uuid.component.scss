@@ -6,6 +6,7 @@
   display: flex;
   flex-direction: row;
   padding: 0.15rem;
+  gap: 0.15rem;
   border: 1px solid rgb(65, 64, 64);
 }
 
@@ -22,6 +23,7 @@
   flex-direction: row;
   align-items: center;
   background-color: #e9e9e9;
+  border: 1px solid rgb(65, 64, 64);
 }
 
 .ux-textbox {
@@ -29,6 +31,7 @@
   flex: 1;
   height: 1.5rem;
   background-color: whitesmoke;
+  border: 1px solid rgb(65, 64, 64);
 }
 
 .ux-invalid {
