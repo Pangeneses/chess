@@ -2,6 +2,7 @@
 import { Component } from '@angular/core';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
+import { MMMComponent } from '@geia/component/visualComponents/mmmComponent/mmm.component';
 import { ChronoComponent } from '@geia/component/visualComponents/chronoComponent/chrono.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
@@ -12,15 +13,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-component-profile',
-  imports: [CommonModule, UuidComponent, ChronoComponent, DividerComponent, BlockComponent, AddressComponent, PostalCodeComponent, EmailComponent, TextComponent],
+  imports: [CommonModule, MMMComponent, UuidComponent, ChronoComponent, DividerComponent, BlockComponent, AddressComponent, PostalCodeComponent, EmailComponent, TextComponent],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss'],
 })
-export class ProfileComponent {
-
-
-
-
-
-  
-}
+export class ProfileComponent {}
