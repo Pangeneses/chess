@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+
 import { TextComponent } from './text.component';
 
 describe('textComponent component', () => {

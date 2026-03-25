@@ -1,1 +1,12 @@
-/* chronoComponent styles */
+<div class="ux-container">
+  <div class="ux-label">{{ label }}</div>
+  <div class="ux-textbox">
+    @if (isValid) {
+      <div class="ux-invalid"></div>
+      <input class="ux-textbox" type="text" [value]="txt" (input)="onInput($event)" />
+    }
+  </div>
+  <button class="ux-current" (click)="ourrent()">
+    <img class="ux-ico" src="/icons/file-plus-corner.svg" alt="New Ico" />
+  </button>
+</div>

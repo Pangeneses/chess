@@ -1,1 +1,9 @@
-/* ipvComponent styles */
+<div class="ux-container">
+  <div class="ux-label"></div>
+  <div class="ux-textbox">
+    @if (isValid) {
+      <div class="ux-invalid"></div>
+      <input class="ux-textbox" type="text" [value]="txt" (input)="onInput($event)" />
+    }
+  </div>
+</div>

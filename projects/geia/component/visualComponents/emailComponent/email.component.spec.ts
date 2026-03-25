@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+
 import { EmailComponent } from './email.component';
 
 describe('emailComponent component', () => {

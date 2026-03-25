@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+
 import { PostalCodeComponent } from './postal.code.component';
 
 describe('postalCodeComponent component', () => {
