@@ -35,6 +35,15 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./account.component.scss'],
 })
 export class AccountPageComponent {
+  form!: FormGroup;
+
+  constructor() {
+    
+  }
+
+  onUpdate() {
+    
+  }
 
 
 
