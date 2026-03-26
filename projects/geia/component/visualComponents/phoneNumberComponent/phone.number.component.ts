@@ -28,7 +28,9 @@ export class PhoneNumberComponent {
 
   isValid = false;
 
-  constructor(private elRef: ElementRef) {}
+  constructor(private elRef: ElementRef) {
+    this.updatePlaceholder();
+  }
 
   onUpdated(event: any) {
     try {
