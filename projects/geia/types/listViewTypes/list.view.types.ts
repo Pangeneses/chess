@@ -12,5 +12,6 @@ export interface ListViewStem {
 export type ListViewNode = ListViewStem | ListViewLeaf;
 
 export function isStem(node: ListViewNode): node is ListViewStem {
-  return 'children' in node;
+  return Array.isArray((node as any).children);
 }
+

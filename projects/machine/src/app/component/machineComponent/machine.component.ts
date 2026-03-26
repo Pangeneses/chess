@@ -7,7 +7,7 @@ import { ListViewComponent } from '@geia/component/visualComponents/listViewComp
 
 import { environment } from '@geia/environments/environment';
 
-import { ListViewNode, ListViewLeaf } from '@geia/types/listViewTypes/list.view.types';
+import { ListViewNode, isStem } from '@geia/types/listViewTypes/list.view.types';
 
 type coord = {
   top: number;
@@ -123,7 +123,16 @@ export class MachineComponent {
     this.doc.location.href = 'https://cobalt.pangeneses.com/landing/landing';
   }
 
-  onLeafClick(leaf: ListViewLeaf) {}
+  onNodeClick(node: string) {
+    switch (node) {
+      case 'EnterprisePage':
+        this.router.navigate(['/machine/enterprise']);
+        break;
+      case 'Account':
+        this.router.navigate(['/machine/account']);
+        break;
+    }
+  }
 
   machineTree: ListViewNode[] = [
     {

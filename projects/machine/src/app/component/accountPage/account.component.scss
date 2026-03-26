@@ -1,0 +1,190 @@
+:host {
+  --offset: 0.20rem;
+}
+
+.account-page-container {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 53.1vw;
+  display: flex;
+  flex-direction: column;
+  padding: 0.15rem;
+  gap: var(--offset);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.account-page-section-one {
+  flex: 0 0 calc(3rem + var(--border-offset));
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: var(--offset);
+}
+
+.account-page-unique {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--offset);
+}
+
+.account-page-uuid {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+        
+.account-page-id {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+        
+.account-page-level {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.account-page-timestamp {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--offset);  
+}
+
+.account-page-created {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.account-page-updated {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.account-page-permissions {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem;
+  border: 1px solid rgb(65, 64, 64);
+}
+
+.account-page-permissions-btn {
+  flex: 1;
+  width: 100%;
+  border: 1px solid rgb(65, 64, 64);
+}
+
+.account-page-section-two {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--offset);
+}
+
+.account-page-contact {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: var(--offset);
+}
+  
+.account-page-first-name {
+  flex: 1;
+  height: 100%;
+}
+  
+.account-page-last-name {
+  flex: 1;
+  height: 100%;
+}
+
+.account-page-address-one {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.account-page-address-two {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.account-page-local-one {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: var(--offset);
+}
+
+.account-page-city { 
+  flex: 1;
+  height: 100%;
+}
+  
+.account-page-postal-code {
+  flex: 1;
+  height: 100%;
+}
+
+.account-page-local-two {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: var(--offset);
+}
+
+.account-page-region { 
+  flex: 1;
+  height: 100%;
+}
+
+.account-page-country {
+  flex: 1;
+  height: 100%;
+}
+
+.account-page-email {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.account-page-primary-phone {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.account-page-secondary-phone {
+  flex: 0 0 1.5rem;
+  width: 100%;
+}
+
+.account-page-section-divider {
+  flex: 0 0 1rem;
+  width: 100%;
+}
+
+.account-page-comments {
+  flex: 0 0 25rem;
+  width: 100%;
+}
+
+.account-page-bottom-spacer {
+  flex: 0 0 0.15rem;
+}

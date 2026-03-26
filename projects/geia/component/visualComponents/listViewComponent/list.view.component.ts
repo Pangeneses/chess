@@ -17,7 +17,7 @@ export class ListViewComponent implements OnInit {
   @Input() collapsedIco: string = '';
   @Input() expandedIco: string = '';
 
-  @Output() leafClick = new EventEmitter<ListViewLeaf>();
+  @Output() nodeClick = new EventEmitter<string>();
 
   expanded = new Set<string>();
   visibleNodes = new Map<string, ListViewNode[]>();
@@ -39,13 +39,10 @@ export class ListViewComponent implements OnInit {
       this.visibleNodes.set(id, children);
     }
     this.numVisible = this.visibleNodes.size;
+    this.nodeClick.emit(id);
   }
 
   isExpanded(id: string): boolean {
     return this.expanded.has(id);
-  }
-
-  onleafClick(leaf: ListViewLeaf) {
-    this.leafClick.emit(leaf);
   }
 }
