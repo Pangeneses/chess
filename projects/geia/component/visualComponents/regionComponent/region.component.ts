@@ -20,13 +20,13 @@ export class RegionComponent implements OnInit, AfterViewInit {
 
   private phoneUtil = PhoneNumberUtil.getInstance();
 
-  constructor(private elRef: ElementRef) {}
-
   regions: Region[] = [];
 
-  region: Region = { code: '', name: 'CA', dialCode: '', flag: '' };
+  @Input() region: Region = { code: 'CA', name: 'Canada', dialCode: '', flag: '' };
 
   selectCountry = false;
+
+  constructor(private elRef: ElementRef) {}
 
   ngOnInit(): void {
     this.buildRegionList();
@@ -52,8 +52,10 @@ export class RegionComponent implements OnInit, AfterViewInit {
   private buildRegionList() {
     try {
       const regionSet = this.phoneUtil.getSupportedRegions();
+      console.log(regionSet);
 
       const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+      console.log(regionNames);
 
       this.regions = Array.from(regionSet)
         .map((code) => ({
@@ -111,6 +113,8 @@ export class RegionComponent implements OnInit, AfterViewInit {
       const code = this.phoneUtil.getCountryCodeForRegion(iso);
 
       this.region.dialCode = `+${code}`;
+
+      console.log(this.region);
 
       this.emitUpdated.emit();
     } catch {
