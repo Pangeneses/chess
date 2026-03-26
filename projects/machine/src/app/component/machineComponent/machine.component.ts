@@ -57,7 +57,7 @@ export class MachineComponent {
       this.cdr.detectChanges();
     });
 
-    this.router.navigate(['/machine/enterprise']);
+    this.router.navigate(['/pages/enterprise']);
   }
 
   @ViewChild('frame', { read: ElementRef }) frameRef!: ElementRef;
@@ -127,10 +127,10 @@ export class MachineComponent {
     console.log(node);
     switch (node) {
       case 'EnterprisePage':
-        this.router.navigate(['/machine/enterprise']);
+        this.router.navigate(['/pages/enterprise']);
         break;
       case 'AccountPage':
-        this.router.navigate(['/machine/account']);
+        this.router.navigate(['/pages/account']);
         break;
     }
   }
