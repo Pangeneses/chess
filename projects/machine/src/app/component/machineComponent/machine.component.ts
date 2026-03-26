@@ -50,6 +50,8 @@ export class MachineComponent {
       this.machine.clearPendingUrl();
       console.log(pending);
       this.router.navigate(['/machine/pages', pending]);
+    } else {
+      this.router.navigate(['/pages/enterprise']);
     }
   }
 
@@ -69,8 +71,6 @@ export class MachineComponent {
       this.computePath();
       this.cdr.detectChanges();
     });
-
-    this.router.navigate(['/pages/enterprise']);
   }
 
   @ViewChild('frame', { read: ElementRef }) frameRef!: ElementRef;
