@@ -91,6 +91,7 @@ export class RegionComponent implements OnInit, AfterViewInit {
   }
 
   onSelectCountry(code: string) {
+    console.log(code);
     this.updateCountry(code);
     this.selectCountry = false;
   }
