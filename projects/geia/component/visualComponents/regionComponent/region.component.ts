@@ -98,10 +98,12 @@ export class RegionComponent implements OnInit, AfterViewInit {
 
   updateCountry(iso: string) {
     this.region.code = iso.toUpperCase();
+      console.log(this.region);
     this.region.flag = this.getFlagEmoji(iso);
     try {
       const dialCode = this.phoneUtil.getCountryCodeForRegion(iso);
       this.region.dialCode = `+${dialCode}`;
+      console.log(this.region);
       this.emitUpdated.emit(this.region);
     } catch {
       this.region.dialCode = '+';
