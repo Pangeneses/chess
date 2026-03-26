@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.account-page-section-one {
+.account-page-section-vertical {
   flex: 0 0 auto;
   min-height: 0;
   width: 100%;
@@ -28,7 +28,7 @@
   gap: var(--offset);
 }
 
-.account-page-unique {
+.account-page-section-horizontal {
   flex: 1;
   height: auto;
   min-height: 0;
@@ -37,41 +37,12 @@
   gap: var(--offset);
 }
 
-.account-page-uuid {
+.account-page-half {
   flex: 0 0 auto;
   width: 100%;
 }
-        
-.account-page-id {
-  flex: 0 0 auto;
-  width: 100%;
-}
-        
-.account-page-level {
-  flex: 0 0 auto;
-  width: 100%;
-}
-
-.account-page-timestamp {
-  flex: 1;
-  height: auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--offset);  
-}
-
-.account-page-created {
-  flex: 0 0 auto;
-  width: 100%;
-}
-
-.account-page-updated {
-  flex: 0 0 auto;
-  width: 100%;
-}
-
-.account-page-permissions {
+      
+.account-page-button {
   flex: 0 0 auto;
   width: 100%;
   display: flex;
@@ -82,97 +53,10 @@
   border: 1px solid rgb(65, 64, 64);
 }
 
-.account-page-permissions-btn {
+.account-page-button-txt {
   flex: 1;
   width: 100%;
   border: 1px solid rgb(65, 64, 64);
-}
-
-.account-page-section-two {
-  flex: 0 0 auto;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--offset);
-}
-
-.account-page-contact {
-  flex: 0 0 auto;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  gap: var(--offset);
-}
-  
-.account-page-first-name {
-  flex: 1;
-  height: 100%;
-}
-  
-.account-page-last-name {
-  flex: 1;
-  height: 100%;
-}
-
-.account-page-address-one {
-  flex: 0 0 auto;
-  width: 100%;
-}
-
-.account-page-address-two {
-  flex: 0 0 auto;
-  width: 100%;
-}
-
-.account-page-local-one {
-  flex: 0 0 auto;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  gap: var(--offset);
-}
-
-.account-page-city { 
-  flex: 1;
-  height: 100%;
-}
-  
-.account-page-postal-code {
-  flex: 1;
-  height: 100%;
-}
-
-.account-page-local-two {
-  flex: 0 0 auto;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  gap: var(--offset);
-}
-
-.account-page-region { 
-  flex: 1;
-  height: 100%;
-}
-
-.account-page-country {
-  flex: 1;
-  height: 100%;
-}
-
-.account-page-email {
-  flex: 0 0 auto;
-  width: 100%;
-}
-
-.account-page-primary-phone {
-  flex: 0 0 auto;
-  width: 100%;
-}
-
-.account-page-secondary-phone {
-  flex: 0 0 auto;
-  width: 100%;
 }
 
 .account-page-section-divider {

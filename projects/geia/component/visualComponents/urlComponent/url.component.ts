@@ -25,5 +25,7 @@ export class UrlComponent {
 
   onFind() {}
 
-  onInput(event: any) {}
+  onInput(event: any) {
+    /^(https?|ftp|file|urn):\/\/?[\w\-._~:/?#[\]@!$&'()*+,;=%]+$/.test(event);
+  }
 }

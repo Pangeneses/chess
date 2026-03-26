@@ -1,290 +1,76 @@
 <form class="postgres-uri-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="postgres-uri-page-section-one">
-    <div class="postgres-uri-page-unique">
-      <app-component-uuid class="postgres-uri-page-uuid" label="Postgres URI UUID" />
-      <app-component-block class="postgres-uri-page-name" label="Acount ID" />
-      <app-component-indexer class="postgres-uri-page-level" label="Postgres URI Lvl" />
+  <div class="postgres-uri-page-section-vertical">
+    <div class="postgres-uri-page-section-horizontal">
+      <app-component-uuid class="postgres-uri-page-half" label="Postgres URI UUID" />
+      <app-component-user-id class="postgres-uri-page-half" label="Acount ID" />
+      <app-component-indexer class="postgres-uri-page-half" label="Account Level" />
       <div class="postgres-uri-page-permissions">
           <button class="postgres-uri-page-permissions-btn">VIEW PERMISSIONS</button>
       </div>
     </div>
-    <div class="postgres-uri-page-timestamp">
-      <app-component-chrono class="postgres-uri-page-created" label="Postgres URI Created" />
-      <app-component-chrono class="postgres-uri-page-updated" label="Postgres URI Updated" />
+    <div class="postgres-uri-page-host">
+      <app-component-block class="postgres-uri-page-half" label="Host" />
+      <app-component-ipv class="postgres-uri-page-half" label="IPv4" />
+      <app-component-ipv class="postgres-uri-page-half" label="Postgres URI IPv6" />
+      <app-component-block class="postgres-uri-page-half" label="Postgres URI Port" />
     </div>
   </div>
   <app-component-divider class="postgres-uri-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="postgres-uri-page-section-two">
-    <div class="postgres-uri-page-contact">
-      <app-component-block class="postgres-uri-page-first-name" label="First Name" />
-      <app-component-block class="postgres-uri-page-last-name" label="Last Name" />
+  <div class="postgres-uri-page-section-vertical">
+    <div class="postgres-uri-page-section-horizontal">
+      <app-component-block class="postgres-uri-page-half" label="Database" />
+      <app-component-block class="postgres-uri-page-half" label="User" />
+      <app-component-password class="postgres-uri-page-half" label="Password" />
+      <app-component-block class="postgres-uri-page-half" label="Pass File" />
     </div>
-    <app-component-address class="postgres-uri-page-address-one" label="Address One" />
-    <app-component-block class="postgres-uri-page-address-two" label="Address Two" />
-    <div class="postgres-uri-page-local-one">
-      <app-component-block class="postgres-uri-page-city" label="City" />
-      <app-component-postal-code class="postgres-uri-page-postal-code" label="Postal Code" />
+    <div class="postgres-uri-page-section-horizontal">
+      <app-component-block class="postgres-uri-page-half" label="Channel" />
+      <app-component-numeric class="postgres-uri-page-half" label="Postal Code" />
+      <app-component-block class="postgres-uri-page-half" label="Encoding" />
+      <app-component-block class="postgres-uri-page-half" label="Options" />
     </div>
-    <div class="postgres-uri-page-local-two">
-      <app-component-block class="postgres-uri-page-region" label="Region" />
-      <app-component-block class="postgres-uri-page-country" label="Country" />
+  </div>
+  <app-component-divider class="postgres-uri-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <div class="postgres-uri-page-section-vertical">
+    <div class="postgres-uri-page-section-horizontal">
+      <app-component-uuid class="postgres-uri-page-half" label="Application UUID" />
+      <app-component-block class="postgres-uri-page-half" label="Keep Alives" />
+      <app-component-numeric class="postgres-uri-page-half" label="Alives Idle" />
+      <app-component-block class="postgres-uri-page-half" label="Alives Internal" />
+      <app-component-numeric class="postgres-uri-page-half" label="Alives Count" />
     </div>
-    <app-component-email class="postgres-uri-page-email" label="EMail" />
-    <app-component-phone-number class="postgres-uri-page-primary-phone" label="Primary Phone" />
-    <app-component-phone-number class="postgres-uri-page-secondary-phone" label="Secondary Phone" />
-    <app-component-divider class="postgres-uri-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <div class="postgres-uri-page-section-horizontal">
+      <app-component-block class="postgres-uri-page-half" label="Application Name" />
+      <app-component-numeric class="postgres-uri-page-half" label="TCP User Timeout" />
+      <app-component-block class="postgres-uri-page-half" label="Replication" />
+      <app-component-block class="postgres-uri-page-half" label="GCC Enc Mode" />
+      <app-component-block class="postgres-uri-page-half" label="Require Peer" />
+    </div>
+  </div>
+  <app-component-divider class="postgres-uri-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <div class="postgres-uri-page-section-vertical">
+    <div class="postgres-uri-page-section-horizontal">
+      <app-component-block class="postgres-uri-page-half" label="SSL Mode" />
+      <app-component-block class="postgres-uri-page-half" label="SSL Certificate" />
+      <app-component-block class="postgres-uri-page-half" label="SSL Key" />
+      <app-component-block class="postgres-uri-page-half" label="SSL Max. Protocol Version" />
+      <app-component-block class="postgres-uri-page-half" label="SSL CRL" />
+      <app-component-password class="postgres-uri-page-half" label="SSL Password" />
+      <app-component-block class="postgres-uri-page-half" label="Target Session Attributes" />
+      <app-component-block class="postgres-uri-page-half" label="Kerberos Server Name" />
+    </div>
+    <div class="postgres-uri-page-section-horizontal">
+      <app-component-block class="postgres-uri-page-half" label="SSL Compression" />
+      <app-component-block class="postgres-uri-page-half" label="SSL Root Certificate" />
+      <app-component-block class="postgres-uri-page-half" label="SSL SNI" />
+      <app-component-block class="postgres-uri-page-half" label="SSL Min. Protocol Version" />
+      <app-component-block class="postgres-uri-page-half" label="SSL CRL Dir" />
+      <app-component-block class="postgres-uri-page-half" label="Gss Library" />
+      <app-component-block class="postgres-uri-page-half" label="Service" />
+    </div>
+  </div>
+  <app-component-divider class="postgres-uri-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />    
     <app-component-text class="postgres-uri-page-comments" placeholder="comments . . ." />
     <div class="postgres-uri-page-bottom-spacer"></div>
   </div>
 </form>
-
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionHost"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="0" Grid.RowSpan="1" 
-                Label="Host"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionHostIPV4"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="1" Grid.RowSpan="1" 
-                Label="Host IPV4"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionHostIPV6"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="2" Grid.RowSpan="1" 
-                Label="Host IPV6"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionPort"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="3" Grid.RowSpan="1" 
-                Label="Port"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionDatabase"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="4" Grid.RowSpan="1" 
-                Label="Database"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionUser"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="5" Grid.RowSpan="1" 
-                Label="User"/>
-
-            <Ir77X:UserPassword
-                x:Name="PostgresConnectionPassword"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="6" Grid.RowSpan="1" 
-                Label="Password"/>
-
-            <Ir77X:UserPicker
-                x:Name="PostgresConnectionPassFile"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="7" Grid.RowSpan="1" 
-                Label="Password File"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionChannelBinding"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="4" Grid.RowSpan="1" 
-                Label="Channel Binding"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionConnectTimeout"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="5" Grid.RowSpan="1" 
-                Label="Connect Timeout"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionClientEncoding"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="6" Grid.RowSpan="1" 
-                Label="Client Encoding"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionOptions"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="7" Grid.RowSpan="1" 
-                Label="Options"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionApplicationName"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="8" Grid.RowSpan="1" 
-                Label="Application Name"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionFallbackApplicationName"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="8" Grid.RowSpan="1" 
-                Label="Fallback Application Name"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionKeepAlives"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="9" Grid.RowSpan="1" 
-                Label="Keep Alives"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionKeepAlivesIdle"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="10" Grid.RowSpan="1" 
-                Label="Keep Alives Idle"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionKeepAlivesInterval"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="11" Grid.RowSpan="1" 
-                Label="Keep Alives Interval"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionKeepAlivesCount"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="12" Grid.RowSpan="1" 
-                Label="Keep Alives Count"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionTCPUserTimeout"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="9" Grid.RowSpan="1" 
-                Label="TCP User Timeout"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionReplication"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="10" Grid.RowSpan="1" 
-                Label="Replication"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionGCCEncMode"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="11" Grid.RowSpan="1" 
-                Label="GCC Enc Mode"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionRequirePeer"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="12" Grid.RowSpan="1" 
-                Label="Require Peer"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionSSLMode"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="13" Grid.RowSpan="1" 
-                Label="SSL Mode"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionSSLCompression"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="13" Grid.RowSpan="1" 
-                Label="SSL Compression"/>
-
-            <Ir77X:UserPicker
-                x:Name="PostgresConnectionSSLCertificate"
-                Grid.Column="0" Grid.ColumnSpan="2" 
-                Grid.Row="14" Grid.RowSpan="1" 
-                Label="SSL Certificate"/>
-
-            <Ir77X:UserPicker
-                x:Name="PostgresConnectionSSLKey"
-                Grid.Column="0" Grid.ColumnSpan="2" 
-                Grid.Row="15" Grid.RowSpan="1" 
-                Label="SSL Key"/>
-
-            <Ir77X:UserPicker
-                x:Name="PostgresConnectionSSLRootCertificate"
-                Grid.Column="0" Grid.ColumnSpan="2" 
-                Grid.Row="16" Grid.RowSpan="1" 
-                Label="SSL Root Certificate"/>
-
-            <Ir77X:UserPicker
-                x:Name="PostgresConnectionSSLCRLDir"
-                Grid.Column="0" Grid.ColumnSpan="2" 
-                Grid.Row="17" Grid.RowSpan="1" 
-                Label="SSL CRL Dir"/>
-
-            <Ir77X:UserPicker
-                x:Name="PostgresConnectionSSLCR"
-                Grid.Column="0" Grid.ColumnSpan="2" 
-                Grid.Row="18" Grid.RowSpan="1" 
-                Label="SSL CR"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionSSLPassword"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="19" Grid.RowSpan="1" 
-                Label="SSL Password"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionSSLSNI"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="19" Grid.RowSpan="1" 
-                Label="SSL SNI"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionSSLMinProtocolVersion"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="20" Grid.RowSpan="1" 
-                Label="SSL Min. Protocol Version"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionSSLMaxProtocolVersion"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="20" Grid.RowSpan="1" 
-                Label="SSL Max. Protocol Version"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionKrbSrvName"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="21" Grid.RowSpan="1" 
-                Label="Kerberos Server Name"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionGssLib"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="21" Grid.RowSpan="1" 
-                Label="Gss Library"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionService"
-                Grid.Column="0" Grid.ColumnSpan="1" 
-                Grid.Row="22" Grid.RowSpan="1" 
-                Label="Service"/>
-
-            <Ir77X:UserEntry
-                x:Name="PostgresConnectionTargetSessionAttrs"
-                Grid.Column="1" Grid.ColumnSpan="1" 
-                Grid.Row="22" Grid.RowSpan="1" 
-                Label="Target Session Attributes"/>
-
-            <Ir77X:UserDivider 
-                Grid.Column="0" Grid.ColumnSpan="2" 
-                Grid.Row="23" Grid.RowSpan="1"/>
-
-            <Border 
-                Grid.Column="0" Grid.ColumnSpan="2" 
-                Grid.Row="24" Grid.RowSpan="1"
-                BorderBrush="{ThemeResource hv4DButtonBorderStandard}"
-                BorderThickness="1">
-
-                <TextBox 
-                    Foreground="Black"
-                    AcceptsReturn="True"
-                    TextWrapping="Wrap"
-                    FontWeight="Medium"
-                    FontSize="12"
-                    Padding="3,3,3,3"
-                    PlaceholderText="Add description here ..."
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"/>
-
-            </Border>
-
-        </Grid>
-
-    </ScrollViewer>
-
-</Page>

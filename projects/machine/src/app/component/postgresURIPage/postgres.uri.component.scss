@@ -1,0 +1,74 @@
+:host {
+  --offset: 0.20rem;
+}
+
+.enterprise-page-container {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 53.1vw;
+  display: flex;
+  flex-direction: column;
+  padding: 0.15rem;
+  gap: var(--offset);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.enterprise-page-section-vertical {
+  flex: 0 0 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: var(--offset);
+}
+
+.enterprise-page-section-horizontal {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--offset);
+}
+
+.enterprise-page-half {
+  flex: 0 0 auto;
+  width: 100%;
+}
+      
+.enterprise-page-button {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem;
+  border: 1px solid rgb(65, 64, 64);
+}
+
+.enterprise-page-button-txt {
+  flex: 1;
+  width: 100%;
+  border: 1px solid rgb(65, 64, 64);
+}
+
+.enterprise-page-section-divider {
+  flex: 0 0 1rem;
+  width: 100%;
+}
+
+.enterprise-page-comments {
+  flex: 0 0 25rem;
+  width: 100%;
+}
+
+.enterprise-page-bottom-spacer {
+  flex: 0 0 0.15rem;
+}

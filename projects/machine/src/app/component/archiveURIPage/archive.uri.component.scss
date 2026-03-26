@@ -1,0 +1,20 @@
+:host {
+  --offset: 0.20rem;
+}
+
+.archive-page-container {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 53.1vw;
+  display: flex;
+  flex-direction: column;
+  padding: 0.15rem;
+  gap: var(--offset);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
