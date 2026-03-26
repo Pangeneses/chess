@@ -35,6 +35,7 @@ export class PhoneNumberComponent implements AfterViewInit {
   }
 
   onUpdated(event: any) {
+    console.log('onUpdated:', event);
     try {
       this.formatter = new AsYouTypeFormatter(event.code);
       this.updatePlaceholder();
@@ -128,8 +129,6 @@ export class PhoneNumberComponent implements AfterViewInit {
   }
 
   onInput(e: Event) {
-    console.log('onInput:', e);
-
     const input = e.target as HTMLInputElement;
 
     const raw = input.value.replace(/[^\d]/g, '');
