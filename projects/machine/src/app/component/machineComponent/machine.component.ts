@@ -5,6 +5,8 @@ import { Router, RouterOutlet } from '@angular/router';
 import { GradientPathComponent } from '@geia/component/visualComponents/gradientPathComponent/gradient.path.component';
 import { ListViewComponent } from '@geia/component/visualComponents/listViewComponent/list.view.component';
 
+import { MachineService } from '@geia/service/machineService/machine.service';
+
 import { environment } from '@geia/environments/environment';
 
 import { ListViewNode, isStem } from '@geia/types/listViewTypes/list.view.types';
@@ -35,9 +37,19 @@ export class MachineComponent {
 
   constructor(
     private router: Router,
+    private machine: MachineService,
     private cdr: ChangeDetectorRef,
   ) {
     this.wallpaperUrl = this.SAPPHIRE_REPO + '/Backdrop.webp';
+  }
+
+  ngOnInit() {
+    this.machine.markReady();
+    const pending = this.machine.getPendingUrl();
+    if (pending) {
+      this.machine.clearPendingUrl();
+      this.router.navigate(['/machine/pages', pending]);
+    }
   }
 
   ngAfterViewInit() {

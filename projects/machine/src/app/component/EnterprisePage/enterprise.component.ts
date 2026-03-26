@@ -1,5 +1,6 @@
 ﻿import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
@@ -37,11 +38,13 @@ import { EnterpriseService } from '@geia/service/pageServices/enterpriseService/
 export class EnterprisePageComponent {
   form: FormGroup;
 
-  constructor(private enterpriseService: EnterpriseService) {
+  constructor(
+    private enterpriseService: EnterpriseService,
+    private router: Router,
+    private route: ActivatedRoute,
+  ) {
     this.form = enterpriseService.formBuilder();
   }
 
-  onUpdate() {
-    
-  }
+  onUpdate() {}
 }

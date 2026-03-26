@@ -10,18 +10,18 @@ import { AccountPageComponent } from './component/accountPage/account.component'
 /************ ROUTES **************/
 
 import { AuthGuard } from '@geia/interceptors/auth.guard.interceptor';
+import { ParentReadyGuard } from '@geia/interceptors/parent.guard.interceptor';
 
 export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'pages' },  
   {
-    path: '',
+    path: 'pages',
     component: MachineComponent,
     canActivate: [AuthGuard],
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'enterprise' },
-      { path: 'enterprise', component: EnterprisePageComponent },
-      { path: 'account', component: AccountPageComponent },
+      { path: 'enterprise', component: EnterprisePageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'account', component: AccountPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
     ],
   },
-
-  { path: '**', redirectTo: '' },
+  { path: '**', redirectTo: 'pages' },
 ];
