@@ -204,6 +204,7 @@
   z-index: 2;
   overflow-x: auto;
   overflow-y: scroll;
+  scrollbar-width: none; 
 }
 
 .machine-page-border::-webkit-scrollbar:vertical {
