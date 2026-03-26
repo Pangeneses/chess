@@ -129,7 +129,7 @@ export class MachineComponent {
       case 'EnterprisePage':
         this.router.navigate(['/machine/enterprise']);
         break;
-      case 'Account':
+      case 'AccountPage':
         this.router.navigate(['/machine/account']);
         break;
     }
