@@ -1,14 +1,11 @@
-:host {
-  display: block;
-  width: 100%;
-}
-
-.ux-container {
+.list-view-container {
+  position: relative;
+  inset: 0;
   width: 100%;
   display: flex;
-  flex-direction: row;
-  padding: 0.15rem;
-  border: 1px solid rgb(65, 64, 64);
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.25rem;
 }
 
 .list-view-header {

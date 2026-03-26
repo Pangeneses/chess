@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 
-import { ListViewNode, ListViewStem, ListViewLeaf, isStem } from '../../../types/listViewTypes/list.view.types';
+import { ListViewNode, isStem } from '../../../types/listViewTypes/list.view.types';
 
 @Component({
   selector: 'app-component-list-view',
