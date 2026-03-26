@@ -6,6 +6,7 @@
   position: relative;
   inset: 0;
   height: 100%;
+  min-height: 0;
   width: 53.1vw;
   display: flex;
   flex-direction: column;
@@ -22,7 +23,7 @@
 }
 
 .enterprise-page-section-vertical {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   min-height: 0;
   width: 100%;
   display: flex;
