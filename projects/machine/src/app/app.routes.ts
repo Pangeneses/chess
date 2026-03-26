@@ -12,17 +12,16 @@ import { AccountPageComponent } from './component/accountPage/account.component'
 import { AuthGuard } from '@geia/interceptors/auth.guard.interceptor';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'pages' },
-  { path: 'machine/pages/', pathMatch: 'prefix', redirectTo: 'pages' },
   {
-    path: 'pages',
+    path: '',
     component: MachineComponent,
     canActivate: [AuthGuard],
-      children: [      
+    children: [
       { path: '', pathMatch: 'full', redirectTo: 'enterprise' },
       { path: 'enterprise', component: EnterprisePageComponent, canActivate: [AuthGuard] },
       { path: 'account', component: AccountPageComponent, canActivate: [AuthGuard] },
     ],
   },
-  { path: '**', redirectTo: 'pages' },
+  { path: '**', redirectTo: '' },
 ];
+
