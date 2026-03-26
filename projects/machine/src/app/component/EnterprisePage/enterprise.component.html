@@ -1,10 +1,10 @@
 <form class="enterprise-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
   <div class="enterprise-page-section-vertical">
-    <div class="enterprise-page-section-horizontal">
+    <div class="enterprise-page-section-horizontal-half">
       <app-component-uuid class="enterprise-page-half" label="Enterprise UUID" />
       <app-component-mmm class="enterprise-page-half" label="Enterprise MMM" />
     </div>
-    <div class="enterprise-page-section-horizontal">
+    <div class="enterprise-page-section-horizontal-half">
       <app-component-chrono class="enterprise-page-half" label="Created" />
       <app-component-chrono class="enterprise-page-half" label="Updated" />
     </div>
@@ -13,7 +13,7 @@
     <button class="enterprise-page-button-txt">MAKE CURRENT</button>
   </div>
   <app-component-divider class="enterprise-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="enterprise-page-section-horizontal">
+  <div class="enterprise-page-section-vertical">
     <div class="enterprise-page-section-vertical-split">
       <app-component-block class="enterprise-page-vertical-half" label="First Name" />
       <app-component-block class="enterprise-page-vertical-half" label="Last Name" />
