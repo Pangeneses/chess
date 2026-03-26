@@ -51,7 +51,7 @@ export class MachineComponent {
       console.log(pending);
       this.router.navigate(['/machine/pages', pending]);
     } else {
-      this.router.navigate(['/pages/enterprise']);
+      this.router.navigate(['/machine/pages/enterprise']);
     }
   }
 
