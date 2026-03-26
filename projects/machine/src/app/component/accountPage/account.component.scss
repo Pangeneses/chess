@@ -20,7 +20,7 @@
 }
 
 .account-page-section-one {
-  flex: 0 0 calc(4.5rem + 2 * var(--border-offset));
+  flex: 0 0 auto;
   min-height: 0;
   width: 100%;
   display: flex;
@@ -38,17 +38,17 @@
 }
 
 .account-page-uuid {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
         
 .account-page-id {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
         
 .account-page-level {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
@@ -62,17 +62,17 @@
 }
 
 .account-page-created {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .account-page-updated {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .account-page-permissions {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -97,7 +97,7 @@
 }
 
 .account-page-contact {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -115,17 +115,17 @@
 }
 
 .account-page-address-one {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .account-page-address-two {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .account-page-local-one {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -143,7 +143,7 @@
 }
 
 .account-page-local-two {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -161,17 +161,17 @@
 }
 
 .account-page-email {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .account-page-primary-phone {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .account-page-secondary-phone {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 

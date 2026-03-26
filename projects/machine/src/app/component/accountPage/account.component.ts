@@ -37,17 +37,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 export class AccountPageComponent {
   form = new FormGroup({});
 
-  constructor() {
-    
-  }
+  constructor() {}
 
-  onUpdate() {
-    
-  }
-
-
-
-
-
-
+  onUpdate() {}
 }

@@ -159,6 +159,21 @@ export class MachineComponent {
       case 'Level4AccountPage':
         this.router.navigate(['/pages/lvl4account']);
         break;
+      case 'uriPage':
+        this.router.navigate(['/pages/uri']);
+        break;
+      case 'ArchiveURIPage':
+        this.router.navigate(['/pages/archiveuri']);
+        break;
+      case 'DatabaseURIPage':
+        this.router.navigate(['/pages/databaseuri']);
+        break;
+      case 'DirectoryURIPage':
+        this.router.navigate(['/pages/directoryuri']);
+        break;
+      case 'NetworkURIPage':
+        this.router.navigate(['/pages/networkuri']);
+        break;
     }
   }
 

@@ -20,7 +20,7 @@
 }
 
 .enterprise-page-section-one {
-  flex: 0 0 calc(3rem + var(--border-offset));
+  flex: 0 0 auto;
   min-height: 0;
   width: 100%;
   display: flex;
@@ -38,12 +38,12 @@
 }
 
 .enterprise-page-uuid {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
         
 .enterprise-page-mmm {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
@@ -57,17 +57,17 @@
 }
 
 .enterprise-page-created {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .enterprise-page-updated {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .enterprise-page-make {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -92,7 +92,7 @@
 }
 
 .enterprise-page-contact {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -110,17 +110,17 @@
 }
 
 .enterprise-page-address-one {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .enterprise-page-address-two {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .enterprise-page-local-one {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -138,7 +138,7 @@
 }
 
 .enterprise-page-local-two {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -156,17 +156,17 @@
 }
 
 .enterprise-page-email {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .enterprise-page-primary-phone {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
 .enterprise-page-secondary-phone {
-  flex: 0 0 1.5rem;
+  flex: 0 0 auto;
   width: 100%;
 }
 
