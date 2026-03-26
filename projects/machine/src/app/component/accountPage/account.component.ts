@@ -15,7 +15,7 @@ import { EmailComponent } from '@geia/component/visualComponents/emailComponent/
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
 @Component({
-  selector: 'app-component-machine',
+  selector: 'app-component-account',
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -31,8 +31,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     EmailComponent,
     TextComponent,
   ],
-  templateUrl: './machine.component.html',
-  styleUrls: ['./machine.component.scss'],
+  templateUrl: './account.component.html',
+  styleUrls: ['./account.component.scss'],
 })
 export class AccountPageComponent {
 
