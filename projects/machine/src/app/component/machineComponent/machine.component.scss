@@ -182,7 +182,6 @@
   align-items: start;
   justify-content: start;
   padding: 2rem;
-  overflow-x: scroll;
 }
 
 .machine-page-frame {
@@ -209,6 +208,7 @@
   min-width: 0;
   height: 100%;
   overflow-y: scroll;
+  overflow-x: scroll;
   scrollbar-width: 0; 
 }
 
@@ -224,5 +224,6 @@
 }
 
 .machine-page-router::-webkit-scrollbar:horizontal {
-  height: 8px;        
+  height: 8px;       
+  background: scroll; 
 }
