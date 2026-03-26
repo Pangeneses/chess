@@ -13,7 +13,7 @@ import { AuthGuard } from '@geia/interceptors/auth.guard.interceptor';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'pages' },
-  { path: 'machine/pages', pathMatch: 'prefix', redirectTo: 'pages' },
+  { path: 'machine/pages/', pathMatch: 'prefix', redirectTo: 'pages' },
   {
     path: 'pages',
     component: MachineComponent,
