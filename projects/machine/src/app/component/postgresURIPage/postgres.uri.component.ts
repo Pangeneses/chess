@@ -3,10 +3,10 @@ import { Component } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-component-postgres',
+  selector: 'app-component-postgres-uri',
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './postgres.component.html',
-  styleUrls: ['./postgres.component.scss'],
+  templateUrl: './postgres.uri.component.html',
+  styleUrls: ['./postgres.uri.component.scss'],
 })
 export class PostgresURIPageComponent {
   form = new FormGroup({});
