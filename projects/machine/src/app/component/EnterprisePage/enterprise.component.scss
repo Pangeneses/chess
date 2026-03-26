@@ -12,6 +12,7 @@
   flex-direction: column;
   padding: 0.15rem;
   gap: var(--offset);
+  overflow-x: scroll;
 }
 
 *,
