@@ -12,4 +12,8 @@ export class Level1AccountPageComponent {
   form = new FormGroup({});
 
   constructor() {}
+
+  onUpdate() {
+    
+  }
 }
