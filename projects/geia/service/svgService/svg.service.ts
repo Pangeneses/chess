@@ -865,9 +865,7 @@ export class SVGService {
     for (let i = 0; i < segments.length; i++) {
       verts.push(...this.tessellateSegment(segments[i]));
       if (i < segments.length - 1) {
-        let stuff = this.tessellateMiterJoin(segments[i], segments[i + 1]);
-        console.log(stuff);
-        verts.push(...stuff);
+        verts.push(...this.tessellateMiterJoin(segments[i], segments[i + 1]));
       }
     }
 
@@ -914,8 +912,6 @@ export class SVGService {
 
     const outerMiter = this.lineIntersect(outerA, tA, outerB, tB) ?? outerA;
     const innerMiter = this.lineIntersect(innerA, tA, innerB, tB) ?? innerA;
-
-    console.log(innerA, innerB, outerA, outerB, innerMiter, outerMiter);
 
     function same(a: any, b: any) {
       return a[0] === b[0] && a[1] === b[1];

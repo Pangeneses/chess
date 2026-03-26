@@ -121,7 +121,7 @@ export class PhoneNumberComponent {
     try {
       console.log(this.region.name);
       const example = this.phoneUtil.getExampleNumberForType(this.region.name, PhoneNumberType.MOBILE);
-
+      console.log(example);
       this.placeholder = this.phoneUtil.format(example, PhoneNumberFormat.NATIONAL);
     } catch {
       console.log(this.region.name);

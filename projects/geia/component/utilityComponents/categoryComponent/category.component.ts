@@ -94,8 +94,6 @@ export class CategoryComponent {
       this.selectedSubcategory = enumType.Unspecified as SubcategoryEnum;
     }
 
-    console.log(enumType);
-
     this.emitChange();
   }
 

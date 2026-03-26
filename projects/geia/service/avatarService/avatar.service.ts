@@ -21,16 +21,11 @@ export class AvatarService {
 
     formData.append('avatar', imageFile);
 
-    console.log(formData);
-
     return this.http.post(`${this.endpoints.auth.data}`, formData);
 
   }
 
   deleteImageFileFromServer(filename: string) {
-
-    console.log(filename);
-
     return this.http.delete(`${this.endpoints.auth.data}/${filename}`);
 
   }

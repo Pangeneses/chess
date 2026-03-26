@@ -164,7 +164,6 @@ export class DetectDPRComponent implements AfterViewInit, OnDestroy {
     const rect = div.getBoundingClientRect();
     document.body.removeChild(div);
     this.compositorScale = rect.width / 100;
-    console.log('[DPR Test 2] DOM compositorScale:', this.compositorScale, 'rect.width:', rect.width);
   }
 
   // ── Test 3: Debug point render ────────────────────────────────────────────

@@ -165,7 +165,6 @@ export class UserService {
           const uploadedFilename = res.filename;
           payload.Avatar = uploadedFilename;
 
-          console.log(payload);
           return this.http.post<any>(`${this.USER_API}`, payload).pipe(
             catchError((err) => {
               this.avatarService.deleteImageFileFromServer(uploadedFilename).subscribe();
