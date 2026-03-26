@@ -101,7 +101,7 @@ export class RegionComponent implements OnInit, AfterViewInit {
     try {
       const dialCode = this.phoneUtil.getCountryCodeForRegion(iso);
       this.region.dialCode = `+${dialCode}`;
-      this.emitUpdated.emit();
+      this.emitUpdated.emit(this.region);
     } catch {
       this.region.dialCode = '+';
     }
