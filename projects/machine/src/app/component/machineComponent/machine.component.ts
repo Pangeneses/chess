@@ -46,13 +46,15 @@ export class MachineComponent {
   ngOnInit() {
     this.machine.markReady();
     const pending = this.machine.getPendingUrl();
-    if (pending) {
-      this.machine.clearPendingUrl();
-      console.log(pending);
-      this.router.navigate(['/pages/', pending]);
-    } else {
-      this.router.navigate(['/pages/enterprise']);
-    }
+
+    Promise.resolve().then(() => {
+      if (pending) {
+        this.machine.clearPendingUrl();
+        this.router.navigate(['/pages/', pending]);
+      } else {
+        this.router.navigate(['/pages/enterprise']);
+      }
+    });
   }
 
   ngAfterViewInit() {
