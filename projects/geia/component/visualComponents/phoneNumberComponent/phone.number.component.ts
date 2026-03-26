@@ -35,7 +35,7 @@ export class PhoneNumberComponent implements AfterViewInit {
   }
 
   onUpdated(event: any) {
-    console.log('onUpdated:', event);
+    this.region = event;
     try {
       this.formatter = new AsYouTypeFormatter(event.code);
       this.updatePlaceholder();
