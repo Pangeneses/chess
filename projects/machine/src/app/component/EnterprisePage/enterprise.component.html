@@ -1,37 +1,37 @@
 <form class="enterprise-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="enterprise-page-section-vertical">
-    <div class="enterprise-page-section-horizontal-half">
-      <app-component-uuid class="enterprise-page-half" label="Enterprise UUID" />
-      <app-component-mmm class="enterprise-page-half" label="Enterprise MMM" />
+  <div class="enterprise-page-section-vertical-flex">
+    <div class="enterprise-page-section-horizontal-flex">
+      <app-component-uuid class="enterprise-page-vertical-flex" label="Enterprise UUID" />
+      <app-component-mmm class="enterprise-page-vertical-flex" label="Enterprise MMM" />
     </div>
-    <div class="enterprise-page-section-horizontal-half">
-      <app-component-chrono class="enterprise-page-half" label="Created" />
-      <app-component-chrono class="enterprise-page-half" label="Updated" />
+    <div class="enterprise-page-section-horizontal-flex">
+      <app-component-chrono class="enterprise-page-vertical-flex" label="Created" />
+      <app-component-chrono class="enterprise-page-vertical-flex" label="Updated" />
     </div>
   </div>
   <div class="enterprise-page-button">
     <button class="enterprise-page-button-txt">MAKE CURRENT</button>
   </div>
   <app-component-divider class="enterprise-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="enterprise-page-section-vertical">
-    <div class="enterprise-page-section-vertical-split">
-      <app-component-block class="enterprise-page-vertical-half" label="First Name" />
-      <app-component-block class="enterprise-page-vertical-half" label="Last Name" />
+  <div class="enterprise-page-section-vertical-flex">
+    <div class="enterprise-page-section-vertical-flex">
+      <app-component-block class="enterprise-page-horizontal-flex" label="First Name" />
+      <app-component-block class="enterprise-page-horizontal-flex" label="Last Name" />
     </div>
-    <app-component-address class="enterprise-page-full" label="Address One" />
-    <app-component-block class="enterprise-page-full" label="Address Two" />
-    <div class="enterprise-page-section-vertical-split">
-      <app-component-block class="enterprise-page-vertical-half" label="City" />
-      <app-component-postal-code class="enterprise-page-vertical-half" label="Postal Code" />
+    <app-component-address class="enterprise-page-vertical-flex" label="Address One" />
+    <app-component-block class="enterprise-page-vertical-flex" label="Address Two" />
+    <div class="enterprise-page-section-vertical-flex">
+      <app-component-block class="enterprise-page-horizontal-flex" label="City" />
+      <app-component-postal-code class="enterprise-page-horizontal-flex" label="Postal Code" />
     </div>
-    <div class="enterprise-page-section-vertical-split">
-      <app-component-block class="enterprise-page-vertical-half" label="Region" />
-      <app-component-block class="enterprise-page-vertical-half" label="Country" />
+    <div class="enterprise-page-section-vertical-flex">
+      <app-component-block class="enterprise-page-horizontal-flex" label="Region" />
+      <app-component-block class="enterprise-page-horizontal-flex" label="Country" />
     </div>
-    <app-component-email class="enterprise-page-full" label="EMail" />
-    <app-component-phone-number class="enterprise-page-full" label="Primary Phone" />
-    <app-component-phone-number class="enterprise-page-full" label="Secondary Phone" />
-    <app-component-divider class="enterprise-page-full" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <app-component-email class="enterprise-vertical-flex" label="EMail" />
+    <app-component-phone-number class="enterprise-vertical-flex" label="Primary Phone" />
+    <app-component-phone-number class="enterprise-vertical-flex" label="Secondary Phone" />
+    <app-component-divider class="enterprise-vertical-flex" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   </div>
   <app-component-text class="enterprise-page-comments" placeholder="comments . . ." />
   <div class="enterprise-page-bottom-spacer"></div>
