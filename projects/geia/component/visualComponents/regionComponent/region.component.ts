@@ -61,7 +61,6 @@ export class RegionComponent implements OnInit, AfterViewInit {
           flag: this.getFlagEmoji(code),
         }))
         .sort((a, b) => a.name.localeCompare(b.name));
-      console.log(this.regions);
     } catch (err) {
       console.error('Failed to build region map', err);
       this.regions = [];
@@ -91,19 +90,16 @@ export class RegionComponent implements OnInit, AfterViewInit {
   }
 
   onSelectCountry(code: string) {
-    console.log(code);
     this.updateCountry(code);
     this.selectCountry = false;
   }
 
   updateCountry(iso: string) {
     this.region.code = iso.toUpperCase();
-      console.log(this.region);
     this.region.flag = this.getFlagEmoji(iso);
     try {
       const dialCode = this.phoneUtil.getCountryCodeForRegion(iso);
       this.region.dialCode = `+${dialCode}`;
-      console.log(this.region);
       this.emitUpdated.emit(this.region);
     } catch {
       this.region.dialCode = '+';

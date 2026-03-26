@@ -118,12 +118,9 @@ export class PhoneNumberComponent implements AfterViewInit {
 
   private updatePlaceholder() {
     try {
-      console.log(this.region);
       const example = this.phoneUtil.getExampleNumberForType(this.region.code, PhoneNumberType.MOBILE);
-      console.log(example);
       this.placeholder = this.phoneUtil.format(example, PhoneNumberFormat.NATIONAL);
     } catch {
-      console.log('fail');
       this.placeholder = 'Enter phone number';
     }
   }
