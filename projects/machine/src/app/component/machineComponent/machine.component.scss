@@ -206,6 +206,12 @@
   overflow-y: scroll;
 }
 
+.machine-page-border::-webkit-scrollbar:vertical {
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
 .machine-page-router {
   flex: 1;
   min-width: 0;
