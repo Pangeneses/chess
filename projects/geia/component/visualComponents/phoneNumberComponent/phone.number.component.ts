@@ -128,6 +128,8 @@ export class PhoneNumberComponent implements AfterViewInit {
   }
 
   onInput(e: Event) {
+    console.log(e);
+
     const input = e.target as HTMLInputElement;
 
     const raw = input.value.replace(/[^\d]/g, '');
