@@ -39,6 +39,7 @@ export class ListViewComponent implements OnInit {
       this.visibleNodes.set(id, children);
     }
     this.numVisible = this.visibleNodes.size;
+    console.log(id);
     this.nodeClick.emit(id);
   }
 

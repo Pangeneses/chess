@@ -124,6 +124,7 @@ export class MachineComponent {
   }
 
   onNodeClick(node: string) {
+    console.log(node);
     switch (node) {
       case 'EnterprisePage':
         this.router.navigate(['/machine/enterprise']);
