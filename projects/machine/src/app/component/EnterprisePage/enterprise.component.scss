@@ -11,7 +11,6 @@
   flex-direction: column;
   padding: 0.15rem;
   gap: var(--offset);
-  margin-bottom: 0.15rem;
 }
 
 *,
@@ -179,4 +178,8 @@
 .enterprise-page-comments {
   flex: 0 0 25rem;
   width: 100%;
+}
+
+.enterprise-page-bottom-spacer {
+  flex: 0 0 0.15rem;
 }
