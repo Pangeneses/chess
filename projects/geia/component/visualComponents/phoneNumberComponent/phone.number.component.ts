@@ -39,7 +39,7 @@ export class PhoneNumberComponent {
       this.updatePlaceholder();
 
       if (this.txt) {
-        this.formatCellphone();
+        this.formatNumber();
       }
     } catch {
       this.region.dialCode = '+';
@@ -119,10 +119,12 @@ export class PhoneNumberComponent {
 
   private updatePlaceholder() {
     try {
+      console.log(this.region.name);
       const example = this.phoneUtil.getExampleNumberForType(this.region.name, PhoneNumberType.MOBILE);
 
       this.placeholder = this.phoneUtil.format(example, PhoneNumberFormat.NATIONAL);
     } catch {
+      console.log(this.region.name);
       this.placeholder = 'Enter phone number';
     }
   }
@@ -134,12 +136,12 @@ export class PhoneNumberComponent {
 
     this.txt = raw;
 
-    this.formatCellphone();
+    this.formatNumber();
 
     input.value = this.txt;
   }
 
-  private formatCellphone() {
+  private formatNumber() {
     if (!this.formatter) {
       this.formatter = new AsYouTypeFormatter(this.region.name);
     }
