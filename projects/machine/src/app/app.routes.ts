@@ -12,7 +12,7 @@ import { Level3AccountPageComponent } from './component/level3AccountPage/level.
 import { Level4AccountPageComponent } from './component/level4AccountPage/level.4.account.component';
 import { UriPageComponent } from './component/uriPage/uri.component';
 import { ArchiveURIPageComponent } from './component/archiveURIPage/archive.uri.component';
-import { DatabaseURIPageComponent } from './component/postgresURIPage/postgres.uri.component';
+import { PostgresURIPageComponent } from './component/postgresURIPage/postgres.uri.component';
 import { DirectoryURIPageComponent } from './component/directoryURIPage/directory.uri.component';
 import { NetworkURIPageComponent } from './component/networkURIPage/network.uri.component';
 
@@ -36,7 +36,7 @@ export const routes: Routes = [
       { path: 'lvl4account', component: Level4AccountPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'uri', component: UriPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'archiveuri', component: ArchiveURIPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'databaseuri', component: DatabaseURIPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'databaseuri', component: PostgresURIPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'directoryuri', component: DirectoryURIPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'networkuri', component: NetworkURIPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
     ],
