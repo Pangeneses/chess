@@ -22,7 +22,7 @@ export class RegionComponent implements OnInit, AfterViewInit {
 
   regions: Region[] = [];
 
-  @Input() region: Region = { code: 'CA', name: '', dialCode: '', flag: '' };
+  @Input() region: Region = { code: 'CA', name: '', dialCode: '+1', flag: '<img class="emoji" draggable="false" alt="🇨🇦" sr…wemoji.maxcdn.com/v/14.0.2/svg/1f1e8-1f1e6.svg"/>' };
 
   selectCountry = false;
 
@@ -53,7 +53,6 @@ export class RegionComponent implements OnInit, AfterViewInit {
     try {
       const regionSet = this.phoneUtil.getSupportedRegions();
       const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-
       this.regions = Array.from(regionSet)
         .map((code) => ({
           code: code,
@@ -62,7 +61,7 @@ export class RegionComponent implements OnInit, AfterViewInit {
           flag: this.getFlagEmoji(code),
         }))
         .sort((a, b) => a.name.localeCompare(b.name));
-        console.log(this.regions);
+      console.log(this.regions);
     } catch (err) {
       console.error('Failed to build region map', err);
       this.regions = [];
@@ -71,23 +70,19 @@ export class RegionComponent implements OnInit, AfterViewInit {
 
   private getFlagEmoji(iso: string): string {
     if (!iso || iso.length !== 2) return '🏳️';
-
     const emoji = iso
       .toUpperCase()
       .split('')
       .map((c) => String.fromCodePoint(127397 + c.charCodeAt(0)))
       .join('');
-
     return twemoji.parse(emoji, { folder: 'svg', ext: '.svg' });
   }
 
   selectACountry() {
     this.selectCountry = !this.selectCountry;
-
     if (this.selectCountry) {
       setTimeout(() => {
         const container = this.elRef.nativeElement.querySelector('.ux-selection-card');
-
         if (container) {
           twemoji.parse(container, { folder: 'svg', ext: '.svg' });
         }
@@ -97,22 +92,15 @@ export class RegionComponent implements OnInit, AfterViewInit {
 
   onSelectCountry(code: string) {
     this.updateCountry(code);
-
     this.selectCountry = false;
   }
 
   updateCountry(iso: string) {
     this.region.code = iso.toUpperCase();
-
     this.region.flag = this.getFlagEmoji(iso);
-
     try {
-      const code = this.phoneUtil.getCountryCodeForRegion(iso);
-
-      this.region.dialCode = `+${code}`;
-
-      console.log(this.region);
-
+      const dialCode = this.phoneUtil.getCountryCodeForRegion(iso);
+      this.region.dialCode = `+${dialCode}`;
       this.emitUpdated.emit();
     } catch {
       this.region.dialCode = '+';

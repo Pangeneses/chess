@@ -1,10 +1,7 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
-  
   <app-component-region class="ux-region" (emitUpdated)="onUpdated($event)"></app-component-region>
-
   <input class="ux-input" #uxInput type="tel" [placeholder]="placeholder" (input)="onInput($event)" />
-
   <div class="ux-ico">
     <img src="/icons/phone.svg" alt="Phone Ico" />
   </div>

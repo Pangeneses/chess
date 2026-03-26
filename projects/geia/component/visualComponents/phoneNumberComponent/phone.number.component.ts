@@ -1,4 +1,4 @@
-import { Component, ViewChild, Output, Input, EventEmitter, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, Output, Input, EventEmitter, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { PhoneNumberUtil, PhoneNumberFormat, PhoneNumberType, AsYouTypeFormatter, PhoneNumber } from 'google-libphonenumber';
@@ -11,7 +11,7 @@ import { RegionComponent, Region } from '../regionComponent/region.component';
   templateUrl: './phone.number.component.html',
   styleUrls: ['./phone.number.component.scss'],
 })
-export class PhoneNumberComponent {
+export class PhoneNumberComponent implements AfterViewInit {
   @ViewChild('phoneInput', { static: true }) phoneInput!: ElementRef<HTMLInputElement>;
 
   @Output() emitUpdated = new EventEmitter<void>();
@@ -22,24 +22,22 @@ export class PhoneNumberComponent {
   private phoneUtil = PhoneNumberUtil.getInstance();
   private formatter?: AsYouTypeFormatter;
 
-  region: Region = {code: 'CA', name: 'Canada', dialCode: '', flag: ''};
+  region: Region = {code: 'CA', name: 'Canada', dialCode: '+1', flag: '<img class="emoji" draggable="false" alt="🇨🇦" sr…wemoji.maxcdn.com/v/14.0.2/svg/1f1e8-1f1e6.svg"/>'};
 
   placeholder = 'Enter phone number';
 
   isValid = false;
 
-  constructor(private elRef: ElementRef) {
+  constructor(private elRef: ElementRef) { }
+
+  ngAfterViewInit() {
     this.updatePlaceholder();
   }
 
   onUpdated(event: any) {
     try {
-
-      console.log(event);
       this.formatter = new AsYouTypeFormatter(event.code);
-
       this.updatePlaceholder();
-
       if (this.txt) {
         this.formatNumber();
       }
@@ -57,10 +55,8 @@ export class PhoneNumberComponent {
     e164: string;
   } {
     try {
-      const number: PhoneNumber = this.phoneUtil.parseAndKeepRawInput(this.txt, this.region.name);
-
-      const valid = this.phoneUtil.isValidNumberForRegion(number, this.region.name);
-
+      const number: PhoneNumber = this.phoneUtil.parseAndKeepRawInput(this.txt, this.region.code);
+      const valid = this.phoneUtil.isValidNumberForRegion(number, this.region.code);
       const national = number.getNationalNumber()?.toString() ?? '';
 
       const cc = `+${number.getCountryCode()}`;
@@ -90,7 +86,7 @@ export class PhoneNumberComponent {
 
     this.updateCountry(country);
 
-    this.formatter = new AsYouTypeFormatter(this.region.name);
+    this.formatter = new AsYouTypeFormatter(this.region.code);
 
     let formatted = '';
 
@@ -106,12 +102,12 @@ export class PhoneNumberComponent {
   }
 
   updateCountry(iso: string) {
-    this.region.name = iso.toUpperCase();
+    this.region.code = iso.toUpperCase();
 
     try {
-      const code = this.phoneUtil.getCountryCodeForRegion(iso);
+      const dialCode = this.phoneUtil.getCountryCodeForRegion(iso);
 
-      this.region.dialCode = `+${code}`;
+      this.region.dialCode = `+${dialCode}`;
 
       this.emitUpdated.emit();
     } catch {
@@ -145,7 +141,7 @@ export class PhoneNumberComponent {
 
   private formatNumber() {
     if (!this.formatter) {
-      this.formatter = new AsYouTypeFormatter(this.region.name);
+      this.formatter = new AsYouTypeFormatter(this.region.code);
     }
 
     this.formatter.clear();
