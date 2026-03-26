@@ -18,10 +18,10 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'enterprise' },
-      { path: 'enterprise', component: EnterprisePageComponent, canActivate: [AuthGuard] },
-      { path: 'account', component: AccountPageComponent, canActivate: [AuthGuard] },
+      { path: 'enterprise', component: EnterprisePageComponent },
+      { path: 'account', component: AccountPageComponent },
     ],
   },
+
   { path: '**', redirectTo: '' },
 ];
-
