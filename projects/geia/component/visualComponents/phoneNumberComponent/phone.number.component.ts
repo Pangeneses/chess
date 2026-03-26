@@ -128,7 +128,7 @@ export class PhoneNumberComponent implements AfterViewInit {
   }
 
   onInput(e: Event) {
-    console.log(e);
+    console.log('onInput:', e);
 
     const input = e.target as HTMLInputElement;
 
