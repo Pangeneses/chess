@@ -35,7 +35,7 @@ export class PhoneNumberComponent {
   onUpdated(event: any) {
     try {
 
-      console.log(event);
+      //console.log(event);
       this.formatter = new AsYouTypeFormatter(event.code);
 
       this.updatePlaceholder();
