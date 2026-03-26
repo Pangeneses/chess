@@ -49,9 +49,9 @@ export class MachineComponent {
     if (pending) {
       this.machine.clearPendingUrl();
       console.log(pending);
-      this.router.navigate(['/machine/pages/', pending]);
+      this.router.navigate(['/pages/', pending]);
     } else {
-      this.router.navigate(['/machine/pages/enterprise']);
+      this.router.navigate(['/pages/enterprise']);
     }
   }
 
