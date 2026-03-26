@@ -147,6 +147,18 @@ export class MachineComponent {
       case 'AccountPage':
         this.router.navigate(['/pages/account']);
         break;
+      case 'Level1AccountPage':
+        this.router.navigate(['/pages/lvl1account']);
+        break;
+      case 'Level2AccountPage':
+        this.router.navigate(['/pages/lvl2account']);
+        break;
+      case 'Level3AccountPage':
+        this.router.navigate(['/pages/lvl3account']);
+        break;
+      case 'Level4AccountPage':
+        this.router.navigate(['/pages/lvl4account']);
+        break;
     }
   }
 
