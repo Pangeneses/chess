@@ -22,7 +22,7 @@ export class RegionComponent implements OnInit, AfterViewInit {
 
   regions: Region[] = [];
 
-  @Input() region: Region = { code: 'CA', name: 'Canada', dialCode: '', flag: '' };
+  @Input() region: Region = { code: 'CA', name: '', dialCode: '', flag: '' };
 
   selectCountry = false;
 
@@ -31,7 +31,7 @@ export class RegionComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.buildRegionList();
 
-    this.updateCountry(this.region.name);
+    this.updateCountry(this.region.code);
   }
 
   ngAfterViewInit(): void {
@@ -52,10 +52,7 @@ export class RegionComponent implements OnInit, AfterViewInit {
   private buildRegionList() {
     try {
       const regionSet = this.phoneUtil.getSupportedRegions();
-      console.log(regionSet);
-
       const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-      console.log(regionNames);
 
       this.regions = Array.from(regionSet)
         .map((code) => ({
@@ -65,9 +62,9 @@ export class RegionComponent implements OnInit, AfterViewInit {
           flag: this.getFlagEmoji(code),
         }))
         .sort((a, b) => a.name.localeCompare(b.name));
+        console.log(this.regions);
     } catch (err) {
       console.error('Failed to build region map', err);
-
       this.regions = [];
     }
   }
@@ -89,7 +86,7 @@ export class RegionComponent implements OnInit, AfterViewInit {
 
     if (this.selectCountry) {
       setTimeout(() => {
-        const container = this.elRef.nativeElement.querySelector('.phone-selection-card');
+        const container = this.elRef.nativeElement.querySelector('.ux-selection-card');
 
         if (container) {
           twemoji.parse(container, { folder: 'svg', ext: '.svg' });
@@ -105,7 +102,7 @@ export class RegionComponent implements OnInit, AfterViewInit {
   }
 
   updateCountry(iso: string) {
-    this.region.name = iso.toUpperCase();
+    this.region.code = iso.toUpperCase();
 
     this.region.flag = this.getFlagEmoji(iso);
 

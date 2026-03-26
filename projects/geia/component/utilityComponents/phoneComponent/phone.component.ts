@@ -18,7 +18,7 @@ export class PhoneComponent implements OnInit, AfterViewInit {
   @ViewChild('phoneInput', { static: true }) phoneInput!: ElementRef<HTMLInputElement>;
 
   @Input() country: string = 'CA';
-  @Input() value: string = ''; // user input (digits only or formatted)
+  @Input() value: string = '';
 
   dialCode: string = '+1';
   flagEmoji: string = '';
