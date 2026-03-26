@@ -21,7 +21,6 @@
 
 .enterprise-page-col1 {
   flex: 1 1 auto;
-  min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -30,7 +29,6 @@
 
 .enterprise-page-col2 {
   flex: 1 1 auto;
-  min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -39,7 +37,6 @@
 
 .enterprise-page-row {
   flex: 1 1 calc(1.5rem + 2 * var(--offset));
-  min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -48,11 +45,10 @@
 }
       
 .enterprise-page-button {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 1 calc(1.5rem + 2 * var(--offset));
   width: 100%;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   padding: 0.15rem;
