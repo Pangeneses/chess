@@ -22,7 +22,7 @@ export class PhoneNumberComponent {
   private phoneUtil = PhoneNumberUtil.getInstance();
   private formatter?: AsYouTypeFormatter;
 
-  region: Region = {code: '', name: 'CA', dialCode: '', flag: ''};
+  region: Region = {code: 'CA', name: 'Canada', dialCode: '', flag: ''};
 
   placeholder = 'Enter phone number';
 
@@ -34,7 +34,9 @@ export class PhoneNumberComponent {
 
   onUpdated(event: any) {
     try {
-      this.formatter = new AsYouTypeFormatter(event.name);
+
+      console.log(event);
+      this.formatter = new AsYouTypeFormatter(event.code);
 
       this.updatePlaceholder();
 
