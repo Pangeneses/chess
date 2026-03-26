@@ -1,38 +1,38 @@
 <form class="enterprise-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="enterprise-page-section-vertical-flex" style="flex: 1 1 auto;">
-    <div class="enterprise-page-section-horizontal-flex" style="flex: 1 1 50%;">
-      <app-component-uuid class="enterprise-page-vertical-flex" style="flex: 0 0 auto;" label="Enterprise UUID" />
-      <app-component-mmm class="enterprise-page-vertical-flex" style="flex: 0 0 auto;" label="Enterprise MMM" />
+  <div class="enterprise-page-section-one">
+    <div class="enterprise-page-stem-h2">
+      <app-component-uuid class="enterprise-page-leaf-h2" label="Enterprise UUID" />
+      <app-component-mmm class="enterprise-page-leaf-h2" label="Enterprise MMM" />
     </div>
-    <div class="enterprise-page-section-horizontal-flex" style="flex: 1 1 50%;">
-      <app-component-chrono class="enterprise-page-vertical-flex" style="flex: 0 0 auto;" label="Created" />
-      <app-component-chrono class="enterprise-page-vertical-flex" style="flex: 0 0 auto;" label="Updated" />
+    <div class="enterprise-page-stem-h2">
+      <app-component-chrono class="enterprise-page-leaf-h2" label="Created" />
+      <app-component-chrono class="enterprise-page-leaf-h2" label="Updated" />
     </div>
   </div>
   <div class="enterprise-page-button">
     <button class="enterprise-page-button-txt">MAKE CURRENT</button>
   </div>
   <app-component-divider class="enterprise-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="enterprise-page-section-horizontal-flex" style="flex: 1 1 auto;">
-    <div class="enterprise-page-section-vertical-flex" style="flex: 1;">
-      <app-component-block class="enterprise-page-horizontal-flex" style="flex: 0 0 50%;" label="First Name" />
-      <app-component-block class="enterprise-page-horizontal-flex" style="flex: 0 0 50%;" label="Last Name" />
+  <div class="enterprise-page-section-two">
+    <div class="enterprise-page-stem-v2">
+      <app-component-block class="enterprise-page-leaf-v2" label="First Name" />
+      <app-component-block class="enterprise-page-leaf-v2" label="Last Name" />
     </div>
-    <app-component-address class="enterprise-page-vertical-flex" style="flex: 1;" label="Address One" />
-    <app-component-block class="enterprise-page-vertical-flex" style="flex: 1;" label="Address Two" />
-    <div class="enterprise-page-section-vertical-flex" style="flex: 1;">
-      <app-component-block class="enterprise-page-horizontal-flex" style="flex: 0 0 50%;" label="City" />
-      <app-component-postal-code class="enterprise-page-horizontal-flex" style="flex: 0 0 50%;" label="Postal Code" />
+    <app-component-address class="enterprise-page-leaf-v1" label="Address One" />
+    <app-component-block class="enterprise-page-leaf-v1" label="Address Two" />
+    <div class="enterprise-page-stem-v2">
+      <app-component-block class="enterprise-page-leaf-v2" label="City" />
+      <app-component-postal-code class="enterprise-page-leaf-v2" label="Postal Code" />
     </div>
-    <div class="enterprise-page-section-vertical-flex" style="flex: 1;">
-      <app-component-block class="enterprise-page-horizontal-flex" style="flex: 0 0 50%;" label="Region" />
-      <app-component-block class="enterprise-page-horizontal-flex" style="flex: 0 0 50%;" label="Country" />
+    <div class="enterprise-page-stem-v2">
+      <app-component-block class="enterprise-page-leaf-v2" label="Region" />
+      <app-component-block class="enterprise-page-leaf-v2" label="Country" />
     </div>
-    <app-component-email class="enterprise-vertical-flex" style="flex: 1;" label="EMail" />
-    <app-component-phone-number class="enterprise-vertical-flex" style="flex: 1;" label="Primary Phone" />
-    <app-component-phone-number class="enterprise-vertical-flex" style="flex: 1;" label="Secondary Phone" />
+    <app-component-email class="enterprise-page-leaf-v1" label="EMail" />
+    <app-component-phone-number class="enterprise-page-leaf-v1" label="Primary Phone" />
+    <app-component-phone-number class="enterprise-page-leaf-v1" label="Secondary Phone" />
   </div>
-  <app-component-divider class="enterprise-vertical-flex" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-divider class="enterprise-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="enterprise-page-comments" placeholder="comments . . ." />
   <div class="enterprise-page-bottom-spacer"></div>
 </form>
