@@ -35,7 +35,7 @@ export class PhoneNumberComponent {
   onUpdated(event: any) {
     try {
 
-      //console.log(event);
+      console.log(event);
       this.formatter = new AsYouTypeFormatter(event.code);
 
       this.updatePlaceholder();
@@ -121,12 +121,12 @@ export class PhoneNumberComponent {
 
   private updatePlaceholder() {
     try {
-      console.log(this.region.name);
+      console.log(this.region);
       const example = this.phoneUtil.getExampleNumberForType(this.region.name, PhoneNumberType.MOBILE);
       console.log(example);
       this.placeholder = this.phoneUtil.format(example, PhoneNumberFormat.NATIONAL);
     } catch {
-      console.log(this.region.name);
+      console.log('fail');
       this.placeholder = 'Enter phone number';
     }
   }
