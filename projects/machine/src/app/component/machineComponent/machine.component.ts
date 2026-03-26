@@ -48,6 +48,7 @@ export class MachineComponent {
     const pending = this.machine.getPendingUrl();
     if (pending) {
       this.machine.clearPendingUrl();
+      console.log(pending);
       this.router.navigate(['/machine/pages', pending]);
     }
   }
