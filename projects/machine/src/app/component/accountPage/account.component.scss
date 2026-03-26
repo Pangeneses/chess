@@ -20,7 +20,7 @@
 }
 
 .account-page-section-one {
-  flex: 0 0 calc(4.5rem + calc(2 * var(--border-offset)));
+  flex: 0 0 calc(4.5rem + 2 * var(--border-offset));
   min-height: 0;
   width: 100%;
   display: flex;
