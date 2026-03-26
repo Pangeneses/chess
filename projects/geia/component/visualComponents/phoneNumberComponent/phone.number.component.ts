@@ -122,7 +122,7 @@ export class PhoneNumberComponent {
   private updatePlaceholder() {
     try {
       console.log(this.region);
-      const example = this.phoneUtil.getExampleNumberForType(this.region.name, PhoneNumberType.MOBILE);
+      const example = this.phoneUtil.getExampleNumberForType(this.region.code, PhoneNumberType.MOBILE);
       console.log(example);
       this.placeholder = this.phoneUtil.format(example, PhoneNumberFormat.NATIONAL);
     } catch {
