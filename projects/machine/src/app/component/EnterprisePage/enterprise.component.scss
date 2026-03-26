@@ -7,12 +7,10 @@
   inset: 0;
   height: 100%;
   width: 100%;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   padding: 0.15rem;
   gap: var(--offset);
-  overflow-x: scroll;
 }
 
 *,
