@@ -1,0 +1,33 @@
+<form class="memory-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="memory-page-col2">
+    <div class="memory-page-col1">
+      <app-component-id class="memory-page-row" label="Manufacturer ID" />
+      <app-component-block class="memory-page-row" label="Manufacturer" />
+      <app-component-uuid class="memory-page-row" label="Model UUID" />
+      <app-component-id class="memory-page-row" label="Model ID" />
+      <app-component-block class="memory-page-row" label="Model" />
+      <app-component-block class="memory-page-row" label="Model S/N" />
+      <div class="memory-page-button">
+        <button class="memory-page-button-txt">MANUAL PAGES</button>
+      </div>
+    </div>
+    <div class="memory-page-col1">
+      <app-component-chrono class="memory-page-row" label="Built" />
+      <app-component-chrono class="memory-page-row" label="Installed" />
+      <app-component-chrono class="memory-page-row" label="Updated" />
+      <div class="memory-page-button">
+        <button class="memory-page-button-txt">MAPPINGS</button>
+      </div>
+      <div class="memory-page-button">
+        <button class="memory-page-button-txt">DIAGNOSE</button>
+      </div>
+      <app-component-indexer class="memory-page-row" label="Access Level" />
+      <div class="memory-page-button">
+        <button class="memory-page-button-txt">PERMISSIONS</button>
+      </div>
+    </div>
+  </div>
+  <app-component-divider class="memory-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="memory-page-comments" placeholder="comments . . ." />
+  <div class="memory-page-bottom-spacer"></div>
+</form>

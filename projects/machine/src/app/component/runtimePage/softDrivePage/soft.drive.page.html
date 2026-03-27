@@ -1,0 +1,23 @@
+<form class="soft-drive-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="soft-drive-page-col2">
+    <div class="soft-drive-page-col1">
+      <app-component-uuid class="soft-drive-page-row" label="Soft Drive UUID" />
+      <app-component-block class="soft-drive-page-row" label="Name" />
+      <app-component-id class="soft-drive-page-row" label="Partition ID Array" />
+      <app-component-numeric class="soft-drive-page-row" label="Reserved Bytes" />
+      <app-component-numeric class="soft-drive-page-row" label="Cluster Bytes" />
+      <app-component-numeric class="soft-drive-page-row" label="Attribute Bytes" />
+    </div>
+    <div class="soft-drive-page-col1">
+      <app-component-chrono class="soft-drive-page-row" label="Created" />
+      <app-component-chrono class="soft-drive-page-row" label="Updated" />
+      <app-component-chrono class="soft-drive-page-row" label="Opened" />
+      <app-component-numeric class="soft-drive-page-row" label="Allocated Bytes" />
+      <app-component-numeric class="soft-drive-page-row" label="Page Size Bytes" />
+      <app-component-block class="soft-drive-page-row" label="Whitespace Encryption" />
+    </div>
+  </div>
+  <app-component-divider class="soft-drive-page-row" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="soft-drive-page-comments" placeholder="comments . . ." />
+  <div class="soft-drive-page-bottom-spacer"></div>
+</form>

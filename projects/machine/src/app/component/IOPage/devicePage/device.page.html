@@ -1,0 +1,41 @@
+<form class="device-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="device-page-col2">
+    <div class="device-page-col1">
+      <app-component-id class="device-page-row" label="Manufacturer ID" />
+      <app-component-block class="device-page-row" label="Manufacturer" />
+      <app-component-uuid class="device-page-row" label="Model UUID" />
+      <app-component-id class="device-page-row" label="Model ID" />
+      <app-component-block class="device-page-row" label="Model" />
+      <app-component-block class="device-page-row" label="Model S/N" />
+      <div class="device-page-button">
+        <button class="device-page-button-txt">MANUAL PAGES</button>
+      </div>
+    </div>
+    <div class="device-page-col1">
+      <app-component-chrono class="device-page-row" label="Built" />
+      <app-component-chrono class="device-page-row" label="Installed" />
+      <app-component-chrono class="device-page-row" label="Updated" />
+      <div class="device-page-button">
+        <button class="device-page-button-txt">MAPPINGS</button>
+      </div>
+      <div class="device-page-button">
+        <button class="device-page-button-txt">DIAGNOSE</button>
+      </div>
+      <app-component-indexer class="device-page-row" label="Access Level" />
+      <div class="device-page-button">
+        <button class="device-page-button-txt">PERMISSIONS</button>
+      </div>
+    </div>
+  </div>
+  <app-component-divider class="device-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <div class="device-page-col1">
+    <app-component-uuid class="device-page-row" label="Accelerator" />
+    <div class="device-page-col2">
+      <app-component-id class="device-page-row" label="Accelerator ID" />
+      <app-component-block class="device-page-row" label="COM Port" />
+    </div>
+  </div>
+  <app-component-divider class="device-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="device-page-comments" placeholder="comments . . ." />
+  <div class="device-page-bottom-spacer"></div>
+</form>

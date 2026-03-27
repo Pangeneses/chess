@@ -1,20 +1,20 @@
 import { Routes } from '@angular/router';
 
 /************ MACHINE **************/
-import { MachineComponent } from './component/machineComponent/machine.component';
+import { MachinePage } from './component/machinePage/machine.page';
 
 /************ PAGES **************/
-import { EnterprisePageComponent } from './component/EnterprisePage/enterprise.component';
-import { AccountPageComponent } from './component/accountPage/account.component';
-import { Level1AccountPageComponent } from './component/level1AccountPage/level.1.account.component';
-import { Level2AccountPageComponent } from './component/level2AccountPage/level.2.account.component';
-import { Level3AccountPageComponent } from './component/level3AccountPage/level.3.account.component';
-import { Level4AccountPageComponent } from './component/level4AccountPage/level.4.account.component';
-import { UriPageComponent } from './component/uriPage/uri.component';
-import { ArchiveURIPageComponent } from './component/archiveURIPage/archive.uri.component';
-import { PostgresURIPageComponent } from './component/postgresURIPage/postgres.uri.component';
-import { DirectoryURIPageComponent } from './component/directoryURIPage/directory.uri.component';
-import { NetworkURIPageComponent } from './component/networkURIPage/network.uri.component';
+import { EnterprisePage  } from './component/enterprisePage/enterprise.page';
+import { AccountPage  } from './component/accountPage/account.page';
+import { Level1AccountPage  } from './component/accountPage/level1AccountPage/level.1.account.page';
+import { Level2AccountPage  } from './component/accountPage/level2AccountPage/level.2.account.page';
+import { Level3AccountPage  } from './component/accountPage/level3AccountPage/level.3.account.page';
+import { Level4AccountPage  } from './component/accountPage/level4AccountPage/level.4.account.page';
+import { UriPage  } from './component/uriPage/uri.page';
+import { ArchiveURIPage  } from './component/uriPage/archiveURIPage/archive.uri.page';
+import { PostgresURIPage  } from './component/uriPage/postgresURIPage/postgres.uri.page';
+import { DirectoryURIPage  } from './component/uriPage/directoryURIPage/directory.uri.page';
+import { NetworkURIPage  } from './component/uriPage/networkURIPage/network.uri.page';
 
 /************ ROUTES **************/
 
@@ -25,20 +25,20 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'pages' },
   {
     path: 'pages',
-    component: MachineComponent,
+    component: MachinePage,
     canActivate: [AuthGuard],
     children: [
-      { path: 'enterprise', component: EnterprisePageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'account', component: AccountPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'lvl1account', component: Level1AccountPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'lvl2account', component: Level2AccountPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'lvl3account', component: Level3AccountPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'lvl4account', component: Level4AccountPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'uri', component: UriPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'archiveuri', component: ArchiveURIPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'databaseuri', component: PostgresURIPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'directoryuri', component: DirectoryURIPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'networkuri', component: NetworkURIPageComponent, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'enterprise', component: EnterprisePage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'account', component: AccountPage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'lvl1account', component: Level1AccountPage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'lvl2account', component: Level2AccountPage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'lvl3account', component: Level3AccountPage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'lvl4account', component: Level4AccountPage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'uri', component: UriPage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'archiveuri', component: ArchiveURIPage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'databaseuri', component: PostgresURIPage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'directoryuri', component: DirectoryURIPage , canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'networkuri', component: NetworkURIPage , canActivate: [AuthGuard, ParentReadyGuard] },
     ],
   },
   { path: '**', redirectTo: 'pages' },

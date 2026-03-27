@@ -1,0 +1,18 @@
+<form class="apartment-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="apartment-page-col1">
+    <app-component-uuid class="apartment-page-row" label="Executable UUID" />
+    <app-component-block class="apartment-page-row" label="Executable" />
+    <app-component-chrono class="apartment-page-row" label="Registered" />
+    <app-component-chrono class="apartment-page-row" label="Updated" />
+    <app-component-block class="apartment-page-row" label="Executable Directory" />
+    <app-component-block class="apartment-page-row" label="Assets Directory" />
+    <app-component-block class="apartment-page-row" label="Metadata Directory" />
+    <app-component-id class="apartment-page-row" label="Keyboard Binding ID" />
+    <app-component-id class="apartment-row" label="Mouse Binding ID" />
+    <app-component-id class="apartment-row" label="IO Binding ID" />
+    <app-component-id class="apartment-row" label="OS Targets" />
+  </div>
+  <app-component-divider class="apartment-page-row" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="apartment-page-comments" placeholder="comments . . ." />
+  <div class="apartment-page-bottom-spacer"></div>
+</form>

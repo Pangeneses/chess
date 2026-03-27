@@ -1,0 +1,9 @@
+<form class="html-binding-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="html-binding-page-col1">
+    <app-component-uuid class="html-binding-page-row" label="HTML Binding UUID" />
+    <app-component-id class="html-binding-page-row" label="Binding ID" />
+  </div>
+  <app-component-divider class="html-binding-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="html-binding-page-comments" placeholder="comments . . ." />
+  <div class="html-binding-page-bottom-spacer"></div>
+</form>

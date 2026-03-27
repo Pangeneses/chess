@@ -1,0 +1,17 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-page-network.uri',
+  imports: [CommonModule, ReactiveFormsModule],
+  templateUrl: './network.uri.page.html',
+  styleUrls: ['./network.uri.page.scss'],
+})
+export class NetworkURIPage {
+  form = new FormGroup({});
+
+  constructor() {}
+
+  onUpdate() {}
+}

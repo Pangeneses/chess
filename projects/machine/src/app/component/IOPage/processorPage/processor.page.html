@@ -1,0 +1,33 @@
+<form class="processor-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="processor-page-col2">
+    <div class="processor-page-col1">
+      <app-component-id class="processor-page-row" label="Manufacturer ID" />
+      <app-component-block class="processor-page-row" label="Manufacturer" />
+      <app-component-uuid class="processor-page-row" label="Model UUID" />
+      <app-component-id class="processor-page-row" label="Model ID" />
+      <app-component-block class="processor-page-row" label="Model" />
+      <app-component-block class="processor-page-row" label="Model S/N" />
+      <div class="processor-page-button">
+        <button class="processor-page-button-txt">MANUAL PAGES</button>
+      </div>
+    </div>
+    <div class="processor-page-col1">
+      <app-component-chrono class="processor-page-row" label="Built" />
+      <app-component-chrono class="processor-page-row" label="Installed" />
+      <app-component-chrono class="processor-page-row" label="Updated" />
+      <div class="processor-page-button">
+        <button class="processor-page-button-txt">MAPPINGS</button>
+      </div>
+      <div class="processor-page-button">
+        <button class="processor-page-button-txt">DIAGNOSE</button>
+      </div>
+      <app-component-indexer class="processor-page-row" label="Access Level" />
+      <div class="processor-page-button">
+        <button class="processor-page-button-txt">PERMISSIONS</button>
+      </div>
+    </div>
+  </div>
+  <app-component-divider class="processor-page-section-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="processor-page-comments" placeholder="comments . . ." />
+  <div class="processor-page-bottom-spacer"></div>
+</form>

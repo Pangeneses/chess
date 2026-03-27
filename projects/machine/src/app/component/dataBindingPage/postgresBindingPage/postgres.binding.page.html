@@ -1,0 +1,48 @@
+<form class="postgres-binding-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="postgres-binding-page-col1">
+    <app-component-uuid class="postgres-binding-page-row" label="Postgres Binding UUID" />
+    <app-component-id class="postgres-binding-page-row" label="Binding ID" />
+  </div>
+  <app-component-divider class="postgres-binding-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <div class="postgres-binding-page-col2">
+    <div class="postgres-binding-page-col1">
+      <app-component-uuid class="postgres-binding-page-row" label="Application UUID" />
+      <app-component-block class="postgres-binding-page-row" label="Keep Alives" />
+      <app-component-numeric class="postgres-binding-page-row" label="Alives Idle" />
+      <app-component-block class="postgres-binding-page-row" label="Alives Internal" />
+      <app-component-numeric class="postgres-binding-page-row" label="Alives Count" />
+    </div>
+    <div class="postgres-binding-page-col1">
+      <app-component-block class="postgres-binding-page-row" label="Application Name" />
+      <app-component-numeric class="postgres-binding-page-row" label="TCP User Timeout" />
+      <app-component-block class="postgres-binding-page-row" label="Replication" />
+      <app-component-block class="postgres-binding-page-row" label="GCC Enc Mode" />
+      <app-component-block class="postgres-binding-page-row" label="Require Peer" />
+    </div>
+  </div>
+  <app-component-divider class="postgres-binding-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <div class="postgres-binding-page-col2">
+    <div class="postgres-binding-page-col1">
+      <app-component-block class="postgres-binding-page-row" label="SSL Mode" />
+      <app-component-block class="postgres-binding-page-row" label="SSL Certificate" />
+      <app-component-block class="postgres-binding-page-row" label="SSL Key" />
+      <app-component-block class="postgres-binding-page-row" label="SSL Max. Protocol Version" />
+      <app-component-block class="postgres-binding-page-row" label="SSL CRL" />
+      <app-component-password class="postgres-binding-page-row" label="SSL Password" />
+      <app-component-block class="postgres-binding-page-row" label="Target Session Attributes" />
+      <app-component-block class="postgres-binding-page-row" label="Kerberos Server Name" />
+    </div>
+    <div class="postgres-binding-page-col1">
+      <app-component-block class="postgres-binding-page-row" label="SSL Compression" />
+      <app-component-block class="postgres-binding-page-row" label="SSL Root Certificate" />
+      <app-component-block class="postgres-binding-page-row" label="SSL SNI" />
+      <app-component-block class="postgres-binding-page-row" label="SSL Min. Protocol Version" />
+      <app-component-block class="postgres-binding-page-row" label="SSL CRL Dir" />
+      <app-component-block class="postgres-binding-page-row" label="Gss Library" />
+      <app-component-block class="postgres-binding-page-row" label="Service" />
+    </div>
+  </div>
+  <app-component-divider class="postgres-binding-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="postgres-binding-page-comments" placeholder="comments . . ." />
+  <div class="postgres-binding-page-bottom-spacer"></div>
+</form>

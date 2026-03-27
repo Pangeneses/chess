@@ -1,0 +1,21 @@
+<form class="window-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="window-page-col2">
+    <div class="window-page-col1">
+      <app-component-uuid class="window-page-row" label="Window UUID" />
+      <app-component-id class="window-page-row" label="Theme ID" />
+      <app-component-numeric class="window-page-row" label="UI Scale" />
+      <app-component-block class="window-page-row" label="Anti-Aliasing" />
+      <app-component-block class="window-page-row" label="Fullscreen" />
+    </div>
+    <div class="window-page-col1">
+      <app-component-block class="window-page-row" label="Resolution" />
+      <app-component-numeric class="window-page-row" label="Refresh Rate" />
+      <app-component-block class="window-page-row" label="Font" />
+      <app-component-numeric class="window-page-row" label="Font Size" />
+      <app-component-numeric class="window-page-row" label="Font Weight" />
+    </div>
+  </div>
+  <app-component-divider class="window-page-row" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="window-page-comments" placeholder="comments . . ." />
+  <div class="window-page-bottom-spacer"></div>
+</form>
