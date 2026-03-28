@@ -15,14 +15,22 @@
   <app-component-divider class="enterprise-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <div class="enterprise-page-col1">
     <div class="enterprise-page-col2">
-      <app-component-block class="enterprise-page-row" label="First Name" />
-      <app-component-block class="enterprise-page-row" label="Last Name" />
+      <div class="enterprise-page-col1">
+        <app-component-block class="enterprise-page-row" label="First Name" />
+      </div>
+      <div class="enterprise-page-col1">
+        <app-component-block class="enterprise-page-row" label="Last Name" />
+      </div>
     </div>
     <app-component-address class="enterprise-page-row" label="Address One" />
     <app-component-block class="enterprise-page-row" label="Address Two" />
     <div class="enterprise-page-col2">
-      <app-component-block class="enterprise-page-row" label="City" />
-      <app-component-postal-code class="enterprise-page-row" label="Postal Code" />
+      <div class="enterprise-page-col1">
+        <app-component-block class="enterprise-page-row" label="City" />
+      </div>
+      <div class="enterprise-page-col1">
+        <app-component-postal-code class="enterprise-page-row" label="Postal Code" />
+      </div>
     </div>
     <div class="enterprise-page-col2">
       <app-component-block class="enterprise-page-row" label="Region" />
