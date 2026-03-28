@@ -12,6 +12,7 @@ import { PostalCodeComponent } from '@geia/component/visualComponents/postalCode
 import { PhoneNumberComponent } from '@geia/component/visualComponents/phoneNumberComponent/phone.number.component';
 import { EmailComponent } from '@geia/component/visualComponents/emailComponent/email.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
+import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 
 @Component({
   selector: 'app-page-xml-binding',
@@ -19,6 +20,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     CommonModule,
     ReactiveFormsModule,
     UuidComponent,
+    IDComponent,
     IndexerComponent,
     ChronoComponent,
     DividerComponent,

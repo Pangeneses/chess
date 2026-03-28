@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
+import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
 import { ChronoComponent } from '@geia/component/visualComponents/chronoComponent/chrono.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
@@ -19,6 +20,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     CommonModule,
     ReactiveFormsModule,
     UuidComponent,
+    IDComponent,
     IndexerComponent,
     ChronoComponent,
     DividerComponent,
