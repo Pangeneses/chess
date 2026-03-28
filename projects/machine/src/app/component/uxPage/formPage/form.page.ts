@@ -33,8 +33,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     EmailComponent,
     TextComponent,
   ],
-  templateUrl: './page.page.html',
-  styleUrls: ['./page.page.scss'],
+  templateUrl: './form.page.html',
+  styleUrls: ['./form.page.scss'],
 })
 export class PageComponent {
   form = new FormGroup({});

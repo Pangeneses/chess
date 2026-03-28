@@ -1,4 +1,4 @@
-<form class="resource-page-container" [resourceGroup]="resource" autocomplete="off" (ngSubmit)="onUpdate()">
+<form class="resource-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
   <div class="resource-page-col2">
     <div class="resource-page-col1">
       <app-component-uuid class="resource-page-row" label="Library UUID" />
