@@ -1,13 +1,10 @@
 :host {
   display: block;
   width: 100%;
-  min-width: 0;
 }
 
 .ux-container {
-  height: 1.9rem; // ux height
   width: 100%;
-  min-width: 0;
   display: flex;
   flex-direction: row;
   padding: 0.15rem;
@@ -32,8 +29,7 @@
 }
 
 .ux-input {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 0;
   height: 1.5rem;
   display: flex;
   flex-direction: row;
