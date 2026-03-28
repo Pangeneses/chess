@@ -165,8 +165,8 @@ export class MachinePage {
       case 'ArchiveURIPage':
         this.router.navigate(['/pages/archiveuri']);
         break;
-      case 'DatabaseURIPage':
-        this.router.navigate(['/pages/databaseuri']);
+      case 'PostgresURIPage':
+        this.router.navigate(['/pages/postgresuri']);
         break;
       case 'DirectoryURIPage':
         this.router.navigate(['/pages/directoryuri']);
@@ -344,7 +344,7 @@ export class MachinePage {
       label: 'URI',
       children: [
         { id: 'ArchiveURIPage', label: 'Archive' },
-        { id: 'DatabaseURIPage', label: 'Database' },
+        { id: 'PostgresURIPage', label: 'Database' },
         { id: 'DirectoryURIPage', label: 'Directory' },
         { id: 'NetworkURIPage', label: 'Network URI' },
       ],

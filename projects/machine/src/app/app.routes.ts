@@ -86,7 +86,7 @@ export const routes: Routes = [
       { path: 'lvl4account', component: Level4AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'uri', component: UriPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'archiveuri', component: ArchiveURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'databaseuri', component: PostgresURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'postgresuri', component: PostgresURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'directoryuri', component: DirectoryURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'networkuri', component: NetworkURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'runtime', component: RuntimePage, canActivate: [AuthGuard, ParentReadyGuard] },
