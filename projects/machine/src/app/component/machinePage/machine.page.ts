@@ -343,9 +343,9 @@ export class MachinePage {
       id: 'URIPage',
       label: 'URI',
       children: [
-        { id: 'ArchiveURIPage', label: 'Archive' },
-        { id: 'PostgresURIPage', label: 'Database' },
-        { id: 'DirectoryURIPage', label: 'Directory' },
+        { id: 'ArchiveURIPage', label: 'Archive URI' },
+        { id: 'PostgresURIPage', label: 'Postgres URI' },
+        { id: 'DirectoryURIPage', label: 'Directory URI' },
         { id: 'NetworkURIPage', label: 'Network URI' },
       ],
     },
