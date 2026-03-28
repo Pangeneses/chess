@@ -13,6 +13,7 @@ import { PostalCodeComponent } from '@geia/component/visualComponents/postalCode
 import { PhoneNumberComponent } from '@geia/component/visualComponents/phoneNumberComponent/phone.number.component';
 import { EmailComponent } from '@geia/component/visualComponents/emailComponent/email.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
+import { NumericComponent } from '@geia/component/visualComponents/numericComponent/numeric.component';
 
 @Component({
   selector: 'app-page-window',
@@ -22,6 +23,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     UuidComponent,
     IDComponent,
     IndexerComponent,
+    NumericComponent,
     ChronoComponent,
     DividerComponent,
     BlockComponent,

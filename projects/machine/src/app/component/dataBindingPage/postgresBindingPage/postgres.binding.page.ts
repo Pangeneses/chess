@@ -4,6 +4,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
+import { PassportComponent } from '@geia/component/passportComponents/passportComponent/passport.component';
 import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
 import { ChronoComponent } from '@geia/component/visualComponents/chronoComponent/chrono.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
@@ -13,6 +14,7 @@ import { PostalCodeComponent } from '@geia/component/visualComponents/postalCode
 import { PhoneNumberComponent } from '@geia/component/visualComponents/phoneNumberComponent/phone.number.component';
 import { EmailComponent } from '@geia/component/visualComponents/emailComponent/email.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
+import { NumericComponent } from '@geia/component/visualComponents/numericComponent/numeric.component';
 
 @Component({
   selector: 'app-page-postgres-binding',
@@ -21,6 +23,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     ReactiveFormsModule,
     UuidComponent,
     IDComponent,
+    NumericComponent,
+    PassportComponent,
     IndexerComponent,
     ChronoComponent,
     DividerComponent,
