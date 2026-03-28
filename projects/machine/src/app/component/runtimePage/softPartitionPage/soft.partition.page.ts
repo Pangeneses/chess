@@ -25,7 +25,6 @@ import { NumericComponent } from '@geia/component/visualComponents/numericCompon
     IndexerComponent,
     ChronoComponent,
     NumericComponent,
-    Numb
     DividerComponent,
     BlockComponent,
     AddressComponent,
