@@ -15,6 +15,7 @@ import { PhoneNumberComponent } from '@geia/component/visualComponents/phoneNumb
 import { EmailComponent } from '@geia/component/visualComponents/emailComponent/email.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 import { NumericComponent } from '@geia/component/visualComponents/numericComponent/numeric.component';
+import { PasswordComponent } from '@geia/component/visualComponents/passwordComponent/password.component';
 
 @Component({
   selector: 'app-page-postgres-binding',
@@ -23,6 +24,7 @@ import { NumericComponent } from '@geia/component/visualComponents/numericCompon
     ReactiveFormsModule,
     UuidComponent,
     IDComponent,
+    PasswordComponent,
     NumericComponent,
     PassportComponent,
     IndexerComponent,
