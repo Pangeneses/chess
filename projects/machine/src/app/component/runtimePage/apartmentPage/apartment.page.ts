@@ -7,6 +7,7 @@ import { IDComponent } from '@geia/component/visualComponents/idComponent/id.com
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
+import { ChronoComponent } from '@geia/component/visualComponents/chronoComponent/chrono.component';
 
 @Component({
   selector: 'app-page-apartment',
@@ -15,6 +16,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     ReactiveFormsModule,
     UuidComponent,
     IDComponent,
+    ChronoComponent,
     DividerComponent,
     BlockComponent,
     TextComponent,
