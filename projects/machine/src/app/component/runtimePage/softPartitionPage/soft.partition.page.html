@@ -1,27 +1,27 @@
-<form class="account-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="enterprise-page-col2">
-    <div class="enterprise-page-col1">
-      <app-component-uuid class="enterprise-page-row" label="Soft Partition UUID" />
-      <app-component-block class="enterprise-page-row" label="Name" />
-      <app-component-block class="enterprise-page-row" label="Format" />
-      <app-component-numeric class="enterprise-page-row" label="Vol Offset" />
-      <app-component-numeric class="enterprise-page-row" label="SFR Offset" />
-      <app-component-numeric class="enterprise-page-row" label="MIR Offset" />
-      <app-component-numeric class="enterprise-page-row" label="Att Offset" />
-      <app-component-numeric class="enterprise-page-row" label="BMP Offset" />
+<form class="soft-partition-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="soft-partition-page-col2">
+    <div class="soft-partition-page-col1">
+      <app-component-uuid class="soft-partition-page-row" label="Soft Partition UUID" />
+      <app-component-block class="soft-partition-page-row" label="Name" />
+      <app-component-block class="soft-partition-page-row" label="Format" />
+      <app-component-numeric class="soft-partition-page-row" label="Vol Offset" />
+      <app-component-numeric class="soft-partition-page-row" label="SFR Offset" />
+      <app-component-numeric class="soft-partition-page-row" label="MIR Offset" />
+      <app-component-numeric class="soft-partition-page-row" label="Att Offset" />
+      <app-component-numeric class="soft-partition-page-row" label="BMP Offset" />
     </div>
-    <div class="enterprise-page-col1">
-      <app-component-chrono class="enterprise-page-row" label="Created" />
-      <app-component-chrono class="enterprise-page-row" label="Updated" />
-      <app-component-chrono class="enterprise-page-row" label="Opened" />
-      <app-component-numeric class="enterprise-page-row" label="Vol Bytes" />
-      <app-component-numeric class="enterprise-page-row" label="SFT Bytes" />
-      <app-component-numeric class="enterprise-page-row" label="MIR Bytes" />
-      <app-component-numeric class="enterprise-page-row" label="Att Bytes" />
-      <app-component-numeric class="enterprise-page-row" label="BMP Bytes" />
+    <div class="soft-partition-page-col1">
+      <app-component-chrono class="soft-partition-page-row" label="Created" />
+      <app-component-chrono class="soft-partition-page-row" label="Updated" />
+      <app-component-chrono class="soft-partition-page-row" label="Opened" />
+      <app-component-numeric class="soft-partition-page-row" label="Vol Bytes" />
+      <app-component-numeric class="soft-partition-page-row" label="SFT Bytes" />
+      <app-component-numeric class="soft-partition-page-row" label="MIR Bytes" />
+      <app-component-numeric class="soft-partition-page-row" label="Att Bytes" />
+      <app-component-numeric class="soft-partition-page-row" label="BMP Bytes" />
     </div>
   </div>
-  <app-component-divider class="enterprise-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <app-component-text class="account-page-comments" placeholder="comments . . ." />
-  <div class="account-page-bottom-spacer"></div>
+  <app-component-divider class="soft-partition-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="soft-partition-page-comments" placeholder="comments . . ." />
+  <div class="soft-partition-page-bottom-spacer"></div>
 </form>

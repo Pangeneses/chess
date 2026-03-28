@@ -16,8 +16,12 @@
   <app-component-divider class="account-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <div class="account-page-col1">
     <div class="account-page-col2">
-      <app-component-block class="account-page-row" label="First Name" />
-      <app-component-block class="account-page-row" label="Last Name" />
+      <div class="account-page-col1">
+        <app-component-block class="account-page-row" label="First Name" />
+      </div>
+      <div class="account-page-col1">
+        <app-component-block class="account-page-row" label="Last Name" />
+      </div>
     </div>
     <app-component-address class="account-row" label="Address One" />
     <app-component-block class="account-row" label="Address Two" />
