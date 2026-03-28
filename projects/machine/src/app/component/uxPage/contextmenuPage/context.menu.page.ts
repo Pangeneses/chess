@@ -28,7 +28,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   templateUrl: './context.menu.page.html',
   styleUrls: ['./context.menu.page.scss'],
 })
-export class ContextMenuComponent {
+export class ContextMenuPage {
   form = new FormGroup({});
 
   constructor() {}

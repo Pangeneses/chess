@@ -159,7 +159,7 @@ export class MachinePage {
       case 'Level4AccountPage':
         this.router.navigate(['/pages/lvl4account']);
         break;
-      case 'uriPage':
+      case 'URIPage':
         this.router.navigate(['/pages/uri']);
         break;
       case 'ArchiveURIPage':
@@ -173,6 +173,153 @@ export class MachinePage {
         break;
       case 'NetworkURIPage':
         this.router.navigate(['/pages/networkuri']);
+        break;
+      case 'RuntimePage':
+        this.router.navigate(['/pages/runtime']);
+        break;
+      case 'WindowPage':
+        this.router.navigate(['/pages/window']);
+        break;
+      case 'SoftDrivePage':
+        this.router.navigate(['/pages/softdrive']);
+        break;
+      case 'SoftPartitionPage':
+        this.router.navigate(['/pages/softpartition']);
+        break;
+      case 'PromptPage':
+        this.router.navigate(['/pages/prompt']);
+        break;
+      case 'DebugPage':
+        this.router.navigate(['/pages/debug']);
+        break;
+      case 'StatsPage':
+        this.router.navigate(['/pages/stats']);
+        break;
+      case 'DataBindingPage':
+        this.router.navigate(['/pages/databinding']);
+        break;
+      case 'BinaryBindingPage':
+        this.router.navigate(['/pages/binarybinding']);
+        break;
+      case 'JSONBindingPage':
+        this.router.navigate(['/pages/jsonbinding']);
+        break;
+      case 'XMLBindingPage':
+        this.router.navigate(['/pages/xmlbinding']);
+        break;
+      case 'HTMLBindingPage':
+        this.router.navigate(['/pages/htmlbinding']);
+        break;
+      case 'QIFBindingPage':
+        this.router.navigate(['/pages/qifbinding']);
+        break;
+      case 'PostgresBindingPage':
+        this.router.navigate(['/pages/postgresbinding']);
+        break;
+      case 'MongoBindingPage':
+        this.router.navigate(['/pages/mongobinding']);
+        break;
+      case 'IOPage':
+        this.router.navigate(['/pages/io']);
+        break;
+      case 'AcceleratorPage':
+        this.router.navigate(['/pages/accelerator']);
+        break;
+      case 'DevicePage':
+        this.router.navigate(['/pages/device']);
+        break;
+      case 'StoragePage':
+        this.router.navigate(['/pages/storage']);
+        break;
+      case 'MemoryPage':
+        this.router.navigate(['/pages/memory']);
+        break;
+      case 'ProcessorPage':
+        this.router.navigate(['/pages/processor']);
+        break;
+      case 'LibraryPage':
+        this.router.navigate(['/pages/library']);
+        break;
+      case 'ObjectPage':
+        this.router.navigate(['/pages/object']);
+        break;
+      case 'LanePage':
+        this.router.navigate(['/pages/lane']);
+        break;
+      case 'IteratorPage':
+        this.router.navigate(['/pages/iterator']);
+        break;
+      case 'OperatorPage':
+        this.router.navigate(['/pages/operator']);
+        break;
+      case 'ValuePage':
+        this.router.navigate(['/pages/value']);
+        break;
+      case 'ReturnPage':
+        this.router.navigate(['/pages/return']);
+        break;
+      case 'UXPage':
+        this.router.navigate(['/pages/ux']);
+        break;
+      case 'ResourcePage':
+        this.router.navigate(['/pages/resource']);
+        break;
+      case 'ControlPage':
+        this.router.navigate(['/pages/control']);
+        break;
+      case 'FormPage':
+        this.router.navigate(['/pages/form']);
+        break;
+      case 'ToolbarPage':
+        this.router.navigate(['/pages/toolbar']);
+        break;
+      case 'WidgetPage':
+        this.router.navigate(['/pages/widget']);
+        break;
+      case 'ContextPage':
+        this.router.navigate(['/pages/context']);
+        break;
+      case 'PipelinePage':
+        this.router.navigate(['/pages/pipeline']);
+        break;
+      case 'BitmapPage':
+        this.router.navigate(['/pages/bitmap']);
+        break;
+      case 'TopologyPage':
+        this.router.navigate(['/pages/topology']);
+        break;
+      case 'PreProcessPage':
+        this.router.navigate(['/pages/preprocess']);
+        break;
+      case 'PostProcessPage':
+        this.router.navigate(['/pages/postprocess']);
+        break;
+      case 'ComputeKernelPage':
+        this.router.navigate(['/pages/computekernel']);
+        break;
+      case 'ProcessPage':
+        this.router.navigate(['/pages/process']);
+        break;
+      case 'ApplicationPage':
+        this.router.navigate(['/pages/application']);
+        break;
+      case 'ShellPage':
+        this.router.navigate(['/pages/shell']);
+        break;
+      case 'AsyncPage':
+        this.router.navigate(['/pages/async']);
+        break;
+      case 'RPCPage':
+        this.router.navigate(['/pages/rpc']);
+        break;
+      case 'PipePage':
+        this.router.navigate(['/pages/pipe']);
+        break;
+      case 'SharedMemoryPage':
+        this.router.navigate(['/pages/sharedmemory']);
+        break;
+      case 'ProjectPage':
+        this.router.navigate(['/pages/project']);
         break;
     }
   }
@@ -206,7 +353,7 @@ export class MachinePage {
       id: 'RuntimePage',
       label: 'Runtime',
       children: [
-        { id: 'EnterprisePage', label: 'Enterprise' },
+        { id: 'ApartmentPage', label: 'Apartment' },
         { id: 'WindowPage', label: 'Window' },
         { id: 'SoftDrivePage', label: 'Drive' },
         { id: 'SoftPartitionPage', label: 'Image' },

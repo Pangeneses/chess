@@ -24,7 +24,7 @@ import { ChronoComponent } from '@geia/component/visualComponents/chronoComponen
   templateUrl: './apartment.page.html',
   styleUrls: ['./apartment.page.scss'],
 })
-export class EnterprisePage {
+export class ApartmentPage {
   form = new FormGroup({});
 
   constructor() {}

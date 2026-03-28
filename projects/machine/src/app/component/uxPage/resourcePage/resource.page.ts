@@ -28,7 +28,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   templateUrl: './resource.page.html',
   styleUrls: ['./resource.page.scss'],
 })
-export class ResourceComponent {
+export class ResourcePage {
   form = new FormGroup({});
 
   constructor() {}

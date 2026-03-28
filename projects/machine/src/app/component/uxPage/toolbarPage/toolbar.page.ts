@@ -28,7 +28,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   templateUrl: './toolbar.page.html',
   styleUrls: ['./toolbar.page.scss'],
 })
-export class ToolbarComponent {
+export class ToolbarPage {
   form = new FormGroup({});
 
   constructor() {}
