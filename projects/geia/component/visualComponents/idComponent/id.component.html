@@ -1,7 +1,7 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
   <input class="ux-input" type="text" [value]="txt" [class.invalid]="!isValid" (input)="onInput($event)" />
-  <div class="ux-find" (click)="onSearch()">
+  <div class="ux-ico" (click)="onSearch()">
     <img src="/icons/search.svg" alt="View Ico" />
   </div>
 </div>
