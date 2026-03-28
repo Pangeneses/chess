@@ -35,10 +35,9 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./device.page.scss'],
 })
 export class DevicePage {
+  form = new FormGroup({});
 
+  constructor() {}
 
-
-
-
-
+  onUpdate() {}
 }
