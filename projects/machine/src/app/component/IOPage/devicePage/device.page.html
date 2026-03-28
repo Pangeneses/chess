@@ -31,8 +31,12 @@
   <div class="device-page-col1">
     <app-component-uuid class="device-page-row" label="Accelerator" />
     <div class="device-page-col2">
-      <app-component-id class="device-page-row" label="Accelerator ID" />
-      <app-component-block class="device-page-row" label="COM Port" />
+      <div class="device-page-col1">
+        <app-component-id class="device-page-row" label="Accelerator ID" />
+      </div>
+      <div class="device-page-col1">
+        <app-component-block class="device-page-row" label="COM Port" />
+      </div>
     </div>
   </div>
   <app-component-divider class="device-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />

@@ -25,8 +25,12 @@
     <app-component-uuid class="data-binding-page-row" label="Contact UUID" />
     <app-component-id class="data-binding-page-row" label="Contact ID" />
     <div class="data-binding-page-col2">
-      <app-component-block class="data-binding-page-row" label="First Name" />
-      <app-component-block class="data-binding-page-row" label="Last Name" />
+      <div class="data-binding-page-col1">
+        <app-component-block class="data-binding-page-row" label="First Name" />
+      </div>
+      <div class="data-binding-page-col1">
+        <app-component-block class="data-binding-page-row" label="Last Name" />
+      </div>
     </div>
   </div>
   <app-component-divider class="data-binding-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
