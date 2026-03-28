@@ -36,7 +36,8 @@
 }
 
 .postgres-binding-page-row {
-  flex: 1 1 calc(1.5rem + 2 * var(--offset));
+  flex: 0 0 calc(1.5rem + 2 * var(--offset));
+  min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: row;
