@@ -1,5 +1,5 @@
-﻿import { CommonModule } from "@angular/common";
-import { Component } from "@angular/core";
+﻿import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
@@ -31,8 +31,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     EmailComponent,
     TextComponent,
   ],
-  templateUrl: './resource.component.html',
-  styleUrls: ['./resource.component.scss'],
+  templateUrl: './resource.page.html',
+  styleUrls: ['./resource.page.scss'],
 })
 export class ResourceComponent {
   form = new FormGroup({});

@@ -1,5 +1,5 @@
-﻿import { CommonModule } from "@angular/common";
-import { Component } from "@angular/core";
+﻿import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
@@ -31,8 +31,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     EmailComponent,
     TextComponent,
   ],
-  templateUrl: './context.menu.component.html',
-  styleUrls: ['./context.menu.component.scss'],
+  templateUrl: './context.menu.page.html',
+  styleUrls: ['./context.menu.page.scss'],
 })
 export class ContextMenuComponent {
   form = new FormGroup({});

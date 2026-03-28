@@ -4,6 +4,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
+import { MMMComponent } from '@geia/component/visualComponents/mmmComponent/mmm.component';
 import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
 import { ChronoComponent } from '@geia/component/visualComponents/chronoComponent/chrono.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
@@ -16,21 +17,22 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-ux',
-    imports: [
-      CommonModule,
-      ReactiveFormsModule,
-      UuidComponent,
-      IDComponent,
-      IndexerComponent,
-      ChronoComponent,
-      DividerComponent,
-      BlockComponent,
-      AddressComponent,
-      PostalCodeComponent,
-      PhoneNumberComponent,
-      EmailComponent,
-      TextComponent,
-    ],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    UuidComponent,
+    IDComponent,
+    MMMComponent,
+    IndexerComponent,
+    ChronoComponent,
+    DividerComponent,
+    BlockComponent,
+    AddressComponent,
+    PostalCodeComponent,
+    PhoneNumberComponent,
+    EmailComponent,
+    TextComponent,
+  ],
   templateUrl: './ux.page.html',
   styleUrls: ['./ux.page.scss'],
 })

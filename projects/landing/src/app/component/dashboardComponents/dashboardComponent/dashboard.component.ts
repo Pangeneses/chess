@@ -6,8 +6,8 @@ import { environment } from '@geia/environments/environment';
 @Component({
   selector: 'app-component-dashboard',
   imports: [GradientPathComponent],
-  templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss',
+  templateUrl: './dashboard.page.html',
+  styleUrl: './dashboard.page.scss',
 })
 export class DashboardComponent implements AfterViewInit {
   LANDING_API = environment.endpoints.sapphire.baseV1 + '/landing';

@@ -15,7 +15,7 @@ import { EmailComponent } from '@geia/component/visualComponents/emailComponent/
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
 @Component({
-  selector: 'app-component-widget',
+  selector: 'app-page-widget',
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -31,8 +31,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     EmailComponent,
     TextComponent,
   ],
-  templateUrl: './widget.component.html',
-  styleUrls: ['./widget.component.scss'],
+  templateUrl: './widget.page.html',
+  styleUrls: ['./widget.page.scss'],
 })
 export class WidgetComponent {
   form = new FormGroup({});
