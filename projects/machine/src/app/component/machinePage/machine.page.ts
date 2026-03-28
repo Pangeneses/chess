@@ -177,6 +177,9 @@ export class MachinePage {
       case 'RuntimePage':
         this.router.navigate(['/pages/runtime']);
         break;
+      case 'ApartmentPage':
+        this.router.navigate(['/pages/apartment']);
+        break;
       case 'WindowPage':
         this.router.navigate(['/pages/window']);
         break;
