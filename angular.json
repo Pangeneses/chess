@@ -39,7 +39,8 @@
                 "output": "icons"
               }
             ],
-            "styles": ["projects/cobalt/src/styles.scss"]
+            "styles": ["projects/cobalt/src/styles.scss"],
+            "allowedCommonJsDependencies": ["google-libphonenumber"]
           },
           "configurations": {
             "production": {
@@ -146,7 +147,8 @@
                 "output": "icons"
               }
             ],
-            "styles": ["projects/landing/src/styles.scss"]
+            "styles": ["projects/landing/src/styles.scss"],
+            "allowedCommonJsDependencies": ["google-libphonenumber"]
           },
           "configurations": {
             "production": {
@@ -253,7 +255,8 @@
                 "output": "icons"
               }
             ],
-            "styles": ["projects/machine/src/styles.scss"]
+            "styles": ["projects/machine/src/styles.scss"],
+            "allowedCommonJsDependencies": ["google-libphonenumber"]
           },
           "configurations": {
             "production": {
