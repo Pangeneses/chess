@@ -38,9 +38,9 @@
 .binary-binding-page-row {
   flex: 1 1 calc(1.5rem + 2 * var(--offset));
   width: 100%;
-  min-height: 0;
   display: flex;
   flex-direction: row;
+  align-items: stretch;
   gap: var(--offset);
 }
       
