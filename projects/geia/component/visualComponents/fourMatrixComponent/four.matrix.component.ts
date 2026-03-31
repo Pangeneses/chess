@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-component-four-matrix',
@@ -10,6 +10,8 @@ export class FourMatrixComponent {
 
   @Input() matrix: string[] = Array(16).fill('0');
 
+  @Output() matrixChange = new EventEmitter<string[]>();  // FIX
+
   isValid = true;
 
   constructor() {}
@@ -18,7 +20,6 @@ export class FourMatrixComponent {
     let value = event.target.value;
 
     value = value.replace(/[^0-9.\-]/g, '');
-
     value = value.replace(/(?!^)-/g, '');
 
     const parts = value.split('.');
@@ -33,7 +34,8 @@ export class FourMatrixComponent {
     }
 
     this.matrix[index] = value;
-
     event.target.value = value;
+
+    this.matrixChange.emit(this.matrix);   // FIX
   }
 }
