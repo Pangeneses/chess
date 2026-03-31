@@ -9,12 +9,14 @@
     </div>
     <div class="frame-init-page-col1">
       <app-component-block class="frame-init-page-row" label="DeltaT" />
-      <app-component-block class="frame-init-page-row" label="Viewport (comma sep.)" (input)="onViewportChange($event)"/>
+      <app-component-block class="frame-init-page-row" label="Viewport (comma sep.)" (input)="onViewportChange($event)" />
       <app-component-block class="frame-init-page-row" label="Render Flags" />
     </div>
   </div>
-  @for (vp of viewports; let i = $index; track i) {
-    <app-component-four-matrix [label]="'Viewport ' + vp" [matrix]="matrices[i]" (matrixChange)="matrices[i] = $event"></app-component-four-matrix>
+  @if (viewports && viewports.length !== 0) {
+    @for (vp of viewports; let i = $index; track i) {
+      <app-component-four-matrix [label]="'Viewport ' + vp" [matrix]="matrices[i]" (matrixChange)="matrices[i] = $event"></app-component-four-matrix>
+    }
   }
   <app-component-divider class="frame-init-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="frame-init-page-comments" placeholder="comments . . ." />
