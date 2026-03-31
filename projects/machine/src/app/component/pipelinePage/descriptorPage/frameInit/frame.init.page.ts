@@ -8,12 +8,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 @Component({
   selector: 'app-page-frame-init',
   standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, DividerComponent, TextComponent],
   templateUrl: './frame.init.page.html',
   styleUrls: ['./frame.init.page.scss'],
 })
@@ -26,20 +21,20 @@ export class FrameInitPage {
 
   constructor() {}
 
-  onViewportChange(value: string) {
+  onViewportChange(event: any) {
+    const value = event.target.value ?? '';
+
     this.viewports = value
       .split(',')
-      .map(v => v.trim())
-      .filter(v => v.length > 0);
+      .map((v: string) => v.trim())
+      .filter((v: string) => v.length > 0);
 
     this.syncMatrices();
   }
 
   syncMatrices() {
     while (this.matrices.length < this.viewports.length) {
-      this.matrices.push(
-        '1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1'
-      );
+      this.matrices.push('1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1');
     }
     while (this.matrices.length > this.viewports.length) {
       this.matrices.pop();
