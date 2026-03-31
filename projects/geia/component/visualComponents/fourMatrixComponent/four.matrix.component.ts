@@ -2,8 +2,8 @@ import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-component-four-matrix',
-  templateUrl: './four-matrix.component.html',
-  styleUrls: ['./four-matrix.component.scss'],
+  templateUrl: './four.matrix.component.html',
+  styleUrls: ['./four.matrix.component.scss'],
 })
 export class FourMatrixComponent {
   @Input() label: string = '';
