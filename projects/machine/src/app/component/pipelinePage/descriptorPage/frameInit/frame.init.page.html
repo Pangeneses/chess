@@ -1,16 +1,16 @@
 <form class="frame-init-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="four-matrix-page-col2">
-    <div class="four-matrix-page-col1">
-      <app-component-uuid class="four-matrix-page-row" label="Frame Init UUID" />
-      <app-component-id class="four-matrix-page-row" label="ID" />
-      <div class="four-matrix-page-button">
-        <button class="four-matrix-page-button-txt">MANUAL PAGES</button>
+  <div class="frame-init-page-col2">
+    <div class="frame-init-page-col1">
+      <app-component-uuid class="frame-init-page-row" label="Frame Init UUID" />
+      <app-component-id class="frame-init-page-row" label="ID" />
+      <div class="frame-init-page-button">
+        <button class="frame-init-page-button-txt">MANUAL PAGES</button>
       </div>
     </div>
-    <div class="four-matrix-page-col1">
-      <app-component-block class="four-matrix-page-row" label="DeltaT" />
-      <app-component-block class="four-matrix-page-row" label="Viewport (comma sep.)" />
-      <app-component-block class="four-matrix-page-row" label="Render Flags" />
+    <div class="frame-init-page-col1">
+      <app-component-block class="frame-init-page-row" label="DeltaT" />
+      <app-component-block class="frame-init-page-row" label="Viewport (comma sep.)" />
+      <app-component-block class="frame-init-page-row" label="Render Flags" />
     </div>
   </div>
   @for (vp of viewports; let i = $index; track i) {
