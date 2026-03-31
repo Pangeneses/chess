@@ -21,7 +21,7 @@ import { WindowPage } from './component/runtimePage/windowPage/window.page';
 import { SoftDrivePage } from './component/runtimePage/softDrivePage/soft.drive.page';
 import { SoftPartitionPage } from './component/runtimePage/softPartitionPage/soft.partition.page';
 import { PromptPage } from './component/runtimePage/promptPage/prompt.page';
-import { DebugPage } from './component/runtimePage/debugPage/debug.page';
+import { HealthPage } from './component/runtimePage/healthPage/health.page';
 import { StatsPage } from './component/runtimePage/statsPage/stats.page';
 import { DataBindingPage } from './component/dataBindingPage/data.binding.page';
 import { BinaryBindingPage } from './component/dataBindingPage/binaryBindingPage/binary.binding.page';
@@ -52,12 +52,37 @@ import { ToolbarPage } from './component/uxPage/toolbarPage/toolbar.page';
 import { WidgetPage } from './component/uxPage/widgetPage/widget.page';
 import { ContextMenuPage } from './component/uxPage/contextmenuPage/context.menu.page';
 import { PipelinePage } from './component/pipelinePage/pipeline.page';
-import { BitmapPage } from './component/pipelinePage/bitmapPage/bitmap.page';
-import { TopologyPage } from './component/pipelinePage/topologyPage/topology.page';
-import { PreProcessPage } from './component/pipelinePage/preProcessPage/pre.process.page';
-import { PostProcessPage } from './component/pipelinePage/postProcessPage/post.process.page';
-import { ComputeKernelPage } from './component/pipelinePage/computeKernelPage/compute.kernel.page';
-import { ProcessPage } from './component/processPage/process.page';
+import { StagePage } from './component/pipelinePage/stagePage/stage.page';
+import { AssetPage } from './component/pipelinePage/stagePage/assetPage/asset.page';
+import { BLASPage } from './component/pipelinePage/stagePage/blasPage/blas.page';
+import { BufferPage } from './component/pipelinePage/stagePage/bufferPage/buffer.page';
+import { ControllerPage } from './component/pipelinePage/stagePage/controllerPage/controller.page';
+import { GeometryPage } from './component/pipelinePage/stagePage/geometryPage/geometry.page';
+import { LightPage } from './component/pipelinePage/stagePage/lightPage/light.page';
+import { LODPage } from './component/pipelinePage/stagePage/lodPage/lod.page';
+import { MeshPage } from './component/pipelinePage/stagePage/meshPage/mesh.page';
+import { SamplerPage } from './component/pipelinePage/stagePage/samplerPage/sampler.page';
+import { TexturePage } from './component/pipelinePage/stagePage/texturePage/texture.page';
+import { TLASPage } from './component/pipelinePage/stagePage/tlasPage/tlas.page';
+import { ShaderPage } from './component/pipelinePage/shaderPage/shader.page';
+import { InputPage } from './component/pipelinePage/inputPage/input.page';
+import { OutputPage } from './component/pipelinePage/outputPage/output.page';
+import { DescriptorPage } from './component/pipelinePage/descriptorPage/descriptor.page';
+import { CompositionPage } from './component/pipelinePage/descriptorPage/compositionPage/composition.page';
+import { DebugPage } from './component/pipelinePage/descriptorPage/debugPage/debug.page';
+import { FrameInitPage } from './component/pipelinePage/descriptorPage/frameInit/frame.init.page';
+import { GBufferPage } from './component/pipelinePage/descriptorPage/gbufferPage/gbuffer.page';
+import { GeoPrepassPage } from './component/pipelinePage/descriptorPage/geoPrepassPage/geo.prepass.page';
+import { LightingPage } from './component/pipelinePage/descriptorPage/lightingPage/lighting.page';
+import { PostProcessingPage } from './component/pipelinePage/descriptorPage/postProcessing/post.processing.page';
+import { RayTracingPage } from './component/pipelinePage/descriptorPage/rayTracingPage/ray.tracing.page';
+import { ScenePage } from './component/pipelinePage/descriptorPage/scenePage/scene.page';
+import { ShadowPage } from './component/pipelinePage/descriptorPage/shadowPage/shadow.page';
+import { SkinPage } from './component/pipelinePage/descriptorPage/skinPage/skin.page';
+import { StylingPage } from './component/pipelinePage/descriptorPage/stylingPage/styling.page';
+import { VolumetricPage } from './component/pipelinePage/descriptorPage/volumetricPage/volumetric.page';
+import { XRPage } from './component/pipelinePage/descriptorPage/xrPage/xr.page';
+import { RenderTargetPage } from './component/pipelinePage/renderTargetPage/render.target.page';
 import { ApplicationPage } from './component/processPage/applicationPage/application.page';
 import { ShellPage } from './component/processPage/shellPage/shell.page';
 import { AsyncPage } from './component/processPage/asyncPage/async.page';
@@ -80,64 +105,89 @@ export const routes: Routes = [
     children: [
       { path: 'enterprise', component: EnterprisePage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'account', component: AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'lvl1account', component: Level1AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'lvl2account', component: Level2AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'lvl3account', component: Level3AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'lvl4account', component: Level4AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'account/lvl1account', component: Level1AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'account/lvl2account', component: Level2AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'account/lvl3account', component: Level3AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'account/lvl4account', component: Level4AccountPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'uri', component: UriPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'archiveuri', component: ArchiveURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'postgresuri', component: PostgresURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'directoryuri', component: DirectoryURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'networkuri', component: NetworkURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'uri/archiveuri', component: ArchiveURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'uri/postgresuri', component: PostgresURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'uri/directoryuri', component: DirectoryURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'uri/networkuri', component: NetworkURIPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'runtime', component: RuntimePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'apartment', component: ApartmentPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'window', component: WindowPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'softdrive', component: SoftDrivePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'softpartition', component: SoftPartitionPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'prompt', component: PromptPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'debug', component: DebugPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'stats', component: StatsPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'runtime/apartment', component: ApartmentPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'runtime/window', component: WindowPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'runtime/softdrive', component: SoftDrivePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'runtime/softpartition', component: SoftPartitionPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'runtime/prompt', component: PromptPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'runtime/health', component: HealthPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'runtime/stats', component: StatsPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'databinding', component: DataBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'binarybinding', component: BinaryBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'jsonbinding', component: JSONBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'xmlbinding', component: XMLBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'htmlbinding', component: HTMLBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'qifbinding', component: QIFBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'postgresbinding', component: PostgresBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'mongobinding', component: MongoBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'databinding/binarybinding', component: BinaryBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'databinding/jsonbinding', component: JSONBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'databinding/xmlbinding', component: XMLBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'databinding/htmlbinding', component: HTMLBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'databinding/qifbinding', component: QIFBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'databinding/postgresbinding', component: PostgresBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'databinding/mongobinding', component: MongoBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'io', component: IOPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'accelerator', component: AcceleratorPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'device', component: DevicePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'storage', component: StoragePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'memory', component: MemoryPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'processor', component: ProcessorPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'library', component: LibraryPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'object', component: ObjectPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'lane', component: LanePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'iterator', component: IteratorPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'operator', component: OperatorPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'value', component: ValuePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'return', component: ReturnPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/accelerator', component: AcceleratorPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/device', component: DevicePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/storage', component: StoragePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/memory', component: MemoryPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/processor', component: ProcessorPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/library', component: LibraryPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/object', component: ObjectPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/lane', component: LanePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/iterator', component: IteratorPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/operator', component: OperatorPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/value', component: ValuePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/return', component: ReturnPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'ux', component: UXPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'resource', component: ResourcePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'control', component: ControlPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'form', component: FormPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'toolbar', component: ToolbarPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'widget', component: WidgetPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'context', component: ContextMenuPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'ux/resource', component: ResourcePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'ux/control', component: ControlPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'ux/form', component: FormPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'ux/toolbar', component: ToolbarPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'ux/widget', component: WidgetPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'ux/context', component: ContextMenuPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline', component: PipelinePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'bitmap', component: BitmapPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'topology', component: TopologyPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'preprocess', component: PreProcessPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'postprocess', component: PostProcessPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'computekernel', component: ComputeKernelPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'process', component: ProcessPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'application', component: ApplicationPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'shell', component: ShellPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'async', component: AsyncPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'rpc', component: RPCPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'pipe', component: PipePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'sharedmem', component: SharedMemoryPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage', component: StagePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/asset', component: AssetPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/blas', component: BLASPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/buffer', component: BufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/controller', component: ControllerPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/geometry', component: GeometryPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/light', component: LightPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/lod', component: LODPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/mesh', component: MeshPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/sampler', component: SamplerPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/texture', component: TexturePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/tlas', component: TLASPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/shader', component: ShaderPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/input', component: InputPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/output', component: OutputPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor', component: DescriptorPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/composition', component: CompositionPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/debug', component: DebugPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/frameinit', component: FrameInitPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/gbuffer', component: GBufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/geoprepass', component: GeoPrepassPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/lighting', component: LightingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/postprocessing', component: PostProcessingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/raytracing', component: RayTracingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/scene', component: ScenePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/shadow', component: ShadowPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/skin', component: SkinPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/styling', component: StylingPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/volumetric', component: VolumetricPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/descriptor/xr', component: XRPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/rendertarget', component: RenderTargetPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'process/application', component: ApplicationPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'process/shell', component: ShellPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'process/async', component: AsyncPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'process/rpc', component: RPCPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'process/pipe', component: PipePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'process/sharedmem', component: SharedMemoryPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'project', component: ProjectPage, canActivate: [AuthGuard, ParentReadyGuard] },
     ],
   },

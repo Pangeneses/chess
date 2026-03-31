@@ -141,186 +141,286 @@ export class MachinePage {
   onNodeClick(node: string) {
     console.log(node);
     switch (node) {
+        
+      /* ENTERPRISE */
       case 'EnterprisePage':
         this.router.navigate(['/pages/enterprise']);
         break;
+        
+      /* ACCOUNT */
       case 'AccountPage':
         this.router.navigate(['/pages/account']);
         break;
       case 'Level1AccountPage':
-        this.router.navigate(['/pages/lvl1account']);
+        this.router.navigate(['/pages/account/lvl1account']);
         break;
       case 'Level2AccountPage':
-        this.router.navigate(['/pages/lvl2account']);
+        this.router.navigate(['/pages/account/lvl2account']);
         break;
       case 'Level3AccountPage':
-        this.router.navigate(['/pages/lvl3account']);
+        this.router.navigate(['/pages/account/lvl3account']);
         break;
       case 'Level4AccountPage':
-        this.router.navigate(['/pages/lvl4account']);
+        this.router.navigate(['/pages/account/lvl4account']);
         break;
+        
+      /* URI */
       case 'URIPage':
         this.router.navigate(['/pages/uri']);
         break;
       case 'ArchiveURIPage':
-        this.router.navigate(['/pages/archiveuri']);
+        this.router.navigate(['/pages/uri/archiveuri']);
         break;
       case 'PostgresURIPage':
-        this.router.navigate(['/pages/postgresuri']);
+        this.router.navigate(['/pages/uri/postgresuri']);
         break;
       case 'DirectoryURIPage':
-        this.router.navigate(['/pages/directoryuri']);
+        this.router.navigate(['/pages/uri/directoryuri']);
         break;
       case 'NetworkURIPage':
-        this.router.navigate(['/pages/networkuri']);
+        this.router.navigate(['/pages/uri/networkuri']);
         break;
+        
+      /* RUNTIME */
       case 'RuntimePage':
         this.router.navigate(['/pages/runtime']);
         break;
       case 'ApartmentPage':
-        this.router.navigate(['/pages/apartment']);
+        this.router.navigate(['/pages/runtime/apartment']);
         break;
       case 'WindowPage':
-        this.router.navigate(['/pages/window']);
+        this.router.navigate(['/pages/runtime/window']);
         break;
       case 'SoftDrivePage':
-        this.router.navigate(['/pages/softdrive']);
+        this.router.navigate(['/pages/runtime/softdrive']);
         break;
       case 'SoftPartitionPage':
-        this.router.navigate(['/pages/softpartition']);
+        this.router.navigate(['/pages/runtime/softpartition']);
         break;
       case 'PromptPage':
-        this.router.navigate(['/pages/prompt']);
+        this.router.navigate(['/pages/runtime/prompt']);
         break;
       case 'DebugPage':
-        this.router.navigate(['/pages/debug']);
+        this.router.navigate(['/pages/runtime/debug']);
         break;
       case 'StatsPage':
-        this.router.navigate(['/pages/stats']);
+        this.router.navigate(['/pages/runtime/stats']);
         break;
+        
+      /* BINDING */
       case 'DataBindingPage':
         this.router.navigate(['/pages/databinding']);
         break;
       case 'BinaryBindingPage':
-        this.router.navigate(['/pages/binarybinding']);
+        this.router.navigate(['/pages/databinding/binarybinding']);
         break;
       case 'JSONBindingPage':
-        this.router.navigate(['/pages/jsonbinding']);
+        this.router.navigate(['/pages/databinding/jsonbinding']);
         break;
       case 'XMLBindingPage':
-        this.router.navigate(['/pages/xmlbinding']);
+        this.router.navigate(['/pages/databinding/xmlbinding']);
         break;
       case 'HTMLBindingPage':
-        this.router.navigate(['/pages/htmlbinding']);
+        this.router.navigate(['/pages/databinding/htmlbinding']);
         break;
       case 'QIFBindingPage':
-        this.router.navigate(['/pages/qifbinding']);
+        this.router.navigate(['/pages/databinding/qifbinding']);
         break;
       case 'PostgresBindingPage':
-        this.router.navigate(['/pages/postgresbinding']);
+        this.router.navigate(['/pages/databinding/postgresbinding']);
         break;
       case 'MongoBindingPage':
-        this.router.navigate(['/pages/mongobinding']);
+        this.router.navigate(['/pages/databinding/mongobinding']);
         break;
+        
+      /* IO */
       case 'IOPage':
         this.router.navigate(['/pages/io']);
         break;
       case 'AcceleratorPage':
-        this.router.navigate(['/pages/accelerator']);
+        this.router.navigate(['/pages/io/accelerator']);
         break;
       case 'DevicePage':
-        this.router.navigate(['/pages/device']);
+        this.router.navigate(['/pages/io/device']);
         break;
       case 'StoragePage':
-        this.router.navigate(['/pages/storage']);
+        this.router.navigate(['/pages/io/storage']);
         break;
       case 'MemoryPage':
-        this.router.navigate(['/pages/memory']);
+        this.router.navigate(['/pages/io/memory']);
         break;
       case 'ProcessorPage':
-        this.router.navigate(['/pages/processor']);
+        this.router.navigate(['/pages/io/processor']);
         break;
+        
+      /* LIBRARY */
       case 'LibraryPage':
         this.router.navigate(['/pages/library']);
         break;
       case 'ObjectPage':
-        this.router.navigate(['/pages/object']);
+        this.router.navigate(['/pages/library/object']);
         break;
       case 'LanePage':
-        this.router.navigate(['/pages/lane']);
+        this.router.navigate(['/pages/library/lane']);
         break;
       case 'IteratorPage':
-        this.router.navigate(['/pages/iterator']);
+        this.router.navigate(['/pages/library/iterator']);
         break;
       case 'OperatorPage':
-        this.router.navigate(['/pages/operator']);
+        this.router.navigate(['/pages/library/operator']);
         break;
       case 'ValuePage':
-        this.router.navigate(['/pages/value']);
+        this.router.navigate(['/pages/library/value']);
         break;
       case 'ReturnPage':
-        this.router.navigate(['/pages/return']);
+        this.router.navigate(['/pages/library/return']);
         break;
+        
+      /* UX */
       case 'UXPage':
         this.router.navigate(['/pages/ux']);
         break;
       case 'ResourcePage':
-        this.router.navigate(['/pages/resource']);
+        this.router.navigate(['/pages/ux/resource']);
         break;
       case 'ControlPage':
-        this.router.navigate(['/pages/control']);
+        this.router.navigate(['/pages/ux/control']);
         break;
       case 'FormPage':
-        this.router.navigate(['/pages/form']);
+        this.router.navigate(['/pages/ux/form']);
         break;
       case 'ToolbarPage':
-        this.router.navigate(['/pages/toolbar']);
+        this.router.navigate(['/pages/ux/toolbar']);
         break;
       case 'WidgetPage':
-        this.router.navigate(['/pages/widget']);
+        this.router.navigate(['/pages/ux/widget']);
         break;
       case 'ContextPage':
-        this.router.navigate(['/pages/context']);
+        this.router.navigate(['/pages/ux/context']);
         break;
+
+      /* PIPELINE */
       case 'PipelinePage':
         this.router.navigate(['/pages/pipeline']);
         break;
-      case 'BitmapPage':
-        this.router.navigate(['/pages/bitmap']);
+      case 'StagePage':
+        this.router.navigate(['/pages/pipeline/stage']);
         break;
-      case 'TopologyPage':
-        this.router.navigate(['/pages/topology']);
+      case 'AssetPage':
+        this.router.navigate(['/pages/pipeline/stage/asset']);
         break;
-      case 'PreProcessPage':
-        this.router.navigate(['/pages/preprocess']);
+      case 'BLASPage':
+        this.router.navigate(['/pages/pipeline/stage/blas']);
         break;
-      case 'PostProcessPage':
-        this.router.navigate(['/pages/postprocess']);
+      case 'BufferPage':
+        this.router.navigate(['/pages/pipeline/stage/buffer']);
         break;
-      case 'ComputeKernelPage':
-        this.router.navigate(['/pages/computekernel']);
+      case 'ControllerPage':
+        this.router.navigate(['/pages/pipeline/stage/controller']);
         break;
+      case 'GeometryPage':
+        this.router.navigate(['/pages/pipeline/stage/geometry']);
+        break;
+      case 'LightPage':
+        this.router.navigate(['/pages/pipeline/stage/light']);
+        break;
+      case 'LODPage':
+        this.router.navigate(['/pages/pipeline/stage/lod']);
+        break;
+      case 'MeshPage':
+        this.router.navigate(['/pages/pipeline/stage/mesh']);
+        break;
+      case 'SamplerPage':
+        this.router.navigate(['/pages/pipeline/stage/sampler']);
+        break;
+      case 'TexturePage':
+        this.router.navigate(['/pages/pipeline/stage/texture']);
+        break;
+      case 'TLASPage':
+        this.router.navigate(['/pages/pipeline/stage/TLAS']);
+        break;
+      case 'ShaderPage':
+        this.router.navigate(['/pages/pipeline/shader']);
+        break;
+      case 'InputPage':
+        this.router.navigate(['/pages/pipeline/input']);
+        break;
+      case 'OutputPage':
+        this.router.navigate(['/pages/pipeline/output']);
+        break;
+      case 'DescriptorPage':
+        this.router.navigate(['/pages/pipeline/descriptor']);
+        break;
+      case 'CompositionPage':
+        this.router.navigate(['/pages/pipeline/descriptor/composition']);
+        break;
+      case 'DebugPage':
+        this.router.navigate(['/pages/pipeline/descriptor/debug']);
+        break;
+      case 'FrameInitPage':
+        this.router.navigate(['/pages/pipeline/descriptor/frameinit']);
+        break;
+      case 'GBufferPage':
+        this.router.navigate(['/pages/pipeline/descriptor/gbuffer']);
+        break;
+      case 'GeoPrepassPage':
+        this.router.navigate(['/pages/pipeline/descriptor/geoprepass']);
+        break;
+      case 'LightingPage':
+        this.router.navigate(['/pages/pipeline/descriptor/lighting']);
+        break;
+      case 'PostProcessingPage':
+        this.router.navigate(['/pages/pipeline/descriptor/postprocessing']);
+        break;
+      case 'RayTracingPage':
+        this.router.navigate(['/pages/pipeline/descriptor/raytracing']);
+        break;
+      case 'ScenePage':
+        this.router.navigate(['/pages/pipeline/descriptor/scene']);
+        break;
+      case 'ShadowPage':
+        this.router.navigate(['/pages/pipeline/descriptor/shadow']);
+        break;
+      case 'SkinPage':
+        this.router.navigate(['/pages/pipeline/descriptor/skin']);
+        break;
+      case 'StylingPage':
+        this.router.navigate(['/pages/pipeline/descriptor/styling']);
+        break;
+      case 'VolumetricPage':
+        this.router.navigate(['/pages/pipeline/descriptor/volumetric']);
+        break;
+      case 'XRPage':
+        this.router.navigate(['/pages/pipeline/descriptor/xr']);
+        break;
+      case 'RenderTargetPage':
+        this.router.navigate(['/pages/pipeline/rendertarget']);
+        break;
+        
+      /* PROCESS */
       case 'ProcessPage':
         this.router.navigate(['/pages/process']);
         break;
       case 'ApplicationPage':
-        this.router.navigate(['/pages/application']);
+        this.router.navigate(['/pages/process/application']);
         break;
       case 'ShellPage':
-        this.router.navigate(['/pages/shell']);
+        this.router.navigate(['/pages/process/shell']);
         break;
       case 'AsyncPage':
-        this.router.navigate(['/pages/async']);
+        this.router.navigate(['/pages/process/async']);
         break;
       case 'RPCPage':
-        this.router.navigate(['/pages/rpc']);
+        this.router.navigate(['/pages/process/rpc']);
         break;
       case 'PipePage':
-        this.router.navigate(['/pages/pipe']);
+        this.router.navigate(['/pages/process/pipe']);
         break;
       case 'SharedMemoryPage':
-        this.router.navigate(['/pages/sharedmemory']);
+        this.router.navigate(['/pages/process/sharedmemory']);
         break;
+        
+      /* PROJECTS */
       case 'ProjectPage':
         this.router.navigate(['/pages/project']);
         break;
@@ -417,11 +517,47 @@ export class MachinePage {
       id: 'PipelinePage',
       label: 'Pipeline',
       children: [
-        { id: 'BitmapPage', label: 'Bitmap' },
-        { id: 'TopologyPage', label: 'Topology' },
-        { id: 'PreProcessPage', label: 'Pre-Processing' },
-        { id: 'PostProcessPage', label: 'Post-Processing' },
-        { id: 'ComputeKernelPage', label: 'Compute Kernel' },
+        { 
+          id: 'StagePage', 
+          label: 'Stage',
+          children: [
+            { id: 'AssetPage', label: 'Asset' },
+            { id: 'BLASPage', label: 'BLAS' },
+            { id: 'BufferPage', label: 'Buffer' },
+            { id: 'ControlerPage', label: 'Controler' },
+            { id: 'GeometryPage', label: 'Geometry' },
+            { id: 'LightPage', label: 'Light' },
+            { id: 'LODPage', label: 'LOD' },
+            { id: 'MeshPage', label: 'Mesh' },
+            { id: 'SamplerPage', label: 'Sampler' },
+            { id: 'TexturePage', label: 'Texture' },
+            { id: 'TLASPage', label: 'TLAS' },
+          ]
+        },
+        { id: 'ShaderPage', label: 'Shader' },
+        { id: 'InputPage', label: 'Input' },
+        { id: 'OutputPage', label: 'Output' },
+        {
+          id: 'DescriptorPage',
+          label: 'Descriptor',
+          children: [
+            { id: 'CompositionPage', label: 'Composition' },
+            { id: 'DebugPage', label: 'Debug' },
+            { id: 'FrameInitPage', label: 'FrameInit' },
+            { id: 'GBufferPage', label: 'GBuffer' },
+            { id: 'GeoProcessPage', label: 'GeoProcess' },
+            { id: 'LightingPage', label: 'Lighting' },
+            { id: 'PostProcessingPage', label: 'PostProcessing' },
+            { id: 'RayTracingPage', label: 'RayTracing' },
+            { id: 'ScenePage', label: 'Scene' },
+            { id: 'ShadowPage', label: 'Shadow' },
+            { id: 'Skin', label: 'Skin' },
+            { id: 'Styling', label: 'Styling' },
+            { id: 'VolumetricPage', label: 'Volumetric' },
+            { id: 'XRPage', label: 'XR' },
+          ],
+        },
+        { id: 'RenderTargetPage', label: 'Compute Kernel' },
       ],
     },
     {

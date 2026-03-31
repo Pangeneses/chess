@@ -1,0 +1,78 @@
+:host {
+  --offset: 0.2rem;
+}
+
+.post.processing-page-container {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 53.1vw;
+  display: flex;
+  flex-direction: column;
+  padding: 0.15rem;
+  gap: var(--offset);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.post.processing-page-col1 {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--offset);
+}
+
+.post.processing-page-col2 {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: var(--offset);
+}
+
+.post.processing-page-row {
+  flex: 0 0 calc(1.5rem + 2 * var(--offset));
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--offset);
+}
+
+.post.processing-page-button {
+  flex: 1 1 calc(1.5rem + 2 * var(--offset));
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem;
+  border: 1px solid rgb(65, 64, 64);
+}
+
+.post.processing-page-button-txt {
+  flex: 1;
+  height: 1.5rem;
+  border: 1px solid rgb(65, 64, 64);
+}
+
+.post.processing-page-divider {
+  flex: 0 0 1rem;
+  width: 100%;
+}
+
+.post.processing-page-comments {
+  flex: 0 0 25rem;
+  width: 100%;
+}
+
+.post.processing-page-bottom-spacer {
+  flex: 0 0 0.15rem;
+}
+

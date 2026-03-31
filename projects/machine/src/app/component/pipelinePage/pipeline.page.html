@@ -1,24 +1,25 @@
 <form class="pipeline-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
   <div class="pipeline-page-col2">
     <div class="pipeline-page-col1">
-      <app-component-uuid class="pipeline-page-row" label="Library UUID" />
+      <app-component-uuid class="pipeline-page-row" label="Pipeline UUID" />
       <app-component-id class="pipeline-page-row" label="ID" />
-      <app-component-mmm class="pipeline-page-row" label="MMM" />
-      <app-component-block class="pipeline-page-row" label="Namespace" />
+      <app-component-indexer class="pipeline-page-row" label="Access Level" />
       <app-component-block class="pipeline-page-row" label="Module" />
+      <app-component-block class="pipeline-page-row" label="Server" />
+      <div class="pipeline-page-button">
+        <button class="pipeline-page-button-txt">MANUAL PAGES</button>
+      </div>
     </div>
     <div class="pipeline-page-col1">
-      <app-component-chrono class="pipeline-page-row" label="Compiled" />
+      <app-component-mmm class="pipeline-page-row" label="MMM" />
       <app-component-chrono class="pipeline-page-row" label="Installed" />
       <app-component-chrono class="pipeline-page-row" label="Updated" />
-      <app-component-indexer class="pipeline-page-row" label="Access Level" />
+      <app-component-block class="pipeline-page-row" label="Namespace" />
+      <app-component-block class="pipeline-page-row" label="Enlisted" />
       <div class="pipeline-page-button">
         <button class="pipeline-page-button-txt">VIEW PERMISSIONS</button>
       </div>
     </div>
-  </div>
-  <div class="pipeline-page-button">
-    <button class="pipeline-page-button-txt">MANUAL PAGES</button>
   </div>
   <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <div class="pipeline-page-col1">
@@ -32,6 +33,7 @@
         <app-component-block class="pipeline-page-row" label="Last Name" />
       </div>
     </div>
+    <app-component-uuid class="pipeline-page-id" label="Stage ID" />
   </div>
   <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="pipeline-page-comments" placeholder="comments . . ." />
