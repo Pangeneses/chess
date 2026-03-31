@@ -1,131 +1,138 @@
-<form class="post-processing-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="frame-init-page-col2">
-    <div class="frame-init-page-col1">
-      <app-component-uuid class="frame-init-page-row" label="Frame Init UUID" />
-      <app-component-id class="frame-init-page-row" label="ID" />
-      <div class="frame-init-page-button">
-        <button class="frame-init-page-button-txt">MANUAL PAGES</button>
-      </div>
+<form class="lightning-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="lightning-page-col2">
+    <div class="lightning-page-col1">
+      <app-component-uuid class="lightning-page-row" label="Composition UUID" />
     </div>
-    <div class="frame-init-page-col1">
+    <div class="lightning-page-col1">
+      <app-component-id class="lightning-page-row" label="ID" />
     </div>
   </div>
-  <app-component-divider class="post-processing-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <app-component-text class="post-processing-page-comments" placeholder="comments . . ." />
-  <div class="post-processing-page-bottom-spacer"></div>
+  <div class="lightning-page-button">
+    <button class="lightning-page-button-txt">MANUAL PAGES</button>
+  </div>
+  <!-- HDR color buffer (input) -->
+  <app-component-label class="lightning-page-row" label="HDR COLOR BUFFER (INPUT)" />
+  <div class="lightning-page-col2">
+    <div class="lightning-page-col1">
+      <app-component-boolean class="lightning-page-row" label="Active" />
+      <app-component-numeric class="lightning-page-row" label="Width" />
+    </div>
+    <div class="lightning-page-col1">
+      <app-component-block class="lightning-page-row" label="Format" />
+      <app-component-numeric class="lightning-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="lightning-page-row" label="Texture Model ID" />
+  <!-- TAA history buffer — sampled image -->
+  <app-component-block class="lightning-page-row" label="TAA HISTORY BUFFER" />
+  <div class="lightning-page-col2">
+    <div class="lightning-page-col1">
+      <app-component-boolean class="lightning-page-row" label="Active" />
+      <app-component-numeric class="lightning-page-row" label="Width" />
+    </div>
+    <div class="lightning-page-col1">
+      <app-component-block class="lightning-page-row" label="Format" />
+      <app-component-numeric class="lightning-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="lightning-page-row" label="Texture Model ID" />
+  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <!-- Bloom mip chain -->
+  <app-component-block class="lightning-page-row" label="BLOOM MIP CHAIN" />
+  <div class="lightning-page-col2">
+    <div class="lightning-page-col1">
+      <app-component-boolean class="lightning-page-row" label="Active" />
+      <app-component-numeric class="lightning-page-row" label="Width" />
+      <app-component-numeric class="lightning-page-row" label="Layers" />
+    </div>
+    <div class="lightning-page-col1">
+      <app-component-block class="lightning-page-row" label="Format" />
+      <app-component-numeric class="lightning-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="lightning-page-row" label="Texture Model ID" />
+  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <!-- Lens dirt texture -->
+  <app-component-block class="lightning-page-row" label="LENS DIRT TEXTURE" />
+  <div class="lightning-page-col2">
+    <div class="lightning-page-col1">
+      <app-component-boolean class="lightning-page-row" label="Active" />
+      <app-component-numeric class="lightning-page-row" label="Width" />
+    </div>
+    <div class="lightning-page-col1">
+      <app-component-block class="lightning-page-row" label="Format" />
+      <app-component-numeric class="lightning-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="lightning-page-row" label="Texture Model ID" />
+  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <!-- Color grading LUT -->
+  <app-component-block class="lightning-page-row" label="COLOR GRADING LUT" />
+  <div class="lightning-page-col2">
+    <div class="lightning-page-col1">
+      <app-component-boolean class="lightning-page-row" label="Active" />
+      <app-component-numeric class="lightning-page-row" label="Width" />
+      <app-component-numeric class="lightning-page-row" label="Depth" />
+    </div>
+    <div class="lightning-page-col1">
+      <app-component-block class="lightning-page-row" label="Format" />
+      <app-component-numeric class="lightning-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="lightning-page-row" label="Texture Model ID" />
+  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <!-- Depth of field CoC buffer -->
+  <app-component-block class="lightning-page-row" label="DEPTH OF FIELD COC BUFFER" />
+  <div class="lightning-page-col2">
+    <div class="lightning-page-col1">
+      <app-component-boolean class="lightning-page-row" label="Active" />
+      <app-component-numeric class="lightning-page-row" label="Width" />
+    </div>
+    <div class="lightning-page-col1">
+      <app-component-block class="lightning-page-row" label="Format" />
+      <app-component-numeric class="lightning-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="lightning-page-row" label="Texture Model ID" />
+  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <!-- Motion blur velocity -->
+  <app-component-block class="lightning-page-row" label="MOTION BLUR VELOCITY" />
+  <div class="lightning-page-col2">
+    <div class="lightning-page-col1">
+      <app-component-boolean class="lightning-page-row" label="Active" />
+      <app-component-numeric class="lightning-page-row" label="Width" />
+    </div>
+    <div class="lightning-page-col1">
+      <app-component-block class="lightning-page-row" label="Format" />
+      <app-component-numeric class="lightning-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="lightning-page-row" label="Texture Model ID" />
+  <!-- Noise texture -->
+  <app-component-block class="lightning-page-row" label="NOISE TEXTURE" />
+  <div class="lightning-page-col2">
+    <div class="lightning-page-col1">
+      <app-component-boolean class="lightning-page-row" label="Active" />
+      <app-component-numeric class="lightning-page-row" label="Width" />
+    </div>
+    <div class="lightning-page-col1">
+      <app-component-block class="lightning-page-row" label="Format" />
+      <app-component-numeric class="lightning-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="lightning-page-row" label="Texture Model ID" />
+  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <!-- Tone mapping parameters -->
+  <app-component-label class="composition-page-row" label="TONE MAPPING PARAMETERS" />
+  <app-component-boolean class="composition-page-row" label="Active" />
+  <app-component-numeric class="composition-page-row" label="Size" />
+  <app-component-id class="composition-page-row" label="Buffer Model ID" />
+  <!-- Post FX parameters -->
+  <app-component-label class="composition-page-row" label="POST FX PARAMETERS" />
+  <app-component-boolean class="composition-page-row" label="Active" />
+  <app-component-numeric class="composition-page-row" label="Size" />
+  <app-component-id class="composition-page-row" label="Buffer Model ID" />
+  <app-component-divider class="lightning-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="lightning-page-comments" placeholder="comments . . ." />
+  <div class="lightning-page-bottom-spacer"></div>
 </form>
-
-<!--
-const mongoose = require("mongoose");
-const { Schema } = mongoose;
-
-const PostProcessingSchema = new mongoose.Schema({
-  ID: {
-    type: String,
-    required: true,
-    unique: true,
-    length: 9,
-    match: /^[0-9A-F]{9}$/i,
-    index: true,
-  },
-  
-  // HDR color buffer (input) — sampled image
-  HDRColorBuffer: {
-    active: { type: Boolean, default: false },
-    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    format: String,
-    width:  Number,
-    height: Number
-  },
-
-  // TAA history buffer — sampled image
-  TAAHistoryBuffer: {
-    active: { type: Boolean, default: false },
-    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    format: String,
-    width:  Number,
-    height: Number
-  },
-
-  // Bloom mip chain — sampled image array
-  BloomMipChain: {
-    active: { type: Boolean, default: false },
-    imageArray: { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    format:     String,
-    width:      Number,
-    height:     Number,
-    layers:     Number
-  },
-
-  // Lens dirt texture — sampled image + sampler
-  LensDirtTexture: {
-    active: { type: Boolean, default: false },
-    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number
-  },
-
-  // Color grading LUT — sampled image 3D + sampler
-  ColorGradingLUT: {
-    active: { type: Boolean, default: false },
-    image3D: { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number,
-    depth:   Number
-  },
-
-  // Depth of field CoC buffer — sampled image
-  DoFCoCBuffer: {
-    active: { type: Boolean, default: false },
-    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    format: String,
-    width:  Number,
-    height: Number
-  },
-
-  // Motion blur velocity — sampled image
-  MotionBlurVelocity: {
-    active: { type: Boolean, default: false },
-    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    format: String,
-    width:  Number,
-    height: Number
-  },
-
-  // Noise texture — sampled image + sampler
-  NoiseTexture: {
-    active: { type: Boolean, default: false },
-    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number
-  },
-
-  // Tone mapping parameters — uniform buffer
-  ToneMappingParams: {
-    active: { type: Boolean, default: false },
-    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
-    size:   Number
-  },
-
-  // Post FX parameters — uniform buffer
-  PostFXParams: {
-    active: { type: Boolean, default: false },
-    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
-    size:   Number
-  },
-
-  CreatedDate: {
-    type: Date,
-    default: Date.now
-  }
-});
-
-module.exports = mongoose.model("PostProcessingModel", PostProcessingSchema);
-
--->
