@@ -1,81 +1,31 @@
 <form class="stage-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
   <div class="stage-page-col2">
     <div class="stage-page-col1">
-      <app-component-uuid class="stage-page-row" label="stage UUID" />
+      <app-component-uuid class="stage-page-row" label="Stage UUID" />
       <app-component-id class="stage-page-row" label="ID" />
-      <app-component-list class="stage-page-row" label="MMM" [list]="stageType" />
-      <app-component-indexer class="stage-page-row" label="Access Level" />
-      <div class="stage-page-button">
-        <button class="stage-page-button-txt">VIEW PERMISSIONS</button>
-      </div>
+    </div>
+    <div class="stage-page-col1">
+      <app-component-list class="stage-page-row" label="Type" [list]="stageType" />
       <div class="stage-page-button">
         <button class="stage-page-button-txt">MANUAL PAGES</button>
       </div>
     </div>
+  </div>
+  <app-component-divider class="stage-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-uuid class="stage-page-row" label="Shader UUID" />
+  <app-component-uuid class="stage-page-row" label="Input UUID" />
+  <app-component-uuid class="stage-page-row" label="Output UUID" />
+  <app-component-uuid class="stage-page-row" label="Descriptor UUID" />
+  <app-component-uuid class="stage-page-row" label="Render Target UUID" />
+  <div class="stage-page-col2">
     <div class="stage-page-col1">
-      <app-component-chrono class="stage-page-row" label="Installed" />
-      <app-component-chrono class="stage-page-row" label="Updated" />
-      <app-component-block class="stage-page-row" label="Module" />
-      <app-component-block class="stage-page-row" label="Server" />
-      <app-component-block class="stage-page-row" label="Namespace" />
-      <app-component-block class="stage-page-row" label="Enlisted" />
+      <app-component-indexer class="stage-page-row" label="Bind" />
+    </div>
+    <div class="stage-page-col1">
+      <app-component-list class="stage-page-row" label="Render Target Type" [list]="rtType" />
     </div>
   </div>
   <app-component-divider class="stage-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="stage-page-comments" placeholder="comments . . ." />
   <div class="stage-page-bottom-spacer"></div>
 </form>
-
-<!--
-  stageType: {
-    type: String,
-    required: true,
-  },
-
-  ShaderStageUUID: {
-    type: Schema.Types.ObjectId,
-    ref: "ShaderStageModel",
-    required: true,
-  },
-
-  InputStageUUID: {
-    type: Schema.Types.ObjectId,
-    ref: "InputStageModel",
-    required: true,
-  },
-
-  OuputStageUUID: {
-    type: Schema.Types.ObjectId,
-    ref: "OuputStageModel",
-    required: true,
-  },
-
-  DescriptorUUID: {
-    type: Schema.Types.ObjectId,
-    ref: "DescriptorModel",
-    required: true,
-  },
-
-  RenderTargets: [
-    {
-      attachment: Number, // 0,1,2,... or -1 for depth
-      role: {
-        type: String,
-        enum: ["Color", "Depth", "Resolve", "History", "Velocity", "Mask"],
-      },
-      target: {
-        type: Schema.Types.ObjectId,
-        ref: "RenderTargetModel",
-        required: true,
-      },
-    },
-  ],
-
-  CreatedDate: {
-    type: Date,
-    default: Date.now,
-  },
-});
-
-module.exports = mongoose.model("StageModel", StageSchema);
--->

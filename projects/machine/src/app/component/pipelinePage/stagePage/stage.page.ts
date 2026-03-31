@@ -48,6 +48,15 @@ export class StagePage {
       "Custom",
     ]
 
+  rtType: string[] = [
+    "Color", 
+    "Depth", 
+    "Resolve", 
+    "History", 
+    "Velocity", 
+    "Mask"
+  ]
+
   constructor() {}
 
   onUpdate() {}
