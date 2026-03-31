@@ -2,13 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
+import { FourMatrixComponent } from '@geia/component/visualComponents/fourMatrixComponent/four.matrix.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
 @Component({
   selector: 'app-page-frame-init',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, DividerComponent, TextComponent],
+  imports: [CommonModule, ReactiveFormsModule, BlockComponent, FourMatrixComponent, DividerComponent, TextComponent],
   templateUrl: './frame.init.page.html',
   styleUrls: ['./frame.init.page.scss'],
 })
