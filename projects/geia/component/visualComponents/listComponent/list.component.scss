@@ -29,7 +29,8 @@
   border: 1px solid rgb(65, 64, 64);
 }
 
-.ux-selector {
+.ux-selector,
+.ux-dropdown {
   flex: 1 1 0;
   height: 1.5rem;
   width: 0;
@@ -41,4 +42,9 @@
   outline: none;
   border: 1px solid rgb(65, 64, 64);
   background-color: whitesmoke;
+}
+
+.ux-item {
+  flex: 1;
+
 }
