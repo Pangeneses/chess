@@ -19,6 +19,21 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 export class StagePage {
   form = new FormGroup({});
 
+  stageType: string[] = [
+      "DepthPrepass",
+      "Shadow",
+      "GBuffer",
+      "Lighting",
+      "RayTracing",
+      "Volumetric",
+      "Skinning",
+      "PostProcessing",
+      "Composition",
+      "XR",
+      "Debug",
+      "Custom",
+    ]
+
   constructor() {}
 
   onUpdate() {}
