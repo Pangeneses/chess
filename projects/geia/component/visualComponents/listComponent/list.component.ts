@@ -8,10 +8,9 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent implements OnChanges {
-  @Output() emitSelected = new EventEmitter<void>();
+  @Output() emitSelected = new EventEmitter<string>();
 
   @Input() list: string[] = [];
-
   @Input() label: string = '';
   @Input() selected: string = '';
 
@@ -27,9 +26,8 @@ export class ListComponent implements OnChanges {
     }
   }
 
-  onNew() {}
-
-  onFind() {}
-
-  onInput(event: any) {}
+  onInput(event: any) {
+    this.emitSelected.emit(this.selected);
+  }
 }
+
