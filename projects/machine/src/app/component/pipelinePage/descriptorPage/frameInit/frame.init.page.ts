@@ -20,7 +20,7 @@ export class FrameInitPage {
 
   viewports: string[] = [];
 
-  matrices: string[] = [];
+  matrices: string[][] = [];
 
   constructor() {}
 
@@ -37,7 +37,7 @@ export class FrameInitPage {
 
   syncMatrices() {
     while (this.matrices.length < this.viewports.length) {
-      this.matrices.push('1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1');
+      this.matrices.push(Array(16).fill('0'));
     }
     while (this.matrices.length > this.viewports.length) {
       this.matrices.pop();
