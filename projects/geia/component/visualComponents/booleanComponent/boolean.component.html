@@ -1,0 +1,12 @@
+<div class="ux-container">
+  <div class="ux-label">{{ label }}</div>
+  <input class="ux-input" type="number" [value]="index" [class.invalid]="!isValid" />
+  <div class="ux-indexer">
+    <button class="ux-chevron" (click)="onUp()">
+      <img class="ux-ico" src="/icons/chevron-up.svg" alt="New Ico" />
+    </button>
+    <button class="ux-chevron" (click)="onDown()">
+      <img class="ux-ico" src="/icons/chevron-down.svg" alt="Search Ico" />
+    </button>
+  </div>
+</div>

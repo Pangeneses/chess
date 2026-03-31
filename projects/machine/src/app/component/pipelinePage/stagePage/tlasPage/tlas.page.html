@@ -1,4 +1,71 @@
 <form class="tlas-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="tlas-page-col2">
+    <div class="tlas-page-col1">
+      <app-component-uuid class="tlas-page-row" label="TLAS UUID" />
+      <app-component-id class="tlas-page-row" label="ID" />
+      <div class="tlas-page-button">
+        <button class="tlas-page-button-txt">MANUAL PAGES</button>
+      </div>
+    </div>
+    <div class="tlas-page-col1">
+      <app-component-boolean class="tlas-page-row" label="Allow Update" />
+      <app-component-boolean class="tlas-page-row" label="Allow Compaction" />
+      <app-component-boolean class="tlas-page-row" label="Prefer Fast Trace" />
+      <app-component-boolean class="tlas-page-row" label="Prefer fast Build" />
+    </div>
+  </div>
+  <div class="tlas-page-col2">
+    <div class="tlas-page-col1">
+      <app-component-id class="tlas-page-row" label="Accelerator Buffer ID" />
+      <app-component-id class="tlas-page-row" label="Scratch Buffer ID" />
+    </div>
+    <div class="tlas-page-col1">
+      <app-component-numeric class="tlas-page-row" label="Size" />
+      <app-component-numeric class="tlas-page-row" label="Size" />
+    </div>
+  </div>
+  <div class="tlas-page-col2">
+    <div class="tlas-page-col1">
+      <app-component-id class="tlas-page-row" label="Instance ID List [make new + array]" />
+      <app-component-boolean class="tlas-page-row" label="Active" />
+      <app-component-uuid class="tlas-page-row" label="BLAS UUID" />
+    </div>
+    <div class="tlas-page-col1">
+      <app-component-numeric class="tlas-page-row" label="Instance Mask" />
+      <app-component-numeric class="tlas-page-row" label="Flags" />
+      <app-component-numeric class="tlas-page-row" label="Hit Group Offset" />
+    </div>
+  </div>
+  <div class="tlas-page-col2">
+    <div class="tlas-page-col2">
+      <div class="tlas-page-col1">
+        <app-component-numeric class="tlas-page-row" label="col1row1" />
+        <app-component-numeric class="tlas-page-row" label="col1row2" />
+        <app-component-numeric class="tlas-page-row" label="col1row3" />
+        <app-component-numeric class="tlas-page-row" label="col1row4" />
+      </div>
+      <div class="tlas-page-col1">
+        <app-component-numeric class="tlas-page-row" label="col2row1" />
+        <app-component-numeric class="tlas-page-row" label="col2row2" />
+        <app-component-numeric class="tlas-page-row" label="col2row3" />
+        <app-component-numeric class="tlas-page-row" label="col2row4" />
+      </div>
+    </div>
+    <div class="tlas-page-col2">
+      <div class="tlas-page-col1">
+        <app-component-numeric class="tlas-page-row" label="col3row1" />
+        <app-component-numeric class="tlas-page-row" label="col3row2" />
+        <app-component-numeric class="tlas-page-row" label="col3row3" />
+        <app-component-numeric class="tlas-page-row" label="col3row4" />
+      </div>
+      <div class="tlas-page-col1">
+        <app-component-numeric class="tlas-page-row" label="col4row1" />
+        <app-component-numeric class="tlas-page-row" label="col4row2" />
+        <app-component-numeric class="tlas-page-row" label="col4row3" />
+        <app-component-numeric class="tlas-page-row" label="col4row4" />
+      </div>
+    </div>
+  </div>
   <app-component-divider class="tlas-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="tlas-page-comments" placeholder="comments . . ." />
   <div class="tlas-page-bottom-spacer"></div>
