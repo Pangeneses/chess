@@ -1,53 +1,37 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-
-import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
-import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
-import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
-import { FourMatrixComponent } from '@geia/component/visualComponents/fourMatrixComponent/four.matrix.component';
-import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
-import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
-  selector: 'app-page-frame-init',
-  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, BlockComponent, FourMatrixComponent, DividerComponent, TextComponent],
-  templateUrl: './frame.init.page.html',
-  styleUrls: ['./frame.init.page.scss'],
+  selector: 'app-component-four-matrix',
+  templateUrl: './four.matrix.component.html',
+  styleUrls: ['./four.matrix.component.scss'],
 })
-export class FrameInitPage {
-  form = new FormGroup({});
+export class FourMatrixComponent {
+  @Input() label: string = '';
 
-  viewports: string[] = [];
+  @Input() matrix: string[] = Array(16).fill('0');
 
-  matrices: string[] = [];
+  @Output() matrixChange = new EventEmitter<string[]>();
 
-  constructor() {}
+  onInput(event: any, index: number) {
+    let value = event.target.value;
 
-  onViewportChange(event: any) {
-    const value = event.target.value ?? '';
+    value = value.replace(/[^0-9.\-]/g, '');
+    value = value.replace(/(?!^)-/g, '');
 
-    this.viewports = value
-      .split(',')
-      .map((v: string) => v.trim())
-      .filter((v: string) => v.length > 0);
-
-    this.syncMatrices();
-  }
-
-  syncMatrices() {
-    while (this.matrices.length < this.viewports.length) {
-      this.matrices.push('1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1');
+    const parts = value.split('.');
+    if (parts.length > 2) {
+      value = parts[0] + '.' + parts.slice(1).join('');
     }
-    while (this.matrices.length > this.viewports.length) {
-      this.matrices.pop();
-    }
-  }
 
-  onUpdate() {
-    // You now have:
-    // this.viewports[]  → list of viewport names
-    // this.matrices[]   → one matrix per viewport
-    // this.form.value   → deltaT, renderFlags, comments, viewport string
+    if (value !== '' && value !== '-' && value !== '.') {
+      const f32 = new Float32Array(1);
+      f32[0] = parseFloat(value);
+      value = f32[0].toString();
+    }
+
+    this.matrix[index] = value;
+    event.target.value = value;
+
+    this.matrixChange.emit(this.matrix);
   }
 }
