@@ -50,6 +50,7 @@ export class MachinePage {
     Promise.resolve().then(() => {
       if (pending) {
         this.machine.clearPendingUrl();
+        console.log('in');
         this.router.navigate(['/enterprise']);
       } else {
         this.router.navigate(['/pages/enterprise']);
