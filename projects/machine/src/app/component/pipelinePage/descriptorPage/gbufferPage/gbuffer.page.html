@@ -1,5 +1,93 @@
 <form class="gbuffer-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="frame-init-page-col2">
+    <div class="frame-init-page-col1">
+      <app-component-uuid class="frame-init-page-row" label="Frame Init UUID" />
+      <app-component-id class="frame-init-page-row" label="ID" />
+      <div class="frame-init-page-button">
+        <button class="frame-init-page-button-txt">MANUAL PAGES</button>
+      </div>
+    </div>
+    <div class="frame-init-page-col1">
+      <app-component-block class="frame-init-page-row" label="DeltaT" />
+      <app-component-block class="frame-init-page-row" label="Viewport (comma sep.)" (input)="onViewportChange($event)" />
+      <app-component-block class="frame-init-page-row" label="Render Flags" />
+    </div>
+  </div>
   <app-component-divider class="gbuffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="gbuffer-page-comments" placeholder="comments . . ." />
   <div class="gbuffer-page-bottom-spacer"></div>
 </form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const GBufferSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // GBuffer0 — albedo + roughness
+  GBuffer0: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // GBuffer1 — normal + metallic
+  GBuffer1: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // GBuffer2 — emissive + AO
+  GBuffer2: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // GBuffer3 — motion vectors
+  GBuffer3: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // GBuffer depth — sampled image
+  GBufferDepth: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+module.exports = mongoose.model("GBufferModel", GBufferSchema);
+
+-->

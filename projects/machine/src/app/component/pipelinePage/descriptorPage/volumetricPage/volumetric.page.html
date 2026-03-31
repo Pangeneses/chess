@@ -1,5 +1,74 @@
 <form class="volumetric-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="frame-init-page-col2">
+    <div class="frame-init-page-col1">
+      <app-component-uuid class="frame-init-page-row" label="Frame Init UUID" />
+      <app-component-id class="frame-init-page-row" label="ID" />
+      <div class="frame-init-page-button">
+        <button class="frame-init-page-button-txt">MANUAL PAGES</button>
+      </div>
+    </div>
+    <div class="frame-init-page-col1">
+      <app-component-block class="frame-init-page-row" label="DeltaT" />
+      <app-component-block class="frame-init-page-row" label="Viewport (comma sep.)" (input)="onViewportChange($event)" />
+      <app-component-block class="frame-init-page-row" label="Render Flags" />
+    </div>
+  </div>
   <app-component-divider class="volumetric-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="volumetric-page-comments" placeholder="comments . . ." />
   <div class="volumetric-page-bottom-spacer"></div>
 </form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const VolumetricSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // Volumetric fog LUT — sampled 3D image + sampler
+  VolumetricFogLUT: {
+    active: { type: Boolean, default: false },
+    image3D: { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number,
+    depth:   Number
+  },
+
+  // Light shaft buffer — sampled image
+  LightShaftBuffer: {
+    active: { type: Boolean, default: false },
+    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler:{ type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format: String,
+    width:  Number,
+    height: Number
+  },
+
+  // Atmospheric scattering LUT — sampled image + sampler
+  AtmosphericScatteringLUT: {
+    active: { type: Boolean, default: false },
+    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler:{ type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format: String,
+    width:  Number,
+    height: Number
+  },
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("VolumetricModel", VolumetricSchema);
+
+-->

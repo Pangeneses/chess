@@ -3,3 +3,59 @@
   <app-component-text class="debug-page-comments" placeholder="comments . . ." />
   <div class="debug-page-bottom-spacer"></div>
 </form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const DebugSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // Debug overlay buffer — storage image
+  DebugOverlayBuffer: {
+    active: { type: Boolean, default: false },
+    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    format: String,
+    width:  Number,
+    height: Number
+  },
+
+  // Wireframe parameters — uniform buffer
+  WireframeParams: {
+    active: { type: Boolean, default: false },
+    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
+    size:   Number
+  },
+
+  // Selection highlight buffer — sampled image
+  SelectionHighlightBuffer: {
+    active: { type: Boolean, default: false },
+    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    format: String,
+    width:  Number,
+    height: Number
+  },
+
+  // GPU readback buffer — storage buffer
+  GPUReadbackBuffer: {
+    active: { type: Boolean, default: false },
+    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
+    size:   Number
+  },
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("DebugModel", DebugSchema);
+
+-->

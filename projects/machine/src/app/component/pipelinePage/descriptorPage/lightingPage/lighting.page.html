@@ -1,5 +1,119 @@
 <form class="lighting-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="frame-init-page-col2">
+    <div class="frame-init-page-col1">
+      <app-component-uuid class="frame-init-page-row" label="Frame Init UUID" />
+      <app-component-id class="frame-init-page-row" label="ID" />
+      <div class="frame-init-page-button">
+        <button class="frame-init-page-button-txt">MANUAL PAGES</button>
+      </div>
+    </div>
+    <div class="frame-init-page-col1">
+      <app-component-block class="frame-init-page-row" label="DeltaT" />
+      <app-component-block class="frame-init-page-row" label="Viewport (comma sep.)" (input)="onViewportChange($event)" />
+      <app-component-block class="frame-init-page-row" label="Render Flags" />
+    </div>
+  </div>
   <app-component-divider class="lighting-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="lighting-page-comments" placeholder="comments . . ." />
   <div class="lighting-page-bottom-spacer"></div>
 </form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const LightingSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // Direct light accumulation — storage image
+  DirectLightBuffer: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // Indirect light / irradiance — sampled image
+  IndirectLightBuffer: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // Reflection probe atlas — sampled image array + sampler
+  ReflectionProbeAtlas: {
+    active: { type: Boolean, default: false },
+    imageArray: { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler:    { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:     String,
+    width:      Number,
+    height:     Number,
+    layers:     Number
+  },
+
+  // BRDF LUT — sampled image + sampler
+  BRDFLUT: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // Clustered light index list — storage buffer
+  ClusterLightIndexList: {
+    active: { type: Boolean, default: false },
+    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
+    elementCount: Number,
+    elementSize:  Number
+  },
+
+  // Light grid — storage buffer
+  LightGrid: {
+    active: { type: Boolean, default: false },
+    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
+    cellCount: Number,
+    cellSize:  Number
+  },
+
+  // AO buffer — sampled image
+  AOBuffer: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // GI buffer — sampled image
+  GIBuffer: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("LightingModel", LightingSchema);
+
+-->

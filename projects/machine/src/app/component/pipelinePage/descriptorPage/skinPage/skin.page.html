@@ -1,5 +1,135 @@
 <form class="skin-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="frame-init-page-col2">
+    <div class="frame-init-page-col1">
+      <app-component-uuid class="frame-init-page-row" label="Frame Init UUID" />
+      <app-component-id class="frame-init-page-row" label="ID" />
+      <div class="frame-init-page-button">
+        <button class="frame-init-page-button-txt">MANUAL PAGES</button>
+      </div>
+    </div>
+    <div class="frame-init-page-col1">
+      <app-component-block class="frame-init-page-row" label="DeltaT" />
+      <app-component-block class="frame-init-page-row" label="Viewport (comma sep.)" (input)="onViewportChange($event)" />
+      <app-component-block class="frame-init-page-row" label="Render Flags" />
+    </div>
+  </div>
   <app-component-divider class="skin-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="skin-page-comments" placeholder="comments . . ." />
   <div class="skin-page-bottom-spacer"></div>
 </form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const MaterialSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // Albedo / base color — sampled image + sampler
+  Albedo: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // Normal map — sampled image + sampler
+  NormalMap: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // Roughness / metallic — sampled image + sampler
+  RoughnessMetallic: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // Emissive — sampled image + sampler
+  Emissive: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // AO map — sampled image + sampler
+  AOMap: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // Height / displacement map — sampled image + sampler
+  HeightMap: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // Detail map — sampled image + sampler
+  DetailMap: {
+    active: { type: Boolean, default: false },
+    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
+    format:  String,
+    width:   Number,
+    height:  Number
+  },
+
+  // Material parameters — uniform buffer
+  MaterialParams: {
+    active: { type: Boolean, default: false },
+    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
+    size:   Number
+  },
+
+  // Object transform / model matrix — uniform buffer or push constant
+  ObjectTransform: {
+    active: { type: Boolean, default: false },
+    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
+    size:   Number
+  },
+
+  // Bone matrices (skinning) — storage buffer
+  BoneMatrices: {
+    active: { type: Boolean, default: false },
+    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
+    boneCount: Number,
+    elementSize: Number
+  },
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("MaterialModel", MaterialSchema);
+
+-->
