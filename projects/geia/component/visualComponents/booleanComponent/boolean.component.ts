@@ -1,9 +1,9 @@
 import { Component, Output, Input, EventEmitter } from '@angular/core';
 
 @Component({
-  selector: 'app-component-indexer',
-  templateUrl: './indexer.component.html',
-  styleUrls: ['./indexer.component.scss'],
+  selector: 'app-component-boolean',
+  templateUrl: './boolean.component.html',
+  styleUrls: ['./boolean.component.scss'],
 })
 export class BooleanComponent {
   @Output() emitBoolean = new EventEmitter<boolean>();
