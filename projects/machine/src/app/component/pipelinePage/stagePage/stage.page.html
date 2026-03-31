@@ -1,24 +1,24 @@
 <form class="stage-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="pipeline-page-col2">
-    <div class="pipeline-page-col1">
-      <app-component-uuid class="pipeline-page-row" label="Pipeline UUID" />
-      <app-component-id class="pipeline-page-row" label="ID" />
-      <app-component-list class="pipeline-page-row" label="MMM" [list]="stageType" />
-      <app-component-indexer class="pipeline-page-row" label="Access Level" />
-      <div class="pipeline-page-button">
-        <button class="pipeline-page-button-txt">VIEW PERMISSIONS</button>
+  <div class="stage-page-col2">
+    <div class="stage-page-col1">
+      <app-component-uuid class="stage-page-row" label="stage UUID" />
+      <app-component-id class="stage-page-row" label="ID" />
+      <app-component-list class="stage-page-row" label="MMM" [list]="stageType" />
+      <app-component-indexer class="stage-page-row" label="Access Level" />
+      <div class="stage-page-button">
+        <button class="stage-page-button-txt">VIEW PERMISSIONS</button>
       </div>
-      <div class="pipeline-page-button">
-        <button class="pipeline-page-button-txt">MANUAL PAGES</button>
+      <div class="stage-page-button">
+        <button class="stage-page-button-txt">MANUAL PAGES</button>
       </div>
     </div>
-    <div class="pipeline-page-col1">
-      <app-component-chrono class="pipeline-page-row" label="Installed" />
-      <app-component-chrono class="pipeline-page-row" label="Updated" />
-      <app-component-block class="pipeline-page-row" label="Module" />
-      <app-component-block class="pipeline-page-row" label="Server" />
-      <app-component-block class="pipeline-page-row" label="Namespace" />
-      <app-component-block class="pipeline-page-row" label="Enlisted" />
+    <div class="stage-page-col1">
+      <app-component-chrono class="stage-page-row" label="Installed" />
+      <app-component-chrono class="stage-page-row" label="Updated" />
+      <app-component-block class="stage-page-row" label="Module" />
+      <app-component-block class="stage-page-row" label="Server" />
+      <app-component-block class="stage-page-row" label="Namespace" />
+      <app-component-block class="stage-page-row" label="Enlisted" />
     </div>
   </div>
   <app-component-divider class="stage-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
