@@ -34,14 +34,14 @@ export class StagePage {
   form = new FormGroup({});
 
   stageType: string[] = [
-      "DepthPrepass",
+      "Depth Prepass",
       "Shadow",
       "GBuffer",
       "Lighting",
-      "RayTracing",
+      "Ray Tracing",
       "Volumetric",
       "Skinning",
-      "PostProcessing",
+      "Post Processing",
       "Composition",
       "XR",
       "Debug",
