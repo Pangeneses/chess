@@ -6,6 +6,7 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { BooleanComponent } from '@geia/component/visualComponents/booleanComponent/boolean.component';
 import { NumericComponent } from '@geia/component/visualComponents/numericComponent/numeric.component';
+import { FourMatrixComponent } from '@geia/component/visualComponents/fourMatrixComponent/four.matrix.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
@@ -18,6 +19,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     IDComponent,
     BooleanComponent,
     NumericComponent,
+    FourMatrixComponent,
     DividerComponent,
     TextComponent,
   ],
