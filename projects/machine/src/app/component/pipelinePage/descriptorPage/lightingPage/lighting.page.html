@@ -1,71 +1,71 @@
-<form class="lightning-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="lightning-page-col2">
-    <div class="lightning-page-col1">
-      <app-component-uuid class="lightning-page-row" label="Composition UUID" />
+<form class="lighting-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="lighting-page-col2">
+    <div class="lighting-page-col1">
+      <app-component-uuid class="lighting-page-row" label="Composition UUID" />
     </div>
-    <div class="lightning-page-col1">
-      <app-component-id class="lightning-page-row" label="ID" />
+    <div class="lighting-page-col1">
+      <app-component-id class="lighting-page-row" label="ID" />
     </div>
   </div>
-  <div class="lightning-page-button">
-    <button class="lightning-page-button-txt">MANUAL PAGES</button>
+  <div class="lighting-page-button">
+    <button class="lighting-page-button-txt">MANUAL PAGES</button>
   </div>
   <!-- Direct light accumulation — storage image -->
-  <app-component-label class="lightning-page-row" label="DIRECT LIGHT ACCUMULATION" />
-  <div class="lightning-page-col2">
-    <div class="lightning-page-col1">
-      <app-component-boolean class="lightning-page-row" label="Active" />
-      <app-component-numeric class="lightning-page-row" label="Width" />
+  <app-component-label class="lighting-page-row" label="DIRECT LIGHT ACCUMULATION" />
+  <div class="lighting-page-col2">
+    <div class="lighting-page-col1">
+      <app-component-boolean class="lighting-page-row" label="Active" />
+      <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lightning-page-col1">
-      <app-component-block class="lightning-page-row" label="Format" />
-      <app-component-numeric class="lightning-page-row" label="Height" />
+    <div class="lighting-page-col1">
+      <app-component-block class="lighting-page-row" label="Format" />
+      <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="lightning-page-row" label="Texture Model ID" />
+  <app-component-id class="lighting-page-row" label="Texture Model ID" />
   <!-- Indirect light / irradiance -->
-  <app-component-block class="lightning-page-row" label="INDIRECT LIGHT / IRRADIANCE" />
-  <div class="lightning-page-col2">
-    <div class="lightning-page-col1">
-      <app-component-boolean class="lightning-page-row" label="Active" />
-      <app-component-numeric class="lightning-page-row" label="Width" />
+  <app-component-block class="lighting-page-row" label="INDIRECT LIGHT / IRRADIANCE" />
+  <div class="lighting-page-col2">
+    <div class="lighting-page-col1">
+      <app-component-boolean class="lighting-page-row" label="Active" />
+      <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lightning-page-col1">
-      <app-component-block class="lightning-page-row" label="Format" />
-      <app-component-numeric class="lightning-page-row" label="Height" />
+    <div class="lighting-page-col1">
+      <app-component-block class="lighting-page-row" label="Format" />
+      <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="lightning-page-row" label="Texture Model ID" />
-  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <app-component-id class="lighting-page-row" label="Texture Model ID" />
+  <app-component-id class="lighting-page-row" label="Sampler Model ID" />
   <!-- Reflection probe atlas -->
-  <app-component-block class="lightning-page-row" label="REFLECTION PROBE ATLAS" />
-  <div class="lightning-page-col2">
-    <div class="lightning-page-col1">
-      <app-component-boolean class="lightning-page-row" label="Active" />
-      <app-component-numeric class="lightning-page-row" label="Width" />
-      <app-component-numeric class="lightning-page-row" label="Layers" />
+  <app-component-block class="lighting-page-row" label="REFLECTION PROBE ATLAS" />
+  <div class="lighting-page-col2">
+    <div class="lighting-page-col1">
+      <app-component-boolean class="lighting-page-row" label="Active" />
+      <app-component-numeric class="lighting-page-row" label="Width" />
+      <app-component-numeric class="lighting-page-row" label="Layers" />
     </div>
-    <div class="lightning-page-col1">
-      <app-component-block class="lightning-page-row" label="Format" />
-      <app-component-numeric class="lightning-page-row" label="Height" />
+    <div class="lighting-page-col1">
+      <app-component-block class="lighting-page-row" label="Format" />
+      <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="lightning-page-row" label="Texture Model ID" />
-  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <app-component-id class="lighting-page-row" label="Texture Model ID" />
+  <app-component-id class="lighting-page-row" label="Sampler Model ID" />
   <!-- BRDF LUT -->
-  <app-component-block class="lightning-page-row" label="BRDF LUT" />
-  <div class="lightning-page-col2">
-    <div class="lightning-page-col1">
-      <app-component-boolean class="lightning-page-row" label="Active" />
-      <app-component-numeric class="lightning-page-row" label="Width" />
+  <app-component-block class="lighting-page-row" label="BRDF LUT" />
+  <div class="lighting-page-col2">
+    <div class="lighting-page-col1">
+      <app-component-boolean class="lighting-page-row" label="Active" />
+      <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lightning-page-col1">
-      <app-component-block class="lightning-page-row" label="Format" />
-      <app-component-numeric class="lightning-page-row" label="Height" />
+    <div class="lighting-page-col1">
+      <app-component-block class="lighting-page-row" label="Format" />
+      <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="lightning-page-row" label="Texture Model ID" />
-  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <app-component-id class="lighting-page-row" label="Texture Model ID" />
+  <app-component-id class="lighting-page-row" label="Sampler Model ID" />
   <!-- Clustered light index list -->
   <app-component-label class="composition-page-row" label="CLUSTERED LIGHT INDEX LIST" />
   <app-component-boolean class="composition-page-row" label="Active" />
@@ -79,35 +79,35 @@
   <app-component-numeric class="composition-page-row" label="Cell Size" />
   <app-component-id class="composition-page-row" label="Buffer Model ID" />
   <!-- AO buffer -->
-  <app-component-block class="lightning-page-row" label="AO BUFFER" />
-  <div class="lightning-page-col2">
-    <div class="lightning-page-col1">
-      <app-component-boolean class="lightning-page-row" label="Active" />
-      <app-component-numeric class="lightning-page-row" label="Width" />
+  <app-component-block class="lighting-page-row" label="AO BUFFER" />
+  <div class="lighting-page-col2">
+    <div class="lighting-page-col1">
+      <app-component-boolean class="lighting-page-row" label="Active" />
+      <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lightning-page-col1">
-      <app-component-block class="lightning-page-row" label="Format" />
-      <app-component-numeric class="lightning-page-row" label="Height" />
+    <div class="lighting-page-col1">
+      <app-component-block class="lighting-page-row" label="Format" />
+      <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="lightning-page-row" label="Texture Model ID" />
-  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
+  <app-component-id class="lighting-page-row" label="Texture Model ID" />
+  <app-component-id class="lighting-page-row" label="Sampler Model ID" />
   <!-- GI buffer -->
-  <app-component-block class="lightning-page-row" label="GI BUFFER" />
-  <div class="lightning-page-col2">
-    <div class="lightning-page-col1">
-      <app-component-boolean class="lightning-page-row" label="Active" />
-      <app-component-numeric class="lightning-page-row" label="Width" />
+  <app-component-block class="lighting-page-row" label="GI BUFFER" />
+  <div class="lighting-page-col2">
+    <div class="lighting-page-col1">
+      <app-component-boolean class="lighting-page-row" label="Active" />
+      <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lightning-page-col1">
-      <app-component-block class="lightning-page-row" label="Format" />
-      <app-component-numeric class="lightning-page-row" label="Height" />
+    <div class="lighting-page-col1">
+      <app-component-block class="lighting-page-row" label="Format" />
+      <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="lightning-page-row" label="Texture Model ID" />
-  <app-component-id class="lightning-page-row" label="Sampler Model ID" />
-  <app-component-id class="lightning-page-row" label="Texture Model ID" />
-  <app-component-divider class="lightning-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <app-component-text class="lightning-page-comments" placeholder="comments . . ." />
-  <div class="lightning-page-bottom-spacer"></div>
+  <app-component-id class="lighting-page-row" label="Texture Model ID" />
+  <app-component-id class="lighting-page-row" label="Sampler Model ID" />
+  <app-component-id class="lighting-page-row" label="Texture Model ID" />
+  <app-component-divider class="lighting-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="lighting-page-comments" placeholder="comments . . ." />
+  <div class="lighting-page-bottom-spacer"></div>
 </form>
