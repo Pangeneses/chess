@@ -27,3 +27,56 @@
 </form>
 
 
+<!--
+  stageType: {
+    type: String,
+    required: true,
+  },
+
+  ShaderStageUUID: {
+    type: Schema.Types.ObjectId,
+    ref: "ShaderStageModel",
+    required: true,
+  },
+
+  InputStageUUID: {
+    type: Schema.Types.ObjectId,
+    ref: "InputStageModel",
+    required: true,
+  },
+
+  OuputStageUUID: {
+    type: Schema.Types.ObjectId,
+    ref: "OuputStageModel",
+    required: true,
+  },
+
+  DescriptorUUID: {
+    type: Schema.Types.ObjectId,
+    ref: "DescriptorModel",
+    required: true,
+  },
+
+  RenderTargets: [
+    {
+      attachment: Number, // 0,1,2,... or -1 for depth
+      role: {
+        type: String,
+        enum: ["Color", "Depth", "Resolve", "History", "Velocity", "Mask"],
+      },
+      target: {
+        type: Schema.Types.ObjectId,
+        ref: "RenderTargetModel",
+        required: true,
+      },
+    },
+  ],
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+module.exports = mongoose.model("StageModel", StageSchema);
+-->

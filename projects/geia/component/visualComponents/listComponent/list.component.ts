@@ -1,7 +1,9 @@
 import { Component, OnChanges, Output, Input, EventEmitter } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-component-list',
+  imports: [FormsModule],
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
