@@ -14,8 +14,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     DividerComponent,
     TextComponent,
   ],
-  templateUrl: './frame-init.page.html',
-  styleUrls: ['./frame-init.page.scss'],
+  templateUrl: './frame.init.page.html',
+  styleUrls: ['./frame.init.page.scss'],
 })
 export class FrameInitPage {
   form = new FormGroup({});
