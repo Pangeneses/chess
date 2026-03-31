@@ -14,7 +14,7 @@ export class ParentReadyGuard implements CanActivate {
     if (this.machine.isReady()) {
       return true;
     }
-    this.machine.setPendingUrl('https://cobalt.pangeneses.com/machine/pages/enterprise'); //route.url.join('/'));
+    this.machine.setPendingUrl('pages/enterprise'); //route.url.join('/'));
     return this.router.parseUrl('/machine/pages');
   }
 }

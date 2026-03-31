@@ -10,6 +10,6 @@ export class MachineService {
   reset() { this.ready = false; }
 
   setPendingUrl(url: string) { this.pendingUrl = url; }
-  getPendingUrl(): string | null { return 'machine/pages/enterprise'; }
+  getPendingUrl(): string | null { return 'pages/enterprise'; }
   clearPendingUrl() { this.pendingUrl = null; }
 }
