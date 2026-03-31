@@ -1,9 +1,9 @@
 <div class="list-view-container" [style.height.rem]="numVisible * 1.5">
   <div class="list-view-header">{{ label }}</div>
-  <ng-container *ngTemplateOutlet="nodeList; context: { nodes: nodes, depth: 1.5 }"></ng-container>
+  <ng-container *ngTemplateOutlet="nodeList; context: { nodes: nodes, depth: 10 }"></ng-container>
 
   <ng-template #nodeList let-nodes="nodes" let-depth="depth">
-    <div class="list-view-tree" [style.padding-left.rem]="depth">
+    <div class="list-view-tree" [style.padding-left.px]="depth">
       @for (node of nodes; track node.id) {
         @if (isStem(node)) {
           <div class="list-view-stem" (click)="toggle(node.id, node.children)">
@@ -11,7 +11,7 @@
             <span class="list-view-label">{{ node.label }}</span>
           </div>
           @if (isExpanded(node.id)) {
-            <ng-container *ngTemplateOutlet="nodeList; context: { nodes: node.children, depth: depth + 1 }"></ng-container>
+            <ng-container *ngTemplateOutlet="nodeList; context: { nodes: node.children, depth: depth + 10 }"></ng-container>
           }
         } @else {
           <div class="list-view-stem" (click)="toggle(node.id, node.children)">
