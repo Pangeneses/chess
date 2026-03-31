@@ -337,7 +337,7 @@ export class MachinePage {
         this.router.navigate(['/pages/pipeline/stage/texture']);
         break;
       case 'TLASPage':
-        this.router.navigate(['/pages/pipeline/stage/TLAS']);
+        this.router.navigate(['/pages/pipeline/stage/tlas']);
         break;
       case 'ShaderPage':
         this.router.navigate(['/pages/pipeline/shader']);
@@ -524,7 +524,7 @@ export class MachinePage {
             { id: 'AssetPage', label: 'Asset' },
             { id: 'BLASPage', label: 'BLAS' },
             { id: 'BufferPage', label: 'Buffer' },
-            { id: 'ControlerPage', label: 'Controler' },
+            { id: 'ControllerPage', label: 'Controller' },
             { id: 'GeometryPage', label: 'Geometry' },
             { id: 'LightPage', label: 'Light' },
             { id: 'LODPage', label: 'LOD' },
@@ -545,14 +545,14 @@ export class MachinePage {
             { id: 'DebugPage', label: 'Debug' },
             { id: 'FrameInitPage', label: 'FrameInit' },
             { id: 'GBufferPage', label: 'GBuffer' },
-            { id: 'GeoProcessPage', label: 'GeoProcess' },
+            { id: 'GeoPrepassPage', label: 'GeoPrepass' },
             { id: 'LightingPage', label: 'Lighting' },
             { id: 'PostProcessingPage', label: 'PostProcessing' },
             { id: 'RayTracingPage', label: 'RayTracing' },
             { id: 'ScenePage', label: 'Scene' },
             { id: 'ShadowPage', label: 'Shadow' },
-            { id: 'Skin', label: 'Skin' },
-            { id: 'Styling', label: 'Styling' },
+            { id: 'SkinPage', label: 'Skin' },
+            { id: 'StylingPage', label: 'Styling' },
             { id: 'VolumetricPage', label: 'Volumetric' },
             { id: 'XRPage', label: 'XR' },
           ],

@@ -2,7 +2,7 @@
   --offset: 0.2rem;
 }
 
-.frame.init-page-container {
+.frame-init-page-container {
   position: relative;
   inset: 0;
   height: 100%;
@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.frame.init-page-col1 {
+.frame-init-page-col1 {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.frame.init-page-col2 {
+.frame-init-page-col2 {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -35,7 +35,7 @@
   gap: var(--offset);
 }
 
-.frame.init-page-row {
+.frame-init-page-row {
   flex: 0 0 calc(1.5rem + 2 * var(--offset));
   min-height: 0;
   width: 100%;
@@ -45,7 +45,7 @@
   gap: var(--offset);
 }
 
-.frame.init-page-button {
+.frame-init-page-button {
   flex: 1 1 calc(1.5rem + 2 * var(--offset));
   width: 100%;
   display: flex;
@@ -56,23 +56,23 @@
   border: 1px solid rgb(65, 64, 64);
 }
 
-.frame.init-page-button-txt {
+.frame-init-page-button-txt {
   flex: 1;
   height: 1.5rem;
   border: 1px solid rgb(65, 64, 64);
 }
 
-.frame.init-page-divider {
+.frame-init-page-divider {
   flex: 0 0 1rem;
   width: 100%;
 }
 
-.frame.init-page-comments {
+.frame-init-page-comments {
   flex: 0 0 25rem;
   width: 100%;
 }
 
-.frame.init-page-bottom-spacer {
+.frame-init-page-bottom-spacer {
   flex: 0 0 0.15rem;
 }
 

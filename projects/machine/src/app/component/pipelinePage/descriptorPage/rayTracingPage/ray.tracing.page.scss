@@ -2,7 +2,7 @@
   --offset: 0.2rem;
 }
 
-.ray.tracing-page-container {
+.ray-tracing-page-container {
   position: relative;
   inset: 0;
   height: 100%;
@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.ray.tracing-page-col1 {
+.ray-tracing-page-col1 {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.ray.tracing-page-col2 {
+.ray-tracing-page-col2 {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -35,7 +35,7 @@
   gap: var(--offset);
 }
 
-.ray.tracing-page-row {
+.ray-tracing-page-row {
   flex: 0 0 calc(1.5rem + 2 * var(--offset));
   min-height: 0;
   width: 100%;
@@ -45,7 +45,7 @@
   gap: var(--offset);
 }
 
-.ray.tracing-page-button {
+.ray-tracing-page-button {
   flex: 1 1 calc(1.5rem + 2 * var(--offset));
   width: 100%;
   display: flex;
@@ -56,23 +56,23 @@
   border: 1px solid rgb(65, 64, 64);
 }
 
-.ray.tracing-page-button-txt {
+.ray-tracing-page-button-txt {
   flex: 1;
   height: 1.5rem;
   border: 1px solid rgb(65, 64, 64);
 }
 
-.ray.tracing-page-divider {
+.ray-tracing-page-divider {
   flex: 0 0 1rem;
   width: 100%;
 }
 
-.ray.tracing-page-comments {
+.ray-tracing-page-comments {
   flex: 0 0 25rem;
   width: 100%;
 }
 
-.ray.tracing-page-bottom-spacer {
+.ray-tracing-page-bottom-spacer {
   flex: 0 0 0.15rem;
 }
 
