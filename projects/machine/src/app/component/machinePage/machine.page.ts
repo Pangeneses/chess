@@ -51,7 +51,7 @@ export class MachinePage {
       if (pending) {
         this.machine.clearPendingUrl();
         console.log('in');
-        this.router.navigate(['/enterprise']);
+        this.router.navigate(['/pages/enterprise']);
       } else {
         this.router.navigate(['/pages/enterprise']);
       }
