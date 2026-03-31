@@ -12,6 +12,10 @@ export class FourMatrixComponent {
 
   @Output() matrixChange = new EventEmitter<string[]>();
 
+  isValid = true;
+
+  constructor() {}
+
   onInput(event: any, index: number) {
     let value = event.target.value;
 
@@ -32,6 +36,6 @@ export class FourMatrixComponent {
     this.matrix[index] = value;
     event.target.value = value;
 
-    this.matrixChange.emit(this.matrix);
+    this.matrixChange.emit(this.matrix);   // FIX
   }
 }
