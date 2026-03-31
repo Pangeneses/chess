@@ -32,7 +32,7 @@ export class FourMatrixComponent {
       value = f32[0].toString();
     }
 
-    this.var[index] = value;
+    this.matrix[index] = value;
 
     event.target.value = value;
   }
