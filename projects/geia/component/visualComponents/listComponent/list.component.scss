@@ -9,6 +9,7 @@
   display: flex;
   flex-direction: row;
   padding: 0.15rem;
+  border: 1px solid rgb(65, 64, 64);
 }
 
 *,
@@ -36,10 +37,9 @@
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  padding-left: 0.15rem;
+  padding-left: 0.1rem;
   outline: none;
-  border: 1px solid #cdcdd2;
-  background-color: whitesmoke;
+  background-color: #cdcdd2;
 }
 
 .ux-dropdown {
