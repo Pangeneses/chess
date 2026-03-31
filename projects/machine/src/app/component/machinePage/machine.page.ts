@@ -200,8 +200,8 @@ export class MachinePage {
       case 'PromptPage':
         this.router.navigate(['/pages/runtime/prompt']);
         break;
-      case 'DebugPage':
-        this.router.navigate(['/pages/runtime/debug']);
+      case 'HealthPage':
+        this.router.navigate(['/pages/runtime/health']);
         break;
       case 'StatsPage':
         this.router.navigate(['/pages/runtime/stats']);
@@ -461,7 +461,7 @@ export class MachinePage {
         { id: 'SoftDrivePage', label: 'Drive' },
         { id: 'SoftPartitionPage', label: 'Image' },
         { id: 'PromptPage', label: 'Prompt' },
-        { id: 'DebugPage', label: 'Debug' },
+        { id: 'HealthPage', label: 'Health' },
         { id: 'StatsPage', label: 'Metric' },
       ],
     },
