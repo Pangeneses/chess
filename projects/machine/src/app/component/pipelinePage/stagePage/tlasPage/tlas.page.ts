@@ -5,6 +5,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { BooleanComponent } from '@geia/component/visualComponents/booleanComponent/boolean.component';
+import { NumericComponent } from '@geia/component/visualComponents/numericComponent/numeric.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
@@ -16,6 +17,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     UuidComponent,
     IDComponent,
     BooleanComponent,
+    NumericComponent,
     DividerComponent,
     TextComponent,
   ],
