@@ -8,7 +8,7 @@ import { Component, Input } from '@angular/core';
 export class FourMatrixComponent {
   @Input() label: string = '';
 
-  @Input() var: string[] = Array(16).fill('0');
+  @Input() matrix: string[] = Array(16).fill('0');
 
   isValid = true;
 
