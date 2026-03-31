@@ -1,67 +1,67 @@
 <form class="composition-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="frame-init-page-col2">
-    <div class="frame-init-page-col1">
-      <app-component-uuid class="frame-init-page-row" label="Composition UUID" />
+  <div class="composition-page-col2">
+    <div class="composition-page-col1">
+      <app-component-uuid class="composition-page-row" label="Composition UUID" />
     </div>
-    <div class="frame-init-page-col1">
-      <app-component-id class="frame-init-page-row" label="ID" />
+    <div class="composition-page-col1">
+      <app-component-id class="composition-page-row" label="ID" />
     </div>
   </div>
-  <div class="frame-init-page-button">
-    <button class="frame-init-page-button-txt">MANUAL PAGES</button>
+  <div class="composition-page-button">
+    <button class="composition-page-button-txt">MANUAL PAGES</button>
   </div>
   <!-- CEF Staging Texture -->
-  <app-component-label class="frame-init-page-row" label="CEF Staging Texture" />
-  <div class="frame-init-page-col2">
-    <div class="frame-init-page-col1">
-      <app-component-boolean class="frame-init-page-row" label="Active" />
-      <app-component-numeric class="frame-init-page-row" label="Width" />
+  <app-component-label class="composition-page-row" label="CEF Staging Texture" />
+  <div class="composition-page-col2">
+    <div class="composition-page-col1">
+      <app-component-boolean class="composition-page-row" label="Active" />
+      <app-component-numeric class="composition-page-row" label="Width" />
     </div>
-    <div class="frame-init-page-col1">
-      <app-component-block class="frame-init-page-row" label="Format" />
-      <app-component-numeric class="frame-init-page-row" label="Height" />
+    <div class="composition-page-col1">
+      <app-component-block class="composition-page-row" label="Format" />
+      <app-component-numeric class="composition-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="frame-init-page-row" label="Image ID" />
-  <app-component-id class="frame-init-page-row" label="Sampler ID" />
+  <app-component-id class="composition-page-row" label="Image ID" />
+  <app-component-id class="composition-page-row" label="Sampler ID" />
   <!-- SDF Font Atlas -->
-  <app-component-block class="frame-init-page-row" label="SDF Font Atlas" />
-  <div class="frame-init-page-col2">
-    <div class="frame-init-page-col1">
-      <app-component-boolean class="frame-init-page-row" label="Active" />
-      <app-component-numeric class="frame-init-page-row" label="Width" />
+  <app-component-block class="composition-page-row" label="SDF Font Atlas" />
+  <div class="composition-page-col2">
+    <div class="composition-page-col1">
+      <app-component-boolean class="composition-page-row" label="Active" />
+      <app-component-numeric class="composition-page-row" label="Width" />
     </div>
-    <div class="frame-init-page-col1">
-      <app-component-block class="frame-init-page-row" label="Format" />
-      <app-component-numeric class="frame-init-page-row" label="Height" />
+    <div class="composition-page-col1">
+      <app-component-block class="composition-page-row" label="Format" />
+      <app-component-numeric class="composition-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="frame-init-page-row" label="Image ID" />
-  <app-component-id class="frame-init-page-row" label="Sampler ID" />
+  <app-component-id class="composition-page-row" label="Image ID" />
+  <app-component-id class="composition-page-row" label="Sampler ID" />
   <!-- Vector Shape Buffer -->
-  <app-component-label class="frame-init-page-row" label="Vector Shape Buffer" />
-  <app-component-boolean class="frame-init-page-row" label="Active" />
-  <app-component-numeric class="frame-init-page-row" label="Element Count" />
-  <app-component-numeric class="frame-init-page-row" label="Element Size" />
-  <app-component-id class="frame-init-page-row" label="Buffer ID" />
+  <app-component-label class="composition-page-row" label="Vector Shape Buffer" />
+  <app-component-boolean class="composition-page-row" label="Active" />
+  <app-component-numeric class="composition-page-row" label="Element Count" />
+  <app-component-numeric class="composition-page-row" label="Element Size" />
+  <app-component-id class="composition-page-row" label="Buffer ID" />
   <!-- UI Transform Buffer -->
-  <app-component-label class="frame-init-page-row" label="UI Transform Buffer" />
-  <app-component-boolean class="frame-init-page-row" label="Active" />
-  <app-component-numeric class="frame-init-page-row" label="Number" />
-  <app-component-id class="frame-init-page-row" label="Buffer ID" />
+  <app-component-label class="composition-page-row" label="UI Transform Buffer" />
+  <app-component-boolean class="composition-page-row" label="Active" />
+  <app-component-numeric class="composition-page-row" label="Number" />
+  <app-component-id class="composition-page-row" label="Buffer ID" />
   <!-- Final HDR/LDR Color Buffer -->
-  <app-component-label class="frame-init-page-row" label="Final HDR/LDR Color Buffer" />
-  <div class="frame-init-page-col2">
-    <div class="frame-init-page-col1">
-      <app-component-boolean class="frame-init-page-row" label="Active" />
-      <app-component-numeric class="frame-init-page-row" label="Width" />
+  <app-component-label class="composition-page-row" label="Final HDR/LDR Color Buffer" />
+  <div class="composition-page-col2">
+    <div class="composition-page-col1">
+      <app-component-boolean class="composition-page-row" label="Active" />
+      <app-component-numeric class="composition-page-row" label="Width" />
     </div>
-    <div class="frame-init-page-col1">
-      <app-component-block class="frame-init-page-row" label="Format" />
-      <app-component-numeric class="frame-init-page-row" label="Height" />
+    <div class="composition-page-col1">
+      <app-component-block class="composition-page-row" label="Format" />
+      <app-component-numeric class="composition-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="frame-init-page-row" label="Texture Model ID" />
+  <app-component-id class="composition-page-row" label="Texture Model ID" />
   <app-component-divider class="composition-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="composition-page-comments" placeholder="comments . . ." />
   <div class="composition-page-bottom-spacer"></div>
