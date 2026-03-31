@@ -29,6 +29,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 export class TLASPage {
   form = new FormGroup({});
 
+  transformMatrix: string[] = Array(16).fill('0');
+
   constructor() {}
 
   onUpdate() {}
