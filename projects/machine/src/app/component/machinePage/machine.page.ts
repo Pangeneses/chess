@@ -316,11 +316,17 @@ export class MachinePage {
       case 'BufferPage':
         this.router.navigate(['/pages/pipeline/stage/buffer']);
         break;
+      case 'ClusterBufferPage':
+        this.router.navigate(['/pages/pipeline/stage/clusterbuffer']);
+        break;
       case 'ControllerPage':
         this.router.navigate(['/pages/pipeline/stage/controller']);
         break;
       case 'GeometryPage':
         this.router.navigate(['/pages/pipeline/stage/geometry']);
+        break;
+      case 'IndirectCMDPage':
+        this.router.navigate(['/pages/pipeline/stage/indirectcmd']);
         break;
       case 'LightPage':
         this.router.navigate(['/pages/pipeline/stage/light']);
@@ -336,6 +342,9 @@ export class MachinePage {
         break;
       case 'TexturePage':
         this.router.navigate(['/pages/pipeline/stage/texture']);
+        break;
+      case 'TileBufferPage':
+        this.router.navigate(['/pages/pipeline/stage/tilebuffer']);
         break;
       case 'TLASPage':
         this.router.navigate(['/pages/pipeline/stage/tlas']);
@@ -525,13 +534,16 @@ export class MachinePage {
             { id: 'AssetPage', label: 'Asset' },
             { id: 'BLASPage', label: 'BLAS' },
             { id: 'BufferPage', label: 'Buffer' },
+            { id: 'ClusterBufferPage', label: 'Cluster Buffer' },
             { id: 'ControllerPage', label: 'Controller' },
             { id: 'GeometryPage', label: 'Geometry' },
+            { id: 'IndirectCMDPage', label: 'Indirect CMD' },
             { id: 'LightPage', label: 'Light' },
             { id: 'LODPage', label: 'LOD' },
             { id: 'MeshPage', label: 'Mesh' },
             { id: 'SamplerPage', label: 'Sampler' },
             { id: 'TexturePage', label: 'Texture' },
+            { id: 'TileBufferPage', label: 'Tile Buffer' },
             { id: 'TLASPage', label: 'TLAS' },
           ]
         },

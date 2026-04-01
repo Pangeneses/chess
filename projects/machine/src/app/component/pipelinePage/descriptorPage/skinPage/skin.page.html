@@ -1,132 +1,124 @@
 <form class="skin-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="frame-init-page-col2">
-    <div class="frame-init-page-col1">
-      <app-component-uuid class="frame-init-page-row" label="Frame Init UUID" />
-      <app-component-id class="frame-init-page-row" label="ID" />
-      <div class="frame-init-page-button">
-        <button class="frame-init-page-button-txt">MANUAL PAGES</button>
-      </div>
+  <app-component-uuid class="skin-page-row" label="Skin UUID" />
+  <app-component-id class="skin-page-row" label="ID" />
+  <div class="skin-page-button">
+    <button class="skin-page-button-txt">MANUAL PAGES</button>
+  </div>
+  <!-- Albedo -->
+  <app-component-label class="skin-page-row" label="ALBEDO" />
+  <div class="skin-page-col2">
+    <div class="skin-page-col1">
+      <app-component-boolean class="skin-page-row" label="Active" />
+      <app-component-numeric class="skin-page-row" label="Width" />
     </div>
-    <div class="frame-init-page-col1">
+    <div class="skin-page-col1">
+      <app-component-block class="skin-page-row" label="Format" />
+      <app-component-numeric class="skin-page-row" label="Height" />
     </div>
   </div>
+  <app-component-id class="skin-page-row" label="Texture Model ID" />
+  <app-component-id class="skin-page-row" label="Sampler Model ID" />
+  <!-- Normal map -->
+  <app-component-label class="skin-page-row" label="NORMAL MAP" />
+  <div class="skin-page-col2">
+    <div class="skin-page-col1">
+      <app-component-boolean class="skin-page-row" label="Active" />
+      <app-component-numeric class="skin-page-row" label="Width" />
+    </div>
+    <div class="skin-page-col1">
+      <app-component-block class="skin-page-row" label="Format" />
+      <app-component-numeric class="skin-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="skin-page-row" label="Texture Model ID" />
+  <app-component-id class="skin-page-row" label="Sampler Model ID" />
+  <!-- Roughness / metallic -->
+  <app-component-label class="skin-page-row" label="ROUGHNESS / METALLIC" />
+  <div class="skin-page-col2">
+    <div class="skin-page-col1">
+      <app-component-boolean class="skin-page-row" label="Active" />
+      <app-component-numeric class="skin-page-row" label="Width" />
+    </div>
+    <div class="skin-page-col1">
+      <app-component-block class="skin-page-row" label="Format" />
+      <app-component-numeric class="skin-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="skin-page-row" label="Texture Model ID" />
+  <app-component-id class="skin-page-row" label="Sampler Model ID" />
+  <!-- Emissive -->
+  <app-component-label class="skin-page-row" label="EMISSIVE" />
+  <div class="skin-page-col2">
+    <div class="skin-page-col1">
+      <app-component-boolean class="skin-page-row" label="Active" />
+      <app-component-numeric class="skin-page-row" label="Width" />
+    </div>
+    <div class="skin-page-col1">
+      <app-component-block class="skin-page-row" label="Format" />
+      <app-component-numeric class="skin-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="skin-page-row" label="Texture Model ID" />
+  <app-component-id class="skin-page-row" label="Sampler Model ID" />
+  <!-- AO map -->
+  <app-component-label class="skin-page-row" label="AO MAP" />
+  <div class="skin-page-col2">
+    <div class="skin-page-col1">
+      <app-component-boolean class="skin-page-row" label="Active" />
+      <app-component-numeric class="skin-page-row" label="Width" />
+    </div>
+    <div class="skin-page-col1">
+      <app-component-block class="skin-page-row" label="Format" />
+      <app-component-numeric class="skin-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="skin-page-row" label="Texture Model ID" />
+  <app-component-id class="skin-page-row" label="Sampler Model ID" />
+  <!-- Height / displacement map -->
+  <app-component-label class="skin-page-row" label="HEIGHT / DISPLACEMENT MAP" />
+  <div class="skin-page-col2">
+    <div class="skin-page-col1">
+      <app-component-boolean class="skin-page-row" label="Active" />
+      <app-component-numeric class="skin-page-row" label="Width" />
+    </div>
+    <div class="skin-page-col1">
+      <app-component-block class="skin-page-row" label="Format" />
+      <app-component-numeric class="skin-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="skin-page-row" label="Texture Model ID" />
+  <app-component-id class="skin-page-row" label="Sampler Model ID" />
+  <!-- Detail map -->
+  <app-component-label class="skin-page-row" label="DETAIL MAP" />
+  <div class="skin-page-col2">
+    <div class="skin-page-col1">
+      <app-component-boolean class="skin-page-row" label="Active" />
+      <app-component-numeric class="skin-page-row" label="Width" />
+    </div>
+    <div class="skin-page-col1">
+      <app-component-block class="skin-page-row" label="Format" />
+      <app-component-numeric class="skin-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-id class="skin-page-row" label="Texture Model ID" />
+  <app-component-id class="skin-page-row" label="Sampler Model ID" />
+  <!-- Material parameters -->
+  <app-component-label class="skin-row" label="MATERIAL PARAMETERS" />
+  <app-component-boolean class="skin-row" label="Active" />
+  <app-component-numeric class="skin-row" label="Size" />
+  <app-component-id class="skin-row" label="Buffer Model ID" />
+  <!-- Object transform / model matrix -->
+  <app-component-label class="skin-row" label="OBJECT TRANSFORM / MODEL MATRIX" />
+  <app-component-boolean class="skin-row" label="Active" />
+  <app-component-numeric class="skin-row" label="Size" />
+  <app-component-id class="skin-row" label="Buffer Model ID" />
+  <!-- Bone matrices (skinning) -->
+  <app-component-label class="skin-row" label="BONE MATRICES (SKINNING)" />
+  <app-component-boolean class="skin-row" label="Active" />
+  <app-component-numeric class="skin-row" label="Bone Count" />
+  <app-component-numeric class="skin-row" label="Element Size" />
+  <app-component-id class="skin-row" label="Buffer Model ID" />
   <app-component-divider class="skin-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="skin-page-comments" placeholder="comments . . ." />
   <div class="skin-page-bottom-spacer"></div>
 </form>
-
-<!--
-const mongoose = require("mongoose");
-const { Schema } = mongoose;
-
-const MaterialSchema = new mongoose.Schema({
-  ID: {
-    type: String,
-    required: true,
-    unique: true,
-    length: 9,
-    match: /^[0-9A-F]{9}$/i,
-    index: true,
-  },
-  
-  // Albedo / base color — sampled image + sampler
-  Albedo: {
-    active: { type: Boolean, default: false },
-    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number
-  },
-
-  // Normal map — sampled image + sampler
-  NormalMap: {
-    active: { type: Boolean, default: false },
-    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number
-  },
-
-  // Roughness / metallic — sampled image + sampler
-  RoughnessMetallic: {
-    active: { type: Boolean, default: false },
-    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number
-  },
-
-  // Emissive — sampled image + sampler
-  Emissive: {
-    active: { type: Boolean, default: false },
-    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number
-  },
-
-  // AO map — sampled image + sampler
-  AOMap: {
-    active: { type: Boolean, default: false },
-    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number
-  },
-
-  // Height / displacement map — sampled image + sampler
-  HeightMap: {
-    active: { type: Boolean, default: false },
-    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number
-  },
-
-  // Detail map — sampled image + sampler
-  DetailMap: {
-    active: { type: Boolean, default: false },
-    image:   { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    sampler: { type: Schema.Types.ObjectId, ref: "SamplerModel" },
-    format:  String,
-    width:   Number,
-    height:  Number
-  },
-
-  // Material parameters — uniform buffer
-  MaterialParams: {
-    active: { type: Boolean, default: false },
-    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
-    size:   Number
-  },
-
-  // Object transform / model matrix — uniform buffer or push constant
-  ObjectTransform: {
-    active: { type: Boolean, default: false },
-    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
-    size:   Number
-  },
-
-  // Bone matrices (skinning) — storage buffer
-  BoneMatrices: {
-    active: { type: Boolean, default: false },
-    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
-    boneCount: Number,
-    elementSize: Number
-  },
-
-  CreatedDate: {
-    type: Date,
-    default: Date.now
-  }
-});
-
-module.exports = mongoose.model("MaterialModel", MaterialSchema);
-
--->

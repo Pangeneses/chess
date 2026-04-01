@@ -1,0 +1,80 @@
+<form class="indirect-cmd-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="indirect-cmd-page-col2">
+    <div class="indirect-cmd-page-col1">
+      <app-component-uuid class="indirect-cmd-page-row" label="Indirect CMD UUID" />
+      <app-component-id class="indirect-cmd-page-row" label="ID" />
+      <div class="indirect-cmd-page-button">
+        <button class="indirect-cmd-page-button-txt">MANUAL PAGES</button>
+      </div>
+    </div>
+    <div class="indirect-cmd-page-col1"></div>
+  </div>
+  <app-component-divider class="indirect-cmd-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="indirect-cmd-page-comments" placeholder="comments . . ." />
+  <div class="indirect-cmd-page-bottom-spacer"></div>
+</form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const XRSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // Left eye render target 
+  LeftEyeRenderTarget: {
+    active: { type: Boolean, default: false },
+    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    format: String,
+    width:  Number,
+    height: Number
+  },
+
+  // Right eye render target 
+  RightEyeRenderTarget: {
+    active: { type: Boolean, default: false },
+    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    format: String,
+    width:  Number,
+    height: Number
+  },
+
+  // Foveation map 
+  FoveationMap: {
+    active: { type: Boolean, default: false },
+    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
+    format: String,
+    width:  Number,
+    height: Number
+  },
+
+  // Reprojection matrix — uniform buffer
+  ReprojectionMatrix: {
+    active: { type: Boolean, default: false },
+    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
+    size:   Number
+  },
+
+  // Eye pose / projection per eye — uniform buffer
+  EyePoseProjection: {
+    active: { type: Boolean, default: false },
+    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
+    size:   Number
+  },
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("XRModel", XRSchema);
+
+-->

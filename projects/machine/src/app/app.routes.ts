@@ -56,13 +56,16 @@ import { StagePage } from './component/pipelinePage/stagePage/stage.page';
 import { AssetPage } from './component/pipelinePage/stagePage/assetPage/asset.page';
 import { BLASPage } from './component/pipelinePage/stagePage/blasPage/blas.page';
 import { BufferPage } from './component/pipelinePage/stagePage/bufferPage/buffer.page';
+import { ClusterBufferPage } from './component/pipelinePage/stagePage/clusterBufferPage/cluster.buffer.page';
 import { ControllerPage } from './component/pipelinePage/stagePage/controllerPage/controller.page';
 import { GeometryPage } from './component/pipelinePage/stagePage/geometryPage/geometry.page';
+import { IndirectCMDPage } from './component/pipelinePage/stagePage/indirectCMDPage/indirect.cmd.page';
 import { LightPage } from './component/pipelinePage/stagePage/lightPage/light.page';
 import { LODPage } from './component/pipelinePage/stagePage/lodPage/lod.page';
 import { MeshPage } from './component/pipelinePage/stagePage/meshPage/mesh.page';
 import { SamplerPage } from './component/pipelinePage/stagePage/samplerPage/sampler.page';
 import { TexturePage } from './component/pipelinePage/stagePage/texturePage/texture.page';
+import { TileBufferPage } from './component/pipelinePage/stagePage/tileBufferPage/tlas.page';
 import { TLASPage } from './component/pipelinePage/stagePage/tlasPage/tlas.page';
 import { ShaderPage } from './component/pipelinePage/shaderPage/shader.page';
 import { InputPage } from './component/pipelinePage/inputPage/input.page';
@@ -155,13 +158,16 @@ export const routes: Routes = [
       { path: 'pipeline/stage/asset', component: AssetPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/blas', component: BLASPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/buffer', component: BufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/clusterbuffer', component: ClusterBufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/controller', component: ControllerPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/geometry', component: GeometryPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/indirectcmd', component: IndirectCMDPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/light', component: LightPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/lod', component: LODPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/mesh', component: MeshPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/sampler', component: SamplerPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/texture', component: TexturePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/stage/tilebuffer', component: TileBufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/tlas', component: TLASPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/shader', component: ShaderPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/input', component: InputPage, canActivate: [AuthGuard, ParentReadyGuard] },

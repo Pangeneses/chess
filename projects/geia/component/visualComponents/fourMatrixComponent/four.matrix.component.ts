@@ -6,8 +6,6 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
   styleUrls: ['./four.matrix.component.scss'],
 })
 export class FourMatrixComponent {
-  @Input() label: string = '';
-
   @Input() matrix: string[] = Array(16).fill('0');
 
   @Output() matrixChange = new EventEmitter<string[]>();
