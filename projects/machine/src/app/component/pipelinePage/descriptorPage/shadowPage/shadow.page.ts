@@ -5,6 +5,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { LabelComponent } from '@geia/component/visualComponents/labelComponent/label.component';
+import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
 import { NumericComponent } from '@geia/component/visualComponents/numericComponent/numeric.component';
 import { BooleanComponent } from '@geia/component/visualComponents/booleanComponent/boolean.component';
 import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
@@ -19,6 +20,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     UuidComponent,
     IDComponent,
     LabelComponent,
+    IndexerComponent,
     BooleanComponent,
     NumericComponent,
     BlockComponent,
@@ -31,6 +33,10 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 })
 export class ShadowPage {
   form = new FormGroup({});
+
+  cascade: number[] = [0];
+
+  transformMatrix: string[][] = [];
 
   constructor() {}
 
