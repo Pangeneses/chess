@@ -1,39 +1,77 @@
 <form class="light-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
   <div class="indirect-cmd-page-cols">
-    <app-component-uuid class="indirect-cmd-page-row" label="Light UUID" />
-    <app-component-id class="indirect-cmd-page-row" label="Light ID" />
+    <div class="indirect-cmd-page-col">
+      <app-component-uuid class="indirect-cmd-page-row" label="Light UUID" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-id class="indirect-cmd-page-row" label="Light ID" />
+    </div>
   </div>
   <div class="indirect-cmd-page-cols">
-    <app-component-boolean class="indirect-cmd-page-row" label="Visible" />
-    <app-component-boolean class="indirect-cmd-page-row" label="Enabled" />
-    <app-component-list class="indirect-cmd-page-row" label="Type" />
+    <div class="indirect-cmd-page-col">
+      <app-component-boolean class="indirect-cmd-page-row" label="Visible" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-boolean class="indirect-cmd-page-row" label="Enabled" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-list class="indirect-cmd-page-row" label="Type" />
+    </div>
   </div>
   <app-component-id class="indirect-cmd-page-row" label="LOD Debug Model" />
   <div class="indirect-cmd-page-cols">
-    <app-component-numeric class="indirect-cmd-page-row" label="Color R" />
-    <app-component-numeric class="indirect-cmd-page-row" label="Color G" />
-    <app-component-numeric class="indirect-cmd-page-row" label="Color B" />
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Color R" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Color G" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Color B" />
+    </div>
   </div>
   <app-component-numeric class="indirect-cmd-page-row" label="Intensity" />
   <div class="indirect-cmd-page-cols">
-    <app-component-numeric class="indirect-cmd-page-row" label="Position X" />
-    <app-component-numeric class="indirect-cmd-page-row" label="Position Y" />
-    <app-component-numeric class="indirect-cmd-page-row" label="Position Z" />
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Position X" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Position Y" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Position Z" />
+    </div>
   </div>
   <div class="indirect-cmd-page-cols">
-    <app-component-numeric class="indirect-cmd-page-row" label="Direction X" />
-    <app-component-numeric class="indirect-cmd-page-row" label="Direction Y" />
-    <app-component-numeric class="indirect-cmd-page-row" label="Direction Z" />
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Direction X" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Direction Y" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Direction Z" />
+    </div>
   </div>
   <app-component-numeric class="indirect-cmd-page-row" label="Range" />
   <div class="indirect-cmd-page-cols">
-    <app-component-numeric class="indirect-cmd-page-row" label="Inner Angle" />
-    <app-component-numeric class="indirect-cmd-page-row" label="Outer Angle" />
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Inner Angle" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Outer Angle" />
+    </div>
   </div>
   <div class="indirect-cmd-page-cols">
-    <app-component-numeric class="indirect-cmd-page-row" label="Width" />
-    <app-component-numeric class="indirect-cmd-page-row" label="Height" />
-    <app-component-list class="indirect-cmd-page-row" label="Shape" />
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Width" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Height" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-list class="indirect-cmd-page-row" label="Shape" />
+    </div>
   </div>
   <div class="indirect-cmd-page-cols">
     <div class="indirect-light-col">
@@ -50,16 +88,28 @@
     </div>
   </div>
   <div class="indirect-cmd-page-cols">
-    <app-component-id class="indirect-cmd-page-row" label="IES Profile" />
-    <app-component-boolean class="indirect-cmd-page-row" label="Enabled" />
+    <div class="indirect-cmd-page-col">
+      <app-component-id class="indirect-cmd-page-row" label="IES Profile" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-boolean class="indirect-cmd-page-row" label="Enabled" />
+    </div>
   </div>
   <div class="indirect-cmd-page-cols">
-    <app-component-id class="indirect-cmd-page-row" label="Cookie" />
-    <app-component-boolean class="indirect-cmd-page-row" label="Enabled" />
+    <div class="indirect-cmd-page-col">
+      <app-component-id class="indirect-cmd-page-row" label="Cookie" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-boolean class="indirect-cmd-page-row" label="Enabled" />
+    </div>
   </div>
   <div class="indirect-cmd-page-cols">
-    <app-component-id class="indirect-cmd-page-row" label="Volumetrics" />
-    <app-component-numeric class="indirect-cmd-page-row" label="Intensity" />
+    <div class="indirect-cmd-page-col">
+      <app-component-id class="indirect-cmd-page-row" label="Volumetrics" />
+    </div>
+    <div class="indirect-cmd-page-col">
+      <app-component-numeric class="indirect-cmd-page-row" label="Intensity" />
+    </div>
   </div>
   <app-component-divider class="light-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="light-page-comments" placeholder="comments . . ." />
