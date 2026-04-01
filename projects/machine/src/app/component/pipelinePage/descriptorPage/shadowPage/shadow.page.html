@@ -1,52 +1,52 @@
 <form class="shadow-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <app-component-uuid class="frame-init-page-row" label="Shadow UUID" />
-  <app-component-id class="frame-init-page-row" label="ID" />
-  <div class="frame-init-page-button">
-    <button class="frame-init-page-button-txt">MANUAL PAGES</button>
+  <app-component-uuid class="shadow-page-row" label="Shadow UUID" />
+  <app-component-id class="shadow-page-row" label="ID" />
+  <div class="shadow-page-button">
+    <button class="shadow-page-button-txt">MANUAL PAGES</button>
   </div>
   <app-component-indexer classe="shadow-page-row" label="Cascade" />
   @if (cascade && cascade.length !== 0) {
     @for (tm of transformMatrix; let i = $index; track i) {
-      <app-component-block class="frame-init-page-row" label="Cascade:" txt="{{ i }}" />
+      <app-component-block class="shadow-page-row" label="Cascade:" txt="{{ i }}" />
       <app-component-four-matrix [matrix]="transformMatrix[i]" (matrixChange)="transformMatrix[i] = $event" />
     }
   }
   <!-- Shadow Cascades -->
-  <app-component-block class="post-processing-page-row" label="SHADOW CASCADES" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
-      <app-component-boolean class="post-processing-page-row" label="Active" />
-      <app-component-numeric class="post-processing-page-row" label="Width" />
+  <app-component-block class="shadow-page-row" label="SHADOW CASCADES" />
+  <div class="shadow-page-col2">
+    <div class="shadow-page-col1">
+      <app-component-boolean class="shadow-page-row" label="Active" />
+      <app-component-numeric class="shadow-page-row" label="Width" />
     </div>
-    <div class="post-processing-page-col1">
-      <app-component-block class="post-processing-page-row" label="Format" />
-      <app-component-numeric class="post-processing-page-row" label="Height" />
+    <div class="shadow-page-col1">
+      <app-component-block class="shadow-page-row" label="Format" />
+      <app-component-numeric class="shadow-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="post-processing-page-row" label="Texture Model ID" />
-  <app-component-id class="post-processing-page-row" label="Sampler Model ID" />
+  <app-component-id class="shadow-page-row" label="Texture Model ID" />
+  <app-component-id class="shadow-page-row" label="Sampler Model ID" />
   <!-- Shadow Params -->
-  <app-component-block class="post-processing-page-row" label="SHADOW PARAMS" />
-  <app-component-block class="post-processing-page-row" label="Bias" />
-  <app-component-block class="post-processing-page-row" label="Normal Bias" />
-  <app-component-block class="post-processing-page-row" label="PCF Radius" />
-  <app-component-block class="post-processing-page-row" label="Cascade Blend" />
+  <app-component-block class="shadow-page-row" label="SHADOW PARAMS" />
+  <app-component-block class="shadow-page-row" label="Bias" />
+  <app-component-block class="shadow-page-row" label="Normal Bias" />
+  <app-component-block class="shadow-page-row" label="PCF Radius" />
+  <app-component-block class="shadow-page-row" label="Cascade Blend" />
   <!-- Shadow Cascades -->
-  <app-component-block class="post-processing-page-row" label="SHADOW CASCADES" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
-      <app-component-boolean class="post-processing-page-row" label="Active" />
-      <app-component-numeric class="post-processing-page-row" label="Width" />
+  <app-component-block class="shadow-page-row" label="SHADOW CASCADES" />
+  <div class="shadow-page-col2">
+    <div class="shadow-page-col1">
+      <app-component-boolean class="shadow-page-row" label="Active" />
+      <app-component-numeric class="shadow-page-row" label="Width" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="shadow-page-col1">
       <!-- Cube Map -->
-      <app-component-block class="post-processing-page-row" label="Format" />
-      <app-component-numeric class="post-processing-page-row" label="Height" />
+      <app-component-block class="shadow-page-row" label="Format" />
+      <app-component-numeric class="shadow-page-row" label="Height" />
     </div>
   </div>
-  <app-component-id class="post-processing-page-row" label="Texture Model ID" />
-  <app-component-id class="post-processing-page-row" label="Sampler Model ID" />
-  <app-component-id class="post-processing-page-row" label="Light Model ID" />
+  <app-component-id class="shadow-page-row" label="Texture Model ID" />
+  <app-component-id class="shadow-page-row" label="Sampler Model ID" />
+  <app-component-id class="shadow-page-row" label="Light Model ID" />
   <app-component-divider class="shadow-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="shadow-page-comments" placeholder="comments . . ." />
   <div class="shadow-page-bottom-spacer"></div>
