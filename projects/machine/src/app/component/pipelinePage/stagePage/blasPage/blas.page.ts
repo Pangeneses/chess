@@ -31,6 +31,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 export class BLASPage {
   form = new FormGroup({});
 
+  matrix: string[][] = []
+
   constructor() {}
 
   onUpdate() {}
