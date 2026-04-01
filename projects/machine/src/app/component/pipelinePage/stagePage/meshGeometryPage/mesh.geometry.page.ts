@@ -13,7 +13,7 @@ import { DividerComponent } from '@geia/component/visualComponents/dividerCompon
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
 @Component({
-  selector: 'app-page-geometry',
+  selector: 'app-page-mesh-geometry',
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -27,8 +27,8 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     DividerComponent,
     TextComponent,
   ],
-  templateUrl: './geometry.page.html',
-  styleUrls: ['./geometry.page.scss'],
+  templateUrl: './mesh.geometry.page.html',
+  styleUrls: ['./mesh.geometry.page.scss'],
 })
 export class GeometryPage {
   form = new FormGroup({});
