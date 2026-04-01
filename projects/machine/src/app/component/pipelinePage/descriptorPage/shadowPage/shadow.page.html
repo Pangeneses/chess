@@ -4,7 +4,7 @@
   <div class="frame-init-page-button">
     <button class="frame-init-page-button-txt">MANUAL PAGES</button>
   </div>
-  <app-container-indexer classe="shadow-page-row" label="Cascade" />
+  <app-component-indexer classe="shadow-page-row" label="Cascade" />
   @if (cascade && cascade.length !== 0) {
     @for (tm of transformMatrix; let i = $index; track i) {
       <app-component-block class="frame-init-page-row" label="Cascade:" txt="{{ i }}" />
