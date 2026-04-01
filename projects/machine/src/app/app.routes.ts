@@ -65,7 +65,7 @@ import { LODPage } from './component/pipelinePage/stagePage/lodPage/lod.page';
 import { MeshPage } from './component/pipelinePage/stagePage/meshPage/mesh.page';
 import { SamplerPage } from './component/pipelinePage/stagePage/samplerPage/sampler.page';
 import { TexturePage } from './component/pipelinePage/stagePage/texturePage/texture.page';
-import { TileBufferPage } from './component/pipelinePage/stagePage/tileBufferPage/tlas.page';
+import { TileBufferPage } from './component/pipelinePage/stagePage/tileBufferPage/tile.buffer.page';
 import { TLASPage } from './component/pipelinePage/stagePage/tlasPage/tlas.page';
 import { ShaderPage } from './component/pipelinePage/shaderPage/shader.page';
 import { InputPage } from './component/pipelinePage/inputPage/input.page';
