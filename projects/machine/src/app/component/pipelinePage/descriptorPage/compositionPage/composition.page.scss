@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.composition-page-col1 {
+.composition-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.composition-page-col2 {
+.composition-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -75,4 +75,3 @@
 .composition-page-bottom-spacer {
   flex: 0 0 0.15rem;
 }
-

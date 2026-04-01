@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.health-page-col1 {
+.health-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.health-page-col2 {
+.health-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;

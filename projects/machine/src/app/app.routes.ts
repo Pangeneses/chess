@@ -57,8 +57,7 @@ import { AssetPage } from './component/pipelinePage/stagePage/assetPage/asset.pa
 import { BLASPage } from './component/pipelinePage/stagePage/blasPage/blas.page';
 import { BufferPage } from './component/pipelinePage/stagePage/bufferPage/buffer.page';
 import { ClusterBufferPage } from './component/pipelinePage/stagePage/clusterBufferPage/cluster.buffer.page';
-import { ControllerPage } from './component/pipelinePage/stagePage/controllerPage/controller.page';
-import { GeometryPage } from './component/pipelinePage/stagePage/geometryPage/geometry.page';
+import { GeometryPage } from './component/pipelinePage/stagePage/meshGeometryPage/mesh.geometry.page';
 import { IndirectCMDPage } from './component/pipelinePage/stagePage/indirectCMDPage/indirect.cmd.page';
 import { LightPage } from './component/pipelinePage/stagePage/lightPage/light.page';
 import { LODPage } from './component/pipelinePage/stagePage/lodPage/lod.page';
@@ -159,7 +158,6 @@ export const routes: Routes = [
       { path: 'pipeline/stage/blas', component: BLASPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/buffer', component: BufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/clusterbuffer', component: ClusterBufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'pipeline/stage/controller', component: ControllerPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/geometry', component: GeometryPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/indirectcmd', component: IndirectCMDPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/light', component: LightPage, canActivate: [AuthGuard, ParentReadyGuard] },

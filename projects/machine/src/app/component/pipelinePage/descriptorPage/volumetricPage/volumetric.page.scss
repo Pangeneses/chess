@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.volumetric-page-col1 {
+.volumetric-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.volumetric-page-col2 {
+.volumetric-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -75,4 +75,3 @@
 .volumetric-page-bottom-spacer {
   flex: 0 0 0.15rem;
 }
-

@@ -1,6 +1,6 @@
 <form class="value-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="value-page-col2">
-    <div class="value-page-col1">
+  <div class="value-page-cols">
+    <div class="value-page-col">
       <app-component-uuid class="value-page-row" label="Library UUID" />
       <app-component-id class="value-page-row" label="ID" />
       <app-component-mmm class="value-page-row" label="MMM" />
@@ -10,7 +10,7 @@
         <button class="value-page-button-txt">VIEW PERMISSIONS</button>
       </div>
     </div>
-    <div class="value-page-col1">
+    <div class="value-page-col">
       <app-component-block class="value-page-row" label="Dictionary ID" />
       <app-component-block class="value-page-row" label="Dictionary" />
       <app-component-chrono class="value-page-row" label="Compiled" />
@@ -23,13 +23,13 @@
     <button class="value-page-button-txt">MANUAL PAGES</button>
   </div>
   <app-component-divider class="value-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="value-page-col2">
-    <div class="value-page-col1">
+  <div class="value-page-cols">
+    <div class="value-page-col">
       <app-component-block class="value-page-row" label="Value UUID" />
       <app-component-block class="value-page-row" label="Value" />
       <app-component-block class="value-page-row" label="Value List" />
     </div>
-    <div class="value-page-col1">
+    <div class="value-page-col">
       <app-component-block class="value-page-row" label="Collection UUID" />
       <app-component-block class="value-page-row" label="Collection Name" />
       <app-component-block class="value-page-row" label="Native Value" />

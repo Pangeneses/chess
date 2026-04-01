@@ -1,6 +1,6 @@
 <form class="memory-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="memory-page-col2">
-    <div class="memory-page-col1">
+  <div class="memory-page-cols">
+    <div class="memory-page-col">
       <app-component-id class="memory-page-row" label="Manufacturer ID" />
       <app-component-block class="memory-page-row" label="Manufacturer" />
       <app-component-uuid class="memory-page-row" label="Model UUID" />
@@ -12,7 +12,7 @@
   <div class="memory-page-button">
     <button class="memory-page-button-txt">MANUAL PAGES</button>
   </div>
-  <div class="memory-page-col1">
+  <div class="memory-page-col">
     <app-component-chrono class="memory-page-row" label="Built" />
     <app-component-chrono class="memory-page-row" label="Installed" />
     <app-component-chrono class="memory-page-row" label="Updated" />

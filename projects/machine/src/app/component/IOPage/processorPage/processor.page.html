@@ -1,6 +1,6 @@
 <form class="processor-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="processor-page-col2">
-    <div class="processor-page-col1">
+  <div class="processor-page-cols">
+    <div class="processor-page-col">
       <app-component-id class="processor-page-row" label="Manufacturer ID" />
       <app-component-block class="processor-page-row" label="Manufacturer" />
       <app-component-uuid class="processor-page-row" label="Model UUID" />
@@ -12,7 +12,7 @@
   <div class="processor-page-button">
     <button class="processor-page-button-txt">MANUAL PAGES</button>
   </div>
-  <div class="processor-page-col1">
+  <div class="processor-page-col">
     <app-component-chrono class="processor-page-row" label="Built" />
     <app-component-chrono class="processor-page-row" label="Installed" />
     <app-component-chrono class="processor-page-row" label="Updated" />

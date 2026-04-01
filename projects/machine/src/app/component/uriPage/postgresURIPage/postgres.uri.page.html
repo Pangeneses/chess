@@ -1,6 +1,6 @@
 <form class="postgres-uri-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="postgres-uri-page-col2">
-    <div class="postgres-uri-page-col1">
+  <div class="postgres-uri-page-cols">
+    <div class="postgres-uri-page-col">
       <app-component-uuid class="postgres-uri-page-row" label="Postgres postgres UUID" />
       <app-component-id class="postgres-uri-page-row" label="Acount ID" />
       <app-component-numeric class="postgres-uri-page-row" label="Account Level" />
@@ -8,7 +8,7 @@
         <button class="postgres-uri-page-button-txt">VIEW PERMISSIONS</button>
       </div>
     </div>
-    <div class="postgres-uri-page-col1">
+    <div class="postgres-uri-page-col">
       <app-component-block class="postgres-uri-page-row" label="Host" />
       <app-component-ipv class="postgres-uri-page-row" label="IPv4" />
       <app-component-ipv class="postgres-uri-page-row" label="Postgres postgres IPv6" />
@@ -16,14 +16,14 @@
     </div>
   </div>
   <app-component-divider class="postgres-uri-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="postgres-uri-page-col2">
-    <div class="postgres-uri-page-col1">
+  <div class="postgres-uri-page-cols">
+    <div class="postgres-uri-page-col">
       <app-component-block class="postgres-uri-page-row" label="Database" />
       <app-component-block class="postgres-uri-page-row" label="User" />
       <app-component-password class="postgres-uri-page-row" label="Password" />
       <app-component-block class="postgres-uri-page-row" label="Pass File" />
     </div>
-    <div class="postgres-uri-page-col1">
+    <div class="postgres-uri-page-col">
       <app-component-block class="postgres-uri-page-row" label="Channel" />
       <app-component-block class="postgres-uri-page-row" label="Encoding" />
       <app-component-block class="postgres-uri-page-row" label="Options" />

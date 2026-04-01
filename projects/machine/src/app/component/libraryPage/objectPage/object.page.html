@@ -1,6 +1,6 @@
 <form class="object-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="object-page-col2">
-    <div class="object-page-col1">
+  <div class="object-page-cols">
+    <div class="object-page-col">
       <app-component-uuid class="object-page-row" label="Library UUID" />
       <app-component-id class="object-page-row" label="ID" />
       <app-component-mmm class="object-page-row" label="MMM" />
@@ -10,7 +10,7 @@
         <button class="object-page-button-txt">VIEW PERMISSIONS</button>
       </div>
     </div>
-    <div class="object-page-col1">
+    <div class="object-page-col">
       <app-component-block class="object-page-row" label="Dictionary ID" />
       <app-component-block class="object-page-row" label="Dictionary" />
       <app-component-chrono class="object-page-row" label="Compiled" />
@@ -23,25 +23,25 @@
     <button class="object-page-button-txt">MANUAL PAGES</button>
   </div>
   <app-component-divider class="object-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="object-page-col2">
-    <div class="object-page-col1">
+  <div class="object-page-cols">
+    <div class="object-page-col">
       <app-component-block class="object-page-row" label="Object UUID" />
       <app-component-block class="object-page-row" label="Object" />
       <app-component-block class="object-page-row" label="Object List" />
     </div>
-    <div class="object-page-col1">
+    <div class="object-page-col">
       <app-component-block class="object-page-row" label="Collection UUID" />
       <app-component-block class="object-page-row" label="Collection Name" />
       <app-component-block class="object-page-row" label="Native Object" />
     </div>
   </div>
-  <div class="object-page-col2">
-    <div class="object-page-col1">
+  <div class="object-page-cols">
+    <div class="object-page-col">
       <app-component-block class="object-page-row" label="Lane UUID" />
       <app-component-block class="object-page-row" label="Lane" />
       <app-component-block class="object-page-row" label="Lane ID" />
     </div>
-    <div class="object-page-col1">
+    <div class="object-page-col">
       <app-component-block class="object-page-row" label="Lane Collection UUID" />
       <app-component-block class="object-page-row" label="Lane Collection Name" />
       <div class="object-page-button">

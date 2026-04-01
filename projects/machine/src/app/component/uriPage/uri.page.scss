@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.uri-page-col1 {
+.uri-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.uri-page-col2 {
+.uri-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;

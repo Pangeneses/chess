@@ -1,11 +1,11 @@
 <form class="account-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="account-page-col2">
-    <div class="account-page-col1">
+  <div class="account-page-cols">
+    <div class="account-page-col">
       <app-component-uuid class="account-page-row" label="Account UUID" />
       <app-component-block class="account-page-row" label="Acount ID" />
       <app-component-indexer class="account-page-row" label="Account Lvl" />
     </div>
-    <div class="account-page-col1">
+    <div class="account-page-col">
       <app-component-chrono class="account-page-row" label="Account Created" />
       <app-component-chrono class="account-page-row" label="Account Updated" />
       <div class="account-page-button">
@@ -14,25 +14,25 @@
     </div>
   </div>
   <app-component-divider class="account-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="account-page-col1">
-    <div class="account-page-col2">
-      <div class="account-page-col1">
+  <div class="account-page-col">
+    <div class="account-page-cols">
+      <div class="account-page-col">
         <app-component-block class="account-page-row" label="First Name" />
       </div>
-      <div class="account-page-col1">
+      <div class="account-page-col">
         <app-component-block class="account-page-row" label="Last Name" />
       </div>
     </div>
     <app-component-address class="account-row" label="Address One" />
     <app-component-block class="account-row" label="Address Two" />
-    <div class="account-page-col2">
-      <div class="account-page-col1">
+    <div class="account-page-cols">
+      <div class="account-page-col">
         <app-component-block class="account-page-row" label="City" />
         <app-component-postal-code class="account-page-row" label="Postal Code" />
       </div>
     </div>
-    <div class="account-page-section-col2">
-      <div class="account-page-col1">
+    <div class="account-page-section-cols">
+      <div class="account-page-col">
         <app-component-block class="account-page-row" label="Region" />
         <app-component-block class="account-page-row" label="Country" />
       </div>

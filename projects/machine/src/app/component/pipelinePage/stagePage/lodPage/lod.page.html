@@ -1,5 +1,71 @@
 <form class="lod-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+
+
+  
   <app-component-divider class="lod-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="lod-page-comments" placeholder="comments . . ." />
   <div class="lod-page-bottom-spacer"></div>
 </form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const LODSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // Reference to the parent mesh this LOD group belongs to
+  mesh: { type: Schema.Types.ObjectId, ref: "MeshModel", required: true },
+
+  // Array of LOD levels
+  levels: [
+    {
+      index: Number, // 0 = highest detail
+
+      // Mesh or meshlet reference for this LOD
+      geometry: { type: Schema.Types.ObjectId, ref: "MeshGeometryModel" },
+
+      // Optional material override
+      materialOverride: {
+        type: Schema.Types.ObjectId,
+        ref: "MaterialModel",
+        default: null
+      },
+
+      // Screen-space threshold (percentage of screen height)
+      screenThreshold: Number, // e.g. 0.5 = 50% of screen height
+
+      // Optional hysteresis to prevent flicker
+      hysteresis: { type: Number, default: 0.0 },
+
+      // Optional BLAS reference for RT
+      blas: {
+        type: Schema.Types.ObjectId,
+        ref: "BLASModel",
+        default: null
+      }
+    }
+  ],
+
+  // Optional bounding sphere for LOD selection
+  bounds: {
+    center: { x: Number, y: Number, z: Number },
+    radius: Number
+  },
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("LODModel", LODSchema);
+
+-->

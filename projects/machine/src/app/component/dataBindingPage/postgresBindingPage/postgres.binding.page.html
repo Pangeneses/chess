@@ -1,18 +1,18 @@
 <form class="postgres-binding-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="postgres-binding-page-col1">
+  <div class="postgres-binding-page-col">
     <app-component-uuid class="postgres-binding-page-row" label="Postgres Binding UUID" />
     <app-component-id class="postgres-binding-page-row" label="Binding ID" />
   </div>
   <app-component-divider class="postgres-binding-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="postgres-binding-page-col2">
-    <div class="postgres-binding-page-col1">
+  <div class="postgres-binding-page-cols">
+    <div class="postgres-binding-page-col">
       <app-component-uuid class="postgres-binding-page-row" label="Application UUID" />
       <app-component-block class="postgres-binding-page-row" label="Keep Alives" />
       <app-component-numeric class="postgres-binding-page-row" label="Alives Idle" />
       <app-component-block class="postgres-binding-page-row" label="Alives Internal" />
       <app-component-numeric class="postgres-binding-page-row" label="Alives Count" />
     </div>
-    <div class="postgres-binding-page-col1">
+    <div class="postgres-binding-page-col">
       <app-component-block class="postgres-binding-page-row" label="Application Name" />
       <app-component-numeric class="postgres-binding-page-row" label="TCP User Timeout" />
       <app-component-block class="postgres-binding-page-row" label="Replication" />
@@ -21,8 +21,8 @@
     </div>
   </div>
   <app-component-divider class="postgres-binding-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="postgres-binding-page-col2">
-    <div class="postgres-binding-page-col1">
+  <div class="postgres-binding-page-cols">
+    <div class="postgres-binding-page-col">
       <app-component-block class="postgres-binding-page-row" label="SSL Mode" />
       <app-component-block class="postgres-binding-page-row" label="SSL Certificate" />
       <app-component-block class="postgres-binding-page-row" label="SSL Key" />
@@ -32,7 +32,7 @@
       <app-component-block class="postgres-binding-page-row" label="Target Session Attributes" />
       <app-component-block class="postgres-binding-page-row" label="Kerberos Server Name" />
     </div>
-    <div class="postgres-binding-page-col1">
+    <div class="postgres-binding-page-col">
       <app-component-block class="postgres-binding-page-row" label="SSL Compression" />
       <app-component-block class="postgres-binding-page-row" label="SSL Root Certificate" />
       <app-component-block class="postgres-binding-page-row" label="SSL SNI" />

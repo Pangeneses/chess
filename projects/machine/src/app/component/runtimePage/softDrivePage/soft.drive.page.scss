@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.soft-drive-page-col1 {
+.soft-drive-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.soft-drive-page-col2 {
+.soft-drive-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;

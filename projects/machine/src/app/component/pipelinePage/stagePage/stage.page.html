@@ -1,10 +1,10 @@
 <form class="stage-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="stage-page-col2">
-    <div class="stage-page-col1">
+  <div class="stage-page-cols">
+    <div class="stage-page-col">
       <app-component-uuid class="stage-page-row" label="Stage UUID" />
       <app-component-id class="stage-page-row" label="ID" />
     </div>
-    <div class="stage-page-col1">
+    <div class="stage-page-col">
       <app-component-list class="stage-page-row" label="Type" [list]="stageType" />
       <div class="stage-page-button">
         <button class="stage-page-button-txt">MANUAL PAGES</button>
@@ -17,11 +17,11 @@
   <app-component-id class="stage-page-row" label="Output ID" />
   <app-component-id class="stage-page-row" label="Descriptor ID" />
   <app-component-id class="stage-page-row" label="Render Target ID" />
-  <div class="stage-page-col2">
-    <div class="stage-page-col1">
+  <div class="stage-page-cols">
+    <div class="stage-page-col">
       <app-component-indexer class="stage-page-row" label="Bind" />
     </div>
-    <div class="stage-page-col1">
+    <div class="stage-page-col">
       <app-component-list class="stage-page-row" label="Render Target Type" [list]="rtType" />
     </div>
   </div>
@@ -29,3 +29,6 @@
   <app-component-text class="stage-page-comments" placeholder="comments . . ." />
   <div class="stage-page-bottom-spacer"></div>
 </form>
+
+<!--
+-->

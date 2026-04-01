@@ -5,3 +5,81 @@
   <app-component-text class="shader-page-comments" placeholder="comments . . ." />
   <div class="shader-page-bottom-spacer"></div>
 </form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const ShaderStageSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // Shader stage type
+  stage: {
+    type: String,
+    enum: [
+      "vertex",
+      "fragment",
+      "compute",
+      "mesh",
+      "task",
+      "raygen",
+      "miss",
+      "closesthit",
+      "anyhit",
+      "intersection",
+      "callable"
+    ],
+    required: true
+  },
+
+  // Entry point name
+  entry: {
+    type: String,
+    required: true,
+    match: /^[a-zA-Z0-9_]+$/
+  },
+
+  // Optional source file reference
+  source: {
+    path: String,
+    language: {
+      type: String,
+      enum: ["hlsl", "glsl", "wgsl"],
+      default: "glsl"
+    },
+    defines: [String]
+  },
+
+  // Optional compiled SPIR-V
+  spirv: {
+    data: Buffer,
+    size: Number
+  },
+
+  // Specialization constants
+  specialization: [
+    {
+      id: Number,
+      value: Schema.Types.Mixed
+    }
+  ],
+
+  // Optional debug metadata
+  debugName: String,
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("ShaderStageModel", ShaderStageSchema);
+
+-->

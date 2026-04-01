@@ -1,13 +1,13 @@
 <form class="ux-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="ux-page-col2">
-    <div class="ux-page-col1">
+  <div class="ux-page-cols">
+    <div class="ux-page-col">
       <app-component-uuid class="ux-page-row" label="Library UUID" />
       <app-component-id class="ux-page-row" label="ID" />
       <app-component-mmm class="ux-page-row" label="MMM" />
       <app-component-block class="ux-page-row" label="Namespace" />
       <app-component-block class="ux-page-row" label="Module" />
     </div>
-    <div class="ux-page-col1">
+    <div class="ux-page-col">
       <app-component-chrono class="ux-page-row" label="Compiled" />
       <app-component-chrono class="ux-page-row" label="Installed" />
       <app-component-chrono class="ux-page-row" label="Updated" />
@@ -21,14 +21,14 @@
     <button class="ux-page-button-txt">MANUAL PAGES</button>
   </div>
   <app-component-divider class="ux-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="ux-page-col1">
+  <div class="ux-page-col">
     <app-component-uuid class="ux-page-row" label="Contact UUID" />
     <app-component-id class="ux-page-row" label="Contact ID" />
-    <div class="ux-page-col2">
-      <div class="ux-page-col1">
+    <div class="ux-page-cols">
+      <div class="ux-page-col">
         <app-component-block class="ux-page-row" label="First Name" />
       </div>
-      <div class="ux-page-col1">
+      <div class="ux-page-col">
         <app-component-block class="ux-page-row" label="Last Name" />
       </div>
     </div>

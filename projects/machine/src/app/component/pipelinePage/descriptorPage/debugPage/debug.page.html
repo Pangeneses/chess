@@ -1,9 +1,9 @@
 <form class="debug-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="debug-page-col2">
-    <div class="debug-page-col1">
+  <div class="debug-page-cols">
+    <div class="debug-page-col">
       <app-component-uuid class="debug-page-row" label="Debug Overlay UUID" />
     </div>
-    <div class="debug-page-col1">
+    <div class="debug-page-col">
       <app-component-id class="debug-page-row" label="ID" />
     </div>
   </div>
@@ -12,12 +12,12 @@
   </div>
   <!-- Debug overlay buffer -->
   <app-component-block class="debug-page-row" label="DEBUG OVERLAY BUFFER" />
-  <div class="debug-page-col2">
-    <div class="debug-page-col1">
+  <div class="debug-page-cols">
+    <div class="debug-page-col">
       <app-component-boolean class="debug-page-row" label="Active" />
       <app-component-numeric class="debug-page-row" label="Width" />
     </div>
-    <div class="debug-page-col1">
+    <div class="debug-page-col">
       <app-component-block class="debug-page-row" label="Format" />
       <app-component-numeric class="debug-page-row" label="Height" />
     </div>
@@ -30,12 +30,12 @@
   <app-component-id class="debug-page-row" label="Buffer Model ID" />
   <!-- Selection highlight buffer -->
   <app-component-label class="debug-page-row" label="SELECTION HIGHLIGHT BUFFER" />
-  <div class="debug-page-col2">
-    <div class="debug-page-col1">
+  <div class="debug-page-cols">
+    <div class="debug-page-col">
       <app-component-boolean class="debug-page-row" label="Active" />
       <app-component-numeric class="debug-page-row" label="Width" />
     </div>
-    <div class="debug-page-col1">
+    <div class="debug-page-col">
       <app-component-block class="debug-page-row" label="Format" />
       <app-component-numeric class="debug-page-row" label="Height" />
     </div>

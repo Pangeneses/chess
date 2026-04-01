@@ -1,9 +1,9 @@
 <form class="gbuffer-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="gbuffer-page-col2">
-    <div class="gbuffer-page-col1">
+  <div class="gbuffer-page-cols">
+    <div class="gbuffer-page-col">
       <app-component-uuid class="gbuffer-page-row" label="Composition UUID" />
     </div>
-    <div class="gbuffer-page-col1">
+    <div class="gbuffer-page-col">
       <app-component-id class="gbuffer-page-row" label="ID" />
     </div>
   </div>
@@ -12,12 +12,12 @@
   </div>
   <!-- CGBuffer0 — albedo + roughness -->
   <app-component-label class="gbuffer-page-row" label="GBUFFER; ALBEDO + ROUGHNESS" />
-  <div class="gbuffer-page-col2">
-    <div class="gbuffer-page-col1">
+  <div class="gbuffer-page-cols">
+    <div class="gbuffer-page-col">
       <app-component-boolean class="gbuffer-page-row" label="Active" />
       <app-component-numeric class="gbuffer-page-row" label="Width" />
     </div>
-    <div class="gbuffer-page-col1">
+    <div class="gbuffer-page-col">
       <app-component-block class="gbuffer-page-row" label="Format" />
       <app-component-numeric class="gbuffer-page-row" label="Height" />
     </div>
@@ -26,12 +26,12 @@
   <app-component-id class="gbuffer-page-row" label="Sampler Model ID" />
   <!-- GBuffer1 — normal + metallic -->
   <app-component-label class="gbuffer-page-row" label="GBUFFER; NORMAL + METALLIC" />
-  <div class="gbuffer-page-col2">
-    <div class="gbuffer-page-col1">
+  <div class="gbuffer-page-cols">
+    <div class="gbuffer-page-col">
       <app-component-boolean class="gbuffer-page-row" label="Active" />
       <app-component-numeric class="gbuffer-page-row" label="Width" />
     </div>
-    <div class="gbuffer-page-col1">
+    <div class="gbuffer-page-col">
       <app-component-block class="gbuffer-page-row" label="Format" />
       <app-component-numeric class="gbuffer-page-row" label="Height" />
     </div>
@@ -40,12 +40,12 @@
   <app-component-id class="gbuffer-page-row" label="Sampler Model ID" />
   <!-- GBuffer2 — emissive + AO -->
   <app-component-label class="gbuffer-page-row" label="GBUFFER; EMISSIVE + AO" />
-  <div class="gbuffer-page-col2">
-    <div class="gbuffer-page-col1">
+  <div class="gbuffer-page-cols">
+    <div class="gbuffer-page-col">
       <app-component-boolean class="gbuffer-page-row" label="Active" />
       <app-component-numeric class="gbuffer-page-row" label="Width" />
     </div>
-    <div class="gbuffer-page-col1">
+    <div class="gbuffer-page-col">
       <app-component-block class="gbuffer-page-row" label="Format" />
       <app-component-numeric class="gbuffer-page-row" label="Height" />
     </div>
@@ -54,12 +54,12 @@
   <app-component-id class="gbuffer-page-row" label="Sampler Model ID" />
   <!-- GBuffer3 — motion vectors -->
   <app-component-label class="gbuffer-page-row" label="GBUFFER; MOTION VECTORS" />
-  <div class="gbuffer-page-col2">
-    <div class="gbuffer-page-col1">
+  <div class="gbuffer-page-cols">
+    <div class="gbuffer-page-col">
       <app-component-boolean class="gbuffer-page-row" label="Active" />
       <app-component-numeric class="gbuffer-page-row" label="Width" />
     </div>
-    <div class="gbuffer-page-col1">
+    <div class="gbuffer-page-col">
       <app-component-block class="gbuffer-page-row" label="Format" />
       <app-component-numeric class="gbuffer-page-row" label="Height" />
     </div>
@@ -68,12 +68,12 @@
   <app-component-id class="gbuffer-page-row" label="Sampler Model ID" />
   <!-- GBuffer depth  -->
   <app-component-label class="gbuffer-page-row" label="GBUFFER; SAMPLED IMAGE" />
-  <div class="gbuffer-page-col2">
-    <div class="gbuffer-page-col1">
+  <div class="gbuffer-page-cols">
+    <div class="gbuffer-page-col">
       <app-component-boolean class="gbuffer-page-row" label="Active" />
       <app-component-numeric class="gbuffer-page-row" label="Width" />
     </div>
-    <div class="gbuffer-page-col1">
+    <div class="gbuffer-page-col">
       <app-component-block class="gbuffer-page-row" label="Format" />
       <app-component-numeric class="gbuffer-page-row" label="Height" />
     </div>

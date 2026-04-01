@@ -3,3 +3,89 @@
   <app-component-text class="sampler-page-comments" placeholder="comments . . ." />
   <div class="sampler-page-bottom-spacer"></div>
 </form>
+
+<!--
+
+
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const SamplerSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // Filtering modes
+  filter: {
+    mag: { type: String, enum: ["nearest", "linear"], required: true },
+    min: { type: String, enum: ["nearest", "linear"], required: true },
+    mip: { type: String, enum: ["nearest", "linear"], required: true }
+  },
+
+  // Addressing / wrap modes
+  addressMode: {
+    u: { type: String, enum: ["repeat", "mirrored", "clamp", "border"], required: true },
+    v: { type: String, enum: ["repeat", "mirrored", "clamp", "border"], required: true },
+    w: { type: String, enum: ["repeat", "mirrored", "clamp", "border"], required: true }
+  },
+
+  // Mip LOD clamp
+  mipLod: {
+    min: { type: Number, default: 0.0 },
+    max: { type: Number, default: 16.0 },
+    bias: { type: Number, default: 0.0 }
+  },
+
+  // Anisotropy
+  anisotropy: {
+    enabled: { type: Boolean, default: false },
+    maxAnisotropy: { type: Number, default: 1 }
+  },
+
+  // Comparison mode (for shadow samplers)
+  compare: {
+    enabled: { type: Boolean, default: false },
+    op: {
+      type: String,
+      enum: [
+        "never", "less", "equal", "lessOrEqual",
+        "greater", "notEqual", "greaterOrEqual", "always"
+      ],
+      default: "always"
+    }
+  },
+
+  // Border color (only used when addressMode = border)
+  borderColor: {
+    type: String,
+    enum: [
+      "floatTransparentBlack",
+      "intTransparentBlack",
+      "floatOpaqueBlack",
+      "intOpaqueBlack",
+      "floatOpaqueWhite",
+      "intOpaqueWhite"
+    ],
+    default: "floatOpaqueBlack"
+  },
+
+  // Optional: normalized coordinates
+  normalizedCoords: {
+    type: Boolean,
+    default: true
+  },
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("SamplerModel", SamplerSchema);
+
+-->

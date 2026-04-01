@@ -1,6 +1,6 @@
 <form class="storage-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="storage-page-col2">
-    <div class="storage-page-col1">
+  <div class="storage-page-cols">
+    <div class="storage-page-col">
       <app-component-id class="storage-page-row" label="Manufacturer ID" />
       <app-component-block class="storage-page-row" label="Manufacturer" />
       <app-component-uuid class="storage-page-row" label="Model UUID" />
@@ -12,7 +12,7 @@
   <div class="storage-page-button">
     <button class="storage-page-button-txt">MANUAL PAGES</button>
   </div>
-  <div class="storage-page-col1">
+  <div class="storage-page-col">
     <app-component-chrono class="storage-page-row" label="Built" />
     <app-component-chrono class="storage-page-row" label="Installed" />
     <app-component-chrono class="storage-page-row" label="Updated" />

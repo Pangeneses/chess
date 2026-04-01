@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ControllerPage } from './controller.page';
+import { GeometryPage } from './mesh.geometry.page';
 
-describe('ControllerPage', () => {
-  let Page: ControllerPage;
-  let fixture: ComponentFixture<ControllerPage>;
+describe('GeometryPage', () => {
+  let Page: GeometryPage;
+  let fixture: ComponentFixture<GeometryPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ControllerPage],
+      imports: [GeometryPage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ControllerPage);
+    fixture = TestBed.createComponent(GeometryPage);
     Page = fixture.componentInstance;
     fixture.detectChanges();
   });

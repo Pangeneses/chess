@@ -1,9 +1,9 @@
 <form class="lighting-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="lighting-page-col2">
-    <div class="lighting-page-col1">
+  <div class="lighting-page-cols">
+    <div class="lighting-page-col">
       <app-component-uuid class="lighting-page-row" label="Composition UUID" />
     </div>
-    <div class="lighting-page-col1">
+    <div class="lighting-page-col">
       <app-component-id class="lighting-page-row" label="ID" />
     </div>
   </div>
@@ -12,12 +12,12 @@
   </div>
   <!-- Direct light accumulation — storage image -->
   <app-component-label class="lighting-page-row" label="DIRECT LIGHT ACCUMULATION" />
-  <div class="lighting-page-col2">
-    <div class="lighting-page-col1">
+  <div class="lighting-page-cols">
+    <div class="lighting-page-col">
       <app-component-boolean class="lighting-page-row" label="Active" />
       <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lighting-page-col1">
+    <div class="lighting-page-col">
       <app-component-block class="lighting-page-row" label="Format" />
       <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
@@ -25,12 +25,12 @@
   <app-component-id class="lighting-page-row" label="Texture Model ID" />
   <!-- Indirect light / irradiance -->
   <app-component-block class="lighting-page-row" label="INDIRECT LIGHT / IRRADIANCE" />
-  <div class="lighting-page-col2">
-    <div class="lighting-page-col1">
+  <div class="lighting-page-cols">
+    <div class="lighting-page-col">
       <app-component-boolean class="lighting-page-row" label="Active" />
       <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lighting-page-col1">
+    <div class="lighting-page-col">
       <app-component-block class="lighting-page-row" label="Format" />
       <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
@@ -39,13 +39,13 @@
   <app-component-id class="lighting-page-row" label="Sampler Model ID" />
   <!-- Reflection probe atlas -->
   <app-component-block class="lighting-page-row" label="REFLECTION PROBE ATLAS" />
-  <div class="lighting-page-col2">
-    <div class="lighting-page-col1">
+  <div class="lighting-page-cols">
+    <div class="lighting-page-col">
       <app-component-boolean class="lighting-page-row" label="Active" />
       <app-component-numeric class="lighting-page-row" label="Width" />
       <app-component-numeric class="lighting-page-row" label="Layers" />
     </div>
-    <div class="lighting-page-col1">
+    <div class="lighting-page-col">
       <app-component-block class="lighting-page-row" label="Format" />
       <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
@@ -54,12 +54,12 @@
   <app-component-id class="lighting-page-row" label="Sampler Model ID" />
   <!-- BRDF LUT -->
   <app-component-block class="lighting-page-row" label="BRDF LUT" />
-  <div class="lighting-page-col2">
-    <div class="lighting-page-col1">
+  <div class="lighting-page-cols">
+    <div class="lighting-page-col">
       <app-component-boolean class="lighting-page-row" label="Active" />
       <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lighting-page-col1">
+    <div class="lighting-page-col">
       <app-component-block class="lighting-page-row" label="Format" />
       <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
@@ -80,12 +80,12 @@
   <app-component-id class="composition-page-row" label="Buffer Model ID" />
   <!-- AO buffer -->
   <app-component-block class="lighting-page-row" label="AO BUFFER" />
-  <div class="lighting-page-col2">
-    <div class="lighting-page-col1">
+  <div class="lighting-page-cols">
+    <div class="lighting-page-col">
       <app-component-boolean class="lighting-page-row" label="Active" />
       <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lighting-page-col1">
+    <div class="lighting-page-col">
       <app-component-block class="lighting-page-row" label="Format" />
       <app-component-numeric class="lighting-page-row" label="Height" />
     </div>
@@ -94,12 +94,12 @@
   <app-component-id class="lighting-page-row" label="Sampler Model ID" />
   <!-- GI buffer -->
   <app-component-block class="lighting-page-row" label="GI BUFFER" />
-  <div class="lighting-page-col2">
-    <div class="lighting-page-col1">
+  <div class="lighting-page-cols">
+    <div class="lighting-page-col">
       <app-component-boolean class="lighting-page-row" label="Active" />
       <app-component-numeric class="lighting-page-row" label="Width" />
     </div>
-    <div class="lighting-page-col1">
+    <div class="lighting-page-col">
       <app-component-block class="lighting-page-row" label="Format" />
       <app-component-numeric class="lighting-page-row" label="Height" />
     </div>

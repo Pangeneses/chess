@@ -1,9 +1,9 @@
 <form class="post-processing-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
+  <div class="post-processing-page-cols">
+    <div class="post-processing-page-col">
       <app-component-uuid class="post-processing-page-row" label="Composition UUID" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="post-processing-page-col">
       <app-component-id class="post-processing-page-row" label="ID" />
     </div>
   </div>
@@ -12,12 +12,12 @@
   </div>
   <!-- HDR color buffer (input) -->
   <app-component-label class="post-processing-page-row" label="HDR COLOR BUFFER (INPUT)" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
+  <div class="post-processing-page-cols">
+    <div class="post-processing-page-col">
       <app-component-boolean class="post-processing-page-row" label="Active" />
       <app-component-numeric class="post-processing-page-row" label="Width" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="post-processing-page-col">
       <app-component-block class="post-processing-page-row" label="Format" />
       <app-component-numeric class="post-processing-page-row" label="Height" />
     </div>
@@ -25,12 +25,12 @@
   <app-component-id class="post-processing-page-row" label="Texture Model ID" />
   <!-- TAA history buffer  -->
   <app-component-block class="post-processing-page-row" label="TAA HISTORY BUFFER" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
+  <div class="post-processing-page-cols">
+    <div class="post-processing-page-col">
       <app-component-boolean class="post-processing-page-row" label="Active" />
       <app-component-numeric class="post-processing-page-row" label="Width" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="post-processing-page-col">
       <app-component-block class="post-processing-page-row" label="Format" />
       <app-component-numeric class="post-processing-page-row" label="Height" />
     </div>
@@ -39,13 +39,13 @@
   <app-component-id class="post-processing-page-row" label="Sampler Model ID" />
   <!-- Bloom mip chain -->
   <app-component-block class="post-processing-page-row" label="BLOOM MIP CHAIN" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
+  <div class="post-processing-page-cols">
+    <div class="post-processing-page-col">
       <app-component-boolean class="post-processing-page-row" label="Active" />
       <app-component-numeric class="post-processing-page-row" label="Width" />
       <app-component-numeric class="post-processing-page-row" label="Layers" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="post-processing-page-col">
       <app-component-block class="post-processing-page-row" label="Format" />
       <app-component-numeric class="post-processing-page-row" label="Height" />
     </div>
@@ -54,12 +54,12 @@
   <app-component-id class="post-processing-page-row" label="Sampler Model ID" />
   <!-- Lens dirt texture -->
   <app-component-block class="post-processing-page-row" label="LENS DIRT TEXTURE" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
+  <div class="post-processing-page-cols">
+    <div class="post-processing-page-col">
       <app-component-boolean class="post-processing-page-row" label="Active" />
       <app-component-numeric class="post-processing-page-row" label="Width" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="post-processing-page-col">
       <app-component-block class="post-processing-page-row" label="Format" />
       <app-component-numeric class="post-processing-page-row" label="Height" />
     </div>
@@ -68,13 +68,13 @@
   <app-component-id class="post-processing-page-row" label="Sampler Model ID" />
   <!-- Color grading LUT -->
   <app-component-block class="post-processing-page-row" label="COLOR GRADING LUT" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
+  <div class="post-processing-page-cols">
+    <div class="post-processing-page-col">
       <app-component-boolean class="post-processing-page-row" label="Active" />
       <app-component-numeric class="post-processing-page-row" label="Width" />
       <app-component-numeric class="post-processing-page-row" label="Depth" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="post-processing-page-col">
       <app-component-block class="post-processing-page-row" label="Format" />
       <app-component-numeric class="post-processing-page-row" label="Height" />
     </div>
@@ -83,12 +83,12 @@
   <app-component-id class="post-processing-page-row" label="Sampler Model ID" />
   <!-- Depth of field CoC buffer -->
   <app-component-block class="post-processing-page-row" label="DEPTH OF FIELD COC BUFFER" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
+  <div class="post-processing-page-cols">
+    <div class="post-processing-page-col">
       <app-component-boolean class="post-processing-page-row" label="Active" />
       <app-component-numeric class="post-processing-page-row" label="Width" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="post-processing-page-col">
       <app-component-block class="post-processing-page-row" label="Format" />
       <app-component-numeric class="post-processing-page-row" label="Height" />
     </div>
@@ -97,12 +97,12 @@
   <app-component-id class="post-processing-page-row" label="Sampler Model ID" />
   <!-- Motion blur velocity -->
   <app-component-block class="post-processing-page-row" label="MOTION BLUR VELOCITY" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
+  <div class="post-processing-page-cols">
+    <div class="post-processing-page-col">
       <app-component-boolean class="post-processing-page-row" label="Active" />
       <app-component-numeric class="post-processing-page-row" label="Width" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="post-processing-page-col">
       <app-component-block class="post-processing-page-row" label="Format" />
       <app-component-numeric class="post-processing-page-row" label="Height" />
     </div>
@@ -110,12 +110,12 @@
   <app-component-id class="post-processing-page-row" label="Texture Model ID" />
   <!-- Noise texture -->
   <app-component-block class="post-processing-page-row" label="NOISE TEXTURE" />
-  <div class="post-processing-page-col2">
-    <div class="post-processing-page-col1">
+  <div class="post-processing-page-cols">
+    <div class="post-processing-page-col">
       <app-component-boolean class="post-processing-page-row" label="Active" />
       <app-component-numeric class="post-processing-page-row" label="Width" />
     </div>
-    <div class="post-processing-page-col1">
+    <div class="post-processing-page-col">
       <app-component-block class="post-processing-page-row" label="Format" />
       <app-component-numeric class="post-processing-page-row" label="Height" />
     </div>

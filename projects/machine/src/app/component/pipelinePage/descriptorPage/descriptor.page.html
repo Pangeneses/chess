@@ -1,12 +1,12 @@
 <form class="descriptor-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="descriptor-page-col2">
-    <div class="descriptor-page-col1">
+  <div class="descriptor-page-cols">
+    <div class="descriptor-page-col">
       <app-component-uuid class="descriptor-page-row" label="Descriptor UUID" />
       <app-component-id class="descriptor-page-row" label="ID" />
       <app-component-indexer class="descriptor-page-row" label="Descriptor set index" />
       <app-component-indexer class="descriptor-page-row" label="Binding slot" />
     </div>
-    <div class="descriptor-page-col1">
+    <div class="descriptor-page-col">
       <app-component-block class="descriptor-page-row" label="Resource type" />
       <app-component-list class="descriptor-page-row" label="Shader visibility" />
       <app-component-numeric class="descriptor-page-row" label="Array Count" />

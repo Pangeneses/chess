@@ -1,23 +1,22 @@
 <form class="ray-tracing-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="ray-tracing-page-col2">
-    <div class="ray-tracing-page-col1">
+  <div class="ray-tracing-page-cols">
+    <div class="ray-tracing-page-col">
       <app-component-uuid class="ray-tracing-page-row" label="Ray Tracing UUID" />
       <app-component-id class="ray-tracing-page-row" label="ID" />
       <div class="ray-tracing-page-button">
         <button class="ray-tracing-page-button-txt">MANUAL PAGES</button>
       </div>
     </div>
-    <div class="ray-tracing-page-col1">
-    </div>
+    <div class="ray-tracing-page-col"></div>
   </div>
   <!-- Acceleration structure (TLAS) -->
   <app-component-label class="ray-tracing-page-row" label="ACCELERATION STRUCTURE (TLAS)" />
-  <div class="ray-tracing-page-col2">
-    <div class="ray-tracing-page-col1">
+  <div class="ray-tracing-page-cols">
+    <div class="ray-tracing-page-col">
       <app-component-boolean class="ray-tracing-page-row" label="Active" />
       <app-component-numeric class="ray-tracing-page-row" label="Width" />
     </div>
-    <div class="ray-tracing-page-col1">
+    <div class="ray-tracing-page-col">
       <app-component-block class="ray-tracing-page-row" label="Format" />
       <app-component-numeric class="ray-tracing-page-row" label="Height" />
     </div>
@@ -25,24 +24,24 @@
   <app-component-id class="ray-tracing-page-row" label="TLAS Model ID" />
   <!-- RT output image -->
   <app-component-label class="ray-tracing-page-row" label="RT OUTPUT IMAGE" />
-  <div class="ray-tracing-page-col2">
-    <div class="ray-tracing-page-col1">
+  <div class="ray-tracing-page-cols">
+    <div class="ray-tracing-page-col">
       <app-component-boolean class="ray-tracing-page-row" label="Active" />
       <app-component-numeric class="ray-tracing-page-row" label="Instance Count" />
     </div>
-    <div class="ray-tracing-page-col1">
+    <div class="ray-tracing-page-col">
       <app-component-block class="ray-tracing-page-row" label="Format" />
     </div>
   </div>
   <app-component-id class="ray-tracing-page-row" label="TEXTURE MODEL ID" />
   <!-- RT shadow mask -->
   <app-component-label class="ray-tracing-page-row" label="RT shadow mask" />
-  <div class="ray-tracing-page-col2">
-    <div class="ray-tracing-page-col1">
+  <div class="ray-tracing-page-cols">
+    <div class="ray-tracing-page-col">
       <app-component-boolean class="ray-tracing-page-row" label="Active" />
       <app-component-numeric class="ray-tracing-page-row" label="Width" />
     </div>
-    <div class="ray-tracing-page-col1">
+    <div class="ray-tracing-page-col">
       <app-component-block class="ray-tracing-page-row" label="Format" />
       <app-component-numeric class="ray-tracing-page-row" label="Height" />
     </div>
@@ -50,12 +49,12 @@
   <app-component-id class="ray-tracing-page-row" label="Texture Model ID" />
   <!-- RT reflection buffer -->
   <app-component-label class="ray-tracing-page-row" label="RT REFLECTION BUFFER" />
-  <div class="ray-tracing-page-col2">
-    <div class="ray-tracing-page-col1">
+  <div class="ray-tracing-page-cols">
+    <div class="ray-tracing-page-col">
       <app-component-boolean class="ray-tracing-page-row" label="Active" />
       <app-component-numeric class="ray-tracing-page-row" label="Width" />
     </div>
-    <div class="ray-tracing-page-col1">
+    <div class="ray-tracing-page-col">
       <app-component-block class="ray-tracing-page-row" label="Format" />
       <app-component-numeric class="ray-tracing-page-row" label="Height" />
     </div>
@@ -63,12 +62,12 @@
   <app-component-id class="ray-tracing-page-row" label="Texture Model ID" />
   <!-- RT GI buffer  -->
   <app-component-label class="ray-tracing-page-row" label="RT GI BUFFER" />
-  <div class="ray-tracing-page-col2">
-    <div class="ray-tracing-page-col1">
+  <div class="ray-tracing-page-cols">
+    <div class="ray-tracing-page-col">
       <app-component-boolean class="ray-tracing-page-row" label="Active" />
       <app-component-numeric class="ray-tracing-page-row" label="Width" />
     </div>
-    <div class="ray-tracing-page-col1">
+    <div class="ray-tracing-page-col">
       <app-component-block class="ray-tracing-page-row" label="Format" />
       <app-component-numeric class="ray-tracing-page-row" label="Height" />
     </div>
@@ -76,12 +75,12 @@
   <app-component-id class="ray-tracing-page-row" label="Texture Model ID" />
   <!-- RT AO buffer -->
   <app-component-label class="ray-tracing-page-row" label="RT AO BUFFER" />
-  <div class="ray-tracing-page-col2">
-    <div class="ray-tracing-page-col1">
+  <div class="ray-tracing-page-cols">
+    <div class="ray-tracing-page-col">
       <app-component-boolean class="ray-tracing-page-row" label="Active" />
       <app-component-numeric class="ray-tracing-page-row" label="Width" />
     </div>
-    <div class="ray-tracing-page-col1">
+    <div class="ray-tracing-page-col">
       <app-component-block class="ray-tracing-page-row" label="Format" />
       <app-component-numeric class="ray-tracing-page-row" label="Height" />
     </div>

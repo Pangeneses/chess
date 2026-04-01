@@ -1,13 +1,13 @@
 <form class="tile-buffer-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="tile-buffer-page-col2">
-    <div class="tile-buffer-page-col1">
+  <div class="tile-buffer-page-cols">
+    <div class="tile-buffer-page-col">
       <app-component-uuid class="tile-buffer-page-row" label="Tile Buffer UUID" />
       <app-component-id class="tile-buffer-page-row" label="ID" />
       <div class="tile-buffer-page-button">
         <button class="tile-buffer-page-button-txt">MANUAL PAGES</button>
       </div>
     </div>
-    <div class="tile-buffer-page-col1"></div>
+    <div class="tile-buffer-page-col"></div>
   </div>
   <app-component-divider class="tile-buffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="tile-buffer-page-comments" placeholder="comments . . ." />
@@ -15,66 +15,23 @@
 </form>
 
 <!--
+
+
 const mongoose = require("mongoose");
 const { Schema } = mongoose;
 
-const XRSchema = new mongoose.Schema({
-  ID: {
-    type: String,
-    required: true,
-    unique: true,
-    length: 9,
-    match: /^[0-9A-F]{9}$/i,
-    index: true,
-  },
-  
-  // Left eye render target 
-  LeftEyeRenderTarget: {
-    active: { type: Boolean, default: false },
-    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    format: String,
-    width:  Number,
-    height: Number
-  },
-
-  // Right eye render target 
-  RightEyeRenderTarget: {
-    active: { type: Boolean, default: false },
-    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    format: String,
-    width:  Number,
-    height: Number
-  },
-
-  // Foveation map 
-  FoveationMap: {
-    active: { type: Boolean, default: false },
-    image:  { type: Schema.Types.ObjectId, ref: "TextureModel" },
-    format: String,
-    width:  Number,
-    height: Number
-  },
-
-  // Reprojection matrix — uniform buffer
-  ReprojectionMatrix: {
-    active: { type: Boolean, default: false },
-    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
-    size:   Number
-  },
-
-  // Eye pose / projection per eye — uniform buffer
-  EyePoseProjection: {
-    active: { type: Boolean, default: false },
-    buffer: { type: Schema.Types.ObjectId, ref: "BufferModel" },
-    size:   Number
-  },
-
-  CreatedDate: {
-    type: Date,
-    default: Date.now
-  }
+const TileBufferSchema = new Schema({
+  active: { type: Boolean, default: false },
+  x: Number,
+  y: Number,
+  width: Number,
+  height: Number,
+  lightCount: Number,
+  lightOffset: Number
 });
 
-module.exports = mongoose.model("XRModel", XRSchema);
+module.exports = mongoose.model("TileBufferModel", TileBufferSchema);
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
 
 -->

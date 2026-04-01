@@ -1,13 +1,13 @@
 <form class="project-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="project-page-col2">
-    <div class="project-page-col1">
+  <div class="project-page-cols">
+    <div class="project-page-col">
       <app-component-uuid class="project-page-row" label="Library UUID" />
       <app-component-id class="project-page-row" label="ID" />
       <app-component-mmm class="project-page-row" label="MMM" />
       <app-component-block class="project-page-row" label="Namespace" />
       <app-component-block class="project-page-row" label="Module" />
     </div>
-    <div class="project-page-col1">
+    <div class="project-page-col">
       <app-component-chrono class="project-page-row" label="Compiled" />
       <app-component-chrono class="project-page-row" label="Installed" />
       <app-component-chrono class="project-page-row" label="Updated" />
@@ -21,7 +21,7 @@
     <button class="project-page-button-txt">MANUAL PAGES</button>
   </div>
   <app-component-divider class="project-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="project-page-col1">
+  <div class="project-page-col">
     <app-component-block class="project-page-row" label="Database" />
     <app-component-block class="project-page-row" label="Schema" />
     <app-component-indexer class="project-page-row" label="Access Level" />

@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.lighting-page-col1 {
+.lighting-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.lighting-page-col2 {
+.lighting-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -75,4 +75,3 @@
 .lighting-page-bottom-spacer {
   flex: 0 0 0.15rem;
 }
-

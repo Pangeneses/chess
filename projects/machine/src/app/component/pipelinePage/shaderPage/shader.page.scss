@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.shader-page-col1 {
+.shader-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.shader-page-col2 {
+.shader-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -75,4 +75,3 @@
 .shader-page-bottom-spacer {
   flex: 0 0 0.15rem;
 }
-

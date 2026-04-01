@@ -1,13 +1,13 @@
 <form class="process-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="process-page-col2">
-    <div class="process-page-col1">
+  <div class="process-page-cols">
+    <div class="process-page-col">
       <app-component-uuid class="process-page-row" label="Library UUID" />
       <app-component-id class="process-page-row" label="ID" />
       <app-component-mmm class="process-page-row" label="MMM" />
       <app-component-block class="process-page-row" label="Namespace" />
       <app-component-block class="process-page-row" label="Module" />
     </div>
-    <div class="process-page-col1">
+    <div class="process-page-col">
       <app-component-chrono class="process-page-row" label="Compiled" />
       <app-component-chrono class="process-page-row" label="Installed" />
       <app-component-chrono class="process-page-row" label="Updated" />
@@ -21,14 +21,14 @@
     <button class="process-page-button-txt">MANUAL PAGES</button>
   </div>
   <app-component-divider class="process-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="process-page-col1">
+  <div class="process-page-col">
     <app-component-uuid class="process-page-row" label="Contact UUID" />
     <app-component-id class="process-page-row" label="Contact ID" />
-    <div class="process-page-col2">
-      <div class="process-page-col1">
+    <div class="process-page-cols">
+      <div class="process-page-col">
         <app-component-block class="process-page-row" label="First Name" />
       </div>
-      <div class="process-page-col1">
+      <div class="process-page-col">
         <app-component-block class="process-page-row" label="Last Name" />
       </div>
     </div>

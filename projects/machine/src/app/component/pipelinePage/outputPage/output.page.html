@@ -3,3 +3,90 @@
   <app-component-text class="output-page-comments" placeholder="comments . . ." />
   <div class="output-page-bottom-spacer"></div>
 </form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const OutputStageSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // What kind of output stage this is
+  type: {
+    type: String,
+    enum: ["raster", "none"],
+    required: true,
+    default: "none"
+  },
+
+  // Color attachments
+  colorAttachments: [
+    {
+      index: { type: Number, required: true },
+
+      // Format (engine-level)
+      format: {
+        type: String,
+        required: true
+        // e.g. "RGBA8", "RGBA16F", "R11G11B10F"
+      },
+
+      // Blend state
+      blend: {
+        enabled: { type: Boolean, default: false },
+        srcColor: { type: String, default: "one" },
+        dstColor: { type: String, default: "zero" },
+        colorOp: { type: String, default: "add" },
+        srcAlpha: { type: String, default: "one" },
+        dstAlpha: { type: String, default: "zero" },
+        alphaOp: { type: String, default: "add" }
+      },
+
+      // Write mask
+      writeMask: {
+        r: { type: Boolean, default: true },
+        g: { type: Boolean, default: true },
+        b: { type: Boolean, default: true },
+        a: { type: Boolean, default: true }
+      }
+    }
+  ],
+
+  // Depth/stencil attachment
+  depthAttachment: {
+    format: {
+      type: String,
+      enum: ["D16", "D24S8", "D32F", null],
+      default: null
+    },
+    depthWrite: { type: Boolean, default: true },
+    depthTest: { type: Boolean, default: true },
+    compareOp: {
+      type: String,
+      enum: [
+        "never", "less", "equal", "lessOrEqual",
+        "greater", "notEqual", "greaterOrEqual", "always"
+      ],
+      default: "lessOrEqual"
+    }
+  },
+
+  // Optional debug name
+  debugName: String,
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("OutputStageModel", OutputStageSchema);
+
+-->

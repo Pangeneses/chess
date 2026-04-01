@@ -1,6 +1,6 @@
 <form class="iterator-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="iterator-page-col2">
-    <div class="iterator-page-col1">
+  <div class="iterator-page-cols">
+    <div class="iterator-page-col">
       <app-component-uuid class="iterator-page-row" label="Library UUID" />
       <app-component-id class="iterator-page-row" label="ID" />
       <app-component-mmm class="iterator-page-row" label="MMM" />
@@ -10,7 +10,7 @@
         <button class="iterator-page-button-txt">VIEW PERMISSIONS</button>
       </div>
     </div>
-    <div class="iterator-page-col1">
+    <div class="iterator-page-col">
       <app-component-block class="iterator-page-row" label="Dictionary ID" />
       <app-component-block class="iterator-page-row" label="Dictionary" />
       <app-component-chrono class="iterator-page-row" label="Compiled" />
@@ -23,25 +23,25 @@
     <button class="iterator-page-button-txt">MANUAL PAGES</button>
   </div>
   <app-component-divider class="iterator-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="iterator-page-col2">
-    <div class="iterator-page-col1">
+  <div class="iterator-page-cols">
+    <div class="iterator-page-col">
       <app-component-block class="iterator-page-row" label="Iterator UUID" />
       <app-component-block class="iterator-page-row" label="Iterator" />
       <app-component-block class="iterator-page-row" label="Iterator List" />
     </div>
-    <div class="iterator-page-col1">
+    <div class="iterator-page-col">
       <app-component-block class="iterator-page-row" label="Collection UUID" />
       <app-component-block class="iterator-page-row" label="Collection Name" />
       <app-component-block class="iterator-page-row" label="Native Iterator" />
     </div>
   </div>
-  <div class="iterator-page-col2">
-    <div class="iterator-page-col1">
+  <div class="iterator-page-cols">
+    <div class="iterator-page-col">
       <app-component-block class="iterator-page-row" label="Operation UUID" />
       <app-component-block class="iterator-page-row" label="Operation" />
       <app-component-block class="iterator-page-row" label="Operation ID List" />
     </div>
-    <div class="iterator-page-col1">
+    <div class="iterator-page-col">
       <app-component-block class="iterator-page-row" label="Operation Collection UUID" />
       <app-component-block class="iterator-page-row" label="Operation Collection Name" />
       <div class="iterator-page-button">

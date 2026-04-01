@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.shared-memory-page-col1 {
+.shared-memory-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.shared-memory-page-col2 {
+.shared-memory-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;

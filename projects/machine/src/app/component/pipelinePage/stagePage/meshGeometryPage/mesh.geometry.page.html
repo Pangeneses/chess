@@ -1,0 +1,65 @@
+<form class="mesh-geometry-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <app-component-uuid class="mesh-geometry-page-row" label="Mesh Geometry UUID" />
+  <app-component-id class="mesh-geometry-page-row" label="ID" />
+  <!-- Vertex Buf ref -->
+  <app-component-label class="mesh-geometry-page-row" label="VERTEX BUFFER REF" />
+  <div class="mesh-geometry-page-cols">
+    <div class="mesh-geometry-page-col">
+      <app-component-id class="asset-page-row" label="Vetex Buf ID" />
+      <app-component-numeric class="asset-page-row" label="Count" />
+    </div>
+    <div class="mesh-geometry-page-col">
+      <app-component-block class="asset-page-row" label="Format" />
+      <app-component-numeric class="asset-page-row" label="Stride" />
+    </div>
+  </div>
+  <!-- Index Buf Ref -->
+  <app-component-label class="mesh-geometry-page-row" label="INDEX BUFFER REF" />
+  <div class="mesh-geometry-page-cols">
+    <div class="mesh-geometry-page-col">
+      <app-component-id class="asset-page-row" label="Index Buf ID" />
+      <app-component-numeric class="asset-page-row" label="Count" />
+    </div>
+    <div class="mesh-geometry-page-col">
+      <app-component-block class="asset-page-row" label="Type" />
+      <!--list-->
+      <app-component-list class="asset-page-row" label="Primitive Topology" />
+    </div>
+  </div>
+  <!-- Bounding Box -->
+  <app-component-label class="mesh-geometry-page-row" label="BOUNDING BOX" />
+  <div class="mesh-geometry-page-cols">
+    <app-component-numeric class="mesh-geometry-page-row" label="Center x" />
+    <app-component-numeric class="mesh-geometry-page-row" label="Center y" />
+    <app-component-numeric class="mesh-geometry-page-row" label="Center z" />
+  </div>
+  <div class="mesh-geometry-page-cols">
+    <app-component-numeric class="mesh-geometry-page-row" label="Extents x" />
+    <app-component-numeric class="mesh-geometry-page-row" label="Extents y" />
+    <app-component-numeric class="mesh-geometry-page-row" label="Extents z" />
+  </div>
+  <!-- BLAS REF -->
+  <app-component-label class="mesh-geometry-page-row" label="BLAS REFERENCE" />
+  <app-component-id class="asset-page-row" label="BLAS Model ID" />
+  <div class="mesh-geometry-page-cols">
+    <app-component-numeric class="mesh-geometry-page-row" label="Offset" />
+    <app-component-numeric class="mesh-geometry-page-row" label="Count" />
+  </div>
+  <!-- MESHLET DATA -->
+  <app-component-label class="mesh-geometry-page-row" label="MESHLET DATA" />
+  <div class="mesh-geometry-page-cols">
+    <app-component-numeric class="mesh-geometry-page-row" label="Center x" />
+    <app-component-numeric class="mesh-geometry-page-row" label="Center y" />
+  </div>
+  <div class="mesh-geometry-page-cols">
+    <app-component-numeric class="mesh-geometry-page-row" label="Center z" />
+    <app-component-numeric class="mesh-geometry-page-row" label="Center r" />
+  </div>
+  <!-- Metadata -->
+  <app-component-label class="mesh-geometry-page-row" label="METADATA" />
+  <app-component-block class="mesh-geometry-page-row" label="Name" />
+  <app-component-block class="mesh-geometry-page-row" label="Tags (Comma Sep.)" />
+  <app-component-divider class="mesh-geometry-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="mesh-geometry-page-comments" placeholder="comments . . ." />
+  <div class="mesh-geometry-page-bottom-spacer"></div>
+</form>

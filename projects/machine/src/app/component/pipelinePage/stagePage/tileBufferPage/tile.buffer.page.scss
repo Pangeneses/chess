@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.tile-buffer-page-col1 {
+.tile-buffer-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.tile-buffer-page-col2 {
+.tile-buffer-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -75,4 +75,3 @@
 .tile-buffer-page-bottom-spacer {
   flex: 0 0 0.15rem;
 }
-

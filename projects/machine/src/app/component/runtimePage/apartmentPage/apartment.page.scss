@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.apartment-page-col1 {
+.apartment-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.apartment-page-col2 {
+.apartment-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;

@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.sampler-page-col1 {
+.sampler-page-col {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.sampler-page-col2 {
+.sampler-page-cols {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -75,4 +75,3 @@
 .sampler-page-bottom-spacer {
   flex: 0 0 0.15rem;
 }
-

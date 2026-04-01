@@ -1,6 +1,6 @@
 <form class="soft-partition-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="soft-partition-page-col2">
-    <div class="soft-partition-page-col1">
+  <div class="soft-partition-page-cols">
+    <div class="soft-partition-page-col">
       <app-component-uuid class="soft-partition-page-row" label="Soft Partition UUID" />
       <app-component-block class="soft-partition-page-row" label="Name" />
       <app-component-block class="soft-partition-page-row" label="Format" />
@@ -10,7 +10,7 @@
       <app-component-numeric class="soft-partition-page-row" label="Att Offset" />
       <app-component-numeric class="soft-partition-page-row" label="BMP Offset" />
     </div>
-    <div class="soft-partition-page-col1">
+    <div class="soft-partition-page-col">
       <app-component-chrono class="soft-partition-page-row" label="Created" />
       <app-component-chrono class="soft-partition-page-row" label="Updated" />
       <app-component-chrono class="soft-partition-page-row" label="Opened" />

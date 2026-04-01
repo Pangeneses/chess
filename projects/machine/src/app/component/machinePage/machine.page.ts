@@ -319,9 +319,6 @@ export class MachinePage {
       case 'ClusterBufferPage':
         this.router.navigate(['/pages/pipeline/stage/clusterbuffer']);
         break;
-      case 'ControllerPage':
-        this.router.navigate(['/pages/pipeline/stage/controller']);
-        break;
       case 'GeometryPage':
         this.router.navigate(['/pages/pipeline/stage/geometry']);
         break;
@@ -535,7 +532,6 @@ export class MachinePage {
             { id: 'BLASPage', label: 'BLAS' },
             { id: 'BufferPage', label: 'Buffer' },
             { id: 'ClusterBufferPage', label: 'Cluster Buffer' },
-            { id: 'ControllerPage', label: 'Controller' },
             { id: 'GeometryPage', label: 'Geometry' },
             { id: 'IndirectCMDPage', label: 'Indirect CMD' },
             { id: 'LightPage', label: 'Light' },
@@ -570,7 +566,7 @@ export class MachinePage {
             { id: 'XRPage', label: 'XR' },
           ],
         },
-        { id: 'RenderTargetPage', label: 'Compute Kernel' },
+        { id: 'RenderTargetPage', label: 'Render Target' },
       ],
     },
     {

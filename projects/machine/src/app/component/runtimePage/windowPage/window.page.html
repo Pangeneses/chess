@@ -1,13 +1,13 @@
 <form class="window-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="window-page-col2">
-    <div class="window-page-col1">
+  <div class="window-page-cols">
+    <div class="window-page-col">
       <app-component-uuid class="window-page-row" label="Window UUID" />
       <app-component-id class="window-page-row" label="Theme ID" />
       <app-component-numeric class="window-page-row" label="UI Scale" />
       <app-component-block class="window-page-row" label="Anti-Aliasing" />
       <app-component-block class="window-page-row" label="Fullscreen" />
     </div>
-    <div class="window-page-col1">
+    <div class="window-page-col">
       <app-component-block class="window-page-row" label="Resolution" />
       <app-component-numeric class="window-page-row" label="Refresh Rate" />
       <app-component-block class="window-page-row" label="Font" />

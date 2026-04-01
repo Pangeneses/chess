@@ -3,3 +3,94 @@
   <app-component-text class="input-page-comments" placeholder="comments . . ." />
   <div class="input-page-bottom-spacer"></div>
 </form>
+
+<!--
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const InputStageSchema = new mongoose.Schema({
+  ID: {
+    type: String,
+    required: true,
+    unique: true,
+    length: 9,
+    match: /^[0-9A-F]{9}$/i,
+    index: true,
+  },
+  
+  // What kind of input stage this is
+  type: {
+    type: String,
+    enum: ["vertex", "mesh", "none"],
+    required: true,
+    default: "none"
+  },
+
+  // Vertex input layout (for classic raster pipelines)
+  vertexAttributes: [
+    {
+      location: { type: Number, required: true },
+      format: {
+        type: String,
+        required: true
+        // e.g. "R32G32B32_SFLOAT", "R16G16_UNORM"
+      },
+      offset: { type: Number, required: true },
+      bufferSlot: { type: Number, required: true },
+      instanceRate: { type: Boolean, default: false }
+    }
+  ],
+
+  // Vertex buffer bindings
+  vertexBuffers: [
+    {
+      slot: { type: Number, required: true },
+      stride: { type: Number, required: true },
+      rate: {
+        type: String,
+        enum: ["vertex", "instance"],
+        default: "vertex"
+      }
+    }
+  ],
+
+  // Primitive topology (raster or mesh shader)
+  topology: {
+    type: String,
+    enum: [
+      "triangles",
+      "triangle_strip",
+      "lines",
+      "line_strip",
+      "points",
+      "patches"
+    ],
+    default: "triangles"
+  },
+
+  // Index type (optional)
+  indexType: {
+    type: String,
+    enum: ["uint16", "uint32", null],
+    default: null
+  },
+
+  // Mesh shader input (optional)
+  meshInput: {
+    maxVertices: Number,
+    maxPrimitives: Number,
+    maxIndices: Number
+  },
+
+  // Optional debug name
+  debugName: String,
+
+  CreatedDate: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model("InputStageModel", InputStageSchema);
+
+-->

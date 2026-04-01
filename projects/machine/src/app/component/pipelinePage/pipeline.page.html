@@ -1,6 +1,6 @@
 <form class="pipeline-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="pipeline-page-col2">
-    <div class="pipeline-page-col1">
+  <div class="pipeline-page-cols">
+    <div class="pipeline-page-col">
       <app-component-uuid class="pipeline-page-row" label="Pipeline UUID" />
       <app-component-id class="pipeline-page-row" label="ID" />
       <app-component-mmm class="pipeline-page-row" label="MMM" />
@@ -12,7 +12,7 @@
         <button class="pipeline-page-button-txt">MANUAL PAGES</button>
       </div>
     </div>
-    <div class="pipeline-page-col1">
+    <div class="pipeline-page-col">
       <app-component-chrono class="pipeline-page-row" label="Installed" />
       <app-component-chrono class="pipeline-page-row" label="Updated" />
       <app-component-block class="pipeline-page-row" label="Module" />
@@ -22,14 +22,14 @@
     </div>
   </div>
   <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="pipeline-page-col1">
+  <div class="pipeline-page-col">
     <app-component-uuid class="pipeline-page-row" label="Contact UUID" />
     <app-component-id class="pipeline-page-row" label="Contact ID" />
-    <div class="pipeline-page-col2">
-      <div class="pipeline-page-col1">
+    <div class="pipeline-page-cols">
+      <div class="pipeline-page-col">
         <app-component-block class="pipeline-page-row" label="First Name" />
       </div>
-      <div class="pipeline-page-col1">
+      <div class="pipeline-page-col">
         <app-component-block class="pipeline-page-row" label="Last Name" />
       </div>
     </div>

@@ -1,6 +1,6 @@
 <form class="operator-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="operator-page-col2">
-    <div class="operator-page-col1">
+  <div class="operator-page-cols">
+    <div class="operator-page-col">
       <app-component-uuid class="operator-page-row" label="Library UUID" />
       <app-component-id class="operator-page-row" label="ID" />
       <app-component-mmm class="operator-page-row" label="MMM" />
@@ -10,7 +10,7 @@
         <button class="operator-page-button-txt">VIEW PERMISSIONS</button>
       </div>
     </div>
-    <div class="operator-page-col1">
+    <div class="operator-page-col">
       <app-component-block class="operator-page-row" label="Dictionary ID" />
       <app-component-block class="operator-page-row" label="Dictionary" />
       <app-component-chrono class="operator-page-row" label="Compiled" />
@@ -23,25 +23,25 @@
     <button class="operator-page-button-txt">MANUAL PAGES</button>
   </div>
   <app-component-divider class="operator-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <div class="operator-page-col2">
-    <div class="operator-page-col1">
+  <div class="operator-page-cols">
+    <div class="operator-page-col">
       <app-component-block class="operator-page-row" label="Operation UUID" />
       <app-component-block class="operator-page-row" label="Operation" />
       <app-component-block class="operator-page-row" label="Operation List" />
     </div>
-    <div class="operator-page-col1">
+    <div class="operator-page-col">
       <app-component-block class="operator-page-row" label="Collection UUID" />
       <app-component-block class="operator-page-row" label="Collection Name" />
       <app-component-block class="operator-page-row" label="Native Operation" />
     </div>
   </div>
-  <div class="operator-page-col2">
-    <div class="operator-page-col1">
+  <div class="operator-page-cols">
+    <div class="operator-page-col">
       <app-component-block class="operator-page-row" label="Value UUID" />
       <app-component-block class="operator-page-row" label="Value" />
       <app-component-block class="operator-page-row" label="Value ID" />
     </div>
-    <div class="operator-page-col1">
+    <div class="operator-page-col">
       <app-component-block class="operator-page-row" label="Value Collection UUID" />
       <app-component-block class="operator-page-row" label="Value Collection Name" />
       <div class="operator-page-button">

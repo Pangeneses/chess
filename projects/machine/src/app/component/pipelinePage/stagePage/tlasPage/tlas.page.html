@@ -1,11 +1,11 @@
 <form class="tlas-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <div class="tlas-page-col2">
-    <div class="tlas-page-col1">
+  <div class="tlas-page-cols">
+    <div class="tlas-page-col">
       <app-component-uuid class="tlas-page-row" label="TLAS UUID" />
       <app-component-id class="tlas-page-row" label="ID" />
       <app-component-boolean class="tlas-page-row" label="Prefer fast Build" />
     </div>
-    <div class="tlas-page-col1">
+    <div class="tlas-page-col">
       <app-component-boolean class="tlas-page-row" label="Allow Update" />
       <app-component-boolean class="tlas-page-row" label="Allow Compaction" />
       <app-component-boolean class="tlas-page-row" label="Prefer Fast Trace" />
@@ -14,23 +14,23 @@
   <div class="tlas-page-button">
     <button class="tlas-page-button-txt">MANUAL PAGES</button>
   </div>
-  <div class="tlas-page-col2">
-    <div class="tlas-page-col1">
+  <div class="tlas-page-cols">
+    <div class="tlas-page-col">
       <app-component-id class="tlas-page-row" label="Accelerator Buffer Model ID" />
       <app-component-id class="tlas-page-row" label="Scratch Buffer Model ID" />
     </div>
-    <div class="tlas-page-col1">
+    <div class="tlas-page-col">
       <app-component-numeric class="tlas-page-row" label="Size" />
       <app-component-numeric class="tlas-page-row" label="Size" />
     </div>
   </div>
-  <div class="tlas-page-col2">
-    <div class="tlas-page-col1">
+  <div class="tlas-page-cols">
+    <div class="tlas-page-col">
       <app-component-id class="tlas-page-row" label="Instance ID List [make new + array]" />
       <app-component-boolean class="tlas-page-row" label="Active" />
       <app-component-uuid class="tlas-page-row" label="BLAS UUID" />
     </div>
-    <div class="tlas-page-col1">
+    <div class="tlas-page-col">
       <app-component-numeric class="tlas-page-row" label="Instance Mask" />
       <app-component-numeric class="tlas-page-row" label="Flags" />
       <app-component-numeric class="tlas-page-row" label="Hit Group Offset" />
