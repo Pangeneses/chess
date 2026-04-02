@@ -1,87 +1,91 @@
 <form class="texture-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="texture-page-cols">
+    <div class="texture-page-col">
+      <app-component-uuid class="texture-page-row" label="Texture UUID" />
+      <app-component-block class="texture-page-row" label="Name" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-id class="texture-page-row" label="Texture ID" />
+      <app-component-select class="texture-page-row" label="Type" />
+    </div>
+  </div>
+  <app-component-label class="texture-page-row" label="DIMENSIONS" />
+  <div class="texture-page-cols">
+    <div class="texture-page-col">
+      <app-component-numeric class="texture-page-row" label="Width" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-numeric class="texture-page-row" label="Height" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-numeric class="texture-page-row" label="Depth" />
+    </div>
+  </div>
+  <div class="texture-page-cols">
+    <div class="texture-page-col">
+      <app-component-numeric class="texture-page-row" label="Layers" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-numeric class="texture-page-row" label="Mip Levels" />
+    </div>
+  </div>
+  <app-component-block class="texture-page-row" label="Format" />
+  <app-component-label class="texture-page-row" label="USAGE" />
+  <div class="texture-page-cols">
+    <div class="texture-page-col">
+      <app-component-boolean class="texture-page-row" label="Sampled" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-boolean class="texture-page-row" label="Storage" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-boolean class="texture-page-row" label="Render Target" />
+    </div>
+  </div>
+  <div class="texture-page-cols">
+    <div class="texture-page-col">
+      <app-component-boolean class="texture-page-row" label="Depth Stencil" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-boolean class="texture-page-row" label="Cube Compatible" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-boolean class="texture-page-row" label="Video Decode" />
+    </div>
+  </div>
+  <app-component-id class="texture-page-row" label="Sampler Model ID" />
+  <app-component-label class="texture-page-row" label="ALLOCATION" />
+  <div class="texture-page-cols">
+    <div class="texture-page-col">
+      <app-component-block class="texture-page-row" label="Memory Type" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-block class="texture-page-row" label="Memory Pool" />
+    </div>
+  </div>
+  <div class="texture-page-cols">
+    <div class="texture-page-col">
+      <app-component-numeric class="texture-page-row" label="Offset" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-numeric class="texture-page-row" label="Size" />
+    </div>
+  </div>
+  <app-component-label class="texture-page-row" label="SOURCE" />
+  <app-component-block class="texture-page-row" label="Path" />
+  <div class="texture-page-cols">
+    <div class="texture-page-col">
+      <app-component-boolean class="texture-page-row" label="sRGB" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-boolean class="texture-page-row" label="Generate Mipmaps" />
+    </div>
+    <div class="texture-page-col">
+      <app-component-block class="texture-page-row" label="Compression" />
+    </div>
+  </div>
+  <app-component-block class="texture-page-row" label="Debug Name (Opt.)" />
   <app-component-divider class="texture-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="texture-page-comments" placeholder="comments . . ." />
   <div class="texture-page-bottom-spacer"></div>
 </form>
-
-<!--
-
-
-const TextureSchema = new mongoose.Schema({
-  ID: {
-    type: String,
-    required: true,
-    unique: true,
-    length: 9,
-    match: /^[0-9A-F]{9}$/i,
-    index: true,
-  },
-  
-  // Texture type
-  type: {
-    type: String,
-    enum: ["2D", "3D", "Cube", "Array2D", "ArrayCube", "Video", "Staging"],
-    required: true
-  },
-
-  // Dimensions
-  width: { type: Number, required: true },
-  height: { type: Number, required: true },
-  depth: { type: Number, default: 1 }, // for 3D textures
-  layers: { type: Number, default: 1 }, // for arrays/cubemaps
-  mipLevels: { type: Number, default: 1 },
-
-  // Pixel format (engine-level, not API-specific)
-  format: {
-    type: String,
-    required: true
-    // e.g. "RGBA8", "BGRA8", "R16F", "RGBA16F", "BC7", "D32F", etc.
-  },
-
-  // Usage flags (engine-level)
-  usage: {
-    sampled: { type: Boolean, default: false },
-    storage: { type: Boolean, default: false },
-    renderTarget: { type: Boolean, default: false },
-    depthStencil: { type: Boolean, default: false },
-    cubeCompatible: { type: Boolean, default: false },
-    videoDecode: { type: Boolean, default: false }
-  },
-
-  // Optional sampler baked into the texture (rare but allowed)
-  sampler: {
-    type: Schema.Types.ObjectId,
-    ref: "SamplerModel",
-    default: null
-  },
-
-  // GPU allocation metadata (opaque, engine-defined)
-  allocation: {
-    memoryType: String, // "device-local", "host-visible", etc.
-    memoryPool: String, // optional pool name
-    offset: Number,
-    size: Number
-  },
-
-  // Optional source file (for editor/asset pipeline)
-  source: {
-    path: String,
-    importSettings: {
-      srgb: Boolean,
-      generateMipmaps: Boolean,
-      compression: String // e.g. "BC7", "BC1", "None"
-    }
-  },
-
-  // Optional debug name
-  name: String,
-
-  CreatedDate: {
-    type: Date,
-    default: Date.now
-  }
-});
-
-module.exports = mongoose.model("TextureModel", TextureSchema);
-
--->

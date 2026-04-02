@@ -1,91 +1,72 @@
 <form class="sampler-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="sampler-page-cols">
+    <div class="sampler-page-col">
+      <app-component-uuid class="sampler-page-row" label="Sampler UUID" />
+    </div>
+    <div class="sampler-page-col">
+      <app-component-id class="sampler-page-row" label="Sampler ID" />
+    </div>
+  </div>
+  <app-component-label class="sampler-page-row" label="FILTER" />
+  <div class="sampler-page-cols">
+    <div class="sampler-page-col">
+      <app-component-select class="sampler-page-row" label="Mag Filter" />
+    </div>
+    <div class="sampler-page-col">
+      <app-component-select class="sampler-page-row" label="Min Filter" />
+    </div>
+    <div class="sampler-page-col">
+      <app-component-select class="sampler-page-row" label="Mip Filter" />
+    </div>
+  </div>
+  <app-component-label class="sampler-page-row" label="ADDRESS MODE" />
+  <div class="sampler-page-cols">
+    <div class="sampler-page-col">
+      <app-component-select class="sampler-page-row" label="U" />
+    </div>
+    <div class="sampler-page-col">
+      <app-component-select class="sampler-page-row" label="V"  />
+    </div>
+    <div class="sampler-page-col">
+      <app-component-select class="sampler-page-row" label="W" />
+    </div>
+  </div>
+  <app-component-label class="sampler-page-row" label="MIP LOD" />
+  <div class="sampler-page-cols">
+    <div class="sampler-page-col">
+      <app-component-numeric class="sampler-page-row" label="Min LOD" />
+    </div>
+    <div class="sampler-page-col">
+      <app-component-numeric class="sampler-page-row" label="Max LOD" />
+    </div>
+    <div class="sampler-page-col">
+      <app-component-numeric class="sampler-page-row" label="LOD Bias" />
+    </div>
+  </div>
+  <app-component-label class="sampler-page-row" label="ANISOTROPY" />
+  <div class="sampler-page-cols">
+    <div class="sampler-page-col">
+      <app-component-boolean class="sampler-page-row" label="Enabled" />
+    </div>
+    <div class="sampler-page-col">
+      <app-component-numeric class="sampler-page-row" label="Max Anisotropy" />
+    </div>
+  </div>
+  <app-component-label class="sampler-page-row" label="COMPARISON" />
+  <div class="sampler-page-cols">
+    <div class="sampler-page-col">
+      <app-component-toggle class="sampler-page-row" label="Enabled" />
+    </div>
+    <div class="sampler-page-col">
+      <app-component-select class="sampler-page-row" label="Compare Op" />
+    </div>
+  </div>
+  <app-component-label class="sampler-page-row" label="BORDER COLOR" />
+  <app-component-select class="sampler-page-row" label="Border Color" />
+  <app-component-toggle class="sampler-page-row" label="Normalized Coordinates" />
   <app-component-divider class="sampler-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="sampler-page-comments" placeholder="comments . . ." />
   <div class="sampler-page-bottom-spacer"></div>
+
 </form>
 
-<!--
-
-
-const mongoose = require("mongoose");
-const { Schema } = mongoose;
-
-const SamplerSchema = new mongoose.Schema({
-  ID: {
-    type: String,
-    required: true,
-    unique: true,
-    length: 9,
-    match: /^[0-9A-F]{9}$/i,
-    index: true,
-  },
-  
-  // Filtering modes
-  filter: {
-    mag: { type: String, enum: ["nearest", "linear"], required: true },
-    min: { type: String, enum: ["nearest", "linear"], required: true },
-    mip: { type: String, enum: ["nearest", "linear"], required: true }
-  },
-
-  // Addressing / wrap modes
-  addressMode: {
-    u: { type: String, enum: ["repeat", "mirrored", "clamp", "border"], required: true },
-    v: { type: String, enum: ["repeat", "mirrored", "clamp", "border"], required: true },
-    w: { type: String, enum: ["repeat", "mirrored", "clamp", "border"], required: true }
-  },
-
-  // Mip LOD clamp
-  mipLod: {
-    min: { type: Number, default: 0.0 },
-    max: { type: Number, default: 16.0 },
-    bias: { type: Number, default: 0.0 }
-  },
-
-  // Anisotropy
-  anisotropy: {
-    enabled: { type: Boolean, default: false },
-    maxAnisotropy: { type: Number, default: 1 }
-  },
-
-  // Comparison mode (for shadow samplers)
-  compare: {
-    enabled: { type: Boolean, default: false },
-    op: {
-      type: String,
-      enum: [
-        "never", "less", "equal", "lessOrEqual",
-        "greater", "notEqual", "greaterOrEqual", "always"
-      ],
-      default: "always"
-    }
-  },
-
-  // Border color (only used when addressMode = border)
-  borderColor: {
-    type: String,
-    enum: [
-      "floatTransparentBlack",
-      "intTransparentBlack",
-      "floatOpaqueBlack",
-      "intOpaqueBlack",
-      "floatOpaqueWhite",
-      "intOpaqueWhite"
-    ],
-    default: "floatOpaqueBlack"
-  },
-
-  // Optional: normalized coordinates
-  normalizedCoords: {
-    type: Boolean,
-    default: true
-  },
-
-  CreatedDate: {
-    type: Date,
-    default: Date.now
-  }
-});
-
-module.exports = mongoose.model("SamplerModel", SamplerSchema);
-
--->

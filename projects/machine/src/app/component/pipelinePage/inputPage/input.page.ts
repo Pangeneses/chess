@@ -7,17 +7,22 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-input',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, DividerComponent, TextComponent],
   templateUrl: './input.page.html',
   styleUrls: ['./input.page.scss'],
 })
 export class InputPage {
   form = new FormGroup({});
+
+  inputStageType: string[] = ['vertex', 'mesh', 'none'];
+
+  rateType: string[] = ['vertex', 'instance'];
+
+  topology: string[] = ['triangles', 'triangle_strip', 'lines', 'line_strip', 'points', 'patches'];
+
+  indexType: string[] = ["uint16", "uint32", "null"];
+
+  attributeCount = 0;
 
   constructor() {}
 

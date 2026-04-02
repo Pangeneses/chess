@@ -1,78 +1,55 @@
 <form class="mesh-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="mesh-page-cols">
+    <div class="mesh-page-col">
+      <app-component-uuid class="mesh-page-row" label="Light UUID" />
+      <app-component-block class="mesh-page-row" label="Name" />
+    </div>
+    <div class="mesh-page-col">
+      <app-component-id class="mesh-page-row" label="Light ID" />
+      <app-component-block class="mesh-page-row" label="Tags (Comma Sep.)" />
+    </div>
+  </div>
+  <div class="mesh-page-cols">
+    <div class="mesh-page-col">
+      <app-component-label class="mesh-page-row" label="SUBMESHES" />
+    </div>
+    <div class="mesh-page-col">
+      <app-component-indexer class="mesh-page-row" label="Number of Submeshes" />
+    </div>
+  </div>
+  @for (let i of submeshCount; track i) {
+    <app-component-block class="mesh-page-row" label="Index of Submesh" txt="i" />
+    <app-component-id class="mesh-page-row" label="Mesh Geometry Model ID" />
+    <app-component-id class="mesh-page-row" label="Material Model ID" />
+  }
+  <app-component-id class="mesh-page-row" label="LOD Model ID" />
+  <app-component-id class="mesh-page-row" label="BLAS Model ID" />
+  <!-- Bounding Box -->
+  <app-component-label class="mesh-page-row" label="BOUNDING BOX" />
+  <div class="mesh-page-cols">
+    <div class="mesh-page-col">
+      <app-component-numeric class="mesh-page-row" label="Center x" />
+    </div>
+    <div class="mesh-page-col">
+      <app-component-numeric class="mesh-page-row" label="Center y" />
+    </div>
+    <div class="mesh-page-col">
+      <app-component-numeric class="mesh-page-row" label="Center z" />
+    </div>
+  </div>
+  <div class="mesh-page-cols">
+    <div class="mesh-page-col">
+      <app-component-numeric class="mesh-page-row" label="Extents x" />
+    </div>
+    <div class="mesh-page-col">
+      <app-component-numeric class="mesh-page-row" label="Extents y" />
+    </div>
+    <div class="mesh-page-col">
+      <app-component-numeric class="mesh-page-row" label="Extents z" />
+    </div>
+  </div>
+  <app-component-numeric class="mesh-page-row" label="Radius r" />
   <app-component-divider class="mesh-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="mesh-page-comments" placeholder="comments . . ." />
   <div class="mesh-page-bottom-spacer"></div>
 </form>
-
-<!--
-
-
-const mongoose = require("mongoose");
-const { Schema } = mongoose;
-
-const MeshSchema = new mongoose.Schema({
-  ID: {
-    type: String,
-    required: true,
-    unique: true,
-    length: 9,
-    match: /^[0-9A-F]{9}$/i,
-    index: true,
-  },
-  
-  // Human-readable name
-  name: { type: String, required: true },
-
-  // One mesh can contain multiple submeshes
-  submeshes: [
-    {
-      index: Number,
-
-      // Geometry reference (VB/IB/BLAS)
-      geometry: {
-        type: Schema.Types.ObjectId,
-        ref: "MeshGeometryModel",
-        required: true,
-      },
-
-      // Material reference
-      material: {
-        type: Schema.Types.ObjectId,
-        ref: "MaterialModel",
-        required: true,
-      },
-    },
-  ],
-
-  // Optional LOD group
-  lodGroup: {
-    type: Schema.Types.ObjectId,
-    ref: "LODModel",
-    default: null,
-  },
-
-  // Optional BLAS for ray tracing
-  blas: {
-    type: Schema.Types.ObjectId,
-    ref: "BLASModel",
-    default: null,
-  },
-
-  // Bounding box / sphere for culling
-  bounds: {
-    center: { x: Number, y: Number, z: Number },
-    extents: { x: Number, y: Number, z: Number },
-    radius: Number,
-  },
-
-  // Optional metadata
-  tags: [String],
-
-  CreatedDate: {
-    type: Date,
-    default: Date.now,
-  },
-});
-
-module.exports = mongoose.model("MeshModel", MeshSchema);
--->

@@ -7,17 +7,18 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-shader',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, DividerComponent, TextComponent],
   templateUrl: './shader.page.html',
   styleUrls: ['./shader.page.scss'],
 })
 export class ShaderPage {
   form = new FormGroup({});
+
+  stageType: string[] = ['vertex', 'fragment', 'compute', 'mesh', 'task', 'raygen', 'miss', 'closesthit', 'anyhit', 'intersection', 'callable'];
+
+  sourceType: string[] = ["hlsl", "glsl", "wgsl"]
+
+  specializationCount = 0;
 
   constructor() {}
 

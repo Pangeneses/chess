@@ -1,96 +1,47 @@
 <form class="input-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="input-page-cols">
+    <div class="input-page-col">
+      <app-component-uuid class="shader-page-row" label="Input UUID" />
+      <app-component-id class="input-page-row" label="ID" />
+      <app-component-block class="input-page-row" label="Debug Name" />
+    </div>
+    <div class="input-page-col">
+      <app-component-select class="input-page-row" label="Type" />
+      <app-component-select class="input-page-row" label="Topology" />
+      <app-component-select class="input-page-row" label="Index Type" />
+    </div>
+  </div>
+  <app-component-label class="input-page-row" label="VERTEX ATTRIBUTES" />
+  <app-component-indexer class="input-page-row" label="Number of Attributes" />
+  @for (let i of attributeCount; track i) {
+    <app-component-block class="input-page-row" label="Attribute Index" txt="i" />
+    <app-component-numeric class="input-page-row" label="Location" />
+    <app-component-block class="input-page-row" label="Format" />
+    <app-component-numeric class="input-page-row" label="Offset" />
+    <app-component-numeric class="input-page-row" label="Buffer Slot" />
+    <app-component-boolean class="input-page-row" label="Instance Rate" />
+  }
+  <app-component-label class="input-page-row" label="VERTEX BUFFERS" />
+  <app-component-indexer class="input-page-row" label="Number of Buffers" />
+  @for (let i of bufferCount; track i) {
+    <app-component-block class="input-page-row" label="Buffer Index" txt="i" />
+    <app-component-numeric class="input-page-row" label="Slot" />
+    <app-component-numeric class="input-page-row" label="Stride" />
+    <app-component-select class="input-page-row" label="Rate" />
+  }
+  <app-component-label class="input-page-row" label="MESH INPUT (Optional)" />
+  <div class="input-page-cols">
+    <div class="input-page-col">
+      <app-component-numeric class="input-page-row" label="Max Vertices" />
+    </div>
+    <div class="input-page-col">
+      <app-component-numeric class="input-page-row" label="Max Primitives" />
+    </div>
+    <div class="input-page-col">
+      <app-component-numeric class="input-page-row" label="Max Indices" />
+    </div>
+  </div>
   <app-component-divider class="input-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="input-page-comments" placeholder="comments . . ." />
   <div class="input-page-bottom-spacer"></div>
 </form>
-
-<!--
-const mongoose = require("mongoose");
-const { Schema } = mongoose;
-
-const InputStageSchema = new mongoose.Schema({
-  ID: {
-    type: String,
-    required: true,
-    unique: true,
-    length: 9,
-    match: /^[0-9A-F]{9}$/i,
-    index: true,
-  },
-  
-  // What kind of input stage this is
-  type: {
-    type: String,
-    enum: ["vertex", "mesh", "none"],
-    required: true,
-    default: "none"
-  },
-
-  // Vertex input layout (for classic raster pipelines)
-  vertexAttributes: [
-    {
-      location: { type: Number, required: true },
-      format: {
-        type: String,
-        required: true
-        // e.g. "R32G32B32_SFLOAT", "R16G16_UNORM"
-      },
-      offset: { type: Number, required: true },
-      bufferSlot: { type: Number, required: true },
-      instanceRate: { type: Boolean, default: false }
-    }
-  ],
-
-  // Vertex buffer bindings
-  vertexBuffers: [
-    {
-      slot: { type: Number, required: true },
-      stride: { type: Number, required: true },
-      rate: {
-        type: String,
-        enum: ["vertex", "instance"],
-        default: "vertex"
-      }
-    }
-  ],
-
-  // Primitive topology (raster or mesh shader)
-  topology: {
-    type: String,
-    enum: [
-      "triangles",
-      "triangle_strip",
-      "lines",
-      "line_strip",
-      "points",
-      "patches"
-    ],
-    default: "triangles"
-  },
-
-  // Index type (optional)
-  indexType: {
-    type: String,
-    enum: ["uint16", "uint32", null],
-    default: null
-  },
-
-  // Mesh shader input (optional)
-  meshInput: {
-    maxVertices: Number,
-    maxPrimitives: Number,
-    maxIndices: Number
-  },
-
-  // Optional debug name
-  debugName: String,
-
-  CreatedDate: {
-    type: Date,
-    default: Date.now
-  }
-});
-
-module.exports = mongoose.model("InputStageModel", InputStageSchema);
-
--->

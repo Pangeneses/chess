@@ -7,17 +7,20 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-output',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, DividerComponent, TextComponent],
   templateUrl: './output.page.html',
   styleUrls: ['./output.page.scss'],
 })
 export class OutputPage {
   form = new FormGroup({});
+
+  outputStageTpye: string[] = ['raster', 'none'];
+
+  depthAttachmentFormat: string[] = ['D16', 'D24S8', 'D32F', 'null'];
+
+  comparisonOp: string[] = ['never', 'less', 'equal', 'lessOrEqual', 'greater', 'notEqual', 'greaterOrEqual', 'always'];
+
+  colorAttachmentCount = 0;
 
   constructor() {}
 

@@ -2,36 +2,40 @@
   <div class="tile-buffer-page-cols">
     <div class="tile-buffer-page-col">
       <app-component-uuid class="tile-buffer-page-row" label="Tile Buffer UUID" />
-      <app-component-id class="tile-buffer-page-row" label="ID" />
-      <div class="tile-buffer-page-button">
-        <button class="tile-buffer-page-button-txt">MANUAL PAGES</button>
-      </div>
     </div>
-    <div class="tile-buffer-page-col"></div>
+    <div class="tile-buffer-page-col">
+      <app-component-id class="tile-buffer-page-row" label="Tile Buffer ID" />
+    </div>
+  </div>
+  <app-component-boolean class="tile-buffer-page-row" label="Active" />
+  <app-component-label class="tile-buffer-page-row" label="POSITION" />
+  <div class="tile-buffer-page-cols">
+    <div class="tile-buffer-page-col">
+      <app-component-numeric class="tile-buffer-page-row" label="X" />
+    </div>
+    <div class="tile-buffer-page-col">
+      <app-component-numeric class="tile-buffer-page-row" label="Y" />
+    </div>
+  </div>
+  <app-component-label class="tile-buffer-page-row" label="DIMENSIONS" />
+  <div class="tile-buffer-page-cols">
+    <div class="tile-buffer-page-col">
+      <app-component-numeric class="tile-buffer-page-row" label="Width" />
+    </div>
+    <div class="tile-buffer-page-col">
+      <app-component-numeric class="tile-buffer-page-row" label="Height" />
+    </div>
+  </div>
+  <app-component-label class="tile-buffer-page-row" label="LIGHT DATA" />
+  <div class="tile-buffer-page-cols">
+    <div class="tile-buffer-page-col">
+      <app-component-numeric class="tile-buffer-page-row" label="Light Count" />
+    </div>
+    <div class="tile-buffer-page-col">
+      <app-component-numeric class="tile-buffer-page-row" label="Light Offset" />
+    </div>
   </div>
   <app-component-divider class="tile-buffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="tile-buffer-page-comments" placeholder="comments . . ." />
   <div class="tile-buffer-page-bottom-spacer"></div>
 </form>
-
-<!--
-
-
-const mongoose = require("mongoose");
-const { Schema } = mongoose;
-
-const TileBufferSchema = new Schema({
-  active: { type: Boolean, default: false },
-  x: Number,
-  y: Number,
-  width: Number,
-  height: Number,
-  lightCount: Number,
-  lightOffset: Number
-});
-
-module.exports = mongoose.model("TileBufferModel", TileBufferSchema);
-const mongoose = require("mongoose");
-const { Schema } = mongoose;
-
--->
