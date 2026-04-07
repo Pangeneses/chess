@@ -8,27 +8,19 @@ import { environment } from '../../environments/environment';
   providedIn: 'root',
 })
 export class AvatarService {
-
   readonly endpoints = environment.endpoints;
 
-  constructor(
-    private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) {}
 
   sendImageFileToServer(imageFile: File): Observable<any> {
-
     const formData = new FormData();
 
     formData.append('avatar', imageFile);
 
-    return this.http.post(`${this.endpoints.auth.data}`, formData);
-
+    return this.http.post(`${this.endpoints.authorize.data}`, formData);
   }
 
   deleteImageFileFromServer(filename: string) {
-    return this.http.delete(`${this.endpoints.auth.data}/${filename}`);
-
+    return this.http.delete(`${this.endpoints.authorize.data}/${filename}`);
   }
-
 }
-

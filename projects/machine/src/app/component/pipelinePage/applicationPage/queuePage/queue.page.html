@@ -1,0 +1,34 @@
+<form class="queue-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <app-component-uuid class="queue-page-row" label="Queue UUID" />
+  <app-component-id class="queue-page-row" label="ID" />
+  <app-component-label class="queue-page-row" label="FAMILY INDICES" />
+  <app-component-numeric class="queue-page-row" label="Graphics Family" />
+  <app-component-numeric class="queue-page-row" label="Compute Family" />
+  <app-component-numeric class="queue-page-row" label="Transfer Family" />
+  <app-component-numeric class="queue-page-row" label="Present Family" />
+  <app-component-label class="queue-page-row" label="FAMILY PROPERTIES" />
+  <app-component-indexer class="queue-page-row" label="Family Count" />
+  @for (c of familyProperties; track c) {
+    <app-component-divider class="queue-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <app-component-numeric class="queue-page-row" label="Queue Flags" />
+    <app-component-numeric class="queue-page-row" label="Queue Count" />
+    <app-component-numeric class="queue-page-row" label="Timestamp Valid Bits" />
+    <app-component-numeric class="queue-page-row" label="Min Image Transfer Granularity Width" />
+    <app-component-numeric class="queue-page-row" label="Min Image Transfer Granularity Height" />
+    <app-component-numeric class="queue-page-row" label="Min Image Transfer Granularity Depth" />
+  }
+  <app-component-label class="queue-page-row" label="QUEUE CREATE INFO" />
+  <app-component-indexer class="queue-page-row" label="Queue Create Info Count" />
+  @for (c of queueCreateInfoList; track c) {
+    <app-component-divider class="queue-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <app-component-numeric class="queue-page-row" label="Queue Family Index" />
+    <app-component-numeric class="queue-page-row" label="Queue Count" />
+    <app-component-indexer class="queue-page-row" label="Priority Count" />
+    @for (p of queueCreateInfoListPriorities; track p) { <!-- queueCreateInfoList[c].priorities -->
+      <app-component-numeric class="queue-page-row" label="Priority" />
+    }
+  }
+  <app-component-divider class="queue-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="queue-page-comments" placeholder="comments . . ." />
+  <div class="queue-page-bottom-spacer"></div>
+</form>

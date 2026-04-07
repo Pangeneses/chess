@@ -1,0 +1,37 @@
+<form class="barrier-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <app-component-uuid class="barrier-page-row" label="Barrier UUID" />
+  <app-component-id class="barrier-page-row" label="ID" />
+  <app-component-label class="barrier-page-row" label="IMAGE MEMEMORY BARRIER" />
+  <app-component-numeric class="barrier-page-row" label="Source Access Mask" />
+  <app-component-numeric class="barrier-page-row" label="Destination Access Mask" />
+  <app-component-numeric class="barrier-page-row" label="Old Layout" />
+  <app-component-numeric class="barrier-page-row" label="New Layout" />
+  <app-component-numeric class="barrier-page-row" label="Source Queue Family Index" />
+  <app-component-numeric class="barrier-page-row" label="Destination Queue Family Index" />
+  <app-component-label class="barrier-page-row" label="SUBRESOURCE RANGE" />
+  <app-component-numeric class="barrier-page-row" label="Aspect Mask" />
+  <app-component-numeric class="barrier-page-row" label="Base Mip Level" />
+  <app-component-numeric class="barrier-page-row" label="Level Count" />
+  <app-component-numeric class="barrier-page-row" label="Base Array Layer" />
+  <app-component-numeric class="barrier-page-row" label="Layer Count" />
+  <app-component-label class="barrier-page-row" label="BUFFER IMAGE COPY" />
+  <app-component-numeric class="barrier-page-row" label="Buffer Offset" />
+  <app-component-numeric class="barrier-page-row" label="Buffer row Length" />
+  <app-component-numeric class="barrier-page-row" label="Buffer Image Height" />
+  <app-component-label class="barrier-page-row" label="BUFFER IMAGE COPY" />
+  <app-component-numeric class="barrier-page-row" label="Aspect Mask" />
+  <app-component-numeric class="barrier-page-row" label="Mip Level" />
+  <app-component-numeric class="barrier-page-row" label="Base Array Layer" />
+  <app-component-numeric class="barrier-page-row" label="Layer Count" />
+  <app-component-label class="barrier-page-row" label="IMAGE OFFSET" />
+  <app-component-numeric class="barrier-page-row" label="X Offset" />
+  <app-component-numeric class="barrier-page-row" label="Y Offset" />
+  <app-component-numeric class="barrier-page-row" label="Z Offset" />
+  <app-component-label class="barrier-page-row" label="IMAGE EXTENT" />
+  <app-component-numeric class="barrier-page-row" label="Width" />
+  <app-component-numeric class="barrier-page-row" label="Height" />
+  <app-component-numeric class="barrier-page-row" label="Depth" />
+  <app-component-divider class="barrier-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="barrier-page-comments" placeholder="comments . . ." />
+  <div class="barrier-page-bottom-spacer"></div>
+</form>

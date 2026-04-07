@@ -1,13 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  Component,
-  OnInit,
-  AfterViewInit,
-  Output,
-  ViewChild,
-  ElementRef,
-  EventEmitter,
-} from '@angular/core';
+import { Component, OnInit, AfterViewInit, Output, ViewChild, ElementRef, EventEmitter } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UserService } from '../../../service/userService/user.service';
@@ -31,7 +23,7 @@ export class UserComponent implements OnInit, AfterViewInit {
   currentUser: UserExtended | null = null;
 
   avatarFile: File | null = null;
-  avatarURL = environment.endpoints.auth.public + '/camera.webp';
+  avatarURL = environment.endpoints.authorize.public + '/camera.webp';
 
   @Output() notify = new EventEmitter<void>();
 
@@ -54,9 +46,7 @@ export class UserComponent implements OnInit, AfterViewInit {
   passwordPlaceholder = 'Password';
   reenterPlaceholder = 'Re-Enter Password';
 
-  constructor(
-    private userService: UserService,
-  ) {
+  constructor(private userService: UserService) {
     this.form = userService.formBuilder();
   }
 
@@ -67,7 +57,7 @@ export class UserComponent implements OnInit, AfterViewInit {
         this.form = this.userService.formBuilder();
 
         this.avatarFile = null;
-        this.avatarURL = environment.endpoints.auth.public + '/camera.webp';
+        this.avatarURL = environment.endpoints.authorize.public + '/camera.webp';
 
         if (this.phone) this.phone.setValue('CA', '');
 
@@ -84,7 +74,7 @@ export class UserComponent implements OnInit, AfterViewInit {
       this.form.patchValue(user);
 
       if (user?.Avatar !== '') {
-        this.avatarURL = `${environment.endpoints.auth.public}/${user?.Avatar}`;
+        this.avatarURL = `${environment.endpoints.authorize.public}/${user?.Avatar}`;
       }
 
       const dobValue = user.DateOfBirth;
@@ -145,9 +135,7 @@ export class UserComponent implements OnInit, AfterViewInit {
   onUpdate() {
     const sendForm = this.buildSendForm();
 
-    const request$ = this.currentUser
-      ? this.userService.updateUser(sendForm.value, this.avatarFile)
-      : this.userService.createUser(sendForm.value, this.avatarFile);
+    const request$ = this.currentUser ? this.userService.updateUser(sendForm.value, this.avatarFile) : this.userService.createUser(sendForm.value, this.avatarFile);
 
     if (!request$) {
       console.log('❌ Request is null - validation failed');
@@ -193,11 +181,7 @@ export class UserComponent implements OnInit, AfterViewInit {
     }
   }
 
-  private handleBlur(
-    field: string,
-    placeholderProp: string,
-    messages: Record<string, string>,
-  ): void {
+  private handleBlur(field: string, placeholderProp: string, messages: Record<string, string>): void {
     const control = this.form.get(field);
 
     if (!control) return;

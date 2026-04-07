@@ -11,7 +11,7 @@ import { Enterprise, EnterpriseExtended } from '../../../types/pageTypes/enterpr
   providedIn: 'root',
 })
 export class EnterpriseService {
-  readonly Enterprise_API = environment.endpoints.auth.baseV1 + '/Enterprises';
+  readonly Enterprise_API = environment.endpoints.authorize.baseV1 + '/Enterprises';
 
   private currentEnterpriseSubject = new BehaviorSubject<EnterpriseExtended | null>(null);
   public currentEnterprise$: Observable<EnterpriseExtended | null> = this.currentEnterpriseSubject.asObservable();

@@ -1,0 +1,28 @@
+<form class="memory-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <app-component-uuid class="memory-page-row" label="Memory UUID" />
+  <app-component-id class="memory-page-row" label="ID" />
+  <app-component-label class="memory-page-row" label="PHYSICAL DEVICE MEMORY PROPERTIES" />
+  <app-component-indexer class="memory-page-row" label="Memory Type Count" />
+  @for (c of memoryTypeCount; track c) {
+    <app-component-divider class="memory-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <app-component-numeric class="memory-page-row" label="Property Flags" />
+    <app-component-numeric class="memory-page-row" label="Heap Index" />
+  }
+  <app-component-indexer class="memory-page-row" label="Memory Heap Count" />
+  @for (c of memoryHeapCount; track c) {
+    <app-component-divider class="memory-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <app-component-numeric class="memory-page-row" label="Size" />
+    <app-component-numeric class="memory-page-row" label="Flags" />
+  }
+  <app-component-label class="memory-page-row" label="BUDGET" />
+  <app-component-numeric class="memory-page-row" label="Total Budget" />
+  <app-component-label class="memory-page-row" label="ALLOCATIONS" />
+  <app-component-indexer class="memory-page-row" label="Allocation Count" />
+  @for (c of allocationIDs; track c) {
+    <app-component-divider class="memory-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <app-component-id class="memory-page-row" label="Allocation ID" />
+  }
+  <app-component-divider class="memory-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="memory-page-comments" placeholder="comments . . ." />
+  <div class="memory-page-bottom-spacer"></div>
+</form>

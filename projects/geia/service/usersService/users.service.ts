@@ -10,7 +10,6 @@ import { environment } from '../../environments/environment';
   providedIn: 'root',
 })
 export class UsersService {
-
   readonly endpoints = environment.endpoints;
   private readonly STORAGE_KEY = 'currentUsers';
 
@@ -68,13 +67,9 @@ export class UsersService {
   private mergeListedUsers(incoming: ListedUser[]): void {
     const map = new Map<string, ListedUser>();
 
-    this.usersSubject.value.forEach(u =>
-      map.set(u.ListedUserID, u)
-    );
+    this.usersSubject.value.forEach((u) => map.set(u.ListedUserID, u));
 
-    incoming.forEach(u =>
-      map.set(u.ListedUserID, u)
-    );
+    incoming.forEach((u) => map.set(u.ListedUserID, u));
 
     const merged = Array.from(map.values());
     this.persist(merged);
@@ -83,21 +78,12 @@ export class UsersService {
 
   /* ---------- chunk fetch ---------- */
 
-  getUsersChunk(
-    regex: string,
-    cursor: string | null,
-    direction: 'up' | 'down'
-  ): Observable<ListedUser[]> {
-
+  getUsersChunk(regex: string, cursor: string | null, direction: 'up' | 'down'): Observable<ListedUser[]> {
     const params = new HttpParams()
       .set('regex', regex)
       .set('cursor', cursor || '')
       .set('dir', direction);
 
-    return this.http
-      .get<ListedUser[]>(`${this.endpoints.auth.baseV1}/users/search`, { params })
-      .pipe(
-        tap(users => this.mergeListedUsers(users))
-      );
+    return this.http.get<ListedUser[]>(`${this.endpoints.authorize.baseV1}/users/search`, { params }).pipe(tap((users) => this.mergeListedUsers(users)));
   }
 }

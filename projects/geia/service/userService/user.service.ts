@@ -1,13 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, map, switchMap, catchError } from 'rxjs';
-import {
-  FormBuilder,
-  FormGroup,
-  Validators,
-  AbstractControl,
-  ValidationErrors,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 
 import { AvatarService } from '../avatarService/avatar.service';
 import { environment } from '../../environments/environment';
@@ -17,7 +11,7 @@ import { User, UserExtended } from '../../types/userTypes/user.types';
   providedIn: 'root',
 })
 export class UserService {
-  readonly USER_API = environment.endpoints.auth.baseV1 + '/users';
+  readonly USER_API = environment.endpoints.authorize.baseV1 + '/users';
 
   private currentUserSubject = new BehaviorSubject<UserExtended | null>(null);
   public currentUser$: Observable<UserExtended | null> = this.currentUserSubject.asObservable();
@@ -50,40 +44,21 @@ export class UserService {
       Username: [
         '',
         {
-          validators: [
-            Validators.required,
-            Validators.pattern('^[a-zA-Z0-9]+$'),
-            Validators.minLength(8),
-          ],
+          validators: [Validators.required, Validators.pattern('^[a-zA-Z0-9]+$'), Validators.minLength(8)],
           updateOn: 'blur',
         },
       ],
-      FirstName: [
-        '',
-        { validators: [Validators.required, Validators.pattern('^[a-zA-Z-]+$')], updateOn: 'blur' },
-      ],
-      LastName: [
-        '',
-        { validators: [Validators.required, Validators.pattern('^[a-zA-Z-]+$')], updateOn: 'blur' },
-      ],
-      AddressOne: [
-        '',
-        { validators: [Validators.pattern('^$|^[a-zA-Z0-9-. ]+$')], updateOn: 'blur' },
-      ],
-      AddressTwo: [
-        '',
-        { validators: [Validators.pattern('^$|^[a-zA-Z0-9-. ]+$')], updateOn: 'blur' },
-      ],
+      FirstName: ['', { validators: [Validators.required, Validators.pattern('^[a-zA-Z-]+$')], updateOn: 'blur' }],
+      LastName: ['', { validators: [Validators.required, Validators.pattern('^[a-zA-Z-]+$')], updateOn: 'blur' }],
+      AddressOne: ['', { validators: [Validators.pattern('^$|^[a-zA-Z0-9-. ]+$')], updateOn: 'blur' }],
+      AddressTwo: ['', { validators: [Validators.pattern('^$|^[a-zA-Z0-9-. ]+$')], updateOn: 'blur' }],
       City: ['', { validators: [Validators.pattern('^$|^[a-zA-Z- ]+$')], updateOn: 'blur' }],
       Region: ['', { validators: [Validators.pattern('^$|^[a-zA-Z- ]+$')], updateOn: 'blur' }],
       Post: ['', { validators: [Validators.pattern('^$|^[a-zA-Z0-9 ]+$')], updateOn: 'blur' }],
       Country: ['', { validators: [Validators.pattern('^$|^[a-zA-Z ]+$')], updateOn: 'blur' }],
       EMail: ['', { validators: [Validators.required, Validators.email], updateOn: 'blur' }],
       Cellphone: ['', { validators: [Validators.pattern(/^\+[0-9]{7,15}$/)], updateOn: 'blur' }],
-      CellphoneRegion: [
-        '',
-        { validators: [Validators.pattern(/^$|^[A-Z]{2}$/)], updateOn: 'blur' },
-      ],
+      CellphoneRegion: ['', { validators: [Validators.pattern(/^$|^[A-Z]{2}$/)], updateOn: 'blur' }],
       DateOfBirth: ['', { validators: [this.dateValidator], updateOn: 'blur' }],
       Password: [
         '',
@@ -182,12 +157,7 @@ export class UserService {
     if (!this.isValid(user)) return null;
 
     const sendUpdate = (payload: Partial<User>, ID: string) => {
-      if (
-        !payload.Password ||
-        payload.Password.trim() === '' ||
-        !payload.ReEnter ||
-        payload.ReEnter.trim() === ''
-      ) {
+      if (!payload.Password || payload.Password.trim() === '' || !payload.ReEnter || payload.ReEnter.trim() === '') {
         delete payload.Password;
         delete payload.ReEnter;
       }
@@ -224,11 +194,7 @@ export class UserService {
   }
 
   isValid(user: User): boolean {
-    if (
-      !user.Username ||
-      !this.validatePattern(user.Username, /^[a-zA-Z0-9]+$/) ||
-      user.Username.length < 8
-    ) {
+    if (!user.Username || !this.validatePattern(user.Username, /^[a-zA-Z0-9]+$/) || user.Username.length < 8) {
       alert('Username is invalid. Must be alphanumeric and at least 8 characters.');
       return false;
     }

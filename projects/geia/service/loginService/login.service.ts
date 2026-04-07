@@ -30,13 +30,11 @@ export class LoginUserService {
 
   loginUser(username: string, password: string): Observable<LoginResponse> {
     if (!username?.trim() || !password?.trim()) {
-      return throwError(() =>
-        this.createAuthError('INVALID_CREDENTIALS', 'Username and password are required'),
-      );
+      return throwError(() => this.createAuthError('INVALID_CREDENTIALS', 'Username and password are required'));
     }
 
     return this.http
-      .post<LoginResponse>(`${this.endpoints.auth.baseV1}/users/login`, {
+      .post<LoginResponse>(`${this.endpoints.authorize.baseV1}/users/login`, {
         Username: username,
         Password: password,
       })
@@ -54,10 +52,7 @@ export class LoginUserService {
             this.authService.setToken(res.token);
           }
 
-          if (
-            (this.platform === 'baphomet' || this.platform === 'admin') &&
-            res.user.Role !== 'Baphomet'
-          ) {
+          if ((this.platform === 'baphomet' || this.platform === 'admin') && res.user.Role !== 'Baphomet') {
             window.location.href = '/';
             throw this.createAuthError('UNAUTHORIZED', 'Not allowed on this platform');
           }

@@ -1,0 +1,79 @@
+<form class="device-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <app-component-uuid class="device-page-row" label="Barrier UUID" />
+  <app-component-id class="device-page-row" label="ID" />
+  <app-component-id class="device-page-row" label="Device ID" />
+  <app-component-id class="device-page-row" label="Vendor ID" />
+  <app-component-label class="device-page-row" label="PHYSICAL DEVICE FEATURES" />
+  <app-component-boolean class="device-page-row" label="Robust Buffer Access" />
+  <app-component-boolean class="device-page-row" label="Full Draw Index Uint32" />
+  <app-component-boolean class="device-page-row" label="Image Cube Array" />
+  <app-component-boolean class="device-page-row" label="Independent Blend" />
+  <app-component-boolean class="device-page-row" label="Geometry Shader" />
+  <app-component-boolean class="device-page-row" label="Tessellation Shader" />
+  <app-component-boolean class="device-page-row" label="Sample Rate Shading" />
+  <app-component-boolean class="device-page-row" label="Dual Src Blend" />
+  <app-component-boolean class="device-page-row" label="Logic Op" />
+  <app-component-boolean class="device-page-row" label="Multi Draw Indirect" />
+  <app-component-boolean class="device-page-row" label="Draw Indirect First Instance" />
+  <app-component-boolean class="device-page-row" label="Depth Clamp" />
+  <app-component-boolean class="device-page-row" label="Depth Bias Clamp" />
+  <app-component-boolean class="device-page-row" label="Fill Mode Non Solid" />
+  <app-component-boolean class="device-page-row" label="Depth Bounds" />
+  <app-component-boolean class="device-page-row" label="Wide Lines" />
+  <app-component-boolean class="device-page-row" label="Large Points" />
+  <app-component-boolean class="device-page-row" label="Alpha To One" />
+  <app-component-boolean class="device-page-row" label="Multi Viewport" />
+  <app-component-boolean class="device-page-row" label="Sampler Anisotropy" />
+  <app-component-boolean class="device-page-row" label="Texture Compression ETC2" />
+  <app-component-boolean class="device-page-row" label="Texture Compression ASTC LDR" />
+  <app-component-boolean class="device-page-row" label="Texture Compression BC" />
+  <app-component-boolean class="device-page-row" label="Occlusion Query Precise" />
+  <app-component-boolean class="device-page-row" label="Pipeline Statistics Query" />
+  <app-component-boolean class="device-page-row" label="Shader Float64" />
+  <app-component-boolean class="device-page-row" label="Shader Int64" />
+  <app-component-boolean class="device-page-row" label="Shader Int16" />
+  <app-component-label class="device-page-row" label="DEVICE CREATE INFO" />
+  <app-component-boolean class="device-page-row" label="Enabled Layer Names" />
+  <app-component-boolean class="device-page-row" label="Enabled Extension Names" />
+  <app-component-label class="device-page-row" label="PHYSICAL DEVICE LIMITS" />
+  <app-component-numeric class="device-page-row" label="Max Image Dimension 2D" />
+  <app-component-numeric class="device-page-row" label="Max Image Dimension 3D" />
+  <app-component-numeric class="device-page-row" label="Max Image Dimension Cube" />
+  <app-component-numeric class="device-page-row" label="Max Image Array Layers" />
+  <app-component-numeric class="device-page-row" label="Max Uniform Buffer Range" />
+  <app-component-numeric class="device-page-row" label="Max Storage Buffer Range" />
+  <app-component-numeric class="device-page-row" label="Max Push Constants Size" />
+  <app-component-numeric class="device-page-row" label="Max Memory Allocation Count" />
+  <app-component-numeric class="device-page-row" label="Max Sampler Allocation Count" />
+  <app-component-numeric class="device-page-row" label="Max Bound Descriptor Sets" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Uniform Buffers" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Storage Buffers" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Sampled Images" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Storage Images" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Resources" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Input Attributes" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Input Bindings" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Input Attribute Offset" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Input Binding Stride" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Output Components" />
+  <app-component-numeric class="device-page-row" label="Max Fragment Input Components" />
+  <app-component-numeric class="device-page-row" label="Max Fragment Output Attachments" />
+  <app-component-numeric class="device-page-row" label="Max Compute Shared Memory Size" />
+  <app-component-numeric class="device-page-row" label="Max Compute Work Group Count" />
+  <app-component-numeric class="device-page-row" label="Max Compute Work Group Invocations" />
+  <app-component-numeric class="device-page-row" label="Max Compute Work Group Size" />
+  <app-component-numeric class="device-page-row" label="Max Draw Indexed Index Value" />
+  <app-component-numeric class="device-page-row" label="Max Draw Indirect Count" />
+  <app-component-numeric class="device-page-row" label="Max Sampler Lod Bias" />
+  <app-component-numeric class="device-page-row" label="Max Sampler Anisotropy" />
+  <app-component-numeric class="device-page-row" label="Max Viewports" />
+  <app-component-numeric class="device-page-row" label="Max Viewport Dimensions" />
+  <app-component-numeric class="device-page-row" label="Min Uniform Buffer Offset Alignment" />
+  <app-component-numeric class="device-page-row" label="Min Storage Buffer Offset Alignment" />
+  <app-component-numeric class="device-page-row" label="Framebuffer Color Sample Counts" />
+  <app-component-numeric class="device-page-row" label="Framebuffer Depth Sample Counts" />
+  <app-component-numeric class="device-page-row" label="Timestamp Period" />
+  <app-component-divider class="device-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="device-page-comments" placeholder="comments . . ." />
+  <div class="device-page-bottom-spacer"></div>
+</form>

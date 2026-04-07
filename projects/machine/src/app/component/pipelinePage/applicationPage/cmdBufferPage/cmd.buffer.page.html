@@ -1,0 +1,16 @@
+<form class="cmd-buffer-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <app-component-uuid class="cmd-buffer-page-row" label="Barrier UUID" />
+  <app-component-id class="cmd-buffer-page-row" label="ID" />
+  <app-component-label class="cmd-buffer-page-row" label="COMMAND POOL CREATE INFO" />
+  <app-component-numeric class="cmd-buffer-page-row" label="Queue Family Index" />
+  <app-component-numeric class="cmd-buffer-page-row" label="Flags" />
+  <app-component-label class="cmd-buffer-page-row" label="COMMAND BUFFER ALLOCATE INFO" />
+  <app-component-numeric class="cmd-buffer-page-row" label="Level" />
+  <app-component-numeric class="cmd-buffer-page-row" label="Command Buffer Count" />
+  <app-component-divider class="cmd-buffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="cmd-buffer-page-comments" placeholder="comments . . ." />
+  <div class="cmd-buffer-page-bottom-spacer"></div>
+</form>
+
+
+

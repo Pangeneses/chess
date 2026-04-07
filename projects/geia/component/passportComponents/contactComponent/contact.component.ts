@@ -13,7 +13,7 @@ import { environment } from '../../../environments/environment';
 })
 export class ContactComponent {
   ADMIN_API = environment.endpoints.cerberus.data + '/admin';
-  AVATAR_REPO = environment.endpoints.auth.public;
+  AVATAR_REPO = environment.endpoints.authorize.public;
 
   constructor(private http: HttpClient) {}
 
