@@ -7,6 +7,7 @@ import { BooleanComponent } from '@geia/component/visualComponents/booleanCompon
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
+import { LabelComponent } from '@geia/component/visualComponents/labelComponent/label.component';
 import { ListComponent } from '@geia/component/visualComponents/listComponent/list.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
@@ -22,6 +23,7 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
     ListComponent,
     IndexerComponent,
     BooleanComponent,
+    LabelComponent,
     DividerComponent, 
     TextComponent],
   templateUrl: './output.page.html',
@@ -36,7 +38,7 @@ export class OutputPage {
 
   comparisonOp: string[] = ['never', 'less', 'equal', 'lessOrEqual', 'greater', 'notEqual', 'greaterOrEqual', 'always'];
 
-  colorAttachmentCount = 0;
+  colorAttachmentCount: number[] = [0];
 
   constructor() {}
 

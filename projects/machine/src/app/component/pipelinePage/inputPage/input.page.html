@@ -14,7 +14,7 @@
   <app-component-label class="input-page-row" label="VERTEX ATTRIBUTES" />
   <app-component-indexer class="input-page-row" label="Number of Attributes" />
   @for (let i of attributeCount; track i) {
-    <app-component-block class="input-page-row" label="Attribute Index" txt="i" />
+    <app-component-block class="input-page-row" label="Attribute Index" />
     <app-component-numeric class="input-page-row" label="Location" />
     <app-component-block class="input-page-row" label="Format" />
     <app-component-numeric class="input-page-row" label="Offset" />
@@ -24,7 +24,7 @@
   <app-component-label class="input-page-row" label="VERTEX BUFFERS" />
   <app-component-indexer class="input-page-row" label="Number of Buffers" />
   @for (let i of bufferCount; track i) {
-    <app-component-block class="input-page-row" label="Buffer Index" txt="i" />
+    <app-component-block class="input-page-row" label="Buffer Index" />
     <app-component-numeric class="input-page-row" label="Slot" />
     <app-component-numeric class="input-page-row" label="Stride" />
     <app-component-list class="input-page-row" label="Rate" />

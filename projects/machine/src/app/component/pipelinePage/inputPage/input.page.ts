@@ -44,6 +44,8 @@ export class InputPage {
 
   attributeCount: number[] = [0];
 
+  bufferCount: number[] = [0];
+
   constructor() {}
 
   onUpdate() {}
