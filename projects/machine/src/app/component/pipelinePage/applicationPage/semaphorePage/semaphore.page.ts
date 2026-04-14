@@ -18,7 +18,6 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
     UuidComponent,
     IDComponent,
     LabelComponent,
-    IndexerComponent,
     NumericComponent,
     DividerComponent,
     TextComponent,

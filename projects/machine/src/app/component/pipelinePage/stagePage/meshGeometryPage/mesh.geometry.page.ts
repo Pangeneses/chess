@@ -23,19 +23,17 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     LabelComponent,
     ListComponent,
     NumericComponent,
-    BooleanComponent,
     BlockComponent,
-    FourMatrixComponent,
     DividerComponent,
     TextComponent,
   ],
   templateUrl: './mesh.geometry.page.html',
   styleUrls: ['./mesh.geometry.page.scss'],
 })
-export class GeometryPage {
+export class MeshGeometryPage {
   form = new FormGroup({});
 
-  topology: string[] = ["triangles", "lines", "points"]
+  topology: string[] = ['triangles', 'lines', 'points'];
 
   constructor() {}
 

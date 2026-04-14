@@ -24,8 +24,6 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     LabelComponent,
     NumericComponent,
     BooleanComponent,
-    BlockComponent,
-    FourMatrixComponent,
     DividerComponent,
     TextComponent,
   ],

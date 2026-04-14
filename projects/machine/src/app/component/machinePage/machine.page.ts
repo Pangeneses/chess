@@ -142,12 +142,11 @@ export class MachinePage {
   onNodeClick(node: string) {
     console.log(node);
     switch (node) {
-        
       /* ENTERPRISE */
       case 'EnterprisePage':
         this.router.navigate(['/pages/enterprise']);
         break;
-        
+
       /* ACCOUNT */
       case 'AccountPage':
         this.router.navigate(['/pages/account']);
@@ -164,7 +163,7 @@ export class MachinePage {
       case 'Level4AccountPage':
         this.router.navigate(['/pages/account/lvl4account']);
         break;
-        
+
       /* URI */
       case 'URIPage':
         this.router.navigate(['/pages/uri']);
@@ -181,7 +180,7 @@ export class MachinePage {
       case 'NetworkURIPage':
         this.router.navigate(['/pages/uri/networkuri']);
         break;
-        
+
       /* RUNTIME */
       case 'RuntimePage':
         this.router.navigate(['/pages/runtime']);
@@ -207,7 +206,7 @@ export class MachinePage {
       case 'StatsPage':
         this.router.navigate(['/pages/runtime/stats']);
         break;
-        
+
       /* BINDING */
       case 'DataBindingPage':
         this.router.navigate(['/pages/databinding']);
@@ -233,7 +232,7 @@ export class MachinePage {
       case 'MongoBindingPage':
         this.router.navigate(['/pages/databinding/mongobinding']);
         break;
-        
+
       /* IO */
       case 'IOPage':
         this.router.navigate(['/pages/io']);
@@ -253,7 +252,7 @@ export class MachinePage {
       case 'ProcessorPage':
         this.router.navigate(['/pages/io/processor']);
         break;
-        
+
       /* LIBRARY */
       case 'LibraryPage':
         this.router.navigate(['/pages/library']);
@@ -276,7 +275,7 @@ export class MachinePage {
       case 'ReturnPage':
         this.router.navigate(['/pages/library/return']);
         break;
-        
+
       /* UX */
       case 'UXPage':
         this.router.navigate(['/pages/ux']);
@@ -319,7 +318,7 @@ export class MachinePage {
       case 'ClusterBufferPage':
         this.router.navigate(['/pages/pipeline/stage/clusterbuffer']);
         break;
-      case 'GeometryPage':
+      case 'MeshGeometryPage':
         this.router.navigate(['/pages/pipeline/stage/geometry']);
         break;
       case 'IndirectCMDPage':
@@ -403,7 +402,7 @@ export class MachinePage {
       case 'RenderTargetPage':
         this.router.navigate(['/pages/pipeline/rendertarget']);
         break;
-        
+
       /* PROCESS */
       case 'ProcessPage':
         this.router.navigate(['/pages/process']);
@@ -426,7 +425,7 @@ export class MachinePage {
       case 'SharedMemoryPage':
         this.router.navigate(['/pages/process/sharedmemory']);
         break;
-        
+
       /* PROJECTS */
       case 'ProjectPage':
         this.router.navigate(['/pages/project']);
@@ -524,15 +523,15 @@ export class MachinePage {
       id: 'PipelinePage',
       label: 'Pipeline',
       children: [
-        { 
-          id: 'StagePage', 
+        {
+          id: 'StagePage',
           label: 'Stage',
           children: [
             { id: 'AssetPage', label: 'Asset' },
             { id: 'BLASPage', label: 'BLAS' },
             { id: 'BufferPage', label: 'Buffer' },
             { id: 'ClusterBufferPage', label: 'Cluster Buffer' },
-            { id: 'GeometryPage', label: 'Geometry' },
+            { id: 'MeshGeometryPage', label: 'Geometry' },
             { id: 'IndirectCMDPage', label: 'Indirect CMD' },
             { id: 'LightPage', label: 'Light' },
             { id: 'LODPage', label: 'LOD' },
@@ -541,7 +540,7 @@ export class MachinePage {
             { id: 'TexturePage', label: 'Texture' },
             { id: 'TileBufferPage', label: 'Tile Buffer' },
             { id: 'TLASPage', label: 'TLAS' },
-          ]
+          ],
         },
         { id: 'ShaderPage', label: 'Shader' },
         { id: 'InputPage', label: 'Input' },
