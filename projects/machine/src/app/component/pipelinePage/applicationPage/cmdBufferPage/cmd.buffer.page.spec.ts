@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { REPLACE } from './cmd.buffer.page';
+import { CMDBufferPage } from './cmd.buffer.page';
 
-describe('REPLACE', () => {
-  let Page: REPLACE;
-  let fixture: ComponentFixture<REPLACE>;
+describe('CMDBufferPage', () => {
+  let Page: CMDBufferPage;
+  let fixture: ComponentFixture<CMDBufferPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [REPLACE],
+      imports: [CMDBufferPage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(REPLACE);
+    fixture = TestBed.createComponent(CMDBufferPage);
     Page = fixture.componentInstance;
     fixture.detectChanges();
   });
