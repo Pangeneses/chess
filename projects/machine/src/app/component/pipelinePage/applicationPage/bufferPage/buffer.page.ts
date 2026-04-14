@@ -29,9 +29,9 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 export class buffer {
   form = new FormGroup({});
 
-  memoryTypeCount = 0;
+  memoryTypeCount: number[] = [0];
 
-  memoryHeapCount = 0;
+  memoryHeapCount: number[] = [0];
 
   constructor() {}
 

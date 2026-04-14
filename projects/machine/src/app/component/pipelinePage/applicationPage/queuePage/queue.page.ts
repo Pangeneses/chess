@@ -6,6 +6,7 @@ import { DividerComponent } from '@geia/component/visualComponents/dividerCompon
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
 import { LabelComponent } from '@geia/component/visualComponents/labelComponent/label.component';
+import { NumericComponent } from '@geia/component/visualComponents/numericComponent/numeric.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 
@@ -18,6 +19,7 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
     IDComponent,
     LabelComponent,
     IndexerComponent,
+    NumericComponent,
     DividerComponent,
     TextComponent,
   ],
@@ -31,7 +33,7 @@ export class QueuePage {
 
   queueCreateInfoList: number[] = [0];
 
-  queueCreateInfoListPriorites: number[] = [0];
+  queueCreateInfoListPriorities: number[] = [0];
 
   constructor() {}
 
