@@ -57,7 +57,7 @@ import { AssetPage } from './component/pipelinePage/stagePage/assetPage/asset.pa
 import { BLASPage } from './component/pipelinePage/stagePage/blasPage/blas.page';
 import { BufferPage } from './component/pipelinePage/stagePage/bufferPage/buffer.page';
 import { ClusterBufferPage } from './component/pipelinePage/stagePage/clusterBufferPage/cluster.buffer.page';
-import { MeshGeometryPage } from './component/pipelinePage/stagePage/meshMeshGeometryPage/mesh.geometry.page';
+import { MeshGeometryPage } from './component/pipelinePage/stagePage/meshGeometryPage/mesh.geometry.page';
 import { IndirectCMDPage } from './component/pipelinePage/stagePage/indirectCMDPage/indirect.cmd.page';
 import { LightPage } from './component/pipelinePage/stagePage/lightPage/light.page';
 import { LODPage } from './component/pipelinePage/stagePage/lodPage/lod.page';
