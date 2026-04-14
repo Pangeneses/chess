@@ -17,7 +17,7 @@
       <app-component-indexer class="mesh-page-row" label="Number of Submeshes" />
     </div>
   </div>
-  @for (let i of submeshCount; track i) {
+  @for (i of submeshCount; track i) {
     <app-component-block class="mesh-page-row" label="Index of Submesh" txt="i" />
     <app-component-id class="mesh-page-row" label="Mesh Geometry Model ID" />
     <app-component-id class="mesh-page-row" label="Material Model ID" />
