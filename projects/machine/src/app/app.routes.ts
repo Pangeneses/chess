@@ -33,9 +33,9 @@ import { PostgresBindingPage } from './component/dataBindingPage/postgresBinding
 import { MongoBindingPage } from './component/dataBindingPage/mongoBindingPage/mongo.binding.page';
 import { IOPage } from './component/IOPage/io.page';
 import { AcceleratorPage } from './component/IOPage/acceleratorPage/accelerator.page';
-import { DevicePage } from './component/IOPage/devicePage/device.page';
+import { IODevicePage } from './component/IOPage/ioDevicePage/io.device.page';
 import { StoragePage } from './component/IOPage/storagePage/storage.page';
-import { MemoryPage } from './component/IOPage/memoryPage/memory.page';
+import { ProcessMemoryPage } from './component/IOPage/processMemoryPage/process.memory.page';
 import { ProcessorPage } from './component/IOPage/processorPage/processor.page';
 import { LibraryPage } from './component/libraryPage/library.page';
 import { ObjectPage } from './component/libraryPage/objectPage/object.page';
@@ -59,7 +59,7 @@ import { DevicePage } from './component/pipelinePage/backBufferPage/devicePage/d
 import { QueuePage } from './component/pipelinePage/backBufferPage/queuePage/queue.page';
 import { SemaphorePage } from './component/pipelinePage/backBufferPage/semaphorePage/semaphore.page';
 import { CMDBufferPage } from './component/pipelinePage/backBufferPage/cmdBufferPage/cmd.buffer.page';
-import { BufferPage } from './component/pipelinePage/backBufferPage/bufferPage/buffer.page';
+import { GfxBufferPage } from './component/pipelinePage/backBufferPage/gfxBufferPage/gfx.buffer.page';
 import { BarrierPage } from './component/pipelinePage/backBufferPage/barrierPage/barrier.page';
 import { MemoryPage } from './component/pipelinePage/backBufferPage/memoryPage/memory.page';
 import { AllocationPage } from './component/pipelinePage/backBufferPage/allocationPage/allocation.page';
@@ -145,9 +145,9 @@ export const routes: Routes = [
       { path: 'databinding/mongobinding', component: MongoBindingPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'io', component: IOPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'io/accelerator', component: AcceleratorPage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'io/device', component: DevicePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/iodevice', component: IODevicePage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'io/storage', component: StoragePage, canActivate: [AuthGuard, ParentReadyGuard] },
-      { path: 'io/memory', component: MemoryPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'io/procmemory', component: ProcessMemoryPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'io/processor', component: ProcessorPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'library', component: LibraryPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'library/object', component: ObjectPage, canActivate: [AuthGuard, ParentReadyGuard] },
@@ -164,6 +164,17 @@ export const routes: Routes = [
       { path: 'ux/widget', component: WidgetPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'ux/context', component: ContextMenuPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline', component: PipelinePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer', component: BackBufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/instance', component: InstancePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/surface', component: SurfacePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/device', component: DevicePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/queue', component: QueuePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/semaphore', component: SemaphorePage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/cmdbuffer', component: CMDBufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/gfxbuffer', component: GfxBufferPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/barrier', component: BarrierPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/memory', component: MemoryPage, canActivate: [AuthGuard, ParentReadyGuard] },
+      { path: 'pipeline/backbuffer/allocation', component: AllocationPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage', component: StagePage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/asset', component: AssetPage, canActivate: [AuthGuard, ParentReadyGuard] },
       { path: 'pipeline/stage/blas', component: BLASPage, canActivate: [AuthGuard, ParentReadyGuard] },

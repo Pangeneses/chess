@@ -11,7 +11,7 @@ import { BlockComponent } from '@geia/component/visualComponents/blockComponent/
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
 @Component({
-  selector: 'app-page-device',
+  selector: 'app-page-io-device',
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -23,10 +23,10 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     BlockComponent,
     TextComponent,
   ],
-  templateUrl: './device.page.html',
-  styleUrls: ['./device.page.scss'],
+  templateUrl: './io.device.page.html',
+  styleUrls: ['./io.device.page.scss'],
 })
-export class DevicePage {
+export class IODevicePage {
   form = new FormGroup({});
 
   constructor() {}

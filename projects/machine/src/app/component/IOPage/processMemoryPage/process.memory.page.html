@@ -1,0 +1,33 @@
+<form class="process-memory-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <div class="process-memory-page-cols">
+    <div class="process-memory-page-col">
+      <app-component-id class="process-memory-page-row" label="Manufacturer ID" />
+      <app-component-block class="process-memory-page-row" label="Manufacturer" />
+      <app-component-uuid class="process-memory-page-row" label="Model UUID" />
+      <app-component-id class="process-memory-page-row" label="Model ID" />
+      <app-component-block class="process-memory-page-row" label="Model" />
+      <app-component-block class="process-memory-page-row" label="Model S/N" />
+    </div>
+  </div>
+  <div class="process-memory-page-button">
+    <button class="process-memory-page-button-txt">MANUAL PAGES</button>
+  </div>
+  <div class="process-memory-page-col">
+    <app-component-chrono class="process-memory-page-row" label="Built" />
+    <app-component-chrono class="process-memory-page-row" label="Installed" />
+    <app-component-chrono class="process-memory-page-row" label="Updated" />
+    <div class="process-memory-page-button">
+      <button class="process-memory-page-button-txt">MAPPINGS</button>
+    </div>
+    <div class="process-memory-page-button">
+      <button class="process-memory-page-button-txt">DIAGNOSE</button>
+    </div>
+    <app-component-indexer class="process-memory-page-row" label="Access Level" />
+    <div class="process-memory-page-button">
+      <button class="process-memory-page-button-txt">PERMISSIONS</button>
+    </div>
+  </div>
+  <app-component-divider class="process-memory-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="process-memory-page-comments" placeholder="comments . . ." />
+  <div class="process-memory-page-bottom-spacer"></div>
+</form>

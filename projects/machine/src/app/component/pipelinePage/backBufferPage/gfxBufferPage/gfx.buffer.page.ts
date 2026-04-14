@@ -11,7 +11,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 
 @Component({
-  selector: 'app-page-buffer',
+  selector: 'app-page-gfx-buffer',
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -23,10 +23,10 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
     DividerComponent,
     TextComponent,
   ],
-  templateUrl: './buffer.page.html',
-  styleUrls: ['./buffer.page.scss'],
+  templateUrl: './gfx.buffer.page.html',
+  styleUrls: ['./gfx.buffer.page.scss'],
 })
-export class buffer {
+export class GfxBufferPage {
   form = new FormGroup({});
 
   memoryTypeCount: number[] = [0];

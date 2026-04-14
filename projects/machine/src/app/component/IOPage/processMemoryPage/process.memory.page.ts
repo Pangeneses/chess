@@ -11,7 +11,7 @@ import { BlockComponent } from '@geia/component/visualComponents/blockComponent/
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
 @Component({
-  selector: 'app-page-memory',
+  selector: 'app-page-process-memory',
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -23,10 +23,10 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     BlockComponent,
     TextComponent,
   ],
-  templateUrl: './memory.page.html',
-  styleUrls: ['./memory.page.scss'],
+  templateUrl: './process.memory.page.html',
+  styleUrls: ['./process.memory.page.scss'],
 })
-export class MemoryPage {
+export class ProcessMemoryPage {
   form = new FormGroup({});
 
   constructor() {}

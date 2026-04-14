@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DevicePage } from './device.page';
+import { ProcessMemoryPage } from './process.memory.page';
 
-describe('DevicePage', () => {
-  let component: DevicePage;
-  let fixture: ComponentFixture<DevicePage>;
+describe('ProcessMemoryPage', () => {
+  let component: ProcessMemoryPage;
+  let fixture: ComponentFixture<ProcessMemoryPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DevicePage],
+      imports: [ProcessMemoryPage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DevicePage);
+    fixture = TestBed.createComponent(ProcessMemoryPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

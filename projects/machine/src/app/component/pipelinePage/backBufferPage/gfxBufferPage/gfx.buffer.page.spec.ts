@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { REPLACE } from './buffer.page';
+import { GfxBufferPage } from './gfx.buffer.page';
 
-describe('REPLACE', () => {
-  let Page: REPLACE;
-  let fixture: ComponentFixture<REPLACE>;
+describe('GfxBufferPage', () => {
+  let Page: GfxBufferPage;
+  let fixture: ComponentFixture<GfxBufferPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [REPLACE],
+      imports: [GfxBufferPage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(REPLACE);
+    fixture = TestBed.createComponent(GfxBufferPage);
     Page = fixture.componentInstance;
     fixture.detectChanges();
   });

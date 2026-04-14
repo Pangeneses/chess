@@ -241,13 +241,13 @@ export class MachinePage {
         this.router.navigate(['/pages/io/accelerator']);
         break;
       case 'DevicePage':
-        this.router.navigate(['/pages/io/device']);
+        this.router.navigate(['/pages/io/iodevice']);
         break;
       case 'StoragePage':
         this.router.navigate(['/pages/io/storage']);
         break;
-      case 'MemoryPage':
-        this.router.navigate(['/pages/io/memory']);
+      case 'ProcessMemoryPage':
+        this.router.navigate(['/pages/io/procmemory']);
         break;
       case 'ProcessorPage':
         this.router.navigate(['/pages/io/processor']);
@@ -324,8 +324,8 @@ export class MachinePage {
       case 'CMDBufferPage':
         this.router.navigate(['/pages/pipeline/stage/cmdbuffer']);
         break;
-      case 'BufferPage':
-        this.router.navigate(['/pages/pipeline/stage/buffer']);
+      case 'GfxBufferPage':
+        this.router.navigate(['/pages/pipeline/stage/gfxbuffer']);
         break;
       case 'BarrierPage':
         this.router.navigate(['/pages/pipeline/stage/barrier']);
@@ -522,9 +522,9 @@ export class MachinePage {
       label: 'IO',
       children: [
         { id: 'AcceleratorPage', label: 'Accelerator' },
-        { id: 'DevicePage', label: 'Device' },
+        { id: 'IODevicePage', label: 'IO Device' },
         { id: 'StoragePage', label: 'Storage' },
-        { id: 'MemoryPage', label: 'Memory' },
+        { id: 'ProcessMemoryPage', label: 'Process Memory' },
         { id: 'ProcessorPage', label: 'Processor' },
       ],
     },
@@ -566,7 +566,7 @@ export class MachinePage {
             { id: 'QueuePage', label: 'Queue' },
             { id: 'SemaphorePage', label: 'Semaphore' },
             { id: 'CMDBufferPage', label: 'CMD Buffer' },
-            { id: 'BufferPage', label: 'Buffer' },
+            { id: 'GfxBufferPage', label: 'Gfx Buffer' },
             { id: 'BarrierPage', label: 'Barrier' },
             { id: 'MemoryPage', label: 'Memory' },
             { id: 'AllocationPage', label: 'Allocation' },

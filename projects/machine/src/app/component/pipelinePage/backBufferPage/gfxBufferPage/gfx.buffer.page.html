@@ -1,0 +1,33 @@
+<form class="gfx-buffer-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
+  <app-component-uuid class="gfx-buffer-page-row" label="Barrier UUID" />
+  <app-component-id class="gfx-buffer-page-row" label="ID" />
+  <app-component-label class="gfx-buffer-page-row" label="BUFFER CREATE INFO" />
+  <app-component-numeric class="gfx-buffer-page-row" label="Size" />
+  <app-component-numeric class="gfx-buffer-page-row" label="Usage" />
+  <app-component-numeric class="gfx-buffer-page-row" label="Sharing Mode" />
+  <app-component-numeric class="gfx-buffer-page-row" label="Queue Family Indices" />
+  <app-component-label class="gfx-buffer-page-row" label="MEMORY REQUIREMENTS" />
+  <app-component-numeric class="gfx-buffer-page-row" label="Size" />
+  <app-component-numeric class="gfx-buffer-page-row" label="Alignment" />
+  <app-component-numeric class="gfx-buffer-page-row" label="Memory Type Bits" />
+  <app-component-label class="gfx-buffer-page-row" label="MEMORY ALLOCATION INFO" />
+  <app-component-numeric class="gfx-buffer-page-row" label="Allocation Size" />
+  <app-component-numeric class="gfx-buffer-page-row" label="Memory Type Index" />
+  <app-component-label class="gfx-buffer-page-row" label="PHYSICAL DEVICE MEMORY PROPERTIES" />
+  <app-component-indexer class="gfx-buffer-page-row" label="Memory Type Count" />
+  @for (c of memoryTypeCount; track c) {
+    <app-component-divider class="gfx-buffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <app-component-numeric class="gfx-buffer-page-row" label="Property Flags" />
+    <app-component-numeric class="gfx-buffer-page-row" label="Heap Index" />
+  }
+  <app-component-indexer class="gfx-buffer-page-row" label="Memory Heap Count" />
+  @for (c of memoryHeapCount; track c) {
+    <app-component-divider class="gfx-buffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+    <app-component-numeric class="gfx-buffer-page-row" label="Size" />
+    <app-component-numeric class="gfx-buffer-page-row" label="Flags" />
+  }
+  <app-component-numeric class="gfx-buffer-page-row" label="Device Size" />
+  <app-component-divider class="gfx-buffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-text class="gfx-buffer-page-comments" placeholder="comments . . ." />
+  <div class="gfx-buffer-page-bottom-spacer"></div>
+</form>
