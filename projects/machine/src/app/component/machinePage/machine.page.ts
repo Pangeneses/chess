@@ -303,6 +303,39 @@ export class MachinePage {
       case 'PipelinePage':
         this.router.navigate(['/pages/pipeline']);
         break;
+      case 'BackBufferPage':
+        this.router.navigate(['/pages/pipeline/backbuffer']);
+        break;
+      case 'InstancePage':
+        this.router.navigate(['/pages/pipeline/stage']);
+        break;
+      case 'SurfacePage':
+        this.router.navigate(['/pages/pipeline/stage/surface']);
+        break;
+      case 'DevicePage':
+        this.router.navigate(['/pages/pipeline/stage/device']);
+        break;
+      case 'QueuePage':
+        this.router.navigate(['/pages/pipeline/stage/queue']);
+        break;
+      case 'SemaphorePage':
+        this.router.navigate(['/pages/pipeline/stage/semaphore']);
+        break;
+      case 'CMDBufferPage':
+        this.router.navigate(['/pages/pipeline/stage/cmdbuffer']);
+        break;
+      case 'BufferPage':
+        this.router.navigate(['/pages/pipeline/stage/buffer']);
+        break;
+      case 'BarrierPage':
+        this.router.navigate(['/pages/pipeline/stage/barrier']);
+        break;
+      case 'MemoryPage':
+        this.router.navigate(['/pages/pipeline/stage/memory']);
+        break;
+      case 'AllocationPage':
+        this.router.navigate(['/pages/pipeline/stage/allocation']);
+        break;
       case 'StagePage':
         this.router.navigate(['/pages/pipeline/stage']);
         break;
@@ -523,6 +556,22 @@ export class MachinePage {
       id: 'PipelinePage',
       label: 'Pipeline',
       children: [
+        {
+          id: 'BackBufferPage',
+          label: 'Back Buffer',
+          children: [
+            { id: 'InstancePage', label: 'Instance' },
+            { id: 'SurfacePage', label: 'Surface' },
+            { id: 'DevicePage', label: 'Device' },
+            { id: 'QueuePage', label: 'Queue' },
+            { id: 'SemaphorePage', label: 'Semaphore' },
+            { id: 'CMDBufferPage', label: 'CMD Buffer' },
+            { id: 'BufferPage', label: 'Buffer' },
+            { id: 'BarrierPage', label: 'Barrier' },
+            { id: 'MemoryPage', label: 'Memory' },
+            { id: 'AllocationPage', label: 'Allocation' },
+          ],
+        },
         {
           id: 'StagePage',
           label: 'Stage',
