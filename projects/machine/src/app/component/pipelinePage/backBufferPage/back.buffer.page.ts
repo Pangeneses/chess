@@ -9,7 +9,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 
 @Component({
-  selector: 'app-page-application',
+  selector: 'app-page-back-buffer',
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -19,8 +19,8 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
     DividerComponent,
     TextComponent,
   ],
-  templateUrl: './application.page.html',
-  styleUrls: ['./application.page.scss'],
+  templateUrl: './back.buffer.page.html',
+  styleUrls: ['./back.buffer.page.scss'],
 })
 export class BackBufferPage {
   form = new FormGroup({});
