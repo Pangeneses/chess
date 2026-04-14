@@ -37,7 +37,7 @@ import { IndexerComponent } from '@geia/component/visualComponents/indexerCompon
 export class MeshPage {
   form = new FormGroup({});
 
-  submeshCount = 0;
+  submeshCount: number [] = [0];
 
   constructor() {}
 
