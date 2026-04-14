@@ -1,13 +1,29 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
+import { BooleanComponent } from '@geia/component/visualComponents/booleanComponent/boolean.component';
 
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
+import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
+import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
+import { ListComponent } from '@geia/component/visualComponents/listComponent/list.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
+import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 
 @Component({
   selector: 'app-page-output',
-  imports: [CommonModule, ReactiveFormsModule, DividerComponent, TextComponent],
+  imports: [
+    CommonModule, 
+    ReactiveFormsModule, 
+    UuidComponent,
+    IDComponent,
+    BlockComponent,
+    ListComponent,
+    IndexerComponent,
+    BooleanComponent,
+    DividerComponent, 
+    TextComponent],
   templateUrl: './output.page.html',
   styleUrls: ['./output.page.scss'],
 })

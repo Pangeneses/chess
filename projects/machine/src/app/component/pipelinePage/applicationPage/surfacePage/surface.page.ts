@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { BooleanComponent } from '@geia/component/visualComponents/booleanComponent/boolean.component';
 
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
@@ -20,6 +21,7 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
     NumericComponent,
     IndexerComponent,
     LabelComponent,
+    BooleanComponent,
     DividerComponent,
     TextComponent,
   ],

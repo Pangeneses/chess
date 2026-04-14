@@ -12,6 +12,7 @@ import { BlockComponent } from '@geia/component/visualComponents/blockComponent/
 import { FourMatrixComponent } from '@geia/component/visualComponents/fourMatrixComponent/four.matrix.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
+import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
 
 @Component({
   selector: 'app-page-lod',
@@ -24,6 +25,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
     LabelComponent,
     NumericComponent,
     BooleanComponent,
+    IndexerComponent,
     BlockComponent,
     FourMatrixComponent,
     DividerComponent,
@@ -35,7 +37,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 export class LODPage {
   form = new FormGroup({});
 
-  lodCount = 0;
+  lodCount: number[] = [0];
 
   constructor() {}
 
