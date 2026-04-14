@@ -27,6 +27,8 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 export class SurfacePage {
   form = new FormGroup({});
 
+  presentModes: number[] = [0];
+
   constructor() {}
 
   onUpdate() {}

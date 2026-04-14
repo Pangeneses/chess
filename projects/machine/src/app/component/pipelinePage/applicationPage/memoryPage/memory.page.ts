@@ -29,11 +29,11 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 export class MemoryPage {
   form = new FormGroup({});
 
-  memoryTypeCount = 0;
+  memoryTypeCount: number[] = [0];
 
-  memoryHeapCount = 0;
+  memoryHeapCount: number[] = [0];
 
-  allocationIDs = 0;
+  allocationIDs: number[] = [0];
 
   constructor() {}
 

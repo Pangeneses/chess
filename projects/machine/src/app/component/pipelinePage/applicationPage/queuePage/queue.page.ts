@@ -27,11 +27,11 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 export class QueuePage {
   form = new FormGroup({});
 
-  familyProperties = 0;
+  familyProperties: number[] = [0];
 
-  queueCreateInfoList = 0;
+  queueCreateInfoList: number[] = [0];
 
-  queueCreateInfoListPriorites = 0;
+  queueCreateInfoListPriorites: number[] = [0];
 
   constructor() {}
 
