@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ApplicationPage } from './application.page';
+import { BackBufferPage } from './back.buffer.page';
 
-describe('ApplicationPage', () => {
-  let Page: ApplicationPage;
-  let fixture: ComponentFixture<ApplicationPage>;
+describe('BackBufferPage', () => {
+  let Page: BackBufferPage;
+  let fixture: ComponentFixture<BackBufferPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ApplicationPage],
+      imports: [BackBufferPage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ApplicationPage);
+    fixture = TestBed.createComponent(BackBufferPage);
     Page = fixture.componentInstance;
     fixture.detectChanges();
   });

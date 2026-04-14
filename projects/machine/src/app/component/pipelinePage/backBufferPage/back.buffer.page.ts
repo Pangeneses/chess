@@ -22,7 +22,7 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
   templateUrl: './application.page.html',
   styleUrls: ['./application.page.scss'],
 })
-export class ApplicationPage {
+export class BackBufferPage {
   form = new FormGroup({});
 
   constructor() {}
