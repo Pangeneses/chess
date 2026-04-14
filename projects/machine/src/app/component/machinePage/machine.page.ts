@@ -307,34 +307,34 @@ export class MachinePage {
         this.router.navigate(['/pages/pipeline/backbuffer']);
         break;
       case 'InstancePage':
-        this.router.navigate(['/pages/pipeline/stage']);
+        this.router.navigate(['/pages/pipeline/backbuffer/instance']);
         break;
       case 'SurfacePage':
-        this.router.navigate(['/pages/pipeline/stage/surface']);
+        this.router.navigate(['/pages/pipeline/backbuffer/surface']);
         break;
       case 'DevicePage':
-        this.router.navigate(['/pages/pipeline/stage/device']);
+        this.router.navigate(['/pages/pipeline/backbuffer/device']);
         break;
       case 'QueuePage':
-        this.router.navigate(['/pages/pipeline/stage/queue']);
+        this.router.navigate(['/pages/pipeline/backbuffer/queue']);
         break;
       case 'SemaphorePage':
-        this.router.navigate(['/pages/pipeline/stage/semaphore']);
+        this.router.navigate(['/pages/pipeline/backbuffer/semaphore']);
         break;
       case 'CMDBufferPage':
-        this.router.navigate(['/pages/pipeline/stage/cmdbuffer']);
+        this.router.navigate(['/pages/pipeline/backbuffer/cmdbuffer']);
         break;
       case 'GfxBufferPage':
-        this.router.navigate(['/pages/pipeline/stage/gfxbuffer']);
+        this.router.navigate(['/pages/pipeline/backbuffer/gfxbuffer']);
         break;
       case 'BarrierPage':
-        this.router.navigate(['/pages/pipeline/stage/barrier']);
+        this.router.navigate(['/pages/pipeline/backbuffer/barrier']);
         break;
       case 'MemoryPage':
-        this.router.navigate(['/pages/pipeline/stage/memory']);
+        this.router.navigate(['/pages/pipeline/backbuffer/memory']);
         break;
       case 'AllocationPage':
-        this.router.navigate(['/pages/pipeline/stage/allocation']);
+        this.router.navigate(['/pages/pipeline/backbuffer/allocation']);
         break;
       case 'StagePage':
         this.router.navigate(['/pages/pipeline/stage']);
