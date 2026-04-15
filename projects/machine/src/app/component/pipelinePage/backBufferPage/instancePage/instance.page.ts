@@ -73,7 +73,7 @@ export class InstancePage implements OnInit {
     });
   }
 
-  enabledLayerCount(indexed: number) {
+  enabledLayerCount(indexed: any) {
     this.EnabledLayerCount = Array.from({ length: indexed }, (_, i) => i);
     this.form.get('EnabledLayerCount')?.setValue(indexed);
 
@@ -83,7 +83,7 @@ export class InstancePage implements OnInit {
     this.instanceService.patch(id, this.form.value).subscribe();
   }
 
-  enabledExtensionCount(indexed: number) {
+  enabledExtensionCount(indexed: any) {
     this.EnabledExtensionCount = Array.from({ length: indexed }, (_, i) => i);
     this.form.get('EnabledExtensionCount')?.setValue(indexed);
 

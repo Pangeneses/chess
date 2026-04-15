@@ -84,13 +84,7 @@ export class GfxBufferPage implements OnInit {
     });
   }
 
-  onBlur(event: FocusEvent): void {
-    const id = this.form.get('GfxBufferID')?.value;
-    if (!id) return;
-    this.gfxBufferService.patch(id, this.form.value).subscribe();
-  }
-
-  onMemoryTypeCount(count: number) {
+  onMemoryTypeCount(count: any) {
     this.memoryTypeCount = Array.from({ length: count }, (_, i) => i);
     this.form.get('PhysDeviceMemoryTypeCount')?.setValue(count);
     const id = this.form.get('GfxBufferID')?.value;
@@ -98,9 +92,15 @@ export class GfxBufferPage implements OnInit {
     this.gfxBufferService.patch(id, this.form.value).subscribe();
   }
 
-  onMemoryHeapCount(count: number) {
+  onMemoryHeapCount(count: any) {
     this.memoryHeapCount = Array.from({ length: count }, (_, i) => i);
     this.form.get('PhysDeviceMemoryHeapCount')?.setValue(count);
+    const id = this.form.get('GfxBufferID')?.value;
+    if (!id) return;
+    this.gfxBufferService.patch(id, this.form.value).subscribe();
+  }
+
+  onBlur(event: FocusEvent): void {
     const id = this.form.get('GfxBufferID')?.value;
     if (!id) return;
     this.gfxBufferService.patch(id, this.form.value).subscribe();

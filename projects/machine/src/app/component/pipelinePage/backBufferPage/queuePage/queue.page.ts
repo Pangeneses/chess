@@ -95,7 +95,7 @@ export class QueuePage implements OnInit {
     });
   }
 
-  onFamilyCount(count: number) {
+  onFamilyCount(count: any) {
     this.familyProperties = Array.from({ length: count }, (_, i) => i);
     this.form.get('FamilyCount')?.setValue(count);
     const id = this.form.get('QueueID')?.value;
@@ -103,7 +103,7 @@ export class QueuePage implements OnInit {
     this.queueService.patch(id, this.form.value).subscribe();
   }
 
-  onCreateInfoCount(count: number) {
+  onCreateInfoCount(count: any) {
     this.queueCreateInfoList = Array.from({ length: count }, (_, i) => i);
     this.form.get('CreateInfoCount')?.setValue(count);
     const id = this.form.get('QueueID')?.value;
@@ -111,7 +111,7 @@ export class QueuePage implements OnInit {
     this.queueService.patch(id, this.form.value).subscribe();
   }
 
-  onPriorityCount(createInfoIndex: number, count: number) {
+  onPriorityCount(createInfoIndex: any, count: any) {
     this.queueCreateInfoListPriorities.set(
       createInfoIndex,
       Array.from({ length: count }, (_, i) => i),
