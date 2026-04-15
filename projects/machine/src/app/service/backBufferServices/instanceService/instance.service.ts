@@ -10,7 +10,7 @@ import { Instance, InstanceExtended } from '../../../types/backBufferTypes/insta
 
 @Injectable({ providedIn: 'root' })
 export class InstanceService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/instance';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/instance';
 
   private subject = new BehaviorSubject<InstanceExtended[]>([]);
   readonly instances$ = this.subject.asObservable();

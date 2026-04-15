@@ -10,14 +10,17 @@ import { GfxBuffer, GfxBufferExtended } from '../../../types/backBufferTypes/gfx
 
 @Injectable({ providedIn: 'root' })
 export class GfxBufferService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/gfxbuffer';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/gfxbuffer';
 
   private subject = new BehaviorSubject<GfxBufferExtended[]>([]);
   readonly gfxBuffers$ = this.subject.asObservable();
 
   schemaID = '';
 
-  constructor(private http: HttpClient, private fb: FormBuilder) {
+  constructor(
+    private http: HttpClient,
+    private fb: FormBuilder,
+  ) {
     this.fetch().subscribe(() => {
       if (this.subject.value.length === 0) {
         const blank: GfxBuffer = this.normalize({});
@@ -28,22 +31,22 @@ export class GfxBufferService {
 
   buildForm(gfxBuffer?: GfxBufferExtended): FormGroup {
     return this.fb.group({
-      SchemaID:                  [this.schemaID],
-      GfxBufferID:               [gfxBuffer?.GfxBufferID ?? ''],
-      Size:                      [gfxBuffer?.Size ?? 0],
-      Usage:                     [gfxBuffer?.Usage ?? 0],
-      SharingMode:               [gfxBuffer?.SharingMode ?? 0],
-      QueueFamilyIndices:        [gfxBuffer?.QueueFamilyIndices ?? 0],
-      MemorySize:                [gfxBuffer?.MemorySize ?? 0],
-      MemoryAlignment:           [gfxBuffer?.MemoryAlignment ?? 0],
-      MemoryTypBits:             [gfxBuffer?.MemoryTypBits ?? 0],
-      AllocationSize:            [gfxBuffer?.AllocationSize ?? 0],
+      SchemaID: [this.schemaID],
+      GfxBufferID: [gfxBuffer?.GfxBufferID ?? ''],
+      Size: [gfxBuffer?.Size ?? 0],
+      Usage: [gfxBuffer?.Usage ?? 0],
+      SharingMode: [gfxBuffer?.SharingMode ?? 0],
+      QueueFamilyIndices: [gfxBuffer?.QueueFamilyIndices ?? 0],
+      MemorySize: [gfxBuffer?.MemorySize ?? 0],
+      MemoryAlignment: [gfxBuffer?.MemoryAlignment ?? 0],
+      MemoryTypBits: [gfxBuffer?.MemoryTypBits ?? 0],
+      AllocationSize: [gfxBuffer?.AllocationSize ?? 0],
       AllocationMemoryTypeIndex: [gfxBuffer?.AllocationMemoryTypeIndex ?? 0],
       PhysDeviceMemoryTypeCount: [gfxBuffer?.PhysDeviceMemoryTypeCount ?? 0],
       PhysDeviceMemoryHeapCount: [gfxBuffer?.PhysDeviceMemoryHeapCount ?? 0],
-      DeviceSize:                [gfxBuffer?.DeviceSize ?? 0],
-      Comments:                  [gfxBuffer?.Comments ?? ''],
-      CreatedDate:               [gfxBuffer?.CreatedDate ?? ''],
+      DeviceSize: [gfxBuffer?.DeviceSize ?? 0],
+      Comments: [gfxBuffer?.Comments ?? ''],
+      CreatedDate: [gfxBuffer?.CreatedDate ?? ''],
     });
   }
 
@@ -51,28 +54,26 @@ export class GfxBufferService {
      Normalization
   ------------------------------------------------------- */
   private normalize = (data: any): GfxBufferExtended => ({
-    SchemaID:                  this.schemaID,
-    GfxBufferID:               data.GfxBufferID ?? data._id ?? '',
-    Size:                      data.Size ?? 0,
-    Usage:                     data.Usage ?? 0,
-    SharingMode:               data.SharingMode ?? 0,
-    QueueFamilyIndices:        data.QueueFamilyIndices ?? 0,
-    MemorySize:                data.MemorySize ?? 0,
-    MemoryAlignment:           data.MemoryAlignment ?? 0,
-    MemoryTypBits:             data.MemoryTypBits ?? 0,
-    AllocationSize:            data.AllocationSize ?? 0,
+    SchemaID: this.schemaID,
+    GfxBufferID: data.GfxBufferID ?? data._id ?? '',
+    Size: data.Size ?? 0,
+    Usage: data.Usage ?? 0,
+    SharingMode: data.SharingMode ?? 0,
+    QueueFamilyIndices: data.QueueFamilyIndices ?? 0,
+    MemorySize: data.MemorySize ?? 0,
+    MemoryAlignment: data.MemoryAlignment ?? 0,
+    MemoryTypBits: data.MemoryTypBits ?? 0,
+    AllocationSize: data.AllocationSize ?? 0,
     AllocationMemoryTypeIndex: data.AllocationMemoryTypeIndex ?? 0,
     PhysDeviceMemoryTypeCount: data.PhysDeviceMemoryTypeCount ?? 0,
-    PhysDeviceMemoryType:      Array.isArray(data.PhysDeviceMemoryType)
+    PhysDeviceMemoryType: Array.isArray(data.PhysDeviceMemoryType)
       ? data.PhysDeviceMemoryType.map((m: any) => ({ PropertyFlags: m.PropertyFlags ?? 0, HeapIndex: m.HeapIndex ?? 0 }))
       : [],
     PhysDeviceMemoryHeapCount: data.PhysDeviceMemoryHeapCount ?? 0,
-    PhysDeviceMemoryHeap:      Array.isArray(data.PhysDeviceMemoryHeap)
-      ? data.PhysDeviceMemoryHeap.map((h: any) => ({ Size: h.Size ?? 0, Flags: h.Flags ?? 0 }))
-      : [],
-    DeviceSize:                data.DeviceSize ?? 0,
-    Comments:                  data.Comments ?? '',
-    CreatedDate:               data.CreatedDate ?? new Date().toISOString(),
+    PhysDeviceMemoryHeap: Array.isArray(data.PhysDeviceMemoryHeap) ? data.PhysDeviceMemoryHeap.map((h: any) => ({ Size: h.Size ?? 0, Flags: h.Flags ?? 0 })) : [],
+    DeviceSize: data.DeviceSize ?? 0,
+    Comments: data.Comments ?? '',
+    CreatedDate: data.CreatedDate ?? new Date().toISOString(),
   });
 
   /* -------------------------------------------------------
@@ -83,9 +84,7 @@ export class GfxBufferService {
     [...this.subject.value, ...incoming].forEach((g) => {
       if (g.GfxBufferID) map.set(g.GfxBufferID, g);
     });
-    const merged = [...map.values()].sort(
-      (a, b) => new Date(b.CreatedDate).getTime() - new Date(a.CreatedDate).getTime()
-    );
+    const merged = [...map.values()].sort((a, b) => new Date(b.CreatedDate).getTime() - new Date(a.CreatedDate).getTime());
     this.subject.next(merged);
   }
 
@@ -97,7 +96,10 @@ export class GfxBufferService {
       map((res) => (res.GfxBuffers ?? res) as any[]),
       map((arr) => arr.map(this.normalize)),
       tap((list) => this.merge(list)),
-      catchError((err) => { console.error('Fetch gfx buffers error:', err); return of([]); })
+      catchError((err) => {
+        console.error('Fetch gfx buffers error:', err);
+        return of([]);
+      }),
     );
   }
 
@@ -108,7 +110,10 @@ export class GfxBufferService {
         this.merge([g]);
         this.currentIndex = this.subject.value.length - 1;
       }),
-      catchError((err) => { console.error('Create gfx buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Create gfx buffer error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -116,7 +121,10 @@ export class GfxBufferService {
     return this.http.get<any>(`${this.API}/${id}`).pipe(
       map((res) => this.normalize(res.GfxBuffer ?? res)),
       tap((g) => this.merge([g])),
-      catchError((err) => { console.error('Get gfx buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Get gfx buffer error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -124,7 +132,10 @@ export class GfxBufferService {
     return this.http.put<any>(`${this.API}/${id}`, gfxBuffer).pipe(
       map((res) => this.normalize(res.GfxBuffer ?? res)),
       tap((g) => this.merge([g])),
-      catchError((err) => { console.error('Update gfx buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Update gfx buffer error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -132,7 +143,10 @@ export class GfxBufferService {
     return this.http.patch<any>(`${this.API}/${id}`, updates).pipe(
       map((res) => this.normalize(res.GfxBuffer ?? res)),
       tap((g) => this.merge([g])),
-      catchError((err) => { console.error('Patch gfx buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Patch gfx buffer error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -141,21 +155,26 @@ export class GfxBufferService {
       tap(() => {
         this.subject.next(this.subject.value.filter((g) => g.GfxBufferID !== id));
       }),
-      catchError((err) => { console.error('Delete gfx buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Delete gfx buffer error:', err);
+        throw err;
+      }),
     );
   }
 
   /* -------------------------------------------------------
      Local State
   ------------------------------------------------------- */
-  addToState(gfxBuffer: GfxBufferExtended): void { this.merge([gfxBuffer]); }
+  addToState(gfxBuffer: GfxBufferExtended): void {
+    this.merge([gfxBuffer]);
+  }
 
   removeFromState(id: string): void {
     this.subject.next(this.subject.value.filter((g) => g.GfxBufferID !== id));
   }
 
   updateInState(id: string, updates: Partial<GfxBufferExtended>): void {
-    this.subject.next(this.subject.value.map((g) => g.GfxBufferID === id ? { ...g, ...updates } : g));
+    this.subject.next(this.subject.value.map((g) => (g.GfxBufferID === id ? { ...g, ...updates } : g)));
   }
 
   /* -------------------------------------------------------
@@ -163,7 +182,9 @@ export class GfxBufferService {
   ------------------------------------------------------- */
   private currentIndex = 0;
 
-  current(): GfxBufferExtended | undefined { return this.subject.value[this.currentIndex]; }
+  current(): GfxBufferExtended | undefined {
+    return this.subject.value[this.currentIndex];
+  }
 
   next(): GfxBufferExtended | undefined {
     if (this.currentIndex < this.subject.value.length - 1) this.currentIndex++;
@@ -187,6 +208,10 @@ export class GfxBufferService {
     return this.current();
   }
 
-  get count(): number { return this.subject.value.length; }
-  get index(): number { return this.currentIndex; }
+  get count(): number {
+    return this.subject.value.length;
+  }
+  get index(): number {
+    return this.currentIndex;
+  }
 }

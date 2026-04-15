@@ -10,14 +10,17 @@ import { CMDBuffer, CMDBufferExtended } from '../../../types/backBufferTypes/cmd
 
 @Injectable({ providedIn: 'root' })
 export class CMDBufferService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/cmdbuffer';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/cmdbuffer';
 
   private subject = new BehaviorSubject<CMDBufferExtended[]>([]);
   readonly cmdBuffers$ = this.subject.asObservable();
 
   schemaID = '';
 
-  constructor(private http: HttpClient, private fb: FormBuilder) {
+  constructor(
+    private http: HttpClient,
+    private fb: FormBuilder,
+  ) {
     this.fetch().subscribe(() => {
       if (this.subject.value.length === 0) {
         const blank: CMDBuffer = this.normalize({});
@@ -28,14 +31,14 @@ export class CMDBufferService {
 
   buildForm(cmdBuffer?: CMDBufferExtended): FormGroup {
     return this.fb.group({
-      SchemaID:                [this.schemaID],
-      CMDBufferID:             [cmdBuffer?.CMDBufferID ?? ''],
+      SchemaID: [this.schemaID],
+      CMDBufferID: [cmdBuffer?.CMDBufferID ?? ''],
       CommandQueueFamilyIndex: [cmdBuffer?.CommandQueueFamilyIndex ?? 0],
-      CommandQueueFlags:       [cmdBuffer?.CommandQueueFlags ?? 0],
-      CommandBufferLevel:      [cmdBuffer?.CommandBufferLevel ?? 0],
-      CommandBufferCount:      [cmdBuffer?.CommandBufferCount ?? 0],
-      Comments:                [cmdBuffer?.Comments ?? ''],
-      CreatedDate:             [cmdBuffer?.CreatedDate ?? ''],
+      CommandQueueFlags: [cmdBuffer?.CommandQueueFlags ?? 0],
+      CommandBufferLevel: [cmdBuffer?.CommandBufferLevel ?? 0],
+      CommandBufferCount: [cmdBuffer?.CommandBufferCount ?? 0],
+      Comments: [cmdBuffer?.Comments ?? ''],
+      CreatedDate: [cmdBuffer?.CreatedDate ?? ''],
     });
   }
 
@@ -43,14 +46,14 @@ export class CMDBufferService {
      Normalization
   ------------------------------------------------------- */
   private normalize = (data: any): CMDBufferExtended => ({
-    SchemaID:                this.schemaID,
-    CMDBufferID:             data.CMDBufferID ?? data._id ?? '',
+    SchemaID: this.schemaID,
+    CMDBufferID: data.CMDBufferID ?? data._id ?? '',
     CommandQueueFamilyIndex: data.CommandQueueFamilyIndex ?? 0,
-    CommandQueueFlags:       data.CommandQueueFlags ?? 0,
-    CommandBufferLevel:      data.CommandBufferLevel ?? 0,
-    CommandBufferCount:      data.CommandBufferCount ?? 0,
-    Comments:                data.Comments ?? '',
-    CreatedDate:             data.CreatedDate ?? new Date().toISOString(),
+    CommandQueueFlags: data.CommandQueueFlags ?? 0,
+    CommandBufferLevel: data.CommandBufferLevel ?? 0,
+    CommandBufferCount: data.CommandBufferCount ?? 0,
+    Comments: data.Comments ?? '',
+    CreatedDate: data.CreatedDate ?? new Date().toISOString(),
   });
 
   /* -------------------------------------------------------
@@ -61,9 +64,7 @@ export class CMDBufferService {
     [...this.subject.value, ...incoming].forEach((c) => {
       if (c.CMDBufferID) map.set(c.CMDBufferID, c);
     });
-    const merged = [...map.values()].sort(
-      (a, b) => new Date(b.CreatedDate).getTime() - new Date(a.CreatedDate).getTime()
-    );
+    const merged = [...map.values()].sort((a, b) => new Date(b.CreatedDate).getTime() - new Date(a.CreatedDate).getTime());
     this.subject.next(merged);
   }
 
@@ -75,7 +76,10 @@ export class CMDBufferService {
       map((res) => (res.CMDBuffers ?? res) as any[]),
       map((arr) => arr.map(this.normalize)),
       tap((list) => this.merge(list)),
-      catchError((err) => { console.error('Fetch cmd buffers error:', err); return of([]); })
+      catchError((err) => {
+        console.error('Fetch cmd buffers error:', err);
+        return of([]);
+      }),
     );
   }
 
@@ -86,7 +90,10 @@ export class CMDBufferService {
         this.merge([c]);
         this.currentIndex = this.subject.value.length - 1;
       }),
-      catchError((err) => { console.error('Create cmd buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Create cmd buffer error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -94,7 +101,10 @@ export class CMDBufferService {
     return this.http.get<any>(`${this.API}/${id}`).pipe(
       map((res) => this.normalize(res.CMDBuffer ?? res)),
       tap((c) => this.merge([c])),
-      catchError((err) => { console.error('Get cmd buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Get cmd buffer error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -102,7 +112,10 @@ export class CMDBufferService {
     return this.http.put<any>(`${this.API}/${id}`, cmdBuffer).pipe(
       map((res) => this.normalize(res.CMDBuffer ?? res)),
       tap((c) => this.merge([c])),
-      catchError((err) => { console.error('Update cmd buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Update cmd buffer error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -110,7 +123,10 @@ export class CMDBufferService {
     return this.http.patch<any>(`${this.API}/${id}`, updates).pipe(
       map((res) => this.normalize(res.CMDBuffer ?? res)),
       tap((c) => this.merge([c])),
-      catchError((err) => { console.error('Patch cmd buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Patch cmd buffer error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -119,21 +135,26 @@ export class CMDBufferService {
       tap(() => {
         this.subject.next(this.subject.value.filter((c) => c.CMDBufferID !== id));
       }),
-      catchError((err) => { console.error('Delete cmd buffer error:', err); throw err; })
+      catchError((err) => {
+        console.error('Delete cmd buffer error:', err);
+        throw err;
+      }),
     );
   }
 
   /* -------------------------------------------------------
      Local State
   ------------------------------------------------------- */
-  addToState(cmdBuffer: CMDBufferExtended): void { this.merge([cmdBuffer]); }
+  addToState(cmdBuffer: CMDBufferExtended): void {
+    this.merge([cmdBuffer]);
+  }
 
   removeFromState(id: string): void {
     this.subject.next(this.subject.value.filter((c) => c.CMDBufferID !== id));
   }
 
   updateInState(id: string, updates: Partial<CMDBufferExtended>): void {
-    this.subject.next(this.subject.value.map((c) => c.CMDBufferID === id ? { ...c, ...updates } : c));
+    this.subject.next(this.subject.value.map((c) => (c.CMDBufferID === id ? { ...c, ...updates } : c)));
   }
 
   /* -------------------------------------------------------
@@ -141,7 +162,9 @@ export class CMDBufferService {
   ------------------------------------------------------- */
   private currentIndex = 0;
 
-  current(): CMDBufferExtended | undefined { return this.subject.value[this.currentIndex]; }
+  current(): CMDBufferExtended | undefined {
+    return this.subject.value[this.currentIndex];
+  }
 
   next(): CMDBufferExtended | undefined {
     if (this.currentIndex < this.subject.value.length - 1) this.currentIndex++;
@@ -165,6 +188,10 @@ export class CMDBufferService {
     return this.current();
   }
 
-  get count(): number { return this.subject.value.length; }
-  get index(): number { return this.currentIndex; }
+  get count(): number {
+    return this.subject.value.length;
+  }
+  get index(): number {
+    return this.currentIndex;
+  }
 }

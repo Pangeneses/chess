@@ -10,7 +10,7 @@ import { environment } from '@geia/environments/environment';
   styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent implements AfterViewInit {
-  LANDING_API = environment.endpoints.sapphire.baseV1 + '/landing';
+  LANDING_API = environment.endpoints.sapphire.baseV1 + '/machine/landing';
   SAPPHIRE_REPO = environment.endpoints.landing.public;
 
   private doc = inject(DOCUMENT);

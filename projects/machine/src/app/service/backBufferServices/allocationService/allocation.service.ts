@@ -10,14 +10,17 @@ import { Allocation, AllocationExtended } from '../../../types/backBufferTypes/a
 
 @Injectable({ providedIn: 'root' })
 export class AllocationService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/allocation';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/allocation';
 
   private subject = new BehaviorSubject<AllocationExtended[]>([]);
   readonly allocations$ = this.subject.asObservable();
 
   schemaID = '';
 
-  constructor(private http: HttpClient, private fb: FormBuilder) {
+  constructor(
+    private http: HttpClient,
+    private fb: FormBuilder,
+  ) {
     this.fetch().subscribe(() => {
       if (this.subject.value.length === 0) {
         const blank: Allocation = this.normalize({});
@@ -28,19 +31,19 @@ export class AllocationService {
 
   buildForm(allocation?: AllocationExtended): FormGroup {
     return this.fb.group({
-      SchemaID:        [this.schemaID],
-      AllocationID:    [allocation?.AllocationID ?? ''],
-      AllocationSize:  [allocation?.AllocationSize ?? 0],
+      SchemaID: [this.schemaID],
+      AllocationID: [allocation?.AllocationID ?? ''],
+      AllocationSize: [allocation?.AllocationSize ?? 0],
       MemoryTypeIndex: [allocation?.MemoryTypeIndex ?? 0],
-      Size:            [allocation?.Size ?? 0],
-      Alignment:       [allocation?.Alignment ?? 0],
-      MemoryTypeBits:  [allocation?.MemoryTypeBits ?? 0],
-      DeviceMemoryID:  [allocation?.DeviceMemoryID ?? ''],
-      MappedOffset:    [allocation?.MappedOffset ?? 0],
-      MappedSize:      [allocation?.MappedSize ?? 0],
-      IsMapped:        [allocation?.IsMapped ?? false],
-      Comments:        [allocation?.Comments ?? ''],
-      CreatedDate:     [allocation?.CreatedDate ?? ''],
+      Size: [allocation?.Size ?? 0],
+      Alignment: [allocation?.Alignment ?? 0],
+      MemoryTypeBits: [allocation?.MemoryTypeBits ?? 0],
+      DeviceMemoryID: [allocation?.DeviceMemoryID ?? ''],
+      MappedOffset: [allocation?.MappedOffset ?? 0],
+      MappedSize: [allocation?.MappedSize ?? 0],
+      IsMapped: [allocation?.IsMapped ?? false],
+      Comments: [allocation?.Comments ?? ''],
+      CreatedDate: [allocation?.CreatedDate ?? ''],
     });
   }
 
@@ -48,19 +51,19 @@ export class AllocationService {
      Normalization
   ------------------------------------------------------- */
   private normalize = (data: any): AllocationExtended => ({
-    SchemaID:        this.schemaID,
-    AllocationID:    data.AllocationID ?? data._id ?? '',
-    AllocationSize:  data.AllocationSize ?? 0,
+    SchemaID: this.schemaID,
+    AllocationID: data.AllocationID ?? data._id ?? '',
+    AllocationSize: data.AllocationSize ?? 0,
     MemoryTypeIndex: data.MemoryTypeIndex ?? 0,
-    Size:            data.Size ?? 0,
-    Alignment:       data.Alignment ?? 0,
-    MemoryTypeBits:  data.MemoryTypeBits ?? 0,
-    DeviceMemoryID:  data.DeviceMemoryID ?? '',
-    MappedOffset:    data.MappedOffset ?? 0,
-    MappedSize:      data.MappedSize ?? 0,
-    IsMapped:        data.IsMapped ?? false,
-    Comments:        data.Comments ?? '',
-    CreatedDate:     data.CreatedDate ?? new Date().toISOString(),
+    Size: data.Size ?? 0,
+    Alignment: data.Alignment ?? 0,
+    MemoryTypeBits: data.MemoryTypeBits ?? 0,
+    DeviceMemoryID: data.DeviceMemoryID ?? '',
+    MappedOffset: data.MappedOffset ?? 0,
+    MappedSize: data.MappedSize ?? 0,
+    IsMapped: data.IsMapped ?? false,
+    Comments: data.Comments ?? '',
+    CreatedDate: data.CreatedDate ?? new Date().toISOString(),
   });
 
   /* -------------------------------------------------------
@@ -71,9 +74,7 @@ export class AllocationService {
     [...this.subject.value, ...incoming].forEach((a) => {
       if (a.AllocationID) map.set(a.AllocationID, a);
     });
-    const merged = [...map.values()].sort(
-      (a, b) => new Date(b.CreatedDate).getTime() - new Date(a.CreatedDate).getTime()
-    );
+    const merged = [...map.values()].sort((a, b) => new Date(b.CreatedDate).getTime() - new Date(a.CreatedDate).getTime());
     this.subject.next(merged);
   }
 
@@ -85,7 +86,10 @@ export class AllocationService {
       map((res) => (res.Allocations ?? res) as any[]),
       map((arr) => arr.map(this.normalize)),
       tap((list) => this.merge(list)),
-      catchError((err) => { console.error('Fetch allocations error:', err); return of([]); })
+      catchError((err) => {
+        console.error('Fetch allocations error:', err);
+        return of([]);
+      }),
     );
   }
 
@@ -96,7 +100,10 @@ export class AllocationService {
         this.merge([a]);
         this.currentIndex = this.subject.value.length - 1;
       }),
-      catchError((err) => { console.error('Create allocation error:', err); throw err; })
+      catchError((err) => {
+        console.error('Create allocation error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -104,7 +111,10 @@ export class AllocationService {
     return this.http.get<any>(`${this.API}/${id}`).pipe(
       map((res) => this.normalize(res.Allocation ?? res)),
       tap((a) => this.merge([a])),
-      catchError((err) => { console.error('Get allocation error:', err); throw err; })
+      catchError((err) => {
+        console.error('Get allocation error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -112,7 +122,10 @@ export class AllocationService {
     return this.http.put<any>(`${this.API}/${id}`, allocation).pipe(
       map((res) => this.normalize(res.Allocation ?? res)),
       tap((a) => this.merge([a])),
-      catchError((err) => { console.error('Update allocation error:', err); throw err; })
+      catchError((err) => {
+        console.error('Update allocation error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -120,7 +133,10 @@ export class AllocationService {
     return this.http.patch<any>(`${this.API}/${id}`, updates).pipe(
       map((res) => this.normalize(res.Allocation ?? res)),
       tap((a) => this.merge([a])),
-      catchError((err) => { console.error('Patch allocation error:', err); throw err; })
+      catchError((err) => {
+        console.error('Patch allocation error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -129,21 +145,26 @@ export class AllocationService {
       tap(() => {
         this.subject.next(this.subject.value.filter((a) => a.AllocationID !== id));
       }),
-      catchError((err) => { console.error('Delete allocation error:', err); throw err; })
+      catchError((err) => {
+        console.error('Delete allocation error:', err);
+        throw err;
+      }),
     );
   }
 
   /* -------------------------------------------------------
      Local State
   ------------------------------------------------------- */
-  addToState(allocation: AllocationExtended): void { this.merge([allocation]); }
+  addToState(allocation: AllocationExtended): void {
+    this.merge([allocation]);
+  }
 
   removeFromState(id: string): void {
     this.subject.next(this.subject.value.filter((a) => a.AllocationID !== id));
   }
 
   updateInState(id: string, updates: Partial<AllocationExtended>): void {
-    this.subject.next(this.subject.value.map((a) => a.AllocationID === id ? { ...a, ...updates } : a));
+    this.subject.next(this.subject.value.map((a) => (a.AllocationID === id ? { ...a, ...updates } : a)));
   }
 
   /* -------------------------------------------------------
@@ -151,7 +172,9 @@ export class AllocationService {
   ------------------------------------------------------- */
   private currentIndex = 0;
 
-  current(): AllocationExtended | undefined { return this.subject.value[this.currentIndex]; }
+  current(): AllocationExtended | undefined {
+    return this.subject.value[this.currentIndex];
+  }
 
   next(): AllocationExtended | undefined {
     if (this.currentIndex < this.subject.value.length - 1) this.currentIndex++;
@@ -175,6 +198,10 @@ export class AllocationService {
     return this.current();
   }
 
-  get count(): number { return this.subject.value.length; }
-  get index(): number { return this.currentIndex; }
+  get count(): number {
+    return this.subject.value.length;
+  }
+  get index(): number {
+    return this.currentIndex;
+  }
 }

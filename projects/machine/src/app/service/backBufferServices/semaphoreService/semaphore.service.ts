@@ -10,14 +10,17 @@ import { Semaphore, SemaphoreExtended } from '../../../types/backBufferTypes/sem
 
 @Injectable({ providedIn: 'root' })
 export class SemaphoreService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/semaphore';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/semaphore';
 
   private subject = new BehaviorSubject<SemaphoreExtended[]>([]);
   readonly semaphores$ = this.subject.asObservable();
 
   schemaID = '';
 
-  constructor(private http: HttpClient, private fb: FormBuilder) {
+  constructor(
+    private http: HttpClient,
+    private fb: FormBuilder,
+  ) {
     this.fetch().subscribe(() => {
       if (this.subject.value.length === 0) {
         const blank: Semaphore = this.normalize({});
@@ -28,12 +31,12 @@ export class SemaphoreService {
 
   buildForm(semaphore?: SemaphoreExtended): FormGroup {
     return this.fb.group({
-      SchemaID:                 [this.schemaID],
-      SemaphoreID:              [semaphore?.SemaphoreID ?? ''],
+      SchemaID: [this.schemaID],
+      SemaphoreID: [semaphore?.SemaphoreID ?? ''],
       SemaphoreCreateInfoFlags: [semaphore?.SemaphoreCreateInfoFlags ?? 0],
-      FenceCreateInfoFlags:     [semaphore?.FenceCreateInfoFlags ?? 0],
-      Comments:                 [semaphore?.Comments ?? ''],
-      CreatedDate:              [semaphore?.CreatedDate ?? ''],
+      FenceCreateInfoFlags: [semaphore?.FenceCreateInfoFlags ?? 0],
+      Comments: [semaphore?.Comments ?? ''],
+      CreatedDate: [semaphore?.CreatedDate ?? ''],
     });
   }
 
@@ -41,12 +44,12 @@ export class SemaphoreService {
      Normalization
   ------------------------------------------------------- */
   private normalize = (data: any): SemaphoreExtended => ({
-    SchemaID:                 this.schemaID,
-    SemaphoreID:              data.SemaphoreID ?? data._id ?? '',
+    SchemaID: this.schemaID,
+    SemaphoreID: data.SemaphoreID ?? data._id ?? '',
     SemaphoreCreateInfoFlags: data.SemaphoreCreateInfoFlags ?? 0,
-    FenceCreateInfoFlags:     data.FenceCreateInfoFlags ?? 0,
-    Comments:                 data.Comments ?? '',
-    CreatedDate:              data.CreatedDate ?? new Date().toISOString(),
+    FenceCreateInfoFlags: data.FenceCreateInfoFlags ?? 0,
+    Comments: data.Comments ?? '',
+    CreatedDate: data.CreatedDate ?? new Date().toISOString(),
   });
 
   /* -------------------------------------------------------
@@ -57,9 +60,7 @@ export class SemaphoreService {
     [...this.subject.value, ...incoming].forEach((s) => {
       if (s.SemaphoreID) map.set(s.SemaphoreID, s);
     });
-    const merged = [...map.values()].sort(
-      (a, b) => new Date(b.CreatedDate).getTime() - new Date(a.CreatedDate).getTime()
-    );
+    const merged = [...map.values()].sort((a, b) => new Date(b.CreatedDate).getTime() - new Date(a.CreatedDate).getTime());
     this.subject.next(merged);
   }
 
@@ -71,7 +72,10 @@ export class SemaphoreService {
       map((res) => (res.Semaphores ?? res) as any[]),
       map((arr) => arr.map(this.normalize)),
       tap((list) => this.merge(list)),
-      catchError((err) => { console.error('Fetch semaphores error:', err); return of([]); })
+      catchError((err) => {
+        console.error('Fetch semaphores error:', err);
+        return of([]);
+      }),
     );
   }
 
@@ -82,7 +86,10 @@ export class SemaphoreService {
         this.merge([s]);
         this.currentIndex = this.subject.value.length - 1;
       }),
-      catchError((err) => { console.error('Create semaphore error:', err); throw err; })
+      catchError((err) => {
+        console.error('Create semaphore error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -90,7 +97,10 @@ export class SemaphoreService {
     return this.http.get<any>(`${this.API}/${id}`).pipe(
       map((res) => this.normalize(res.Semaphore ?? res)),
       tap((s) => this.merge([s])),
-      catchError((err) => { console.error('Get semaphore error:', err); throw err; })
+      catchError((err) => {
+        console.error('Get semaphore error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -98,7 +108,10 @@ export class SemaphoreService {
     return this.http.put<any>(`${this.API}/${id}`, semaphore).pipe(
       map((res) => this.normalize(res.Semaphore ?? res)),
       tap((s) => this.merge([s])),
-      catchError((err) => { console.error('Update semaphore error:', err); throw err; })
+      catchError((err) => {
+        console.error('Update semaphore error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -106,7 +119,10 @@ export class SemaphoreService {
     return this.http.patch<any>(`${this.API}/${id}`, updates).pipe(
       map((res) => this.normalize(res.Semaphore ?? res)),
       tap((s) => this.merge([s])),
-      catchError((err) => { console.error('Patch semaphore error:', err); throw err; })
+      catchError((err) => {
+        console.error('Patch semaphore error:', err);
+        throw err;
+      }),
     );
   }
 
@@ -115,21 +131,26 @@ export class SemaphoreService {
       tap(() => {
         this.subject.next(this.subject.value.filter((s) => s.SemaphoreID !== id));
       }),
-      catchError((err) => { console.error('Delete semaphore error:', err); throw err; })
+      catchError((err) => {
+        console.error('Delete semaphore error:', err);
+        throw err;
+      }),
     );
   }
 
   /* -------------------------------------------------------
      Local State
   ------------------------------------------------------- */
-  addToState(semaphore: SemaphoreExtended): void { this.merge([semaphore]); }
+  addToState(semaphore: SemaphoreExtended): void {
+    this.merge([semaphore]);
+  }
 
   removeFromState(id: string): void {
     this.subject.next(this.subject.value.filter((s) => s.SemaphoreID !== id));
   }
 
   updateInState(id: string, updates: Partial<SemaphoreExtended>): void {
-    this.subject.next(this.subject.value.map((s) => s.SemaphoreID === id ? { ...s, ...updates } : s));
+    this.subject.next(this.subject.value.map((s) => (s.SemaphoreID === id ? { ...s, ...updates } : s)));
   }
 
   /* -------------------------------------------------------
@@ -137,7 +158,9 @@ export class SemaphoreService {
   ------------------------------------------------------- */
   private currentIndex = 0;
 
-  current(): SemaphoreExtended | undefined { return this.subject.value[this.currentIndex]; }
+  current(): SemaphoreExtended | undefined {
+    return this.subject.value[this.currentIndex];
+  }
 
   next(): SemaphoreExtended | undefined {
     if (this.currentIndex < this.subject.value.length - 1) this.currentIndex++;
@@ -161,6 +184,10 @@ export class SemaphoreService {
     return this.current();
   }
 
-  get count(): number { return this.subject.value.length; }
-  get index(): number { return this.currentIndex; }
+  get count(): number {
+    return this.subject.value.length;
+  }
+  get index(): number {
+    return this.currentIndex;
+  }
 }
