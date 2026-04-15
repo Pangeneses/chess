@@ -21,7 +21,7 @@ export class CMDBufferPage implements OnInit {
   form: FormGroup = new FormGroup({});
 
   constructor(
-    private cmdBufferService: CMDBufferService,
+    public cmdBufferService: CMDBufferService,
     private cdr: ChangeDetectorRef,
   ) {
     this.form = cmdBufferService.buildForm();

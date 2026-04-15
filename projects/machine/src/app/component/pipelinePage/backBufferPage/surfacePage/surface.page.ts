@@ -36,7 +36,7 @@ export class SurfacePage implements OnInit {
   PresentModes: number[] = [0];
 
   constructor(
-    private surfaceService: SurfaceService,
+    public surfaceService: SurfaceService,
     private cdr: ChangeDetectorRef,
   ) {
     this.form = surfaceService.buildForm();

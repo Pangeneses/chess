@@ -25,7 +25,7 @@ export class AllocationPage implements OnInit {
   deviceMemoryIDList: string[] = [];
 
   constructor(
-    private allocationService: AllocationService,
+    public allocationService: AllocationService,
     private cdr: ChangeDetectorRef,
   ) {
     this.form = allocationService.buildForm();

@@ -28,7 +28,7 @@ export class MemoryPage implements OnInit {
   allocationIDList: string[] = [];
 
   constructor(
-    private memoryService: MemoryService,
+    public memoryService: MemoryService,
     private cdr: ChangeDetectorRef,
   ) {
     this.form = memoryService.buildForm();

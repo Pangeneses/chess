@@ -25,7 +25,7 @@ export class GfxBufferPage implements OnInit {
   memoryHeapCount: number[] = [];
 
   constructor(
-    private gfxBufferService: GfxBufferService,
+    public gfxBufferService: GfxBufferService,
     private cdr: ChangeDetectorRef,
   ) {
     this.form = gfxBufferService.buildForm();

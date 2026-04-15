@@ -27,7 +27,7 @@ export class InstancePage implements OnInit {
   EnabledExtensionCount: number[] = [0];
 
   constructor(
-    private instanceService: InstanceService,
+    public instanceService: InstanceService,
     private cdr: ChangeDetectorRef,
   ) {
     this.form = instanceService.buildForm();

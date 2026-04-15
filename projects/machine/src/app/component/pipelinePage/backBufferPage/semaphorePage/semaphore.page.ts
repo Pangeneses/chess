@@ -21,7 +21,7 @@ export class SemaphorePage implements OnInit {
   form: FormGroup = new FormGroup({});
 
   constructor(
-    private semaphoreService: SemaphoreService,
+    public semaphoreService: SemaphoreService,
     private cdr: ChangeDetectorRef,
   ) {
     this.form = semaphoreService.buildForm();

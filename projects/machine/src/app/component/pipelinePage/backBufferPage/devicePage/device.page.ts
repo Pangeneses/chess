@@ -26,7 +26,7 @@ export class DevicePage implements OnInit {
   vendorID: string[] = [];
 
   constructor(
-    private deviceService: DeviceService,
+    public deviceService: DeviceService,
     private cdr: ChangeDetectorRef,
   ) {
     this.form = deviceService.buildForm();

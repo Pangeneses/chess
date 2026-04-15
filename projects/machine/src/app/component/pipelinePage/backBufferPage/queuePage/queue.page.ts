@@ -26,7 +26,7 @@ export class QueuePage implements OnInit {
   queueCreateInfoListPriorities: Map<number, number[]> = new Map();
 
   constructor(
-    private queueService: QueueService,
+    public queueService: QueueService,
     private cdr: ChangeDetectorRef,
   ) {
     this.form = queueService.buildForm();
