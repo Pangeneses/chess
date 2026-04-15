@@ -2,7 +2,7 @@
   <div class="ux-label">{{ label }}</div>
 
   <div class="ux-selector">
-    <select class="ux-dropdown" [(ngModel)]="selected" (change)="onInput($event)">
+    <select class="ux-dropdown" [(ngModel)]="txt" (change)="onInput($event)">
       @for (item of list; track item) {
         <option class="ux-item" [ngValue]="item">{{ item }}</option>
       }

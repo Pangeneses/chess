@@ -240,7 +240,7 @@ export class MachinePage {
       case 'AcceleratorPage':
         this.router.navigate(['/pages/io/accelerator']);
         break;
-      case 'DevicePage':
+      case 'IODevicePage':
         this.router.navigate(['/pages/io/iodevice']);
         break;
       case 'StoragePage':

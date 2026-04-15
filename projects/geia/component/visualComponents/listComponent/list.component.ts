@@ -12,7 +12,7 @@ export class ListComponent implements OnChanges {
 
   @Input() list: string[] = [];
   @Input() label: string = '';
-  @Input() selected: string = '';
+  @Input() txt: string = '';
 
   isValid = false;
 
@@ -21,13 +21,13 @@ export class ListComponent implements OnChanges {
   }
 
   ngOnChanges() {
-    if (!this.selected && this.list.length > 0) {
-      this.selected = this.list[0];
+    if (!this.txt && this.list.length > 0) {
+      this.txt = this.list[0];
     }
   }
 
   onInput(event: any) {
-    this.emitSelected.emit(this.selected);
+    this.emitSelected.emit(this.txt);
   }
 }
 
