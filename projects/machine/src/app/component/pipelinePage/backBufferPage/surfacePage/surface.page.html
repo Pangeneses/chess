@@ -29,7 +29,7 @@
   <app-component-numeric class="surface-page-row" label="Image Pre Transform" [txt]="form.get('PreTransform')?.value" />
   <app-component-numeric class="surface-page-row" label="Image Composite Alpha" [txt]="form.get('CompositeAlpha')?.value" />
   <app-component-numeric class="surface-page-row" label="Image Present Mode" [txt]="form.get('ImagePresentMode')?.value" />
-  <app-component-boolean class="surface-page-row" label="Image Clipped" [txt]="form.get('Clipped')?.value" />
+  <app-component-boolean class="surface-page-row" label="Image Clipped" [bool]="form.get('Clipped')?.value" />
   <app-component-label class="surface-page-row" label="IMAGE VIEW CREATE INFO" />
   <app-component-numeric class="surface-page-row" label="View Type" [txt]="form.get('ViewType')?.value" />
   <app-component-numeric class="surface-page-row" label="Format" [txt]="form.get('Format')?.value" />

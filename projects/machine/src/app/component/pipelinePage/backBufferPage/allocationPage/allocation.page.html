@@ -19,7 +19,7 @@
   <app-component-list class="allocation-page-row" label="Device Memory ID" [txt]="form.get('DeviceMemoryID')?.value" [list]="deviceMemoryIDList" />
   <app-component-numeric class="allocation-page-row" label="Mapped Offset" [txt]="form.get('MappedOffset')?.value" />
   <app-component-numeric class="allocation-page-row" label="Mapped Size" [txt]="form.get('MappedSize')?.value" />
-  <app-component-boolean class="allocation-page-row" label="Is Mapped" [txt]="form.get('IsMapped')?.value" />
+  <app-component-boolean class="allocation-page-row" label="Is Mapped" [bool]="form.get('IsMapped')?.value" />
   <app-component-divider class="allocation-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <app-component-text class="allocation-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="allocation-page-bottom-spacer"></div>

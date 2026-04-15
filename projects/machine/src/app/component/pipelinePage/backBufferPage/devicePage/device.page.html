@@ -11,37 +11,37 @@
   <app-component-list class="device-page-row" label="Device ID" [txt]="form.get('DeviceID')?.value" [list]="deviceID" />
   <app-component-list class="device-page-row" label="Vendor ID" [txt]="form.get('VendorID')?.value" [list]="vendorID" />
   <app-component-label class="device-page-row" label="PHYSICAL DEVICE FEATURES" />
-  <app-component-boolean class="device-page-row" label="Robust Buffer Access" [txt]="form.get('RobustBufferAccess')?.value" />
-  <app-component-boolean class="device-page-row" label="Full Draw Index Uint32" [txt]="form.get('FullDrawIndexUint32')?.value" />
-  <app-component-boolean class="device-page-row" label="Image Cube Array" [txt]="form.get('ImageCubeArray')?.value" />
-  <app-component-boolean class="device-page-row" label="Independent Blend" [txt]="form.get('IndependentBlend')?.value" />
-  <app-component-boolean class="device-page-row" label="Geometry Shader" [txt]="form.get('GeometryShader')?.value" />
-  <app-component-boolean class="device-page-row" label="Tessellation Shader" [txt]="form.get('TessellationShader')?.value" />
-  <app-component-boolean class="device-page-row" label="Sample Rate Shading" [txt]="form.get('SampleRateShading')?.value" />
-  <app-component-boolean class="device-page-row" label="Dual Src Blend" [txt]="form.get('DualSrcBlend')?.value" />
-  <app-component-boolean class="device-page-row" label="Logic Op" [txt]="form.get('LogicOp')?.value" />
-  <app-component-boolean class="device-page-row" label="Multi Draw Indirect" [txt]="form.get('MultiDrawIndirect')?.value" />
-  <app-component-boolean class="device-page-row" label="Draw Indirect First Instance" [txt]="form.get('DrawIndirectFirstInstance')?.value" />
-  <app-component-boolean class="device-page-row" label="Depth Clamp" [txt]="form.get('DepthClamp')?.value" />
-  <app-component-boolean class="device-page-row" label="Depth Bias Clamp" [txt]="form.get('DepthBiasClamp')?.value" />
-  <app-component-boolean class="device-page-row" label="Fill Mode Non Solid" [txt]="form.get('FillModeNonSolid')?.value" />
-  <app-component-boolean class="device-page-row" label="Depth Bounds" [txt]="form.get('DepthBounds')?.value" />
-  <app-component-boolean class="device-page-row" label="Wide Lines" [txt]="form.get('WideLines')?.value" />
-  <app-component-boolean class="device-page-row" label="Large Points" [txt]="form.get('LargPoints')?.value" />
-  <app-component-boolean class="device-page-row" label="Alpha To One" [txt]="form.get('AlphaToOne')?.value" />
-  <app-component-boolean class="device-page-row" label="Multi Viewport" [txt]="form.get('MultiViewport')?.value" />
-  <app-component-boolean class="device-page-row" label="Sampler Anisotropy" [txt]="form.get('SamplerAnisotropy')?.value" />
-  <app-component-boolean class="device-page-row" label="Texture Compression ETC2" [txt]="form.get('TextureCompressionETC2')?.value" />
-  <app-component-boolean class="device-page-row" label="Texture Compression ASTC LDR" [txt]="form.get('TextureCompressionASTCLDR')?.value" />
-  <app-component-boolean class="device-page-row" label="Texture Compression BC" [txt]="form.get('TextureCompressionBC')?.value" />
-  <app-component-boolean class="device-page-row" label="Occlusion Query Precise" [txt]="form.get('OcclusionQueryPrecise')?.value" />
-  <app-component-boolean class="device-page-row" label="Pipeline Statistics Query" [txt]="form.get('PipelineStatisticsQuery')?.value" />
-  <app-component-boolean class="device-page-row" label="Shader Float64" [txt]="form.get('ShaderFloat64')?.value" />
-  <app-component-boolean class="device-page-row" label="Shader Int64" [txt]="form.get('ShaderInt64')?.value" />
-  <app-component-boolean class="device-page-row" label="Shader Int16" [txt]="form.get('ShaderInt16')?.value" />
+  <app-component-boolean class="device-page-row" label="Robust Buffer Access" [bool]="form.get('RobustBufferAccess')?.value" />
+  <app-component-boolean class="device-page-row" label="Full Draw Index Uint32" [bool]="form.get('FullDrawIndexUint32')?.value" />
+  <app-component-boolean class="device-page-row" label="Image Cube Array" [bool]="form.get('ImageCubeArray')?.value" />
+  <app-component-boolean class="device-page-row" label="Independent Blend" [bool]="form.get('IndependentBlend')?.value" />
+  <app-component-boolean class="device-page-row" label="Geometry Shader" [bool]="form.get('GeometryShader')?.value" />
+  <app-component-boolean class="device-page-row" label="Tessellation Shader" [bool]="form.get('TessellationShader')?.value" />
+  <app-component-boolean class="device-page-row" label="Sample Rate Shading" [bool]="form.get('SampleRateShading')?.value" />
+  <app-component-boolean class="device-page-row" label="Dual Src Blend" [bool]="form.get('DualSrcBlend')?.value" />
+  <app-component-boolean class="device-page-row" label="Logic Op" [bool]="form.get('LogicOp')?.value" />
+  <app-component-boolean class="device-page-row" label="Multi Draw Indirect" [bool]="form.get('MultiDrawIndirect')?.value" />
+  <app-component-boolean class="device-page-row" label="Draw Indirect First Instance" [bool]="form.get('DrawIndirectFirstInstance')?.value" />
+  <app-component-boolean class="device-page-row" label="Depth Clamp" [bool]="form.get('DepthClamp')?.value" />
+  <app-component-boolean class="device-page-row" label="Depth Bias Clamp" [bool]="form.get('DepthBiasClamp')?.value" />
+  <app-component-boolean class="device-page-row" label="Fill Mode Non Solid" [bool]="form.get('FillModeNonSolid')?.value" />
+  <app-component-boolean class="device-page-row" label="Depth Bounds" [bool]="form.get('DepthBounds')?.value" />
+  <app-component-boolean class="device-page-row" label="Wide Lines" [bool]="form.get('WideLines')?.value" />
+  <app-component-boolean class="device-page-row" label="Large Points" [bool]="form.get('LargPoints')?.value" />
+  <app-component-boolean class="device-page-row" label="Alpha To One" [bool]="form.get('AlphaToOne')?.value" />
+  <app-component-boolean class="device-page-row" label="Multi Viewport" [bool]="form.get('MultiViewport')?.value" />
+  <app-component-boolean class="device-page-row" label="Sampler Anisotropy" [bool]="form.get('SamplerAnisotropy')?.value" />
+  <app-component-boolean class="device-page-row" label="Texture Compression ETC2" [bool]="form.get('TextureCompressionETC2')?.value" />
+  <app-component-boolean class="device-page-row" label="Texture Compression ASTC LDR" [bool]="form.get('TextureCompressionASTCLDR')?.value" />
+  <app-component-boolean class="device-page-row" label="Texture Compression BC" [bool]="form.get('TextureCompressionBC')?.value" />
+  <app-component-boolean class="device-page-row" label="Occlusion Query Precise" [bool]="form.get('OcclusionQueryPrecise')?.value" />
+  <app-component-boolean class="device-page-row" label="Pipeline Statistics Query" [bool]="form.get('PipelineStatisticsQuery')?.value" />
+  <app-component-boolean class="device-page-row" label="Shader Float64" [bool]="form.get('ShaderFloat64')?.value" />
+  <app-component-boolean class="device-page-row" label="Shader Int64" [bool]="form.get('ShaderInt64')?.value" />
+  <app-component-boolean class="device-page-row" label="Shader Int16" [bool]="form.get('ShaderInt16')?.value" />
   <app-component-label class="device-page-row" label="DEVICE CREATE INFO" />
-  <app-component-boolean class="device-page-row" label="Enabled Layer Names" [txt]="form.get('EnabledLayerNames')?.value" />
-  <app-component-boolean class="device-page-row" label="Enabled Extension Names" [txt]="form.get('EnabledExtensionNames')?.value" />
+  <app-component-boolean class="device-page-row" label="Enabled Layer Names" [bool]="form.get('EnabledLayerNames')?.value" />
+  <app-component-boolean class="device-page-row" label="Enabled Extension Names" [bool]="form.get('EnabledExtensionNames')?.value" />
   <app-component-label class="device-page-row" label="PHYSICAL DEVICE LIMITS" />
   <app-component-numeric class="device-page-row" label="Max Image Dimension 2D" [txt]="form.get('MaxImageDimension2D')?.value" />
   <app-component-numeric class="device-page-row" label="Max Image Dimension 3D" [txt]="form.get('MaxImageDimension3D')?.value" />
