@@ -2,7 +2,7 @@
   --offset: 0.2rem;
 }
 
-.cmd.buffer-page-container {
+.cmd-buffer-page-container {
   position: relative;
   inset: 0;
   height: 100%;
@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.cmd.buffer-page-col1 {
+.cmd-buffer-page-col1 {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -27,7 +27,7 @@
   gap: var(--offset);
 }
 
-.cmd.buffer-page-col2 {
+.cmd-buffer-page-col2 {
   flex: 1 1 auto;
   width: 100%;
   display: flex;
@@ -35,7 +35,7 @@
   gap: var(--offset);
 }
 
-.cmd.buffer-page-row {
+.cmd-buffer-page-row {
   flex: 0 0 calc(1.5rem + 2 * var(--offset));
   min-height: 0;
   width: 100%;
@@ -45,7 +45,7 @@
   gap: var(--offset);
 }
 
-.cmd.buffer-page-button {
+.cmd-buffer-page-button {
   flex: 1 1 calc(1.5rem + 2 * var(--offset));
   width: 100%;
   display: flex;
@@ -56,23 +56,23 @@
   border: 1px solid rgb(65, 64, 64);
 }
 
-.cmd.buffer-page-button-txt {
+.cmd-buffer-page-button-txt {
   flex: 1;
   height: 1.5rem;
   border: 1px solid rgb(65, 64, 64);
 }
 
-.cmd.buffer-page-divider {
+.cmd-buffer-page-divider {
   flex: 0 0 1rem;
   width: 100%;
 }
 
-.cmd.buffer-page-comments {
+.cmd-buffer-page-comments {
   flex: 0 0 25rem;
   width: 100%;
 }
 
-.cmd.buffer-page-bottom-spacer {
+.cmd-buffer-page-bottom-spacer {
   flex: 0 0 0.15rem;
 }
 

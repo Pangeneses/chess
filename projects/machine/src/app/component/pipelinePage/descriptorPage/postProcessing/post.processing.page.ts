@@ -30,7 +30,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./post.processing.page.scss'],
 })
 export class PostProcessingPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

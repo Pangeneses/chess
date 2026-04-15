@@ -30,7 +30,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./descriptor.page.scss'],
 })
 export class DescriptorPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

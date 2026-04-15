@@ -12,11 +12,9 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./level.3.account.page.scss'],
 })
 export class Level3AccountPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 
-  onUpdate() {
-    
-  }
+  onUpdate() {}
 }

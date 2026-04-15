@@ -1,5 +1,5 @@
-﻿import { CommonModule } from "@angular/common";
-import { Component } from "@angular/core";
+﻿import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
@@ -13,23 +13,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-widget',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    MMMComponent,
-    IndexerComponent,
-    ChronoComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, MMMComponent, IndexerComponent, ChronoComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './widget.page.html',
   styleUrls: ['./widget.page.scss'],
 })
 export class WidgetPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

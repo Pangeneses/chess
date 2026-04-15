@@ -16,7 +16,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./frame.init.page.scss'],
 })
 export class FrameInitPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   viewports: string[] = [];
 

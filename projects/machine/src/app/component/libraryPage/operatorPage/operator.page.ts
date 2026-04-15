@@ -13,23 +13,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-operator',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    MMMComponent,
-    IndexerComponent,
-    ChronoComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, MMMComponent, IndexerComponent, ChronoComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './operator.page.html',
   styleUrls: ['./operator.page.scss'],
 })
 export class OperatorPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

@@ -12,22 +12,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-processor',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    IndexerComponent,
-    ChronoComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, IndexerComponent, ChronoComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './processor.page.html',
   styleUrls: ['./processor.page.scss'],
 })
 export class ProcessorPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

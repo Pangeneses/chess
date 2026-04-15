@@ -6,10 +6,9 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./email.component.scss'],
 })
 export class EmailComponent {
-
   @Output() emitFind = new EventEmitter<void>();
 
-  @Input() ImpFind = false;
+  @Input() find = false;
 
   @Input() label = '';
   @Input() txt = '';
@@ -35,4 +34,3 @@ export class EmailComponent {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   }
 }
-

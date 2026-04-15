@@ -1,4 +1,4 @@
-import { Component, OnChanges, Output, Input, EventEmitter } from '@angular/core';
+import { Component, OnChanges, Output, Input, EventEmitter, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'app-component-indexer',
@@ -8,9 +8,8 @@ import { Component, OnChanges, Output, Input, EventEmitter } from '@angular/core
 export class IndexerComponent implements OnChanges {
   @Output() emitIndexed = new EventEmitter<number>();
 
-  @Input() list: string[] = [];
-
   @Input() label: string = '';
+  @Input() txt: string = '0';
 
   isValid = false;
 
@@ -22,16 +21,12 @@ export class IndexerComponent implements OnChanges {
   }
 
   ngOnChanges() {
-    if (!this.selected && this.list.length > 0) {
-      this.selected = this.list[0];
-    }
+    this.index = Number(this.txt);
   }
 
   onUp() {
-    if (this.index + 1 !== this.list.length) {
-      return;
-    }
     this.index = this.index + 1;
+    this.txt = this.index.toString();
     this.emitIndexed.emit(this.index);
   }
 
@@ -40,6 +35,7 @@ export class IndexerComponent implements OnChanges {
       return;
     }
     this.index = this.index - 1;
+    this.txt = this.index.toString();
     this.emitIndexed.emit(this.index);
   }
 }

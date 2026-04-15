@@ -30,7 +30,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./skin.page.scss'],
 })
 export class SkinPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

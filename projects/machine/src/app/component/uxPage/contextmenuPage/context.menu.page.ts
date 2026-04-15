@@ -13,23 +13,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-component-context.menu',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    MMMComponent,
-    IndexerComponent,
-    ChronoComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, MMMComponent, IndexerComponent, ChronoComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './context.menu.page.html',
   styleUrls: ['./context.menu.page.scss'],
 })
 export class ContextMenuPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

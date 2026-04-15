@@ -13,23 +13,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-return',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    MMMComponent,
-    IndexerComponent,
-    ChronoComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, MMMComponent, IndexerComponent, ChronoComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './return.page.html',
   styleUrls: ['./return.page.scss'],
 })
 export class ReturnPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

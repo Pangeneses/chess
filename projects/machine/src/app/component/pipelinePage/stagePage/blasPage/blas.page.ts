@@ -31,9 +31,9 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./blas.page.scss'],
 })
 export class BLASPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
-  matrix: string[] = []
+  matrix: string[] = [];
 
   constructor() {}
 

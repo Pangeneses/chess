@@ -11,21 +11,12 @@ import { NumericComponent } from '@geia/component/visualComponents/numericCompon
 
 @Component({
   selector: 'app-page-soft.partition',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    ChronoComponent,
-    NumericComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, ChronoComponent, NumericComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './soft.partition.page.html',
   styleUrls: ['./soft.partition.page.scss'],
 })
 export class SoftPartitionPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

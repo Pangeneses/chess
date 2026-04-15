@@ -14,20 +14,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-cluster-buffer',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    NumericComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, NumericComponent, DividerComponent, TextComponent],
   templateUrl: './cluster.buffer.page.html',
   styleUrls: ['./cluster.buffer.page.scss'],
 })
 export class ClusterBufferPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

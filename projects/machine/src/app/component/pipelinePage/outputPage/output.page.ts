@@ -15,8 +15,8 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 @Component({
   selector: 'app-page-output',
   imports: [
-    CommonModule, 
-    ReactiveFormsModule, 
+    CommonModule,
+    ReactiveFormsModule,
     UuidComponent,
     IDComponent,
     BlockComponent,
@@ -24,13 +24,14 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
     IndexerComponent,
     BooleanComponent,
     LabelComponent,
-    DividerComponent, 
-    TextComponent],
+    DividerComponent,
+    TextComponent,
+  ],
   templateUrl: './output.page.html',
   styleUrls: ['./output.page.scss'],
 })
 export class OutputPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   outputStageTpye: string[] = ['raster', 'none'];
 

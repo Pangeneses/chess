@@ -10,20 +10,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-scene',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    LabelComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, LabelComponent, DividerComponent, TextComponent],
   templateUrl: './scene.page.html',
   styleUrls: ['./scene.page.scss'],
 })
 export class ScenePage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

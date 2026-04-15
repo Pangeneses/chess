@@ -7,17 +7,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-shared-memory',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, DividerComponent, TextComponent],
   templateUrl: './shared.memory.page.html',
   styleUrls: ['./shared.memory.page.scss'],
 })
 export class SharedMemoryPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

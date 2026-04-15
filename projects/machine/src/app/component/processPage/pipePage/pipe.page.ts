@@ -7,17 +7,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-pipe',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, DividerComponent, TextComponent],
   templateUrl: './pipe.page.html',
   styleUrls: ['./pipe.page.scss'],
 })
 export class PipePage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

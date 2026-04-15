@@ -46,7 +46,7 @@
   background-color: #e6bfbf;
 }
 
-.ux-new {
+.ux-button {
   flex: 0 0 1.5rem;
   height: 1.5rem;
   display: flex;
@@ -55,11 +55,7 @@
   justify-content: center;
 }
 
-.ux-find {
-  flex: 0 0 1.5rem;
-  height: 1.5rem;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
+.ux-ico {
+  flex: 1;
+  max-height: 1rem;
 }

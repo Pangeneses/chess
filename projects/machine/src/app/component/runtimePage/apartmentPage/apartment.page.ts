@@ -11,21 +11,12 @@ import { ChronoComponent } from '@geia/component/visualComponents/chronoComponen
 
 @Component({
   selector: 'app-page-apartment',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    ChronoComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, ChronoComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './apartment.page.html',
   styleUrls: ['./apartment.page.scss'],
 })
 export class ApartmentPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

@@ -1,19 +1,26 @@
-<form class="allocation-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <app-component-uuid class="allocation-page-row" label="Allocation UUID" />
-  <app-component-id class="allocation-page-row" label="ID" />
-  <app-component-label class="allocation-page-row" label="MEMEMORY ALLOCATE INFO" />
-  <app-component-numeric class="allocation-page-row" label="Allocation Size" />
-  <app-component-numeric class="allocation-page-row" label="Memory Type Index" />
-  <app-component-label class="allocation-page-row" label="MEMEMORY ALLOCATE INFO" />
-  <app-component-numeric class="allocation-page-row" label="Size" />
-  <app-component-numeric class="allocation-page-row" label="Allignments" />
-  <app-component-numeric class="allocation-page-row" label="Memory Type Bits" />
-  <app-component-label class="allocation-page-row" label="MEMEMORY ALLOCATE INFO" />
-  <app-component-id class="allocation-page-row" label="Device Memory ID" />
-  <app-component-numeric class="allocation-page-row" label="Mapped Offset" />
-  <app-component-numeric class="allocation-page-row" label="Mapped Size" />
-  <app-component-boolean class="allocation-page-row" label="Is Mapped" />
+<form class="allocation-page-container" [formGroup]="form" autocomplete="off" (focusout)="onBlur($event)">
+  <app-component-uuid class="allocation-page-row" label="ALLOCATION UUID" [txt]="form.get('SchemaID')?.value" />
+  <app-component-id
+    class="allocation-page-row"
+    label="Instance ID"
+    [txt]="form.get('AllocationID')?.value"
+    [index]="allocationService.index"
+    (emitIndexed)="onIndexed($event)"
+    (emitNew)="onNew()"
+  />
+  <app-component-label class="allocation-page-row" label="MEMORY ALLOCATE INFO" />
+  <app-component-numeric class="allocation-page-row" label="Allocation Size" [txt]="form.get('AllocationSize')?.value" />
+  <app-component-numeric class="allocation-page-row" label="Memory Type Index" [txt]="form.get('MemoryTypeIndex')?.value" />
+  <app-component-label class="allocation-page-row" label="MEMORY REQUIREMENTS" />
+  <app-component-numeric class="allocation-page-row" label="Size" [txt]="form.get('Size')?.value" />
+  <app-component-numeric class="allocation-page-row" label="Alignment" [txt]="form.get('Alignment')?.value" />
+  <app-component-numeric class="allocation-page-row" label="Memory Type Bits" [txt]="form.get('MemoryTypeBits')?.value" />
+  <app-component-label class="allocation-page-row" label="DEVICE MEMORY" />
+  <app-component-list class="allocation-page-row" label="Device Memory ID" [txt]="form.get('DeviceMemoryID')?.value" [list]="deviceMemoryIDList" />
+  <app-component-numeric class="allocation-page-row" label="Mapped Offset" [txt]="form.get('MappedOffset')?.value" />
+  <app-component-numeric class="allocation-page-row" label="Mapped Size" [txt]="form.get('MappedSize')?.value" />
+  <app-component-boolean class="allocation-page-row" label="Is Mapped" [txt]="form.get('IsMapped')?.value" />
   <app-component-divider class="allocation-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <app-component-text class="allocation-page-comments" placeholder="comments . . ." />
+  <app-component-text class="allocation-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="allocation-page-bottom-spacer"></div>
 </form>

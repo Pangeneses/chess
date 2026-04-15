@@ -9,19 +9,12 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 
 @Component({
   selector: 'app-page-binary-binding',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, DividerComponent, TextComponent],
   templateUrl: './binary.binding.page.html',
   styleUrls: ['./binary.binding.page.scss'],
 })
 export class BinaryBindingPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

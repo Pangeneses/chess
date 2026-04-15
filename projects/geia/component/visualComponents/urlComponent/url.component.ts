@@ -9,8 +9,8 @@ export class UrlComponent {
   @Output() emitNew = new EventEmitter<void>();
   @Output() emitFind = new EventEmitter<void>();
 
-  @Input() ImpNew: boolean = false;
-  @Input() ImpFind: boolean = false;
+  @Input() new: boolean = false;
+  @Input() find: boolean = false;
 
   @Input() label: string = '';
   @Input() txt: string = '';

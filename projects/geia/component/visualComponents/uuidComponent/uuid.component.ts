@@ -9,13 +9,13 @@ export class UuidComponent {
   @Output() emitNew = new EventEmitter<void>();
   @Output() emitFind = new EventEmitter<string>();
 
-  @Input() ImpNew: boolean = false;
-  @Input() ImpFind: boolean = false;
+  @Input() new: boolean = false;
+  @Input() find: boolean = false;
 
   @Input() label: string = '';
-
   @Input() txt: string = '';
-  @Input() uid: bigint = 0n;
+  
+  uid: bigint = 0n;
 
   isValid = false;
 

@@ -11,21 +11,12 @@ import { NumericComponent } from '@geia/component/visualComponents/numericCompon
 
 @Component({
   selector: 'app-page-window',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    NumericComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, NumericComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './window.page.html',
   styleUrls: ['./window.page.scss'],
 })
 export class WindowPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

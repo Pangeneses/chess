@@ -7,17 +7,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-application',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, DividerComponent, TextComponent],
   templateUrl: './application.page.html',
   styleUrls: ['./application.page.scss'],
 })
 export class ApplicationPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

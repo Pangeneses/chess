@@ -12,22 +12,12 @@ import { NumericComponent } from '@geia/component/visualComponents/numericCompon
 
 @Component({
   selector: 'app-page-soft.drive',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    NumericComponent,
-    ChronoComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, NumericComponent, ChronoComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './soft.drive.page.html',
   styleUrls: ['./soft.drive.page.scss'],
 })
 export class SoftDrivePage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

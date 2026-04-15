@@ -6,23 +6,32 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./id.component.scss'],
 })
 export class IDComponent {
-  @Output() emitSearch = new EventEmitter<void>();
+  @Output() emitIndexed = new EventEmitter<number>();
+  @Output() emitNew = new EventEmitter<void>();
 
   @Input() label: string = '';
   @Input() txt: string = '';
-
-  isValid = false;
+  @Input() index = 0;
 
   constructor() {
-    this.isValid = true;
   }
 
-  onSearch() {
-    this.emitSearch.emit();
+  onNew() {
+    this.emitNew.emit();
   }
 
-  onInput(event: any) {
-    event.replace(/[^A-Za-z0-9]/g, '');
-    return ;
+  onUp() {
+    this.index = this.index + 1;
+    this.txt = this.index.toString();
+    this.emitIndexed.emit(this.index);
+  }
+
+  onDown() {
+    if (this.index === 0) {
+      return;
+    }
+    this.index = this.index - 1;
+    this.txt = this.index.toString();
+    this.emitIndexed.emit(this.index);
   }
 }

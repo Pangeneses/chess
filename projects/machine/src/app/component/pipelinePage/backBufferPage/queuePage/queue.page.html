@@ -1,34 +1,50 @@
-<form class="queue-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <app-component-uuid class="queue-page-row" label="Queue UUID" />
-  <app-component-id class="queue-page-row" label="ID" />
+<form class="queue-page-container" [formGroup]="form" autocomplete="off" (focusout)="onBlur($event)">
+  <app-component-uuid class="queue-page-row" label="QUEUE UUID" [txt]="form.get('SchemaID')?.value" />
+  <app-component-id
+    class="queue-page-row"
+    label="Instance ID"
+    [txt]="form.get('QueueID')?.value"
+    [index]="queueService.index"
+    (emitIndexed)="onIndexed($event)"
+    (emitNew)="onNew()"
+  />
   <app-component-label class="queue-page-row" label="FAMILY INDICES" />
-  <app-component-numeric class="queue-page-row" label="Graphics Family" />
-  <app-component-numeric class="queue-page-row" label="Compute Family" />
-  <app-component-numeric class="queue-page-row" label="Transfer Family" />
-  <app-component-numeric class="queue-page-row" label="Present Family" />
+  <app-component-numeric class="queue-page-row" label="Graphics Family" [txt]="form.get('GraphicsFamily')?.value" />
+  <app-component-numeric class="queue-page-row" label="Compute Family" [txt]="form.get('ComputeFamily')?.value" />
+  <app-component-numeric class="queue-page-row" label="Transfer Family" [txt]="form.get('TransferFamily')?.value" />
+  <app-component-numeric class="queue-page-row" label="Present Family" [txt]="form.get('PresentFamily')?.value" />
   <app-component-label class="queue-page-row" label="FAMILY PROPERTIES" />
-  <app-component-indexer class="queue-page-row" label="Family Count" />
-  @for (c of familyProperties; track c) {
+  <app-component-indexer class="queue-page-row" label="Family Count" [txt]="form.get('FamilyCount')?.value" (emitIndexed)="onFamilyCount($event)" />
+  @for (c of familyProperties; track $index) {
     <app-component-divider class="queue-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-    <app-component-numeric class="queue-page-row" label="Queue Flags" />
-    <app-component-numeric class="queue-page-row" label="Queue Count" />
-    <app-component-numeric class="queue-page-row" label="Timestamp Valid Bits" />
-    <app-component-numeric class="queue-page-row" label="Min Image Transfer Granularity Width" />
-    <app-component-numeric class="queue-page-row" label="Min Image Transfer Granularity Height" />
-    <app-component-numeric class="queue-page-row" label="Min Image Transfer Granularity Depth" />
+    <app-component-numeric class="queue-page-row" label="Queue Flags" [txt]="form.get('QueueFamilyProperties')?.value[$index]?.QueueFlags" />
+    <app-component-numeric class="queue-page-row" label="Queue Count" [txt]="form.get('QueueFamilyProperties')?.value[$index]?.QueueCount" />
+    <app-component-numeric class="queue-page-row" label="Timestamp Valid Bits" [txt]="form.get('QueueFamilyProperties')?.value[$index]?.TimestampValidBits" />
+    <app-component-numeric class="queue-page-row" label="Min Image Granularity Width" [txt]="form.get('QueueFamilyProperties')?.value[$index]?.MinImageTransferGranularityWidth" />
+    <app-component-numeric
+      class="queue-page-row"
+      label="Min Image Granularity Height"
+      [txt]="form.get('QueueFamilyProperties')?.value[$index]?.MinImageTransferGranularityHeight"
+    />
+    <app-component-numeric class="queue-page-row" label="Min Image Granularity Depth" [txt]="form.get('QueueFamilyProperties')?.value[$index]?.MinImageTransferGranularityDepth" />
   }
   <app-component-label class="queue-page-row" label="QUEUE CREATE INFO" />
-  <app-component-indexer class="queue-page-row" label="Queue Create Info Count" />
-  @for (c of queueCreateInfoList; track c) {
+  <app-component-indexer class="queue-page-row" label="Queue Create Info Count" [txt]="form.get('CreateInfoCount')?.value" (emitIndexed)="onCreateInfoCount($event)" />
+  @for (c of queueCreateInfoList; track $index) {
     <app-component-divider class="queue-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-    <app-component-numeric class="queue-page-row" label="Queue Family Index" />
-    <app-component-numeric class="queue-page-row" label="Queue Count" />
-    <app-component-indexer class="queue-page-row" label="Priority Count" />
-    @for (p of queueCreateInfoListPriorities; track p) { <!-- queueCreateInfoList[c].priorities -->
-      <app-component-numeric class="queue-page-row" label="Priority" />
+    <app-component-numeric class="queue-page-row" label="Queue Family Index" [txt]="form.get('QueueCreateInfo')?.value[$index]?.QueueFamilyIndex" />
+    <app-component-numeric class="queue-page-row" label="Queue Count" [txt]="form.get('QueueCreateInfo')?.value[$index]?.QueueCount" />
+    <app-component-indexer
+      class="queue-page-row"
+      label="Priority Count"
+      [txt]="form.get('QueueCreateInfo')?.value[$index]?.PriorityCount"
+      (emitIndexed)="onPriorityCount($index, $event)"
+    />
+    @for (p of getPriorities($index); track $index) {
+      <app-component-numeric class="queue-page-row" label="Priority" [txt]="form.get('QueueCreateInfo')?.value[$index]?.Priority[p]" />
     }
   }
   <app-component-divider class="queue-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <app-component-text class="queue-page-comments" placeholder="comments . . ." />
+  <app-component-text class="queue-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="queue-page-bottom-spacer"></div>
 </form>

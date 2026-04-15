@@ -14,21 +14,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-indirect-cmd',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    NumericComponent,
-    BooleanComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, NumericComponent, BooleanComponent, DividerComponent, TextComponent],
   templateUrl: './indirect.cmd.page.html',
   styleUrls: ['./indirect.cmd.page.scss'],
 })
 export class IndirectCMDPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

@@ -12,22 +12,12 @@ import { PasswordComponent } from '@geia/component/visualComponents/passwordComp
 
 @Component({
   selector: 'app-page-postgres-binding',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    PasswordComponent,
-    NumericComponent,
-    DividerComponent,
-    BlockComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, PasswordComponent, NumericComponent, DividerComponent, BlockComponent, TextComponent],
   templateUrl: './postgres.binding.page.html',
   styleUrls: ['./postgres.binding.page.scss'],
 })
 export class PostgresBindingPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

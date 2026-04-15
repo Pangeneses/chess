@@ -15,22 +15,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-tile-buffer',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    LabelComponent,
-    NumericComponent,
-    BooleanComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, LabelComponent, NumericComponent, BooleanComponent, DividerComponent, TextComponent],
   templateUrl: './tile.buffer.page.html',
   styleUrls: ['./tile.buffer.page.scss'],
 })
 export class TileBufferPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

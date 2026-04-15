@@ -32,20 +32,11 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./light.page.scss'],
 })
 export class LightPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
-  lightType: string[] = [
-    "directional", 
-    "point", 
-    "spot", 
-    "area"
-  ]
+  lightType: string[] = ['directional', 'point', 'spot', 'area'];
 
-  shape: string[] = [
-    "rect", 
-    "disk", 
-    "tube"
-  ]
+  shape: string[] = ['rect', 'disk', 'tube'];
 
   constructor() {}
 

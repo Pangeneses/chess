@@ -1,43 +1,50 @@
-<form class="surface-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <app-component-uuid class="surface-page-row" label="Surface UUID" />
-  <app-component-id class="surface-page-row" label="ID" />
+<form class="surface-page-container" [formGroup]="form" autocomplete="off" (focusout)="onBlur($event)">
+  <app-component-uuid class="surface-page-row" label="SURFACE UUID" [txt]="form.get('SchemaID')?.value" />
+  <app-component-id
+    class="surface-page-row"
+    label="Instance ID"
+    [txt]="form.get('InstanceID')?.value"
+    [index]="surfaceService.index"
+    (emitIndexed)="onIndexed($event)"
+    (emitNew)="onNew()"
+  />
   <app-component-label class="surface-page-row" label="SWAPCHAIN" />
-  <app-component-numeric class="surface-page-row" label="Swapchain Format" />
-  <app-component-numeric class="surface-page-row" label="Swapchain Extent Width" />
-  <app-component-numeric class="surface-page-row" label="Swapchain Extent Height" />
-  <app-component-indexer class="surface-page-row" label="Present Mode Count" />
+  <app-component-numeric class="surface-page-row" label="Swapchain Format" [txt]="form.get('SwapchainFormat')?.value" />
+  <app-component-numeric class="surface-page-row" label="Swapchain Extent Width" [txt]="form.get('SwapchainExtentWidth')?.value" />
+  <app-component-numeric class="surface-page-row" label="Swapchain Extent Height" [txt]="form.get('SwapchainExtentHeight')?.value" />
+  <app-component-indexer class="surface-page-row" label="Swapchain Present Mode Count" [txt]="form.get('PresentModeCount')?.value" (emitIndexed)="onPresentModeCount($event)" />
   @for (c of presentModes; track c) {
     <app-component-divider class="surface-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-    <app-component-numeric class="surface-page-row" label="Present Mode" />
+    <app-component-numeric class="surface-page-row" label="Present Mode" [txt]="form.get('SwapChainPresentMode')?.value[c]" />
   }
   <app-component-label class="surface-page-row" label="SWAPCHAIN CREATE INFO" />
-  <app-component-numeric class="surface-page-row" label="Min Image Count" />
-  <app-component-numeric class="surface-page-row" label="Image Format" />
-  <app-component-numeric class="surface-page-row" label="Image Color Space" />
-  <app-component-numeric class="surface-page-row" label="Image Extent Width" />
-  <app-component-numeric class="surface-page-row" label="Image Extent Height" />
-  <app-component-numeric class="surface-page-row" label="Image Array Layers" />
-  <app-component-numeric class="surface-page-row" label="Image Usage" />
-  <app-component-numeric class="surface-page-row" label="Image Sharing Mode" />
-  <app-component-numeric class="surface-page-row" label="Pre Transform" />
-  <app-component-numeric class="surface-page-row" label="Composite Alpha" />
-  <app-component-numeric class="surface-page-row" label="Present Mode" />
-  <app-component-boolean class="surface-page-row" label="Clipped" />
+  <app-component-numeric class="surface-page-row" label="Min Image Count" [txt]="form.get('MinImageCount')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Format" [txt]="form.get('ImageFormat')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Color Space" [txt]="form.get('ImageColorSpace')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Extent Width" [txt]="form.get('ImageExtentWidth')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Extent Height" [txt]="form.get('ImageExtentHeight')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Array Layers" [txt]="form.get('ImageArrayLayers')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Usage" [txt]="form.get('Image')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Sharing Mode" [txt]="form.get('ImageSharingMode')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Pre Transform" [txt]="form.get('PreTransform')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Composite Alpha" [txt]="form.get('CompositeAlpha')?.value" />
+  <app-component-numeric class="surface-page-row" label="Image Present Mode" [txt]="form.get('ImagePresentMode')?.value" />
+  <app-component-boolean class="surface-page-row" label="Image Clipped" [txt]="form.get('Clipped')?.value" />
   <app-component-label class="surface-page-row" label="IMAGE VIEW CREATE INFO" />
-  <app-component-numeric class="surface-page-row" label="View Type" />
-  <app-component-numeric class="surface-page-row" label="Format" />
+  <app-component-numeric class="surface-page-row" label="View Type" [txt]="form.get('ViewType')?.value" />
+  <app-component-numeric class="surface-page-row" label="Format" [txt]="form.get('Format')?.value" />
   <app-component-label class="surface-page-row" label="COMPONENTS" />
-  <app-component-numeric class="surface-page-row" label="R" />
-  <app-component-numeric class="surface-page-row" label="G" />
-  <app-component-numeric class="surface-page-row" label="B" />
-  <app-component-numeric class="surface-page-row" label="A" />
+  <app-component-numeric class="surface-page-row" label="R" [txt]="form.get('R')?.value" />
+  <app-component-numeric class="surface-page-row" label="G" [txt]="form.get('G')?.value" />
+  <app-component-numeric class="surface-page-row" label="B" [txt]="form.get('B')?.value" />
+  <app-component-numeric class="surface-page-row" label="A" [txt]="form.get('A')?.value" />
   <app-component-label class="surface-page-row" label="SUBRESOURCE RANGE" />
-  <app-component-numeric class="surface-page-row" label="Aspect Mask" />
-  <app-component-numeric class="surface-page-row" label="Base Mip Level" />
-  <app-component-numeric class="surface-page-row" label="Level Count" />
-  <app-component-numeric class="surface-page-row" label="Base Array Layer" />
-  <app-component-numeric class="surface-page-row" label="Layer Count" />
+  <app-component-numeric class="surface-page-row" label="Aspect Mask" [txt]="form.get('AspectMask')?.value" />
+  <app-component-numeric class="surface-page-row" label="Base Mip Level" [txt]="form.get('BaseMipLevel')?.value" />
+  <app-component-numeric class="surface-page-row" label="Level Count" [txt]="form.get('LevelCount')?.value" />
+  <app-component-numeric class="surface-page-row" label="Base Array Layer" [txt]="form.get('BaseArrayLayer')?.value" />
+  <app-component-numeric class="surface-page-row" label="Layer Count" [txt]="form.get('LayerCount')?.value" />
   <app-component-divider class="surface-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <app-component-text class="surface-page-comments" placeholder="comments . . ." />
+  <app-component-text class="surface-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="surface-page-bottom-spacer"></div>
 </form>

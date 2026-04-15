@@ -12,11 +12,9 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./uri.page.scss'],
 })
 export class UriPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 
-  onUpdate() {
-    
-  }
+  onUpdate() {}
 }

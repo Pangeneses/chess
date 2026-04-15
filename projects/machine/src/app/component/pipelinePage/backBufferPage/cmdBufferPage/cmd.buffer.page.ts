@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { LabelComponent } from '@geia/component/visualComponents/labelComponent/label.component';
@@ -9,25 +8,55 @@ import { NumericComponent } from '@geia/component/visualComponents/numericCompon
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 
+import { CMDBufferService } from 'src/app/service/backBufferServices/cmdBufferService/cmd.buffer.service';
+import { CMDBuffer } from 'src/app/types/backBufferTypes/cmdBufferType/cmd.buffer.type';
+
 @Component({
-  selector: 'app-page-cmd.buffer',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    LabelComponent,
-    NumericComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  selector: 'app-page-cmd-buffer',
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, LabelComponent, NumericComponent, DividerComponent, TextComponent],
   templateUrl: './cmd.buffer.page.html',
   styleUrls: ['./cmd.buffer.page.scss'],
 })
-export class CMDBufferPage {
-  form = new FormGroup({});
+export class CMDBufferPage implements OnInit {
+  form: FormGroup = new FormGroup({});
 
-  constructor() {}
+  constructor(
+    private cmdBufferService: CMDBufferService,
+    private cdr: ChangeDetectorRef,
+  ) {
+    this.form = cmdBufferService.buildForm();
+  }
 
-  onUpdate() {}
+  ngOnInit(): void {
+    const cmdBuffer = this.cmdBufferService.current();
+    this.form = this.cmdBufferService.buildForm(cmdBuffer);
+  }
+
+  onIndexed(index: any) {
+    if (index < 0 || index > this.cmdBufferService.count - 1) return;
+    this.cmdBufferService.setIndex(index);
+    const cmdBuffer = this.cmdBufferService.current();
+    this.form = this.cmdBufferService.buildForm(cmdBuffer);
+  }
+
+  onNew() {
+    const blank: CMDBuffer = {
+      SchemaID: this.cmdBufferService.schemaID,
+      CommandQueueFamilyIndex: 0,
+      CommandQueueFlags: 0,
+      CommandBufferLevel: 0,
+      CommandBufferCount: 0,
+      Comments: '',
+    };
+    this.cmdBufferService.create(blank).subscribe(() => {
+      const cmdBuffer = this.cmdBufferService.current();
+      this.form = this.cmdBufferService.buildForm(cmdBuffer);
+    });
+  }
+
+  onBlur(event: FocusEvent): void {
+    const id = this.form.get('CMDBufferID')?.value;
+    if (!id) return;
+    this.cmdBufferService.patch(id, this.form.value).subscribe();
+  }
 }

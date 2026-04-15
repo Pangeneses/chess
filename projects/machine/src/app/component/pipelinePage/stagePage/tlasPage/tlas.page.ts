@@ -12,22 +12,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-tlas',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    BooleanComponent,
-    NumericComponent,
-    FourMatrixComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, BooleanComponent, NumericComponent, FourMatrixComponent, DividerComponent, TextComponent],
   templateUrl: './tlas.page.html',
   styleUrls: ['./tlas.page.scss'],
 })
 export class TLASPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   transformMatrix: string[] = Array(16).fill('0');
 

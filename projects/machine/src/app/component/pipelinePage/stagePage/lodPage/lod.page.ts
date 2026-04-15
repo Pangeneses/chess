@@ -16,23 +16,12 @@ import { IndexerComponent } from '@geia/component/visualComponents/indexerCompon
 
 @Component({
   selector: 'app-page-lod',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    LabelComponent,
-    NumericComponent,
-    IndexerComponent,
-    BlockComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, LabelComponent, NumericComponent, IndexerComponent, BlockComponent, DividerComponent, TextComponent],
   templateUrl: './lod.page.html',
   styleUrls: ['./lod.page.scss'],
 })
 export class LODPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   lodCount: number[] = [0];
 

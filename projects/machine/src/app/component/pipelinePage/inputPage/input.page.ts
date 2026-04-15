@@ -16,8 +16,8 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 @Component({
   selector: 'app-page-input',
   imports: [
-    CommonModule, 
-    ReactiveFormsModule, 
+    CommonModule,
+    ReactiveFormsModule,
     UuidComponent,
     IDComponent,
     BlockComponent,
@@ -26,13 +26,14 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
     IndexerComponent,
     ListComponent,
     LabelComponent,
-    DividerComponent, 
-    TextComponent],
+    DividerComponent,
+    TextComponent,
+  ],
   templateUrl: './input.page.html',
   styleUrls: ['./input.page.scss'],
 })
 export class InputPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   inputStageType: string[] = ['vertex', 'mesh', 'none'];
 
@@ -40,7 +41,7 @@ export class InputPage {
 
   topology: string[] = ['triangles', 'triangle_strip', 'lines', 'line_strip', 'points', 'patches'];
 
-  indexType: string[] = ["uint16", "uint32", "null"];
+  indexType: string[] = ['uint16', 'uint32', 'null'];
 
   attributeCount: number[] = [0];
 

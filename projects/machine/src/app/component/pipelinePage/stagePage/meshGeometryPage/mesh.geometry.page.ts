@@ -15,23 +15,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-mesh-geometry',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    LabelComponent,
-    ListComponent,
-    NumericComponent,
-    BlockComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, LabelComponent, ListComponent, NumericComponent, BlockComponent, DividerComponent, TextComponent],
   templateUrl: './mesh.geometry.page.html',
   styleUrls: ['./mesh.geometry.page.scss'],
 })
 export class MeshGeometryPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   topology: string[] = ['triangles', 'lines', 'points'];
 

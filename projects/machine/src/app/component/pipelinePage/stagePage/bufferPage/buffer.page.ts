@@ -32,7 +32,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./buffer.page.scss'],
 })
 export class BufferPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   bufferType: string[] = ['uniform', 'storage', 'vertex', 'index', 'indirect', 'readback', 'acceleration', 'scratch'];
 

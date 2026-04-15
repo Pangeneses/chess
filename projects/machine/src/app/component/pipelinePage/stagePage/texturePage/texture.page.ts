@@ -32,17 +32,9 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./texture.page.scss'],
 })
 export class TexturePage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
-  textureType: string[] = [
-    "2D", 
-    "3D", 
-    "Cube", 
-    "Array2D", 
-    "ArrayCube", 
-    "Video", 
-    "Staging"
-  ]
+  textureType: string[] = ['2D', '3D', 'Cube', 'Array2D', 'ArrayCube', 'Video', 'Staging'];
 
   constructor() {}
 

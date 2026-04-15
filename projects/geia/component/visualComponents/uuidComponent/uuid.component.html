@@ -1,13 +1,13 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
   <input class="ux-input" type="text" [value]="txt" [class.invalid]="!isValid" />
-  @if (ImpNew) {
-    <div class="ux-new" (click)="onNew()">
+  @if (new) {
+    <div class="ux-button" (click)="onNew()">
       <img class="ux-ico" src="/icons/file-plus-corner.svg" alt="New Ico" />
     </div>
   }
-  @if (ImpFind) {
-    <div class="ux-find" (click)="onFind()" (input)="onInput($event)">
+  @if (find) {
+    <div class="ux-button" (click)="onFind()" (input)="onInput($event)">
       <img class="ux-ico" src="/icons/search.svg" alt="Search Ico" />
     </div>
   }

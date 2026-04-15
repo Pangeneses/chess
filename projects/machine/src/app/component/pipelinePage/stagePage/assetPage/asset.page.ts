@@ -30,9 +30,9 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./asset.page.scss'],
 })
 export class AssetPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
-  matrix: string[] = []
+  matrix: string[] = [];
 
   constructor() {}
 

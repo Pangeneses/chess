@@ -1,79 +1,86 @@
-<form class="device-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <app-component-uuid class="device-page-row" label="Barrier UUID" />
-  <app-component-id class="device-page-row" label="ID" />
-  <app-component-id class="device-page-row" label="Device ID" />
-  <app-component-id class="device-page-row" label="Vendor ID" />
+<form class="device-page-container" [formGroup]="form" autocomplete="off" (focusout)="onBlur($event)">
+  <app-component-uuid class="device-page-row" label="DEVICE UUID" [txt]="form.get('SchemaID')?.value" />
+  <app-component-id
+    class="device-page-row"
+    label="Device ID"
+    [txt]="form.get('InstanceID')?.value"
+    [index]="deviceService.index"
+    (emitIndexed)="onIndexed($event)"
+    (emitNew)="onNew()"
+  />
+  <app-component-list class="device-page-row" label="Device ID" [txt]="form.get('DeviceID')?.value" [list]="deviceID" />
+  <app-component-list class="device-page-row" label="Vendor ID" [txt]="form.get('VendorID')?.value" [list]="vendorID" />
   <app-component-label class="device-page-row" label="PHYSICAL DEVICE FEATURES" />
-  <app-component-boolean class="device-page-row" label="Robust Buffer Access" />
-  <app-component-boolean class="device-page-row" label="Full Draw Index Uint32" />
-  <app-component-boolean class="device-page-row" label="Image Cube Array" />
-  <app-component-boolean class="device-page-row" label="Independent Blend" />
-  <app-component-boolean class="device-page-row" label="Geometry Shader" />
-  <app-component-boolean class="device-page-row" label="Tessellation Shader" />
-  <app-component-boolean class="device-page-row" label="Sample Rate Shading" />
-  <app-component-boolean class="device-page-row" label="Dual Src Blend" />
-  <app-component-boolean class="device-page-row" label="Logic Op" />
-  <app-component-boolean class="device-page-row" label="Multi Draw Indirect" />
-  <app-component-boolean class="device-page-row" label="Draw Indirect First Instance" />
-  <app-component-boolean class="device-page-row" label="Depth Clamp" />
-  <app-component-boolean class="device-page-row" label="Depth Bias Clamp" />
-  <app-component-boolean class="device-page-row" label="Fill Mode Non Solid" />
-  <app-component-boolean class="device-page-row" label="Depth Bounds" />
-  <app-component-boolean class="device-page-row" label="Wide Lines" />
-  <app-component-boolean class="device-page-row" label="Large Points" />
-  <app-component-boolean class="device-page-row" label="Alpha To One" />
-  <app-component-boolean class="device-page-row" label="Multi Viewport" />
-  <app-component-boolean class="device-page-row" label="Sampler Anisotropy" />
-  <app-component-boolean class="device-page-row" label="Texture Compression ETC2" />
-  <app-component-boolean class="device-page-row" label="Texture Compression ASTC LDR" />
-  <app-component-boolean class="device-page-row" label="Texture Compression BC" />
-  <app-component-boolean class="device-page-row" label="Occlusion Query Precise" />
-  <app-component-boolean class="device-page-row" label="Pipeline Statistics Query" />
-  <app-component-boolean class="device-page-row" label="Shader Float64" />
-  <app-component-boolean class="device-page-row" label="Shader Int64" />
-  <app-component-boolean class="device-page-row" label="Shader Int16" />
+  <app-component-boolean class="device-page-row" label="Robust Buffer Access" [txt]="form.get('RobustBufferAccess')?.value" />
+  <app-component-boolean class="device-page-row" label="Full Draw Index Uint32" [txt]="form.get('FullDrawIndexUint32')?.value" />
+  <app-component-boolean class="device-page-row" label="Image Cube Array" [txt]="form.get('ImageCubeArray')?.value" />
+  <app-component-boolean class="device-page-row" label="Independent Blend" [txt]="form.get('IndependentBlend')?.value" />
+  <app-component-boolean class="device-page-row" label="Geometry Shader" [txt]="form.get('GeometryShader')?.value" />
+  <app-component-boolean class="device-page-row" label="Tessellation Shader" [txt]="form.get('TessellationShader')?.value" />
+  <app-component-boolean class="device-page-row" label="Sample Rate Shading" [txt]="form.get('SampleRateShading')?.value" />
+  <app-component-boolean class="device-page-row" label="Dual Src Blend" [txt]="form.get('DualSrcBlend')?.value" />
+  <app-component-boolean class="device-page-row" label="Logic Op" [txt]="form.get('LogicOp')?.value" />
+  <app-component-boolean class="device-page-row" label="Multi Draw Indirect" [txt]="form.get('MultiDrawIndirect')?.value" />
+  <app-component-boolean class="device-page-row" label="Draw Indirect First Instance" [txt]="form.get('DrawIndirectFirstInstance')?.value" />
+  <app-component-boolean class="device-page-row" label="Depth Clamp" [txt]="form.get('DepthClamp')?.value" />
+  <app-component-boolean class="device-page-row" label="Depth Bias Clamp" [txt]="form.get('DepthBiasClamp')?.value" />
+  <app-component-boolean class="device-page-row" label="Fill Mode Non Solid" [txt]="form.get('FillModeNonSolid')?.value" />
+  <app-component-boolean class="device-page-row" label="Depth Bounds" [txt]="form.get('DepthBounds')?.value" />
+  <app-component-boolean class="device-page-row" label="Wide Lines" [txt]="form.get('WideLines')?.value" />
+  <app-component-boolean class="device-page-row" label="Large Points" [txt]="form.get('LargPoints')?.value" />
+  <app-component-boolean class="device-page-row" label="Alpha To One" [txt]="form.get('AlphaToOne')?.value" />
+  <app-component-boolean class="device-page-row" label="Multi Viewport" [txt]="form.get('MultiViewport')?.value" />
+  <app-component-boolean class="device-page-row" label="Sampler Anisotropy" [txt]="form.get('SamplerAnisotropy')?.value" />
+  <app-component-boolean class="device-page-row" label="Texture Compression ETC2" [txt]="form.get('TextureCompressionETC2')?.value" />
+  <app-component-boolean class="device-page-row" label="Texture Compression ASTC LDR" [txt]="form.get('TextureCompressionASTCLDR')?.value" />
+  <app-component-boolean class="device-page-row" label="Texture Compression BC" [txt]="form.get('TextureCompressionBC')?.value" />
+  <app-component-boolean class="device-page-row" label="Occlusion Query Precise" [txt]="form.get('OcclusionQueryPrecise')?.value" />
+  <app-component-boolean class="device-page-row" label="Pipeline Statistics Query" [txt]="form.get('PipelineStatisticsQuery')?.value" />
+  <app-component-boolean class="device-page-row" label="Shader Float64" [txt]="form.get('ShaderFloat64')?.value" />
+  <app-component-boolean class="device-page-row" label="Shader Int64" [txt]="form.get('ShaderInt64')?.value" />
+  <app-component-boolean class="device-page-row" label="Shader Int16" [txt]="form.get('ShaderInt16')?.value" />
   <app-component-label class="device-page-row" label="DEVICE CREATE INFO" />
-  <app-component-boolean class="device-page-row" label="Enabled Layer Names" />
-  <app-component-boolean class="device-page-row" label="Enabled Extension Names" />
+  <app-component-boolean class="device-page-row" label="Enabled Layer Names" [txt]="form.get('EnabledLayerNames')?.value" />
+  <app-component-boolean class="device-page-row" label="Enabled Extension Names" [txt]="form.get('EnabledExtensionNames')?.value" />
   <app-component-label class="device-page-row" label="PHYSICAL DEVICE LIMITS" />
-  <app-component-numeric class="device-page-row" label="Max Image Dimension 2D" />
-  <app-component-numeric class="device-page-row" label="Max Image Dimension 3D" />
-  <app-component-numeric class="device-page-row" label="Max Image Dimension Cube" />
-  <app-component-numeric class="device-page-row" label="Max Image Array Layers" />
-  <app-component-numeric class="device-page-row" label="Max Uniform Buffer Range" />
-  <app-component-numeric class="device-page-row" label="Max Storage Buffer Range" />
-  <app-component-numeric class="device-page-row" label="Max Push Constants Size" />
-  <app-component-numeric class="device-page-row" label="Max Memory Allocation Count" />
-  <app-component-numeric class="device-page-row" label="Max Sampler Allocation Count" />
-  <app-component-numeric class="device-page-row" label="Max Bound Descriptor Sets" />
-  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Uniform Buffers" />
-  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Storage Buffers" />
-  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Sampled Images" />
-  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Storage Images" />
-  <app-component-numeric class="device-page-row" label="Max Per Stage Resources" />
-  <app-component-numeric class="device-page-row" label="Max Vertex Input Attributes" />
-  <app-component-numeric class="device-page-row" label="Max Vertex Input Bindings" />
-  <app-component-numeric class="device-page-row" label="Max Vertex Input Attribute Offset" />
-  <app-component-numeric class="device-page-row" label="Max Vertex Input Binding Stride" />
-  <app-component-numeric class="device-page-row" label="Max Vertex Output Components" />
-  <app-component-numeric class="device-page-row" label="Max Fragment Input Components" />
-  <app-component-numeric class="device-page-row" label="Max Fragment Output Attachments" />
-  <app-component-numeric class="device-page-row" label="Max Compute Shared Memory Size" />
-  <app-component-numeric class="device-page-row" label="Max Compute Work Group Count" />
-  <app-component-numeric class="device-page-row" label="Max Compute Work Group Invocations" />
-  <app-component-numeric class="device-page-row" label="Max Compute Work Group Size" />
-  <app-component-numeric class="device-page-row" label="Max Draw Indexed Index Value" />
-  <app-component-numeric class="device-page-row" label="Max Draw Indirect Count" />
-  <app-component-numeric class="device-page-row" label="Max Sampler Lod Bias" />
-  <app-component-numeric class="device-page-row" label="Max Sampler Anisotropy" />
-  <app-component-numeric class="device-page-row" label="Max Viewports" />
-  <app-component-numeric class="device-page-row" label="Max Viewport Dimensions" />
-  <app-component-numeric class="device-page-row" label="Min Uniform Buffer Offset Alignment" />
-  <app-component-numeric class="device-page-row" label="Min Storage Buffer Offset Alignment" />
-  <app-component-numeric class="device-page-row" label="Framebuffer Color Sample Counts" />
-  <app-component-numeric class="device-page-row" label="Framebuffer Depth Sample Counts" />
-  <app-component-numeric class="device-page-row" label="Timestamp Period" />
+  <app-component-numeric class="device-page-row" label="Max Image Dimension 2D" [txt]="form.get('MaxImageDimension2D')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Image Dimension 3D" [txt]="form.get('MaxImageDimension3D')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Image Dimension Cube" [txt]="form.get('MaxImageDimensionCube')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Image Array Layers" [txt]="form.get('MaxImageArrayLayers')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Uniform Buffer Range" [txt]="form.get('MaxUniformBufferRange')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Storage Buffer Range" [txt]="form.get('MaxStorageBufferRange')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Push Constants Size" [txt]="form.get('MaxPushConstantsSize')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Memory Allocation Count" [txt]="form.get('MaxMemoryAllocationCount')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Sampler Allocation Count" [txt]="form.get('MaxSamplerAllocationCount')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Bound Descriptor Sets" [txt]="form.get('MaxBoundDescriptorSets')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Uniform Buffers" [txt]="form.get('MaxPerStageDescriptorUniformBuffers')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Storage Buffers" [txt]="form.get('MaxPerStageDescriptorStorageBuffers')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Sampled Images" [txt]="form.get('MaxPerStageDescriptorSampledImages')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Descriptor Storage Images" [txt]="form.get('MaxPerStageDescriptorStorageImages')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Per Stage Resources" [txt]="form.get('MaxPerStageResources')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Input Attributes" [txt]="form.get('MaxVertexInputAttributes')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Input Bindings" [txt]="form.get('MaxVertexInputBindings')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Input Attribute Offset" [txt]="form.get('MaxVertexInputAttributeOffset')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Input Binding Stride" [txt]="form.get('MaxVertexInputBindingStride')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Vertex Output Components" [txt]="form.get('MaxVertexOutputComponents')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Fragment Input Components" [txt]="form.get('MaxFragmentInputComponents')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Fragment Output Attachments" [txt]="form.get('MaxFragmentOutputAttachments')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Compute Shared Memory Size" [txt]="form.get('MaxComputeSharedMemorySize')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Compute Work Group Count" [txt]="form.get('MaxComputeWorkGroupCount')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Compute Work Group Invocations" [txt]="form.get('MaxComputeWorkGroupInvocations')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Compute Work Group Size" [txt]="form.get('MaxComputeWorkGroupSize')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Draw Indexed Index Value" [txt]="form.get('MaxDrawIndexedIndexValue')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Draw Indirect Count" [txt]="form.get('MaxDrawIndirectCount')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Sampler Lod Bias" [txt]="form.get('MaxSamplerLodBias')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Sampler Anisotropy" [txt]="form.get('MaxSamplerAnisotropy')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Viewports" [txt]="form.get('MaxViewports')?.value" />
+  <app-component-numeric class="device-page-row" label="Max Viewport Dimensions" [txt]="form.get('MaxViewportDimensions')?.value" />
+  <app-component-numeric class="device-page-row" label="Min Uniform Buffer Offset Alignment" [txt]="form.get('MinUniformBufferOffsetAlignment')?.value" />
+  <app-component-numeric class="device-page-row" label="Min Storage Buffer Offset Alignment" [txt]="form.get('MinStorageBufferOffsetAlignment')?.value" />
+  <app-component-numeric class="device-page-row" label="Framebuffer Color Sample Counts" [txt]="form.get('FramebufferColorSampleCounts')?.value" />
+  <app-component-numeric class="device-page-row" label="Framebuffer Depth Sample Counts" [txt]="form.get('FramebufferDepthSampleCounts')?.value" />
+  <app-component-numeric class="device-page-row" label="Timestamp Period" [txt]="form.get('TimestampPeriod')?.value" />
   <app-component-divider class="device-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  <app-component-text class="device-page-comments" placeholder="comments . . ." />
+  <app-component-text class="device-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="device-page-bottom-spacer"></div>
 </form>

@@ -11,21 +11,12 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 
 @Component({
   selector: 'app-page-barrier',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    LabelComponent,
-    NumericComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, LabelComponent, NumericComponent, DividerComponent, TextComponent],
   templateUrl: './barrier.page.html',
   styleUrls: ['./barrier.page.scss'],
 })
 export class BarrierPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

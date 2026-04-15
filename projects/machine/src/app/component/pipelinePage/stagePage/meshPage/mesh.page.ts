@@ -16,25 +16,14 @@ import { IndexerComponent } from '@geia/component/visualComponents/indexerCompon
 
 @Component({
   selector: 'app-page-mesh',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    LabelComponent,
-    NumericComponent,
-    BlockComponent,
-    IndexerComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, LabelComponent, NumericComponent, BlockComponent, IndexerComponent, DividerComponent, TextComponent],
   templateUrl: './mesh.page.html',
   styleUrls: ['./mesh.page.scss'],
 })
 export class MeshPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
-  submeshCount: number [] = [0];
+  submeshCount: number[] = [0];
 
   constructor() {}
 

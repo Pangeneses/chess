@@ -10,20 +10,12 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 
 @Component({
   selector: 'app-page-back-buffer',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    MMMComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, MMMComponent, DividerComponent, TextComponent],
   templateUrl: './back.buffer.page.html',
   styleUrls: ['./back.buffer.page.scss'],
 })
 export class BackBufferPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

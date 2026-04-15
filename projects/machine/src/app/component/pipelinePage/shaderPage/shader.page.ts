@@ -15,8 +15,8 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 @Component({
   selector: 'app-page-shader',
   imports: [
-    CommonModule, 
-    ReactiveFormsModule, 
+    CommonModule,
+    ReactiveFormsModule,
     UuidComponent,
     IDComponent,
     BlockComponent,
@@ -24,17 +24,18 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
     LabelComponent,
     IndexerComponent,
     NumericComponent,
-    DividerComponent, 
-    TextComponent],
+    DividerComponent,
+    TextComponent,
+  ],
   templateUrl: './shader.page.html',
   styleUrls: ['./shader.page.scss'],
 })
 export class ShaderPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   stageType: string[] = ['vertex', 'fragment', 'compute', 'mesh', 'task', 'raygen', 'miss', 'closesthit', 'anyhit', 'intersection', 'callable'];
 
-  sourceType: string[] = ["hlsl", "glsl", "wgsl"]
+  sourceType: string[] = ['hlsl', 'glsl', 'wgsl'];
 
   specializationCount: number[] = [0];
 

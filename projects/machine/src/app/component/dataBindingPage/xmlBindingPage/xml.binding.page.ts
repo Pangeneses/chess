@@ -9,19 +9,12 @@ import { IDComponent } from '@geia/component/visualComponents/idComponent/id.com
 
 @Component({
   selector: 'app-page-xml-binding',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, DividerComponent, TextComponent],
   templateUrl: './xml.binding.page.html',
   styleUrls: ['./xml.binding.page.scss'],
 })
 export class XMLBindingPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

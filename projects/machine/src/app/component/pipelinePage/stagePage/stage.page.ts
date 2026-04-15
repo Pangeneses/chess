@@ -11,45 +11,16 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-stage',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    ListComponent,
-    IndexerComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, ListComponent, IndexerComponent, DividerComponent, TextComponent],
   templateUrl: './stage.page.html',
   styleUrls: ['./stage.page.scss'],
 })
 export class StagePage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
-  stageType: string[] = [
-      "Depth Prepass",
-      "Shadow",
-      "GBuffer",
-      "Lighting",
-      "Ray Tracing",
-      "Volumetric",
-      "Skinning",
-      "Post Processing",
-      "Composition",
-      "XR",
-      "Debug",
-      "Custom",
-    ]
+  stageType: string[] = ['Depth Prepass', 'Shadow', 'GBuffer', 'Lighting', 'Ray Tracing', 'Volumetric', 'Skinning', 'Post Processing', 'Composition', 'XR', 'Debug', 'Custom'];
 
-  rtType: string[] = [
-    "Color", 
-    "Depth", 
-    "Resolve", 
-    "History", 
-    "Velocity", 
-    "Mask"
-  ]
+  rtType: string[] = ['Color', 'Depth', 'Resolve', 'History', 'Velocity', 'Mask'];
 
   constructor() {}
 

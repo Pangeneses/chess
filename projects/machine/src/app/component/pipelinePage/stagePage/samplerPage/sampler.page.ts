@@ -15,23 +15,12 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-sampler',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    ListComponent,
-    LabelComponent,
-    NumericComponent,
-    BooleanComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, ListComponent, LabelComponent, NumericComponent, BooleanComponent, DividerComponent, TextComponent],
   templateUrl: './sampler.page.html',
   styleUrls: ['./sampler.page.scss'],
 })
 export class SamplerPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   filterType: string[] = ['nearest', 'linear'];
 

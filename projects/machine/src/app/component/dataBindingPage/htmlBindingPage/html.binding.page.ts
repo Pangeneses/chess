@@ -9,19 +9,12 @@ import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uu
 
 @Component({
   selector: 'app-page-html-binding',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, DividerComponent, TextComponent],
   templateUrl: './html.binding.page.html',
   styleUrls: ['./html.binding.page.scss'],
 })
 export class HTMLBindingPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   constructor() {}
 

@@ -32,7 +32,7 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   styleUrls: ['./shadow.page.scss'],
 })
 export class ShadowPage {
-  form = new FormGroup({});
+  form: FormGroup = new FormGroup({});
 
   cascade: number[] = [0];
 
