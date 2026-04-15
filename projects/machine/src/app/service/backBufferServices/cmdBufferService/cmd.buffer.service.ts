@@ -10,7 +10,7 @@ import { CMDBuffer, CMDBufferExtended } from '../../../types/backBufferTypes/cmd
 
 @Injectable({ providedIn: 'root' })
 export class CMDBufferService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/cmdbuffer';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/pipeline/backbuffer/cmdbuffer';
 
   private subject = new BehaviorSubject<CMDBufferExtended[]>([]);
   readonly cmdBuffers$ = this.subject.asObservable();

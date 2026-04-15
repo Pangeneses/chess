@@ -10,7 +10,7 @@ import { Allocation, AllocationExtended } from '../../../types/backBufferTypes/a
 
 @Injectable({ providedIn: 'root' })
 export class AllocationService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/allocation';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/pipeline/backbuffer/allocation';
 
   private subject = new BehaviorSubject<AllocationExtended[]>([]);
   readonly allocations$ = this.subject.asObservable();

@@ -10,7 +10,7 @@ import { Memory, MemoryExtended } from '../../../types/backBufferTypes/memoryTyp
 
 @Injectable({ providedIn: 'root' })
 export class MemoryService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/memory';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/pipeline/backbuffer/memory';
 
   private subject = new BehaviorSubject<MemoryExtended[]>([]);
   readonly memories$ = this.subject.asObservable();

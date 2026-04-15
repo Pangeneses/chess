@@ -10,7 +10,7 @@ import { GfxBuffer, GfxBufferExtended } from '../../../types/backBufferTypes/gfx
 
 @Injectable({ providedIn: 'root' })
 export class GfxBufferService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/gfxbuffer';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/pipeline/backbuffer/gfxbuffer';
 
   private subject = new BehaviorSubject<GfxBufferExtended[]>([]);
   readonly gfxBuffers$ = this.subject.asObservable();

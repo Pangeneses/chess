@@ -10,7 +10,7 @@ import { Surface, SurfaceExtended } from '../../../types/backBufferTypes/surface
 
 @Injectable({ providedIn: 'root' })
 export class SurfaceService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/surface';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/pipeline/backbuffer/surface';
 
   private subject = new BehaviorSubject<SurfaceExtended[]>([]);
   readonly surfaces$ = this.subject.asObservable();

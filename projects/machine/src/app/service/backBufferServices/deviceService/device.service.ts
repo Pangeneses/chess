@@ -10,7 +10,7 @@ import { Device, DeviceExtended } from '../../../types/backBufferTypes/deviceTyp
 
 @Injectable({ providedIn: 'root' })
 export class DeviceService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/device';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/pipeline/backbuffer/device';
 
   private subject = new BehaviorSubject<DeviceExtended[]>([]);
   readonly devices$ = this.subject.asObservable();

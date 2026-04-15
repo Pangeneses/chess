@@ -10,7 +10,7 @@ import { Queue, QueueExtended } from '../../../types/backBufferTypes/queueType/q
 
 @Injectable({ providedIn: 'root' })
 export class QueueService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/queue';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/pipeline/backbuffer/queue';
 
   private subject = new BehaviorSubject<QueueExtended[]>([]);
   readonly queues$ = this.subject.asObservable();

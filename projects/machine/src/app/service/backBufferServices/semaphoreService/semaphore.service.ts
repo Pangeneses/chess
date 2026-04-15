@@ -10,7 +10,7 @@ import { Semaphore, SemaphoreExtended } from '../../../types/backBufferTypes/sem
 
 @Injectable({ providedIn: 'root' })
 export class SemaphoreService {
-  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/semaphore';
+  readonly API = environment.endpoints.sapphire.baseV1 + '/machine/pipeline/backbuffer/semaphore';
 
   private subject = new BehaviorSubject<SemaphoreExtended[]>([]);
   readonly semaphores$ = this.subject.asObservable();
