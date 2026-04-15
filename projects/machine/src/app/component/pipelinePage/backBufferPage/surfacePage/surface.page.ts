@@ -95,7 +95,7 @@ export class SurfacePage implements OnInit {
     });
   }
 
-  onPresentModeCount(indexed: any) {
+  onPresentModeCount(indexed: number) {
     this.PresentModes = Array.from({ length: indexed }, (_, i) => i);
     this.form.get('PresentModes')?.setValue(indexed);
 
