@@ -33,7 +33,7 @@ import { Surface } from 'src/app/types/backBufferTypes/surfaceType/surface.type'
 export class SurfacePage implements OnInit {
   form: FormGroup = new FormGroup({});
 
-  PresentModes: number[] = [0];
+  presentModes: number[] = [0];
 
   constructor(
     public surfaceService: SurfaceService,
@@ -46,7 +46,7 @@ export class SurfacePage implements OnInit {
     const surface = this.surfaceService.current();
     this.form = this.surfaceService.buildForm(surface);
 
-    this.PresentModes = Array.from({ length: surface?.PresentModeCount ?? 0 }, (_, i) => i);
+    this.presentModes = Array.from({ length: surface?.PresentModeCount ?? 0 }, (_, i) => i);
   }
 
   onIndexed(index: any) {
@@ -96,7 +96,7 @@ export class SurfacePage implements OnInit {
   }
 
   onPresentModeCount(indexed: number) {
-    this.PresentModes = Array.from({ length: indexed }, (_, i) => i);
+    this.presentModes = Array.from({ length: indexed }, (_, i) => i);
     this.form.get('PresentModes')?.setValue(indexed);
 
     const id = this.form.get('InstanceID')?.value;
