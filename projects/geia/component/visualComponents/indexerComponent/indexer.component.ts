@@ -1,4 +1,4 @@
-import { Component, OnChanges, Output, Input, EventEmitter, SimpleChanges } from '@angular/core';
+import { Component, OnChanges, Output, Input, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-component-indexer',
