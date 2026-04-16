@@ -1,13 +1,13 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
   <input class="ux-input" type="text" [value]="txt" />
-  <div class="ux-mil" (click)="onMil()">
-    <div class="ux-ico" src="/icons/file-plus-corner.svg" alt="New Ico">MIL</div>
-  </div>
-  <div class="ux-maj" (click)="onMaj()">
-    <div class="ux-ico" src="/icons/search.svg" alt="Search Ico">MAJ</div>
-  </div>
-  <div class="ux-min" (click)="onMin()">
-    <div class="ux-ico" src="/icons/search.svg" alt="Search Ico">MIN</div>
+  <button class="ux-mil" (click)="onMil()">
+    <div class="ux-txt">MIL</div>
+  </button>
+  <button class="ux-button" (click)="onMaj()">
+    <div class="ux-txt">MAJ</div>
+  </button>
+  <div class="ux-button" (click)="onMin()">
+    <div class="ux-txt">MIN</div>
   </div>
 </div>
