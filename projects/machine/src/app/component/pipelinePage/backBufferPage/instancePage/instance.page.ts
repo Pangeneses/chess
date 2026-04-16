@@ -41,6 +41,7 @@ export class InstancePage implements AfterViewInit {
     this.EnabledLayerCount = Array.from({ length: instance?.EnabledLayerCount ?? 0 }, (_, i) => i);
 
     this.EnabledExtensionCount = Array.from({ length: instance?.EnabledExtensionCount ?? 0 }, (_, i) => i);
+    this.cdr.detectChanges();
   }
 
   onIndexed(index: any) {
