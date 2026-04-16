@@ -41,6 +41,7 @@ export class GfxBufferPage implements OnInit {
 
       this.memoryTypeCount = Array.from({ length: gfxBuffer?.PhysDeviceMemoryTypeCount ?? 0 }, (_, i) => i);
       this.memoryHeapCount = Array.from({ length: gfxBuffer?.PhysDeviceMemoryHeapCount ?? 0 }, (_, i) => i);
+      this.cdr.detectChanges();
     });
   }
 

@@ -45,6 +45,7 @@ export class MemoryPage implements OnInit {
       this.memoryTypeCount = Array.from({ length: memory?.MemoryTypeCount ?? 0 }, (_, i) => i);
       this.memoryHeapCount = Array.from({ length: memory?.MemoryHeapCount ?? 0 }, (_, i) => i);
       this.allocationIDs = Array.from({ length: memory?.AllocationCount ?? 0 }, (_, i) => i);
+      this.cdr.detectChanges();
     });
   }
 

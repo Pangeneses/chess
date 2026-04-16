@@ -48,6 +48,7 @@ export class QueuePage implements AfterViewInit {
           Array.from({ length: info.PriorityCount ?? 0 }, (_, j) => j),
         );
       });
+      this.cdr.detectChanges();
     });
   }
 

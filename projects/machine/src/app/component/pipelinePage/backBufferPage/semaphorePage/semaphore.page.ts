@@ -32,6 +32,7 @@ export class SemaphorePage implements AfterViewInit {
       if (semaphores.length === 0) return;
       const semaphore = this.semaphoreService.current();
       this.form = this.semaphoreService.buildForm(semaphore);
+      this.cdr.detectChanges();
     });
   }
 

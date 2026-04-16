@@ -32,6 +32,7 @@ export class CMDBufferPage implements AfterViewInit {
       if (cmdBuffers.length === 0) return;
       const cmdBuffer = this.cmdBufferService.current();
       this.form = this.cmdBufferService.buildForm(cmdBuffer);
+      this.cdr.detectChanges();
     });
   }
 

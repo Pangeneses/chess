@@ -37,6 +37,7 @@ export class DevicePage implements AfterViewInit {
       if (devices.length === 0) return;
       const device = this.deviceService.current();
       this.form = this.deviceService.buildForm(device);
+      this.cdr.detectChanges();
     });
   }
 

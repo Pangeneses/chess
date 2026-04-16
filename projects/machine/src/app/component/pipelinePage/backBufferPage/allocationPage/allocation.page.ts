@@ -38,6 +38,7 @@ export class AllocationPage implements OnInit {
       if (allocations.length === 0) return;
       const allocation = this.allocationService.current();
       this.form = this.allocationService.buildForm(allocation);
+      this.cdr.detectChanges();
     });
   }
 

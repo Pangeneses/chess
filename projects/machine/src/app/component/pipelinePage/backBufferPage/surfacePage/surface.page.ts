@@ -37,6 +37,7 @@ export class SurfacePage implements AfterViewInit {
       const surface = this.surfaceService.current();
       this.form = this.surfaceService.buildForm(surface);
       this.presentModes = Array.from({ length: surface?.PresentModeCount ?? 0 }, (_, i) => i);
+      this.cdr.detectChanges();
     });
   }
 
