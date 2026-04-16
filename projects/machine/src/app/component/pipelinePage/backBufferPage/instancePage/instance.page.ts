@@ -35,13 +35,14 @@ export class InstancePage implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    const instance = this.instanceService.current();
-    this.form = this.instanceService.buildForm(instance);
-
-    this.EnabledLayerCount = Array.from({ length: instance?.EnabledLayerCount ?? 0 }, (_, i) => i);
-
-    this.EnabledExtensionCount = Array.from({ length: instance?.EnabledExtensionCount ?? 0 }, (_, i) => i);
-    this.cdr.detectChanges();
+    this.instanceService.instances$.subscribe((instances) => {
+      if (instances.length === 0) return;
+      const instance = this.instanceService.current();
+      this.form = this.instanceService.buildForm(instance);
+      this.EnabledLayerCount = Array.from({ length: instance?.EnabledLayerCount ?? 0 }, (_, i) => i);
+      this.EnabledExtensionCount = Array.from({ length: instance?.EnabledExtensionCount ?? 0 }, (_, i) => i);
+      this.cdr.detectChanges();
+    });
   }
 
   onIndexed(index: any) {
