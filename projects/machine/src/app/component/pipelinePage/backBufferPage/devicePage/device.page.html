@@ -3,7 +3,7 @@
   <app-component-id
     class="device-page-row"
     label="Device ID"
-    [txt]="form.get('InstanceID')?.value"
+    [txt]="form.get('DeviceID')?.value"
     [index]="deviceService.index"
     (emitIndexed)="onIndexed($event)"
     (emitNew)="onNew()"

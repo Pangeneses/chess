@@ -3,7 +3,7 @@
   <app-component-id
     class="cmd-buffer-page-row"
     label="Instance ID"
-    [txt]="form.get('InstanceID')?.value"
+    [txt]="form.get('CMDBufferID')?.value"
     [index]="cmdBufferService.index"
     (emitIndexed)="onIndexed($event)"
     (emitNew)="onNew()"
