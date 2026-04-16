@@ -15,7 +15,7 @@ export class SurfaceService {
   private subject = new BehaviorSubject<SurfaceExtended[]>([]);
   readonly surfaces$ = this.subject.asObservable();
 
-  schemaID = '';
+  schemaID = 'F6D7F99760CE22D81CB991DC42E99349';
 
   constructor(
     private http: HttpClient,

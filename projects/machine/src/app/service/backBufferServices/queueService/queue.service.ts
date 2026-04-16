@@ -15,7 +15,7 @@ export class QueueService {
   private subject = new BehaviorSubject<QueueExtended[]>([]);
   readonly queues$ = this.subject.asObservable();
 
-  schemaID = '';
+  schemaID = 'CEAC210EF45F414E94854FB17E42F95F';
 
   constructor(
     private http: HttpClient,

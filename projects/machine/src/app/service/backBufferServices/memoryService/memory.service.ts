@@ -15,7 +15,7 @@ export class MemoryService {
   private subject = new BehaviorSubject<MemoryExtended[]>([]);
   readonly memories$ = this.subject.asObservable();
 
-  schemaID = '';
+  schemaID = '059247EFA5A5DE4A312EA70BB831FA7B';
 
   constructor(
     private http: HttpClient,

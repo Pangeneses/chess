@@ -15,7 +15,7 @@ export class AllocationService {
   private subject = new BehaviorSubject<AllocationExtended[]>([]);
   readonly allocations$ = this.subject.asObservable();
 
-  schemaID = '';
+  schemaID = 'F129DC7C5BC208F1C1CA31CEAA0D26C7';
 
   constructor(
     private http: HttpClient,

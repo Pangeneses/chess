@@ -15,7 +15,7 @@ export class GfxBufferService {
   private subject = new BehaviorSubject<GfxBufferExtended[]>([]);
   readonly gfxBuffers$ = this.subject.asObservable();
 
-  schemaID = '';
+  schemaID = 'B04A420ACABECEFC2B33C32ED50D769F';
 
   constructor(
     private http: HttpClient,

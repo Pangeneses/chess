@@ -15,7 +15,7 @@ export class CMDBufferService {
   private subject = new BehaviorSubject<CMDBufferExtended[]>([]);
   readonly cmdBuffers$ = this.subject.asObservable();
 
-  schemaID = '';
+  schemaID = '317FA18B724EE8DC3BCF5D7793ED038E';
 
   constructor(
     private http: HttpClient,

@@ -15,7 +15,7 @@ export class SemaphoreService {
   private subject = new BehaviorSubject<SemaphoreExtended[]>([]);
   readonly semaphores$ = this.subject.asObservable();
 
-  schemaID = '';
+  schemaID = '745B8066481424E1E735E8FCDC818BDF';
 
   constructor(
     private http: HttpClient,

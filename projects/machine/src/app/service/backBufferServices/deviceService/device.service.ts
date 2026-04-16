@@ -15,7 +15,7 @@ export class DeviceService {
   private subject = new BehaviorSubject<DeviceExtended[]>([]);
   readonly devices$ = this.subject.asObservable();
 
-  schemaID = '';
+  schemaID = 'A7A018DF7A9A9E8BD98B51B8730E1617';
 
   constructor(
     private http: HttpClient,
