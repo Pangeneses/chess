@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
 
@@ -20,7 +20,7 @@ import { Instance } from 'src/app/types/backBufferTypes/instanceType/instance.ty
   templateUrl: './instance.page.html',
   styleUrls: ['./instance.page.scss'],
 })
-export class InstancePage implements OnInit {
+export class InstancePage implements AfterViewInit {
   form: FormGroup = new FormGroup({});
 
   EnabledLayerCount: number[] = [0];
@@ -34,7 +34,7 @@ export class InstancePage implements OnInit {
     this.form = instanceService.buildForm();
   }
 
-  ngOnInit(): void {
+  ngAfterViewInit(): void {
     const instance = this.instanceService.current();
     this.form = this.instanceService.buildForm(instance);
 

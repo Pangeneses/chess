@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { BooleanComponent } from '@geia/component/visualComponents/booleanComponent/boolean.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
@@ -30,7 +30,7 @@ import { Surface } from 'src/app/types/backBufferTypes/surfaceType/surface.type'
   templateUrl: './surface.page.html',
   styleUrls: ['./surface.page.scss'],
 })
-export class SurfacePage implements OnInit {
+export class SurfacePage implements AfterViewInit {
   form: FormGroup = new FormGroup({});
 
   presentModes: number[] = [0];
@@ -42,7 +42,7 @@ export class SurfacePage implements OnInit {
     this.form = surfaceService.buildForm();
   }
 
-  ngOnInit(): void {
+  ngAfterViewInit(): void {
     const surface = this.surfaceService.current();
     this.form = this.surfaceService.buildForm(surface);
 
