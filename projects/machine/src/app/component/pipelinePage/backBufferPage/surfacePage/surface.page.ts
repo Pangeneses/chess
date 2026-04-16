@@ -15,18 +15,7 @@ import { Surface } from 'src/app/types/backBufferTypes/surfaceType/surface.type'
 
 @Component({
   selector: 'app-page-surface',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    UuidComponent,
-    IDComponent,
-    NumericComponent,
-    IndexerComponent,
-    LabelComponent,
-    BooleanComponent,
-    DividerComponent,
-    TextComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, NumericComponent, IndexerComponent, LabelComponent, BooleanComponent, DividerComponent, TextComponent],
   templateUrl: './surface.page.html',
   styleUrls: ['./surface.page.scss'],
 })
@@ -43,10 +32,12 @@ export class SurfacePage implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    const surface = this.surfaceService.current();
-    this.form = this.surfaceService.buildForm(surface);
-
-    this.presentModes = Array.from({ length: surface?.PresentModeCount ?? 0 }, (_, i) => i);
+    this.surfaceService.surfaces$.subscribe((surfaces) => {
+      if (surfaces.length === 0) return;
+      const surface = this.surfaceService.current();
+      this.form = this.surfaceService.buildForm(surface);
+      this.presentModes = Array.from({ length: surface?.PresentModeCount ?? 0 }, (_, i) => i);
+    });
   }
 
   onIndexed(index: any) {

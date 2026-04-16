@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
@@ -17,7 +17,7 @@ import { CMDBuffer } from 'src/app/types/backBufferTypes/cmdBufferType/cmd.buffe
   templateUrl: './cmd.buffer.page.html',
   styleUrls: ['./cmd.buffer.page.scss'],
 })
-export class CMDBufferPage implements OnInit {
+export class CMDBufferPage implements AfterViewInit {
   form: FormGroup = new FormGroup({});
 
   constructor(
@@ -27,9 +27,12 @@ export class CMDBufferPage implements OnInit {
     this.form = cmdBufferService.buildForm();
   }
 
-  ngOnInit(): void {
-    const cmdBuffer = this.cmdBufferService.current();
-    this.form = this.cmdBufferService.buildForm(cmdBuffer);
+  ngAfterViewInit(): void {
+    this.cmdBufferService.cmdBuffers$.subscribe((cmdBuffers) => {
+      if (cmdBuffers.length === 0) return;
+      const cmdBuffer = this.cmdBufferService.current();
+      this.form = this.cmdBufferService.buildForm(cmdBuffer);
+    });
   }
 
   onIndexed(index: any) {

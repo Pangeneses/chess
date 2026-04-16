@@ -31,16 +31,17 @@ export class GfxBufferPage implements OnInit {
     this.form = gfxBufferService.buildForm();
   }
 
-  ngOnInit(): void {
-    const gfxBuffer = this.gfxBufferService.current();
-    this.form = this.gfxBufferService.buildForm(gfxBuffer);
+  ngOnInit(): void {}
 
-    this.memoryTypeCount = Array.from(
-      { length: gfxBuffer?.PhysDeviceMemoryTypeCount ?? 0 }, (_, i) => i
-    );
-    this.memoryHeapCount = Array.from(
-      { length: gfxBuffer?.PhysDeviceMemoryHeapCount ?? 0 }, (_, i) => i
-    );
+  ngAfterViewInit(): void {
+    this.gfxBufferService.gfxBuffers$.subscribe((gfxBuffers) => {
+      if (gfxBuffers.length === 0) return;
+      const gfxBuffer = this.gfxBufferService.current();
+      this.form = this.gfxBufferService.buildForm(gfxBuffer);
+
+      this.memoryTypeCount = Array.from({ length: gfxBuffer?.PhysDeviceMemoryTypeCount ?? 0 }, (_, i) => i);
+      this.memoryHeapCount = Array.from({ length: gfxBuffer?.PhysDeviceMemoryHeapCount ?? 0 }, (_, i) => i);
+    });
   }
 
   onIndexed(index: any) {
@@ -49,12 +50,8 @@ export class GfxBufferPage implements OnInit {
     const gfxBuffer = this.gfxBufferService.current();
     this.form = this.gfxBufferService.buildForm(gfxBuffer);
 
-    this.memoryTypeCount = Array.from(
-      { length: gfxBuffer?.PhysDeviceMemoryTypeCount ?? 0 }, (_, i) => i
-    );
-    this.memoryHeapCount = Array.from(
-      { length: gfxBuffer?.PhysDeviceMemoryHeapCount ?? 0 }, (_, i) => i
-    );
+    this.memoryTypeCount = Array.from({ length: gfxBuffer?.PhysDeviceMemoryTypeCount ?? 0 }, (_, i) => i);
+    this.memoryHeapCount = Array.from({ length: gfxBuffer?.PhysDeviceMemoryHeapCount ?? 0 }, (_, i) => i);
   }
 
   onNew() {

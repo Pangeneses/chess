@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
@@ -17,7 +17,7 @@ import { Semaphore } from 'src/app/types/backBufferTypes/semaphoreType/semaphore
   templateUrl: './semaphore.page.html',
   styleUrls: ['./semaphore.page.scss'],
 })
-export class SemaphorePage implements OnInit {
+export class SemaphorePage implements AfterViewInit {
   form: FormGroup = new FormGroup({});
 
   constructor(
@@ -27,9 +27,12 @@ export class SemaphorePage implements OnInit {
     this.form = semaphoreService.buildForm();
   }
 
-  ngOnInit(): void {
-    const semaphore = this.semaphoreService.current();
-    this.form = this.semaphoreService.buildForm(semaphore);
+  ngAfterViewInit(): void {
+    this.semaphoreService.semaphores$.subscribe((semaphores) => {
+      if (semaphores.length === 0) return;
+      const semaphore = this.semaphoreService.current();
+      this.form = this.semaphoreService.buildForm(semaphore);
+    });
   }
 
   onIndexed(index: any) {

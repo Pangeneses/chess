@@ -34,19 +34,18 @@ export class MemoryPage implements OnInit {
     this.form = memoryService.buildForm();
   }
 
-  ngOnInit(): void {
-    const memory = this.memoryService.current();
-    this.form = this.memoryService.buildForm(memory);
+  ngOnInit(): void {}
 
-    this.memoryTypeCount = Array.from(
-      { length: memory?.MemoryTypeCount ?? 0 }, (_, i) => i
-    );
-    this.memoryHeapCount = Array.from(
-      { length: memory?.MemoryHeapCount ?? 0 }, (_, i) => i
-    );
-    this.allocationIDs = Array.from(
-      { length: memory?.AllocationCount ?? 0 }, (_, i) => i
-    );
+  ngAfterViewInit(): void {
+    this.memoryService.memories$.subscribe((memories) => {
+      if (memories.length === 0) return;
+      const memory = this.memoryService.current();
+      this.form = this.memoryService.buildForm(memory);
+
+      this.memoryTypeCount = Array.from({ length: memory?.MemoryTypeCount ?? 0 }, (_, i) => i);
+      this.memoryHeapCount = Array.from({ length: memory?.MemoryHeapCount ?? 0 }, (_, i) => i);
+      this.allocationIDs = Array.from({ length: memory?.AllocationCount ?? 0 }, (_, i) => i);
+    });
   }
 
   onIndexed(index: any) {
@@ -55,15 +54,9 @@ export class MemoryPage implements OnInit {
     const memory = this.memoryService.current();
     this.form = this.memoryService.buildForm(memory);
 
-    this.memoryTypeCount = Array.from(
-      { length: memory?.MemoryTypeCount ?? 0 }, (_, i) => i
-    );
-    this.memoryHeapCount = Array.from(
-      { length: memory?.MemoryHeapCount ?? 0 }, (_, i) => i
-    );
-    this.allocationIDs = Array.from(
-      { length: memory?.AllocationCount ?? 0 }, (_, i) => i
-    );
+    this.memoryTypeCount = Array.from({ length: memory?.MemoryTypeCount ?? 0 }, (_, i) => i);
+    this.memoryHeapCount = Array.from({ length: memory?.MemoryHeapCount ?? 0 }, (_, i) => i);
+    this.allocationIDs = Array.from({ length: memory?.AllocationCount ?? 0 }, (_, i) => i);
   }
 
   onNew() {

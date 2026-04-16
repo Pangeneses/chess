@@ -31,9 +31,14 @@ export class AllocationPage implements OnInit {
     this.form = allocationService.buildForm();
   }
 
-  ngOnInit(): void {
-    const allocation = this.allocationService.current();
-    this.form = this.allocationService.buildForm(allocation);
+  ngOnInit(): void {}
+
+  ngAfterViewInit(): void {
+    this.allocationService.allocations$.subscribe((allocations) => {
+      if (allocations.length === 0) return;
+      const allocation = this.allocationService.current();
+      this.form = this.allocationService.buildForm(allocation);
+    });
   }
 
   onIndexed(index: any) {

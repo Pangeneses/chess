@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { BooleanComponent } from '@geia/component/visualComponents/booleanComponent/boolean.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
@@ -19,7 +19,7 @@ import { Device } from 'src/app/types/backBufferTypes/deviceType/device.type';
   templateUrl: './device.page.html',
   styleUrls: ['./device.page.scss'],
 })
-export class DevicePage implements OnInit {
+export class DevicePage implements AfterViewInit {
   form: FormGroup = new FormGroup({});
 
   deviceID: string[] = [];
@@ -32,9 +32,12 @@ export class DevicePage implements OnInit {
     this.form = deviceService.buildForm();
   }
 
-  ngOnInit(): void {
-    const device = this.deviceService.current();
-    this.form = this.deviceService.buildForm(device);
+  ngAfterViewInit(): void {
+    this.deviceService.devices$.subscribe((devices) => {
+      if (devices.length === 0) return;
+      const device = this.deviceService.current();
+      this.form = this.deviceService.buildForm(device);
+    });
   }
 
   onIndexed(index: any) {

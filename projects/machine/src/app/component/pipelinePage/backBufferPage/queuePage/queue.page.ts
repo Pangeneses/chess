@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
@@ -18,7 +18,7 @@ import { Queue } from 'src/app/types/backBufferTypes/queueType/queue.type';
   templateUrl: './queue.page.html',
   styleUrls: ['./queue.page.scss'],
 })
-export class QueuePage implements OnInit {
+export class QueuePage implements AfterViewInit {
   form: FormGroup = new FormGroup({});
 
   familyProperties: number[] = [];
@@ -32,22 +32,22 @@ export class QueuePage implements OnInit {
     this.form = queueService.buildForm();
   }
 
-  ngOnInit(): void {
-    const queue = this.queueService.current();
-    this.form = this.queueService.buildForm(queue);
+  ngAfterViewInit(): void {
+    this.queueService.queues$.subscribe((queues) => {
+      if (queues.length === 0) return;
+      const queue = this.queueService.current();
+      this.form = this.queueService.buildForm(queue);
 
-    this.familyProperties = Array.from(
-      { length: queue?.FamilyCount ?? 0 }, (_, i) => i
-    );
+      this.familyProperties = Array.from({ length: queue?.FamilyCount ?? 0 }, (_, i) => i);
 
-    this.queueCreateInfoList = Array.from(
-      { length: queue?.CreateInfoCount ?? 0 }, (_, i) => i
-    );
+      this.queueCreateInfoList = Array.from({ length: queue?.CreateInfoCount ?? 0 }, (_, i) => i);
 
-    queue?.QueueCreateInfo?.forEach((info, i) => {
-      this.queueCreateInfoListPriorities.set(
-        i, Array.from({ length: info.PriorityCount ?? 0 }, (_, j) => j)
-      );
+      queue?.QueueCreateInfo?.forEach((info, i) => {
+        this.queueCreateInfoListPriorities.set(
+          i,
+          Array.from({ length: info.PriorityCount ?? 0 }, (_, j) => j),
+        );
+      });
     });
   }
 
@@ -57,18 +57,15 @@ export class QueuePage implements OnInit {
     const queue = this.queueService.current();
     this.form = this.queueService.buildForm(queue);
 
-    this.familyProperties = Array.from(
-      { length: queue?.FamilyCount ?? 0 }, (_, i) => i
-    );
+    this.familyProperties = Array.from({ length: queue?.FamilyCount ?? 0 }, (_, i) => i);
 
-    this.queueCreateInfoList = Array.from(
-      { length: queue?.CreateInfoCount ?? 0 }, (_, i) => i
-    );
+    this.queueCreateInfoList = Array.from({ length: queue?.CreateInfoCount ?? 0 }, (_, i) => i);
 
     this.queueCreateInfoListPriorities.clear();
     queue?.QueueCreateInfo?.forEach((info, i) => {
       this.queueCreateInfoListPriorities.set(
-        i, Array.from({ length: info.PriorityCount ?? 0 }, (_, j) => j)
+        i,
+        Array.from({ length: info.PriorityCount ?? 0 }, (_, j) => j),
       );
     });
   }
