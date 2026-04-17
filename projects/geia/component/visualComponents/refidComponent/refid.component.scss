@@ -78,7 +78,7 @@
 .ux-modal-container {
   position: relative;
   top: 50%;
-  height: 17rem;
+  height: 25rem;
   left: 50%;
   width: 30rem;
   transform: translate(-50%, -50%);
@@ -93,11 +93,11 @@
 }
 
 .ux-modal-txt {
-  flex: 0 0 2rem;
-  min-width: 100%;
+  flex: 0 0 1.5rem;
   font-size: 1.5rem;
+  min-width: 100%;
   flex-direction: row;
-  align-items: end;
+  align-items: center;
   justify-content: start;
 }
 
