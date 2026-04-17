@@ -78,7 +78,7 @@ export class BackBufferService {
 
   fetch(): Observable<BackBufferExtended[]> {
     return this.http.get<any>(`${this.API}`).pipe(
-      map((res) => (res.Applications ?? res) as any[]),
+      map((res) => (res.BackBuffers ?? res) as any[]),
       map((arr) => arr.map(this.normalize)),
       tap((list) => this.merge(list)),
       catchError((err) => {
