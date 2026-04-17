@@ -7,6 +7,7 @@ import { DividerComponent } from '@geia/component/visualComponents/dividerCompon
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
 import { LabelComponent } from '@geia/component/visualComponents/labelComponent/label.component';
+import { MMMComponent } from '@geia/component/visualComponents/mmmComponent/mmm.component';
 import { NumericComponent } from '@geia/component/visualComponents/numericComponent/numeric.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
@@ -16,7 +17,19 @@ import { Instance } from 'src/app/types/backBufferTypes/instanceType/instance.ty
 
 @Component({
   selector: 'app-page-instance',
-  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, LabelComponent, BlockComponent, IndexerComponent, NumericComponent, DividerComponent, TextComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    UuidComponent,
+    IDComponent,
+    MMMComponent,
+    LabelComponent,
+    BlockComponent,
+    IndexerComponent,
+    NumericComponent,
+    DividerComponent,
+    TextComponent,
+  ],
   templateUrl: './instance.page.html',
   styleUrls: ['./instance.page.scss'],
 })
@@ -94,6 +107,7 @@ export class InstancePage implements AfterViewInit {
   }
 
   @ViewChildren(BlockComponent) blocks!: QueryList<BlockComponent>;
+  @ViewChildren(MMMComponent) mmms!: QueryList<MMMComponent>;
   @ViewChildren(NumericComponent) numerics!: QueryList<NumericComponent>;
   @ViewChildren(IndexerComponent) indexers!: QueryList<IndexerComponent>;
   @ViewChildren(TextComponent) texts!: QueryList<TextComponent>;
@@ -103,6 +117,7 @@ export class InstancePage implements AfterViewInit {
     if (!id) return;
 
     const block = this.blocks.toArray();
+    const mmm = this.numerics.toArray();
     const numeric = this.numerics.toArray();
     const indexer = this.indexers.toArray();
     const comments = this.texts.toArray();
@@ -110,15 +125,11 @@ export class InstancePage implements AfterViewInit {
     const layerNames = block.slice(2, 2 + this.EnabledLayerCount.length).map((c) => c.txt);
     const extensionNames = numeric.slice(3, 3 + this.EnabledExtensionCount.length).map((c) => c.txt);
 
-    console.log(this.blocks);
-    console.log(block);
-    console.log(block[0]?.txt);
-
     this.form.patchValue({
       ApplicationName: block[0]?.txt,
       ApplicationVersion: numeric[0]?.txt,
       EngineName: block[1]?.txt,
-      EngineVersion: numeric[1]?.txt,
+      EngineVersion: mmm[0]?.txt,
       ApiVersion: numeric[2]?.txt,
       EnabledLayerCount: indexer[0].txt,
       EnabledLayerNames: layerNames,
