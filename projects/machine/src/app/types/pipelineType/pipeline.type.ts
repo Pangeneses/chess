@@ -2,8 +2,8 @@ export interface Pipeline {
   SchemaID: string;
   MMM: string;
   AccessLevel: number;
-  Installed: Date;
-  Updated: Date;
+  Installed: string;
+  Updated: string;
   Module: string;
   Server: string;
   Namespace: string;

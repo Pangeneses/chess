@@ -1,26 +1,92 @@
-<form class="back-buffer-page-container" [formGroup]="form" autocomplete="off" (ngSubmit)="onUpdate()">
-  <app-component-uuid class="back-buffer-page-row" label="Application UUID" />
-  <app-component-id class="back-buffer-page-row" label="Back Buffer Schema ID" />
-  <app-component-mmm class="back-buffer-page-row" label="MMM" />
+<form class="back-buffer-page-container" [formGroup]="form" autocomplete="off" (focusout)="onBlur($event)">
+  <app-component-uuid class="back-buffer-page-row" label="Application UUID" [txt]="form.get('SchemaID')?.value" />
+  <app-component-id
+    class="back-buffer-page-row"
+    label="Back Buffer Schema ID"
+    [txt]="form.get('BackbufferID')?.value"
+    [index]="backBufferService.index"
+    (emitIndexed)="onIndexed($event)"
+    (emitAdd)="onNew()"
+  />
 
-  <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  <app-component-divider class="back-buffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
-  <app-component-refid class="back-buffer-page-row" label="Instance ID" />
-  <app-component-refid class="back-buffer-page-row" label="Surface ID" />
-  <app-component-refid class="back-buffer-page-row" label="Device ID" />
-  <app-component-refid class="back-buffer-page-row" label="Queue ID" />
-  <app-component-refid class="back-buffer-page-row" label="CMD Buffer ID" />
-  <app-component-refid class="back-buffer-page-row" label="Semaphore ID" />
-  <app-component-refid class="back-buffer-page-row" label="Buffer ID" />
-  <app-component-refid class="back-buffer-page-row" label="Barrier ID" />
-  <app-component-refid class="back-buffer-page-row" label="Memory ID" />
-  <app-component-refid class="back-buffer-page-row" label="Allocation ID" />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="Instance ID"
+    [list]="form.get('InstanceID')?.value ? [form.get('InstanceID')?.value] : []"
+    (emitAdd)="onSetRef('InstanceID', $event)"
+    (emitRemove)="onSetRef('InstanceID', '')"
+  />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="Surface ID"
+    [list]="form.get('SurfaceID')?.value ? [form.get('SurfaceID')?.value] : []"
+    (emitAdd)="onSetRef('SurfaceID', $event)"
+    (emitRemove)="onSetRef('SurfaceID', '')"
+  />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="Device ID"
+    [list]="form.get('DeviceID')?.value ? [form.get('DeviceID')?.value] : []"
+    (emitAdd)="onSetRef('DeviceID', $event)"
+    (emitRemove)="onSetRef('DeviceID', '')"
+  />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="Queue ID"
+    [list]="form.get('QueueID')?.value ? [form.get('QueueID')?.value] : []"
+    (emitAdd)="onSetRef('QueueID', $event)"
+    (emitRemove)="onSetRef('QueueID', '')"
+  />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="CMD Buffer ID"
+    [list]="form.get('CMDBufferID')?.value ? [form.get('CMDBufferID')?.value] : []"
+    (emitAdd)="onSetRef('CMDBufferID', $event)"
+    (emitRemove)="onSetRef('CMDBufferID', '')"
+  />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="Semaphore ID"
+    [list]="form.get('SemaphoreID')?.value ? [form.get('SemaphoreID')?.value] : []"
+    (emitAdd)="onSetRef('SemaphoreID', $event)"
+    (emitRemove)="onSetRef('SemaphoreID', '')"
+  />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="Buffer ID"
+    [list]="form.get('BufferID')?.value ? [form.get('BufferID')?.value] : []"
+    (emitAdd)="onSetRef('BufferID', $event)"
+    (emitRemove)="onSetRef('BufferID', '')"
+  />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="Barrier ID"
+    [list]="form.get('BarrierID')?.value ? [form.get('BarrierID')?.value] : []"
+    (emitAdd)="onSetRef('BarrierID', $event)"
+    (emitRemove)="onSetRef('BarrierID', '')"
+  />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="Memory ID"
+    [list]="form.get('MemoryID')?.value ? [form.get('MemoryID')?.value] : []"
+    (emitAdd)="onSetRef('MemoryID', $event)"
+    (emitRemove)="onSetRef('MemoryID', '')"
+  />
+  <app-component-refid
+    class="back-buffer-page-row"
+    label="Allocation ID"
+    [list]="form.get('AllocationID')?.value ? [form.get('AllocationID')?.value] : []"
+    (emitAdd)="onSetRef('AllocationID', $event)"
+    (emitRemove)="onSetRef('AllocationID', '')"
+  />
 
   <app-component-divider class="back-buffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
   <div class="back-buffer-page-button">
-    <button class="back-buffer-page-button-txt">MANUAL PAGES</button>
+    <button class="back-buffer-page-button-txt" type="button">MANUAL PAGES</button>
   </div>
-  <app-component-text class="back-buffer-page-comments" placeholder="comments . . ." />
+  <app-component-text class="back-buffer-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="back-buffer-page-bottom-spacer"></div>
 </form>
