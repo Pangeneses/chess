@@ -9,13 +9,17 @@ export class BlockComponent {
   @Input() label: string = '';
   @Input() txt: string = '';
 
-  isValid = true;
+  value: string = '';
 
   constructor() {
-    this.isValid = true;
   }
   
+  ngOnChanges() {
+    this.value = this.txt;
+  }
+
   onInput(event: any) {
-    this.txt = event.target.value;
+    this.value = event.target.value;
+    this.txt = this.value;
   }
 }
