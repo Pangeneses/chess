@@ -4,6 +4,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
+import { RefIDComponent } from '@geia/component/visualComponents/refidComponent/refid.component';
 import { MMMComponent } from '@geia/component/visualComponents/mmmComponent/mmm.component';
 import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
 import { ChronoComponent } from '@geia/component/visualComponents/chronoComponent/chrono.component';
@@ -13,7 +14,19 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
 
 @Component({
   selector: 'app-page-pipeline',
-  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, MMMComponent, IndexerComponent, ChronoComponent, DividerComponent, BlockComponent, TextComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    UuidComponent,
+    IDComponent,
+    RefIDComponent,
+    MMMComponent,
+    IndexerComponent,
+    ChronoComponent,
+    DividerComponent,
+    BlockComponent,
+    TextComponent,
+  ],
   templateUrl: './pipeline.page.html',
   styleUrls: ['./pipeline.page.scss'],
 })
