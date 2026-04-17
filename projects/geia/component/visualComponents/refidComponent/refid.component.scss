@@ -97,7 +97,7 @@
   min-width: 100%;
   font-size: 1.5rem;
   flex-direction: row;
-  align-items: center;
+  align-items: end;
   justify-content: start;
 }
 
@@ -124,7 +124,8 @@
 }
 
 .ux-modal-button {
-  flex: 1;
+  flex: 0 0 50%;
+  min-width: 0;
   font-size: 1.5rem;
   display: flex;
   flex-direction: column;
