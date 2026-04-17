@@ -6,14 +6,19 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./id.component.scss'],
 })
 export class IDComponent {
-  @Output() emitIndexed = new EventEmitter<number>();
   @Output() emitNew = new EventEmitter<void>();
+  
+  @Output() emitIndexed = new EventEmitter<string>();
 
   @Input() label: string = '';
+  
   @Input() txt: string = '';
+  @Input() listview: string[] = [];
+
   @Input() index = 0;
 
   constructor() {
+    if(this.listview.length === 0) this.listview[0] = this.txt; 
   }
 
   onNew() {
@@ -21,9 +26,12 @@ export class IDComponent {
   }
 
   onUp() {
+    if (this.index >= this.listview.length - 1) {
+      return;
+    }
     this.index = this.index + 1;
-    this.txt = this.index.toString();
-    this.emitIndexed.emit(this.index);
+    this.txt = this.listview[this.index];
+    this.emitIndexed.emit(this.txt);
   }
 
   onDown() {
@@ -31,7 +39,7 @@ export class IDComponent {
       return;
     }
     this.index = this.index - 1;
-    this.txt = this.index.toString();
-    this.emitIndexed.emit(this.index);
+    this.txt = this.listview[this.index];
+    this.emitIndexed.emit(this.txt);
   }
 }

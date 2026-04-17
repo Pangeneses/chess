@@ -1,0 +1,23 @@
+<div class="ux-container">
+  <div class="ux-label">{{ label }}</div>
+  <div class="ux-button" (click)="onNew()">
+    <img class="ux-button-ico" src="/icons/file-plus-corner.svg" alt="New Ico" />
+  </div>
+  <select class="ux-input" [value]="txt">
+    @for (item of listView; track trackByIndex($index)) {
+      <option [value]="item">{{ item }}</option>
+    }
+  </select>
+  @if (isModal) {
+    <div class="ux-modal">
+      <div class="ux-modal-container">
+        <div class="ux-modal-txt">ADD REFERENCE ID:</div>
+        <input class="ux-modal-input" placeholder="Reference ID" [(ngModel)]="id" />
+        <div class="ux-modal-buttons">
+          <button class="ux-modal-button" (click)="addNewRefID()">ADD</button>
+          <button class="ux-modal-button" (click)="cancel()">CANCEL</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

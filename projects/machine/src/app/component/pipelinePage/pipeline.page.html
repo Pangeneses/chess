@@ -2,7 +2,9 @@
   <app-component-uuid class="pipeline-page-row" label="Pipeline Schema UUID" />
   <app-component-id class="pipeline-page-row" label="Instance Ref ID" />
   <app-component-mmm class="pipeline-page-row" label="MMM" />
-    
+
+  <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+
   <app-component-indexer class="pipeline-page-row" label="Access Level" />
   <app-component-chrono class="pipeline-page-row" label="Installed" />
   <app-component-chrono class="pipeline-page-row" label="Updated" />
@@ -13,11 +15,19 @@
 
   <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
-  <app-component-uuid class="pipeline-page-row" label="Contact UUID" />
-  <app-component-id class="pipeline-page-row" label="Contact ID" />
+  <app-component-block class="pipeline-page-row" label="Contact ID" />
   <app-component-block class="pipeline-page-row" label="First Name" />
   <app-component-block class="pipeline-page-row" label="Last Name" />
-  <app-component-uuid class="pipeline-page-id" label="Stage ID" />
+
+  <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+
+  <app-component-refid class="pipeline-page-id" label="Backbuffer ID" />
+  <app-component-refid class="pipeline-page-id" label="Stage ID" />
+  <app-component-refid class="pipeline-page-id" label="Shader ID" />
+  <app-component-refid class="pipeline-page-id" label="Input ID" />
+  <app-component-refid class="pipeline-page-id" label="Output ID" />
+  <app-component-refid class="pipeline-page-id" label="Descriptor ID" />
+  <app-component-refid class="pipeline-page-id" label="Render Target ID" />
 
   <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
   <div class="pipeline-page-button">
