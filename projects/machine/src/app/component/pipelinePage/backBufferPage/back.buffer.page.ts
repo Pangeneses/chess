@@ -9,8 +9,8 @@ import { RefIDComponent } from '@geia/component/visualComponents/refidComponent/
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 
-import { BackBufferService } from 'src/app/service/backBufferServices/backBufferService/back.buffer.service';
-import { Pipeline } from 'src/app/types/backBufferTypes/pipelineType/pipeline.type';
+import { BackBufferService } from '../../../service/backBufferServices/backBufferService/back.buffer.service';
+import { BackBuffer } from '../../../types/backBufferTypes/backBufferType/back.buffer.type';
 
 @Component({
   selector: 'app-page-back-buffer',
@@ -45,8 +45,9 @@ export class BackBufferPage implements AfterViewInit {
   }
 
   onNew() {
-    const blank: Pipeline = {
+    const blank: BackBuffer = {
       SchemaID:     'FD2C6EC363E1407297618595122576B9',
+      MMM:          '',
       InstanceID:   '',
       SurfaceID:    '',
       DeviceID:     '',
