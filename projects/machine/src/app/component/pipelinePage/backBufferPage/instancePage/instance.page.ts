@@ -95,8 +95,6 @@ export class InstancePage implements AfterViewInit {
   @ViewChildren(TextComponent)    texts!:    QueryList<TextComponent>;
 
   onBlur(event: FocusEvent): void {
-    this.cdr.detectChanges();
-
     const id = this.form.get('InstanceID')?.value;
     if (!id) return;
 
