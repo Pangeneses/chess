@@ -106,6 +106,10 @@ export class InstancePage implements AfterViewInit {
     const layerNames = block.slice(2, 2 + this.EnabledLayerCount.length).map((c) => c.txt);
     const extensionNames = numeric.slice(3, 3 + this.EnabledExtensionCount.length).map((c) => c.txt);
 
+    console.log(this.blocks);
+    console.log(block);
+    console.log(block[0]?.txt);
+
     this.form.patchValue({
       ApplicationName: block[0]?.txt,
       ApplicationVersion: numeric[0]?.txt,
