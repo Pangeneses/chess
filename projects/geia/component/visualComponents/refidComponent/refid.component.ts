@@ -1,7 +1,9 @@
 import { Component, Output, Input, EventEmitter } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-component-refid',
+  imports: [FormsModule],
   templateUrl: './refid.component.html',
   styleUrls: ['./refid.component.scss'],
 })
