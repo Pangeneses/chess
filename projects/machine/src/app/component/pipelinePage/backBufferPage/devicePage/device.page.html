@@ -8,8 +8,11 @@
     (emitIndexed)="onIndexed($event)"
     (emitNew)="onNew()"
   />
-  <app-component-list class="device-page-row" label="Device ID" [txt]="form.get('DeviceID')?.value" [list]="deviceID" />
-  <app-component-list class="device-page-row" label="Vendor ID" [txt]="form.get('VendorID')?.value" [list]="vendorID" />
+  <app-component-block class="device-page-row" label="Device ID" [txt]="form.get('DeviceID')?.value" />
+  <app-component-block class="device-page-row" label="Vendor ID" [txt]="form.get('VendorID')?.value" />
+
+  <app-component-divider class="device-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="device-page-row" label="PHYSICAL DEVICE FEATURES" />
   <app-component-boolean class="device-page-row" label="Robust Buffer Access" [bool]="form.get('RobustBufferAccess')?.value" />
   <app-component-boolean class="device-page-row" label="Full Draw Index Uint32" [bool]="form.get('FullDrawIndexUint32')?.value" />
@@ -39,9 +42,15 @@
   <app-component-boolean class="device-page-row" label="Shader Float64" [bool]="form.get('ShaderFloat64')?.value" />
   <app-component-boolean class="device-page-row" label="Shader Int64" [bool]="form.get('ShaderInt64')?.value" />
   <app-component-boolean class="device-page-row" label="Shader Int16" [bool]="form.get('ShaderInt16')?.value" />
+
+  <app-component-divider class="device-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="device-page-row" label="DEVICE CREATE INFO" />
   <app-component-boolean class="device-page-row" label="Enabled Layer Names" [bool]="form.get('EnabledLayerNames')?.value" />
   <app-component-boolean class="device-page-row" label="Enabled Extension Names" [bool]="form.get('EnabledExtensionNames')?.value" />
+
+  <app-component-divider class="device-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="device-page-row" label="PHYSICAL DEVICE LIMITS" />
   <app-component-numeric class="device-page-row" label="Max Image Dimension 2D" [txt]="form.get('MaxImageDimension2D')?.value" />
   <app-component-numeric class="device-page-row" label="Max Image Dimension 3D" [txt]="form.get('MaxImageDimension3D')?.value" />
@@ -80,7 +89,9 @@
   <app-component-numeric class="device-page-row" label="Framebuffer Color Sample Counts" [txt]="form.get('FramebufferColorSampleCounts')?.value" />
   <app-component-numeric class="device-page-row" label="Framebuffer Depth Sample Counts" [txt]="form.get('FramebufferDepthSampleCounts')?.value" />
   <app-component-numeric class="device-page-row" label="Timestamp Period" [txt]="form.get('TimestampPeriod')?.value" />
+
   <app-component-divider class="device-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+
   <app-component-text class="device-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="device-page-bottom-spacer"></div>
 </form>

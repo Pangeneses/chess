@@ -32,7 +32,7 @@ export class BackBufferService {
     return this.fb.group({
       SchemaID:        [this.schemaID],
       BackbufferID:    [backBuffer?.BackbufferID    ?? ''],
-      InstanceRefID:   [backBuffer?.InstanceRefID ?? ''],
+      InstanceRefID:   [backBuffer?.InstanceRefID   ?? ''],
       SurfaceRefID:    [backBuffer?.SurfaceRefID    ?? []],
       DeviceRefID:     [backBuffer?.DeviceRefID     ?? []],
       QueueRefID:      [backBuffer?.QueueRefID      ?? []],
@@ -50,9 +50,9 @@ export class BackBufferService {
 
   private normalize = (data: any): BackBufferExtended => ({
     SchemaID:        this.schemaID,
-    BackbufferID:    data.BackbufferID    ?? data._id ?? '',
-    MMM:             data.MMM             ?? '',
-    InstanceRefID:   data.InstanceRefID   ?? '',
+    BackbufferID:    data.BackbufferID                  ?? data._id ?? '',
+    MMM:             data.MMM                           ?? '',
+    InstanceRefID:   data.InstanceRefID                 ?? '',
     SurfaceRefID:    Array.isArray(data.SurfaceRefID)    ? data.SurfaceRefID    : [],
     DeviceRefID:     Array.isArray(data.DeviceRefID)     ? data.DeviceRefID     : [],
     QueueRefID:      Array.isArray(data.QueueRefID)      ? data.QueueRefID      : [],
@@ -62,9 +62,9 @@ export class BackBufferService {
     BarrierRefID:    Array.isArray(data.BarrierRefID)    ? data.BarrierRefID    : [],
     MemoryRefID:     Array.isArray(data.MemoryRefID)     ? data.MemoryRefID     : [],
     AllocationRefID: Array.isArray(data.AllocationRefID) ? data.AllocationRefID : [],
-    ManPages:        data.ManPages   ?? '',
-    Comments:        data.Comments   ?? '',
-    CreatedDate:     data.CreatedDate ?? new Date().toISOString(),
+    ManPages:        data.ManPages                      ?? '',
+    Comments:        data.Comments                      ?? '',
+    CreatedDate:     data.CreatedDate                   ?? new Date().toISOString(),
   });
 
   private merge(incoming: BackBufferExtended[]): void {

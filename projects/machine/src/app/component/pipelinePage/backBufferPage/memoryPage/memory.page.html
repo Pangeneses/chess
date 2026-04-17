@@ -8,6 +8,9 @@
     (emitIndexed)="onIndexed($event)"
     (emitNew)="onNew()"
   />
+
+  <app-component-divider class="allocation-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="memory-page-row" label="PHYSICAL DEVICE MEMORY PROPERTIES" />
   <app-component-indexer class="memory-page-row" label="Memory Type Count" [txt]="form.get('MemoryTypeCount')?.value" (emitIndexed)="onMemoryTypeCount($event)" />
   @for (c of memoryTypeCount; track c) {
@@ -21,15 +24,23 @@
     <app-component-numeric class="memory-page-row" label="Size" [txt]="form.get('MemoryHeaps')?.value[c]?.Size" />
     <app-component-numeric class="memory-page-row" label="Flags" [txt]="form.get('MemoryHeaps')?.value[c]?.Flags" />
   }
+
+  <app-component-divider class="memory-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="memory-page-row" label="BUDGET" />
   <app-component-numeric class="memory-page-row" label="Total Budget" [txt]="form.get('TotalBudget')?.value" />
+
+  <app-component-divider class="memory-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="memory-page-row" label="ALLOCATIONS" />
   <app-component-indexer class="memory-page-row" label="Allocation Count" [txt]="form.get('AllocationCount')?.value" (emitIndexed)="onAllocationCount($event)" />
   @for (c of allocationIDs; track c) {
     <app-component-divider class="memory-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
     <app-component-list class="memory-page-row" label="Allocation ID" [txt]="form.get('AllocationIDs')?.value[c]" [list]="allocationIDList" />
   }
+  
   <app-component-divider class="memory-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+
   <app-component-text class="memory-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="memory-page-bottom-spacer"></div>
 </form>

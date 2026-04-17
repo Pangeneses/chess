@@ -8,6 +8,9 @@
     (emitIndexed)="onIndexed($event)"
     (emitNew)="onNew()"
   />
+
+  <app-component-divider class="surface-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="surface-page-row" label="SWAPCHAIN" />
   <app-component-numeric class="surface-page-row" label="Swapchain Format" [txt]="form.get('SwapchainFormat')?.value" />
   <app-component-numeric class="surface-page-row" label="Swapchain Extent Width" [txt]="form.get('SwapchainExtentWidth')?.value" />
@@ -17,6 +20,9 @@
     <app-component-divider class="surface-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
     <app-component-numeric class="surface-page-row" label="Present Mode" [txt]="form.get('SwapChainPresentMode')?.value[c]" />
   }
+
+  <app-component-divider class="surface-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="surface-page-row" label="SWAPCHAIN CREATE INFO" />
   <app-component-numeric class="surface-page-row" label="Min Image Count" [txt]="form.get('MinImageCount')?.value" />
   <app-component-numeric class="surface-page-row" label="Image Format" [txt]="form.get('ImageFormat')?.value" />
@@ -30,21 +36,32 @@
   <app-component-numeric class="surface-page-row" label="Image Composite Alpha" [txt]="form.get('CompositeAlpha')?.value" />
   <app-component-numeric class="surface-page-row" label="Image Present Mode" [txt]="form.get('ImagePresentMode')?.value" />
   <app-component-boolean class="surface-page-row" label="Image Clipped" [bool]="form.get('Clipped')?.value" />
+
+  <app-component-divider class="surface-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="surface-page-row" label="IMAGE VIEW CREATE INFO" />
   <app-component-numeric class="surface-page-row" label="View Type" [txt]="form.get('ViewType')?.value" />
   <app-component-numeric class="surface-page-row" label="Format" [txt]="form.get('Format')?.value" />
+
+  <app-component-divider class="surface-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="surface-page-row" label="COMPONENTS" />
   <app-component-numeric class="surface-page-row" label="R" [txt]="form.get('R')?.value" />
   <app-component-numeric class="surface-page-row" label="G" [txt]="form.get('G')?.value" />
   <app-component-numeric class="surface-page-row" label="B" [txt]="form.get('B')?.value" />
   <app-component-numeric class="surface-page-row" label="A" [txt]="form.get('A')?.value" />
+
+  <app-component-divider class="surface-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="surface-page-row" label="SUBRESOURCE RANGE" />
   <app-component-numeric class="surface-page-row" label="Aspect Mask" [txt]="form.get('AspectMask')?.value" />
   <app-component-numeric class="surface-page-row" label="Base Mip Level" [txt]="form.get('BaseMipLevel')?.value" />
   <app-component-numeric class="surface-page-row" label="Level Count" [txt]="form.get('LevelCount')?.value" />
   <app-component-numeric class="surface-page-row" label="Base Array Layer" [txt]="form.get('BaseArrayLayer')?.value" />
   <app-component-numeric class="surface-page-row" label="Layer Count" [txt]="form.get('LayerCount')?.value" />
+
   <app-component-divider class="surface-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-text class="surface-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="surface-page-bottom-spacer"></div>
 </form>

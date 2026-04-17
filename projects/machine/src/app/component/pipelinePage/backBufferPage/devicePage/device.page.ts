@@ -22,9 +22,6 @@ import { Device } from 'src/app/types/backBufferTypes/deviceType/device.type';
 export class DevicePage implements AfterViewInit {
   form: FormGroup = new FormGroup({});
 
-  deviceID: string[] = [];
-  vendorID: string[] = [];
-
   constructor(
     public deviceService: DeviceService,
     private cdr: ChangeDetectorRef,
