@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
 import { BooleanComponent } from '@geia/component/visualComponents/booleanComponent/boolean.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
@@ -15,7 +16,19 @@ import { Device } from 'src/app/types/backBufferTypes/deviceType/device.type';
 
 @Component({
   selector: 'app-page-device',
-  imports: [CommonModule, ReactiveFormsModule, UuidComponent, IDComponent, LabelComponent, ListComponent, NumericComponent, BooleanComponent, DividerComponent, TextComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    UuidComponent,
+    IDComponent,
+    BlockComponent,
+    LabelComponent,
+    ListComponent,
+    NumericComponent,
+    BooleanComponent,
+    DividerComponent,
+    TextComponent,
+  ],
   templateUrl: './device.page.html',
   styleUrls: ['./device.page.scss'],
 })
