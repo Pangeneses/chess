@@ -98,8 +98,9 @@ export class InstancePage implements AfterViewInit {
 
   onBlur(event: FocusEvent): void {
     const id = this.form.get('InstanceID')?.value;
+    console.log("1");
     if (!id) return;
-
+    console.log("2");
     this.instanceService.patch(id, this.form.value).subscribe();
   }
 }
