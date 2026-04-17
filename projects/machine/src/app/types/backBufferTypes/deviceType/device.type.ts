@@ -1,6 +1,6 @@
 export interface Device {
   SchemaID: string;
-  DeviceID: string;
+  GfxDeviceID: string;
   VendorID: string;
   RobustBufferAccess: boolean;
   FullDrawIndexUint32: boolean;

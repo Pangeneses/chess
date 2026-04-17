@@ -6,7 +6,6 @@ import { BooleanComponent } from '@geia/component/visualComponents/booleanCompon
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { LabelComponent } from '@geia/component/visualComponents/labelComponent/label.component';
-import { ListComponent } from '@geia/component/visualComponents/listComponent/list.component';
 import { NumericComponent } from '@geia/component/visualComponents/numericComponent/numeric.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
@@ -23,7 +22,6 @@ import { Device } from 'src/app/types/backBufferTypes/deviceType/device.type';
     IDComponent,
     BlockComponent,
     LabelComponent,
-    ListComponent,
     NumericComponent,
     BooleanComponent,
     DividerComponent,
@@ -61,7 +59,7 @@ export class DevicePage implements AfterViewInit {
   onNew() {
     const blank: Device = {
       SchemaID: this.deviceService.schemaID,
-      DeviceID: '',
+      GfxDeviceID: '',
       VendorID: '',
       RobustBufferAccess: false,
       FullDrawIndexUint32: false,

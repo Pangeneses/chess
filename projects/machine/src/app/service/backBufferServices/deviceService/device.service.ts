@@ -32,7 +32,8 @@ export class DeviceService {
   buildForm(device?: DeviceExtended): FormGroup {
     return this.fb.group({
       SchemaID: [this.schemaID],
-      DeviceID: [device?.DeviceID ?? ''],
+      DeviceID:  [device?.DeviceID ?? ''],
+      GfxDeviceID: [device?.GfxDeviceID ?? ''],
       VendorID: [device?.VendorID ?? ''],
       RobustBufferAccess: [device?.RobustBufferAccess ?? false],
       FullDrawIndexUint32: [device?.FullDrawIndexUint32 ?? false],
@@ -112,6 +113,7 @@ export class DeviceService {
   private normalize = (data: any): DeviceExtended => ({
     SchemaID: this.schemaID,
     DeviceID: data.DeviceID ?? data._id ?? '',
+    GfxDeviceID: data.GfxDeviceID ?? data.GfxDeviceID ?? '',
     VendorID: data.VendorID ?? '',
     RobustBufferAccess: data.RobustBufferAccess ?? false,
     FullDrawIndexUint32: data.FullDrawIndexUint32 ?? false,
