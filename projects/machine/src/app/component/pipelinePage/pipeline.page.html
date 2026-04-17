@@ -6,35 +6,77 @@
     [txt]="form.get('PipelineID')?.value"
     [index]="pipelineService.index"
     (emitIndexed)="onIndexed($event)"
-    (emitNew)="onNew()"
+    (emitAdd)="onNew()"
   />
   <app-component-mmm class="pipeline-page-row" label="MMM" [txt]="form.get('MMM')?.value" />
 
   <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
-  <app-component-block class="pipeline-page-row" label="Contact ID"  [txt]="form.get('ContactID')?.value" />
-  <app-component-block class="pipeline-page-row" label="First Name"  [txt]="form.get('FirstName')?.value" />
-  <app-component-block class="pipeline-page-row" label="Last Name"   [txt]="form.get('LastName')?.value" />
+  <app-component-block class="pipeline-page-row" label="Contact ID" [txt]="form.get('ContactID')?.value" />
+  <app-component-block class="pipeline-page-row" label="First Name" [txt]="form.get('FirstName')?.value" />
+  <app-component-block class="pipeline-page-row" label="Last Name" [txt]="form.get('LastName')?.value" />
 
   <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
   <app-component-indexer class="pipeline-page-row" label="Access Level" [txt]="form.get('AccessLevel')?.value" (emitIndexed)="onAccessLevel($event)" />
-  <app-component-chrono  class="pipeline-page-row" label="Installed"    [txt]="form.get('Installed')?.value" />
-  <app-component-chrono  class="pipeline-page-row" label="Updated"      [txt]="form.get('Updated')?.value" />
-  <app-component-block   class="pipeline-page-row" label="Module"       [txt]="form.get('Module')?.value" />
-  <app-component-block   class="pipeline-page-row" label="Server"       [txt]="form.get('Server')?.value" />
-  <app-component-block   class="pipeline-page-row" label="Namespace"    [txt]="form.get('Namespace')?.value" />
-  <app-component-block   class="pipeline-page-row" label="Enlisted"     [txt]="form.get('Enlisted')?.value" />
+  <app-component-chrono class="pipeline-page-row" label="Installed" [txt]="form.get('Installed')?.value" />
+  <app-component-chrono class="pipeline-page-row" label="Updated" [txt]="form.get('Updated')?.value" />
+  <app-component-block class="pipeline-page-row" label="Module" [txt]="form.get('Module')?.value" />
+  <app-component-block class="pipeline-page-row" label="Server" [txt]="form.get('Server')?.value" />
+  <app-component-block class="pipeline-page-row" label="Namespace" [txt]="form.get('Namespace')?.value" />
+  <app-component-block class="pipeline-page-row" label="Enlisted" [txt]="form.get('Enlisted')?.value" />
 
   <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
-  <app-component-refid class="pipeline-page-id" label="Backbuffer ID"    [list]="form.get('BackbufferIDs')?.value"   (emitNew)="onAddRef('BackbufferIDs', $event)" />
-  <app-component-refid class="pipeline-page-id" label="Stage ID"         [list]="form.get('StageIDs')?.value"        (emitNew)="onAddRef('StageIDs', $event)" />
-  <app-component-refid class="pipeline-page-id" label="Shader ID"        [list]="form.get('ShaderIDs')?.value"       (emitNew)="onAddRef('ShaderIDs', $event)" />
-  <app-component-refid class="pipeline-page-id" label="Input ID"         [list]="form.get('InputIDs')?.value"        (emitNew)="onAddRef('InputIDs', $event)" />
-  <app-component-refid class="pipeline-page-id" label="Output ID"        [list]="form.get('OutputIDs')?.value"       (emitNew)="onAddRef('OutputIDs', $event)" />
-  <app-component-refid class="pipeline-page-id" label="Descriptor ID"    [list]="form.get('DescriptorIDs')?.value"   (emitNew)="onAddRef('DescriptorIDs', $event)" />
-  <app-component-refid class="pipeline-page-id" label="Render Target ID" [list]="form.get('RenderTargetIDs')?.value" (emitNew)="onAddRef('RenderTargetIDs', $event)" />
+  <app-component-refid
+    class="pipeline-page-id"
+    label="Backbuffer ID"
+    [list]="form.get('BackbufferIDs')?.value"
+    (emitAdd)="onAddRef('BackbufferIDs', $event)"
+    (emitRemove)="onRemoveRef('BackbufferIDs', $event)"
+  />
+  <app-component-refid
+    class="pipeline-page-id"
+    label="Stage ID"
+    [list]="form.get('StageIDs')?.value"
+    (emitAdd)="onAddRef('StageIDs', $event)"
+    (emitRemove)="onRemoveRef('StageIDs', $event)"
+  />
+  <app-component-refid
+    class="pipeline-page-id"
+    label="Shader ID"
+    [list]="form.get('ShaderIDs')?.value"
+    (emitAdd)="onAddRef('ShaderIDs', $event)"
+    (emitRemove)="onRemoveRef('ShaderIDs', $event)"
+  />
+  <app-component-refid
+    class="pipeline-page-id"
+    label="Input ID"
+    [list]="form.get('InputIDs')?.value"
+    (emitAdd)="onAddRef('InputIDs', $event)"
+    (emitRemove)="onRemoveRef('InputIDs', $event)"
+  />
+  <app-component-refid
+    class="pipeline-page-id"
+    label="Output ID"
+    [list]="form.get('OutputIDs')?.value"
+    (emitAdd)="onAddRef('OutputIDs', $event)"
+    (emitRemove)="onRemoveRef('OutputIDs', $event)"
+  />
+  <app-component-refid
+    class="pipeline-page-id"
+    label="Descriptor ID"
+    [list]="form.get('DescriptorIDs')?.value"
+    (emitAdd)="onAddRef('DescriptorIDs', $event)"
+    (emitRemove)="onRemoveRef('DescriptorIDs', $event)"
+  />
+  <app-component-refid
+    class="pipeline-page-id"
+    label="Render Target ID"
+    [list]="form.get('RenderTargetIDs')?.value"
+    (emitAdd)="onAddRef('RenderTargetIDs', $event)"
+    (emitRemove)="onRemoveRef('RenderTargetIDs', $event)"
+  />
 
   <app-component-divider class="pipeline-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 

@@ -27,6 +27,9 @@ export class RefIDComponent {
 
   isAddModal = false;
 
+  isRemoveModal = false;
+
+  index = 0;
   id = '';
 
   onAdd() {
@@ -44,10 +47,8 @@ export class RefIDComponent {
     this.isAddModal = false;
   }
 
-  isRemoveModal = false;
-
   onRemove() {
-    this.id = '';
+    this.id = this.listView[this.index];
     this.isRemoveModal = true;
   }
 
@@ -62,11 +63,19 @@ export class RefIDComponent {
   }
 
   onUp() {
-
+    if(!(this.index < this.listView.length - 1)){
+      return;
+    }
+    this.index += 1;
+    this.id = this.listView[this.index];
   }
 
   onDown() {
-    
+    if(!(this.index > 0)){
+      return;
+    }
+    this.index -= 1;
+    this.id = this.listView[this.index];
   }
 
 

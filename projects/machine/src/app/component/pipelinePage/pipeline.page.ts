@@ -109,4 +109,12 @@ export class PipelinePage implements AfterViewInit {
     if (!pipelineId) return;
     this.pipelineService.patch(pipelineId, this.form.value).subscribe();
   }
+
+  onRemoveRef(field: string, id: string) {
+    const current = this.form.get(field)?.value ?? [];
+    this.form.get(field)?.setValue(current.filter((item: string) => item !== id));
+    const pipelineId = this.form.get('PipelineID')?.value;
+    if (!pipelineId) return;
+    this.pipelineService.patch(pipelineId, this.form.value).subscribe();
+  }
 }
