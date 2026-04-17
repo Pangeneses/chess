@@ -14,4 +14,8 @@ export class BlockComponent {
   constructor() {
     this.isValid = true;
   }
+  
+  onInput(event: any) {
+    this.txt = event.target.value;
+  }
 }
