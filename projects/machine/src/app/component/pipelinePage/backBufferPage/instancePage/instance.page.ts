@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ViewChildren, QueryList, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
 
+import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { IDComponent } from '@geia/component/visualComponents/idComponent/id.component';
 import { IndexerComponent } from '@geia/component/visualComponents/indexerComponent/indexer.component';
@@ -23,9 +23,8 @@ import { Instance } from 'src/app/types/backBufferTypes/instanceType/instance.ty
 export class InstancePage implements AfterViewInit {
   form: FormGroup = new FormGroup({});
 
-  EnabledLayerCount: number[] = [0];
-
-  EnabledExtensionCount: number[] = [0];
+  EnabledLayerCount: number[] = [];
+  EnabledExtensionCount: number[] = [];
 
   constructor(
     public instanceService: InstanceService,
@@ -50,9 +49,7 @@ export class InstancePage implements AfterViewInit {
     this.instanceService.setIndex(index);
     const instance = this.instanceService.current();
     this.form = this.instanceService.buildForm(instance);
-
     this.EnabledLayerCount = Array.from({ length: instance?.EnabledLayerCount ?? 0 }, (_, i) => i);
-
     this.EnabledExtensionCount = Array.from({ length: instance?.EnabledExtensionCount ?? 0 }, (_, i) => i);
   }
 
@@ -79,28 +76,49 @@ export class InstancePage implements AfterViewInit {
   onEnabledLayerCount(indexed: any) {
     this.EnabledLayerCount = Array.from({ length: indexed }, (_, i) => i);
     this.form.get('EnabledLayerCount')?.setValue(indexed);
-
     const id = this.form.get('InstanceID')?.value;
     if (!id) return;
-
     this.instanceService.patch(id, this.form.value).subscribe();
   }
 
   onEnabledExtensionCount(indexed: any) {
     this.EnabledExtensionCount = Array.from({ length: indexed }, (_, i) => i);
     this.form.get('EnabledExtensionCount')?.setValue(indexed);
-
     const id = this.form.get('InstanceID')?.value;
     if (!id) return;
-
     this.instanceService.patch(id, this.form.value).subscribe();
   }
 
+  @ViewChildren(BlockComponent)   blocks!:   QueryList<BlockComponent>;
+  @ViewChildren(NumericComponent) numerics!: QueryList<NumericComponent>;
+  @ViewChildren(IndexerComponent) indexers!: QueryList<IndexerComponent>;
+  @ViewChildren(TextComponent)    texts!:    QueryList<TextComponent>;
+
   onBlur(event: FocusEvent): void {
     const id = this.form.get('InstanceID')?.value;
-    console.log("1");
     if (!id) return;
-    console.log("2");
+
+    const block = this.blocks.toArray();
+    const numeric = this.numerics.toArray();
+    const indexer = this.indexers.toArray();
+    const comments = this.texts.toArray();
+
+    const layerNames = block.slice(2, 2 + this.EnabledLayerCount.length).map((c) => c.txt);
+    const extensionNames = numeric.slice(3, 3 + this.EnabledExtensionCount.length).map((c) => c.txt);
+
+    this.form.patchValue({
+      ApplicationName: block[0]?.txt,
+      ApplicationVersion: numeric[0]?.txt,
+      EngineName: block[1]?.txt,
+      EngineVersion: numeric[1]?.txt,
+      ApiVersion: numeric[2]?.txt,
+      EnabledLayerCount: indexer[0].txt,
+      EnabledLayerNames: layerNames,
+      EnabledExtensionCount: indexer[1].txt,
+      EnabledExtensionNames: extensionNames,
+      Comments: comments[0]?.txt,
+    });
+
     this.instanceService.patch(id, this.form.value).subscribe();
   }
 }

@@ -8,7 +8,7 @@
     (emitIndexed)="onIndexed($event)"
     (emitNew)="onNew()"
   />
-  
+
   <app-component-divider class="instance-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
   <app-component-label class="instance-page-row" label="APPLICATION INFO" />
@@ -17,7 +17,7 @@
   <app-component-block class="instance-page-row" label="Engine Name" [txt]="form.get('EngineName')?.value" />
   <app-component-numeric class="instance-page-row" label="Engine Version" [txt]="form.get('EngineVersion')?.value" />
   <app-component-numeric class="instance-page-row" label="Api Version" [txt]="form.get('ApiVersion')?.value" />
-  
+
   <app-component-divider class="instance-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
   <app-component-label class="instance-page-row" label="INSTANCE CREATE INFO" />
@@ -25,13 +25,18 @@
   @for (c of EnabledLayerCount; track c) {
     <app-component-block class="instance-page-row" label="Enabled Layer Names" [txt]="form.get('EnabledLayerNames')?.value[c]" />
   }
-  <app-component-indexer class="instance-page-row" label="Enabled Extension Count" [txt]="form.get('EnabledExtensionCount')?.value" (emitIndexed)="onEnabledExtensionCount($event)" />
+  <app-component-indexer
+    class="instance-page-row"
+    label="Enabled Extension Count"
+    [txt]="form.get('EnabledExtensionCount')?.value"
+    (emitIndexed)="onEnabledExtensionCount($event)"
+  />
   @for (c of EnabledExtensionCount; track c) {
     <app-component-numeric class="instance-page-row" label="Enabled Extension Names" [txt]="form.get('EnabledExtensionNames')?.value[c]" />
   }
 
   <app-component-divider class="instance-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
-  
+
   <app-component-text class="instance-page-comments" placeholder="comments . . ." [txt]="form.get('Comments')?.value" />
   <div class="instance-page-bottom-spacer"></div>
 </form>
