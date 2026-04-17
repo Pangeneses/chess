@@ -8,6 +8,7 @@
     (emitIndexed)="onIndexed($event)"
     (emitAdd)="onNew()"
   />
+  <app-component-mmm class="back-buffer-page-row" label="MMM" [txt]="form.get('MMM')?.value" />
 
   <app-component-divider class="back-buffer-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
