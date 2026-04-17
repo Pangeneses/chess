@@ -8,10 +8,10 @@
     (emitIndexed)="onIndexed($event)"
     (emitNew)="onNew()"
   />
-  <app-component-label class="instance-page-row" label="APPLICATION INFO" />
   
   <app-component-divider class="instance-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
 
+  <app-component-label class="instance-page-row" label="APPLICATION INFO" />
   <app-component-block class="instance-page-row" label="Application Name" [txt]="form.get('ApplicationName')?.value" />
   <app-component-numeric class="instance-page-row" label="Application Version" [txt]="form.get('ApplicationVersion')?.value" />
   <app-component-block class="instance-page-row" label="Engine Name" [txt]="form.get('EngineName')?.value" />
