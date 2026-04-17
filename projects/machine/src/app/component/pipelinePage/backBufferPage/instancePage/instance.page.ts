@@ -127,6 +127,7 @@ export class InstancePage implements AfterViewInit {
       Comments: comments[0]?.txt,
     });
 
+    console.log('form.value:', JSON.stringify(this.form.value));
     this.instanceService.patch(id, this.form.value).subscribe();
   }
 }
