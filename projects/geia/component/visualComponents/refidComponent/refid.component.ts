@@ -40,7 +40,7 @@ export class RefIDComponent {
   onAddRefID() {
     if (!/^[0-9a-fA-F]{32}$/.test(this.id)) return;
     this.isAddModal = false;
-    this.emitNew.emit(this.id);
+    this.emitAdd.emit(this.id);
   }
 
   onAddCancel() {
