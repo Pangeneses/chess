@@ -11,13 +11,13 @@ export interface Pipeline {
   ContactID: string;
   FirstName: string;
   LastName: string;
-  BackbufferIDs: string[];
-  StageIDs: string[];
-  ShaderIDs: string[];
-  InputIDs: string[];
-  OutputIDs: string[];
-  DescriptorIDs: string[];
-  RenderTargetIDs: string[];
+  BackbufferRefID: string[];
+  StageRefID: string[];
+  ShaderRefID: string[];
+  InputRefID: string[];
+  OutputRefID: string[];
+  DescriptorRefID: string[];
+  RenderTargetRefID: string[];
   ManPages: string;
   Comments: string;
 }

@@ -1,16 +1,16 @@
 export interface BackBuffer {
   SchemaID: string;
   MMM: string;
-  InstanceID: string;
-  SurfaceID: string;
-  DeviceID: string;
-  QueueID: string;
-  CMDBufferID: string;
-  SemaphoreID: string;
-  BufferID: string;
-  BarrierID: string;
-  MemoryID: string;
-  AllocationID: string;
+  InstanceRefID: string;
+  SurfaceRefID: string;
+  DeviceRefID: string;
+  QueueRefID: string;
+  CMDBufferRefID: string;
+  SemaphoreRefID: string;
+  BufferRefID: string;
+  BarrierRefID: string;
+  MemoryRefID: string;
+  AllocationRefID: string;
   ManPages: string;
   Comments: string;
 }

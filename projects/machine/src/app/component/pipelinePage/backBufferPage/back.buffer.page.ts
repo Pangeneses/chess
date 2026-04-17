@@ -46,20 +46,20 @@ export class BackBufferPage implements AfterViewInit {
 
   onNew() {
     const blank: BackBuffer = {
-      SchemaID:     'FD2C6EC363E1407297618595122576B9',
-      MMM:          '',
-      InstanceID:   '',
-      SurfaceID:    '',
-      DeviceID:     '',
-      QueueID:      '',
-      CMDBufferID:  '',
-      SemaphoreID:  '',
-      BufferID:     '',
-      BarrierID:    '',
-      MemoryID:     '',
-      AllocationID: '',
-      ManPages:     '',
-      Comments:     '',
+      SchemaID:        'FD2C6EC363E1407297618595122576B9',
+      MMM:             '',
+      InstanceRefID:   '',
+      SurfaceRefID:    '',
+      DeviceRefID:     '',
+      QueueRefID:      '',
+      CMDBufferRefID:  '',
+      SemaphoreRefID:  '',
+      BufferRefID:     '',
+      BarrierRefID:    '',
+      MemoryRefID:     '',
+      AllocationRefID: '',
+      ManPages:        '',
+      Comments:        '',
     };
     this.backBufferService.create(blank).subscribe(() => {
       const pipeline = this.backBufferService.current();
