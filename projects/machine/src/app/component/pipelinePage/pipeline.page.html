@@ -4,7 +4,7 @@
     class="pipeline-page-row"
     label="Pipeline Ref ID"
     [txt]="form.get('PipelineID')?.value"
-    [index]="instanceService.index"
+    [index]="pipelineService.index"
     (emitIndexed)="onIndexed($event)"
     (emitNew)="onNew()"
   />
