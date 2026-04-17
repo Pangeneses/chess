@@ -17,8 +17,8 @@
         <div class="ux--modal-txt">ADD REFERENCE ID:</div>
         <input class="ux-modal-add" placeholder="Reference ID" [(ngModel)]="id" />
         <div class="ux-modal-buttons">
-          <button class="ux-modal-button" (click)="addNewRefID()">ADD</button>
-          <button class="ux-modal-button" (click)="cancel()">CANCEL</button>
+          <button class="ux-modal-button" (click)="onAddRefID()">ADD</button>
+          <button class="ux-modal-button" (click)="onAddCancel()">CANCEL</button>
         </div>
       </div>
     </div>
@@ -39,8 +39,8 @@
           </div>
         </div>
         <div class="ux-modal-buttons">
-          <button class="ux-modal-button" (click)="addNewRefID()">ADD</button>
-          <button class="ux-modal-button" (click)="cancel()">CANCEL</button>
+          <button class="ux-modal-button" (click)="onRemoveRefID()">ADD</button>
+          <button class="ux-modal-button" (click)="onRemoveCancel()">CANCEL</button>
         </div>
       </div>
     </div>
