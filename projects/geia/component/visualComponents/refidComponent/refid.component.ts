@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class RefIDComponent {
   @Output() emitNew = new EventEmitter<string>();
+  @Output() emitRemove = new EventEmitter<string>();
 
   @Input() label: string = '';
   @Input() txt: string = '';
@@ -24,22 +25,41 @@ export class RefIDComponent {
     return index;
   }
 
-  isModal = false;
+  isAddModal = false;
 
   id = '';
 
-  onNew() {
+  onAdd() {
     this.id = '';
-    this.isModal = true;
+    this.isAddModal = true;
   }
 
-  addNewRefID() {
+  onAddRefID() {
     if (!/^[0-9a-fA-F]{32}$/.test(this.id)) return;
-    this.isModal = false;
+    this.isAddModal = false;
     this.emitNew.emit(this.id);
   }
 
-  cancel() {
-    this.isModal = false;
+  onAddCancel() {
+    this.isAddModal = false;
   }
+
+  isRemoveModal = false;
+
+  onRemove() {
+    this.id = '';
+    this.isRemoveModal = true;
+  }
+
+  onRemoveRefID() {
+    if (!/^[0-9a-fA-F]{32}$/.test(this.id)) return;
+    this.isRemoveModal = false;
+    this.emitRemove.emit(this.id);
+  }
+
+  onRemoveCancel() {
+    this.isRemoveModal = false;
+  }
+
+
 }

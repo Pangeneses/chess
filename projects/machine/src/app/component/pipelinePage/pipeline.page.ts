@@ -61,27 +61,27 @@ export class PipelinePage implements AfterViewInit {
 
   onNew() {
     const blank: Pipeline = {
-      SchemaID:        'B898A0C6F5974FD29B894B52905BDDDC',
-      MMM:             '',
-      AccessLevel:     0,
-      Installed:       new Date(),
-      Updated:         new Date(),
-      Module:          '',
-      Server:          '',
-      Namespace:       '',
-      Enlisted:        '',
-      ContactID:       '',
-      FirstName:       '',
-      LastName:        '',
-      BackbufferIDs:   [],
-      StageIDs:        [],
-      ShaderIDs:       [],
-      InputIDs:        [],
-      OutputIDs:       [],
-      DescriptorIDs:   [],
+      SchemaID: 'B898A0C6F5974FD29B894B52905BDDDC',
+      MMM: '',
+      AccessLevel: 0,
+      Installed: new Date(),
+      Updated: new Date(),
+      Module: '',
+      Server: '',
+      Namespace: '',
+      Enlisted: '',
+      ContactID: '',
+      FirstName: '',
+      LastName: '',
+      BackbufferIDs: [],
+      StageIDs: [],
+      ShaderIDs: [],
+      InputIDs: [],
+      OutputIDs: [],
+      DescriptorIDs: [],
       RenderTargetIDs: [],
-      ManPages:        '',
-      Comments:        '',
+      ManPages: '',
+      Comments: '',
     };
     this.pipelineService.create(blank).subscribe(() => {
       const pipeline = this.pipelineService.current();
@@ -93,5 +93,20 @@ export class PipelinePage implements AfterViewInit {
     const id = this.form.get('PipelineID')?.value;
     if (!id) return;
     this.pipelineService.patch(id, this.form.value).subscribe();
+  }
+
+  onAccessLevel(level: number) {
+    this.form.get('AccessLevel')?.setValue(level);
+    const id = this.form.get('PipelineID')?.value;
+    if (!id) return;
+    this.pipelineService.patch(id, this.form.value).subscribe();
+  }
+
+  onAddRef(field: string, id: string) {
+    const current = this.form.get(field)?.value ?? [];
+    this.form.get(field)?.setValue([...current, id]);
+    const pipelineId = this.form.get('PipelineID')?.value;
+    if (!pipelineId) return;
+    this.pipelineService.patch(pipelineId, this.form.value).subscribe();
   }
 }

@@ -1,18 +1,43 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
-  <div class="ux-button" (click)="onNew()">
-    <img class="ux-button-ico" src="/icons/file-plus-corner.svg" alt="New Ico" />
+  <div class="ux-button" (click)="onAdd()">
+    <img class="ux-button-ico" src="/icons/file-plus-corner.svg" alt="Add Ico" />
   </div>
   <select class="ux-input" [value]="txt">
     @for (item of listView; track trackByIndex($index)) {
       <option [value]="item">{{ item }}</option>
     }
   </select>
-  @if (isModal) {
+  <div class="ux-button" (click)="onRemove()">
+    <img class="ux-button-ico" src="/icons/minus.svg" alt="Remove Ico" />
+  </div>
+  @if (isAddModal) {
     <div class="ux-modal">
       <div class="ux-modal-container">
-        <div class="ux-modal-txt">ADD REFERENCE ID:</div>
-        <input class="ux-modal-input" placeholder="Reference ID" [(ngModel)]="id" />
+        <div class="ux--modal-txt">ADD REFERENCE ID:</div>
+        <input class="ux-modal-add" placeholder="Reference ID" [(ngModel)]="id" />
+        <div class="ux-modal-buttons">
+          <button class="ux-modal-button" (click)="addNewRefID()">ADD</button>
+          <button class="ux-modal-button" (click)="cancel()">CANCEL</button>
+        </div>
+      </div>
+    </div>
+  }
+  @if (isRemoveModal) {
+    <div class="ux-modal">
+      <div class="ux-modal-container">
+        <div class="ux-modal-txt">REMOVE REFERENCE ID:</div>
+        <div class="ux-modal-remove">
+          <div class="ux-modal-remove-id">{{ id }}</div>
+          <div class="ux-modal-indexer">
+            <button class="ux-modal-chevron" (click)="onUp()">
+              <img class="ux-modal-ico" src="/icons/chevron-up.svg" alt="Up Ico" />
+            </button>
+            <button class="ux-modal-chevron" (click)="onDown()">
+              <img class="ux-modal-ico" src="/icons/chevron-down.svg" alt="Down Ico" />
+            </button>
+          </div>
+        </div>
         <div class="ux-modal-buttons">
           <button class="ux-modal-button" (click)="addNewRefID()">ADD</button>
           <button class="ux-modal-button" (click)="cancel()">CANCEL</button>
