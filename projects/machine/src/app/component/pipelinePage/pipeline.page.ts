@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { UuidComponent } from '@geia/component/visualComponents/uuidComponent/uuid.component';
@@ -11,6 +11,9 @@ import { ChronoComponent } from '@geia/component/visualComponents/chronoComponen
 import { DividerComponent } from '@geia/component/visualComponents/dividerComponent/divider.component';
 import { BlockComponent } from '@geia/component/visualComponents/blockComponent/block.component';
 import { TextComponent } from '@geia/component/visualComponents/textComponent/text.component';
+
+import { PipelineService } from 'src/app/service/pipelineService/pipeline.service';
+import { Pipeline } from 'src/app/types/pipelineType/pipeline.type';
 
 @Component({
   selector: 'app-page-pipeline',
@@ -30,10 +33,65 @@ import { TextComponent } from '@geia/component/visualComponents/textComponent/te
   templateUrl: './pipeline.page.html',
   styleUrls: ['./pipeline.page.scss'],
 })
-export class PipelinePage {
+export class PipelinePage implements AfterViewInit {
   form: FormGroup = new FormGroup({});
 
-  constructor() {}
+  constructor(
+    public pipelineService: PipelineService,
+    private cdr: ChangeDetectorRef,
+  ) {
+    this.form = pipelineService.buildForm();
+  }
 
-  onUpdate() {}
+  ngAfterViewInit(): void {
+    this.pipelineService.pipelines$.subscribe((pipelines) => {
+      if (pipelines.length === 0) return;
+      const pipeline = this.pipelineService.current();
+      this.form = this.pipelineService.buildForm(pipeline);
+      this.cdr.detectChanges();
+    });
+  }
+
+  onIndexed(index: any) {
+    if (index < 0 || index > this.pipelineService.count - 1) return;
+    this.pipelineService.setIndex(index);
+    const pipeline = this.pipelineService.current();
+    this.form = this.pipelineService.buildForm(pipeline);
+  }
+
+  onNew() {
+    const blank: Pipeline = {
+      SchemaID:        'B898A0C6F5974FD29B894B52905BDDDC',
+      MMM:             '',
+      AccessLevel:     0,
+      Installed:       new Date(),
+      Updated:         new Date(),
+      Module:          '',
+      Server:          '',
+      Namespace:       '',
+      Enlisted:        '',
+      ContactID:       '',
+      FirstName:       '',
+      LastName:        '',
+      BackbufferIDs:   [],
+      StageIDs:        [],
+      ShaderIDs:       [],
+      InputIDs:        [],
+      OutputIDs:       [],
+      DescriptorIDs:   [],
+      RenderTargetIDs: [],
+      ManPages:        '',
+      Comments:        '',
+    };
+    this.pipelineService.create(blank).subscribe(() => {
+      const pipeline = this.pipelineService.current();
+      this.form = this.pipelineService.buildForm(pipeline);
+    });
+  }
+
+  onBlur(event: FocusEvent): void {
+    const id = this.form.get('PipelineID')?.value;
+    if (!id) return;
+    this.pipelineService.patch(id, this.form.value).subscribe();
+  }
 }
