@@ -14,6 +14,9 @@
   <app-component-label class="allocation-page-row" label="MEMORY ALLOCATE INFO" />
   <app-component-numeric class="allocation-page-row" label="Allocation Size" [txt]="form.get('AllocationSize')?.value" />
   <app-component-numeric class="allocation-page-row" label="Memory Type Index" [txt]="form.get('MemoryTypeIndex')?.value" />
+
+  <app-component-divider class="allocation-page-divider" [color]="[0.5, 0.5, 0.5, 1.0]" [pad]="7" />
+  
   <app-component-label class="allocation-page-row" label="MEMORY REQUIREMENTS" />
   <app-component-numeric class="allocation-page-row" label="Size" [txt]="form.get('Size')?.value" />
   <app-component-numeric class="allocation-page-row" label="Alignment" [txt]="form.get('Alignment')?.value" />
