@@ -49,22 +49,22 @@ export class BackBufferService {
   }
 
   private normalize = (data: any): BackBufferExtended => ({
-    SchemaID:     this.schemaID,
+    SchemaID:        this.schemaID,
     BackbufferID:    data.BackbufferID    ?? data._id ?? '',
     MMM:             data.MMM             ?? '',
-    InstanceRefID:   data.InstanceRefID   ?? '',
-    SurfaceRefID:    data.SurfaceRefID    ?? '',
-    DeviceRefID:     data.DeviceRefID     ?? '',
-    QueueRefID:      data.QueueRefID      ?? '',
-    CMDBufferRefID:  data.CMDBufferRefID  ?? '',
-    SemaphoreRefID:  data.SemaphoreRefID  ?? '',
-    BufferRefID:     data.BufferRefID     ?? '',
-    BarrierRefID:    data.BarrierRefID    ?? '',
-    MemoryRefID:     data.MemoryRefID     ?? '',
-    AllocationRefID: data.AllocationRefID ?? '',
-    ManPages:        data.ManPages        ?? '',
-    Comments:        data.Comments        ?? '',
-    CreatedDate:     data.CreatedDate     ?? new Date().toISOString(),
+    InstanceRefID:   Array.isArray(data.InstanceRefID)   ? data.InstanceRefID   : [],
+    SurfaceRefID:    Array.isArray(data.SurfaceRefID)    ? data.SurfaceRefID    : [],
+    DeviceRefID:     Array.isArray(data.DeviceRefID)     ? data.DeviceRefID     : [],
+    QueueRefID:      Array.isArray(data.QueueRefID)      ? data.QueueRefID      : [],
+    CMDBufferRefID:  Array.isArray(data.CMDBufferRefID)  ? data.CMDBufferRefID  : [],
+    SemaphoreRefID:  Array.isArray(data.SemaphoreRefID)  ? data.SemaphoreRefID  : [],
+    BufferRefID:     Array.isArray(data.BufferRefID)     ? data.BufferRefID     : [],
+    BarrierRefID:    Array.isArray(data.BarrierRefID)    ? data.BarrierRefID    : [],
+    MemoryRefID:     Array.isArray(data.MemoryRefID)     ? data.MemoryRefID     : [],
+    AllocationRefID: Array.isArray(data.AllocationRefID) ? data.AllocationRefID : [],
+    ManPages:        data.ManPages   ?? '',
+    Comments:        data.Comments   ?? '',
+    CreatedDate:     data.CreatedDate ?? new Date().toISOString(),
   });
 
   private merge(incoming: BackBufferExtended[]): void {
