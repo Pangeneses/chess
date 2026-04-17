@@ -89,10 +89,10 @@ export class InstancePage implements AfterViewInit {
     this.instanceService.patch(id, this.form.value).subscribe();
   }
 
-  @ViewChildren(BlockComponent)   blocks!:   QueryList<BlockComponent>;
+  @ViewChildren(BlockComponent) blocks!: QueryList<BlockComponent>;
   @ViewChildren(NumericComponent) numerics!: QueryList<NumericComponent>;
   @ViewChildren(IndexerComponent) indexers!: QueryList<IndexerComponent>;
-  @ViewChildren(TextComponent)    texts!:    QueryList<TextComponent>;
+  @ViewChildren(TextComponent) texts!: QueryList<TextComponent>;
 
   onBlur(event: FocusEvent): void {
     const id = this.form.get('InstanceID')?.value;
@@ -123,6 +123,9 @@ export class InstancePage implements AfterViewInit {
       Comments: comments[0]?.txt,
     });
 
-    this.instanceService.patch(id, this.form.value).subscribe();
+    this.instanceService.patch(id, this.form.value).subscribe(() => {
+      const instance = this.instanceService.current();
+      this.form = this.instanceService.buildForm(instance);
+    });
   }
 }
