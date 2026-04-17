@@ -33,9 +33,13 @@ export class InstancePage implements AfterViewInit {
     this.form = instanceService.buildForm();
   }
 
+  private loaded = false;
+
   ngAfterViewInit(): void {
     this.instanceService.instances$.subscribe((instances) => {
       if (instances.length === 0) return;
+      if (this.loaded) return;
+      this.loaded = true;
       const instance = this.instanceService.current();
       this.form = this.instanceService.buildForm(instance);
       this.EnabledLayerCount = Array.from({ length: instance?.EnabledLayerCount ?? 0 }, (_, i) => i);
@@ -123,9 +127,6 @@ export class InstancePage implements AfterViewInit {
       Comments: comments[0]?.txt,
     });
 
-    this.instanceService.patch(id, this.form.value).subscribe(() => {
-      const instance = this.instanceService.current();
-      this.form = this.instanceService.buildForm(instance);
-    });
+    this.instanceService.patch(id, this.form.value).subscribe();
   }
 }
