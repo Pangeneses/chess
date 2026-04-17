@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./refid.component.scss'],
 })
 export class RefIDComponent {
-  @Output() emitNew = new EventEmitter<string>();
+  @Output() emitAdd = new EventEmitter<string>();
   @Output() emitRemove = new EventEmitter<string>();
 
   @Input() label: string = '';
