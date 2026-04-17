@@ -32,7 +32,7 @@ export class BackBufferService {
     return this.fb.group({
       SchemaID:        [this.schemaID],
       BackbufferID:    [backBuffer?.BackbufferID    ?? ''],
-      InstanceRefID:   [backBuffer?.InstanceRefID   ?? []],
+      InstanceRefID:   [backBuffer?.InstanceRefID ?? ''],
       SurfaceRefID:    [backBuffer?.SurfaceRefID    ?? []],
       DeviceRefID:     [backBuffer?.DeviceRefID     ?? []],
       QueueRefID:      [backBuffer?.QueueRefID      ?? []],
@@ -52,7 +52,7 @@ export class BackBufferService {
     SchemaID:        this.schemaID,
     BackbufferID:    data.BackbufferID    ?? data._id ?? '',
     MMM:             data.MMM             ?? '',
-    InstanceRefID:   Array.isArray(data.InstanceRefID)   ? data.InstanceRefID   : [],
+    InstanceRefID:   data.InstanceRefID   ?? '',
     SurfaceRefID:    Array.isArray(data.SurfaceRefID)    ? data.SurfaceRefID    : [],
     DeviceRefID:     Array.isArray(data.DeviceRefID)     ? data.DeviceRefID     : [],
     QueueRefID:      Array.isArray(data.QueueRefID)      ? data.QueueRefID      : [],
