@@ -11,9 +11,9 @@ export class MMMComponent implements OnChanges {
   @Output() emitNext = new EventEmitter<void>();
 
   @Input() label: string = '';
-  @Input() mmm: MMM = [0, 0, 0];
+  @Input() txt: string = '';
 
-  txt: string = '';
+  mmm: MMM = [0, 0, 0];
 
   mil = 0;
   maj = 0;

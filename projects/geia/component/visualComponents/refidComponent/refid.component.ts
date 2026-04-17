@@ -61,5 +61,13 @@ export class RefIDComponent {
     this.isRemoveModal = false;
   }
 
+  onUp() {
+
+  }
+
+  onDown() {
+    
+  }
+
 
 }
