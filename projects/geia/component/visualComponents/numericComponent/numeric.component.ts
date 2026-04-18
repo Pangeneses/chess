@@ -9,14 +9,15 @@ export class NumericComponent {
   @Input() label: string = '';
   @Input() txt: string = '';
 
-  isValid = true;
+  value = 0;
 
   constructor() {
-    this.isValid = true;
   }
 
   onInput(event: any) {
     event.replace(/[^0-9]/g, '');
+    this.value = event;
+    this.txt = this.value.toString();
     return ;
   }
 }

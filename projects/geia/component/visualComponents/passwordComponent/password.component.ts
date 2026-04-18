@@ -1,4 +1,4 @@
-import { Component, Output, Input, EventEmitter } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-component-password',
@@ -7,11 +7,11 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
 })
 export class PasswordComponent {
   @Input() label: string = '';
-  @Input() txt: string = '';
+  txt: string = '';
 
-  isVisible: boolean = false;
+  value = '';
 
-  view = '';
+  isVisible = false;
 
   isValid = false;
 
@@ -19,19 +19,29 @@ export class PasswordComponent {
     this.isValid = true;
   }
 
+  onInput(event: any) {
+    this.isValid = !/[^A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]/g.test(event.slice(-1));
+
+    if (!this.isValid) {
+      this.value = event.slice(-1);
+    } else {
+      if (this.isVisible) {
+        this.txt = this.value;
+      } else {
+        this.value = event.slice(0, -1) + '*';
+        this.txt = this.txt + event.slice(-1);
+      }
+    }
+  }
+
   onView() {
     this.isVisible = !this.isVisible;
 
-    if(!this.isVisible) {
-      this.view = '*'.repeat(this.txt.length);
+    if (!this.isVisible) {
+      this.txt = this.value;
+      this.value = '*'.repeat(this.value.length);
     } else {
-      this.view = this.txt;
+      this.value = this.txt;
     }
-
-  }
-
-  onInput(event: any) {
-    event.replace(/[^A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]/g, '');
-    return ;
   }
 }

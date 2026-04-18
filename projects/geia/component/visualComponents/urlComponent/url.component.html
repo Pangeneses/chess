@@ -1,14 +1,4 @@
 <div class="ux-container">
   <div class="ux-label">{{ label }}</div>
-  <input class="ux-input" type="text" [value]="txt" [class.invalid]="!isValid" (input)="onInput($event)" />
-  @if (new) {
-    <div class="ux-new" (click)="onNew()">
-      <img class="ux-ico" src="/icons/file-plus-corner.svg" alt="New Ico" />
-    </div>
-  }
-  @if (find) {
-    <div class="ux-find" (click)="onFind()" (input)="onInput($event)">
-      <img class="ux-ico" src="/icons/search.svg" alt="Search Ico" />
-    </div>
-  }
+  <input class="ux-input" type="text" [value]="value" [class.invalid]="!isValid" (input)="onInput($event)" />
 </div>

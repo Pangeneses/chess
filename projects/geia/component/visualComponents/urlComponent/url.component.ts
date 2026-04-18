@@ -6,26 +6,20 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./url.component.scss'],
 })
 export class UrlComponent {
-  @Output() emitNew = new EventEmitter<void>();
-  @Output() emitFind = new EventEmitter<void>();
-
-  @Input() new: boolean = false;
-  @Input() find: boolean = false;
-
   @Input() label: string = '';
   @Input() txt: string = '';
 
-  isValid = false;
+  value = '';
 
-  constructor() {
-    this.isValid = true;
+  constructor() {}
+
+  ngOnChanges() {
+    this.value = this.txt;
   }
 
-  onNew() {}
-
-  onFind() {}
-
   onInput(event: any) {
-    /^(https?|ftp|file|urn):\/\/?[\w\-._~:/?#[\]@!$&'()*+,;=%]+$/.test(event);
+    this.value = event.target.value.replace(/[^\w\-._~:/?#[\]@!$&'()*+,;=%]+/g, '');
+    event.target.value = this.value;
+    this.txt = this.value;
   }
 }

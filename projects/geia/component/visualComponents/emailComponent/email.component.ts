@@ -6,28 +6,37 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./email.component.scss'],
 })
 export class EmailComponent {
-  @Output() emitFind = new EventEmitter<void>();
-
-  @Input() find = false;
-
   @Input() label = '';
   @Input() txt = '';
+
+  value = '';
 
   isValid = false;
 
   constructor() {
     this.isValid = true;
   }
-
-  onFind(): void {
-    if (this.isValid) {
-      this.emitFind.emit();
+  
+  ngOnChanges() {
+    this.value = this.txt;
+    this.isValid = this.validateEmail(this.value);
+    if(!this.isValid) {
+      this.value = '';
+      this.txt = '';
+      this.isValid = false;
     }
   }
 
   onInput(event: any): void {
-    this.txt = event.target.value.trim();
+    this.value = event.target.value.trim();
     this.isValid = this.validateEmail(this.txt);
+    if(!this.isValid) {
+      this.value = '';
+      this.txt = '';
+      this.isValid = false;
+    } else {
+      this.txt = this.value;
+    }
   }
 
   private validateEmail(v: string): boolean {

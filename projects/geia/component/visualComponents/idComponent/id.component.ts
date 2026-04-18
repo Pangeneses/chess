@@ -7,14 +7,11 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
 })
 export class IDComponent {
   @Output() emitNew = new EventEmitter<void>();
-  
   @Output() emitIndexed = new EventEmitter<string>();
 
-  @Input() label: string = '';
-  
+  @Input() label: string = '';  
   @Input() txt: string = '';
   @Input() listview: string[] = [];
-
   @Input() index = 0;
 
   constructor() {

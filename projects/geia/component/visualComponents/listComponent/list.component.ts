@@ -14,6 +14,8 @@ export class ListComponent implements OnChanges {
   @Input() label: string = '';
   @Input() txt: string = '';
 
+  value = '';
+
   isValid = false;
 
   constructor() {
@@ -22,12 +24,17 @@ export class ListComponent implements OnChanges {
 
   ngOnChanges() {
     if (!this.txt && this.list.length > 0) {
-      this.txt = this.list[0];
+      this.value = this.list[0];
+      this.txt = this.value;
+    } else {
+      this.value = this.txt;
     }
+
   }
 
   onInput(event: any) {
-    this.emitSelected.emit(this.txt);
+    this.value = event.target.value;
+    this.txt = this.value;
   }
 }
 

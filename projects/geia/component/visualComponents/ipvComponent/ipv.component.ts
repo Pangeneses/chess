@@ -1,4 +1,4 @@
-import { Component, Output, Input, EventEmitter } from '@angular/core';
+import { Component, Output, Input, EventEmitter, OnChanges } from '@angular/core';
 
 export enum IPVEnum {
   IPv4 = 'IPv4',
@@ -10,15 +10,20 @@ export enum IPVEnum {
   templateUrl: './ipv.component.html',
   styleUrls: ['./ipv.component.scss'],
 })
-export class IpvComponent {
+export class IpvComponent implements OnChanges {
   @Output() emitConnect = new EventEmitter<void>();
 
   @Input() mode: IPVEnum = IPVEnum.IPv4;
-
   @Input() label: string = '';
   @Input() txt: string = '';
 
+  value = '';
+
   isValid = false;
+
+  ngOnChanges() {
+    this.onInput(this.txt);
+  }
 
   onInput(event: any) {
     const value = event.target.value;
@@ -43,7 +48,13 @@ export class IpvComponent {
         break;
     }
 
-    this.txt = value;
+    if(!this.isValid) {
+      this.value = '';
+      this.txt = '';
+    } else {
+      this.value = value;
+      this.txt = value;
+    }
   }
 
   connect() {

@@ -6,22 +6,21 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./boolean.component.scss'],
 })
 export class BooleanComponent {
-  @Output() emitBoolean = new EventEmitter<boolean>();
-
+  @Input() label: string = '';
   @Input() bool: boolean = false;
 
-  @Input() label: string = '';
+  value = false;
 
   constructor() {
   }
 
   onUp() {
-    this.bool = true;
-    this.emitBoolean.emit(this.bool);
+    this.value = true;
+    this.bool = this.value;
   }
 
   onDown() {
-    this.bool = false;
-    this.emitBoolean.emit(this.bool);
+    this.value = false;
+    this.bool = this.value;
   }
 }

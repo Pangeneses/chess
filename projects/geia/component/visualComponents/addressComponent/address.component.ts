@@ -1,18 +1,24 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 
 @Component({
   selector: 'app-component-address',
   templateUrl: './address.component.html',
   styleUrls: ['./address.component.scss'],
 })
-export class AddressComponent {
+export class AddressComponent implements OnChanges {
   @Input() label: string = '';
   @Input() txt: string = '';
+
+  value: string = '';
 
   isValid = true;
 
   constructor() {
     this.isValid = true;
+  }
+  
+  ngOnChanges() {
+    this.value = this.txt;
   }
 
   onInput(event: any) {

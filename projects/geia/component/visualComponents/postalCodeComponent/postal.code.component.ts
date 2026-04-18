@@ -1,23 +1,37 @@
-import { Component, Output, Input, EventEmitter } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 
 @Component({
   selector: 'app-component-postal-code',
   templateUrl: './postal.code.component.html',
   styleUrls: ['./postal.code.component.scss'],
 })
-export class PostalCodeComponent {
+export class PostalCodeComponent implements OnChanges {
   @Input() label: string = '';
   @Input() txt: string = '';
 
-  isValid = false;
+  value = '';
 
-  constructor() {
-    this.isValid = true;
+  isValid = true;
+
+  constructor() {}
+
+  ngOnChanges() {
+    this.isValid = !/[^A-Za-z0-9]/g.test(this.txt);
+
+    if (this.isValid) {
+      this.value = this.txt;
+    } else {      
+      this.value = '';
+    }
   }
 
-  onNew() {}
+  onInput(event: any) {
+    this.isValid = !/[^A-Za-z0-9]/g.test(this.value);
 
-  onFind() {}
-
-  onInput(event: any) {}
+    if (this.isValid) {
+      this.txt = this.value;
+    } else {      
+      this.txt = '';
+    }
+  }
 }

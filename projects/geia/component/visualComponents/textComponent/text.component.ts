@@ -6,24 +6,20 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
   styleUrls: ['./text.component.scss'],
 })
 export class TextComponent {
-  @Output() emitNew = new EventEmitter<void>();
-  @Output() emitFind = new EventEmitter<void>();
-
-  @Input() new: boolean = false;
-  @Input() find: boolean = false;
-
   @Input() placeholder: string = '';
   @Input() txt: string = '';
 
-  isValid = false;
+  value = '';
 
   constructor() {
-    this.isValid = true;
+  }
+  
+  ngOnChanges() {
+    this.value = this.txt;
   }
 
-  onNew() {}
-
-  onFind() {}
-
-  onInput(event: any) {}
+  onInput(event: any) {
+    this.value = event.target.value;
+    this.txt = this.value;
+  }
 }

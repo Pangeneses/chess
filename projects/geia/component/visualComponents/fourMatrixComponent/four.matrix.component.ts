@@ -8,7 +8,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 export class FourMatrixComponent {
   @Input() matrix: string[] = Array(16).fill('0');
 
-  @Output() matrixChange = new EventEmitter<string[]>();
+  value: string[] = Array(16).fill('0');
 
   onInput(event: any, index: number) {
     let value = event.target.value;
@@ -29,7 +29,5 @@ export class FourMatrixComponent {
 
     this.matrix[index] = value;
     event.target.value = value;
-
-    this.matrixChange.emit(this.matrix);
   }
 }
