@@ -7,47 +7,42 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "cobalt": {
+    "hord": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"
         }
       },
-      "root": "projects/cobalt",
-      "sourceRoot": "projects/cobalt/src",
+      "root": "",
+      "sourceRoot": "src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
             "serviceWorker": false,
-            "outputPath": "/srv/cobalt/client",
-            "browser": "projects/cobalt/src/main.ts",
+            "outputPath": "/srv/hord/client",
+            "browser": "src/main.ts",
             "polyfills": ["zone.js"],
-            "tsConfig": "projects/cobalt/tsconfig.app.json",
+            "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/cobalt/public",
+                "input": "public",
                 "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/geia/public/icons",
-                "output": "icons"
               }
             ],
-            "styles": ["projects/cobalt/src/styles.scss"],
+            "styles": ["src/styles.scss"],
             "allowedCommonJsDependencies": ["google-libphonenumber"]
           },
           "configurations": {
             "production": {
               "fileReplacements": [
                 {
-                  "replace": "projects/geia/environments/environment.ts",
-                  "with": "projects/geia/environments/environment.prod.ts"
+                  "replace": "src/app/environments/environment.ts",
+                  "with": "src/app/environments/environment.prod.ts"
                 }
               ],
               "budgets": [
@@ -65,114 +60,12 @@
               "outputHashing": "all"
             },
             "development": {
-              "optimization": false,
-              "extractLicenses": false,
-              "sourceMap": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "options": {
-            "port": 6001,
-            "host": "0.0.0.0",
-            "open": false
-          },
-          "configurations": {
-            "production": {
-              "buildTarget": "cobalt:build:production"
-            },
-            "development": {
-              "buildTarget": "cobalt:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular/build:extract-i18n"
-        },
-        "test": {
-          "builder": "@angular/build:karma",
-          "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
-            "tsConfig": "projects/cobalt/tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/hv4d/public",
-                "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/geia/public/icons",
-                "output": "icons"
-              }
-            ],
-            "styles": ["projects/hv4d/src/styles.scss"]
-          }
-        }
-      }
-    },
-    "landing": {
-      "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
-      "root": "projects/landing",
-      "sourceRoot": "projects/landing/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:application",
-          "options": {
-            "serviceWorker": false,
-            "outputPath": "/srv/cobalt/client/landing",
-            "browser": "projects/landing/src/main.ts",
-            "polyfills": ["zone.js"],
-            "tsConfig": "projects/landing/tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/landing/public",
-                "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/geia/public/icons",
-                "output": "icons"
-              }
-            ],
-            "styles": ["projects/landing/src/styles.scss"],
-            "allowedCommonJsDependencies": ["google-libphonenumber"]
-          },
-          "configurations": {
-            "production": {
               "fileReplacements": [
                 {
-                  "replace": "projects/geia/environments/environment.ts",
-                  "with": "projects/geia/environments/environment.prod.ts"
+                  "replace": "src/app/environments/environment.ts",
+                  "with": "src/app/environments/environment.prod.ts"
                 }
               ],
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "10MB",
-                  "maximumError": "10MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "10kB",
-                  "maximumError": "16kB"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
@@ -183,16 +76,16 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 6004,
+            "port": 6003,
             "host": "0.0.0.0",
             "open": false
           },
           "configurations": {
             "production": {
-              "buildTarget": "landing:build:production"
+              "buildTarget": "hord:build:production"
             },
             "development": {
-              "buildTarget": "landing:build:development"
+              "buildTarget": "hord:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -204,129 +97,16 @@
           "builder": "@angular/build:karma",
           "options": {
             "polyfills": ["zone.js", "zone.js/testing"],
-            "tsConfig": "projects/landing/tsconfig.spec.json",
+            "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/landing/public",
+                "input": "public",
                 "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/geia/public/icons",
-                "output": "icons"
               }
             ],
-            "styles": ["projects/landing/src/styles.scss"]
-          }
-        }
-      }
-    },
-    "machine": {
-      "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
-      "root": "projects/machine",
-      "sourceRoot": "projects/machine/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:application",
-          "options": {
-            "serviceWorker": false,
-            "outputPath": "/srv/cobalt/client/machine",
-            "browser": "projects/machine/src/main.ts",
-            "polyfills": ["zone.js"],
-            "tsConfig": "projects/machine/tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/machine/public",
-                "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/geia/public/icons",
-                "output": "icons"
-              }
-            ],
-            "styles": ["projects/machine/src/styles.scss"],
-            "allowedCommonJsDependencies": ["google-libphonenumber"]
-          },
-          "configurations": {
-            "production": {
-              "fileReplacements": [
-                {
-                  "replace": "projects/geia/environments/environment.ts",
-                  "with": "projects/geia/environments/environment.prod.ts"
-                }
-              ],
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "10MB",
-                  "maximumError": "10MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "10kB",
-                  "maximumError": "16kB"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "optimization": false,
-              "extractLicenses": false,
-              "sourceMap": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "options": {
-            "port": 6005,
-            "host": "0.0.0.0",
-            "open": false
-          },
-          "configurations": {
-            "production": {
-              "buildTarget": "machine:build:production"
-            },
-            "development": {
-              "buildTarget": "machine:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular/build:extract-i18n"
-        },
-        "test": {
-          "builder": "@angular/build:karma",
-          "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
-            "tsConfig": "projects/machine/tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/machine/public",
-                "output": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "projects/geia/public/icons",
-                "output": "icons"
-              }
-            ],
-            "styles": ["projects/machine/src/styles.scss"]
+            "styles": ["src/styles.scss"]
           }
         }
       }

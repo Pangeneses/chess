@@ -1,0 +1,13 @@
+<div class="ux-container">
+  <div class="ux-dropdown-selected" (click)="toggle()">
+    <div class="ux-dropdown-txt">{{ selected }}</div>
+    <img class="ux-dropdown-ico" src="/public/icons/chevron-down.svg" alt="open" />
+  </div>
+  @if (isOpen) {
+    <div class="ux-dropdown-list">
+      @for (option of options; track option) {
+        <div class="ux-dropdown-item" (click)="select(option)">{{ option }}</div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,70 @@
+.ux-container {
+  position: relative;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: visible;
+  align-items: center;
+  justify-content: center;  
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.ux-dropdown-selected {
+  flex: 0 0 2rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  padding-left: 0.5rem;
+}
+
+.ux-dropdown-txt {
+  flex: 1;
+  font-size: 1.5rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+}
+
+.ux-dropdown-ico {
+  flex: 0 0 1rem;
+  max-height: 80%;
+}
+
+.ux-dropdown-list {
+  position: absolute;
+  top: 2rem;
+  height: 12rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+
+.ux-dropdown-item {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-left: 0.5rem;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+}

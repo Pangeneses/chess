@@ -1,0 +1,28 @@
+<div class="ux-container">
+  @if (userRole === RoleEnum.Baphomet) {
+    <div class="ux-nav">
+      <div class="ux-nav-btn" (click)="onNew()">
+        <img class="ux-nav-img" src="/public/icons/file-plus.svg" alt="New Article" />
+      </div>
+    </div>
+  } @else {    
+    <div class="ux-nav">
+      <div class="ux-nav-btn" (click)="onNew()">
+        <img class="ux-nav-img" src="/public/icons/stars.svg" alt="New Article" />
+      </div>
+    </div>
+  }
+  <div class="ux-listings">
+    @for (doc of CurrentDocs; track doc.DocumentID) {
+      <div class="ux-listing" (click)="onListed(doc.DocumentID)">
+        <div class="ux-preview">
+          @if (doc.img.length > 0) {
+            <img class="ux-preview-img" [src]="IMAGE_REPO + '/image/' + doc.img[0]" [alt]="doc.title" />
+          }
+        </div>
+        <div class="ux-title">{{ doc.title }}</div>
+        <div class="ux-info">{{ doc.info }}</div>
+      </div>
+    }
+  </div>
+</div>

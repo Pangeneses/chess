@@ -1,0 +1,39 @@
+<div class="ux-container">
+  <input
+    type="file"
+    #fileInput
+    accept="video/*"
+    style="display: none"
+    (change)="onFileSelected($event)"
+  />
+  <div class="ux-video">
+    @if (videoURL) {
+      <video class="ux-video-player" [src]="videoURL" controls></video>
+    }
+  </div>
+  <div class="ux-add" (click)="onClick()">ADD</div>
+  <div class="ux-prop">
+    <div class="ux-prop-lbl">Type</div>
+    <div class="ux-prop-val">{{ propertiesArray[index].type }}</div>
+  </div>
+  <div class="ux-prop">
+    <div class="ux-prop-lbl">Size</div>
+    <div class="ux-prop-val">{{ (propertiesArray[index].size / 1024).toFixed(1) }}KB</div>
+  </div>
+  <div class="ux-prop">
+    <div class="ux-prop-lbl">Resolution</div>
+    <div class="ux-prop-val">
+      {{ propertiesArray[index].width }}×{{ propertiesArray[index].height }}
+    </div>
+  </div>
+</div>
+
+@if (isUploading) {
+  <div class="ux-upload-overlay">
+    <img
+      class="ux-upload-spinner"
+      src="https://crystalphotography.ca/public/loading.gif"
+      alt="Uploading"
+    />
+  </div>
+}

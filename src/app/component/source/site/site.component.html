@@ -1,0 +1,158 @@
+<div class="ux-backdrop" aria-label="User">
+  <img class="ux-backdrop-img" src="{{ backdropURL }}" alt="User" />
+</div>
+<div class="ux-container">
+  <div class="ux-banner">
+    <img class="ux-landing-img" src="{{ IMAGE_REPO }}/Landing.webp" />
+
+    <div class="ux-user">
+      <div class="ux-user-name" (click)="onPassport()">
+        <div class="ux-user-name-txt">{{ usersName }}</div>
+      </div>
+      <div class="ux-user-ico" aria-label="User">
+        <img class="ux-user-ico-img" src="public/icons/user.svg" alt="User" />
+      </div>
+    </div>
+
+    <img class="ux-banner-img" src="{{ IMAGE_REPO }}/Banner.webp" />
+
+    @if (!isRetained) {
+      <div class="ux-navigation-container">
+        <div class="ux-navigation" (click)="onNavigate006()">
+          <div class="ux-navigation-ico" aria-label="Menu">
+            <img class="ux-navigation-img" src="public/icons/utensils-crossed.svg" alt="Cart" />
+          </div>
+          @if (isMenu) {
+            <p class="ux-navigation-text-selected">Menu</p>
+          } @else {
+            <p class="ux-navigation-text">Menu</p>
+          }
+        </div>
+
+        <div class="ux-navigation" (click)="onNavigate005()">
+          <div class="ux-navigation-ico" aria-label="Furniture">
+            <img class="ux-navigation-img" src="public/icons/sofa.svg" alt="Furniture" />
+          </div>
+          @if (isFurniture) {
+            <p class="ux-navigation-text-selected">Furniture</p>
+          } @else {
+            <p class="ux-navigation-text">Furniture</p>
+          }
+        </div>
+
+        <div class="ux-navigation" (click)="onNavigate004()">
+          <div class="ux-navigation-ico" aria-label="Jewellery">
+            <img class="ux-navigation-img" src="public/icons/gem.svg" alt="Jewellery" />
+          </div>
+          @if (isJewellery) {
+            <p class="ux-navigation-text-selected">Jewellery</p>
+          } @else {
+            <p class="ux-navigation-text">Jewellery</p>
+          }
+        </div>
+
+        <div class="ux-navigation" (click)="onNavigate003()">
+          <div class="ux-navigation-ico" aria-label="Fragrances">
+            <img class="ux-navigation-img" src="public/icons/perfume.svg" alt="Fragrancess" />
+          </div>
+          @if (isFragrances) {
+            <p class="ux-navigation-text-selected">Fragrances</p>
+          } @else {
+            <p class="ux-navigation-text">Fragrances</p>
+          }
+        </div>
+
+        <div class="ux-navigation" (click)="onNavigate002()">
+          <div class="ux-navigation-ico" aria-label="Fashion">
+            <img class="ux-navigation-img" src="public/icons/dress.svg" alt="Fashion" />
+          </div>
+          @if (isFashion) {
+            <p class="ux-navigation-text-selected">Fashion</p>
+          } @else {
+            <p class="ux-navigation-text">Fashion</p>
+          }
+        </div>
+
+        <div class="ux-navigation" (click)="onNavigate001()">
+          <div class="ux-navigation-ico" aria-label="Couture">
+            <img class="ux-navigation-img" src="public/icons/chess-queen.svg" alt="Couture" />
+          </div>
+          @if (isCouture) {
+            <p class="ux-navigation-text-selected">Couture</p>
+          } @else {
+            <p class="ux-navigation-text">Couture</p>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="ux-site">
+    <div class="ux-navigator" [style.display]="!isRetained ? 'flex' : 'none'">
+      <div class="ux-navigator-card">
+        <div class="ux-navigator-tab">
+          <img
+            class="ux-navigator-tab-img"
+            src="/public/icons/info.svg"
+            alt="Info"
+            (click)="nav('info')"
+          />
+        </div>
+        <div class="ux-navigator-tab">
+          <img
+            class="ux-navigator-tab-img"
+            src="/public/icons/users.svg"
+            alt="Artists"
+            (click)="nav('artists')"
+          />
+        </div>
+      </div>
+      <div class="ux-profile" [style.display]="!isRetained ? 'flex' : 'none'">
+        <div class="ux-avatar">
+          <img class="ux-avatar-img" src="{{ avatarURL }}" alt="Avatar" />
+        </div>
+        <div class="ux-info" [style.display]="isInfo ? 'flex' : 'none'">
+          <div class="ux-info-title">{{ CurrentVendor?.Username }}</div>
+          <app-component-dropdown
+            class="ux-select"
+            [options]="getSubcategories()"
+            (selectedChange)="onSelectedChange($event)"
+          >
+          </app-component-dropdown>
+          <div class="ux-info-desc">{{ CurrentVendor?.UserBio }}</div>
+          <div class="ux-info-date">{{ CurrentVendor?.CreatedDate | date: 'MMM d, y' }}</div>
+        </div>
+        <div class="ux-users" [style.display]="isArtists ? 'flex' : 'none'"></div>
+      </div>
+    </div>
+
+    <app-component-listings
+      class="ux-content"
+      (notify)="onListing()"
+      (listed)="onListed($event)"
+      [style.display]="isListings ? 'flex' : 'none'"
+    ></app-component-listings>
+    <app-component-listed
+      class="ux-content"
+      (exit)="onListings()"
+      [style.display]="isListed ? 'flex' : 'none'"
+    ></app-component-listed>
+    <app-component-listing
+      class="ux-content"
+      (exit)="onListings()"
+      [style.display]="isListing ? 'flex' : 'none'"
+    ></app-component-listing>
+
+    <app-component-calendar
+      class="ux-calendar"
+      (blurDateRange)="onDateRangeUpdate($event)"
+      [style.display]="!isRetained ? 'flex' : 'none'"
+    />
+  </div>
+
+  <app-component-footer class="ux-footer"></app-component-footer>
+
+  @if (isPassport) {
+    <app-component-passport class="ux-options" (notify)="onClosePassport()" />
+  }
+</div>
