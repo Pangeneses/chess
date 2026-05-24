@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { AuthModalService } from './service/authModal/auth.modal.services';
-
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
@@ -10,9 +8,9 @@ import { AuthModalService } from './service/authModal/auth.modal.services';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit {
-  title = 'House of Red Dragon';
+  title = 'Cobalt Games';
 
-  constructor(public authModal: AuthModalService) {}
+  constructor() {}
 
   ngOnInit() {}
 }
