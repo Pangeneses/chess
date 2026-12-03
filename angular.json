@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "cobalt": {
+    "chess": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -22,7 +22,7 @@
           "builder": "@angular/build:application",
           "options": {
             "serviceWorker": false,
-            "outputPath": "/srv/cobalt/client",
+            "outputPath": "/srv/chess/client",
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
@@ -39,7 +39,7 @@
           },
           "configurations": {
             "production": {
-              "outputPath": "/srv/cobalt/client",
+              "outputPath": "/srv/chess/client",
               "budgets": [
                 {
                   "type": "initial",
@@ -55,7 +55,7 @@
               "outputHashing": "all"
             },
             "development": {
-              "outputPath": "/home/alpha/workspace/cobalt/client",
+              "outputPath": "/home/alpha/workspace/chess/client",
               "fileReplacements": [
               ],
               "optimization": false,
@@ -74,10 +74,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "cobalt:build:production"
+              "buildTarget": "chess:build:production"
             },
             "development": {
-              "buildTarget": "cobalt:build:development"
+              "buildTarget": "chess:build:development"
             }
           },
           "defaultConfiguration": "development"
