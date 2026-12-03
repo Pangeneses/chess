@@ -1,8 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { environment } from '../../../environments/environment';
-
 @Component({
   selector: 'app-component-landing',
   imports: [],
@@ -10,15 +8,13 @@ import { environment } from '../../../environments/environment';
   styleUrl: './landing.component.scss',
 })
 export class LandingComponent implements OnInit {
-  readonly IMAGE_REPO = environment.endpoints.cobalt.public;
-
   landingUrl = '';
 
   constructor(
     private router: Router,
     private cdr: ChangeDetectorRef,
   ) {
-    this.landingUrl = `${this.IMAGE_REPO}/Landing.webp`;
+        this.landingUrl = '/public/Landing.webp';
   }
 
   ngOnInit(): void {
