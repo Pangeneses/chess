@@ -57,9 +57,6 @@ temp/
 # ======================================================
 # Uploaded / Generated Data (DO NOT COMMIT)
 # ======================================================
-public/*
-!public/.gitkeep
-
 uploads/*
 !uploads/.gitkeep
 
