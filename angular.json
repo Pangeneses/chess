@@ -39,7 +39,7 @@
           },
           "configurations": {
             "production": {
-              "outputPath": "/srv/chess/client",
+              "outputPath": "/www/chess",
               "budgets": [
                 {
                   "type": "initial",
