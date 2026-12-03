@@ -22,7 +22,7 @@
           "builder": "@angular/build:application",
           "options": {
             "serviceWorker": false,
-            "outputPath": "/srv/chess/client",
+            "outputPath": "/www/chess",
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
