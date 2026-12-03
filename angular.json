@@ -39,6 +39,7 @@
           },
           "configurations": {
             "production": {
+              "outputPath": "/srv/cobalt/client",
               "fileReplacements": [
                 {
                   "replace": "src/app/environments/environment.ts",
@@ -60,11 +61,8 @@
               "outputHashing": "all"
             },
             "development": {
+              "outputPath": "/home/alpha/workspace/cobalt/client",
               "fileReplacements": [
-                {
-                  "replace": "src/app/environments/environment.ts",
-                  "with": "src/app/environments/environment.prod.ts"
-                }
               ],
               "optimization": false,
               "extractLicenses": false,
@@ -76,16 +74,16 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 6003,
+            "port": 50003,
             "host": "0.0.0.0",
             "open": false
           },
           "configurations": {
             "production": {
-              "buildTarget": "hord:build:production"
+              "buildTarget": "cobalt:build:production"
             },
             "development": {
-              "buildTarget": "hord:build:development"
+              "buildTarget": "cobalt:build:development"
             }
           },
           "defaultConfiguration": "development"

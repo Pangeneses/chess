@@ -1,0 +1,199 @@
+diff -ru orig/src/app/component/chess/chess.component.ts src_in/src/app/component/chess/chess.component.ts
+--- orig/src/app/component/chess/chess.component.ts	2026-11-30 14:49:35.938888941 -0700
++++ src_in/src/app/component/chess/chess.component.ts	2026-11-30 14:49:36.033093500 -0700
+@@ -6,6 +6,7 @@
+ import { FactoryService, StoredCamera, StoredRenderer } from '../../service/factory/factory.service';
+ import { LoaderService } from '@app/service/loader/loader.service';
+ import { ControlsService } from '@app/service/controls/controls.service';
++import { BoardService } from '@app/service/board/board.service';
+ 
+ @Component({
+   selector: 'app-component-chess',
+@@ -28,7 +29,8 @@
+   constructor(
+     private loader: LoaderService,
+     private factory: FactoryService,
+-    private controller: ControlsService
++    private controller: ControlsService,
++    private board: BoardService,
+   ) {}
+ 
+   ngAfterViewInit(): void {
+@@ -82,6 +84,9 @@
+       // Update mixers
+       this.mixers.forEach((m) => m.update(delta));
+ 
++      // Piece move animations
++      this.board.update(delta);
++
+       // Update controls
+       if (this.controls) {
+         this.controls.update();
+diff -ru orig/src/app/service/controls/controls.service.ts src_in/src/app/service/controls/controls.service.ts
+--- orig/src/app/service/controls/controls.service.ts	2026-11-30 14:49:35.939342324 -0700
++++ src_in/src/app/service/controls/controls.service.ts	2026-11-30 14:49:36.031404151 -0700
+@@ -1,5 +1,5 @@
+ import { Injectable, OnInit } from '@angular/core';
+-import { BehaviorSubject } from 'rxjs';
++import { BehaviorSubject, Subject } from 'rxjs';
+ 
+ import * as THREE from 'three';
+ import { OrbitControls } from 'three-stdlib';
+@@ -27,7 +27,11 @@
+   private tileSubject = new BehaviorSubject<string>('');
+   tile$ = this.tileSubject.asObservable();
+ 
++  private clickSubject = new Subject<string>();
++  click$ = this.clickSubject.asObservable();
++
+   private shiftDown = false;
++  private downAt = new THREE.Vector2();
+ 
+   constructor(private factory: FactoryService) {
+     this.raycasterSubject.next(new THREE.Raycaster());
+@@ -49,6 +53,16 @@
+ 
+     window.addEventListener('pointermove', (e) => this.updatePointer(e));
+ 
++    // a click is a press + release on the canvas that didn't drag (and isn't an Alt-orbit)
++    window.addEventListener('pointerdown', (e) => this.downAt.set(e.clientX, e.clientY));
++    window.addEventListener('pointerup', (e) => {
++      const renderer = this.factory.webGL()?.instance;
++      if (!renderer || e.target !== renderer.domElement || this.shiftDown) return;
++      if (this.downAt.distanceTo(new THREE.Vector2(e.clientX, e.clientY)) > 5) return;
++      this.updatePointer(e);   // touch has no pointermove before the tap
++      this.clickSubject.next(this.tileSubject.value);
++    });
++
+     this.pointer$.subscribe(() => {
+       const hit = this.raycastTiles();
+       if (hit) {
+@@ -103,12 +117,14 @@
+     const pointer = this.pointerSubject.value;
+     const camera = this.factory.camera(0)?.instance;
+     const tileGroup = this.factory.group();
++    const pieceGroup = this.factory.pieceGroup();
+ 
+     if (!raycaster || !pointer || !camera || !tileGroup) return null;
+ 
+     raycaster.setFromCamera(pointer, camera);
+ 
+-    const hits = raycaster.intersectObjects(tileGroup.children, true);
++    // pieces carry their square in userData.name, so pointing at a piece = pointing at its tile
++    const hits = raycaster.intersectObjects([...tileGroup.children, ...pieceGroup.children], true);
+     if (hits.length === 0) return null;
+ 
+     let obj = hits[0].object;
+diff -ru orig/src/app/service/factory/factory.service.ts src_in/src/app/service/factory/factory.service.ts
+--- orig/src/app/service/factory/factory.service.ts	2026-11-30 14:49:35.939241629 -0700
++++ src_in/src/app/service/factory/factory.service.ts	2026-11-30 14:49:36.029304251 -0700
+@@ -55,10 +55,17 @@
+   private tileGroupSubject = new BehaviorSubject<THREE.Group>(new THREE.Group());
+   tileGroup$ = this.tileGroupSubject.asObservable();
+ 
++  private pieceGroupSubject = new BehaviorSubject<THREE.Group>(new THREE.Group());
++  pieceGroup$ = this.pieceGroupSubject.asObservable();
++
+   constructor() {
+     const group = new THREE.Group();
+     this.tileGroupSubject.next(group);
+     this.scene.add(group);
++
++    const pieces = new THREE.Group();
++    this.pieceGroupSubject.next(pieces);
++    this.scene.add(pieces);
+   }
+ 
+   get scene(): THREE.Scene {
+@@ -88,6 +95,10 @@
+     return this.tileGroupSubject.value;
+   }
+ 
++  pieceGroup(): THREE.Group {
++    return this.pieceGroupSubject.value;
++  }
++
+   clearScene() {
+     const scene = this.sceneSubject.value;
+     while (scene.children.length > 0) {
+@@ -269,8 +280,6 @@
+         action.play();
+       }
+ 
+-      config.onLoaded?.(asset);
+-
+       const current = this.assetSubject.value;
+       this.assetSubject.next([...current, { config, instance: asset }]);
+ 
+diff -ru orig/src/app/service/loader/loader.service.ts src_in/src/app/service/loader/loader.service.ts
+--- orig/src/app/service/loader/loader.service.ts	2026-11-30 14:49:35.939365399 -0700
++++ src_in/src/app/service/loader/loader.service.ts	2026-11-30 14:49:36.032557784 -0700
+@@ -3,7 +3,8 @@
+ import * as THREE from 'three';
+ 
+ import { FactoryService } from '../factory/factory.service';
+-import { LogicService, type PieceType } from '../logic/logic.service';
++import { LogicService, type Color, type PieceType } from '../logic/logic.service';
++import { BoardService } from '../board/board.service';
+ 
+ import { ThreeCamera } from '@app/types/camera/camera.type';
+ 
+@@ -19,11 +20,14 @@
+   constructor(
+     public factory: FactoryService,
+     private logic: LogicService,
++    private board: BoardService,
+   ) {
+     this.factory.tileGroup$.subscribe((tileGroup) => {
+       if (!tileGroup) return;
+       this.tileGroup = tileGroup;
+     });
++
++    this.board.promotion$.subscribe((p) => this.loadPiece(p.color, p.type, p.file, p.rank));
+   }
+ 
+   load(width: number, height: number, canvas: HTMLCanvasElement) {
+@@ -93,6 +97,7 @@
+           onLoaded: (asset) => {
+             asset.userData = { name, file, rank };
+             this.tileGroup?.add(asset);
++            this.board.addTile(name, asset);
+           },
+         });
+       }
+@@ -103,19 +108,26 @@
+       for (let file = 0; file < 8; file++) {
+         const p = this.logic.board[rank][file];
+         if (p.color === '') continue;
+-        const colour = p.color === 'w' ? 'White' : 'Black';
+-        const model = PIECE_MODEL[p.type as PieceType];
+-        this.factory.createAsset({
+-          id: `${p.color}${p.type}${FILES[file]}${rank + 1}`,
+-          path: `/public/models/${colour.toLowerCase()}${model.toLowerCase()}/${colour}${model}.glb`,
+-          type: 'glb', position: this.world(file, rank, 0.055), scale: 0.6,
+-          rotation: p.type === 'n' && p.color === 'w' ? [0, Math.PI, 0] : undefined,
+-          castShadow: true, playAnimation: false,
+-        });
++        this.loadPiece(p.color, p.type as PieceType, file, rank);
+       }
+     }
+   }
+ 
++  // one piece on a square — used for the starting position and for promotions
++  loadPiece(color: Color, type: PieceType, file: number, rank: number) {
++    const colour = color === 'w' ? 'White' : 'Black';
++    const model = PIECE_MODEL[type];
++    const name = FILES[file] + (rank + 1);
++    this.factory.createAsset({
++      id: `${color}${type}${name}`,
++      path: `/public/models/${colour.toLowerCase()}${model.toLowerCase()}/${colour}${model}.glb`,
++      type: 'glb', position: this.world(file, rank, 0.055), scale: 0.6,
++      rotation: type === 'n' && color === 'w' ? [0, Math.PI, 0] : undefined,
++      castShadow: true, playAnimation: false,
++      onLoaded: (asset) => this.board.addPiece(name, asset),
++    });
++  }
++
+   // square → world position on the board
+   world(file: number, rank: number, y: number): [number, number, number] {
+     return [-0.231 + file * 0.066, y, 0.231 - rank * 0.066];

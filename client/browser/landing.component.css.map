@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/component/site/landing/landing.component.scss"],
+  "sourcesContent": [".landing-container {\n  position: static;\n  background-color: rgb(120, 15, 168);\n}\n\n.landing {\n  position: fixed;\n  object-fit: contain;\n  left: 50%;\n  top: 50%;\n  transform: translate(-50%, -50%);\n  height: 90%;\n  width: 90%;\n}\n"],
+  "mappings": ";AAAA,CAAA;AACE,YAAA;AACA,oBAAA,IAAA,GAAA,EAAA,EAAA,EAAA;;AAGF,CAAA;AACE,YAAA;AACA,cAAA;AACA,QAAA;AACA,OAAA;AACA,aAAA,UAAA,IAAA,EAAA;AACA,UAAA;AACA,SAAA;;",
+  "names": []
+}
