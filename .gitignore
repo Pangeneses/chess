@@ -79,3 +79,4 @@ dump/
 # Docker / Infrastructure (optional)
 # ======================================================
 docker-compose.override.yml
+.angular/
