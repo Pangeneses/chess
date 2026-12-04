@@ -31,7 +31,7 @@ export const BLANK_PIECE: Piece = { color: '', type: '' };
 
 export const NO_SQUARE: Square = { file: -1, rank: -1 };
 
-export const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
+export const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
 export const ROOK = [
   [1, 0],

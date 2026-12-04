@@ -33,34 +33,24 @@ export class LogicService {
     this.reset();
   }
 
-  reset() {
-    // FEN lists rank 8 first — reverse so board[0] is rank 1
-    this.board = START.split('/')
-      .reverse()
-      .map((row) => {
-        const out: Piece[] = [];
-        for (const c of row) {
-          if (/\d/.test(c)) for (let i = 0; i < +c; i++) out.push({ ...BLANK_PIECE });
-          else
-            out.push({
-              color: c === c.toUpperCase() ? 'w' : 'b',
-              type: c.toLowerCase() as PieceType,
-            });
-        }
-        return out;
-      });
-    this.turn = 'w';
-    this.castling = 'KQkq';
-    this.enPassant = { ...NO_SQUARE };
-    this.lastMove = {
-      from: { ...NO_SQUARE },
-      to: { ...NO_SQUARE },
-      promotion: '',
-      castle: false,
-      enPassant: false,
-    };
-  }
+  reset(fen: string = START) {
+    const [placement, turn, castling, ep] = fen.split(' ');
 
+    // FEN lists rank 8 first — reverse so board[0] is rank 1
+    this.board = placement.split('/').reverse().map((row) => {
+      const out: Piece[] = [];
+      for (const c of row) {
+        if (/\d/.test(c)) for (let i = 0; i < +c; i++) out.push({ ...BLANK_PIECE });
+        else out.push({ color: c === c.toUpperCase() ? 'w' : 'b', type: c.toLowerCase() as PieceType });
+      }
+      return out;
+    });
+    this.turn = turn as Color;
+    this.castling = castling === '-' ? '' : castling;
+    this.enPassant = ep === '-' ? { ...NO_SQUARE } : this.square(ep);
+    this.lastMove = { from: { ...NO_SQUARE }, to: { ...NO_SQUARE }, promotion: '', castle: false, enPassant: false };
+  }
+  
   // 'e2' → { file: 4, rank: 1 } — matches the tiles' userData names
   square(name: string): Square {
     return { file: name.charCodeAt(0) - 97, rank: +name[1] - 1 };
