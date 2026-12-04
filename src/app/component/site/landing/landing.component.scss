@@ -5,10 +5,9 @@
 
 .landing {
   position: fixed;
-  object-fit: contain;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  height: 90%;
-  width: 90%;
+  object-fit: cover;
+  inset: 0;
+
+  width: 100%;
+  min-width: 0;
 }
