@@ -165,7 +165,10 @@ export class FactoryService {
           d.shadow.mapSize.set(config.shadowResolution ?? 1024, config.shadowResolution ?? 1024);
           d.shadow.bias = config.shadowBias ?? -0.0001;
         }
-        if (config.target) d.target.position.set(...config.target);
+        if (config.target) {
+          d.target.position.set(...config.target);
+          this.scene.add(d.target);   // three only tracks a moved target if it's in the scene
+        }
         this.lightSubject.next([...current, { config: config, instance: d }]);
         this.scene.add(d);
         break;

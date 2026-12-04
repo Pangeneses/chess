@@ -70,6 +70,17 @@ export class LoaderService {
       color: 0xffffff,
       intensity: 1.2,
       position: [5, 10, 5],
+      target: [0, 0, 0.2],
+      castShadow: true,
+      shadowResolution: 2048,
+    });
+
+    this.factory.createLight({
+      type: 'directional',
+      color: 0xffffff,
+      intensity: 1.2,
+      position: [-5, 10, -5],
+      target: [0, 0, 0.2],
       castShadow: true,
       shadowResolution: 2048,
     });
