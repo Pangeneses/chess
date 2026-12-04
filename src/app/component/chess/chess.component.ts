@@ -3,12 +3,14 @@ import { Component, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@ang
 import * as THREE from 'three';
 import { OrbitControls } from 'three-stdlib';
 
+import { OpponentService } from '@app/service/opponent/opponent.service';
 import { FactoryService } from '../../service/factory/factory.service';
-import { StoredCamera } from '@app/types/camera/camera.type';
-import { StoredRenderer } from '@app/types/renderer/renderer.type';
 import { LoaderService } from '@app/service/loader/loader.service';
 import { ControlsService } from '@app/service/controls/controls.service';
 import { BoardService } from '@app/service/board/board.service';
+
+import { StoredCamera } from '@app/types/camera/camera.type';
+import { StoredRenderer } from '@app/types/renderer/renderer.type';
 
 @Component({
   selector: 'app-component-chess',
@@ -27,12 +29,20 @@ export class ChessComponent implements AfterViewInit, OnDestroy {
   private cameras: StoredCamera[] = [];
   private mixers: THREE.AnimationMixer[] = [];
   private controls: OrbitControls | null = null;
+  levels = [
+    { label: 'Beginner', depth: 1 },
+    { label: 'Intermediate', depth: 3 },
+    { label: 'Advanced', depth: 5 },
+  ];
+  level = 0;
+  message = '';
 
   constructor(
     private loader: LoaderService,
     private factory: FactoryService,
     private controller: ControlsService,
     private board: BoardService,
+    private opponent: OpponentService,
   ) {}
 
   ngAfterViewInit(): void {
@@ -61,6 +71,8 @@ export class ChessComponent implements AfterViewInit, OnDestroy {
     // this.factory.mixers$.subscribe(m => this.mixers = m);
 
     this.controller.controls$.subscribe(c => this.controls = c);
+
+    this.board.message$.subscribe((m) => (this.message = m));
 
     this.startMessagePump();
   }
@@ -101,5 +113,15 @@ export class ChessComponent implements AfterViewInit, OnDestroy {
     };
 
     loop();
+  }
+
+  cycleLevel() {
+    this.level = (this.level + 1) % this.levels.length;
+    this.opponent.depth = this.levels[this.level].depth;
+  }
+
+  restart() {
+    this.board.restart();
+    this.loader.loadPieces();
   }
 }

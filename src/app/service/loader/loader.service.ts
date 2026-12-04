@@ -55,6 +55,8 @@ export class LoaderService {
         shadowEnabled: true,
         width: width,
         height: height,
+        alpha: true,
+        clearAlpha: 0,
         dracoDecoderPath: '/public/draco/',
         ktx2TranscoderPath: '/public/basis/',
       },
@@ -130,6 +132,10 @@ export class LoaderService {
     }
 
     // pieces — wherever the board state says they are
+    this.loadPieces();
+  }
+
+  loadPieces() {
     for (let rank = 0; rank < 8; rank++) {
       for (let file = 0; file < 8; file++) {
         const p = this.logic.board[rank][file];

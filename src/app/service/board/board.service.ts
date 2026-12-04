@@ -40,6 +40,11 @@ export class BoardService {
   private statusSubject = new BehaviorSubject<string>('play');
   status$ = this.statusSubject.asObservable();
 
+  private messageSubject = new BehaviorSubject<string>('Your move');
+  message$ = this.messageSubject.asObservable();
+
+  private game = 0; // bumped on restart so a pending computer move from the old game is ignored
+
   constructor(
     private factory: FactoryService,
     private logic: LogicService,
@@ -136,8 +141,13 @@ export class BoardService {
     this.slide(from, to, moved.type === 'n' ? HOP : LIFT, () => {
       if (victim) this.factory.pieceGroup().remove(victim);
       if (this.logic.turn === 'b' && ['play', 'check'].includes(this.logic.status())) {
+        const game = this.game;
         setTimeout(() => {
-          this.opponent.choose().then((m) => this.play(this.name(m.from), this.name(m.to)));
+          if (game !== this.game) return;
+          this.opponent.choose().then((m) => {
+            if (game !== this.game) return;
+            this.play(this.name(m.from), this.name(m.to));
+          });
         }, 50);
       }
       if (m.promotion === '') return;
@@ -154,6 +164,28 @@ export class BoardService {
 
     this.select('');
     this.statusSubject.next(this.logic.status());
+    this.announce();
+  }
+
+  restart() {
+    this.game++;
+    this.tweens = [];
+    this.factory.pieceGroup().clear();   // every piece model, including any mid-capture
+    this.pieces.clear();
+    this.logic.reset();
+    this.select('');
+    this.statusSubject.next('play');
+    this.announce();
+  }
+
+  private announce() {
+    const s = this.logic.status();
+    let msg = '';
+    if (s === 'checkmate') msg = this.logic.turn === 'b' ? 'Checkmate — you win' : 'Checkmate — computer wins';
+    else if (s === 'stalemate') msg = 'Stalemate — draw';
+    else if (this.logic.turn === 'b') msg = 'Computer is thinking…';
+    else msg = s === 'check' ? 'Check — your move' : 'Your move';
+    this.messageSubject.next(msg);
   }
 
   private slide(from: string, to: string, arc: number, done: () => void) {

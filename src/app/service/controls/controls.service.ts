@@ -25,40 +25,21 @@ export class ControlsService {
   private clickSubject = new Subject<string>();
   click$ = this.clickSubject.asObservable();
 
-  private shiftDown = false;
   private downAt = new THREE.Vector2();
 
   constructor(private factory: FactoryService) {
     this.raycasterSubject.next(new THREE.Raycaster());
     this.pointerSubject.next(new THREE.Vector2());
 
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Control') {
-        this.shiftDown = true;
-        this.updateControlState();
-      }
-    });
-
-    window.addEventListener('keyup', (e) => {
-      if (e.key === 'Control') {
-        this.shiftDown = false;
-        this.updateControlState();
-      }
-    });
-    
-    window.addEventListener('blur', () => {
-      this.shiftDown = false;
-      this.updateControlState();
-    });
     window.addEventListener('pointermove', (e) => this.updatePointer(e));
 
-    // a click is a press + release on the canvas that didn't drag (and isn't an Alt-orbit)
+    // a click is a left-button press + release on the canvas that didn't drag
     window.addEventListener('pointerdown', (e) => this.downAt.set(e.clientX, e.clientY));
     window.addEventListener('pointerup', (e) => {
       const renderer = this.factory.webGL()?.instance;
-      if (!renderer || e.target !== renderer.domElement || this.shiftDown) return;
+      if (!renderer || e.target !== renderer.domElement || e.button !== 0) return;
       if (this.downAt.distanceTo(new THREE.Vector2(e.clientX, e.clientY)) > 5) return;
-      this.updatePointer(e);   // touch has no pointermove before the tap
+      this.updatePointer(e); // touch has no pointermove before the tap
       this.clickSubject.next(this.tileSubject.value);
     });
 
@@ -85,16 +66,6 @@ export class ControlsService {
     this.pointerSubject.next(pointer);
   }
 
-  private updateControlState() {
-    const controls = this.controlsSubject.value;
-    if (!controls) return;
-
-    const active = this.shiftDown;
-    controls.enableRotate = active;
-    controls.enablePan = active;
-    controls.enableZoom = active;
-  }
-
   createControls(camera: THREE.Camera, renderer: THREE.WebGLRenderer) {
     const controls = new OrbitControls(
       camera as THREE.PerspectiveCamera | THREE.OrthographicCamera,
@@ -103,9 +74,12 @@ export class ControlsService {
 
     controls.enableDamping = true;
     controls.dampingFactor = 0.1;
-    controls.enableZoom = false;
-    controls.enablePan = false;
-    controls.enableRotate = false;
+    controls.enableZoom = true; // scroll wheel
+    controls.enablePan = true; // right-drag
+    controls.enableRotate = true; // middle-drag
+
+    // left button belongs to the game; middle orbits, right pans
+    controls.mouseButtons = { MIDDLE: THREE.MOUSE.ROTATE, RIGHT: THREE.MOUSE.PAN };
 
     this.controlsSubject.next(controls);
   }

@@ -20,6 +20,7 @@ export class OpponentService {
 
   private bestScore = -Infinity;
   private bestMove: Move[] = [];
+  depth = 1;
 
   constructor(private logic: LogicService) {}
 
@@ -41,7 +42,7 @@ export class OpponentService {
         this.unmake(m, u);
         continue;
       }
-      const s = this.search(5, -Infinity, Infinity);
+      const s = this.search(this.depth, -Infinity, Infinity);
       this.unmake(m, u);
       if (s > this.bestScore) {
         this.bestMove = [];

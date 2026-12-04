@@ -1,4 +1,51 @@
-<!-- chess.component.html -->
 <div class="chess-container">
+  <img class="chess-background" [src]="'/public/Background.webp'" alt="Background"/>
   <canvas #canvas></canvas>
+  <div class="chess-hud">
+    <div class="chess-status">{{ message }}</div>
+    <div class="chess-button" (click)="cycleLevel()">{{ levels[level].label }}</div>
+    <div class="chess-button" (click)="restart()">Restart</div>
+  </div>
+    <div class="chess-controls">
+    <div class="chess-control">
+      <svg class="chess-mouse" viewBox="0 0 24 36">
+        <rect class="mouse-body" x="2" y="2" width="20" height="32" rx="10" />
+        <path class="mouse-button mouse-blue" d="M12 2.5 A9.5 9.5 0 0 0 2.5 12 V14 H12 Z" />
+        <path class="mouse-button" d="M12 2.5 A9.5 9.5 0 0 1 21.5 12 V14 H12 Z" />
+        <rect class="mouse-wheel" x="10.5" y="6" width="3" height="6" rx="1.5" />
+      </svg>
+      <div class="chess-control-label label-blue">Left click · Move</div>
+    </div>
+
+    <div class="chess-control">
+      <svg class="chess-mouse" viewBox="0 0 24 36">
+        <rect class="mouse-body" x="2" y="2" width="20" height="32" rx="10" />
+        <path class="mouse-button" d="M12 2.5 A9.5 9.5 0 0 0 2.5 12 V14 H12 Z" />
+        <path class="mouse-button" d="M12 2.5 A9.5 9.5 0 0 1 21.5 12 V14 H12 Z" />
+        <rect class="mouse-wheel mouse-orange" x="10.5" y="6" width="3" height="6" rx="1.5" />
+      </svg>
+      <div class="chess-control-label label-orange">Middle drag · Orbit</div>
+    </div>
+
+    <div class="chess-control">
+      <svg class="chess-mouse" viewBox="0 0 24 36">
+        <rect class="mouse-body" x="2" y="2" width="20" height="32" rx="10" />
+        <path class="mouse-button" d="M12 2.5 A9.5 9.5 0 0 0 2.5 12 V14 H12 Z" />
+        <path class="mouse-button mouse-green" d="M12 2.5 A9.5 9.5 0 0 1 21.5 12 V14 H12 Z" />
+        <rect class="mouse-wheel" x="10.5" y="6" width="3" height="6" rx="1.5" />
+      </svg>
+      <div class="chess-control-label label-green">Right drag · Pan</div>
+    </div>
+
+    <div class="chess-control">
+      <svg class="chess-mouse" viewBox="0 0 24 36">
+        <rect class="mouse-body" x="2" y="2" width="20" height="32" rx="10" />
+        <path class="mouse-button" d="M12 2.5 A9.5 9.5 0 0 0 2.5 12 V14 H12 Z" />
+        <path class="mouse-button" d="M12 2.5 A9.5 9.5 0 0 1 21.5 12 V14 H12 Z" />
+        <rect class="mouse-wheel mouse-purple" x="10.5" y="6" width="3" height="6" rx="1.5" />
+        <path class="mouse-arrow" d="M12 16.5 l-2 2.5 h4 Z M12 27 l-2 -2.5 h4 Z" />
+      </svg>
+      <div class="chess-control-label label-purple">Scroll · Zoom</div>
+    </div>
+  </div>
 </div>
