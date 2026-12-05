@@ -30,7 +30,7 @@ export class ChessComponent implements AfterViewInit, OnDestroy {
   private mixers: THREE.AnimationMixer[] = [];
   private controls: OrbitControls | null = null;
   levels = [
-    { label: 'Beginner', depth: 1 },
+    { label: 'Beginner', depth: 2 },
     { label: 'Intermediate', depth: 3 },
     { label: 'Advanced', depth: 5 },
   ];
