@@ -1,12 +1,12 @@
 <div class="chess-container">
-  <img class="chess-background" [src]="'/public/Background.webp'" alt="Background"/>
+  <img class="chess-background" [src]="'/public/Background.webp'" alt="Background" />
   <canvas #canvas></canvas>
   <div class="chess-hud">
     <div class="chess-status">{{ message }}</div>
     <div class="chess-button" (click)="cycleLevel()">{{ levels[level].label }}</div>
     <div class="chess-button" (click)="restart()">Restart</div>
   </div>
-    <div class="chess-controls">
+  <div class="chess-controls">
     <div class="chess-control">
       <svg class="chess-mouse" viewBox="0 0 24 36">
         <rect class="mouse-body" x="2" y="2" width="20" height="32" rx="10" />
@@ -46,6 +46,29 @@
         <path class="mouse-arrow" d="M12 16.5 l-2 2.5 h4 Z M12 27 l-2 -2.5 h4 Z" />
       </svg>
       <div class="chess-control-label label-purple">Scroll · Zoom</div>
+    </div>
+  </div>
+
+  <img class="landing" [src]="'/public/Landing.webp'" alt="Landing" />
+  <div class="chess-loading">
+    <div class="chess-loading-frame"></div>
+    <div class="chess-loading-corner chess-tl"></div>
+    <div class="chess-loading-corner chess-tr"></div>
+    <div class="chess-loading-corner chess-bl"></div>
+    <div class="chess-loading-corner chess-br"></div>
+
+    <div class="chess-loading-word">
+      @for (letter of 'LOADING'.split(''); track $index) {
+        <div class="chess-loading-letter" [style.animation-delay.s]="$index * 0.1">{{ letter }}</div>
+      }
+    </div>
+
+    <div class="chess-loading-track"><div class="chess-loading-sweep"></div></div>
+
+    <div class="chess-loading-dots">
+      @for (dot of [0, 1, 2]; track dot) {
+        <div class="chess-loading-dot" [style.animation-delay.s]="dot * 0.2"></div>
+      }
     </div>
   </div>
 </div>
