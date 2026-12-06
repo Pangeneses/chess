@@ -184,6 +184,7 @@ $chess-ink: #14161c;
   gap: 18px;
   overflow: hidden;
   animation: splash-out 4s linear forwards;
+  pointer-events: none;
 }
 .chess-loading-frame {
   position: absolute;
