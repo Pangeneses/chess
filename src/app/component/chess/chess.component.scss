@@ -168,24 +168,24 @@ $chess-ink: #14161c;
 
 .chess-loading {
   position: relative;
-  width: 300px;
-  height: 150px;
   top: 50%;
+  height: 150px;
   left: 50%;
+  width: 300px;
   transform: translate(-50%, -50%);
-  box-sizing: border-box;
-  background: $chess-ink;
-  border: 1px solid #3a3326;
-  border-radius: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 18px;
   overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #3a3326;
+  background: $chess-ink;
   animation: splash-out 4s linear forwards;
   pointer-events: none;
 }
+
 .chess-loading-frame {
   position: absolute;
   inset: 6px;
@@ -193,6 +193,7 @@ $chess-ink: #14161c;
   border-radius: 6px;
   pointer-events: none;
 }
+
 .chess-loading-corner {
   position: absolute;
   width: 10px;
@@ -223,17 +224,22 @@ $chess-ink: #14161c;
     border-bottom-right-radius: 6px;
   }
 }
+
 .chess-loading-word {
+  position: absolute;
+  top: 2rem;
   display: flex;
-  gap: 6px;
   font-size: 28px;
   font-weight: 500;
   letter-spacing: 2px;
   color: #e8d3a2;
+  gap: 6px;
 }
+
 .chess-loading-letter {
   animation: chess-rise 1.6s ease-in-out infinite;
 }
+
 .chess-loading-track {
   position: relative;
   width: 180px;
@@ -242,6 +248,7 @@ $chess-ink: #14161c;
   border-radius: 2px;
   overflow: hidden;
 }
+
 .chess-loading-sweep {
   position: absolute;
   top: 0;
@@ -252,10 +259,12 @@ $chess-ink: #14161c;
   border-radius: 2px;
   animation: chess-sweep 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
+
 .chess-loading-dots {
   display: flex;
   gap: 8px;
 }
+
 .chess-loading-dot {
   width: 6px;
   height: 6px;
@@ -276,6 +285,7 @@ $chess-ink: #14161c;
     color: #fff4d6;
   }
 }
+
 @keyframes chess-sweep {
   from {
     left: -40%;
@@ -284,6 +294,7 @@ $chess-ink: #14161c;
     left: 100%;
   }
 }
+
 @keyframes chess-pulse {
   0%,
   100% {
