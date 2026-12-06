@@ -50,25 +50,5 @@
   </div>
 
   <img class="landing" [src]="'/public/Landing.webp'" alt="Landing" />
-  <div class="chess-loading">
-    <div class="chess-loading-frame"></div>
-    <div class="chess-loading-corner chess-tl"></div>
-    <div class="chess-loading-corner chess-tr"></div>
-    <div class="chess-loading-corner chess-bl"></div>
-    <div class="chess-loading-corner chess-br"></div>
-
-    <div class="chess-loading-word">
-      @for (letter of 'LOADING'.split(''); track $index) {
-        <div class="chess-loading-letter" [style.animation-delay.s]="$index * 0.1">{{ letter }}</div>
-      }
-    </div>
-
-    <div class="chess-loading-track"><div class="chess-loading-sweep"></div></div>
-
-    <div class="chess-loading-dots">
-      @for (dot of [0, 1, 2]; track dot) {
-        <div class="chess-loading-dot" [style.animation-delay.s]="dot * 0.2"></div>
-      }
-    </div>
-  </div>
+  <img class="loading" [src]="'/public/Loading.webp'" alt="Loading" />
 </div>
