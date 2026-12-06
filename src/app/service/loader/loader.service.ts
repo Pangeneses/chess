@@ -89,7 +89,7 @@ export class LoaderService {
       type: 'hemisphere',
       color: 0xffffff,
       groundColor: 0x444444,
-      intensity: 1.5,
+      intensity: 0.8,
     });
   }
 
