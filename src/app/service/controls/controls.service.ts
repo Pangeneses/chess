@@ -79,7 +79,7 @@ export class ControlsService {
     controls.enableRotate = true; // middle-drag
 
     // left button belongs to the game; middle orbits, right pans
-    controls.mouseButtons = { MIDDLE: THREE.MOUSE.ROTATE, RIGHT: THREE.MOUSE.PAN };
+    controls.mouseButtons = { MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.ROTATE };
 
     this.controlsSubject.next(controls);
   }
